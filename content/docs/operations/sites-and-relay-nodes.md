@@ -25,7 +25,9 @@ Computers still try a direct connection first, as before. The relay node takes t
 
 A site belongs to an organization and serves only that organization's devices. On a server without organizations, a site serves every device.
 
-To see which relay carried a session, open the device and its **Metrics** tab. The **Relay** column under **Connection sessions** shows **Direct**, **Central relay**, **LAN relay**, the node's name, or two nodes' names for a session between two sites.
+To see which relay carried a session, open the device and its **Metrics** tab. Under **Connection sessions**, the **Transport** column names the relay under the transport: **Direct**, **Central relay**, **LAN relay**, the node's name, or two nodes' names for a session between two sites.
+
+![Connection sessions of a device: sessions through one relay node and through two nodes of two sites](shot:sites-connection-sessions)
 
 ## Requirements
 
@@ -103,7 +105,9 @@ The address is the one the central server sees. Computers that reach the central
 
 The same rule decides which address of the node a computer gets: a computer that registered from a private address gets the node's LAN address, one that registered from a public address gets the node's public address. So for a site whose computers reach the central server through NAT, the node needs a public address with a port forward, and the router has to pass connections from inside the network to its own public address back in (NAT loopback, also called hairpin NAT). The session's traffic then turns around at the router and stays at the site.
 
-To pin a device, open it, and on the **Overview** tab click **Change…** next to **Site**. Pick the site, or **Not pinned** to remove the pin. A pinned device stays at its site from any address. The **Site** row also says where the site came from: pinned, from its folder or from its address.
+To pin a device, open it, and on the **Overview** tab click **Change…** next to **Site**. Pick the site, or **Not pinned** to remove the pin. The list has only the sites of the device's organization, since a site serves that organization alone. A pinned device stays at its site from any address. The **Site** row also says where the site came from: pinned, from its folder or from its address.
+
+![The pin dialog of a device, with the two sites of its organization](shot:sites-pin-device)
 
 To pin a folder, choose **Edit** in the folder's menu and pick the site under **Site**. The folder's devices are at that site unless a device has its own pin.
 
@@ -130,6 +134,8 @@ On the site, click **Add relay node**. The dialog shows the install command for 
 ![The Add relay node dialog with the Linux install command and the enrollment string](shot:sites-add-relay-node)
 
 Run the command on the machine at the site, as described below. The dialog says "Waiting for the node to connect…" and then that the node joined the site. The node shows under **Relay nodes** with its status, its LAN and public address, its active sessions and its traffic. **Rename…** changes its name.
+
+![A relay node's row while it relays a session: Sessions 1 and its traffic](shot:sites-node-session)
 
 ### On Linux and a Raspberry Pi
 
@@ -308,7 +314,7 @@ The site's summary on the Sites page shows it: "Its relay node is offline. Sessi
 - The control connection uses TLS both ways. The node checks the central server's certificate against the fingerprint from the enrollment string, and the central server knows the node by the key the node made when it first started.
 - The node keeps its key in `node.key` and its enrollment in `node.json`, readable by the node's account only. Neither shows in a log.
 - A stolen node key gets only the sessions the central server sends to that node, which are those of its site. Revoke the node in the console: **Revoke** on its row. It gets no new sessions and is disconnected. Sessions it relays at that moment run until they end, and the node can't join again. Deleting a site does the same for all of its nodes.
-- The audit log records creating enrollment strings, nodes that join, renaming and revoking nodes, changes to sites and their networks, refused connections between nodes, and refused forwarded connections.
+- **Activity**, **Audit log** records what accounts do in the console: creating enrollment strings, renaming and revoking nodes, and changes to sites and their networks. **Server events** records what the central server sees from the nodes, with the node as the target: nodes that join, refused joins, revoked nodes, the sessions each node was sent, refused connections between nodes, and refused forwarded connections.
 - The central server keeps its control certificate in `node_control.crt` and `node_control.key` in its key folder, next to the server's key pair. A full backup includes both, and restoring it puts them back. Without them every node has to join again.
 
 ## Troubleshooting
@@ -368,7 +374,7 @@ A node at a site without internet logs refused forwarded connections as "Central
 - The device isn't at the site. The **Site** row on the device's **Overview** tab shows its site, or "No site". Add the address the central server sees as a network of the site, or pin the device or its folder.
 - The node has no address for the computer. A computer that registered from a public address needs the node's public address, one from a private address its LAN address. The **Addresses** column on the Sites page shows what the node reported. See [How a device's site is found](#how-a-devices-site-is-found).
 - The organization's network policy **Allowed relay servers** doesn't list the node's address. The central server then skips the node, and its log says "excluded by allowed_relay_servers".
-- The computers connected directly. The **Relay** column then says **Direct**.
+- The computers connected directly. **Connection sessions** then shows **Direct** under the transport.
 
 ### Computers at a site without internet stay offline
 

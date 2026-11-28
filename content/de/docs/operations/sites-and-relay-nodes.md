@@ -23,7 +23,9 @@ Die Computer versuchen wie bisher zuerst eine direkte Verbindung. Der Relay-Knot
 
 Ein Standort gehört zu einer Organisation und bedient nur deren Geräte. Auf einem Server ohne Organisationen bedient ein Standort jedes Gerät.
 
-Welches Relay eine Sitzung getragen hat, siehst du im Gerät auf dem Tab **Metriken**. Die Spalte **Relay** unter **Verbindungssitzungen** zeigt **Direkt**, **Zentrales Relay**, **LAN-Relay**, den Namen des Knotens oder bei einer Sitzung zwischen zwei Standorten die Namen beider Knoten.
+Welches Relay eine Sitzung getragen hat, siehst du im Gerät auf dem Tab **Metriken**. Unter **Verbindungssitzungen** nennt die Spalte **Transport** das Relay unter der Verbindungsart: **Direkt**, **Zentrales Relay**, **LAN-Relay**, den Namen des Knotens oder bei einer Sitzung zwischen zwei Standorten die Namen beider Knoten.
+
+![Verbindungssitzungen eines Geräts: Sitzungen über einen Relay-Knoten und über zwei Knoten zweier Standorte](shot:sites-connection-sessions)
 
 ## Voraussetzungen {#requirements}
 
@@ -101,7 +103,9 @@ Gemeint ist die Adresse, die der zentrale Server sieht. Computer, die den zentra
 
 Dieselbe Regel entscheidet, welche Adresse des Knotens ein Computer bekommt: Ein Computer, der sich von einer privaten Adresse angemeldet hat, bekommt die LAN-Adresse des Knotens, einer von einer öffentlichen Adresse die öffentliche Adresse des Knotens. Für einen Standort, dessen Computer den zentralen Server über NAT erreichen, braucht der Knoten also eine öffentliche Adresse mit Portweiterleitung, und der Router muss Verbindungen von innen an seine eigene öffentliche Adresse wieder nach innen leiten (NAT-Loopback, auch Hairpin-NAT genannt). Der Verkehr der Sitzung kehrt dann am Router um und bleibt am Standort.
 
-Um ein Gerät zuzuordnen, öffne es und klicke auf dem Tab **Übersicht** neben **Standort** auf **Ändern…**. Wähle den Standort, oder **Nicht zugeordnet**, um die Zuordnung zu entfernen. Ein zugeordnetes Gerät bleibt an seinem Standort, egal von welcher Adresse es kommt. Die Zeile **Standort** sagt auch, woher der Standort kommt: zugeordnet, über seinen Ordner oder über seine Adresse.
+Um ein Gerät zuzuordnen, öffne es und klicke auf dem Tab **Übersicht** neben **Standort** auf **Ändern…**. Wähle den Standort, oder **Nicht zugeordnet**, um die Zuordnung zu entfernen. Die Liste enthält nur die Standorte der Organisation des Geräts, denn ein Standort dient nur seiner Organisation. Ein zugeordnetes Gerät bleibt an seinem Standort, egal von welcher Adresse es kommt. Die Zeile **Standort** sagt auch, woher der Standort kommt: zugeordnet, über seinen Ordner oder über seine Adresse.
+
+![Der Zuordnungsdialog eines Geräts mit den zwei Standorten seiner Organisation](shot:sites-pin-device)
 
 Um einen Ordner zuzuordnen, wähle im Menü des Ordners **Bearbeiten** und unter **Standort** den Standort. Die Geräte des Ordners sind dann an diesem Standort, außer ein Gerät hat eine eigene Zuordnung.
 
@@ -128,6 +132,8 @@ Klicke beim Standort auf **Relay-Knoten hinzufügen**. Der Dialog zeigt den Inst
 ![Der Dialog zum Hinzufügen eines Relay-Knotens mit dem Linux-Installationsbefehl und dem Beitrittsschlüssel](shot:sites-add-relay-node)
 
 Führe den Befehl auf dem Rechner am Standort aus, wie unten beschrieben. Der Dialog zeigt „Warte auf die Verbindung des Knotens…“ und dann, dass der Knoten dem Standort beigetreten ist. Der Knoten steht unter **Relay-Knoten** mit seinem Status, seiner LAN- und öffentlichen Adresse, seinen aktiven Sitzungen und seinem Verkehr. **Umbenennen…** ändert seinen Namen.
+
+![Die Zeile eines Relay-Knotens, während er eine Sitzung weiterleitet: Sitzungen 1 und sein Datenverkehr](shot:sites-node-session)
 
 ### Unter Linux und auf einem Raspberry Pi {#on-linux-and-a-raspberry-pi}
 
@@ -306,7 +312,7 @@ Die Zusammenfassung des Standorts auf der Seite Standorte zeigt es: „Sein Rela
 - Die Steuerverbindung nutzt TLS in beide Richtungen. Der Knoten prüft das Zertifikat des zentralen Servers gegen den Fingerabdruck aus dem Beitrittsschlüssel, und der zentrale Server erkennt den Knoten an dem Schlüssel, den der Knoten bei seinem ersten Start erzeugt hat.
 - Der Knoten hält seinen Schlüssel in `node.key` und seine Anmeldung in `node.json`, lesbar nur für das Konto des Knotens. Beides erscheint in keinem Log.
 - Ein gestohlener Knotenschlüssel bekommt nur die Sitzungen, die der zentrale Server diesem Knoten schickt, also die seines Standorts. Widerrufe den Knoten in der Konsole: **Widerrufen** in seiner Zeile. Er bekommt keine neuen Sitzungen und wird getrennt. Sitzungen, die er gerade weiterleitet, laufen, bis sie enden, und der Knoten kann nicht wieder beitreten. Einen Standort zu löschen, tut dasselbe für alle seine Knoten.
-- Das Audit-Log hält fest, wer Beitrittsschlüssel erzeugt, welche Knoten beitreten, das Umbenennen und Widerrufen von Knoten, Änderungen an Standorten und ihren Netzen, abgelehnte Verbindungen zwischen Knoten und abgelehnte weitergeleitete Verbindungen.
+- **Aktivität**, **Audit-Protokoll** hält fest, was Konten in der Konsole tun: Beitrittsschlüssel erzeugen, Knoten umbenennen und widerrufen, Standorte und ihre Netze ändern. **Server-Ereignisse** hält fest, was der zentrale Server von den Knoten sieht, mit dem Knoten als Ziel: Knoten, die beitreten, abgelehnte Beitritte, widerrufene Knoten, die Sitzungen, die jeder Knoten bekam, abgelehnte Verbindungen zwischen Knoten und abgelehnte weitergeleitete Verbindungen.
 - Der zentrale Server hält sein Steuerzertifikat in `node_control.crt` und `node_control.key` in seinem Schlüsselordner, neben dem Schlüsselpaar des Servers. Ein vollständiges Backup enthält beide, und wenn du es zurückspielst, kommen sie zurück. Ohne sie muss jeder Knoten neu beitreten.
 
 ## Fehlersuche {#troubleshooting}
@@ -366,7 +372,7 @@ Ein Knoten an einem Standort ohne Internet schreibt abgelehnte weitergeleitete V
 - Das Gerät ist nicht am Standort. Die Zeile **Standort** auf dem Tab **Übersicht** des Geräts zeigt seinen Standort oder „Kein Standort“. Trag die Adresse, die der zentrale Server sieht, als Netz des Standorts ein, oder ordne das Gerät oder seinen Ordner zu.
 - Der Knoten hat keine Adresse für den Computer. Ein Computer, der sich von einer öffentlichen Adresse angemeldet hat, braucht die öffentliche Adresse des Knotens, einer von einer privaten Adresse seine LAN-Adresse. Die Spalte **Adressen** auf der Seite Standorte zeigt, was der Knoten gemeldet hat. Siehe [Wie der Standort eines Geräts bestimmt wird](#how-a-devices-site-is-found).
 - Die Netzwerkrichtlinie der Organisation **Erlaubte Relay-Server** nennt die Adresse des Knotens nicht. Der zentrale Server überspringt den Knoten dann, und sein Log sagt „excluded by allowed_relay_servers“.
-- Die Computer haben sich direkt verbunden. Die Spalte **Relay** sagt dann **Direkt**.
+- Die Computer haben sich direkt verbunden. **Verbindungssitzungen** zeigt dann **Direkt** unter der Verbindungsart.
 
 ### Computer an einem Standort ohne Internet bleiben offline {#computers-at-a-site-without-internet-stay-offline}
 
