@@ -452,7 +452,8 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 		return defaultLinkOpen(tokens, i, opts, env, self);
 	};
 
-	// ![alt](shot:name) is a console screenshot in the reader's theme
+	// ![alt](shot:name) is a console screenshot in the reader's theme;
+	// ![alt](shot:name "side by side") shows the light and the dark one next to each other
 	const defaultImage = md.renderer.rules.image!;
 	md.renderer.rules.image = (tokens, i, opts, env, self) => {
 		const token = tokens[i];
@@ -463,6 +464,8 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 			return defaultImage(tokens, i, opts, env, self);
 		}
 		const name = src.slice(5);
+		const title = token.attrGet('title');
+		if (title !== null && title !== 'side by side') problems.push(`${page.rel}: screenshot "${name}" has the title "${title}"; only "side by side" is known`);
 		if (!alt.trim()) problems.push(`${page.rel}: screenshot "${name}" has no alt text`);
 		if (!fs.existsSync(path.join(SHOTS, `${name}-dark.png`)) || !fs.existsSync(path.join(SHOTS, `${name}-light.png`))) {
 			problems.push(`${page.rel}: no screenshot named "${name}"`);
@@ -471,6 +474,14 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 			usedShots.add(name);
 		const { width, height } = pngSize(path.join(SHOTS, `${name}-light.png`));
 		const shot = (file: string) => url(`/docs/shots/${file}`);
+		if (title === 'side by side') {
+			const one = (theme: 'light' | 'dark', label: string) =>
+				`<a class="shot" href="${shot(`${name}-${theme}.png`)}"><picture>` +
+				`<source type="image/webp" srcset="${shot(`${name}-${theme}.webp`)}">` +
+				`<img src="${shot(`${name}-${theme}.png`)}" alt="${esc(`${alt}, ${label}`)}" width="${width}" height="${height}" loading="lazy" decoding="async"></picture>` +
+				`<span class="shot-label" aria-hidden="true">${esc(label)}</span><span class="vh">${esc(t.fullSize)}</span></a>`;
+			return `<span class="shot-pair">${one('light', t.lightTheme)}${one('dark', t.darkTheme)}</span>`;
+		}
 		return (
 			`<a class="shot" href="${shot(`${name}-light.png`)}" data-dark="${shot(`${name}-dark.png`)}"><picture>` +
 			`<source media="(prefers-color-scheme: dark)" type="image/webp" srcset="${shot(`${name}-dark.webp`)}">` +
@@ -574,7 +585,7 @@ function agentMarkdown(body: string, linkTo: (href: string) => string, t: String
 				part.startsWith('`')
 					? part
 					: part
-							.replace(/!\[([^\]]*)\]\(shot:([\w-]+)\)/g, (_, alt, name) => `![${alt}](${url(`/docs/shots/${name}-light.png`)})`)
+							.replace(/!\[([^\]]*)\]\(shot:([\w-]+)(?: "[^"]*")?\)/g, (_, alt, name) => `![${alt}](${url(`/docs/shots/${name}-light.png`)})`)
 							.replace(/\]\((\/docs\/[^)#\s]+?)\/?(#[^)\s]*)?\)/g, (_, p, hash) => `](${url(linkTo(p)).replace(/\/$/, '')}.md${hash ?? ''})`)
 							.replace(/\]\((\/[^)\s]*)\)/g, (_, p) => `](${url(p)})`)
 			)

@@ -170,10 +170,10 @@ can still remove the app with `msiexec /x`.
 ## The offer after quick support
 
 At the end of a [quick support](/docs/console/quick-support) session, after
-the feedback, the app asks "Keep Fernhill IT support on this computer?" with
+the [feedback](/docs/console/quick-support/feedback), the app asks "Keep Fernhill IT support on this computer?" with
 your company's name, and **Install** or **No thanks**.
 
-![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks](shot:receiver-offer)
+![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:receiver-offer "side by side")
 
 **Install** asks Windows for administrator rights, installs the app and
 joins the computer to your server. It needs no token: the session carries a
