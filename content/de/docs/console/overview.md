@@ -132,4 +132,4 @@ Der letzte Abschnitt zeigt, ob die Teile des Servers laufen:
 
 **Ports** ist eingeklappt. Klappe es auf, um die Ports zu sehen, auf denen der Server lauscht: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** und **Client API (HTTP)**. Wofür jeder Port da ist, erklärt [Ports](/docs/operations/ports).
 
-Konten, die Servereinstellungen ändern dürfen, bekommen außerdem **Serverstatus öffnen**, das **Serverstatus** unter **Server** öffnet.
+Konten, die Servereinstellungen ändern dürfen, bekommen außerdem **Serverstatus öffnen**, das [Serverstatus](/docs/operations/server-status) unter **Server** öffnet.

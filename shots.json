@@ -508,6 +508,93 @@
 					"wait": 800
 				}
 			]
+		},
+		{
+			"name": "server-status",
+			"path": "/server-management",
+			"steps": [
+				{
+					"waitFor": "text=Recent CPU and memory use"
+				},
+				{
+					"wait": 6000
+				}
+			]
+		},
+		{
+			"name": "server-status-files",
+			"path": "/server-management?tab=files",
+			"steps": [
+				{
+					"waitFor": "text=Folders you can open"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "config-files",
+			"path": "/server/config-files",
+			"steps": [
+				{
+					"waitFor": "text=Server blocklist (blocklist.txt)"
+				},
+				{
+					"click": "text=Server blocklist (blocklist.txt)"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "capacity-test",
+			"path": "/server-attestation",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Run capacity test\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "translations",
+			"path": "/languages",
+			"steps": [
+				{
+					"waitFor": "text=Show texts"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "backups",
+			"path": "/server/backups",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Download backup\"]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "updates",
+			"path": "/server/updates",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Check for updates\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
 		}
 	]
 }

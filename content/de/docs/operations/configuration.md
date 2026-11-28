@@ -39,7 +39,7 @@ Die Liste `environment:` in der Compose-Datei gewinnt gegen `.env`. Die meisten 
 
 ## Linux {#linux}
 
-Der Installer betreibt den Server als systemd-Dienst `neodesk-server`, definiert in `/etc/systemd/system/neodesk-server.service`. Die Unit setzt `NEODESK_ENV_FILE` auf die env-Datei der Konsole, standardmäßig `/opt/NeoDeskConsole/.env`, und diese Datei enthält die meisten Einstellungen.
+Der Installer betreibt den Server als systemd-Dienst `neodesk-server`, definiert in `/etc/systemd/system/neodesk-server.service`. Die Unit setzt `NEODESK_ENV_FILE` auf die env-Datei der Konsole, standardmäßig `/opt/NeoDeskConsole/.env`, und diese Datei enthält die meisten Einstellungen. Die Konsole kann sie unter **Server**, **Konfigurationsdateien** ebenfalls bearbeiten; siehe [Konfigurationsdateien](/docs/operations/config-files).
 
 Die Unit setzt außerdem selbst ein paar Variablen, und die gewinnen gegen die env-Datei: `GO_API_PORT=21114`, `MESH_ENABLED=Y` und die bei der Installation gewählte Verbindungsstrategie (`P2P_FIRST`, `ALWAYS_USE_RELAY`, `P2P_FALLBACK_MS` und `SAME_NAT_RELAY`). Ihre Kommandozeile übergibt die Relay-Adresse, die Schlüsseldatei, den API-Port, das Ratenlimit für Registrierungen und, wenn der Installer Zertifikate erzeugt hat, die TLS-Flags. Eine Variable in der env-Datei überschreibt das passende Flag, zum Beispiel überschreibt `RELAY_SERVERS` das Flag `-relay-servers`. Der Installer schreibt die Unit bei jedem Update und jeder Reparatur neu, mit den Argumenten und zusätzlichen Einstellungen, die sie vorher hatte.
 

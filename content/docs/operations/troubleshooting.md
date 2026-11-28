@@ -31,6 +31,8 @@ The Linux installer also keeps a log of each run, `/tmp/neodesk_<date>_<time>.lo
 
 ## Health checks
 
+In the console, [Server status](/docs/operations/server-status) shows whether the ID server and the relay run, and how busy the machine is.
+
 The console answers `/health` and the API answers `/api/health`, both without signing in. Where the console answers depends on the install type, because the Linux and Windows installers turn on HTTPS with a self-signed certificate.
 
 Docker, where the console speaks plain HTTP on 3375:

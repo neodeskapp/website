@@ -1,12 +1,12 @@
 ---
 title: Backup and restore
-description: What to back up for each install type, what the console's Backup page covers, cold backups of the Docker volumes, restoring, and why the key file matters.
+description: What to back up for each install type, what the console's Backups page covers, cold backups of the Docker volumes, restoring, and why the key file matters.
 order: 6
 related: /docs/operations/updating, /docs/operations/postgresql
 icon: backup
 ---
 
-A NeoDesk install keeps its state in a database and in a few files next to it. This page lists them for each install type, explains what the console's **Backup** page saves, and shows how to make and restore a full copy.
+A NeoDesk install keeps its state in a database and in a few files next to it. This page lists them for each install type, explains what the console's **Backups** page saves, and shows how to make and restore a full copy.
 
 ## Why the key file matters
 
@@ -42,13 +42,15 @@ A Linux install, with the installer's default folders:
 
 A Windows install uses `C:\NeoDesk` and `C:\NeoDeskConsole` the same way. On Linux and Windows the env file holds the key of the stored RDP and VNC passwords, `REMOTE_TARGET_VAULT_KEY`. With PostgreSQL, back up the database as described in [PostgreSQL](/docs/operations/postgresql#back-up-the-database), and the folders as well.
 
-## The Backup page in the console
+## The Backups page in the console {#the-backup-page-in-the-console}
 
-**Server**, **Backups** makes backups while the server runs.
+**Server**, **Backups** makes backups while the server runs. The links at the top of the page jump to its parts: **Make a backup**, **Scheduled backups**, **Before updates**, **Restore from a backup** and **What a backup holds now**.
 
-A full backup holds every secret of the server, so only Super admin and Administrator accounts may download, restore or schedule one, or test its destination. Other accounts with **Server configuration**, such as Server admin, see the statistics and the schedule; the server refuses the rest with "Only a super admin can download, restore or send a full backup: it holds every secret of the server".
+![The Backups page with Make a backup, Scheduled backups and Before updates](shot:backups)
 
-**Download backup** saves one `.tar.gz` file with:
+A full backup holds every secret of the server, so only Super admin and Administrator accounts may download, restore or schedule one, or test its folder. Other accounts with **Change server settings**, such as Server admin, see the update backups and what a backup holds; the page tells them that only a super admin can download, schedule or restore full backups, and the server refuses the requests with "Only a super admin can download, restore or send a full backup: it holds every secret of the server".
+
+**Download backup**, under **Make a backup**, saves one `.tar.gz` file on your computer with:
 
 - a dump of every table of the database, on SQLite and on PostgreSQL,
 - on SQLite, a consistent copy of the database file,
@@ -61,7 +63,23 @@ A full backup holds every secret of the server, so only Super admin and Administ
 
 It does not hold the compose files, the systemd unit or `.device_vault_key`, and in Docker not `.remote_target_vault_key`: keep a copy of those files, or the saved sign-in details, the address book's device passwords and the stored RDP and VNC passwords can't be read after a restore onto a new server or volume. The archive contains secrets: the keys, password hashes and two-factor secrets. Store it like a password.
 
-**Scheduled full backup** makes the same archive on a schedule: every hour, 6 hours, 12 hours, 24 hours or week. Each archive is checked after it is written and gets its SHA-256 in a file next to it, and **Archives to keep** (7 unless you change it) removes the oldest. The default destination is the console's data folder, `scheduled-backups` in it. In Docker that is inside the `neodesk-console-data` volume, so it does not protect you against losing the volume. Choose **Custom local or mounted network path** and enter a **Destination path** on another disk or on a network share, then click **Test destination**. The path has to be absolute, and it can't be the root of a disk or the console's own folder.
+**Make a backup now** writes the same archive on the server instead, in the folder of the scheduled backups, and deletes the oldest beyond **Keep scheduled backups**.
+
+**What a backup holds now**, at the end of the page, lists what a backup of this server would hold and what it leaves out, with the reason for each part left out (for example "Docker installs take their settings from the container, there is no environment file to save"), and counts of users, settings, folders, groups, access policies and uploaded images.
+
+### Scheduled backups
+
+Tick **Make backups on a schedule** under **Scheduled backups** and click **Save changes** in the bar at the bottom. The server then makes the same archive on its own:
+
+- **How often**: every hour, every 6, 12 or 24 hours, or every week. Daily and weekly backups can run at a **Time of day** in the server's time zone; with **No set time**, and for the other choices, the next backup counts from the last one.
+- **Keep scheduled backups**: from 1 to 365, 7 unless you change it. After each backup the oldest beyond this number are deleted.
+- **Where to save**: **The NeoDesk data folder** (`scheduled-backups` in the console's data folder) or **A folder on the server**, with its full path in **Folder on the server**. **Test the folder** checks that the server can write there.
+
+Each archive is checked after it is written and gets its SHA-256 in a file next to it. The group shows when the last scheduled backup ran, and why it failed if it did. In Docker the NeoDesk data folder is inside the `neodesk-console-data` volume, so it does not protect you against losing the volume. Choose **A folder on the server** on another disk or on a network share instead. The path has to be absolute, and it can't be the root of a disk or the console's own folder.
+
+### Backups before updates
+
+Each install from the console's [Updates page](/docs/operations/updating#the-updates-page-in-the-console) saves the files it replaces. **Before updates** lists these update backups with **Restore these files** to put them back. **Keep update backups** sets how many it keeps, all unless you change it; a new number applies after the next update. When there are more than that, **Delete older update backups…** at the end of the page deletes the oldest at once. These backups hold only the replaced files, not the data.
 
 ### Back up to a network share
 
@@ -86,7 +104,7 @@ Mount it:
 sudo mount /mnt/neodesk-backups
 ```
 
-In the console, choose **Custom local or mounted network path**, and enter `/mnt/neodesk-backups` as the **Destination path**.
+In the console, choose **A folder on the server** under **Where to save**, and enter `/mnt/neodesk-backups` as the **Folder on the server**.
 
 In Docker the path is inside the container. Mount the share on the host the same way, with `uid=10001,gid=10001` (or your `PUID` and `PGID`) in place of `neodesk`, and give the container the folder in `docker-compose.override.yml` next to `docker-compose.yml`. Docker Compose reads that file together with the compose file, and the install script leaves it alone when it updates `docker-compose.yml`:
 
@@ -103,7 +121,7 @@ Recreate the container in that folder:
 docker compose up -d
 ```
 
-Then enter `/backups` as the **Destination path**.
+Then enter `/backups` as the **Folder on the server**.
 
 On Windows, a UNC path such as `\\<nas-address>\backups` works as well, when the account the service runs as may write there.
 
@@ -131,13 +149,13 @@ sudo tar czf /root/neodesk-backup.tar.gz /opt/neodesk /opt/NeoDeskConsole /etc/s
 sudo systemctl start neodesk-server
 ```
 
-The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backup page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit and `.device_vault_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
+The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backups page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit and `.device_vault_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
 
 ## Restore
 
-### From the Backup page
+### From the Backups page {#from-the-backup-page}
 
-Under **Restore from a backup**, choose a `.tar.gz` made on this page (or an older `.json` settings file), tick what to restore and click **Restore…**:
+**Restore from a backup** takes three steps. Choose a `.tar.gz` made on this page (or an older `.json` settings file) as the **Backup file**, tick what to restore and click **Review and restore…**. The dialog names what will be replaced and says that what is on the server now and not in the backup is lost. **Restore** starts it. The parts:
 
 - **Console data**: users, roles, settings, folders, groups and the rest of the database tables, replaced table by table, and the public client endpoints. It applies at once.
 - **Uploaded images**: the uploaded pictures and the installed fonts. Files with the same name are replaced.
@@ -145,7 +163,7 @@ Under **Restore from a backup**, choose a `.tar.gz` made on this page (or an old
 - **Environment file (.env)**: the console's ports, database connection and secrets.
 - **Server device database**: the SQLite file of the server, on SQLite only. It is checked, written next to the database, and put in place at the next start.
 
-The last three need a restart of the service. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
+The last three need a restart of the service. An older `.json` settings file restores console settings, appearance, device folders, groups and address books; the parts above don't apply to it. Restoring replaces data on this server and cannot be undone, so download a backup of the current state first.
 
 ### A Docker cold backup
 

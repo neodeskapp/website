@@ -80,4 +80,10 @@ Go Server CI und das [lokale Gate](/docs/development/tests-and-checks#the-local-
 
 Ein Server, den du selbst baust, enthält deine Dateien, siehe [Aus dem Quellcode bauen](/docs/development/building). Um Änderungen ohne neuen Build auszuprobieren, starte den Server mit `CONSOLE_LANG_DIR`, gesetzt auf deinen Ordner `lang`: Dann liest er die Sprachdateien von der Festplatte. Er liest sie beim Start, starte ihn also nach einer Änderung neu.
 
-Die Seite **Übersetzungen** der Konsole (`/languages`, für Konten mit der Berechtigung **Servereinstellungen ändern**) zeigt, wie vollständig jede Sprache ist, mit ihrem Status und der Zahl der fehlenden Texte. **Texte anzeigen** listet jeden Text einer Sprache neben dem englischen auf. Die Seite liest nur; Texte werden in den Dateien geändert.
+Die Seite **Übersetzungen** der Konsole zeigt, wie vollständig jede Sprache ist. Öffne **Einstellungen**, dann **Übersetzungen** (`/languages`); sie braucht die Berechtigung **Servereinstellungen ändern**.
+
+![Die Seite Übersetzungen mit jeder Sprache, ihrem übersetzten Anteil, ihrem Status und ihren fehlenden Texten](shot:translations)
+
+Jede Zeile zeigt die Sprache, ihren Eigennamen und die Schreibrichtung, den übersetzten Anteil, den Status und die Zahl der fehlenden Texte. Der Status ist **Referenzsprache** für Englisch und Polnisch, **Unvollständig**, wenn Texte fehlen, **Zu prüfen** für eine vollständige Datei mit gesetztem `needs_review`, **Datei nicht lesbar** für eine kaputte Datei und sonst **Vollständig**. **Texte anzeigen** listet jeden Text einer Sprache neben dem englischen auf, mit einer Suche, dem Filter **Fehlende** und den fehlenden Texten nach dem Teil der Konsole gruppiert, zu dem sie gehören.
+
+Die Seite liest nur. Ein Server, der ohne `CONSOLE_LANG_DIR` oder `CONSOLE_STATIC_DIR` startet, nimmt die eingebauten Sprachdateien. Ändere die Dateien also im Repository und baue neu, oder lass `CONSOLE_LANG_DIR` wie oben auf einen Ordner zeigen. Deine eigene Sprache wechselst du unter **Dein Konto**, **Persönliche Einstellungen**.

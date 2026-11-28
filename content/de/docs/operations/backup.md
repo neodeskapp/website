@@ -4,7 +4,7 @@ description: Was du je Installationsart sicherst, was die Konsole sichert, kalte
 order: 6
 ---
 
-Eine NeoDesk-Installation hält ihren Zustand in einer Datenbank und in einigen Dateien daneben. Diese Seite listet sie für jede Installationsart auf, erklärt, was die Seite **Sicherung** der Konsole speichert, und zeigt, wie du eine vollständige Kopie anlegst und wiederherstellst.
+Eine NeoDesk-Installation hält ihren Zustand in einer Datenbank und in einigen Dateien daneben. Diese Seite listet sie für jede Installationsart auf, erklärt, was die Seite **Sicherungen** der Konsole speichert, und zeigt, wie du eine vollständige Kopie anlegst und wiederherstellst.
 
 ## Warum die Schlüsseldatei zählt {#why-the-key-file-matters}
 
@@ -40,13 +40,15 @@ Eine Linux-Installation mit den Standardordnern des Installers:
 
 Eine Windows-Installation nutzt `C:\NeoDesk` und `C:\NeoDeskConsole` auf dieselbe Weise. Unter Linux und Windows enthält die env-Datei den Schlüssel für die gespeicherten RDP- und VNC-Passwörter, `REMOTE_TARGET_VAULT_KEY`. Mit PostgreSQL sicherst du die Datenbank wie unter [PostgreSQL](/docs/operations/postgresql#back-up-the-database) beschrieben, und die Ordner ebenfalls.
 
-## Die Seite „Sicherung“ in der Konsole {#the-backup-page-in-the-console}
+## Die Seite „Sicherungen“ in der Konsole {#the-backup-page-in-the-console}
 
-**Server**, **Sicherungen** erstellt Backups, während der Server läuft.
+**Server**, **Sicherungen** erstellt Backups, während der Server läuft. Die Links oben auf der Seite springen zu ihren Teilen: **Sicherung erstellen**, **Geplante Sicherungen**, **Vor Updates**, **Aus einer Sicherung wiederherstellen** und **Was eine Sicherung jetzt enthält**.
 
-Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürfen nur Konten mit der Rolle Super-Admin oder Administrator eine herunterladen, wiederherstellen oder planen oder ihr Ziel testen. Andere Konten mit **Servereinstellungen ändern**, etwa Serveradministratoren, sehen die Statistik und den Zeitplan; den Rest lehnt der Server mit „Only a super admin can download, restore or send a full backup: it holds every secret of the server“ ab.
+![Die Seite Sicherungen mit Sicherung erstellen, Geplante Sicherungen und Vor Updates](shot:backups)
 
-**Sicherung herunterladen** speichert eine `.tar.gz`-Datei mit:
+Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürfen nur Konten mit der Rolle Super-Admin oder Administrator eine herunterladen, wiederherstellen oder planen oder ihren Ordner testen. Andere Konten mit **Servereinstellungen ändern**, etwa Serveradministratoren, sehen die Update-Sicherungen und was eine Sicherung enthält; die Seite sagt ihnen, dass nur ein Super-Admin vollständige Sicherungen herunterladen, planen oder wiederherstellen kann, und der Server lehnt die Anfragen mit „Only a super admin can download, restore or send a full backup: it holds every secret of the server“ ab.
+
+**Sicherung herunterladen** unter **Sicherung erstellen** speichert eine `.tar.gz`-Datei auf deinem Computer mit:
 
 - einem Dump jeder Tabelle der Datenbank, unter SQLite wie unter PostgreSQL,
 - unter SQLite einer konsistenten Kopie der Datenbankdatei,
@@ -59,7 +61,23 @@ Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürf
 
 Die Compose-Dateien, die systemd-Unit und `.device_vault_key` sind nicht darin, und unter Docker auch nicht `.remote_target_vault_key`. Bewahre von diesen Dateien eine Kopie auf, sonst lassen sich die Angaben der gespeicherten Anmeldung, die Gerätepasswörter im Adressbuch und die gespeicherten RDP- und VNC-Passwörter nach einer Wiederherstellung auf einem neuen Server oder Volume nicht mehr lesen. Das Archiv enthält Geheimnisse: die Schlüssel, Passwort-Hashes und die Geheimnisse der Zwei-Faktor-Anmeldung. Bewahre es auf wie ein Passwort.
 
-**Geplante vollständige Sicherung** erstellt dasselbe Archiv nach Zeitplan: jede Stunde, alle 6, 12 oder 24 Stunden oder jede Woche. Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in einer Datei daneben, und **Aufzubewahrende Archive** (7, solange du nichts änderst) entfernt die ältesten. Standardziel ist der Datenordner der Konsole, darin `scheduled-backups`. Unter Docker liegt das im Volume `neodesk-console-data` und schützt dich deshalb nicht davor, das Volume zu verlieren. Wähle **Benutzerdefinierter lokaler oder eingebundener Netzwerkpfad**, gib einen **Zielpfad** auf einer anderen Platte oder einer Netzwerkfreigabe ein und klicke auf **Ziel testen**. Der Pfad muss absolut sein und darf weder das Wurzelverzeichnis einer Platte noch der Ordner der Konsole selbst sein.
+**Jetzt sichern** schreibt dasselbe Archiv stattdessen auf dem Server, in den Ordner der geplanten Sicherungen, und löscht die ältesten über **Geplante Sicherungen behalten** hinaus.
+
+**Was eine Sicherung jetzt enthält** am Ende der Seite listet, was eine Sicherung dieses Servers enthielte und was sie weglässt, mit dem Grund für jeden weggelassenen Teil, und zählt Benutzer, Einstellungen, Ordner, Gruppen, Zugriffsrichtlinien und hochgeladene Bilder.
+
+### Geplante Sicherungen {#scheduled-backups}
+
+Hake unter **Geplante Sicherungen** **Sicherungen nach Zeitplan erstellen** an und klicke in der Leiste unten auf **Änderungen speichern**. Der Server erstellt dann dasselbe Archiv selbst:
+
+- **Wie oft**: jede Stunde, alle 6, 12 oder 24 Stunden oder jede Woche. Tägliche und wöchentliche Sicherungen können zu einer **Uhrzeit** in der Zeitzone des Servers laufen; mit **Keine feste Uhrzeit** und bei den anderen Werten zählt die nächste Sicherung ab der letzten.
+- **Geplante Sicherungen behalten**: von 1 bis 365, 7, solange du nichts änderst. Nach jeder Sicherung werden die ältesten über dieser Zahl gelöscht.
+- **Wo speichern**: **Der NeoDesk-Datenordner** (`scheduled-backups` im Datenordner der Konsole) oder **Ein Ordner auf dem Server**, mit seinem vollständigen Pfad unter **Ordner auf dem Server**. **Ordner testen** prüft, ob der Server dort schreiben kann.
+
+Jedes Archiv wird nach dem Schreiben geprüft und bekommt seinen SHA-256-Hash in einer Datei daneben. Die Gruppe zeigt, wann die letzte geplante Sicherung lief und warum sie fehlschlug, falls sie fehlschlug. Unter Docker liegt der NeoDesk-Datenordner im Volume `neodesk-console-data` und schützt dich deshalb nicht davor, das Volume zu verlieren. Wähle dann **Ein Ordner auf dem Server** auf einer anderen Platte oder einer Netzwerkfreigabe. Der Pfad muss absolut sein und darf weder das Wurzelverzeichnis einer Platte noch der Ordner der Konsole selbst sein.
+
+### Sicherungen vor Updates {#backups-before-updates}
+
+Jede Installation über die [Seite Updates](/docs/operations/updating#the-updates-page-in-the-console) der Konsole speichert die Dateien, die sie ersetzt. **Vor Updates** listet diese Update-Sicherungen mit **Diese Dateien wiederherstellen**, um sie zurückzuholen. **Update-Sicherungen behalten** legt fest, wie viele bleiben, alle, solange du nichts änderst; eine neue Anzahl gilt ab dem nächsten Update. Sind es mehr, löscht **Ältere Update-Sicherungen löschen…** am Ende der Seite die ältesten sofort. Diese Sicherungen enthalten nur die ersetzten Dateien, nicht die Daten.
 
 ### Auf eine Netzwerkfreigabe sichern {#back-up-to-a-network-share}
 
@@ -84,7 +102,7 @@ Binde sie ein:
 sudo mount /mnt/neodesk-backups
 ```
 
-Wähle in der Konsole **Benutzerdefinierter lokaler oder eingebundener Netzwerkpfad** und gib `/mnt/neodesk-backups` als **Zielpfad** ein.
+Wähle in der Konsole unter **Wo speichern** **Ein Ordner auf dem Server** und gib `/mnt/neodesk-backups` als **Ordner auf dem Server** ein.
 
 Unter Docker liegt der Pfad im Container. Binde die Freigabe auf dem Host genauso ein, mit `uid=10001,gid=10001` (oder deinen Werten für `PUID` und `PGID`) statt `neodesk`, und gib dem Container den Ordner in `docker-compose.override.yml` neben `docker-compose.yml`. Docker Compose liest diese Datei zusammen mit der Compose-Datei, und das Installationsskript lässt sie in Ruhe, wenn es `docker-compose.yml` aktualisiert:
 
@@ -101,7 +119,7 @@ Erstelle den Container in diesem Ordner neu:
 docker compose up -d
 ```
 
-Gib dann `/backups` als **Zielpfad** ein.
+Gib dann `/backups` als **Ordner auf dem Server** ein.
 
 Unter Windows funktioniert auch ein UNC-Pfad wie `\\<nas-address>\backups`, wenn das Konto, unter dem der Dienst läuft, dort schreiben darf.
 
@@ -129,13 +147,13 @@ sudo tar czf /root/neodesk-backup.tar.gz /opt/neodesk /opt/NeoDeskConsole /etc/s
 sudo systemctl start neodesk-server
 ```
 
-Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherung** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit und `.device_vault_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
+Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit und `.device_vault_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
 
 ## Wiederherstellen {#restore}
 
-### Über die Seite „Sicherung“ {#from-the-backup-page}
+### Über die Seite „Sicherungen“ {#from-the-backup-page}
 
-Wähle unter **Aus einer Sicherung wiederherstellen** eine `.tar.gz`, die auf dieser Seite erstellt wurde (oder eine ältere `.json`-Einstellungsdatei), hake an, was du wiederherstellen willst, und klicke auf **Wiederherstellen…**:
+**Aus einer Sicherung wiederherstellen** hat drei Schritte. Wähle als **Sicherungsdatei** eine `.tar.gz`, die auf dieser Seite erstellt wurde (oder eine ältere `.json`-Einstellungsdatei), hake an, was du wiederherstellen willst, und klicke auf **Prüfen und wiederherstellen…**. Der Dialog nennt, was ersetzt wird, und sagt, dass verloren geht, was jetzt auf dem Server und nicht in der Sicherung ist. **Wiederherstellen** startet es. Die Teile:
 
 - **Konsolendaten**: Benutzer, Rollen, Einstellungen, Ordner, Gruppen und die übrigen Tabellen der Datenbank, Tabelle für Tabelle ersetzt, dazu die öffentlichen Client-Endpunkte. Das gilt sofort.
 - **Hochgeladene Bilder**: die hochgeladenen Bilder und die installierten Schriften. Dateien mit demselben Namen werden ersetzt.
@@ -143,7 +161,7 @@ Wähle unter **Aus einer Sicherung wiederherstellen** eine `.tar.gz`, die auf di
 - **Umgebungsdatei (.env)**: die Ports der Konsole, die Datenbankverbindung und Geheimnisse.
 - **Gerätedatenbank des Servers**: die SQLite-Datei des Servers, nur unter SQLite. Sie wird geprüft, neben die Datenbank geschrieben und beim nächsten Start an ihren Platz gesetzt.
 
-Die letzten drei brauchen einen Neustart des Dienstes. Eine Wiederherstellung ersetzt Daten auf diesem Server und lässt sich nicht rückgängig machen. Lade deshalb vorher ein Backup des aktuellen Stands herunter.
+Die letzten drei brauchen einen Neustart des Dienstes. Eine ältere `.json`-Einstellungsdatei stellt Konsoleneinstellungen, Erscheinungsbild, Geräteordner, Gruppen und Adressbücher wieder her; die Teile oben gelten für sie nicht. Eine Wiederherstellung ersetzt Daten auf diesem Server und lässt sich nicht rückgängig machen. Lade deshalb vorher ein Backup des aktuellen Stands herunter.
 
 ### Ein kaltes Docker-Backup {#a-docker-cold-backup}
 
