@@ -11,6 +11,8 @@ A site is an office, a branch, a warehouse or any other place with its own netwo
 
 The central server stays in charge. It keeps the accounts, devices, policies and the audit log, and it decides for every session which relay carries it. A relay node has no database and no web console: it keeps one connection to the central server and relays the sessions the central server sends it.
 
+![The Sites page with four sites, their networks, relay nodes and devices](shot:sites-list)
+
 ## What a relay node does
 
 When a session needs a relay, the central server looks up the site of both computers:
