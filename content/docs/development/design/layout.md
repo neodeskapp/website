@@ -19,6 +19,8 @@ tokens in `web-ui/src/lib/styles/tokens.css`.
 | `--content-max` | 1600 px | The widest a page's content gets |
 | `--side-w` | 360 px | A side column beside the content |
 
+::: preview frame
+
 ## Spacing
 
 - Space comes from the 4 px scale, `--space-1` to `--space-7`; see
@@ -66,6 +68,8 @@ tokens in `web-ui/src/lib/styles/tokens.css`.
 - **No sideways scrolling.** Wrap long names, and give wide tables their own
   scrolling frame or turn them into stacked rows. Don't let one long ID push
   a dialog wider than the screen.
+
+::: preview widths
 
 ### On a phone
 

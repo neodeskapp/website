@@ -38,6 +38,8 @@ import { INSTALLS, blocksOf, clientPorts, protocolsOf, PORTS_PAGE } from './src/
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
+import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
+import { swatch } from './src/brand-shared.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const at = (...p: string[]) => path.join(root, ...p);
@@ -60,6 +62,7 @@ const url = urls.url;
 const problems: string[] = [];
 // The brand guide's colours reach the contrast its pages promise, and its good examples follow its rules
 problems.push(...brandProblems());
+problems.push(...PREVIEW_GLYPHS.map((n) => `src/design-previews.ts: icon ${n} is not in src/icons`));
 
 /* ---------- small helpers ---------- */
 
@@ -351,6 +354,40 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	page.headings = [];
 	page.links = [];
 
+	// "::: preview <name>" on a line of its own: a live example from src/design-previews.ts
+	md.block.ruler.before('fence', 'preview', (state: StateBlock, start: number, _end: number, silent: boolean) => {
+		const line = state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]);
+		const m = line.match(/^:::\s*preview\s+([\w-]+)\s*$/);
+		if (!m) return false;
+		if (silent) return true;
+		if (!hasPreview(m[1])) problems.push(`${page.rel}:${start + page.bodyLine}: no preview named "${m[1]}" in src/design-previews.ts`);
+		else {
+			const token = state.push('html_block', '', 0);
+			token.content = designPreview(m[1], page.locale);
+			token.map = [start, start + 1];
+		}
+		state.line = start + 1;
+		return true;
+	});
+
+	// {icon:name}: the glyph from src/icons and its name, as in the console's icon table
+	md.inline.ruler.before('text', 'glyph', (state, silent) => {
+		const m = state.src.slice(state.pos).match(/^\{icon:([a-z0-9_]+)\}/);
+		if (!m) return false;
+		if (!silent) {
+			if (!hasIcon(m[1])) problems.push(`${page.rel}: icon ${m[1]} is not in src/icons`);
+			const token = state.push('html_inline', '', 0);
+			token.content = `<span class="dp-glyph">${hasIcon(m[1]) ? glyph(m[1]) : ''}<code>${m[1]}</code></span>`;
+		}
+		state.pos += m[0].length;
+		return true;
+	});
+
+	// A colour in code, such as `#1b62cf`, gets a swatch in front of it
+	const defaultCode = md.renderer.rules.code_inline!;
+	md.renderer.rules.code_inline = (tokens, i, opts, env, self) =>
+		/^#[0-9a-f]{6}$/i.test(tokens[i].content) ? swatch(tokens[i].content.toLowerCase()) : defaultCode(tokens, i, opts, env, self);
+
 	// ::: note / ::: warning blocks
 	md.block.ruler.before('fence', 'note', (state: StateBlock, start: number, end: number, silent: boolean) => {
 		const first = state.src.slice(state.bMarks[start] + state.tShift[start], state.eMarks[start]);
@@ -518,6 +555,8 @@ function agentMarkdown(body: string, linkTo: (href: string) => string, t: String
 			out.push(note ? `> ${line}` : line);
 			continue;
 		}
+		if (/^:::\s*preview\s/.test(line)) continue;
+		line = line.replace(/\{icon:([a-z0-9_]+)\}/g, '`$1`');
 		if (/^#{2,6} /.test(line)) line = line.replace(HEADING_ATTRS_LINE, '$1');
 		const open = line.match(/^:::\s*(note|warning)\s*$/);
 		if (open) {

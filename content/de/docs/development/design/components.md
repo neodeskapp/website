@@ -19,6 +19,8 @@ und sich verhält wie die anderen.
 | `SegmentedFilter` | Filter für die Ansicht: Zustandsfilter über einer Liste, Liste oder Raster, Zeiträume. |
 | `Tabs` | Teile einer Sache, etwa eines Detailbereichs oder einer Einstellungsseite. |
 
+::: preview buttons
+
 ## Formulare {#forms}
 
 | Komponente | Wofür |
@@ -29,6 +31,8 @@ und sich verhält wie die anderen.
 | `FormSection` | Eine benannte Gruppe von Feldern in einem Sheet oder Dialog. |
 | `SaveBar` | Das Ende eines Formulars: seine Statuszeile und die eine Schaltfläche zum Speichern. |
 | `SearchField` | Ein Suchfeld mit Icon vorn; seine Beschriftung ist Pflicht. |
+
+::: preview forms
 
 ## Listen und Daten {#lists-and-data}
 
@@ -43,6 +47,8 @@ und sich verhält wie die anderen.
 | `ValueCopy`, `CodeBlock` | Ein Wert zum Kopieren (ID, Adresse, Schlüssel), in Festbreitenschrift mit Schaltfläche zum Kopieren; und ein Textblock zum Kopieren, etwa ein Skript. |
 | `Empty` | Kein Wert: ein gedämpfter Strich, oder ein Wort wie „Nie“. Nie in Festbreitenschrift. |
 
+::: preview lists
+
 ## Zustände und Personen {#status-and-people}
 
 | Komponente | Wofür |
@@ -52,6 +58,8 @@ und sich verhält wie die anderen.
 | `Tag`, `TagSet` | Ein Wert aus einer Menge, oder Tags, die Leute setzen: ein ruhiges Zeichen, ein Hauch der Textfarbe, 3 px Ecken, nie eine Pille, nie je Wert eingefärbt. |
 | `Avatar` | Ein Profilbild oder Initialen in einem festen Kasten mit 4 px Ecken, nie rund. |
 | `Meter` | Der Anteil an einer Grenze, immer mit der Zahl als Text. |
+
+::: preview status
 
 ## Meldungen und Panels {#messages-and-panels}
 
@@ -64,3 +72,5 @@ und sich verhält wie die anderen.
 | `Disclosure` | Ein Abschnitt, der zugeklappt beginnt. |
 | `DangerZone` | Gefährliche Aktionen gesammelt am Ende einer Seite, jede mit ihrer Folge in einem Satz. |
 | `Steps` | Eine echte Abfolge, nummeriert. |
+
+::: preview messages
