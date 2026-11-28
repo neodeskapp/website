@@ -528,7 +528,7 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	md.renderer.rules.heading_close = (tokens, i, opts, env, self) => {
 		const meta = tokens[i - 2]?.meta;
 		const close = self.renderToken(tokens, i, opts);
-		return meta?.id ? `${close.trimEnd()}<a class="anchor" href="#${esc(meta.id)}" aria-label="${esc(fill(t.linkToSection, { title: meta.text }))}"></a></div>\n` : close;
+		return meta?.id ? `${close.trimEnd()}<a class="anchor" href="#${esc(meta.id)}" aria-label="${esc(fill(t.linkToSection, { title: meta.text }))}" data-copied="${esc(t.linkCopied)}"></a></div>\n` : close;
 	};
 
 	md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';

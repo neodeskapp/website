@@ -51,6 +51,8 @@ export interface Strings {
 	copyMarkdown: string;
 	/** The name of the link next to a heading: "Link to this section: {title}" */
 	linkToSection: string;
+	/** What the link next to a heading says after a click copied the section's address */
+	linkCopied: string;
 	copied: string;
 	/** What a copy button says when the browser didn't let it copy */
 	copyFailed: string;
@@ -153,6 +155,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		copied: 'Copied',
 		copyFailed: "Couldn't copy",
 		linkToSection: 'Link to this section: {title}',
+		linkCopied: 'Link copied',
 		editOnGitHub: 'Edit on GitHub',
 		previous: 'Previous',
 		next: 'Next',
@@ -229,6 +232,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		copied: 'Kopiert',
 		copyFailed: 'Kopieren fehlgeschlagen',
 		linkToSection: 'Link zu diesem Abschnitt: {title}',
+		linkCopied: 'Link kopiert',
 		editOnGitHub: 'Auf GitHub bearbeiten',
 		previous: 'Zurück',
 		next: 'Weiter',
