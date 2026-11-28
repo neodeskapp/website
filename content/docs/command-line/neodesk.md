@@ -188,13 +188,13 @@ neodesk devices get <device-id>
 
 Make an invite that adds a computer, with a link and a code, like
 [Add a computer](/docs/console/add-a-computer) in the console. It needs
-**Approve enrollment** and a token with read and write access:
+**Approve join requests** and a token with read and write access:
 
 ```bash
 neodesk invites create --name "Reception PC"
 ```
 
-Read the last 20 entries of the audit log, which needs **View audit logs**:
+Read the last 20 entries of the audit log, which needs **View the audit log**:
 
 ```bash
 neodesk audit list --limit 20

@@ -1,7 +1,7 @@
 ---
 title: CDAP SDKs and bridges
 description: What the Python and Node.js SDKs and the three reference bridges do, how to start one against a server, and what the console's flow builder does.
-order: 14
+order: 15
 icon: extension
 ---
 
@@ -10,7 +10,7 @@ The repository has two SDKs for writing a CDAP device or bridge, three bridges b
 ## What a device needs
 
 - **The gateway's address**: `ws://<server-address>:21122/cdap`, or `wss://` with TLS on; see [The gateway](/docs/console/cdap#the-gateway).
-- **A credential**: an API key, a console account or a device token, as in [Signing in](/docs/development/cdap-protocol#signing-in). An API key's or account's role needs **Approve enrollment**, which super admins, admins and global admins have by default; see [What each role can do](/docs/people/users-and-roles#what-each-role-can-do). Keys come from the API, see [API keys](/docs/development/api#api-keys).
+- **A credential**: an API key, a console account or a device token, as in [Signing in](/docs/development/cdap-protocol#signing-in). An API key's or account's role needs **Approve join requests**, which super admins, admins and global admins have by default; see [What each role can do](/docs/people/users-and-roles#what-each-role-can-do). Keys come from the API, see [API keys](/docs/development/api#api-keys).
 - **A device ID** of 1 to 64 letters, digits, `-` and `_`. Neither SDK makes one up: without one, the Python SDK raises `ValueError` and the Node.js SDK throws.
 - **A device type** the gateway takes: `scada`, `iot`, `os_agent`, `network`, `camera`, `desktop` or `custom`.
 

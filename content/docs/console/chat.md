@@ -154,7 +154,7 @@ The actions of a message show when you point at it or move the focus to it:
 - Reactions add an emoji under the message. The chat draws its emoji from
   Twemoji, so they look the same on every system.
 - **Edit history** shows the earlier text of an edited or deleted message, for
-  accounts with **View audit logs**.
+  accounts with **View the audit log**.
 
 Edits and deletions are also written to the audit log. Links show as they are
 and open in a new tab; the chat shows no previews of them. Under your newest

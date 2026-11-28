@@ -120,7 +120,7 @@ On top of the permission, no account creates or changes an account, or creates a
 | `GET /api/peers/status/summary` | View devices | Counts of the connected devices: online, degraded, critical, by transport, banned and disabled |
 | `GET /api/peers/online` | View devices | The devices online now |
 | `POST /api/peers/<id>/wol` | Connect to devices | Wake-on-LAN, see below |
-| `POST /api/peers/<id>/exec` | Terminal on MeshCentral agents, or CDAP terminal access | Runs a command, see below |
+| `POST /api/peers/<id>/exec` | Terminal on MeshCentral agents, or Terminal on CDAP devices | Runs a command, see below |
 
 `GET /api/peers` answers a list. With `limit` (or `page_size`, at most 500) and `page` it answers `{"total": ..., "data": [...]}` instead. `include_deleted=true` adds deleted devices. Each device has, among others, `id`, `hostname`, `display_name`, `os`, `version`, `ip`, `tags`, `note`, `user`, `banned`, `soft_deleted`, `last_online`, `live_online` (connected now over any transport), `cdap_connected` and `mesh_connected`. Its `status` is 1 for an active and 0 for a disabled device; `status_text` holds `ONLINE`, `OFFLINE`, `DEGRADED` or `CRITICAL`.
 
@@ -158,7 +158,7 @@ These routes read and control devices connected to the CDAP gateway. The protoco
 | `GET /api/cdap/devices/<id>` | View CDAP devices | One connected device: its manifest, current values, connection time, last heartbeat and counters |
 | `GET /api/cdap/devices/<id>/manifest` | View CDAP devices | The manifest the device registered |
 | `GET /api/cdap/devices/<id>/state` | View CDAP devices | `{"device_id": "...", "widget_state": {...}, "connected": true}` |
-| `POST /api/cdap/devices/<id>/command` | Send CDAP commands | Sends a command, see below |
+| `POST /api/cdap/devices/<id>/command` | Send commands to CDAP devices | Sends a command, see below |
 | `GET /api/cdap/alerts` | View CDAP devices | The alerts firing now, for one device with `device_id` |
 
 A command names a widget of the device's manifest and an action:

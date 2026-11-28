@@ -4,7 +4,7 @@ description: Sensoren, Controller und Agenten über CDAP verbinden lassen, ihre 
 order: 13
 ---
 
-CDAP ist das eigene Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Controller, Kameras, SCADA-Systeme, Netzwerkgeräte und Agenten. Ein Gerät verbindet sich mit dem CDAP-Gateway des Servers und meldet, welche Werte und Steuerelemente es hat, und die Konsole zeigt sie unter **Geräte**, **IoT-Geräte**. Diese Seite behandelt den Betrieb des Gateways und die Arbeit mit diesen Geräten. Wie du ein Gerät oder eine Bridge für CDAP baust, steht in [CDAP-Protokoll](/docs/development/cdap-protocol) und [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) ist das eigene Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Controller, Kameras, SCADA-Systeme, Netzwerkgeräte und Agenten. Ein Gerät verbindet sich mit dem CDAP-Gateway des Servers und meldet, welche Werte und Steuerelemente es hat, und die Konsole zeigt sie unter **Geräte**, **IoT-Geräte**. Diese Seite behandelt den Betrieb des Gateways und die Arbeit mit diesen Geräten. Wie die Teile zusammenarbeiten, steht unter [So funktioniert CDAP](/docs/development/how-cdap-works), und wie du ein Gerät oder eine Bridge für CDAP baust, in [CDAP-Protokoll](/docs/development/cdap-protocol) und [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
 
 ## Das Gateway {#the-gateway}
 
@@ -26,7 +26,7 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 
 ## Die Seite IoT-Geräte {#the-iot-devices-page}
 
-Öffne **Geräte**, dann **IoT-Geräte**; in der Seitenleiste steht der Eintrag unter **4 weitere anzeigen**. Die Seite braucht die Berechtigung **CDAP anzeigen**.
+Öffne **Geräte**, dann **IoT-Geräte**; in der Seitenleiste steht der Eintrag unter **4 weitere anzeigen**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
 
 | Spalte | Zeigt |
 |---|---|
@@ -53,8 +53,8 @@ Was ein Konto dort tun darf, hängt von seinen Berechtigungen ab:
 
 | Berechtigung | Erlaubt |
 |---|---|
-| **CDAP-Befehle ausführen** | Steuerelemente ändern, Schaltflächen drücken, den Videostream und das Verknüpfen von Geräten |
-| **CDAP-Terminal verwenden** | Das Terminal und den Bildschirm |
-| **CDAP-Dateien verwalten** | Den Dateibrowser |
+| **Befehle an CDAP-Geräte senden** | Steuerelemente ändern, Schaltflächen drücken, den Videostream und das Verknüpfen von Geräten |
+| **Terminal auf CDAP-Geräten** | Das Terminal und den Bildschirm |
+| **Dateien auf CDAP-Geräten** | Den Dateibrowser |
 
 Ohne diese Berechtigungen erscheinen die Werte trotzdem, aber die Steuerelemente lassen sich nicht ändern. Die Standardwerte pro Rolle stehen in [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do).

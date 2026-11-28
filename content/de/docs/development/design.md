@@ -1,7 +1,7 @@
 ---
 title: Design
 description: Wie die Oberflächen von NeoDesk aussehen und klingen: Design-Tokens, Komponenten, Icons, Layout und Dialoge, und die Wörter.
-order: 15
+order: 16
 ---
 
 Diese Seiten sind für alle, die an der Web-Konsole oder am Desktop-Client

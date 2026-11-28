@@ -1,11 +1,11 @@
 ---
 title: CDAP protocol
 description: The WebSocket protocol between a device or a bridge and the server's CDAP gateway, message by message, as the server implements it.
-order: 13
+order: 14
 icon: cable
 ---
 
-CDAP is the server's protocol for devices that are not RustDesk clients: sensors, controllers, bridges to other systems and agents. A device opens a WebSocket to the gateway, signs in, sends a manifest with its values and controls, and then keeps the server up to date and answers commands. This page is for people who write such a device or bridge. Running the gateway and using the devices in the console is on [CDAP devices](/docs/console/cdap), and ready-made clients are on [CDAP SDKs and bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) is the server's protocol for devices that are not RustDesk clients: sensors, controllers, bridges to other systems and agents. A device opens a WebSocket to the gateway, signs in, sends a manifest with its values and controls, and then keeps the server up to date and answers commands. This page is for people who write such a device or bridge; the overview is on [How CDAP works](/docs/development/how-cdap-works). Running the gateway and using the devices in the console is on [CDAP devices](/docs/console/cdap), and ready-made clients are on [CDAP SDKs and bridges](/docs/development/cdap-sdks).
 
 The reference is the Go code in [`neodesk-server/cdap`](https://github.com/neodeskapp/neodesk/tree/main/neodesk-server/cdap); its types name every field.
 
@@ -72,7 +72,7 @@ When step 1 fails, the server sends an `error` with code 1001 and the reason, an
 - `user_password`: the device acts with the account's role. For an account with two-factor sign-in the code goes in `totp_code` of the same message; without it the server answers `2fa_required` and closes. After 5 failed password sign-ins within 5 minutes for one account, or from one address, the gateway refuses that account or address until the 5 minutes have passed.
 - `device_token`: the token has to be active and bound to exactly this `device_id`, and the device has to be on the server already and not banned, disabled or deleted. Tokens are bound to IDs of 6 to 16 characters; see [Device tokens](/docs/development/api#device-tokens).
 
-With `api_key` or `user_password` the device enrolls itself, so the role needs the **Approve enrollment** permission, as [How a device signs in](/docs/console/cdap#how-a-device-signs-in) explains.
+With `api_key` or `user_password` the device enrolls itself, so the role needs the **Approve join requests** permission, as [How a device signs in](/docs/console/cdap#how-a-device-signs-in) explains.
 
 The answer:
 
@@ -143,7 +143,7 @@ Each widget needs an `id` (up to 64 characters, unique in the manifest) and a `t
 
 A command names an action, and the widget's `permissions` say which role it needs: `query` needs `read`, `execute` needs `execute`, and `set`, `trigger`, `reset` and any other action need `control`. Each takes `viewer`, `operator` or `admin`. Without a value, `read` is `viewer` and `control` and `execute` are `operator`; for `terminal`, `desktop` and `file_browser` widgets `control` and `execute` are `admin`.
 
-The roles rank viewer, operator, admin. Server admins and global admins rank between operator and admin, and super admins count as admin. A command also needs the **Send CDAP commands** permission.
+The roles rank viewer, operator, admin. Server admins and global admins rank between operator and admin, and super admins count as admin. A command also needs the **Send commands to CDAP devices** permission.
 
 ### Alerts
 

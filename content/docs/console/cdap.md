@@ -5,7 +5,7 @@ order: 13
 icon: settings_input_component
 ---
 
-CDAP is the server's own protocol for devices that are not RustDesk clients: sensors, controllers, cameras, SCADA systems, network devices and agents. A device connects to the server's CDAP gateway, says which values and controls it has, and the console shows them under **Devices**, **IoT devices**. This page is about running the gateway and using those devices. How to build a device or a bridge for CDAP is in [CDAP protocol](/docs/development/cdap-protocol) and [CDAP SDKs and bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) is the server's own protocol for devices that are not RustDesk clients: sensors, controllers, cameras, SCADA systems, network devices and agents. A device connects to the server's CDAP gateway, says which values and controls it has, and the console shows them under **Devices**, **IoT devices**. This page is about running the gateway and using those devices. How the parts work together is on [How CDAP works](/docs/development/how-cdap-works), and how to build a device or a bridge for CDAP is in [CDAP protocol](/docs/development/cdap-protocol) and [CDAP SDKs and bridges](/docs/development/cdap-sdks).
 
 ## The gateway
 
@@ -54,8 +54,8 @@ What each account may do there depends on its permissions:
 
 | Permission | Allows |
 |---|---|
-| **Send CDAP commands** | Changing controls, pressing buttons, the video stream, and linking devices |
-| **CDAP terminal access** | The terminal and the screen |
-| **CDAP file access** | The file browser |
+| **Send commands to CDAP devices** | Changing controls, pressing buttons, the video stream, and linking devices |
+| **Terminal on CDAP devices** | The terminal and the screen |
+| **Files on CDAP devices** | The file browser |
 
 Without them the values still show, but the controls can't be changed. The defaults per role are in [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).

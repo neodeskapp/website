@@ -82,34 +82,34 @@ device.ban“.
 | Organisationen löschen | `org.delete` |
 | Organisationsbenutzer verwalten | `org.manage_users` |
 | Organisationsgeräte verwalten | `org.manage_devices` |
-| Registrierungen verwalten | `enrollment.manage` |
-| Registrierungen genehmigen | `enrollment.approve` |
-| Support-Chat | `chat.support` |
-| Team-Chat | `chat.team` |
+| Beitritt verwalten | `enrollment.manage` |
+| Beitrittsanfragen genehmigen | `enrollment.approve` |
+| Support-Chat beantworten | `chat.support` |
+| Team-Chat nutzen | `chat.team` |
 | Unterhaltungen zuweisen | `chat.assign` |
 | Textbausteine verwalten | `chat.canned_manage` |
-| Audit anzeigen | `audit.view` |
+| Audit-Protokoll ansehen | `audit.view` |
 | Metriken anzeigen | `metrics.view` |
 | Sperrliste bearbeiten | `blocklist.edit` |
-| Server konfigurieren | `server.config` |
-| API-Schlüssel verwalten | `server.keys` |
+| Servereinstellungen ändern | `server.config` |
+| API-Schlüssel des Servers verwalten | `server.keys` |
 | Kapazitätstests ausführen | `server.attestation` |
-| Erscheinungsbild bearbeiten | `branding.edit` |
+| Darstellung und Branding ändern | `branding.edit` |
 | Abrechnung ansehen | `billing.view` |
 | Abrechnungspakete und Verträge verwalten | `billing.manage` |
 | Arbeitsberichte schreiben | `billing.reports` |
 | Abrechnungsdaten exportieren | `billing.export` |
-| CDAP anzeigen | `cdap.view` |
-| CDAP-Befehle ausführen | `cdap.command` |
-| CDAP-Terminal verwenden | `cdap.terminal` |
-| CDAP-Dateien verwalten | `cdap.files` |
+| CDAP-Geräte ansehen | `cdap.view` |
+| Befehle an CDAP-Geräte senden | `cdap.command` |
+| Terminal auf CDAP-Geräten | `cdap.terminal` |
+| Dateien auf CDAP-Geräten | `cdap.files` |
 | Terminal auf MeshCentral-Agenten | `mesh.terminal` |
 | Dateien auf MeshCentral-Agenten | `mesh.files` |
-| Ein-/Ausschalten von MeshCentral-Agenten | `mesh.power` |
+| Ein- und Ausschalten auf MeshCentral-Agenten | `mesh.power` |
 | Terminal auf NeoDesk-Agenten | `agent.terminal` |
 | Dateien auf NeoDesk-Agenten | `agent.files` |
 
-**Server konfigurieren** reicht an die Dateien und Geheimnisse des Servers,
+**Servereinstellungen ändern** reicht an die Dateien und Geheimnisse des Servers,
 deshalb bekommt ein Token diese Berechtigung nur zusammen mit allen anderen
 Berechtigungen deines Kontos. Allein lehnt das Formular sie ab, mit der
 Meldung des Servers „A token gets server.config only together with all of your
@@ -137,7 +137,7 @@ Ein Token handelt als das Konto, das es erstellt hat, mit weniger Rechten:
   Konten, Rollen, Benutzergruppen, Bereichszugriff, Mitgliedern von
   Organisationen und Mandanten sowie an den Anmeldeeinstellungen (LDAP, OIDC,
   Zwei-Faktor-Anmeldung, Registrierung). Ein Token, das nicht voll ist,
-  verliert außerdem **Server konfigurieren**.
+  verliert außerdem **Servereinstellungen ändern**.
 - Die Geheimnisse des Servers brauchen ein volles Token mit Lese- und
   Schreibzugriff, sogar zum Lesen: die vollständige Sicherung und die
   Wiederherstellung, die Dateien des Servers, die Dateien der erweiterten

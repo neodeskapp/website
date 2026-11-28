@@ -80,4 +80,4 @@ Go Server CI und das [lokale Gate](/docs/development/tests-and-checks#the-local-
 
 Ein Server, den du selbst baust, enthält deine Dateien, siehe [Aus dem Quellcode bauen](/docs/development/building). Um Änderungen ohne neuen Build auszuprobieren, starte den Server mit `CONSOLE_LANG_DIR`, gesetzt auf deinen Ordner `lang`: Dann liest er die Sprachdateien von der Festplatte. Er liest sie beim Start, starte ihn also nach einer Änderung neu.
 
-Die Seite **Übersetzungen** der Konsole (`/languages`, für Konten mit der Berechtigung **Server konfigurieren**) zeigt, wie vollständig jede Sprache ist, mit ihrem Status und der Zahl der fehlenden Texte. **Texte anzeigen** listet jeden Text einer Sprache neben dem englischen auf. Die Seite liest nur; Texte werden in den Dateien geändert.
+Die Seite **Übersetzungen** der Konsole (`/languages`, für Konten mit der Berechtigung **Servereinstellungen ändern**) zeigt, wie vollständig jede Sprache ist, mit ihrem Status und der Zahl der fehlenden Texte. **Texte anzeigen** listet jeden Text einer Sprache neben dem englischen auf. Die Seite liest nur; Texte werden in den Dateien geändert.
