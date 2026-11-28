@@ -65,17 +65,19 @@
     });
   });
 
-  /* ---- The "#" next to a heading: it still goes to the section, and copies its address ---- */
+  /* ---- The copy icon next to a heading: a click copies the section's address and stays put.
+     It is a link to the section underneath, so a new tab or a page without this script still
+     gets there, and a copy the browser refuses goes there instead. ---- */
   doc.addEventListener('click', function (e) {
     var link = e.target.closest && e.target.closest('.prose a.anchor');
     if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
     copyText(link.href, function () {
-      var text = link.getAttribute('data-copied') || 'Link copied';
       link.classList.add('is-copied');
-      sayCopy(text);
+      sayCopy(link.getAttribute('data-copied') || 'Link copied');
       clearTimeout(link._t);
       link._t = setTimeout(function () { link.classList.remove('is-copied'); }, 1600);
-    });
+    }, function () { location.href = link.href; });
   });
 
   /* ---- "Copy as Markdown": a plain link to the page's .md; a click copies it instead ---- */

@@ -18,6 +18,7 @@ import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './s
 import { DOWNLOAD, downloadMain, clientSoftware, repoCommands } from './src/download.ts';
 import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
+import { iconSvg } from './src/icons.ts';
 import { pickRelease, parseSums, toClientRelease } from './src/client-release.ts';
 import type { ClientOffer, GitHubRelease } from './src/client-release.ts';
 import { zipFolder } from './src/zip.ts';
@@ -518,8 +519,8 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	});
 
 	// The old ids of a renamed heading, as empty targets right before it. A heading with
-	// an id sits in a row with a link to it after it; the heading itself is no link, so its
-	// name stays its text.
+	// an id sits in a row with a link to it after it, shown as a copy icon: a click copies the
+	// section's address (src/docs.js). The heading itself is no link, so its name stays its text.
 	md.renderer.rules.heading_open = (tokens, i, opts, env, self) => {
 		const meta = tokens[i].meta;
 		const aliases = (meta?.aliases ?? []).map((a: string) => `<span id="${esc(a)}" class="anchor-alias"></span>`).join('');
@@ -528,7 +529,7 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	md.renderer.rules.heading_close = (tokens, i, opts, env, self) => {
 		const meta = tokens[i - 2]?.meta;
 		const close = self.renderToken(tokens, i, opts);
-		return meta?.id ? `${close.trimEnd()}<a class="anchor" href="#${esc(meta.id)}" aria-label="${esc(fill(t.linkToSection, { title: meta.text }))}" data-copied="${esc(t.linkCopied)}"></a></div>\n` : close;
+		return meta?.id ? `${close.trimEnd()}<a class="anchor" href="#${esc(meta.id)}" aria-label="${esc(fill(t.linkToSection, { title: meta.text }))}" data-copied="${esc(t.linkCopied)}">${iconSvg('content_copy').replace('<svg ', '<svg class="anchor-copy" ')}${iconSvg('check').replace('<svg ', '<svg class="anchor-done" ')}</a></div>\n` : close;
 	};
 
 	md.renderer.rules.table_open = () => '<div class="table-wrap"><table>\n';

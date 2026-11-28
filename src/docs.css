@@ -204,12 +204,12 @@
 .prose .heading-2 { margin: 52px 0 16px; padding-top: 28px; border-top: 1px solid var(--rule); }
 .prose .heading-3 { margin: 36px 0 12px; }
 .prose .heading-4 { margin: 28px 0 10px; }
-.prose .anchor { flex: none; color: var(--muted); text-decoration: none; opacity: 0; }
-.prose .anchor::after { content: "#"; }
-.prose .heading:hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
-/* After a click copied the section's address, the link says so for a moment */
-.prose .anchor.is-copied { opacity: 1; font-size: 14px; font-weight: 500; }
-.prose .anchor.is-copied::after { content: attr(data-copied); }
+.prose .anchor { flex: none; align-self: center; display: inline-flex; padding: 2px; border-radius: 4px; color: var(--muted); text-decoration: none; opacity: 0; }
+.prose .anchor:hover { color: var(--text); }
+.prose .anchor svg { display: block; width: 18px; height: 18px; }
+.prose .anchor .anchor-done, .prose .anchor.is-copied .anchor-copy { display: none; }
+.prose .anchor.is-copied .anchor-done { display: block; }
+.prose .heading:hover .anchor, .prose .anchor:focus-visible, .prose .anchor.is-copied { opacity: 1; }
 .prose strong { font-weight: 600; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
 .prose blockquote { margin: 0 0 18px; padding-left: 18px; border-left: 3px solid var(--rule); color: var(--muted); }
