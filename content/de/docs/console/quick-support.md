@@ -79,6 +79,9 @@ Bildschirm auf **Beenden** oder schließt die App. Die App stammt aus denselben
 signierten Client-Releases wie bei
 [Computer hinzufügen](/docs/console/add-a-computer#what-the-person-sees).
 
+Wenn die Sitzung endet, kann die App der Person deine Fragen zur Rückmeldung
+stellen. Siehe [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback).
+
 Nach der Sitzung kann die App unter Windows anbieten, als Empfänger-App auf
 dem Computer zu bleiben, die dann deinem Server beitritt. Siehe
 [Das Angebot nach der Schnellhilfe](/docs/console/receiver-app#the-offer-after-quick-support).

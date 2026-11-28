@@ -889,6 +889,11 @@
 		"what-the-person-sees",
 		"what-a-session-gives-you"
 	],
+	"console/quick-support/feedback": [
+		"set-up-the-form",
+		"what-the-person-sees",
+		"read-the-answers"
+	],
 	"console/receiver-app": [
 		"deploy-it",
 		"the-token",
