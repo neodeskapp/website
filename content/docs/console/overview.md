@@ -88,7 +88,7 @@ Accounts that may not see devices don't get this section.
 
 ## Trends
 
-Two charts cover the last 14 days. They are the same charts as at the bottom of **Reports** under **Activity**.
+Two charts cover the last 14 days. They are the same charts as at the bottom of [Reports](/docs/console/reports#trends) under **Activity**.
 
 - **Remote sessions per day**: the remote sessions the server recorded per day. The sentence above the chart gives the total, the busiest day and the average length of a session.
 - **Help requests opened and resolved**: how many help requests were opened and how many were resolved each day, and how many are still open. A help request counts as resolved on the day it was last changed.

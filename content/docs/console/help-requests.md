@@ -115,7 +115,7 @@ address gets one mail per request. The mail names the device, its ID, its
 folder and the message, and has a button that opens **Help requests**. Its
 footer has a link that turns these mails off for that address.
 
-You set these mails under **Activity**, [Billing](/docs/console/activity#billing), in the closed section
+You set these mails under **Activity**, [Billing](/docs/console/billing#billing-settings), in the closed section
 **Billing settings**, group **Email notifications**:
 
 | Setting | Default | What it does |
@@ -127,7 +127,7 @@ You set these mails under **Activity**, [Billing](/docs/console/activity#billing
 
 Seeing the section needs **View billing**, changing it **Manage billing
 packages and contracts**. No mail goes out until a mail server is set up
-under **Settings**, **Email**.
+under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
 
 ## Who can use it
 

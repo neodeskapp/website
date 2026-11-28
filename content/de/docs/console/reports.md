@@ -1,0 +1,82 @@
+---
+title: Berichte
+description: Zusammenfassungen zu Geräten, App-Nutzung, Sicherheit, Tickets, Netzwerk, Inventar und Alarmen erstellen, herunterladen und als Kopie aufbewahren.
+order: 8.2
+---
+
+**Berichte** macht aus dem, was die Konsole aufgezeichnet hat, Zusammenfassungen:
+wie viele Geräte es gibt, welche Apps genutzt werden, gesperrte Geräte und
+Einträge im Audit-Protokoll, Tickets, überwachte Hosts, Inventar und Alarme.
+Erstelle einen Bericht für einen Zeitraum, lies ihn auf der Seite, lade ihn
+herunter oder speichere eine Kopie, um ihn später wieder zu lesen.
+
+Öffne **Aktivität**, dann **Berichte**.
+
+![Die Seite Berichte mit den sieben Berichten unter Bericht erstellen und vier gespeicherten Berichten in der Seitenspalte](shot:reports)
+
+Die Arbeitsberichte, die Operatoren nach abgerechneten Sitzungen schreiben,
+stehen nicht hier, sondern auf der Seite [Abrechnung](/docs/console/billing#reports).
+
+## Wer sie nutzen darf {#who-can-use-it}
+
+Die Seite braucht **Audit-Protokoll ansehen**, das jede Rolle der Konsole
+standardmäßig hat. Einen Bericht erstellen und ihn als CSV herunterladen zählen
+für den [Konsolenzugriff](/docs/people/permissions#console-access) als
+Änderungen: Ein Konto, dessen Zugriff auf Berichte **Lesen** ist, sieht die
+Seite und die gespeicherten Berichte, kann aber keinen Bericht erstellen. Kopien
+speichern und löschen dürfen nur Konten mit den Rollen Super-Admin,
+Administrator und Globaler Administrator.
+
+## Einen Bericht erstellen {#generate-a-report}
+
+Wähle unter **Bericht erstellen** den **Zeitraum** mit **Von** und **Bis**, oder
+lass beide leer für den gesamten Zeitraum. Der Zeitraum gilt für App-Nutzung,
+Sicherheitsereignisse, Tickets, Netzwerkprüfungen und Alarme. Die Berichte zu
+Geräten und Inventar zeigen immer den aktuellen Stand. Klicke dann neben dem
+Bericht, den du brauchst, auf **Erstellen**:
+
+| Bericht | Inhalt |
+|---|---|
+| **Geräte** | Wie viele Geräte es gibt, wie viele online, offline oder gesperrt sind, und wie viele auf jeder Plattform laufen |
+| **App-Nutzung** | Geräte mit Aktivität, Tagesberichte, aktive Zeit und Leerlaufzeit und die meistgenutzten Apps mit ihrer Zeit und ihren App-Sitzungen, von Geräten mit Aktivitätserfassung |
+| **Sicherheit** | Ereignisse aus dem Schutz vor Datenabfluss (blockiert und nur protokolliert), die gesperrten Geräte mit ihrem Grund und die letzten Einträge im Audit-Protokoll |
+| **Tickets** | Tickets nach Status sowie nach Kategorie und Priorität |
+| **Netzwerkprüfungen** | Welche [überwachten Hosts](/docs/console/network-monitoring) erreichbar, nicht erreichbar oder noch nicht geprüft sind, mit Prüfung, Antwortzeit und letzter Prüfung |
+| **Inventar** | Geräte mit [Inventar](/docs/console/inventory), ihre Betriebssysteme und der durchschnittliche Arbeitsspeicher |
+| **Alarme** | Die [Alarmregeln](/docs/console/alerts-and-automation), wie viele davon aktiv sind, und die Alarme, die jede Regel ausgelöst hat |
+
+Der Bericht erscheint unter der Liste, mit einer Zeile, wann er erstellt wurde
+und für welchen Zeitraum. Er wird erst aufbewahrt, wenn du ihn speicherst.
+
+![Ein erstellter Bericht zu Geräten: 31 Geräte, wie viele online, offline und gesperrt sind, und eine Tabelle der Plattformen](shot:reports-devices)
+
+**Rohdaten (JSON)** unter dem Bericht zeigt die Daten so, wie der Server sie
+geschickt hat.
+
+## Herunterladen und speichern {#download-and-save}
+
+- **Herunterladen** bietet den Bericht **Als JSON** an, mit allen Teilen, oder
+  **Als CSV (Haupttabelle)**, die Haupttabelle des Berichts für eine
+  Tabellenkalkulation. Eine gespeicherte Kopie lässt sich nur als JSON
+  herunterladen.
+- **Bericht speichern** fragt nach einem **Namen** und legt eine Kopie ab. Die
+  Kopie bleibt, wie der Bericht war; spätere Änderungen fließen nicht in sie ein.
+
+**Gespeicherte Berichte** in der Seitenspalte listet die Kopien mit ihrer Art
+und der Angabe, wer sie wann gespeichert hat. **Öffnen** zeigt eine Kopie
+wieder an. **Bericht löschen** im Menü einer Kopie löscht sie endgültig.
+
+## Verlauf {#trends}
+
+Unter den Berichten zeigt **Verlauf** zwei Diagramme der letzten 14 Tage:
+Fernsitzungen pro Tag, mit dem Tag mit den meisten Sitzungen und der
+durchschnittlichen Dauer, und eingegangene und erledigte Hilfeanfragen.
+**Zahlen anzeigen** unter jedem Diagramm listet die Werte als Tabelle. Es sind
+dieselben Diagramme wie im Widget **Verlauf** auf
+[der Übersicht](/docs/console/overview#trends).
+
+## Über die Kommandozeile {#from-the-command-line}
+
+`neodesk reports` erstellt dieselben Berichte, schreibt die Haupttabelle als CSV
+und verwaltet gespeicherte Kopien. Siehe
+[neodesk reports](/docs/command-line/reference/reports).

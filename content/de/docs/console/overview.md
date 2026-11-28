@@ -87,7 +87,7 @@ Konten, die keine Geräte sehen dürfen, bekommen diesen Abschnitt nicht.
 
 ## Verlauf {#trends}
 
-Zwei Diagramme zeigen die letzten 14 Tage. Es sind dieselben Diagramme wie unten auf der Seite **Berichte** unter **Aktivität**.
+Zwei Diagramme zeigen die letzten 14 Tage. Es sind dieselben Diagramme wie unten auf der Seite [Berichte](/docs/console/reports#trends) unter **Aktivität**.
 
 - **Fernsitzungen pro Tag**: die Remote-Sitzungen, die der Server pro Tag aufgezeichnet hat. Der Satz über dem Diagramm nennt die Summe, den Tag mit den meisten Sitzungen und die durchschnittliche Dauer einer Sitzung.
 - **Eingegangene und erledigte Hilfeanfragen**: wie viele Hilfeanfragen an jedem Tag eingegangen sind und wie viele erledigt wurden, und wie viele noch offen sind. Eine Hilfeanfrage zählt an dem Tag als erledigt, an dem sie zuletzt geändert wurde.

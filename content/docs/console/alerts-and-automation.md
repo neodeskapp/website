@@ -63,7 +63,8 @@ console has no field for them, so a rule made there sends no mail. A rule made
 with `neodesk automation rule-create` takes the addresses in `notify_emails`,
 separated by commas; see the
 [command reference](/docs/command-line/reference/automation). The mail goes
-out through the mail server under **Settings**, **Email**, in the language
+out through the mail server under **Settings**, **Email** (see
+[Email settings](/docs/console/settings/email)), in the language
 and time zone of each recipient's account.
 
 ## Alert history

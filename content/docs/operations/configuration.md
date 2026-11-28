@@ -176,7 +176,7 @@ These limits count the client's address. Behind a reverse proxy, set `TRUST_PROX
 
 ## Mail
 
-The console uses these only while no mail server is saved under **Settings**, **Email**. It reads them at every send.
+The console uses these only while no mail server is saved under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)). It reads them at every send.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -188,3 +188,19 @@ The console uses these only while no mail server is saved under **Settings**, **
 | `SMTP_ALERT_EMAIL` | | Where alerts go. |
 | `SMTP_TLS_VERIFY` | `true` | `false` skips the check of the mail server's certificate. |
 | `SMTP_REQUIRE_TLS` | `true` | `false` allows the login without TLS, for a mail server on a trusted network. |
+
+## Billing and time
+
+What [Billing](/docs/console/billing) counts, and the server clock it relies
+on. The clock settings and the time zone can also be set under **Settings**,
+**Time**; see [Time settings](/docs/console/settings/time).
+
+| Variable | Default | What it does |
+|---|---|---|
+| `BILLING_REQUIRE_WORK_REPORT` | off | On: an ended billed session waits for a work report. Off: it is closed when it ends. |
+| `BILLING_ROUNDING_MINUTES` | `1` | The step sessions are rounded up to, for packages without a step of their own. |
+| `BILLING_TIMEZONE` | the server's time zone, else UTC | The time zone a billing month starts and ends in, such as `Europe/Berlin`. |
+| `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | The time servers the server checks its clock against, comma-separated. |
+| `BILLING_REQUIRE_SYNCED_CLOCK` | on | Refuse sessions to devices with a support package while the clock is not synchronized. |
+| `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | How far the clock may be off, in milliseconds, before it counts as not synchronized. |
+| `BILLING_TRUST_OS_NTP` | on on Linux, off elsewhere | Take the operating system's sync status when the time servers can't be reached. |
