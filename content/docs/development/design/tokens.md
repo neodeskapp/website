@@ -44,6 +44,8 @@ The logo has fixed colours, `--logo-square`, `--logo-circle` and
 `--avatar-6`, kept apart from the state colours so an avatar never reads as a
 state.
 
+::: preview colours-more
+
 ## Type
 
 | Token | Size |
@@ -60,6 +62,8 @@ sets. Line height is `--leading`, 1.45. The font is IBM Plex Sans (`--font`);
 IBM Plex Mono (`--mono`) is only for values people copy: IDs, keys,
 addresses.
 
+::: preview type
+
 ## Space
 
 Space comes in 4 px steps:
@@ -74,12 +78,16 @@ Space comes in 4 px steps:
 | `--space-6` | 32 px |
 | `--space-7` | 48 px |
 
+::: preview space
+
 ## Shape, shadow and motion
 
 - `--radius` is 4 px, `--radius-sm` 3 px.
 - Only floating things cast a shadow: `--shadow-float`.
 - Motion is for state changes only: `--motion`, 120 ms, and 0 ms when the
   reader asks for reduced motion.
+
+::: preview shape
 
 ## Controls and rows
 
@@ -97,6 +105,8 @@ Space comes in 4 px steps:
 
 On touch screens (`pointer: coarse`) controls and small controls grow to
 44 px, checkboxes to 20 px and rows to 48 px.
+
+::: preview controls
 
 ## Layers
 

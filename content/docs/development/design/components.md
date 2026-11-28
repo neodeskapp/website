@@ -20,6 +20,8 @@ the others.
 | `SegmentedFilter` | View filters: status filters above a list, list or grid, date presets. |
 | `Tabs` | Parts of one thing, such as a detail panel or a settings page. |
 
+::: preview buttons
+
 ## Forms
 
 | Component | Use it for |
@@ -30,6 +32,8 @@ the others.
 | `FormSection` | A named group of fields in a sheet or dialog. |
 | `SaveBar` | The end of a form: its status line and the one save button. |
 | `SearchField` | A search field with a leading icon; its label is required. |
+
+::: preview forms
 
 ## Lists and data
 
@@ -44,6 +48,8 @@ the others.
 | `ValueCopy`, `CodeBlock` | A value people copy (ID, address, key), in mono with a copy button; and a block of text to copy, such as a script. |
 | `Empty` | No value: one muted dash, or a word such as "Never". Never in mono. |
 
+::: preview lists
+
 ## Status and people
 
 | Component | Use it for |
@@ -53,6 +59,8 @@ the others.
 | `Tag`, `TagSet` | A value from a set, or tags people set: a quiet token, a faint tint of the text colour, 3 px corners, never a pill, never coloured per value. |
 | `Avatar` | A profile picture or initials in a fixed box with 4 px corners, never round. |
 | `Meter` | The share of a limit, always with the number as text. |
+
+::: preview status
 
 ## Messages and panels
 
@@ -65,3 +73,5 @@ the others.
 | `Disclosure` | A section that starts closed. |
 | `DangerZone` | Dangerous actions together at the end of a page, each with its consequence in one sentence. |
 | `Steps` | A real sequence, numbered. |
+
+::: preview messages

@@ -44,6 +44,8 @@ Betriebssysteme `--os-windows` und seine Nachbarn, und Initialen von Avataren
 `--avatar-1` bis `--avatar-6`, getrennt von den Zustandsfarben, damit ein
 Avatar nie wie ein Zustand aussieht.
 
+::: preview colours-more
+
 ## Schrift {#type}
 
 | Token | Größe |
@@ -60,6 +62,8 @@ setzt. Die Zeilenhöhe ist `--leading`, 1,45. Die Schrift ist IBM Plex Sans
 (`--font`); IBM Plex Mono (`--mono`) gibt es nur für Werte, die man kopiert:
 IDs, Schlüssel, Adressen.
 
+::: preview type
+
 ## Abstände {#space}
 
 Abstände gibt es in Stufen von 4 px:
@@ -74,12 +78,16 @@ Abstände gibt es in Stufen von 4 px:
 | `--space-6` | 32 px |
 | `--space-7` | 48 px |
 
+::: preview space
+
 ## Form, Schatten und Bewegung {#shape-shadow-and-motion}
 
 - `--radius` ist 4 px, `--radius-sm` 3 px.
 - Nur was schwebt, wirft einen Schatten: `--shadow-float`.
 - Bewegung gibt es nur bei Zustandswechseln: `--motion`, 120 ms, und 0 ms,
   wenn jemand weniger Bewegung eingestellt hat.
+
+::: preview shape
 
 ## Bedienelemente und Zeilen {#controls-and-rows}
 
@@ -97,6 +105,8 @@ Abstände gibt es in Stufen von 4 px:
 
 Auf Touchscreens (`pointer: coarse`) wachsen Bedienelemente und kleine
 Bedienelemente auf 44 px, Kontrollkästchen auf 20 px und Zeilen auf 48 px.
+
+::: preview controls
 
 ## Ebenen {#layers}
 

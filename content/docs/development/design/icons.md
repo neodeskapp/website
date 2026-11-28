@@ -19,24 +19,24 @@ an action looks the same on every page. Some of them:
 
 | Meaning | Glyph |
 |---|---|
-| connect | `desktop_windows` |
-| connect_app | `open_in_new` |
-| details | `info` |
-| edit | `edit` |
-| delete | `delete` |
-| copy | `content_copy` |
-| download | `download` |
-| add | `add` |
-| approve | `check` |
-| reject | `close` |
-| password | `key` |
-| user | `person` |
-| terminal | `terminal` |
-| files | `folder_open` |
-| settings | `settings` |
-| search | `search` |
-| enrollment_request | `how_to_reg` |
-| help_request | `support_agent` |
+| connect | {icon:desktop_windows} |
+| connect_app | {icon:open_in_new} |
+| details | {icon:info} |
+| edit | {icon:edit} |
+| delete | {icon:delete} |
+| copy | {icon:content_copy} |
+| download | {icon:download} |
+| add | {icon:add} |
+| approve | {icon:check} |
+| reject | {icon:close} |
+| password | {icon:key} |
+| user | {icon:person} |
+| terminal | {icon:terminal} |
+| files | {icon:folder_open} |
+| settings | {icon:settings} |
+| search | {icon:search} |
+| enrollment_request | {icon:how_to_reg} |
+| help_request | {icon:support_agent} |
 
 Add a meaning to `ICONS` before you use a new icon, and reuse the meanings
 that are there.

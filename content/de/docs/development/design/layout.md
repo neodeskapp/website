@@ -18,6 +18,8 @@ Die Größen sind Tokens in `web-ui/src/lib/styles/tokens.css`.
 | `--content-max` | 1600 px | Die größte Breite des Inhalts einer Seite |
 | `--side-w` | 360 px | Eine Seitenspalte neben dem Inhalt |
 
+::: preview frame
+
 ## Abstände {#spacing}
 
 - Abstände kommen aus der 4-px-Stufung, `--space-1` bis `--space-7`; siehe
@@ -71,6 +73,8 @@ Die Größen sind Tokens in `web-ui/src/lib/styles/tokens.css`.
 - **Kein Scrollen zur Seite.** Brich lange Namen um, und gib breiten Tabellen
   einen eigenen Scrollrahmen oder mach gestapelte Zeilen daraus. Lass keine
   lange ID einen Dialog breiter als den Bildschirm machen.
+
+::: preview widths
 
 ### Auf dem Handy {#on-a-phone}
 
