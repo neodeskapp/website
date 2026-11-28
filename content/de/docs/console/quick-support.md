@@ -14,7 +14,8 @@ Du brauchst die Berechtigung **Mit Geräten verbinden**.
 
 ## Einen Sitzungslink erstellen {#make-a-session-link}
 
-Klicke in der oberen Leiste oder auf der Seite **Hilfeanfragen** auf
+Klicke in der oberen Leiste oder auf der Seite
+[Hilfeanfragen](/docs/console/help-requests) auf
 **Schnellhilfe**.
 
 ![Die obere Leiste mit markierter Schaltfläche Schnellhilfe](shot:quick-support-start)
@@ -49,7 +50,8 @@ Der Dialog zeigt den aktuellen Stand:
 **Link zurückziehen**, neben der Zeile, die sagt, dass der Link wartet,
 beendet einen unbenutzten Link. **Sitzung beenden**
 beendet eine laufende Sitzung. Du kannst den Dialog jederzeit schließen: Die
-Sitzung bleibt offen, und **Deine Schnellhilfe-Sitzungen** auf der Seite
+Sitzung bleibt offen, und
+[Deine Schnellhilfe-Sitzungen](/docs/console/help-requests#your-quick-support-sessions) auf der Seite
 **Hilfeanfragen** listet sie mit **Öffnen** auf, damit du zu ihr zurückkommst.
 
 ## Was eine Sitzung dir gibt {#what-a-session-gives-you}

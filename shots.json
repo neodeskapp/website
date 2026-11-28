@@ -1,5 +1,5 @@
 {
-	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side).",
+	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side). A shot may set its own viewport, for a page that needs more width than the default.",
 	"base": "http://127.0.0.1:25080",
 	"viewport": {
 		"width": 1280,
@@ -372,6 +372,137 @@
 			"steps": [
 				{
 					"waitFor": "text=Anna Weber"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "help-requests",
+			"path": "/help-requests",
+			"viewport": {
+				"width": 1440,
+				"height": 800
+			},
+			"steps": [
+				{
+					"waitFor": "text=Printer does not show up"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "help-requests-connect",
+			"path": "/help-requests",
+			"viewport": {
+				"width": 1440,
+				"height": 800
+			},
+			"steps": [
+				{
+					"waitFor": "text=Printer does not show up"
+				},
+				{
+					"click": "tr:has-text(\"Printer does not show up\") >> role=button[name=\"Connect\"]"
+				},
+				{
+					"waitFor": "text=In the browser"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"name": "tickets",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "text=Opened by Anna Weber"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "ticket",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "text=Opened by Anna Weber"
+				},
+				{
+					"click": "text=Scanner at the front desk stops after one page"
+				},
+				{
+					"waitFor": "text=Anna Weber, at the computer"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "ticket-comments",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "text=Opened by Anna Weber"
+				},
+				{
+					"click": "text=Scanner at the front desk stops after one page"
+				},
+				{
+					"waitFor": "text=Okay, I will leave it on tonight"
+				},
+				{
+					"scroll": "h3:text-is(\"Attachments\")"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "ticket-new",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"New ticket\"]"
+				},
+				{
+					"click": "role=button[name=\"New ticket\"]"
+				},
+				{
+					"waitFor": "role=button[name=\"Create ticket\"]"
+				},
+				{
+					"fill": [
+						".ticket-form-sheet >> role=textbox[name=\"Title\"]",
+						"Wi-Fi drops in meeting room 2"
+					]
+				},
+				{
+					"fill": [
+						".ticket-form-sheet >> role=textbox[name=\"Description\"]",
+						"Video calls in meeting room 2 lose the connection every few minutes. Other rooms are fine."
+					]
+				},
+				{
+					"select": [
+						".ticket-form-sheet >> role=combobox[name=\"Priority\"]",
+						"High"
+					]
+				},
+				{
+					"select": [
+						".ticket-form-sheet >> role=combobox[name=\"Category\"]",
+						"Network"
+					]
 				},
 				{
 					"wait": 800

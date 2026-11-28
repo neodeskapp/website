@@ -199,4 +199,5 @@ computer 900100001", with a link to the computer. The server adds what it
 knows about the computer as `computer-info.json`. Your public answers and
 status changes reach the app at once while it is online and show the person
 a notification; internal notes stay in the console. The bell in the top bar
-tells you about new tickets and replies from computers.
+tells you about new tickets and replies from computers. See
+[Tickets](/docs/console/tickets#tickets-from-computers).

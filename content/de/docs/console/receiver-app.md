@@ -208,4 +208,5 @@ was er über den Computer weiß, als `computer-info.json`. Deine öffentlichen
 Antworten und Statusänderungen erreichen die App sofort, solange sie online
 ist, und zeigen der Person eine Benachrichtigung; interne Notizen bleiben in
 der Konsole. Die Glocke in der oberen Leiste meldet dir neue Tickets und
-Antworten von Computern.
+Antworten von Computern. Siehe
+[Tickets](/docs/console/tickets#tickets-from-computers).

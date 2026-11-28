@@ -14,7 +14,8 @@ You need the **Connect to devices** permission.
 
 ## Make a session link
 
-Click **Quick support** in the top bar, or on the **Help requests** page.
+Click **Quick support** in the top bar, or on the
+[Help requests](/docs/console/help-requests) page.
 
 ![The top bar with the Quick support button marked](shot:quick-support-start)
 
@@ -45,7 +46,8 @@ The dialog shows where things stand:
 **Cancel the link**, next to the line that says the link is waiting, ends an
 unused link. **End session** ends a running one.
 You can close the dialog at any time: the session stays open, and
-**Your quick support sessions** on the **Help requests** page lists it with
+[Your quick support sessions](/docs/console/help-requests#your-quick-support-sessions)
+on the **Help requests** page lists it with
 **Open** to come back to it.
 
 ## What a session gives you

@@ -70,7 +70,7 @@ Diese Liste zeigt, worum sich gerade jemand kümmern muss. Jede Zeile erscheint 
 
 - **Serverstatus**: Der ID-Server oder der Relay-Server läuft nicht. Die Zeile nennt den Server und sagt, was deshalb nicht funktioniert, zum Beispiel „Der Relay-Server läuft nicht. Verbindungen über das Relay schlagen fehl.“ Sie zeigt auch „Unbekannt“, wenn die Konsole den Server nicht abfragen konnte. Der Klick öffnet **Serverstatus** unter **Server**, für Konten, die Servereinstellungen ändern dürfen.
 - **Beitrittsanfragen**: wie viele Geräte auf eine Genehmigung warten. Die Zeile öffnet [Beitrittsanfragen](/docs/console/enrollment). Nur Konten, die Geräte genehmigen dürfen, sehen sie.
-- **Hilfeanfragen**: wie viele Hilfeanfragen offen sind. Die Zeile öffnet **Hilfeanfragen** unter **Support**. Sie braucht die Berechtigungen, Geräte zu sehen und den Chat zu nutzen.
+- **Hilfeanfragen**: wie viele Hilfeanfragen offen sind. Die Zeile öffnet [Hilfeanfragen](/docs/console/help-requests) unter **Support**. Sie braucht die Berechtigungen, Geräte zu sehen und den Chat zu nutzen.
 - **Gesperrte Geräte**: wie viele Geräte gesperrt sind. Die Zeile öffnet die Geräteliste mit dem Filter **Gesperrt**.
 
 Wenn nichts wartet, steht in der Liste „Nichts erfordert Aufmerksamkeit. ID- und Relay-Server laufen.“
