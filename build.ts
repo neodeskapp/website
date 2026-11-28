@@ -777,13 +777,14 @@ async function build() {
 	const chromeCss = read(at('src/chrome.css'));
 	const assets: Record<string, string> = {};
 	for (const name of ['site.css', 'docs.css', 'docs.js']) {
-		// site.css gets the header and footer in front; docs.css gets the brand page's styles at the end
+		// site.css gets the header and footer in front; docs.css gets the brand page's styles at the end;
+		// docs.js gets the search's ranking (src/search-rank.js) in front
 		const data =
 			name === 'site.css'
 				? Buffer.from(`${chromeCss}\n${read(at('src', name))}`)
 				: name === 'docs.css'
 					? Buffer.from(`${read(at('src', name))}\n${read(at('src/brand.css'))}\n${read(at('src/download.css'))}`)
-					: fs.readFileSync(at('src', name));
+					: Buffer.from(`${read(at('src/search-rank.js'))}\n${read(at('src', name))}`);
 		assets[name] = `/assets/${name}?v=${hashOf(data)}`;
 		write(`assets/${name}`, data);
 	}

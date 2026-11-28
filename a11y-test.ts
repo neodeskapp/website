@@ -245,7 +245,6 @@ const CHECKS: Record<string, () => Promise<void>> = {
 			const input = document.getElementById('search-input')!;
 			const list = document.getElementById('search-results')!;
 			const options = Array.from(list.querySelectorAll('[role="option"]'));
-			const groups = Array.from(list.querySelectorAll('[role="group"]'));
 			return {
 				role: input.getAttribute('role'),
 				expanded: input.getAttribute('aria-expanded'),
@@ -254,17 +253,14 @@ const CHECKS: Record<string, () => Promise<void>> = {
 				active: input.getAttribute('aria-activedescendant'),
 				options: options.length,
 				interactive: options.filter((o) => o.querySelector('a, button, input, [tabindex]')).length,
-				groups: groups.length,
-				namedGroups: groups.filter((g) => {
-					const id = g.getAttribute('aria-labelledby');
-					return id && document.getElementById(id)?.textContent?.trim();
-				}).length,
-				presentation: list.querySelectorAll('[role="presentation"]').length
+				// The results are one list: every child of the listbox is an option
+				ownOptions: Array.from(list.children).filter((c) => c.getAttribute('role') === 'option').length,
+				children: list.children.length
 			};
 		});
 		report(seen.role === 'combobox' && seen.expanded === 'true' && seen.autocomplete === 'list' && seen.controls === 'search-results', 'search: the field is a combobox that controls the results', JSON.stringify(seen));
 		report(seen.options > 0 && seen.interactive === 0, 'search: results are options without links or buttons inside', JSON.stringify(seen));
-		report(seen.groups > 0 && seen.namedGroups === seen.groups && seen.presentation === 0, 'search: result groups are named groups', JSON.stringify(seen));
+		report(seen.ownOptions > 0 && seen.ownOptions === seen.children, 'search: the listbox owns its options directly', JSON.stringify(seen));
 		const { violations, incomplete } = await axe(page, { include: 'dialog.search' });
 		const required = incomplete.filter((v: any) => /^aria-required/.test(v.id));
 		report(!violations.length && !required.length, 'search: axe finds nothing in the dialog with results', listViolations([...violations, ...required]));

@@ -210,8 +210,9 @@
 
   /* ---- Search ----
      The index (src/search.ts) is loaded the first time search opens, gzipped where the
-     browser can unpack it. Results come in groups: pages, sections, commands, settings.
-     Without scripts the search button is a link to the list of all pages.
+     browser can unpack it. src/search-rank.js, in front of this file, matches and ranks;
+     the results are one list, the best first. Without scripts the search button is a
+     link to the list of all pages.
      The field is a combobox and the results a listbox, as in the ARIA pattern: the
      arrow keys move the selection, Enter opens it, and focus stays in the field. The
      line under the results shows the hint or that nothing was found; a hidden status
@@ -226,33 +227,13 @@
   var speakTimer = null;
   var said = function (name, fallback) { return dialog.getAttribute('data-' + name) || fallback; };
   var base = said('base', '/');
-  var groupNames = said('groups', 'Pages|Sections|Commands|Settings').split('|');
-  var items = null;
-  var pages = null;
-  var settingsOn = {};
+  var index = null;
   var loading = null;
   var selected = -1;
   var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   if (isMac) $$('.search-button kbd').forEach(function (k) { k.textContent = '⌘K'; });
 
-  // The same id the build gives a heading, for entries whose id the index leaves out
-  function slug(text) { return text.toLowerCase().trim().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-'); }
-
-  function prepare(data) {
-    pages = data.p.map(function (p) {
-      return { title: p[0], section: data.s[p[1]] || '', path: p[2], hay: (p[0] + ' ' + p[3] + ' ' + p[4]).toLowerCase() };
-    });
-    items = data.p.map(function (p, n) {
-      return { kind: 0, page: n, label: p[0], lower: p[0].toLowerCase(), text: p[3], textLower: p[3].toLowerCase(), href: base + p[2] };
-    });
-    settingsOn = {};
-    data.e.forEach(function (e) {
-      var page = pages[e[0]];
-      if (e[1] === 3) settingsOn[e[0]] = (settingsOn[e[0]] || 0) + 1;
-      page.hay += ' ' + (e[2] + ' ' + e[4]).toLowerCase();
-      items.push({ kind: e[1], page: e[0], label: e[2], lower: e[2].toLowerCase(), text: e[4], textLower: e[4].toLowerCase(), href: base + page.path + '#' + (e[3] || slug(e[2])) });
-    });
-  }
+  function prepare(data) { index = window.NeoDeskSearch.create(data, base); }
 
   function fetchIndex() {
     var src = said('index', 'search.json');
@@ -268,77 +249,28 @@
     return loading;
   }
 
-  function words(text) { return (text.toLowerCase().match(/[\p{L}\p{N}_]+/gu) || []).filter(function (w) { return w.length > 1; }); }
-  function count(text, terms) { return terms.filter(function (t) { return text.indexOf(t) !== -1; }).length; }
-  function atStart(text, t) { var i = text.indexOf(t); return i === 0 || (i > 0 && /[^\p{L}\p{N}]/u.test(text[i - 1])); }
-
-  function excerpt(text, terms) {
+  // The text around the first word that matched, with every matched word marked
+  function wordRe(marks) {
+    var alt = marks.slice().sort(function (a, b) { return b.length - a.length; }).map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|');
+    return new RegExp('(?<![\\p{L}\\p{N}_])(' + alt + ')(?![\\p{L}\\p{N}_])', 'giu');
+  }
+  function excerpt(text, marks) {
     var max = 150;
-    var lower = text.toLowerCase();
     var pos = -1;
-    terms.forEach(function (t) {
-      var i = lower.indexOf(t);
-      if (i !== -1 && (pos === -1 || i < pos)) pos = i;
-    });
+    if (marks.length) { var first = wordRe(marks).exec(text); if (first) pos = first.index; }
     var start = pos === -1 ? 0 : Math.max(0, pos - 60);
     var end = Math.min(text.length, start + max);
     if (start > 0) { var s = text.indexOf(' ', start); if (s !== -1 && s < start + 15) start = s + 1; }
     if (end < text.length) { var l = text.lastIndexOf(' ', end); if (l > end - 15) end = l; }
-    var out = escapeHtml((start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : ''));
-    terms.slice().sort(function (a, b) { return b.length - a.length; }).forEach(function (t) {
-      out = out.replace(new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?![^<]*>)', 'gi'), '<mark>$1</mark>');
-    });
-    return out;
-  }
-
-  // A result's score: the words in its name count most, then in its text. A page found
-  // only through the words on it comes last.
-  function score(it, terms, phrase) {
-    var inLabel = count(it.lower, terms);
-    var inText = count(it.textLower, terms);
-    if (!inLabel && !inText && it.kind !== 0) return 0;
-    var s = inLabel === terms.length ? 100 : 20 * inLabel;
-    var bare = it.lower.replace(/^neodesk /, '');
-    if (it.lower === phrase || (it.kind === 2 && bare === phrase)) s += 120;
-    else if (atStart(it.lower, phrase) && phrase.length > 2) s += 50;
-    terms.forEach(function (t) { if (atStart(it.lower, t)) s += 10; });
-    s += inText === terms.length ? 20 : 5 * inText;
-    // The whole phrase in the text: a flag or a setting named exactly counts most
-    if (phrase.length > 3 && it.textLower.indexOf(phrase) !== -1) s += /^--|_/.test(phrase) ? 90 : 25;
-    // A setting on a page that lists many settings is on its reference page
-    if (it.kind === 3) s += Math.min(10, (settingsOn[it.page] || 0) / 5);
-    if (it.kind === 0) s += 30;
-    // A page whose title has every word, or the word's stem ("installieren" in
-    // "Installation"), is what the reader looks for, before a heading on another page
-    if (it.kind === 0 && terms.every(function (t) { return it.lower.indexOf(t) !== -1 || (t.length >= 7 && it.lower.indexOf(t.slice(0, 6)) !== -1); })) s += 120;
-    if (it.kind === 3 && /[_-]/.test(phrase)) s += 20;
-    if (it.kind === 2 && /^neodesk\b/.test(phrase)) s += 20;
-    s += Math.max(0, 20 - it.lower.length / 4);
-    return s;
-  }
-
-  var PER_GROUP = 8;
-  function search(query) {
-    var phrase = query.trim().toLowerCase().replace(/\s+/g, ' ');
-    var terms = words(phrase);
-    if (!terms.length) return [];
-    var ok = pages.map(function (p) { return terms.every(function (t) { return p.hay.indexOf(t) !== -1; }); });
-    var found = [];
-    items.forEach(function (it) {
-      if (!ok[it.page]) return;
-      var s = score(it, terms, phrase);
-      if (s > 0) found.push({ it: it, s: s });
-    });
-    found.sort(function (a, b) { return b.s - a.s; });
-    // Groups in the order of their best result, each with its best few
-    var groups = [];
-    var byKind = {};
-    found.forEach(function (r) {
-      var k = r.it.kind;
-      if (!byKind[k]) { byKind[k] = []; groups.push(k); }
-      if (byKind[k].length < PER_GROUP) byKind[k].push(r);
-    });
-    return groups.map(function (k) { return { kind: k, results: byKind[k], terms: terms }; });
+    var part = (start > 0 ? '…' : '') + text.slice(start, end) + (end < text.length ? '…' : '');
+    if (!marks.length) return escapeHtml(part);
+    // Marked in the plain text and escaped piece by piece, so a mark never splits an entity
+    var out = '', last = 0, re = wordRe(marks), hit;
+    while ((hit = re.exec(part))) {
+      out += escapeHtml(part.slice(last, hit.index)) + '<mark>' + escapeHtml(hit[0]) + '</mark>';
+      last = hit.index + hit[0].length;
+    }
+    return out + escapeHtml(part.slice(last));
   }
 
   function options() { return $$('[role="option"]', list); }
@@ -369,21 +301,18 @@
       select(-1);
       return;
     }
-    var groups = search(q);
-    var n = 0;
-    list.innerHTML = groups.map(function (g, gi) {
-      var head = '<div class="result-group" id="result-group-' + gi + '">' + escapeHtml(groupNames[g.kind] || '') + '</div>';
-      return '<div role="group" aria-labelledby="result-group-' + gi + '">' + head + g.results.map(function (r) {
-        var it = r.it;
-        var page = pages[it.page];
-        var code = it.kind === 2 || it.kind === 3;
-        var name = '<span class="result-name' + (code ? ' result-code' : '') + '">' + escapeHtml(it.label) + '</span>';
-        var where = it.kind === 0 ? page.section : page.title;
-        var text = it.kind === 0 && !count(it.textLower, g.terms) ? escapeHtml(it.text) : excerpt(it.text, g.terms);
-        return '<div role="option" id="result-' + (n++) + '" aria-selected="false" data-href="' + escapeHtml(it.href) + '">' +
-          '<span class="result-title">' + name + '<small>' + escapeHtml(where) + '</small></span>' +
-          (text ? '<span class="result-text">' + text + '</span>' : '') + '</div>';
-      }).join('') + '</div>';
+    var results = index.search(q);
+    var n = results.length;
+    list.innerHTML = results.map(function (r, i) {
+      var it = r.it;
+      var page = index.pages[it.page];
+      var code = it.kind === 2 || it.kind === 3;
+      var name = '<span class="result-name' + (code ? ' result-code' : '') + '">' + escapeHtml(it.label) + '</span>';
+      var where = it.kind === 0 ? page.section : page.title;
+      var text = excerpt(it.text, r.marks);
+      return '<div role="option" id="result-' + i + '" aria-selected="false" data-href="' + escapeHtml(it.href) + '">' +
+        '<span class="result-title">' + name + '<small>' + escapeHtml(where) + '</small></span>' +
+        (text ? '<span class="result-text">' + text + '</span>' : '') + '</div>';
     }).join('');
     var nothing = said('nothing', 'Nothing found for "{query}". Try fewer or other words.').replace('{query}', q.trim());
     status.hidden = n > 0;
@@ -426,7 +355,7 @@
   });
   $('.search-close').addEventListener('click', function () { dialog.close(); });
   dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
-  input.addEventListener('input', function () { if (items) render(); });
+  input.addEventListener('input', function () { if (index) render(); });
   input.addEventListener('keydown', function (e) {
     // Escape closes at once; a search field would first clear itself
     if (e.key === 'Escape') { e.preventDefault(); dialog.close(); }

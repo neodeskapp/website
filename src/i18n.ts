@@ -117,11 +117,6 @@ export interface Strings {
 	searchFailed: string;
 	/** The heading over a page's related pages */
 	seeAlso: string;
-	/** The groups of search results */
-	groupPages: string;
-	groupCommands: string;
-	groupSettings: string;
-	groupSections: string;
 	/** The page that lists every docs page, the search without scripts */
 	allPages: string;
 	allPagesLead: string;
@@ -201,10 +196,6 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		nothingFound: 'Nothing found for "{query}". Try fewer or other words.',
 		searchFailed: 'The search index could not be loaded.',
 		seeAlso: 'See also',
-		groupPages: 'Pages',
-		groupCommands: 'Commands',
-		groupSettings: 'Settings and flags',
-		groupSections: 'Sections',
 		allPages: 'All pages',
 		allPagesLead: 'Every page of the docs, by section, the command reference included.',
 		allPagesDescription: 'Every page of the NeoDesk docs in one list, by section, with the command reference.',
@@ -278,10 +269,6 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		nothingFound: 'Nichts gefunden für „{query}“. Versuch es mit weniger oder anderen Wörtern.',
 		searchFailed: 'Der Suchindex ließ sich nicht laden.',
 		seeAlso: 'Siehe auch',
-		groupPages: 'Seiten',
-		groupCommands: 'Befehle',
-		groupSettings: 'Einstellungen und Flags',
-		groupSections: 'Abschnitte',
 		allPages: 'Alle Seiten',
 		allPagesLead: 'Jede Seite der Doku, nach Abschnitten, mit der Befehlsreferenz.',
 		allPagesDescription: 'Jede Seite der NeoDesk-Doku in einer Liste, nach Abschnitten, mit der Befehlsreferenz.',
