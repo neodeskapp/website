@@ -8,14 +8,18 @@ related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/us
 
 **Your account** is one page with everything about your own account. Every account has it. Open the account menu, your picture or initials at the end of the top bar, and choose **Your account**.
 
-The page has these parts:
+![Your account with links to its parts at the top, then Profile with My status, and Email address](shot:account)
 
-- **Profile**: your picture, user name and role, and **My status**: **Online**, **Away** or **Busy**. Colleagues see your status in chat and next to your name. The account menu changes it too. Your name, email and role can't be changed here; an administrator changes them on the [Users](/docs/people/users-and-roles) page.
+The page has these parts, and the links at the top jump to each:
+
+- **Profile**: your picture, user name and role, and **My status**: **Online**, **Away** or **Busy**. **Upload picture** takes a PNG, JPG, WebP or GIF file of up to 512 KB; it replaces a picture from single sign-on. Colleagues see your status in chat and next to your name. The account menu changes it too. Your name and role can't be changed here; an administrator changes them on the [Users](/docs/people/users-and-roles) page.
+- **Email address**: where password links and notices about your account go. **Change address** sends a confirmation link to the new address, and the address changes once the link is used; until then the part says "Waiting for confirmation", with **Send the link again** and **Cancel the change**. Without the console's email settings the part says that a change needs them and has no form. Directory and single sign-on accounts get their address from the directory or the provider.
 - **Password**: change your own password with **Current password**, **New password** and **New password again**, then **Change password**. Directory and single sign-on accounts have no password in the console and get a note instead.
 - **Two-factor sign-in**: turn it on or off and make new recovery codes. See [Two-factor sign-in](/docs/people/two-factor).
 - **Signed-in devices**: the browsers and devices where your account is signed in, described below.
+- **Recent sign-ins and security events**: the sign-ins of your account, changes to its password and two-factor sign-in, and each time an administrator viewed NeoDesk as you, the last 50 with the newest first.
 - **API tokens**: your tokens for scripts, the command line and AI agents. Only Super admin, Administrator, Global admin and Server admin accounts have this part. See [API tokens](/docs/command-line/api-tokens).
-- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), **Language**, which applies to your account on every device, and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Appearance**.
+- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), **Language**, which applies to your account on every device, **Time zone**, the one security mails to you give times in, and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Appearance**.
 
 The account menu has short ways to some of these: **Signed-in devices** opens the list in a sheet, **API tokens** opens that part of the page, and **Theme**, **Language** and **Accessibility** change the same preferences.
 

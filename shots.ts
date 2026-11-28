@@ -25,7 +25,8 @@ interface Box {
 	height: number;
 }
 interface Annotation {
-	type: 'box' | 'arrow';
+	/** mask covers the target, for a secret such as a QR code */
+	type: 'box' | 'arrow' | 'mask';
 	target: string;
 	label: string;
 	side?: 'above' | 'below' | 'left';
@@ -83,13 +84,23 @@ async function signIn(context: Context) {
 	await page.close();
 }
 
+// A fill value "env:NAME" is the environment variable NAME, so a password
+// for a shot never goes into shots.json
+function fromEnv(value: string): string {
+	if (!value.startsWith('env:')) return value;
+	const name = value.slice(4);
+	const v = process.env[name];
+	if (!v) throw new Error(`set ${name} for this shot`);
+	return v;
+}
+
 async function runStep(page: PwPage, step: Step) {
 	const [kind] = Object.keys(step);
 	const arg = step[kind];
 	const at = (sel: string) => page.locator(sel).first();
 	switch (kind) {
 		case 'click': return at(arg).click();
-		case 'fill': return at(arg[0]).fill(arg[1]);
+		case 'fill': return at(arg[0]).fill(fromEnv(arg[1]));
 		case 'select': return at(arg[0]).selectOption({ label: arg[1] });
 		case 'press': return at(arg[0]).press(arg[1]);
 		case 'hover': return at(arg).hover();
@@ -101,7 +112,7 @@ async function runStep(page: PwPage, step: Step) {
 }
 
 // Draws the annotations on top of the page: a box around the target, or an
-// arrow pointing at it, each with a short label.
+// arrow pointing at it, each with a short label, or a mask that hides it.
 function draw({ items, theme }: { items: Item[]; theme: string }) {
 	const color = theme === 'dark' ? '#a3e635' : '#4d8f06';
 	const ink = theme === 'dark' ? '#141616' : '#ffffff';
@@ -121,7 +132,12 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 		return el.getBoundingClientRect();
 	};
 	for (const { type, box: b, text, side } of items) {
-		if (type === 'box') {
+		if (type === 'mask') {
+			const el = document.createElement('div');
+			el.textContent = text;
+			el.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.width}px;height:${b.height}px;display:flex;align-items:center;justify-content:center;text-align:center;background:${theme === 'dark' ? '#2a2e2e' : '#e4e7e7'};color:${theme === 'dark' ? '#c9cfcf' : '#4a5252'};font:600 14px/1.2 "IBM Plex Sans",system-ui,sans-serif;border-radius:6px`;
+			layer.appendChild(el);
+		} else if (type === 'box') {
 			const pad = 6;
 			const el = document.createElement('div');
 			el.style.cssText = `position:absolute;left:${b.x - pad}px;top:${b.y - pad}px;width:${b.width + 2 * pad}px;height:${b.height + 2 * pad}px;border:3px solid ${color};border-radius:12px;box-sizing:border-box`;

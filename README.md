@@ -555,6 +555,10 @@ theme:
 
 The alt text says what the picture shows, in one sentence.
 
+A shot that would show a secret, such as the QR code of a two-factor set-up,
+hides it with a `mask` annotation. A password a shot types goes in as
+`env:NAME` and comes from that environment variable, never from `shots.json`.
+
 ### Code
 
 Fence code with its language (`bash`, `powershell`, `yaml`, `nginx`, `ini`,

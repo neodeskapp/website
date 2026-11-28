@@ -27,7 +27,9 @@ A device that has signed in shows on the **IoT devices** page while it is connec
 
 ## The IoT devices page
 
-Open **Devices**, then **IoT devices**; in the sidebar it is under **Show 4 more**. The page needs the **View CDAP devices** permission.
+Open **Devices**, then **IoT devices**; in the sidebar it is in the folded part of **Devices**, so click **Show … more** there first. The page needs the **View CDAP devices** permission.
+
+![The IoT devices page with two connected devices, the type filters and the Gateway section beside the list](shot:cdap-devices)
 
 | Column | Shows |
 |---|---|
@@ -44,6 +46,8 @@ Open **Devices**, then **IoT devices**; in the sidebar it is under **Show 4 more
 ## A device's page
 
 Click a device to open its page. The top shows its type, status, how long it has been connected and its firmware. While it is offline, the page says "The device is offline. The values below may be out of date."
+
+![A device's page with its status, gauges for temperature and humidity, and controls such as a switch and a slider](shot:cdap-device)
 
 - **Values and controls**: what the device declared, such as gauges, switches, buttons, sliders, lists, charts and tables, and for some devices a terminal, its screen, a video stream or its files. Values load again every 3 seconds. A control the device marked for it asks "Send this command?" first.
 - **Active alerts**: the alerts the device has raised that are still open.

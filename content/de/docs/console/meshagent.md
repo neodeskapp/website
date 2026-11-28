@@ -62,6 +62,6 @@ Solange der Agent online ist, bieten das Zeilenmenü und der Tab **Aktionen** im
 
 Ist der Agent offline, bleibt nur **Wake**. Der Server sendet dann ein Wake-on-LAN-Paket als Broadcast in sein eigenes Netzwerk, an den Netzwerkadapter, den der Agent früher gemeldet hat, oder, falls es keinen gibt, an den des verknüpften Geräts. Das Paket erreicht das Gerät nur, wenn Server und Gerät im selben lokalen Netzwerk sind.
 
-Im Web-Viewer schaltet **Aufnehmen** in einer MeshAgent-Sitzung die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu. Die Aufnahmen stehen unter **Aufgezeichnete Sitzungen** in **MeshCentral-Kompatibilität**, mit **Herunterladen** für Konten, die sich mit Geräten verbinden dürfen. Der Server legt sie als `.mcrec`-Dateien in einem Ordner `mesh-recordings` neben seiner Datenbankdatei ab.
+Im Web-Viewer schaltet **Sitzung aufzeichnen** unter **Einstellungen** in einer MeshAgent-Sitzung die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu. Die Aufnahmen stehen unter **Aufgezeichnete Sitzungen** in **MeshCentral-Kompatibilität**, mit **Herunterladen** für Konten, die sich mit Geräten verbinden dürfen. Der Server legt sie als `.mcrec`-Dateien in einem Ordner `mesh-recordings` neben seiner Datenbankdatei ab.
 
 Welche Rolle das Terminal, die Dateien und die Energiebefehle bekommt, steht in [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do).

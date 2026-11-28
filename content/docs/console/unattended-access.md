@@ -73,6 +73,8 @@ The server can send a Wake-on-LAN packet to a computer in its own network. The p
 4. Leave **Broadcast address** empty to send the packet to `255.255.255.255`, or enter the IPv4 broadcast address of the computer's network, such as `192.168.1.255`.
 5. Click **Send wake-up packet**.
 
+![Network tools with Wake-on-LAN open and a MAC address filled in](shot:wake-on-lan)
+
 The server sends the packet to UDP port 9 of the broadcast address, and the console says where it went. The tool needs the permission **Connect to devices**, which Super admin, Global admin and Remote operator accounts have by default.
 
 A device that connects through a MeshAgent has **Wake** in its **Actions** tab. While the agent is offline, the server sends the packet itself when it knows the device's MAC address. **Wake** needs the permission **Power actions on MeshCentral agents**.

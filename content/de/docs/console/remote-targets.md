@@ -39,6 +39,8 @@ Klicke in [der Geräteliste](/docs/console/devices) auf **RDP/VNC-Ziel hinzufüg
 | **Fingerabdruck des vertrauenswürdigen Zertifikats** | Ein SHA-256-Fingerabdruck. Lass das Feld leer, um das Zertifikat bei der ersten Verbindung zu bestätigen |
 | **Aktiviert** | Ist es aus, bleibt das Ziel in der Liste, aber niemand kann sich damit verbinden |
 
+![Das Formular RDP/VNC-Ziel hinzufügen mit Anzeigename, RDP, Host-Adresse, Port 3389 und Windows 11 Pro, unter dem Hinweis, dass guacd noch nicht antwortet](shot:remote-target-add)
+
 **Verbindung testen** prüft, ob der Server innerhalb von fünf Sekunden eine Verbindung zu Host und Port aufbauen kann. Angemeldet wird dabei nicht. Die Antwort lautet „... ist auf Port ... erreichbar.“, „... ist auf Port ... nicht erreichbar.“ oder, bei einer der Adressen, mit denen sich der Server nicht verbindet, „Dieser Server darf sich nicht mit dieser Adresse verbinden.“
 
 Nach **Speichern** erscheint das Ziel wie ein Gerät in der Geräteliste, und **Verbinden** öffnet es im Web-Viewer. **Bearbeiten** öffnet dasselbe Formular; lass **Gespeichertes Passwort** leer, um das gespeicherte Passwort zu behalten. **Löschen** im Zeilenmenü entfernt das Ziel nach einer Bestätigung, und danach kann sich niemand mehr damit verbinden.
@@ -51,7 +53,7 @@ Steht ein Fingerabdruck in **Fingerabdruck des vertrauenswürdigen Zertifikats**
 
 ## Im Viewer {#in-the-viewer}
 
-Eine RDP- oder VNC-Sitzung zeigt den Bildschirm und gibt Maus und Tastatur weiter. Text, den du auf dem Bildschirm einfügst, geht in die Zwischenablage des Computers, und Text, der auf dem Computer kopiert wird, kommt in die Zwischenablage dieses Computers, wenn der Browser es erlaubt. Es gibt keinen Ton, keine Dateiübertragung und keine Auswahl des Bildschirms, und **Text eintippen** ist nicht verfügbar. Von den Anzeige-Einstellungen wirkt nur **Zwischenablage abschalten** unter **More**; **Nur ansehen** funktioniert wie in anderen Sitzungen.
+Eine RDP- oder VNC-Sitzung zeigt den Bildschirm und gibt Maus und Tastatur weiter. Text, den du auf dem Bildschirm einfügst, geht in die Zwischenablage des Computers, und Text, der auf dem Computer kopiert wird, kommt in die Zwischenablage dieses Computers, wenn der Browser es erlaubt. Es gibt keinen Ton, keine Dateiübertragung und keine Auswahl des Bildschirms, und **Text eintippen** ist nicht verfügbar. Von den Anzeige-Einstellungen wirkt nur **Zwischenablage abschalten** unter **Einstellungen**; **Nur ansehen** funktioniert wie in anderen Sitzungen.
 
 Die **Client-Funktionen** einer Person im [Konsolenzugriff](/docs/people/permissions#console-access) schränken die Sitzung ein. Ohne **Fernsteuerung** kann die Person nur zusehen, und ohne **Zwischenablage** wird in keine Richtung etwas kopiert.
 

@@ -71,6 +71,8 @@ Der Server kann ein Wake-on-LAN-Paket an einen Computer in seinem eigenen Netzwe
 4. Lass **Broadcast-Adresse** leer, um das Paket an `255.255.255.255` zu senden, oder gib die IPv4-Broadcast-Adresse des Netzwerks ein, in dem der Computer steht, etwa `192.168.1.255`.
 5. Klicke auf **Weckpaket senden**.
 
+![Die Netzwerk-Tools mit geöffnetem Wake-on-LAN und eingetragener MAC-Adresse](shot:wake-on-lan)
+
 Der Server sendet das Paket an UDP-Port 9 der Broadcast-Adresse, und die Konsole zeigt, wohin es ging. Das Werkzeug braucht die Berechtigung **Mit Geräten verbinden**, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben.
 
 Ein Gerät, das sich über einen MeshAgent verbindet, hat **Wake** in seinem Tab **Aktionen**. Solange der Agent offline ist, sendet der Server das Paket selbst, wenn er die MAC-Adresse des Geräts kennt. **Wake** braucht die Berechtigung **Ein-/Ausschalten von MeshCentral-Agenten**.

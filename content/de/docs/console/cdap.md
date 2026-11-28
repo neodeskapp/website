@@ -26,7 +26,9 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 
 ## Die Seite IoT-Geräte {#the-iot-devices-page}
 
-Öffne **Geräte**, dann **IoT-Geräte**; in der Seitenleiste steht der Eintrag unter **4 weitere anzeigen**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
+Öffne **Geräte**, dann **IoT-Geräte**; in der Seitenleiste steht der Eintrag im eingeklappten Teil von **Geräte**, klicke dort also zuerst auf **… weitere anzeigen**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
+
+![Die Seite IoT-Geräte mit zwei verbundenen Geräten, den Filtern nach Geräteart und dem Abschnitt Gateway neben der Liste](shot:cdap-devices)
 
 | Spalte | Zeigt |
 |---|---|
@@ -43,6 +45,8 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 ## Die Seite eines Geräts {#a-devices-page}
 
 Klicke auf ein Gerät, um seine Seite zu öffnen. Oben stehen sein Typ, sein Status, wie lange es schon verbunden ist, und seine Firmware. Ist es offline, sagt die Seite „Das Gerät ist offline. Die Werte unten sind möglicherweise veraltet.“
+
+![Die Seite eines Geräts mit seinem Status, Anzeigen für Temperatur und Luftfeuchtigkeit und Steuerungen wie einem Schalter und einem Schieberegler](shot:cdap-device)
 
 - **Werte und Steuerungen**: was das Gerät gemeldet hat, etwa Messanzeigen, Schalter, Schaltflächen, Schieberegler, Listen, Diagramme und Tabellen, bei manchen Geräten auch ein Terminal, sein Bildschirm, ein Videostream oder seine Dateien. Die Werte laden alle 3 Sekunden neu. Ein Steuerelement, das das Gerät dafür markiert hat, fragt vorher „Diesen Befehl senden?“.
 - **Aktive Warnungen**: die Warnungen, die das Gerät ausgelöst hat und die noch offen sind.

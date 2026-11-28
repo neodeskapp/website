@@ -42,6 +42,8 @@ Beide gelten nur für die Geräte, die das Konto sehen darf.
    ist es aus.
 6. Speichere.
 
+![Das Fenster Gespeicherte Anmeldung eines Windows-Computers mit eingetragenem Kontonamen, leerem Passwortfeld und der Wahl, wonach der Anmeldebildschirm fragt](shot:saved-sign-in)
+
 Das Passwort lässt sich nicht mehr anzeigen. Öffnest du **Gespeicherte
 Anmeldung** später, siehst du das Konto, wer es wann gespeichert hat, und
 kannst das Passwort ersetzen oder den Schalter ändern; lass das Passwort leer,
@@ -63,7 +65,7 @@ Anmeldung gespeichert.“ Er meldet sich höchstens einmal pro Sitzung an:
   Seite der Konsole bist, wartet sie und meldet sich an, sobald du zu ihr
   zurückkehrst.
 - **Mit Anmelden**, in der Leiste oder als **Mit den gespeicherten Daten
-  anmelden** unter **Aktionen**, in jedem anderen Fall.
+  anmelden** unter **Tastatur**, in jedem anderen Fall.
 
 Zum Anmelden drückt der Viewer Strg+Alt+Entf, wartet auf den
 Anmeldebildschirm und gibt das Passwort ein, oder den Kontonamen, Tab und das

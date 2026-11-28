@@ -1,5 +1,5 @@
 {
-	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side). A shot may set its own viewport, for a page that needs more width than the default.",
+	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
 	"base": "http://127.0.0.1:25080",
 	"viewport": {
 		"width": 1280,
@@ -686,6 +686,279 @@
 				},
 				{
 					"wait": 500
+				}
+			]
+		},
+		{
+			"name": "remote-viewer",
+			"path": "/remote/session/360430107",
+			"steps": [
+				{
+					"wait": 8000
+				},
+				{
+					"waitFor": "input[type=password]"
+				},
+				{
+					"fill": [
+						"input[type=password]",
+						"env:ND_DEVICE_PASSWORD"
+					]
+				},
+				{
+					"press": [
+						"input[type=password]",
+						"Enter"
+					]
+				},
+				{
+					"waitFor": "role=button[name=\"Disconnect\"]"
+				},
+				{
+					"wait": 6500
+				}
+			],
+			"annotations": [
+				{
+					"type": "box",
+					"target": "role=group[name=\"Session controls\"]",
+					"label": "Session controls",
+					"side": "below"
+				}
+			]
+		},
+		{
+			"name": "remote-viewer-settings",
+			"path": "/remote/session/360430107",
+			"steps": [
+				{
+					"wait": 8000
+				},
+				{
+					"waitFor": "input[type=password]"
+				},
+				{
+					"fill": [
+						"input[type=password]",
+						"env:ND_DEVICE_PASSWORD"
+					]
+				},
+				{
+					"press": [
+						"input[type=password]",
+						"Enter"
+					]
+				},
+				{
+					"waitFor": "role=button[name=\"Disconnect\"]"
+				},
+				{
+					"wait": 6500
+				},
+				{
+					"click": "role=button[name=/^Settings/]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "remote-viewer-narrow-more",
+			"path": "/remote/session/360430107",
+			"viewport": {
+				"width": 720,
+				"height": 800
+			},
+			"steps": [
+				{
+					"wait": 8000
+				},
+				{
+					"waitFor": "input[type=password]"
+				},
+				{
+					"fill": [
+						"input[type=password]",
+						"env:ND_DEVICE_PASSWORD"
+					]
+				},
+				{
+					"press": [
+						"input[type=password]",
+						"Enter"
+					]
+				},
+				{
+					"waitFor": "role=button[name=\"Disconnect\"]"
+				},
+				{
+					"wait": 6500
+				},
+				{
+					"click": "role=button[name=/^More/]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "account",
+			"path": "/account",
+			"steps": [
+				{
+					"waitFor": "h2:text-is(\"Signed-in devices\")"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "two-factor-setup",
+			"path": "/account",
+			"steps": [
+				{
+					"click": "role=button[name=\"Set up two-factor sign-in\"]"
+				},
+				{
+					"waitFor": "img.totp-qr-image"
+				},
+				{
+					"scroll": "#password"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"annotations": [
+				{
+					"type": "mask",
+					"target": "img.totp-qr-image",
+					"label": "QR code hidden"
+				},
+				{
+					"type": "mask",
+					"target": "#two-factor code.value",
+					"label": "Key hidden"
+				}
+			]
+		},
+		{
+			"name": "settings-sso",
+			"path": "/settings?tab=sso",
+			"steps": [
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "settings-ldap",
+			"path": "/settings?tab=ldap",
+			"steps": [
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "remote-target-add",
+			"path": "/devices",
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=button[name=\"Add RDP/VNC target\"]"
+				},
+				{
+					"fill": [
+						"role=textbox[name=/^Display name/]",
+						"Elmbrook front desk PC"
+					]
+				},
+				{
+					"fill": [
+						"role=textbox[name=/^Host or IP/]",
+						"10.20.0.31"
+					]
+				},
+				{
+					"fill": [
+						"role=textbox[name=/^Operating system/]",
+						"Windows 11 Pro"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "cdap-devices",
+			"path": "/cdap",
+			"steps": [
+				{
+					"waitFor": "text=Kestrel Freight UPS"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "cdap-device",
+			"path": "/cdap/devices/kestrel-server-room",
+			"steps": [
+				{
+					"waitFor": "text=Values and controls"
+				},
+				{
+					"wait": 3500
+				}
+			]
+		},
+		{
+			"name": "saved-sign-in",
+			"path": "/devices",
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "tbody tr:has-text(\"reception-01\") >> role=button[name=/more|actions|menu/i]"
+				},
+				{
+					"click": "role=menuitem[name=/Saved sign-in/]"
+				},
+				{
+					"fill": [
+						"role=textbox[name=/^Account name/]",
+						"ELMBROOK\\reception"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "wake-on-lan",
+			"path": "/toolkit",
+			"steps": [
+				{
+					"click": "text=Wake-on-LAN"
+				},
+				{
+					"fill": [
+						"role=textbox[name=/MAC address/]",
+						"3C:52:82:4A:1E:07"
+					]
+				},
+				{
+					"wait": 800
 				}
 			]
 		}

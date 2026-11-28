@@ -40,6 +40,8 @@ In [the device list](/docs/console/devices), click **Add RDP/VNC target**. The f
 | **Trusted certificate fingerprint** | A SHA-256 fingerprint. Leave it empty to confirm the certificate at the first connection |
 | **Enabled** | When off, the target stays in the list but nobody can connect to it |
 
+![The Add RDP/VNC target form with a display name, RDP, a host address, port 3389 and Windows 11 Pro filled in, under the note that guacd does not answer yet](shot:remote-target-add)
+
 **Test connection** checks that the server can open a connection to the host and port within five seconds. It doesn't sign in. The answer is "Reached ... on port ...", "Could not reach ... on port ..." or, for one of the addresses the server won't connect to, "This server is not allowed to connect to that address."
 
 After **Save** the target shows in the device list like a device, and **Connect** opens it in the web viewer. **Edit** opens the same form; leave **Saved password** empty to keep the saved one. **Delete** in the row menu removes the target after a confirmation, and nobody can connect to it afterwards.
@@ -52,7 +54,7 @@ With a fingerprint in **Trusted certificate fingerprint**, the server checks the
 
 ## In the viewer
 
-An RDP or VNC session shows the screen and passes the mouse and the keyboard. Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. There is no sound, no file transfer and no choice of screens, and **Type text** isn't available. Of the display settings, only **Disable clipboard** under **More** has an effect; **View only** works as in other sessions.
+An RDP or VNC session shows the screen and passes the mouse and the keyboard. Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. There is no sound, no file transfer and no choice of screens, and **Type text** isn't available. Of the display settings, only **Disable clipboard** under **Settings** has an effect; **View only** works as in other sessions.
 
 A person's **Client features** in [panel access](/docs/people/permissions#console-access) narrow the session. Without **Remote control** the session is view only, and without **Clipboard** nothing is copied in either direction.
 

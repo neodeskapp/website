@@ -40,6 +40,8 @@ reach the devices the account may see.
    you want the viewer to sign in by itself. It is off by default.
 6. Save.
 
+![The Saved sign-in sheet of a Windows computer, with the account name filled in, the empty password field and the choice of what the sign-in screen asks for](shot:saved-sign-in)
+
 The password can't be shown again. Open **Saved sign-in** later to see the
 account, who saved it and when, and to replace the password or change the
 switch; leave the password empty to keep the saved one. **Clear saved
@@ -59,7 +61,7 @@ computer." It signs in at most once per session:
   session that opens while you are on another page of the console waits and
   signs in once you come back to it.
 - **With Sign in**, in the bar or as **Sign in with the saved details** under
-  **Actions**, in every other case.
+  **Keyboard**, in every other case.
 
 To sign in, the viewer presses Ctrl+Alt+Del, waits for the sign-in screen, and
 types the password, or the account name, Tab and the password, then Enter. It

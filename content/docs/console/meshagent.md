@@ -63,6 +63,6 @@ While the agent is online, the row menu and the **Actions** tab of the [device p
 
 When the agent is offline, only **Wake** is left. The server then sends a Wake-on-LAN packet as a broadcast on its own network, to the network adapter the agent reported earlier or, failing that, to the one of the linked device. It reaches the device only when the server and the device share a local network.
 
-In the web viewer, **Record** in a MeshAgent session turns recording on the server on or off, and the session reconnects. The recordings are listed under **Recorded sessions** in **MeshCentral compatibility**, with **Download** for accounts that may connect to devices. The server keeps them as `.mcrec` files in a `mesh-recordings` folder beside its database file.
+In the web viewer, **Record the session** under **Settings** in a MeshAgent session turns recording on the server on or off, and the session reconnects. The recordings are listed under **Recorded sessions** in **MeshCentral compatibility**, with **Download** for accounts that may connect to devices. The server keeps them as `.mcrec` files in a `mesh-recordings` folder beside its database file.
 
 Which role gets the terminal, the files and the power commands is in [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).
