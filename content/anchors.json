@@ -800,6 +800,12 @@
 		"set-up-the-computer-as-it-joins",
 		"a-computer-that-joins-again"
 	],
+	"console/alerts-and-automation": [
+		"alert-rules",
+		"alert-mail",
+		"alert-history",
+		"remote-commands"
+	],
 	"console/cdap": [
 		"the-gateway",
 		"how-a-device-signs-in",
@@ -864,6 +870,13 @@
 		"join-by-script-with-a-device-token",
 		"token-kinds"
 	],
+	"console/fleet-tasks": [
+		"how-the-work-reaches-a-computer",
+		"resources",
+		"tasks",
+		"workflows",
+		"compliance"
+	],
 	"console/help-requests": [
 		"where-help-requests-come-from",
 		"the-list",
@@ -873,12 +886,25 @@
 		"notifications-and-mail",
 		"who-can-use-it"
 	],
+	"console/inventory": [
+		"the-table",
+		"the-summary"
+	],
 	"console/meshagent": [
 		"the-meshcentral-layer",
 		"install-the-agent-on-a-device",
 		"mesh-groups",
 		"certificates",
 		"using-a-meshagent-device"
+	],
+	"console/network-monitoring": [
+		"add-a-target",
+		"automatic-checks",
+		"the-list-and-the-history"
+	],
+	"console/network-tools": [
+		"the-tools",
+		"wake-on-lan"
 	],
 	"console/overview": [
 		"needs-attention",
@@ -891,6 +917,13 @@
 		"widgets",
 		"several-dashboards",
 		"share-a-dashboard-with-others"
+	],
+	"console/policies": [
+		"choose-an-organization",
+		"set-a-rule",
+		"the-settings",
+		"what-takes-effect-today",
+		"recent-changes"
 	],
 	"console/quick-support": [
 		"make-a-session-link",

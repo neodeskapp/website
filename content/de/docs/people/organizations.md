@@ -88,6 +88,6 @@ Mitglieder, die sich im RustDesk-Client anmelden, bekommen diese Kontakte in ihr
 
 ## Einstellungen und Löschen {#settings-and-deleting}
 
-Der Tab **Einstellungen** listet unter **Alle gespeicherten Einstellungen** jeden Wert, der für die Organisation gespeichert ist, auch Richtlinien von der Seite **Richtlinien**. Die Regeln, denen Geräte folgen, wenn sich jemand mit ihnen verbindet, legst du auf dieser Seite fest; **Richtlinien öffnen** in diesem Tab bringt dich dorthin. Was jede Person in einer Sitzung tun darf, legst du mit den [Client-Funktionen](/docs/people/permissions#client-features) fest.
+Der Tab **Einstellungen** listet unter **Alle gespeicherten Einstellungen** jeden Wert, der für die Organisation gespeichert ist, auch Richtlinien von der Seite [Richtlinien](/docs/console/policies). Die Regeln, denen Geräte folgen, wenn sich jemand mit ihnen verbindet, legst du auf dieser Seite fest; **Richtlinien öffnen** in diesem Tab bringt dich dorthin. Was jede Person in einer Sitzung tun darf, legst du mit den [Client-Funktionen](/docs/people/permissions#client-features) fest.
 
 Um eine Organisation zu löschen, klicke im Tab Einstellungen unter **Löschen** auf **Organisation löschen…** oder in der Liste auf **Löschen** im Menü ihrer Zeile, und bestätige. Das löscht die Client-Anmeldungen, Einladungen, Einstellungen und das gemeinsame Adressbuch der Organisation sowie die gespeicherten Gerätepasswörter. Serverkonten bleiben, und die Geräte bleiben ohne Organisation auf dem Server. Das lässt sich nicht rückgängig machen.

@@ -373,7 +373,7 @@ A node at a site without internet logs refused forwarded connections as "Central
 
 - The device isn't at the site. The **Site** row on the device's **Overview** tab shows its site, or "No site". Add the address the central server sees as a network of the site, or pin the device or its folder.
 - The node has no address for the computer. A computer that registered from a public address needs the node's public address, one from a private address its LAN address. The **Addresses** column on the Sites page shows what the node reported. See [How a device's site is found](#how-a-devices-site-is-found).
-- The organization's network policy **Allowed relay servers** doesn't list the node's address. The central server then skips the node, and its log says "excluded by allowed_relay_servers".
+- The organization's [network policy](/docs/console/policies#what-takes-effect-today) **Allowed relay servers** doesn't list the node's address. The central server then skips the node, and its log says "excluded by allowed_relay_servers".
 - The computers connected directly. **Connection sessions** then shows **Direct** under the transport.
 
 ### Computers at a site without internet stay offline

@@ -94,9 +94,9 @@ Under **Create a report**, choose the period with **From** and **To**, or leave 
 | **App usage** | Active and idle time and the most used apps, from devices with activity tracking |
 | **Security** | Banned devices, data loss prevention events and recent audit log entries |
 | **Tickets** | Tickets by status, category and priority |
-| **Network checks** | Which monitored hosts are up or down, with their last response time |
-| **Inventory** | Operating systems and average memory of devices that send an inventory |
-| **Alerts** | Alert rules and the alerts they triggered |
+| **Network checks** | Which [monitored hosts](/docs/console/network-monitoring) are up or down, with their last response time |
+| **Inventory** | Operating systems and average memory of devices that send an [inventory](/docs/console/inventory) |
+| **Alerts** | [Alert rules](/docs/console/alerts-and-automation) and the alerts they triggered |
 
 The report shows on the page and isn't kept until you save it. **Download** offers it **As JSON** or **As CSV (main table)**. **Save report** keeps a copy under a name you choose; the copy stays as it was and later changes don't update it.
 

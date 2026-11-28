@@ -89,6 +89,6 @@ Members who sign in to the RustDesk client get these contacts in their address b
 
 ## Settings and deleting
 
-The **Settings** tab lists under **All stored settings** every value saved for the organization, including policies set on the **Policies** page. The rules that devices follow when someone connects are set on that page, which **Open Policies** on this tab opens; what each person may do in a session is set with the [client features](/docs/people/permissions#client-features).
+The **Settings** tab lists under **All stored settings** every value saved for the organization, including policies set on the [Policies](/docs/console/policies) page. The rules that devices follow when someone connects are set on that page, which **Open Policies** on this tab opens; what each person may do in a session is set with the [client features](/docs/people/permissions#client-features).
 
 To delete an organization, click **Delete organization…** under **Delete** on the Settings tab, or **Delete** in its row menu on the list, and confirm. This deletes the client sign-ins, invitations, settings and shared address book of the organization and the stored device passwords. Server accounts stay, and the devices stay on the server without an organization. It cannot be undone.

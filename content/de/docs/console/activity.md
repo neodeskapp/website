@@ -93,9 +93,9 @@ Wähle unter **Bericht erstellen** den Zeitraum mit **Von** und **Bis**, oder la
 | **App-Nutzung** | Aktive Zeit, Leerlaufzeit und die meistgenutzten Apps, von Geräten mit Aktivitätserfassung |
 | **Sicherheit** | Gesperrte Geräte, Ereignisse aus dem Schutz vor Datenabfluss und die letzten Einträge im Audit-Protokoll |
 | **Tickets** | Tickets nach Status, Kategorie und Priorität |
-| **Netzwerkprüfungen** | Welche überwachten Hosts erreichbar sind und welche nicht, mit ihrer letzten Antwortzeit |
-| **Inventar** | Betriebssysteme und durchschnittlicher Arbeitsspeicher der Geräte, die ein Inventar senden |
-| **Alarme** | Alarmregeln und die Alarme, die sie ausgelöst haben |
+| **Netzwerkprüfungen** | Welche [überwachten Hosts](/docs/console/network-monitoring) erreichbar sind und welche nicht, mit ihrer letzten Antwortzeit |
+| **Inventar** | Betriebssysteme und durchschnittlicher Arbeitsspeicher der Geräte, die ein [Inventar](/docs/console/inventory) senden |
+| **Alarme** | [Alarmregeln](/docs/console/alerts-and-automation) und die Alarme, die sie ausgelöst haben |
 
 Der Bericht erscheint auf der Seite und wird erst aufbewahrt, wenn du ihn speicherst. **Herunterladen** bietet ihn **Als JSON** oder **Als CSV (Haupttabelle)** an. **Bericht speichern** legt eine Kopie unter einem Namen deiner Wahl ab; die Kopie bleibt, wie sie ist, spätere Änderungen fließen nicht in sie ein.
 

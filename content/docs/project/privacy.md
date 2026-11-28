@@ -75,8 +75,8 @@ With LDAP or Active Directory, the server connects to the directory server when 
 
 These reach only the addresses someone enters in the console:
 
-- **Network monitoring** pings the targets, opens their ports or requests their URLs.
-- **Network tools** checks certificates and looks up DNS records of the names you enter.
+- [Network monitoring](/docs/console/network-monitoring) pings the targets, opens their ports or requests their URLs.
+- [Network tools](/docs/console/network-tools) checks certificates and looks up DNS records of the names you enter.
 - [Remote targets](/docs/console/remote-targets) connect to the RDP and VNC hosts you add, through guacd.
 - Wake-on-LAN sends a broadcast on the server's own network.
 
