@@ -29,7 +29,7 @@ In Docker these numbers may be the Docker host's rather than the container's.
 
 **Uptime** shows how long the ID and relay server, the web console and the machine have been running. Restarting the console doesn't reset the machine's time. Restarts of the server are listed in the [audit log](/docs/console/activity#audit-log).
 
-**Technical details** folds out the host name, the platform, the kernel and the process ID.
+**Technical details** folds out the host name, the platform, the kernel, the Go version and the process ID.
 
 The **Server status** widget on the [overview](/docs/console/overview#server-status) opens this tab.
 
