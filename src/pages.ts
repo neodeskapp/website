@@ -3,6 +3,7 @@
 // neodeskapp/.github, the docs (Hardening, Security model, Privacy) and the release data
 // the build reads; what those don't say is not on the pages.
 import type { ClientOffer, ClientRelease } from './client-release.ts';
+import { iconSvg } from './icons.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -49,8 +50,10 @@ const head = (title: string, lead: string) => `    <h1 class="display">${esc(tit
 const h2 = (id: string, text: string) => `    <h2 id="${id}">${esc(text)}</h2>`;
 const p = (html: string) => `    <p>${html}</p>`;
 const list = (items: string[]) => `    <ul>\n${items.map((x) => `      <li>${x}</li>`).join('\n')}\n    </ul>`;
-/** Links with a line under each, as the docs list their pages */
-const rows = (items: [string, string][]) => `    <ul class="rows">\n${items.map(([link, text]) => `      <li>${link}<p>${text}</p></li>`).join('\n')}\n    </ul>`;
+/** Links with a line under each and a glyph of src/icons in front, as the docs list their pages */
+type Row = [icon: string, link: string, text: string];
+const rows = (items: Row[]) =>
+	`    <ul class="rows">\n${items.map(([icon, link, text]) => `      <li class="tile"><span class="row-icon">${iconSvg(icon)}</span>${link}<p>${text}</p></li>`).join('\n')}\n    </ul>`;
 const address = (country: string) => `    <address class="page-address">${esc(COMPANY.name)}<br>${esc(COMPANY.street)}<br>${esc(COMPANY.city)}<br>${esc(country)}</address>`;
 
 function en(c: SitePageContext): SitePage[] {
@@ -68,15 +71,15 @@ function en(c: SitePageContext): SitePage[] {
 				head('Support', 'Where to get help with NeoDesk, and what to send along so someone can answer.'),
 				h2('look-it-up', 'Look it up'),
 				rows([
-					[to(c.docs('/docs/'), 'Documentation'), 'Installing, the console page by page, running the server and the command line.'],
-					[to(c.docs('/docs/operations/troubleshooting'), 'Troubleshooting'), 'What to check when something does not work.'],
-					[to(c.page('download'), 'Download'), 'The desktop client for Windows, macOS and Linux.']
+					['menu_book', to(c.docs('/docs/'), 'Documentation'), 'Installing, the console page by page, running the server and the command line.'],
+					['troubleshoot', to(c.docs('/docs/operations/troubleshooting'), 'Troubleshooting'), 'What to check when something does not work.'],
+					['download', to(c.page('download'), 'Download'), 'The desktop client for Windows, macOS and Linux.']
 				]),
 				h2('ask', 'Ask'),
 				p('Help with questions is free.'),
 				rows([
-					[out(c.discord, 'NeoDesk Discord'), 'Questions, help and announcements.'],
-					[out(`${c.repo}/discussions`, 'Discussions on GitHub'), 'Questions and ideas that should stay findable.']
+					['chat', out(c.discord, 'NeoDesk Discord'), 'Questions, help and announcements.'],
+					['forum', out(`${c.repo}/discussions`, 'Discussions on GitHub'), 'Questions and ideas that should stay findable.']
 				]),
 				h2('report-a-bug', 'Report a bug'),
 				p(`Open an issue in ${out(`${c.repo}/issues`, 'the issues on GitHub')}. It helps to include:`),
@@ -103,20 +106,20 @@ function en(c: SitePageContext): SitePage[] {
 				h2('server', 'Server'),
 				p(`The current version is <b>${esc(c.version)}</b>.${candidate(c.version)}`),
 				rows([
-					[out(`${c.repo}/releases/tag/v${c.version}`, `Release notes of ${c.version}`), 'What this version changes, on GitHub.'],
-					[out(`${c.repo}/blob/main/CHANGELOG.md`, 'Changelog'), 'Every version, newest first.'],
-					[to(c.docs('/docs/operations/updating'), 'Updating'), 'How to update a server, for each way of installing it.'],
-					[out(`${c.repo}/releases`, 'All server releases'), 'Every release with its files, on GitHub.']
+					['receipt_long', out(`${c.repo}/releases/tag/v${c.version}`, `Release notes of ${c.version}`), 'What this version changes, on GitHub.'],
+					['history', out(`${c.repo}/blob/main/CHANGELOG.md`, 'Changelog'), 'Every version, newest first.'],
+					['update', to(c.docs('/docs/operations/updating'), 'Updating'), 'How to update a server, for each way of installing it.'],
+					['package_2', out(`${c.repo}/releases`, 'All server releases'), 'Every release with its files, on GitHub.']
 				]),
 				h2('client', 'Desktop client'),
 				...(c.client.main
 					? [
 							p(clientLine(c.client.main)),
 							rows([
-								[to(c.page('download'), 'Download'), 'The file for your computer, and every file with its checksum.'],
-								[out(c.client.main.page, `Release notes of ${c.client.main.version}`), 'What this version changes, on GitHub.'],
-								...(c.client.preview ? [[out(c.client.preview.page, `Preview: ${c.client.preview.version}`), `The next version, published ${dateOf(c.client.preview.published, c.dateLocale)}, for testing.`] as [string, string]] : []),
-								[out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']
+								['download', to(c.page('download'), 'Download'), 'The file for your computer, and every file with its checksum.'],
+								['receipt_long', out(c.client.main.page, `Release notes of ${c.client.main.version}`), 'What this version changes, on GitHub.'],
+								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Preview: ${c.client.preview.version}`), `The next version, published ${dateOf(c.client.preview.published, c.dateLocale)}, for testing.`] as Row] : []),
+								['package_2', out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']
 							])
 						]
 					: [p(`There is no published release of the client yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
@@ -155,9 +158,9 @@ function en(c: SitePageContext): SitePage[] {
 				p(`${out(`https://github.com/neodeskapp/.github/blob/main/SECURITY.md`, 'The security policy')} lists what is in scope and what is not.`),
 				h2('your-server', 'Your own server'),
 				rows([
-					[to(c.docs('/docs/operations/security'), 'Hardening'), 'The settings and steps that make a server on the internet safer.'],
-					[to(c.docs('/docs/development/security-model'), 'Security model'), 'What the server trusts and how the code protects each boundary.'],
-					[to(c.docs('/docs/project/privacy'), 'Privacy'), 'What NeoDesk keeps on your server, and every host it contacts.']
+					['shield', to(c.docs('/docs/operations/security'), 'Hardening'), 'The settings and steps that make a server on the internet safer.'],
+					['policy', to(c.docs('/docs/development/security-model'), 'Security model'), 'What the server trusts and how the code protects each boundary.'],
+					['privacy_tip', to(c.docs('/docs/project/privacy'), 'Privacy'), 'What NeoDesk keeps on your server, and every host it contacts.']
 				])
 			].join('\n')
 		},
@@ -228,15 +231,15 @@ function de(c: SitePageContext): SitePage[] {
 				head('Support', 'Wo du Hilfe zu NeoDesk bekommst, und was du mitschicken solltest, damit jemand antworten kann.'),
 				h2('look-it-up', 'Nachlesen'),
 				rows([
-					[to(c.docs('/docs/'), 'Dokumentation'), 'Die Installation, die Konsole Seite für Seite, der Betrieb des Servers und die Kommandozeile.'],
-					[to(c.docs('/docs/operations/troubleshooting'), 'Fehlersuche'), 'Was du prüfst, wenn etwas nicht funktioniert.'],
-					[to(c.page('download'), 'Download'), 'Der Desktop-Client für Windows, macOS und Linux.']
+					['menu_book', to(c.docs('/docs/'), 'Dokumentation'), 'Die Installation, die Konsole Seite für Seite, der Betrieb des Servers und die Kommandozeile.'],
+					['troubleshoot', to(c.docs('/docs/operations/troubleshooting'), 'Fehlersuche'), 'Was du prüfst, wenn etwas nicht funktioniert.'],
+					['download', to(c.page('download'), 'Download'), 'Der Desktop-Client für Windows, macOS und Linux.']
 				]),
 				h2('ask', 'Fragen'),
 				p('Hilfe bei Fragen ist kostenlos.'),
 				rows([
-					[out(c.discord, 'NeoDesk-Discord'), 'Fragen, Hilfe und Ankündigungen.'],
-					[out(`${c.repo}/discussions`, 'Diskussionen auf GitHub'), 'Fragen und Ideen, die auffindbar bleiben sollen.']
+					['chat', out(c.discord, 'NeoDesk-Discord'), 'Fragen, Hilfe und Ankündigungen.'],
+					['forum', out(`${c.repo}/discussions`, 'Diskussionen auf GitHub'), 'Fragen und Ideen, die auffindbar bleiben sollen.']
 				]),
 				h2('report-a-bug', 'Einen Fehler melden'),
 				p(`Leg ein Issue in ${out(`${c.repo}/issues`, 'den Issues auf GitHub')} an. Es hilft, wenn du dazuschreibst:`),
@@ -263,20 +266,20 @@ function de(c: SitePageContext): SitePage[] {
 				h2('server', 'Server'),
 				p(`Die aktuelle Version ist <b>${esc(c.version)}</b>.${candidate(c.version)}`),
 				rows([
-					[out(`${c.repo}/releases/tag/v${c.version}`, `Release Notes von ${c.version}`), 'Was diese Version ändert, auf GitHub.'],
-					[out(`${c.repo}/blob/main/CHANGELOG.md`, 'Changelog'), 'Jede Version, die neueste zuerst.'],
-					[to(c.docs('/docs/operations/updating'), 'Aktualisieren'), 'Wie du einen Server aktualisierst, für jede Art der Installation.'],
-					[out(`${c.repo}/releases`, 'Alle Server-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
+					['receipt_long', out(`${c.repo}/releases/tag/v${c.version}`, `Release Notes von ${c.version}`), 'Was diese Version ändert, auf GitHub.'],
+					['history', out(`${c.repo}/blob/main/CHANGELOG.md`, 'Changelog'), 'Jede Version, die neueste zuerst.'],
+					['update', to(c.docs('/docs/operations/updating'), 'Aktualisieren'), 'Wie du einen Server aktualisierst, für jede Art der Installation.'],
+					['package_2', out(`${c.repo}/releases`, 'Alle Server-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 				]),
 				h2('client', 'Desktop-Client'),
 				...(c.client.main
 					? [
 							p(clientLine(c.client.main)),
 							rows([
-								[to(c.page('download'), 'Download'), 'Die Datei für deinen Computer, und jede Datei mit Prüfsumme.'],
-								[out(c.client.main.page, `Release Notes von ${c.client.main.version}`), 'Was diese Version ändert, auf GitHub.'],
-								...(c.client.preview ? [[out(c.client.preview.page, `Vorschau: ${c.client.preview.version}`), `Die nächste Version, veröffentlicht am ${dateOf(c.client.preview.published, c.dateLocale)}, zum Testen.`] as [string, string]] : []),
-								[out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
+								['download', to(c.page('download'), 'Download'), 'Die Datei für deinen Computer, und jede Datei mit Prüfsumme.'],
+								['receipt_long', out(c.client.main.page, `Release Notes von ${c.client.main.version}`), 'Was diese Version ändert, auf GitHub.'],
+								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Vorschau: ${c.client.preview.version}`), `Die nächste Version, veröffentlicht am ${dateOf(c.client.preview.published, c.dateLocale)}, zum Testen.`] as Row] : []),
+								['package_2', out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 							])
 						]
 					: [p(`Vom Client gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
@@ -315,9 +318,9 @@ function de(c: SitePageContext): SitePage[] {
 				p(`${out(`https://github.com/neodeskapp/.github/blob/main/SECURITY.md`, 'Die Sicherheitsrichtlinie')} nennt, was dazugehört und was nicht.`),
 				h2('your-server', 'Dein eigener Server'),
 				rows([
-					[to(c.docs('/docs/operations/security'), 'Härtung'), 'Die Einstellungen und Schritte, die einen Server im Internet sicherer machen.'],
-					[to(c.docs('/docs/development/security-model'), 'Sicherheitsmodell'), 'Wem der Server vertraut und wie der Code jede Grenze schützt.'],
-					[to(c.docs('/docs/project/privacy'), 'Datenschutz'), 'Was NeoDesk auf deinem Server speichert, und jeden Host, den es kontaktiert.']
+					['shield', to(c.docs('/docs/operations/security'), 'Härtung'), 'Die Einstellungen und Schritte, die einen Server im Internet sicherer machen.'],
+					['policy', to(c.docs('/docs/development/security-model'), 'Sicherheitsmodell'), 'Wem der Server vertraut und wie der Code jede Grenze schützt.'],
+					['privacy_tip', to(c.docs('/docs/project/privacy'), 'Datenschutz'), 'Was NeoDesk auf deinem Server speichert, und jeden Host, den es kontaktiert.']
 				])
 			].join('\n')
 		},
