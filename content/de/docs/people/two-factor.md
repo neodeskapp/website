@@ -15,6 +15,8 @@ Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr:
 5. Tippe den sechsstelligen Code, den die App zeigt, in das Feld **Bitte gib einen 6-stelligen Code ein** und klicke auf **Prüfen und einschalten**.
 6. Die Seite zeigt acht **Wiederherstellungscodes**. Bewahre sie an einem sicheren Ort außerhalb des Handys auf, etwa in einem Passwortmanager, und klicke dann auf **Ich habe die Codes gespeichert**.
 
+![Zwei-Faktor-Anmeldung unter Dein Konto während der Einrichtung: die drei Schritte, der QR-Code und der manuelle Schlüssel (beide hier verdeckt), das Feld für den Code und Prüfen und einschalten](shot:two-factor-setup)
+
 Der Bereich zeigt jetzt **Zwei-Faktor-Anmeldung ist aktiv**. Admins sehen dasselbe in der Spalte **Zwei-Faktor-Anmeldung** auf der Seite **Benutzer**. Das Einschalten meldet die anderen Browser deines Kontos ab; der, den du benutzt hast, bleibt angemeldet.
 
 In der App heißt der neue Eintrag NeoDesk, gefolgt von deinem Benutzernamen. Jede App für zeitbasierte Codes funktioniert: Die Codes haben sechs Ziffern und wechseln alle 30 Sekunden.
@@ -111,6 +113,8 @@ Ein Konto mit der Berechtigung **Servereinstellungen ändern** (standardmäßig 
 
 1. Öffne **Einstellungen**, **Anmeldung** und gehe zu **Anmeldung an der Konsole**.
 2. Schalte **Zwei-Faktor-Anmeldung verlangen** ein und klicke auf **Änderungen speichern**.
+
+![Einstellungen, Anmeldung, oben mit den Sitzungen des RustDesk-Clients und darunter Anmeldung an der Konsole, wo Zwei-Faktor-Anmeldung verlangen steht](shot:settings-auth)
 
 Ab dann richtet ein Passwortkonto ohne Zwei-Faktor-Anmeldung sie direkt nach dem Passwort ein, wenn es sich an der Konsole anmeldet. Die Anmeldeseite zeigt **Zwei-Faktor-Anmeldung einrichten** mit dem QR-Code und dem Feld **Manueller Schlüssel**. Die Person scannt den QR-Code, tippt den Code aus der App ein, klickt auf **Bestätigen**, bewahrt die Wiederherstellungscodes auf, klickt auf **Ich habe die Codes gespeichert** und ist dann angemeldet. Die Einrichtung muss innerhalb von 15 Minuten fertig sein, und fünf falsche Codes brechen sie ab; dann beginnt die Anmeldung wieder mit dem Passwort.
 

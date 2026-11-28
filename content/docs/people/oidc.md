@@ -11,6 +11,10 @@ With single sign-on turned on, the sign-in page gets a button that sends people 
 
 Open **Settings**, **Single sign-on**. In the sidebar the page is in the folded part of **Settings**: click **Show … more** there to reach it, or search for it. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
 
+The page has four parts, **Single sign-on**, **Identity provider**, **Accounts** and **Roles**, with links to them at the top and a filter for the settings.
+
+![Settings, Single sign-on, with the switch at the top, the note that single sign-on is off, and the first fields of the identity provider](shot:settings-sso)
+
 The settings are saved in the server's database and apply to the next sign-in without a restart. People who are already signed in stay signed in.
 
 ## Register NeoDesk at the provider

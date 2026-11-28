@@ -7,14 +7,18 @@ related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/us
 
 **Dein Konto** ist eine Seite mit allem, was dein eigenes Konto betrifft. Jedes Konto hat sie. Öffne das Kontomenü, dein Bild oder deine Initialen am Ende der oberen Leiste, und wähle **Dein Konto**.
 
-Die Seite hat diese Teile:
+![Dein Konto mit den Links zu seinen Teilen oben, darunter Profil mit Mein Status und die E-Mail-Adresse](shot:account)
 
-- **Profil**: dein Bild, Benutzername und Rolle, dazu **Mein Status**: **Online**, **Abwesend** oder **Beschäftigt**. Kolleginnen und Kollegen sehen deinen Status im Chat und neben deinem Namen. Das Kontomenü ändert ihn auch. Name, E-Mail und Rolle änderst du hier nicht; das macht ein Admin auf der Seite [Benutzer](/docs/people/users-and-roles).
+Die Seite hat diese Teile, und die Links oben springen zu jedem davon:
+
+- **Profil**: dein Bild, Benutzername und Rolle, dazu **Mein Status**: **Online**, **Abwesend** oder **Beschäftigt**. **Bild hochladen** nimmt eine PNG-, JPG-, WebP- oder GIF-Datei bis 512 KB; sie ersetzt ein Bild aus dem Single Sign-on. Kolleginnen und Kollegen sehen deinen Status im Chat und neben deinem Namen. Das Kontomenü ändert ihn auch. Name und Rolle änderst du hier nicht; das macht ein Admin auf der Seite [Benutzer](/docs/people/users-and-roles).
+- **E-Mail-Adresse**: wohin Passwort-Links und Hinweise zu deinem Konto gehen. **Adresse ändern** schickt einen Bestätigungslink an die neue Adresse, und die Adresse wechselt, sobald der Link benutzt wird; bis dahin zeigt der Teil „Wartet auf Bestätigung“, mit **Link erneut senden** und **Änderung abbrechen**. Ohne die E-Mail-Einstellungen der Konsole sagt der Teil, dass eine Änderung sie braucht, und hat kein Formular. Konten aus einem Verzeichnis oder mit Single Sign-on bekommen ihre Adresse von dort.
 - **Passwort**: Ändere dein eigenes Passwort mit **Aktuelles Passwort**, **Neues Passwort** und **Neues Passwort wiederholen**, dann **Passwort ändern**. Konten aus einem Verzeichnis oder mit Single Sign-on haben kein Passwort in der Konsole und sehen stattdessen einen Hinweis.
 - **Zwei-Faktor-Anmeldung**: einschalten, ausschalten und neue Wiederherstellungscodes erzeugen. Siehe [Zwei-Faktor-Anmeldung](/docs/people/two-factor).
 - **Angemeldete Geräte**: die Browser und Geräte, auf denen dein Konto angemeldet ist, unten beschrieben.
+- **Letzte Anmeldungen und Sicherheitsereignisse**: die Anmeldungen deines Kontos, Änderungen an Passwort und Zwei-Faktor-Anmeldung und jedes Mal, wenn ein Admin NeoDesk mit deinem Konto angesehen hat, die letzten 50, das Neueste zuerst.
 - **API-Tokens**: deine Tokens für Skripte, die Kommandozeile und KI-Agenten. Diesen Teil haben nur Konten mit der Rolle Super-Admin, Administrator, Globaler Administrator oder Serveradministrator. Siehe [API-Tokens](/docs/command-line/api-tokens).
-- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), **Sprache**, die für dein Konto auf jedem Gerät gilt, und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Darstellung**.
+- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), **Sprache**, die für dein Konto auf jedem Gerät gilt, **Zeitzone**, in der Sicherheits-Mails an dich Zeiten nennen, und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Darstellung**.
 
 Das Kontomenü bietet kurze Wege zu einigen davon: **Angemeldete Geräte** öffnet die Liste in einem Seitenfenster, **API-Tokens** öffnet diesen Teil der Seite, und **Design**, **Sprache** und **Barrierefreiheit** ändern dieselben Einstellungen.
 

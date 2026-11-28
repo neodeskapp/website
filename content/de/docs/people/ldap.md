@@ -10,6 +10,10 @@ Ist die LDAP-Anmeldung eingeschaltet, melden sich Personen aus deinem Verzeichni
 
 Öffne **Einstellungen**, **Verzeichnis (LDAP)**. In der Seitenleiste liegt die Seite im eingeklappten Teil von **Einstellungen**: Klicke dort auf **… weitere anzeigen** oder suche nach ihr. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
 
+Die Seite hat vier Teile, **Anmeldung mit dem Verzeichnis**, **Serververbindung**, **Wie Benutzer gefunden werden** und **Gruppen und Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
+
+![Einstellungen, Verzeichnis (LDAP), oben mit dem Schalter, dem Hinweis, dass die LDAP-Anmeldung aus ist, und den Feldern der Serververbindung](shot:settings-ldap)
+
 Die Einstellungen liegen in der Datenbank des Servers. Es gibt keine Umgebungsvariablen dafür, und nach dem Speichern gelten sie ohne Neustart ab der nächsten Anmeldung. Wer schon angemeldet ist, bleibt angemeldet.
 
 ## Einstellungen {#settings}

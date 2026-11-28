@@ -16,6 +16,8 @@ With two-factor sign-in, a password alone no longer opens your account: after th
 5. Type the six-digit code the app shows into **Enter verification code** and click **Verify and turn on**.
 6. The page shows eight **Recovery codes**. Store them somewhere safe outside the phone, such as a password manager, then click **I have saved the codes**.
 
+![Two-factor sign-in on Your account during set-up: the three steps, the QR code and the manual key (both hidden here), the code field and Verify and turn on](shot:two-factor-setup)
+
 The section now says **Two-factor sign-in is on**. Administrators see the same in the **Two-factor sign-in** column on the **Users** page. Turning it on signs out your account's other browsers; the one you used stays signed in.
 
 In the app, the new entry is called NeoDesk followed by your username. Any app for time-based codes works: the codes have six digits and change every 30 seconds.
@@ -112,6 +114,8 @@ An account with the **Change server settings** permission (Super admin, Administ
 
 1. Open **Settings**, **Sign-in**, and go to **Signing in to the console**.
 2. Turn on **Require two-factor sign-in** and click **Save changes**.
+
+![Settings, Sign-in, with RustDesk client sessions at the top and Signing in to the console below it, where Require two-factor sign-in is](shot:settings-auth)
 
 From then on, a password account without two-factor sign-in that signs in to the console sets it up right after the password. The sign-in page shows **Set up two-factor sign-in** with the QR code and the **Manual key**. The person scans it, types the code, clicks **Verify**, stores the recovery codes and clicks **I have saved the codes**, and is then signed in. The set-up has to be done within 15 minutes, and five wrong codes end it; then the sign-in starts again with the password.
 
