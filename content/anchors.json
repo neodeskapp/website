@@ -1268,6 +1268,14 @@
 		"getting-help",
 		"which-one-to-pick"
 	],
+	"getting-started/kubernetes": [
+		"install-with-helm",
+		"what-the-chart-sets-up",
+		"how-the-replicas-share-the-work",
+		"upgrades-and-restarts",
+		"when-valkey-goes-away",
+		"without-helm"
+	],
 	"getting-started/linux": [
 		"requirements",
 		"install",
