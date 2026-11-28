@@ -50,7 +50,7 @@ Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürf
 
 - einem Dump jeder Tabelle der Datenbank, unter SQLite wie unter PostgreSQL,
 - unter SQLite einer konsistenten Kopie der Datenbankdatei,
-- dem Schlüsselpaar, dem API-Schlüssel und `mesh_agent_server.pem`,
+- dem Schlüsselpaar, dem API-Schlüssel, `mesh_agent_server.pem` und dem Steuerzertifikat der Relay-Knoten, `node_control.crt` mit `node_control.key`,
 - dem Sitzungsgeheimnis der Konsole, hochgeladenen Bildern, installierten Schriften, Chat-Dateien und Ticket-Anhängen,
 - den öffentlichen Client-Endpunkten, die in der Konsole gespeichert sind,
 - dem TLS-Zertifikat der Konsole, seinem Schlüssel und seiner CA-Datei, wenn `SSL_CERT_PATH` und die übrigen Variablen sie nennen,
@@ -139,7 +139,7 @@ Wähle unter **Aus einer Sicherung wiederherstellen** eine `.tar.gz`, die auf di
 
 - **Konsolendaten**: Benutzer, Rollen, Einstellungen, Ordner, Gruppen und die übrigen Tabellen der Datenbank, Tabelle für Tabelle ersetzt, dazu die öffentlichen Client-Endpunkte. Das gilt sofort.
 - **Hochgeladene Bilder**: die hochgeladenen Bilder und die installierten Schriften. Dateien mit demselben Namen werden ersetzt.
-- **Serverschlüssel und Geheimnisse**: das Schlüsselpaar, der API-Schlüssel, `mesh_agent_server.pem`, das Sitzungsgeheimnis und die TLS-Dateien der Konsole. Alle werden abgemeldet, und die Clients brauchen den Schlüssel neu, wenn das Backup von einem anderen Server stammt.
+- **Serverschlüssel und Geheimnisse**: das Schlüsselpaar, der API-Schlüssel, `mesh_agent_server.pem`, das Steuerzertifikat der Relay-Knoten, das Sitzungsgeheimnis und die TLS-Dateien der Konsole. Alle werden abgemeldet, und die Clients brauchen den Schlüssel neu, wenn das Backup von einem anderen Server stammt.
 - **Umgebungsdatei (.env)**: die Ports der Konsole, die Datenbankverbindung und Geheimnisse.
 - **Gerätedatenbank des Servers**: die SQLite-Datei des Servers, nur unter SQLite. Sie wird geprüft, neben die Datenbank geschrieben und beim nächsten Start an ihren Platz gesetzt.
 
