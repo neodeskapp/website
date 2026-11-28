@@ -889,6 +889,14 @@
 		"what-the-person-sees",
 		"what-a-session-gives-you"
 	],
+	"console/quick-support/chat": [
+		"open-the-chat",
+		"what-the-person-sees",
+		"files",
+		"what-the-console-keeps",
+		"when-the-session-ends",
+		"who-can-use-it"
+	],
 	"console/quick-support/feedback": [
 		"set-up-the-form",
 		"what-the-person-sees",

@@ -54,24 +54,35 @@ A quick support session gives you the person's screen, mouse and keyboard.
 That is what the app asks them to allow. The server turns every other
 permission of the session off, among them the clipboard, file transfer and
 printing, sound, the camera, the terminal, tunnels, restarting the computer,
-recording, blocking their input and privacy mode. It refuses a file transfer,
-tunnel, RDP, terminal or camera session to their computer with "The person did
-not allow this in their quick support session".
+recording, blocking their input and privacy mode. It refuses a tunnel, RDP,
+terminal or camera session to their computer with "The person did not allow
+this in their quick support session", and a file transfer session too unless
+they allowed files.
 
-Copying text and copying files are separate permissions. The person can allow
-each of them on its own, and the server then turns the clipboard, or file
-transfer and printing, on for that session. The support app of the current
-client release asks only for the screen, mouse and keyboard, so both stay off.
-The choices for them come with the next client release.
+Copying text and copying files are separate permissions. Below the screen,
+mouse and keyboard, the app offers **Copy text between the two computers** and
+**Send and receive files**, both unticked. When the person ticks one, the
+server turns the clipboard, or file transfer and printing, on for that
+session.
+
+The chat works in every session; see
+[Chat in quick support](/docs/console/quick-support/chat).
 
 ## What the person sees
 
 The link opens a page that says who wants to help and offers
 **Download NeoDesk Quick Support** for their system, with the steps: open
-the file, check that it names you, and click **Allow**. When they are done,
-they click **Stop** at the top of their screen or close the app. The app
-comes from the same signed client releases as
+the file, check that it names you, and click **Allow**. The app comes from the
+same signed client releases as
 [Add a computer](/docs/console/add-a-computer#what-the-person-sees).
+
+![The quick support app asking whether Mara Jensen from Fernhill IT may see the screen, with the two choices for text and files, Allow and Decline](shot:quick-support-consent-app "side by side")
+
+The app names you and your company, lists what you can do, and offers the
+two choices above. **Decline** ends the session. After **Allow**, the app
+waits for you to connect, and then the bar at the top of their screen says
+who is connected, with **Chat** and **Stop**. When they are done, they click
+**Stop** or close the app.
 
 When the session ends, the app can ask the person your feedback questions.
 See [Feedback after quick support](/docs/console/quick-support/feedback).

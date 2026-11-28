@@ -59,25 +59,35 @@ Person. Genau darum bittet die App sie. Der Server schaltet jede andere
 Berechtigung der Sitzung aus, darunter die Zwischenablage, die Dateiübertragung
 und das Drucken, den Ton, die Kamera, das Terminal, Tunnel, den Neustart des
 Computers, die Aufzeichnung, das Sperren ihrer Eingabe und den
-Privatsphäre-Modus. Eine Sitzung für Dateiübertragung, Tunnel, RDP, Terminal
-oder Kamera zu ihrem Computer lehnt er mit „The person did not allow this in
-their quick support session“ ab.
+Privatsphäre-Modus. Eine Sitzung für Tunnel, RDP, Terminal oder Kamera zu
+ihrem Computer lehnt er mit „The person did not allow this in their quick
+support session“ ab, eine Sitzung für Dateiübertragung ebenso, außer die Person
+hat Dateien erlaubt.
 
-Text kopieren und Dateien kopieren sind eigene Berechtigungen. Die Person kann
-jede davon für sich erlauben, und der Server schaltet dann für diese Sitzung die
-Zwischenablage oder die Dateiübertragung samt Drucken ein. Die Hilfe-App des
-aktuellen Client-Releases fragt nur nach Bildschirm, Maus und Tastatur, beides
-bleibt also aus. Die Auswahl dafür kommt mit dem nächsten Client-Release.
+Text kopieren und Dateien kopieren sind eigene Berechtigungen. Unter Bildschirm,
+Maus und Tastatur bietet die App **Text zwischen den beiden Computern kopieren**
+und **Dateien senden und empfangen** an, beide nicht angekreuzt. Kreuzt die
+Person eines an, schaltet der Server für diese Sitzung die Zwischenablage oder
+die Dateiübertragung samt Drucken ein.
+
+Der Chat geht in jeder Sitzung; siehe
+[Chat in der Schnellhilfe](/docs/console/quick-support/chat).
 
 ## Was die Person sieht {#what-the-person-sees}
 
 Der Link öffnet eine Seite, die sagt, wer helfen will, und
 **NeoDesk Schnellhilfe herunterladen** für das System der Person anbietet, mit
 den Schritten: die Datei öffnen, prüfen, dass dort dein Name steht, und auf
-**Erlauben** klicken. Ist die Person fertig, klickt sie oben auf ihrem
-Bildschirm auf **Beenden** oder schließt die App. Die App stammt aus denselben
-signierten Client-Releases wie bei
-[Computer hinzufügen](/docs/console/add-a-computer#what-the-person-sees).
+**Erlauben** klicken. Die App stammt aus denselben signierten Client-Releases
+wie bei [Computer hinzufügen](/docs/console/add-a-computer#what-the-person-sees).
+
+![Die Schnellhilfe-App fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, mit den beiden Auswahlen für Text und Dateien, Allow und Decline](shot:quick-support-consent-app "side by side")
+
+Die App nennt dich und deine Firma, zählt auf, was du tun kannst, und bietet
+die beiden Auswahlen von oben an. **Ablehnen** beendet die Sitzung. Nach
+**Erlauben** wartet die App, bis du dich verbindest, und dann sagt die Leiste
+oben auf dem Bildschirm, wer verbunden ist, mit **Chat** und **Beenden**. Ist
+die Person fertig, klickt sie auf **Beenden** oder schließt die App.
 
 Wenn die Sitzung endet, kann die App der Person deine Fragen zur Rückmeldung
 stellen. Siehe [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback).

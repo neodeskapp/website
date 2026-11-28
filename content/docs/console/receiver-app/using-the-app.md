@@ -83,11 +83,15 @@ your screen:
   controlling your computer". While they use the mouse or keyboard, it says
   "is using your computer". When two or more people are connected, it says how
   many.
-- **Chat** opens a chat with them under the bar. **Files** shows up when files
-  are sent between the two computers.
+- **Chat** opens a chat with them under the bar. When they write to you, it
+  opens by itself. Type your answer and press Enter. **Files** shows up when
+  files are sent between the two computers.
 - The arrow on the right shows the details: what they are allowed to do,
   with a switch for each. Turn one off to take it back.
 - You can move the bar: drag it by the dots on the left.
 
 To end the session, click **Stop**. Everyone connected is disconnected at
 once, and the bar goes away.
+
+The same bar, with its chat, shows in a
+[quick support session](/docs/console/quick-support/chat).
