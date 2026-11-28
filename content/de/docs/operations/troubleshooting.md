@@ -30,6 +30,8 @@ Der Linux-Installer schreibt außerdem für jeden Lauf ein eigenes Log, `/tmp/ne
 
 ## Health-Checks {#health-checks}
 
+In der Konsole zeigt [Serverstatus](/docs/operations/server-status), ob ID-Server und Relay laufen und wie ausgelastet der Rechner ist.
+
 Die Konsole beantwortet `/health` und die API `/api/health`, beide ohne Anmeldung. Wo die Konsole antwortet, hängt von der Installationsart ab, weil die Installer für Linux und Windows HTTPS mit einem selbst signierten Zertifikat einschalten.
 
 Docker, wo die Konsole auf 3375 unverschlüsseltes HTTP spricht:

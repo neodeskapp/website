@@ -4,7 +4,7 @@ description: Health-Checks für ein externes Monitoring, Prometheus-Metriken und
 order: 9
 ---
 
-Diese Seite listet auf, was ein externes Monitoring den Server fragen kann, wer die Antworten lesen darf und wo die Audit-Einträge landen. Für die Logs und schnelle Prüfungen von Hand siehe [Fehlersuche](/docs/operations/troubleshooting#where-the-logs-are).
+Diese Seite listet auf, was ein externes Monitoring den Server fragen kann, wer die Antworten lesen darf und wo die Audit-Einträge landen. Für die Logs und schnelle Prüfungen von Hand siehe [Fehlersuche](/docs/operations/troubleshooting#where-the-logs-are). Die Konsole selbst zeigt die Last des Rechners der letzten Minuten unter [Serverstatus](/docs/operations/server-status), und der [Kapazitätstest](/docs/operations/capacity-test) misst, wie viele Verbindungen der Server verkraftet.
 
 ## Health-Checks {#health-checks}
 

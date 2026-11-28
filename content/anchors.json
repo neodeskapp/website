@@ -1370,7 +1370,19 @@
 		"from-the-backup-page",
 		"a-docker-cold-backup",
 		"a-linux-cold-backup",
-		"on-a-new-machine"
+		"on-a-new-machine",
+		"scheduled-backups",
+		"backups-before-updates"
+	],
+	"operations/capacity-test": [
+		"run-the-test",
+		"the-result",
+		"the-badge-on-the-sign-in-page"
+	],
+	"operations/config-files": [
+		"the-files",
+		"edit-a-file",
+		"what-the-console-refuses"
 	],
 	"operations/configuration": [
 		"how-the-server-reads-its-settings",
@@ -1438,6 +1450,11 @@
 		"close-what-you-dont-use",
 		"block-addresses-and-devices",
 		"protect-the-secrets"
+	],
+	"operations/server-status": [
+		"overview",
+		"files",
+		"services"
 	],
 	"operations/sites-and-relay-nodes": [
 		"what-a-relay-node-does",

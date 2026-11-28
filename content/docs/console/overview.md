@@ -133,4 +133,4 @@ The last section shows whether the parts of the server run:
 
 **Ports** is folded. Open it to see the ports the server listens on: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** and **Client API (HTTP)**. What each port is for is explained in [Ports](/docs/operations/ports).
 
-Accounts that may change server settings also get **Open server status**, which opens **Server status** under **Server**.
+Accounts that may change server settings also get **Open server status**, which opens [Server status](/docs/operations/server-status) under **Server**.

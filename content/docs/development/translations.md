@@ -81,4 +81,10 @@ Go Server CI and the [local gate](/docs/development/tests-and-checks#the-local-g
 
 A server you build yourself carries your files, see [Building from source](/docs/development/building). To try changes without building again, start the server with `CONSOLE_LANG_DIR` set to your `lang` folder: it then reads the language files from disk. It reads them when it starts, so restart it after a change.
 
-The console's **Translations** page (`/languages`, for accounts with the **Server configuration** permission) shows how complete each language is, with its status and the number of missing texts. **Show texts** lists every text of a language next to the English one. The page only reads; texts are changed in the files.
+The console's **Translations** page shows how complete each language is. Open **Settings**, then **Translations** (`/languages`); it needs the **Change server settings** permission.
+
+![The Translations page with each language, how much of it is translated, its status and its missing texts](shot:translations)
+
+Each row has the language, its native name and writing direction, the share translated, the status and the number of missing texts. The status is **Reference language** for English and Polish, **Incomplete** when texts are missing, **Needs review** for a complete file whose `needs_review` is set, **File cannot be read** for a broken file, and otherwise **Complete**. **Show texts** lists every text of a language next to the English one, with a search and a **Missing** filter, and the missing texts grouped by the part of the console they belong to.
+
+The page only reads. A server started without `CONSOLE_LANG_DIR` or `CONSOLE_STATIC_DIR` uses the language files built into it, so change the files in the repository and build again, or point `CONSOLE_LANG_DIR` at a folder as above. To change the language you see yourself, use **Your account**, **Preferences**.
