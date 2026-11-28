@@ -21,6 +21,17 @@ The side column of **Join requests** shows which mode is on. A mode saved in the
 
 The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Devices**, **Add computers**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk clients send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
 
+### One computer or many {#token-kinds}
+
+**Create token** asks what the token is for:
+
+- **For one computer**: it works only for the first computer that joins with it.
+- **For many computers**: a rollout token, for example for the [receiver app's installer](/docs/console/receiver-app). Computers join with it until it expires or **Computers allowed** is reached. Both are required; the dialog starts at 100 computers and 30 days. Each computer gets its own access, so the rollout token never signs in as any of them.
+
+Both kinds can name a **Folder** and **Policies**: a computer that joins with the token goes into that folder and gets the policies of that organization. On **Device tokens**, a rollout token shows how many computers joined and how many places are left, for example "12 joined, 88 left". You can raise its limit later but not its expiry. Revoking it stops new computers from joining; computers that already joined keep working.
+
+In **Open** mode an expired, revoked or used-up token doesn't turn the computer away: it joins as any computer would there, without the token's folder and policies.
+
 The mode applies to RustDesk clients. New mesh agents wait for approval in the same list, whatever the mode; see [MeshAgent devices](/docs/console/meshagent#install-the-agent-on-a-device).
 
 ### Changing the mode
@@ -57,7 +68,8 @@ The computer is then approved, as if someone had chosen **Approve** under **Join
 
 The token is not the computer's credential afterwards:
 
-- One token deploys one computer: the first ID it is used for. The **Device** column on **Device tokens** then shows `deploy:<id>`. The token can deploy that computer again, within its uses and its expiry, but nothing else, and it never signs in as that device.
+- A token for one computer deploys one computer: the first ID it is used for. The **Device** column on **Device tokens** then shows `deploy:<id>`. The token can deploy that computer again, within its uses and its expiry, but nothing else, and it never signs in as that device.
+- A rollout token deploys one computer per place, until it expires or its places run out, and is never bound to any of them.
 - A computer the server already knows with the same key gets "Device deployed." again, and nothing changes.
 - Removed, banned and rejected devices stay out.
 
@@ -68,7 +80,7 @@ What the client prints, and what to do:
 | "Device deployed." | Done. |
 | "Server does not require deployment." | The server is in **Open** mode; the computer joins without a token. |
 | "Id `<id>` is already used by another machine on the server." | Another computer has this ID, or waits under it, or the device was renamed. Deploy under another ID with `--id`, or remove the old device. |
-| `{"error":"The device token is invalid, expired, revoked or used up"}` | Make a new token. |
+| `{"error":"The device token is invalid, expired, revoked or used up"}` | Make a new token. For a rollout token whose places ran out, you can also raise **Computers allowed** on **Device tokens**. |
 | `{"error":"This device token belongs to another device"}` | The token deployed another computer already. Make a new one. |
 
 The client sends the request to its **API server**, or to port 21114 on the ID server's host when that field is empty, so that address has to answer from the computer, as for its other API calls. Each address may send 20 such requests a minute, counted together with device registrations; more block the address for five minutes. The activity log records each deploy as **Device enrolled**, and each refused one as **Device registration rejected** with the reason, such as `id_taken` or `deploy_token_rejected`.
