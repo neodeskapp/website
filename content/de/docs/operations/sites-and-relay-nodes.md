@@ -295,7 +295,7 @@ Der zentrale Server begrenzt, wie viele Verbindungen und UDP-Pakete jeder Knoten
 
 ## Wenn ein Knoten ausfällt {#when-a-node-is-down}
 
-Eine Sitzung scheitert nie nur daran, dass ein Relay-Knoten ausgefallen ist. Ist der Knoten, den eine Sitzung nutzen soll, offline, nutzt sie das zentrale Relay. Bestätigt der Knoten eine Sitzung nicht innerhalb von 1,5 Sekunden, schickt der zentrale Server die Sitzung an sein eigenes Relay und schreibt den Grund ins Log. Bei einer Sitzung zwischen zwei Standorten geht die Sitzung bei einem ausgefallenen Knoten auf einen Knoten über, dann auf das zentrale Relay. Die Ausnahme ist ein [Standort ohne Internetzugang](#sites-without-internet-access): Seine Computer haben keinen anderen Weg nach draußen.
+Eine Sitzung scheitert nie nur daran, dass ein Relay-Knoten ausgefallen ist. Ist der Knoten, den eine Sitzung nutzen soll, offline, nutzt sie das zentrale Relay. Bestätigt der Knoten eine Sitzung nicht innerhalb von 2 Sekunden, schickt der zentrale Server die Sitzung an sein eigenes Relay und schreibt den Grund ins Log. Bei einer Sitzung zwischen zwei Standorten geht die Sitzung bei einem ausgefallenen Knoten auf einen Knoten über, dann auf das zentrale Relay. Die Ausnahme ist ein [Standort ohne Internetzugang](#sites-without-internet-access): Seine Computer haben keinen anderen Weg nach draußen.
 
 Die Zusammenfassung des Standorts auf der Seite Standorte zeigt es: „Sein Relay-Knoten ist offline. Die Sitzungen seiner Geräte laufen über das Relay dieses Servers, bis er wieder da ist.“
 
