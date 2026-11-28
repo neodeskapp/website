@@ -49,9 +49,9 @@ export interface Strings {
 	breadcrumb: string;
 	updated: string;
 	copyMarkdown: string;
-	/** The name of the link next to a heading: "Link to this section: {title}" */
+	/** The name of the copy-link icon next to a heading: "Copy link to this section: {title}" */
 	linkToSection: string;
-	/** What the link next to a heading says after a click copied the section's address */
+	/** What screen readers hear after the icon next to a heading copied the section's address */
 	linkCopied: string;
 	copied: string;
 	/** What a copy button says when the browser didn't let it copy */
@@ -154,7 +154,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		breadcrumb: 'Breadcrumb',
 		copied: 'Copied',
 		copyFailed: "Couldn't copy",
-		linkToSection: 'Link to this section: {title}',
+		linkToSection: 'Copy link to this section: {title}',
 		linkCopied: 'Link copied',
 		editOnGitHub: 'Edit on GitHub',
 		previous: 'Previous',
@@ -231,7 +231,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		breadcrumb: 'Navigationspfad',
 		copied: 'Kopiert',
 		copyFailed: 'Kopieren fehlgeschlagen',
-		linkToSection: 'Link zu diesem Abschnitt: {title}',
+		linkToSection: 'Link zu diesem Abschnitt kopieren: {title}',
 		linkCopied: 'Link kopiert',
 		editOnGitHub: 'Auf GitHub bearbeiten',
 		previous: 'Zurück',
