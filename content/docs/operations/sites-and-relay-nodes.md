@@ -42,13 +42,14 @@ The node needs:
 
 The central server needs nothing extra installed. Relay nodes are on by default in every install, and the installers open port 21123. `NODE_CONTROL_PORT=0` in the server's settings turns them off; the Sites page then says "Relay nodes are turned off on this server (NODE_CONTROL_PORT=0)".
 
-<!-- Memory use: the lead fills this in with the Raspberry Pi 4 (1 GB) measurements, idle and with ten relayed sessions.
-
 ### Memory use
 
-TODO
+A relay node needs little memory. These figures were measured on linux/amd64, in a container limited to 1 GB:
 
--->
+- Idle, the node uses about 35 MiB (RSS). About 11 MiB of that is its own working memory, the rest is the mapped program file.
+- With 10 relayed sessions at 4 Mbit/s each way, it stays below 40 MiB, and the figure stays flat over time. At that load it uses about 8% of one x86 core.
+
+CPU use on a Raspberry Pi wasn't measured. The arm64 build only ran under emulation (qemu), which gives an upper bound and no exact figure. A Raspberry Pi 4 with 1 GB has plenty of headroom for a node.
 
 ## Ports
 
@@ -61,7 +62,7 @@ TODO
 
 Open 21117 and 21119 on the node towards the site's computers. When the node has a public address, forward both from it. Open 21125 towards the relay nodes of your other sites, over your VPN or forwarded from the public address, if sessions run between sites. On the central server, 21123 has to be reachable from every node.
 
-For a [site without internet access](#sites-without-internet-access), the node also listens on 21114 to 21116 over TCP and on 21116 over UDP.
+A node at a [site without internet access](#sites-without-internet-access) also listens on 21115, 21116 (TCP and UDP), 21118 and 21121.
 
 The node reads these settings, from its env file, the compose file's `.env` or the Windows service:
 
@@ -73,6 +74,10 @@ The node reads these settings, from its env file, the compose file's `.env` or t
 | `NODE_WS_LAN_ADDR`, `NODE_WS_PUBLIC_ADDR` | the port of the address above plus 2 | Where computers reach the relay over WebSocket. |
 | `NODE_LEG_PORT` | `21125` | The port relay nodes of other sites connect to. `0` turns it off. |
 | `NODE_LEG_LAN_ADDR`, `NODE_LEG_PUBLIC_ADDR` | the host of `NODE_LAN_ADDR` or `NODE_PUBLIC_ADDR` with port 21125 | Where other nodes reach this one over a VPN and from the internet. `none` for none. |
+| `NODE_FORWARD` | off | `Y` passes the ID server and the client API on to the central server, for a [site without internet access](#sites-without-internet-access). |
+| `NODE_FORWARD_SIGNAL_PORT` | `21116` | With `NODE_FORWARD`: the ID server port, TCP and UDP. The NAT type test listens one port below, the ID server over WebSocket two ports above. |
+| `NODE_FORWARD_API_PORT` | `21121` | With `NODE_FORWARD`: the client API port. |
+| `NODE_FORWARD_LISTEN` | the host of `NODE_LAN_ADDR` when it is an IP address, else every address | With `NODE_FORWARD`: the address the forwarded ports listen on. |
 | `NODE_DATA_DIR` | the server's data folder | Where the node keeps `node.key`, its identity, and `node.json`, its enrollment. |
 
 The central server reads one:
@@ -134,7 +139,7 @@ Without more options the node takes the machine's LAN address with port 21117 an
 curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --join <enrollment-string> --public-addr <public-address>
 ```
 
-The installer doesn't change the firewall. It prints the ports to open at the end.
+The installer doesn't open the relay ports in the firewall. It prints the ports to open at the end. Only with `--forward`, for a [site without internet access](#sites-without-internet-access), it opens the forwarded ports.
 
 Run the command again without `--join` to update the node. To remove it:
 
@@ -193,26 +198,94 @@ The script installs the Windows service `NeoDeskRelayNode` ("NeoDesk Relay Node"
 
 ## Site to site
 
-When the two computers of a session are at two sites of the same organization, and both sites have a relay node online, the session runs over both nodes. Each computer connects to its own site's node, and one node opens a connection to the other node's port 21125. That connection uses TLS 1.3 with both nodes' own keys. A node accepts it only for a session the central server sent to exactly these two nodes, and only from the node the central server named.
+When the two computers of a session are at two sites of the same organization, and both sites have a relay node online, the session runs over both nodes. Each computer connects to its own site's node, and one node opens a connection to the other node's leg port, 21125. That connection uses TLS 1.3 with both nodes' own keys. A node accepts it only for a session the central server sent to exactly these two nodes, and only from the node the central server named.
 
-Which address a node dials depends on **VPN group**:
+### VPN groups
 
-- Two sites with the same VPN group reach each other's networks over a VPN. A node dials the other node's LAN address.
-- Otherwise a node dials the other node's public address, so that node needs a public address with port 21125 forwarded.
+Which address a node dials depends on **VPN group**. It is a label of your choice: give every site that reaches the others over the same VPN the same label.
 
-The central server first tries the direction from the initiating computer's node to the other one, then the reverse, so one node that can be reached is enough. A site behind NAT without a port forward can still dial out. When neither direction works, the session goes through one node that both computers can reach, and when there is none, through the central relay.
+- Two sites with the same VPN group reach each other's networks over a VPN. A node dials the other node's private address: `NODE_LEG_LAN_ADDR`, by default the host of its `NODE_LAN_ADDR` with port 21125. The VPN has to route between the two nodes and let 21125 through.
+- Otherwise a node dials the other node's public address: `NODE_LEG_PUBLIC_ADDR`, by default the host of its `NODE_PUBLIC_ADDR` with port 21125. That node needs a public address with port 21125 forwarded to it.
 
-The nodes check each other when they connect and every five minutes. Once two sites have nodes, the **Site to site** section on the Sites page lists these checks: from which site and node to which, **Over** a **Private network** or the **Internet**, the **Result**, which is the time the check took or **Not reached**, and when it was **Checked**.
+Set `NODE_LEG_LAN_ADDR` or `NODE_LEG_PUBLIC_ADDR` when other nodes reach this one at another address or port than its relay, for example a port forward from 21225. `none` reports no address of that kind, so other nodes never dial it there. `NODE_LEG_PORT=0` turns the leg port off.
+
+The Windows script opens 21125 in Windows Firewall, and the compose file publishes it. The Linux installer leaves the firewall alone, so open 21125 there yourself towards the other sites' nodes.
+
+### Checks and fallback
+
+The nodes check each other when they connect and every five minutes. For each online node of the organization at another site, the central server asks the node to open a TLS connection to the address a session would use and check the other node's key, with a timeout of 3 seconds. Once two sites have nodes, the **Site to site** section on the Sites page lists these checks: from which site and node to which, **Over** a **Private network** or the **Internet**, the **Result**, which is the time the connection took or **Not reached**, and when it was **Checked**.
+
+The central server first tries the direction from the initiating computer's node to the other one, then the reverse, so one node that can be reached is enough. A site behind NAT without a port forward can still dial out. A direction whose last check failed is skipped; a pair that wasn't checked yet counts as reachable. When neither direction works, the session goes through one node that both computers can reach, and when there is none, through the central relay. The same happens when a node of the pair is offline, doesn't confirm the session in time or refuses it.
+
+Your sites are connected by a VPN but you don't want relay nodes? See [Without a relay node](#without-a-relay-node-the-central-server-on-your-vpn).
 
 ## Sites without internet access
 
-A site whose network has no route to the internet can still be a site. Its relay node is the only machine there that reaches the central server. The node then also passes the ID server (21115 and 21116, TCP and UDP) and the API (21114) on to the central server over its own connection, and the site's computers use the node's address as their ID server.
+A site whose network has no route to the internet can still be a site. Its relay node is the only machine there that reaches the central server, on port 21123. With forwarding turned on, the node also takes the ID server's ports and the client API for the site's computers and passes their traffic on to the central server over its own TLS connection. The computers then use the node as their ID server.
 
-The node tells the central server each computer's own address, and the central server takes that only from an enrolled node. So site lookup, rate limits and the audit log see the computer's address, not the node's. The computers still check the central server's key.
+### Turn on forwarding
+
+On Linux, add `--forward` to the install command, with the enrollment string in place of `<enrollment-string>`:
+
+```bash
+curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --forward --join <enrollment-string>
+```
+
+On Windows, add `-Forward`, again with the enrollment string in place of `<enrollment-string>`:
+
+```powershell
+& $env:TEMP\neodesk.ps1 -Node -Forward -Join <enrollment-string>
+```
+
+Both installers set `NODE_FORWARD=Y` and open the forwarded ports: the Linux installer in ufw or firewalld when one of them is active, or with iptables when neither is installed, and the Windows script in Windows Firewall, in rules named "NeoDesk relay node - forward …". An update keeps forwarding on. On an installed node, run the command with `--forward` (or `-Forward`) and without `--join` to turn it on.
+
+With Docker, add `NODE_FORWARD=Y` to `.env` and replace the `ports` section of the compose file with `network_mode: host`. Through Docker's published ports, the node would see every computer at the same address inside Docker's network, and the central server couldn't tell them apart.
+
+The node listens on these ports, on its LAN address unless `NODE_FORWARD_LISTEN` says otherwise:
+
+| Port | Protocol | What the computers reach there |
+|---|---|---|
+| 21115 | TCP | The NAT type test |
+| 21116 | TCP and UDP | The ID server |
+| 21118 | TCP | The ID server over WebSocket |
+| 21121 | TCP (HTTP) | The client API |
+
+The relay ports 21117 and 21119 stay as for any node. `NODE_FORWARD_SIGNAL_PORT` and `NODE_FORWARD_API_PORT` change the ports on the node. The node doesn't need to know the central server's ports; it names the service, and the central server picks the port.
+
+### Set up the computers
+
+In the client's network settings at the site:
+
+- **ID server**: the node's LAN address without a port, such as `192.168.10.5`.
+- **Key**: the central server's key, the same as on every other computer.
+- **Relay server** and **API server**: empty. The client then uses the node's relay and its client API on 21121.
+
+The Linux and Windows installers print these settings at the end. Add the site's private network under **Networks** too, so the computers show at the site.
+
+On the Sites page, the node's row gets a **Forwarded devices** column while it forwards any. The device's **Overview** tab shows **Connects through** with "Relay node" and the node's name.
+
+### How sessions run
+
+A computer at such a site reaches only its node, so the central server never sends its sessions to the central relay:
+
+- Two computers forwarded by the same node, or by two nodes of the same site, or one of them at that site: through that node alone. Two computers in the same network behind the same node can still connect directly.
+- The other computer at another site with a node online: over both nodes, as in [Site to site](#site-to-site).
+- The other computer at no site, or at a site without a node online: through the forwarding node alone, when the other computer registered from a public address. That needs a `NODE_PUBLIC_ADDR` it can reach.
+- Anything else has no route, and the connection fails with "Relay temporarily unavailable".
+
+When the node is down, the site's computers show as offline: they have no other way to the central server.
+
+### What the central server trusts
+
+The node tells the central server each computer's own address. So the site lookup, the rate limits, the blocklist and the audit log see the computer's address, not the node's. The central server takes that address only from a node whose control connection is up, which means it is enrolled, not revoked, and its site still exists. It also takes only private addresses and addresses in the node's site's networks, and refuses anything else. Revoking the node closes its forwarded connections at once.
+
+Forwarding passes the bytes on unchanged. The end-to-end encryption between the computers stays, and the computers check the central server's key as before, so a node can't pose as the central server.
+
+The central server limits how many connections and UDP packets each node, and each computer behind it, may send per minute. The node answers over UDP only to computers it heard from in the last five minutes. When two sites without internet use the same private range, and two computers there have the same address and UDP port, the central server sends UDP replies through the node it heard from last.
 
 ## When a node is down
 
-A session never fails only because a relay node is down. When the node a session should use is offline, the session uses the central relay. When the node doesn't confirm a session within 1.5 seconds, the central server sends the session to its own relay and logs why. For a session between two sites, a node that fails moves the session to one node, then to the central relay.
+A session never fails only because a relay node is down. When the node a session should use is offline, the session uses the central relay. When the node doesn't confirm a session within 1.5 seconds, the central server sends the session to its own relay and logs why. For a session between two sites, a node that fails moves the session to one node, then to the central relay. A [site without internet access](#sites-without-internet-access) is the exception: its computers have no other way out.
 
 The site's summary on the Sites page shows it: "Its relay node is offline. Sessions of its devices use this server's relay until it is back."
 
@@ -223,8 +296,8 @@ The site's summary on the Sites page shows it: "Its relay node is offline. Sessi
 - The control connection uses TLS both ways. The node checks the central server's certificate against the fingerprint from the enrollment string, and the central server knows the node by the key the node made when it first started.
 - The node keeps its key in `node.key` and its enrollment in `node.json`, readable by the node's account only. Neither shows in a log.
 - A stolen node key gets only the sessions the central server sends to that node, which are those of its site. Revoke the node in the console: **Revoke** on its row. It gets no new sessions and is disconnected. Sessions it relays at that moment run until they end, and the node can't join again. Deleting a site does the same for all of its nodes.
-- The audit log records creating enrollment strings, nodes that join, renaming and revoking nodes, changes to sites and their networks, and refused connections between nodes.
-- The central server keeps its control certificate in `node_control.crt` and `node_control.key` in its data folder. Back them up with the server's key pair. The console's Backup page doesn't include them, and without them every node has to join again.
+- The audit log records creating enrollment strings, nodes that join, renaming and revoking nodes, changes to sites and their networks, refused connections between nodes, and refused forwarded connections.
+- The central server keeps its control certificate in `node_control.crt` and `node_control.key` in its key folder, next to the server's key pair. A full backup includes both, and restoring it puts them back. Without them every node has to join again.
 
 ## Troubleshooting
 
@@ -251,9 +324,32 @@ On Windows it is the file `C:\NeoDeskRelayNode\logs\server.log`. A node that kee
   ```
 
   A cloud firewall or a reverse proxy in front of the central server has to let 21123 through as plain TCP. The connection has its own TLS and breaks when a proxy ends TLS.
-- "central certificate does not match the pin": the central server has a new control certificate, usually because it was installed again without its data folder. Put back `node_control.crt` and `node_control.key` from a backup and restart the server, or let every node join again: remove it with `--purge` (`-Purge`, or `down -v` with Docker) and install it with a new enrollment string.
-- "central refused the node: bad_token": the enrollment string was used already or is older than 24 hours. Make a new one with **Add relay node**.
-- "central refused the node: revoked": the node was revoked, or its site was deleted. Add it again with a new enrollment string.
+- "central certificate does not match the pin": the central server has a new control certificate, usually because it was installed again without its key folder. Restore a full backup, or put back `node_control.crt` and `node_control.key` from one, and restart the server. Or let every node join again: remove it with `--purge` (`-Purge`, or `down -v` with Docker) and install it with a new enrollment string.
+- "central refused the node: …": the central server refused the control connection. The code after the colon says why; see the next section.
+
+### Refusals in the node's log
+
+When the central server refuses a node, the node logs "central refused the node: " with a code and a short reason, such as "central refused the node: site_gone (the node's site was deleted)". It tries again after its wait. "Join again" below means: remove the node with `--purge` (`-Purge`, or `down -v` with Docker) and install it with a new enrollment string from **Add relay node**.
+
+| Code | What it means | What to do |
+|---|---|---|
+| `bad_token` | The enrollment string is unknown, was used already or is older than 24 hours. | Make a new one with **Add relay node**. |
+| `rate_limited` | More than 10 attempts to join came from the node's address within a minute. | Wait. The node tries again by itself. |
+| `unknown_node` | The central server doesn't know the node's key, and the node sent no enrollment string. This happens after the node's site was deleted, or when the central server was set up again with a new database or one restored from before the node joined. | Join again. |
+| `revoked` | The node was revoked, or its site or organization was deleted while it was connected. It relays its running sessions until they end and takes no new ones. | Join again, at a site that still exists. |
+| `site_gone` | The node's site, or the site of the enrollment string, no longer exists. | Join again, at a site that still exists. |
+| `node_mismatch` | The node's `node.json` names another node than its `node.key` belongs to, usually because one of the files was copied from another node. | Join again. |
+| `replaced` | Another connection with the same key took the node's place. Once, after a network change, is normal. | If it keeps coming back, two machines run with the same key, such as a cloned VM or a copied data folder. Stop one, and let the other join again. |
+| `bad_hello` | The central server couldn't read the node's first message. | Update the node to the central server's release. |
+| `internal` | The central server couldn't read or write its database. | Look at the central server's log. |
+
+A node at a site without internet logs refused forwarded connections as "Central refused the signal forward of " with the computer's address, a code and a reason. The service is `signal`, `nat`, `ws` or `api`.
+
+| Code | What it means | What to do |
+|---|---|---|
+| `not_online` | The node's control connection is down, or the node isn't enrolled. | Fix the control connection first, see above. |
+| `bad_forward` | The computer's address is neither private nor in a network of the node's site, or the central server takes no forwarded traffic. The reason says which. | Add the computer's network to the site under **Networks**. |
+| `rate_limited` | The node, or one computer behind it, opened more connections in a minute than the central server allows. | Look for a computer that keeps reconnecting. |
 
 ### Sessions still go through the central relay
 
@@ -262,12 +358,19 @@ On Windows it is the file `C:\NeoDeskRelayNode\logs\server.log`. A node that kee
 - The organization's network policy **Allowed relay servers** doesn't list the node's address. The central server then skips the node, and its log says "excluded by allowed_relay_servers".
 - The computers connected directly. The **Relay** column then says **Direct**.
 
+### Computers at a site without internet stay offline
+
+- The node's log should say "Forwarding signal …" after it starts. If it doesn't, `NODE_FORWARD` isn't set to `Y`, or another program already uses one of the ports.
+- The computer's **ID server** is the node's LAN address, and its **Key** is the central server's key. A key that doesn't match makes the client refuse the server.
+- The node's firewall lets 21115, 21116 (TCP and UDP), 21118 and 21121 through from the site's network.
+- With Docker, the node runs with `network_mode: host`.
+
 ### Stock RustDesk clients
 
 Newer stock RustDesk clients check the relay address in a relay request against the relay they were told about, and drop a request that doesn't match; see [The relay address a device is sent](/docs/development/rustdesk-compatibility#the-relay-address-a-device-is-sent). A session through a relay node sends the computer that is connected to the node's address. When that computer runs such a stock RustDesk client, it can drop the request, and the connection times out. The NeoDesk client connects to the address it gets. Use it on computers at sites with a relay node.
 
 ## Without a relay node: the central server on your VPN
 
-If your sites are already connected by a VPN, there is a way to keep sessions off the internet without any relay node. Put the central server on the VPN, and give the computers its private address as their ID server and relay: set **Public ID server** under **Settings**, **General** to that address, and set up the clients with it. Signalling and relayed sessions then run over your VPN, and nothing needs to be installed at the sites.
+If your sites are already connected by a VPN, you can keep sessions off the internet without any relay node. Put the central server on the VPN, and give the computers its private address as their ID server and relay: under **Settings**, **General**, **Public client endpoints**, set **Public ID server** and **Public relay server** to that address, and set up the clients with it. Signalling and relayed sessions then run over your VPN, and nothing needs to be installed at the sites. Computers that aren't on the VPN can't reach that address, so this suits setups where every computer is.
 
 The difference is where the traffic goes. Every relayed session runs through the central server, also between two computers in the same office, so the VPN links to the central server carry all of it. With a relay node, a session between two computers at a site stays on that site's network.

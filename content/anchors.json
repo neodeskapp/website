@@ -1406,7 +1406,16 @@
 		"the-node-shows-as-offline",
 		"sessions-still-go-through-the-central-relay",
 		"stock-rustdesk-clients",
-		"without-a-relay-node-the-central-server-on-your-vpn"
+		"without-a-relay-node-the-central-server-on-your-vpn",
+		"memory-use",
+		"vpn-groups",
+		"checks-and-fallback",
+		"turn-on-forwarding",
+		"set-up-the-computers",
+		"how-sessions-run",
+		"what-the-central-server-trusts",
+		"refusals-in-the-nodes-log",
+		"computers-at-a-site-without-internet-stay-offline"
 	],
 	"operations/troubleshooting": [
 		"where-the-logs-are",
