@@ -28,13 +28,28 @@ const CASES: Record<string, [string, string][]> = {
 		['RELAY_SERVERS', '/docs/operations/configuration/#addresses-and-ports'],
 		['two-factor', '/docs/people/two-factor/'],
 		['rustdesk web console', '/docs/use-cases/rustdesk-web-console/'],
-		['--include-deleted', '/docs/command-line/reference/devices/#neodesk-devices-list']
+		['--include-deleted', '/docs/command-line/reference/devices/#neodesk-devices-list'],
+		// Whole words: not "support" or "reports"
+		['port', '/docs/operations/ports/'],
+		// Filler words, a typo, another form of the word, a synonym
+		['how do I reset my password', '/docs/command-line/reference/users/#neodesk-users-reset-password'],
+		['pasword rules', '/docs/people/users-and-roles/#password-rules'],
+		['updates', '/docs/operations/updating/'],
+		['sso', '/docs/people/oidc/'],
+		// The guides before the command reference, unless the reader types a command
+		['backups', '/docs/operations/backup/'],
+		['users', '/docs/people/users-and-roles/'],
+		['neodesk users', '/docs/command-line/reference/users/'],
+		['relay', '/docs/operations/sites-and-relay-nodes/']
 	],
 	'/de/docs/': [
 		['Docker installieren', '/de/docs/getting-started/docker/'],
 		['devices list', '/de/docs/command-line/reference/devices/#neodesk-devices-list'],
 		['Zwei-Faktor', '/de/docs/people/two-factor/'],
-		['Ports', '/de/docs/operations/ports/']
+		['Ports', '/de/docs/operations/ports/'],
+		['Passwort zurücksetzen', '/de/docs/command-line/reference/users/#neodesk-users-reset-password'],
+		['Gruppen', '/de/docs/console/devices/#groups'],
+		['aktualisieren', '/de/docs/operations/updating/']
 	]
 };
 
