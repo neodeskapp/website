@@ -119,7 +119,8 @@ endet mit dem Admin-Passwort und der Zusammenfassung.
 - Öffnet diese Ports in ufw oder firewalld, wenn eines davon aktiv ist, oder
   legt iptables-Regeln an, wenn keines von beiden installiert ist: 21115, 21116
   für TCP und UDP, 21117, 21121, 21122 für CDAP-Geräte-Agents, außer die
-  env-Datei setzt `CDAP_ENABLED=N`, und die Ports 3375 und 5443 der Konsole.
+  env-Datei setzt `CDAP_ENABLED=N`, 21123 für Relay-Knoten, außer sie setzt
+  `NODE_CONTROL_PORT=0`, und die Ports 3375 und 5443 der Konsole.
   Ein ufw oder firewalld, das installiert, aber ausgeschaltet ist, bleibt, wie
   es ist, und der Installer legt dann gar keine Regeln an. Wählst du danach
   bei der TLS-Frage einen Reverse Proxy auf demselben Server, schließt es die

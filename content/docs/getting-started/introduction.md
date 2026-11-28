@@ -50,7 +50,7 @@ give it HTTPS on 5443, and 3375 sends browsers there. The server's own API
 listens on 21114, which also answers RustDesk clients that leave the API server
 empty; on Linux and Windows other hosts get only the client API there, and the
 whole API answers this machine and the addresses in `API_ALLOW_FROM`. CDAP
-device agents connect on 21122. [Ports](/docs/operations/ports) lists them all and says which ones
+device agents connect on 21122, and relay nodes at your sites on 21123. [Ports](/docs/operations/ports) lists them all and says which ones
 clients need.
 
 The web console is a Svelte app. It is built into the binary when the binary is

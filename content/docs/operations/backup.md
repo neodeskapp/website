@@ -52,7 +52,7 @@ A full backup holds every secret of the server, so only Super admin and Administ
 
 - a dump of every table of the database, on SQLite and on PostgreSQL,
 - on SQLite, a consistent copy of the database file,
-- the key pair, the API key and `mesh_agent_server.pem`,
+- the key pair, the API key, `mesh_agent_server.pem`, and the relay nodes' control certificate `node_control.crt` with `node_control.key`,
 - the console's session secret, uploaded pictures, installed fonts, chat files and ticket attachments,
 - the public client endpoints saved in the console,
 - the console's TLS certificate, its key and its CA file, when `SSL_CERT_PATH` and the others name them,
@@ -141,7 +141,7 @@ Under **Restore from a backup**, choose a `.tar.gz` made on this page (or an old
 
 - **Console data**: users, roles, settings, folders, groups and the rest of the database tables, replaced table by table, and the public client endpoints. It applies at once.
 - **Uploaded images**: the uploaded pictures and the installed fonts. Files with the same name are replaced.
-- **Server keys and secrets**: the key pair, the API key, `mesh_agent_server.pem`, the session secret and the console's TLS files. Everyone is signed out, and clients need the key again if the backup comes from another server.
+- **Server keys and secrets**: the key pair, the API key, `mesh_agent_server.pem`, the relay nodes' control certificate, the session secret and the console's TLS files. Everyone is signed out, and clients need the key again if the backup comes from another server.
 - **Environment file (.env)**: the console's ports, database connection and secrets.
 - **Server device database**: the SQLite file of the server, on SQLite only. It is checked, written next to the database, and put in place at the next start.
 

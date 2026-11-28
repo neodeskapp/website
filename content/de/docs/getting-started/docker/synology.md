@@ -86,8 +86,10 @@ zu tun. Kann der Benutzer nicht in `/opt/neodesk/data` schreiben, steht im Log
 
 ## Firewall und Router {#firewall-and-router}
 
-Ist die DSM-Firewall eingeschaltet, erlaube 21115 bis 21119, 21121 und 21122
-über TCP, 21116 über UDP und den Port der Konsole. Für Geräte außerhalb deines
+Ist die DSM-Firewall eingeschaltet, erlaube 21115 bis 21119 und 21121 bis 21123
+über TCP, 21116 über UDP und den Port der Konsole. 21123 ist für Relay-Knoten an
+deinen anderen Standorten; leite ihn auch auf dem Router weiter, wenn sie das NAS
+über das Internet erreichen. Für Geräte außerhalb deines
 Netzwerks leite auf deinem Router 21115 bis 21117 und 21121 über TCP sowie
 21116 über UDP weiter. RustDesk-Clients schicken ihre Systeminformationen und
 Anmeldungen an die API auf 21121. Halte den Port der Konsole vom Internet fern,

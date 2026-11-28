@@ -136,7 +136,8 @@ certificate by itself.
 - Opens these ports in Windows Firewall, for every network profile: 21114 for
   RustDesk clients without an API server setting, 21115, 21116 for TCP and UDP,
   21117, 21121, 21122 for CDAP device agents unless the env
-  file sets `CDAP_ENABLED=N`, and the console's 3375 and 5443. When
+  file sets `CDAP_ENABLED=N`, 21123 for relay nodes unless it sets
+  `NODE_CONTROL_PORT=0`, and the console's 3375 and 5443. When
   `TRUST_PROXY` says a reverse proxy is in front, it closes the console's two
   rules again.
 - Starts the server and waits until the API, the console and the ports 21116 and

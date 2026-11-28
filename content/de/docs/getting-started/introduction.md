@@ -56,7 +56,7 @@ Browser dorthin weiter. Die eigene API des Servers lauscht auf 21114, das auch
 RustDesk-Clients antwortet, die den API-Server leer lassen; unter Linux und
 Windows bekommen andere Hosts dort nur die Client-API, die ganze API antwortet
 diesem Rechner und den Adressen in `API_ALLOW_FROM`. CDAP-Geräte-Agents
-verbinden sich auf 21122. [Ports](/docs/operations/ports) listet alle auf und sagt, welche davon
+verbinden sich auf 21122, Relay-Knoten an deinen Standorten auf 21123. [Ports](/docs/operations/ports) listet alle auf und sagt, welche davon
 die Clients brauchen.
 
 Die Web-Konsole ist eine Svelte-App. Sie wird beim Bauen in das Binary
