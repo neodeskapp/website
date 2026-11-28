@@ -222,7 +222,7 @@ deines Servers, und jede Person bekommt sie in der Sprache ihres Kontos. Pro
 Wartezeit gibt es eine Mail; eine Antwort aus der Konsole beendet das Warten.
 
 Die Konsole schickt sie über den Mailserver unter **Einstellungen**,
-**E-Mail**.
+**E-Mail**; siehe [E-Mail-Einstellungen](/docs/console/settings/email).
 
 ## Chat-Einstellungen für diesen Server {#chat-settings-for-this-server}
 

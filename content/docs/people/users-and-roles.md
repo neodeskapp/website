@@ -15,7 +15,7 @@ You need a role that may create accounts: Super admin, Administrator or Global a
 
 1. Open **People**, then **Users**, and click **Add user**.
 2. Choose how the person gets a password:
-   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Email** (see [Mail](/docs/operations/configuration#mail)) it can't be chosen.
+   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
    - **Set a password now**: enter a **Username** of 3 to 64 characters (letters, digits, dot, underscore, at sign or hyphen) and a **Password** that meets the [password rules](#password-rules), and pass the password on yourself. Optionally enter an **Email**.
 3. Pick a **Role**. The list only offers roles you may give (see [who can give which role](#who-can-give-which-role)).
 4. Under **Device access**, choose what the person may see (see [which devices a user sees](#which-devices-a-user-sees)).

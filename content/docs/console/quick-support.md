@@ -24,7 +24,8 @@ The console makes the link at once. It works once, for one hour.
 ![The Quick support dialog with the session link and the QR code, waiting for the person](shot:quick-support)
 
 The link comes first: send it with **Copy**, or with **Send by email** when
-email is set up under **Settings**, **Email**. The QR code with its caption
+email is set up under **Settings**, **Email** (see
+[Email settings](/docs/console/settings/email)). The QR code with its caption
 sits beside it, for a phone. As for invites, the link uses
 the console's public address and warns when that is plain HTTP; see
 [Add a computer](/docs/console/add-a-computer#send-the-link).

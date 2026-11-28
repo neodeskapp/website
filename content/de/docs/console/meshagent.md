@@ -17,6 +17,8 @@ Die Schicht ist eingeschaltet, außer der Server startet mit `MESH_ENABLED=N`, s
 | **Server-ID** | Die ID des Agenten-Zertifikats, die jede .msh-Datei nennt |
 | **Agenten-Zertifikat** | Ob die Datei `mesh_agent_server.pem` existiert und seit wann |
 
+![Der Tab MeshCentral mit eingeschalteter Schicht, der Server-ID, der Standard-Mesh-Gruppe und dem Download der .msh-Datei](shot:settings-meshcentral)
+
 Agenten verbinden sich über HTTPS mit der eigenen Adresse der Konsole, unter `/agent.ashx`. Die Konsole reicht `/agent.ashx`, `/meshrelay.ashx` und `/control.ashx` an die Schicht weiter, die im selben Programm läuft. Die Konsole muss deshalb unter der Adresse, die die Agenten nutzen, über HTTPS erreichbar sein: entweder hinter einem [Reverse Proxy mit TLS](/docs/operations/reverse-proxy-tls), der WebSocket-Upgrades durchreicht, oder mit dem [eigenen HTTPS der Konsole](/docs/operations/reverse-proxy-tls#https-without-a-proxy).
 
 ## Den Agenten auf einem Gerät installieren {#install-the-agent-on-a-device}

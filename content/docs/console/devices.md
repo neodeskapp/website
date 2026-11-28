@@ -79,7 +79,7 @@ Groups are a second way to organize devices, listed below the folders. A group i
 
 To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and ticking two groups in **Manage groups** fails with "A device can belong to only one group". Dynamic groups don't take dropped devices: change the device's tags instead.
 
-The group menu has **Edit** and **Delete**, and **Billing** for accounts that manage billing, to give the group a support package.
+The group menu has **Edit** and **Delete**, and **Billing** for accounts that manage billing, to give the group a support package (see [Billing](/docs/console/billing#assign-a-package)).
 
 ## Tags
 

@@ -961,6 +961,231 @@
 					"wait": 800
 				}
 			]
+		},
+		{
+			"name": "reports",
+			"path": "/reports",
+			"steps": [
+				{
+					"waitFor": "text=Create a report"
+				},
+				{
+					"waitFor": "text=Saved by admin on"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "reports-devices",
+			"path": "/reports",
+			"steps": [
+				{
+					"waitFor": "text=Create a report"
+				},
+				{
+					"click": "role=button[name=\"Generate\"] >> nth=0"
+				},
+				{
+					"waitFor": "role=button[name=\"Save report\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"scroll": "role=button[name=\"Save report\"]"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"name": "billing-packages",
+			"path": "/billing?tab=packages",
+			"steps": [
+				{
+					"waitFor": "text=Basic Support"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "billing-package-sheet",
+			"path": "/billing?tab=packages",
+			"steps": [
+				{
+					"waitFor": "text=Basic Support"
+				},
+				{
+					"click": "role=button[name=\"New package\"]"
+				},
+				{
+					"waitFor": "role=dialog >> text=New support package"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Clinic Plus"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "billing-sessions",
+			"path": "/billing?tab=sessions",
+			"steps": [
+				{
+					"waitFor": "text=All sessions"
+				},
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "billing-reports",
+			"path": "/billing?tab=reports",
+			"steps": [
+				{
+					"waitFor": "text=Included time this month"
+				},
+				{
+					"waitFor": "text=Kestrel Freight"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "settings-appearance",
+			"path": "/settings?tab=branding",
+			"steps": [
+				{
+					"waitFor": "text=Default theme"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "settings-branding",
+			"path": "/settings?tab=brand",
+			"steps": [
+				{
+					"waitFor": "text=Application name"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "settings-client-app",
+			"path": "/settings?tab=brand",
+			"steps": [
+				{
+					"waitFor": "text=Company and contact"
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Company name\"]",
+						"Fernhill IT"
+					]
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Support contact\"]",
+						"Fernhill IT service desk"
+					]
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Phone\"]",
+						"+49 30 5550 1420"
+					]
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Email\"]",
+						"help@fernhill.example"
+					]
+				},
+				{
+					"scroll": "text=Company and contact"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "settings-email",
+			"path": "/settings?tab=email",
+			"steps": [
+				{
+					"waitFor": "text=Mail server address (SMTP)"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "settings-email-mails",
+			"path": "/settings?tab=email",
+			"steps": [
+				{
+					"waitFor": "iframe.mails-frame"
+				},
+				{
+					"scroll": "role=button[name=\"Save sender and footer\"]"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "settings-time",
+			"path": "/settings?tab=time",
+			"steps": [
+				{
+					"waitFor": "text=Billing time zone"
+				},
+				{
+					"waitFor": "text=NTP source"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "settings-meshcentral",
+			"path": "/settings?tab=meshcentral",
+			"steps": [
+				{
+					"waitFor": "text=MeshCentral compatibility"
+				},
+				{
+					"waitFor": "text=Default Mesh"
+				},
+				{
+					"wait": 1200
+				}
+			]
 		}
 	]
 }

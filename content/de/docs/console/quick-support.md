@@ -26,7 +26,7 @@ Die Konsole erstellt den Link sofort. Er gilt einmal, für eine Stunde.
 
 Der Link steht oben: Schick ihn mit **Kopieren** oder mit
 **Per E-Mail senden**, wenn E-Mail unter **Einstellungen**, **E-Mail**
-eingerichtet ist. Der QR-Code mit seiner Beschriftung steht daneben, für ein
+eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). Der QR-Code mit seiner Beschriftung steht daneben, für ein
 Handy. Wie bei Einladungen nutzt der Link die öffentliche Adresse
 der Konsole und warnt, wenn sie reines HTTP ist; siehe
 [Computer hinzufügen](/docs/console/add-a-computer#send-the-link).

@@ -1,0 +1,67 @@
+---
+title: Settings
+description: The tabs under Settings in the console, who may open them, how changes are saved and where each one is described.
+order: 30
+icon: settings
+---
+
+**Settings** in the sidebar holds the server-wide settings of the console.
+Each tab is a page of its own, at `/settings?tab=` and the tab's name. This
+page lists the tabs and says where each one is described; the pages below it
+cover Appearance, Branding, Email and Time.
+
+## The tabs
+
+| Tab | What it holds | Described in |
+|---|---|---|
+| **General** | The addresses clients use and how they connect | [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get) |
+| **Sign-in** | How long RustDesk apps stay signed in, the sign-in rules for every console account, and the security mails | [Sign-in](/docs/operations/security#sign-in), [Two-factor sign-in](/docs/people/two-factor) |
+| **Directory (LDAP)** | Sign-in with a directory such as Active Directory | [LDAP and Active Directory](/docs/people/ldap) |
+| **Single sign-on** | Sign-in through an OpenID Connect provider | [Single sign-on with OIDC](/docs/people/oidc) |
+| **Joining** | How a new device gets onto the server, and what people see of devices by default | [Join requests](/docs/console/enrollment) |
+| **Appearance** | The theme and its colours, fonts and the background | [Appearance settings](/docs/console/settings/appearance) |
+| **Branding** | Your name and logo, the sign-in and download pages, and the client app | [Branding settings](/docs/console/settings/branding) |
+| **Email** | The mail server, the sender and footer of the mails, and a preview of each mail | [Email settings](/docs/console/settings/email) |
+| **Time** | The billing time zone and the clock synchronisation | [Time settings](/docs/console/settings/time) |
+| **MeshCentral** | MeshAgent devices: the state, the mesh groups and the .msh file | [MeshAgent devices](/docs/console/meshagent) |
+| **Quick support** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
+
+Backups, updates and the configuration files are pages of the **Server**
+section; see [Backup and restore](/docs/operations/backup) and
+[Updating](/docs/operations/updating).
+
+## Who can open them
+
+**General**, **Appearance** and **Branding** open for every account. Every
+other tab needs **Change server settings**, which Super admin and Server admin
+accounts have by default. On **General**, people without it see less.
+
+Changing **Appearance** and **Branding** needs **Change appearance and
+branding**, which Super admin and Global admin accounts have by default.
+Without it, both tabs show their settings without letting you change them.
+
+## Saving changes
+
+On most tabs a change waits until you save it. The row you changed says
+"Changed, not saved" with **Undo change**, and a bar at the bottom counts the
+unsaved changes and lists them, with **Discard** and **Save changes**. Leaving
+the page with unsaved changes asks first. Actions that are no settings, such
+as **Test connection** on **Email** or applying a built-in theme on
+**Appearance**, run at once and say so.
+
+Where it matters, a row says where its value comes from:
+
+- "Built-in default": nobody set it.
+- "Set here": saved in the console. **Reset to default** removes it.
+- "Set in the environment file (`NAME`). Saving here replaces it.": the value
+  comes from the server's env file until you save one here.
+- "Set in the environment file (`NAME`), change it there": the env file locks
+  the value, and the row can't be changed.
+
+See [Configuration](/docs/operations/configuration) for the env file.
+
+## Finding a setting
+
+**Search settings…** at the top of each tab finds a setting on any tab, and
+the search in the top bar finds settings too. Appearance and Branding also
+have a filter for the tab's own rows and links to each of their sections.

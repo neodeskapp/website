@@ -33,7 +33,7 @@ To learn its address on the local network, the server asks the operating system 
 
 ### Time servers
 
-Every 60 seconds the server asks each time server on its list for the time over NTP (UDP port 123) and compares it with its own clock. The list is pool.ntp.org, time.google.com and time.cloudflare.com. Change it under **Settings**, **Time zones**, **Time servers**, or with `NTP_SERVERS` in the env file. With your own time server on the list, these queries stay in your network.
+Every 60 seconds the server asks each time server on its list for the time over NTP (UDP port 123) and compares it with its own clock. The list is pool.ntp.org, time.google.com and time.cloudflare.com. Change it under **Settings**, **Time**, **Time servers** (see [Time settings](/docs/console/settings/time)), or with `NTP_SERVERS` in the env file. With your own time server on the list, these queries stay in your network.
 
 ### The local network
 
@@ -59,11 +59,11 @@ An invite link from **Add a computer** or **Quick support** opens a page with th
 
 ### Mail
 
-The console sends mail only through the mail server set under **Settings**, **Email** or in `SMTP_HOST` (see [Configuration](/docs/operations/configuration#mail)). It mails alerts, help requests from devices, and invite and quick support links that someone chooses to send by mail. The connection test signs in to the mail server without sending a mail. Without a mail server the console sends no mail.
+The console sends mail only through the mail server set under **Settings**, **Email** or in `SMTP_HOST` (see [Email settings](/docs/console/settings/email) and [Configuration](/docs/operations/configuration#mail)). It mails alerts, help requests from devices, and invite and quick support links that someone chooses to send by mail. The connection test signs in to the mail server without sending a mail. Without a mail server the console sends no mail.
 
 ### Fonts
 
-Picking a font from **Google Fonts** under **Settings**, **Appearance** makes the server download it from fonts.googleapis.com and fonts.gstatic.com. From then on the console serves the font itself.
+Picking a font from **Google Fonts** under **Settings**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#fonts)) makes the server download it from fonts.googleapis.com and fonts.gstatic.com. From then on the console serves the font itself.
 
 ### Sign-in providers
 

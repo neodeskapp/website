@@ -208,7 +208,7 @@ button to open the conversation. It uses your server's name, logo and accent
 colour, and each recipient gets it in the language of their account. There is
 one mail per wait; an answer from the console ends the wait.
 
-The console sends it through the mail server under **Settings**, **Email**.
+The console sends it through the mail server under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
 
 ## Chat settings for this server
 

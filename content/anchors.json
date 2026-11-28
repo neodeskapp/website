@@ -806,6 +806,18 @@
 		"alert-history",
 		"remote-commands"
 	],
+	"console/billing": [
+		"who-can-use-it",
+		"how-sessions-are-counted",
+		"packages",
+		"create-a-package",
+		"assign-a-package",
+		"billing-settings",
+		"sessions",
+		"reports",
+		"write-a-work-report",
+		"from-the-command-line"
+	],
 	"console/cdap": [
 		"the-gateway",
 		"how-a-device-signs-in",
@@ -986,6 +998,13 @@
 		"in-the-viewer",
 		"who-can-do-what"
 	],
+	"console/reports": [
+		"who-can-use-it",
+		"generate-a-report",
+		"download-and-save",
+		"trends",
+		"from-the-command-line"
+	],
 	"console/saved-sign-in": [
 		"permissions",
 		"save-the-details",
@@ -997,6 +1016,39 @@
 		"where-the-details-are-kept",
 		"the-audit-log",
 		"on-the-command-line"
+	],
+	"console/settings": [
+		"the-tabs",
+		"who-can-open-them",
+		"saving-changes",
+		"finding-a-setting"
+	],
+	"console/settings/appearance": [
+		"theme",
+		"fonts",
+		"console-background",
+		"advanced",
+		"saved-appearances",
+		"import-and-export",
+		"reset"
+	],
+	"console/settings/branding": [
+		"name-and-logo",
+		"footer",
+		"sign-in-page",
+		"download-page",
+		"web-remote-client",
+		"client-app"
+	],
+	"console/settings/email": [
+		"mail-server",
+		"sender-and-footer",
+		"mails",
+		"turned-off-by-the-reader"
+	],
+	"console/settings/time": [
+		"billing-time-zone",
+		"clock-synchronisation"
 	],
 	"console/tickets": [
 		"who-can-use-them",
@@ -1429,7 +1481,8 @@
 		"console-sessions-and-logs",
 		"security",
 		"sign-in-and-rate-limits",
-		"mail"
+		"mail",
+		"billing-and-time"
 	],
 	"operations/monitoring": [
 		"health-checks",

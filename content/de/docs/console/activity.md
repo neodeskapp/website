@@ -83,25 +83,11 @@ Wie du sie änderst, steht in [Konsole, Sitzungen und Logs](/docs/operations/con
 
 ## Berichte {#reports}
 
-**Berichte** erstellt Zusammenfassungen und bewahrt Kopien auf.
-
-Wähle unter **Bericht erstellen** den Zeitraum mit **Von** und **Bis**, oder lass beide leer für den gesamten Zeitraum. Der Zeitraum gilt für App-Nutzung, Sicherheitsereignisse, Tickets, Netzwerkprüfungen und Alarme; die Berichte zu Geräten und Inventar zeigen den aktuellen Stand. Klicke dann neben einem der sieben Berichte auf **Erstellen**:
-
-| Bericht | Inhalt |
-|---|---|
-| **Geräte** | Wie viele Geräte es gibt, wie viele online oder gesperrt sind und auf welchen Plattformen sie laufen |
-| **App-Nutzung** | Aktive Zeit, Leerlaufzeit und die meistgenutzten Apps, von Geräten mit Aktivitätserfassung |
-| **Sicherheit** | Gesperrte Geräte, Ereignisse aus dem Schutz vor Datenabfluss und die letzten Einträge im Audit-Protokoll |
-| **Tickets** | Tickets nach Status, Kategorie und Priorität |
-| **Netzwerkprüfungen** | Welche [überwachten Hosts](/docs/console/network-monitoring) erreichbar sind und welche nicht, mit ihrer letzten Antwortzeit |
-| **Inventar** | Betriebssysteme und durchschnittlicher Arbeitsspeicher der Geräte, die ein [Inventar](/docs/console/inventory) senden |
-| **Alarme** | [Alarmregeln](/docs/console/alerts-and-automation) und die Alarme, die sie ausgelöst haben |
-
-Der Bericht erscheint auf der Seite und wird erst aufbewahrt, wenn du ihn speicherst. **Herunterladen** bietet ihn **Als JSON** oder **Als CSV (Haupttabelle)** an. **Bericht speichern** legt eine Kopie unter einem Namen deiner Wahl ab; die Kopie bleibt, wie sie ist, spätere Änderungen fließen nicht in sie ein.
-
-**Gespeicherte Berichte** in der Seitenspalte listet die Kopien mit der Angabe, wer sie wann gespeichert hat. **Öffnen** zeigt eine Kopie wieder an. Kopien speichern und löschen dürfen nur Konten mit den Rollen Super-Admin und Globaler Administrator.
-
-Unter den Berichten folgen dieselben Diagramme unter **Verlauf** wie auf [der Übersicht](/docs/console/overview#trends).
+**Berichte** erstellt Zusammenfassungen zu Geräten, App-Nutzung, Sicherheit,
+Tickets, Netzwerkprüfungen, Inventar und Alarmen für einen Zeitraum, bietet sie
+als JSON oder CSV an und bewahrt gespeicherte Kopien auf. Unter den Berichten
+folgen dieselben Diagramme unter **Verlauf** wie auf
+[der Übersicht](/docs/console/overview#trends). Siehe [Berichte](/docs/console/reports).
 
 ## App-Nutzung {#app-usage}
 
@@ -117,8 +103,9 @@ Die Konsole löscht Daten zur App-Nutzung, die älter als 90 Tage sind.
 
 ## Abrechnung {#billing alias=billable-sessions}
 
-**Abrechnung** enthält die Abrechnungsfunktionen und erscheint nur für Konten, die die Abrechnung ansehen dürfen. Die Seite hat drei Tabs: **Pakete**, **Sitzungen** und **Berichte**.
-
-**Sitzungen** listet die Remote-Sitzungen, die auf Supportpakete angerechnet werden: die Sitzungen, die noch auf einen Arbeitsbericht warten, wie viel der enthaltenen Zeit jede Paketzuweisung in diesem Monat verbraucht hat, und jede Sitzung mit Filtern für Organisation, Status und Gerät. Der Tab lädt alle 30 Sekunden neu, solange er auf dem Bildschirm ist.
-
-Eine beendete Sitzung wartet nur dann auf einen Arbeitsbericht, wenn der Server mit `BILLING_REQUIRE_WORK_REPORT=Y` läuft; ohne diese Einstellung wird eine Sitzung abgeschlossen, sobald sie endet. Jede Sitzung wird auf ganze Minutenblöcke aufgerundet: `BILLING_ROUNDING_MINUTES` legt die Blockgröße fest, standardmäßig 1, und der Vertrag eines Pakets kann eine eigene festlegen.
+**Abrechnung** erscheint nur für Konten, die die Abrechnung ansehen dürfen. Die
+Seite hat drei Tabs: **Pakete** enthält die Supportpakete und die
+Gerätegruppen, denen sie zugewiesen sind, **Sitzungen** listet jede
+abgerechnete Remote-Sitzung, und **Berichte** zeigt die Sitzungen, die noch auf
+einen Arbeitsbericht warten, und wie viel enthaltene Zeit jede Zuweisung in
+diesem Monat verbraucht hat. Siehe [Abrechnung](/docs/console/billing).

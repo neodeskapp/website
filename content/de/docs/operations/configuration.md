@@ -175,7 +175,7 @@ Diese Limits zählen nach der Adresse des Clients. Hinter einem Reverse Proxy se
 
 ## E-Mail {#mail}
 
-Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail** kein Mailserver gespeichert ist. Sie liest sie bei jedem Versand.
+Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail** kein Mailserver gespeichert ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). Sie liest sie bei jedem Versand.
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
@@ -187,3 +187,20 @@ Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail
 | `SMTP_ALERT_EMAIL` | | Wohin Warnungen gehen. |
 | `SMTP_TLS_VERIFY` | `true` | `false` überspringt die Prüfung des Zertifikats des Mailservers. |
 | `SMTP_REQUIRE_TLS` | `true` | `false` erlaubt die Anmeldung ohne TLS, für einen Mailserver in einem vertrauenswürdigen Netz. |
+
+## Abrechnung und Zeit {#billing-and-time}
+
+Was die [Abrechnung](/docs/console/billing) zählt, und die Serveruhr, auf die
+sie sich verlässt. Die Einstellungen der Uhr und die Zeitzone lassen sich auch
+unter **Einstellungen**, **Zeit** setzen; siehe
+[Zeiteinstellungen](/docs/console/settings/time).
+
+| Variable | Standard | Was sie bewirkt |
+|---|---|---|
+| `BILLING_REQUIRE_WORK_REPORT` | aus | An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Aus: Sie wird abgeschlossen, wenn sie endet. |
+| `BILLING_ROUNDING_MINUTES` | `1` | Der Schritt, auf den Sitzungen aufgerundet werden, für Pakete ohne eigenen Schritt. |
+| `BILLING_TIMEZONE` | die Zeitzone des Servers, sonst UTC | Die Zeitzone, in der ein Abrechnungsmonat beginnt und endet, etwa `Europe/Berlin`. |
+| `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
+| `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
+| `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |
+| `BILLING_TRUST_OS_NTP` | unter Linux an, sonst aus | Den Abgleichstatus des Betriebssystems nehmen, wenn die Zeitserver nicht erreichbar sind. |

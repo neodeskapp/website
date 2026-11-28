@@ -84,25 +84,10 @@ See [Console, sessions and logs](/docs/operations/configuration#console-sessions
 
 ## Reports
 
-**Reports** generates summaries and keeps copies.
-
-Under **Create a report**, choose the period with **From** and **To**, or leave both empty for all dates. The period applies to app usage, security events, tickets, network checks and alerts; the device and inventory reports show the current state. Then click **Generate** next to one of the seven reports:
-
-| Report | Contents |
-|---|---|
-| **Devices** | How many devices there are, how many are online or banned, and which platforms they run |
-| **App usage** | Active and idle time and the most used apps, from devices with activity tracking |
-| **Security** | Banned devices, data loss prevention events and recent audit log entries |
-| **Tickets** | Tickets by status, category and priority |
-| **Network checks** | Which [monitored hosts](/docs/console/network-monitoring) are up or down, with their last response time |
-| **Inventory** | Operating systems and average memory of devices that send an [inventory](/docs/console/inventory) |
-| **Alerts** | [Alert rules](/docs/console/alerts-and-automation) and the alerts they triggered |
-
-The report shows on the page and isn't kept until you save it. **Download** offers it **As JSON** or **As CSV (main table)**. **Save report** keeps a copy under a name you choose; the copy stays as it was and later changes don't update it.
-
-**Saved reports** in the side column lists the copies with who saved them and when. **Open** shows one again. Saving and deleting copies is limited to Super admin and Global admin accounts.
-
-Below the reports are the same **Trends** charts as on [the overview page](/docs/console/overview#trends).
+**Reports** generates summaries of devices, app usage, security, tickets,
+network checks, inventory and alerts for a period, offers them as JSON or CSV,
+and keeps saved copies. Below the reports are the same **Trends** charts as on
+[the overview page](/docs/console/overview#trends). See [Reports](/docs/console/reports).
 
 ## App usage
 
@@ -118,8 +103,8 @@ The console deletes app usage data older than 90 days.
 
 ## Billing {alias=billable-sessions}
 
-**Billing** holds the billing features and shows only for accounts that may view billing. It has three tabs: **Packages**, **Sessions** and **Reports**.
-
-**Sessions** lists the remote sessions counted against support packages: the sessions that still wait for a work report, how much included time each package assignment has used this month, and every session with filters for organization, status and device. It loads again every 30 seconds while it is on screen.
-
-An ended session waits for a work report only when the server runs with `BILLING_REQUIRE_WORK_REPORT=Y`; without it, a session is closed when it ends. Each session is rounded up to whole blocks of minutes: `BILLING_ROUNDING_MINUTES` sets the block, 1 by default, and a package's contract can set its own.
+**Billing** shows only for accounts that may view billing. It has three tabs:
+**Packages** holds the support packages and the device groups they are
+assigned to, **Sessions** lists every billed remote session, and **Reports**
+shows the sessions still waiting for a work report and how much included time
+each assignment has used this month. See [Billing](/docs/console/billing).

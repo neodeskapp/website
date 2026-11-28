@@ -63,7 +63,8 @@ Formular in der Konsole hat dafür kein Feld, eine dort erstellte Regel schickt
 also keine E-Mail. Eine Regel, die mit `neodesk automation rule-create`
 erstellt wird, nimmt die Adressen in `notify_emails`, durch Kommas getrennt;
 siehe die [Befehlsreferenz](/docs/command-line/reference/automation). Die
-E-Mail geht über den Mailserver unter **Einstellungen**, **E-Mail** hinaus, in
+E-Mail geht über den Mailserver unter **Einstellungen**, **E-Mail** (siehe
+[E-Mail-Einstellungen](/docs/console/settings/email)) hinaus, in
 der Sprache und Zeitzone des Kontos jedes Empfängers.
 
 ## Alarmverlauf {#alert-history}

@@ -45,7 +45,7 @@ Every field of the invite is optional:
 |---|---|
 | Name | The name the computer gets in Devices. Empty uses the computer's own name. |
 | Folder | The folder it joins. **Unassigned** puts it in none. |
-| Send to | An email address that gets the link. Shown only when email is set up under **Settings**, **Email**. |
+| Send to | An email address that gets the link. Shown only when email is set up under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)). |
 | Works for | 1 day, 7 days (the default) or 30 days. |
 | Can be used | **Once** (the default), **5 times**, **25 times** or **Until it expires**. Use more than once to set up several computers with one link; leave **Name** empty then. |
 
@@ -82,7 +82,7 @@ says who invited the person and to which server, for example "Sam invited
 you to Acme IT", and has:
 
 - The server's logo at the top, in the server's accent colour. The logo shows
-  when **Settings**, **Branding** has an image logo that is a PNG, JPEG or GIF
+  when **Settings**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
   and the mail can load it over HTTPS. Otherwise the mail shows the server's
   name.
 - One button, **Set up NeoDesk**, in the accent colour.

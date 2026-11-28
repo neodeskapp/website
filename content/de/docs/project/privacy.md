@@ -32,7 +32,7 @@ Um seine Adresse im lokalen Netz zu erfahren, fragt der Server das Betriebssyste
 
 ### Zeitserver {#time-servers}
 
-Alle 60 Sekunden fragt der Server jeden Zeitserver auf seiner Liste per NTP (UDP-Port 123) nach der Zeit und vergleicht sie mit seiner eigenen Uhr. Die Liste ist pool.ntp.org, time.google.com und time.cloudflare.com. Ändern kannst du sie unter **Einstellungen**, **Zeitzonen**, **Zeitserver** oder mit `NTP_SERVERS` in der env-Datei. Steht dein eigener Zeitserver auf der Liste, bleiben diese Abfragen in deinem Netz.
+Alle 60 Sekunden fragt der Server jeden Zeitserver auf seiner Liste per NTP (UDP-Port 123) nach der Zeit und vergleicht sie mit seiner eigenen Uhr. Die Liste ist pool.ntp.org, time.google.com und time.cloudflare.com. Ändern kannst du sie unter **Einstellungen**, **Zeit**, **Zeitserver** (siehe [Zeiteinstellungen](/docs/console/settings/time)) oder mit `NTP_SERVERS` in der env-Datei. Steht dein eigener Zeitserver auf der Liste, bleiben diese Abfragen in deinem Netz.
 
 ### Das lokale Netz {#the-local-network}
 
@@ -58,11 +58,11 @@ Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet ei
 
 ### E-Mail {#mail}
 
-Die Konsole verschickt E-Mails nur über den Mailserver, der unter **Einstellungen**, **E-Mail** oder in `SMTP_HOST` eingestellt ist (siehe [Konfiguration](/docs/operations/configuration#mail)). Sie verschickt Alarme, Hilfeanfragen von Geräten sowie Einladungs- und Schnellhilfe-Links, die jemand per E-Mail verschicken will. Der Verbindungstest meldet sich am Mailserver an, ohne eine E-Mail zu verschicken. Ohne Mailserver verschickt die Konsole keine E-Mails.
+Die Konsole verschickt E-Mails nur über den Mailserver, der unter **Einstellungen**, **E-Mail** oder in `SMTP_HOST` eingestellt ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email) und [Konfiguration](/docs/operations/configuration#mail)). Sie verschickt Alarme, Hilfeanfragen von Geräten sowie Einladungs- und Schnellhilfe-Links, die jemand per E-Mail verschicken will. Der Verbindungstest meldet sich am Mailserver an, ohne eine E-Mail zu verschicken. Ohne Mailserver verschickt die Konsole keine E-Mails.
 
 ### Schriften {#fonts}
 
-Wählt jemand unter **Einstellungen**, **Darstellung** eine Schrift aus **Google Fonts**, lädt der Server sie von fonts.googleapis.com und fonts.gstatic.com herunter. Danach liefert die Konsole die Schrift selbst aus.
+Wählt jemand unter **Einstellungen**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#fonts)) eine Schrift aus **Google Fonts**, lädt der Server sie von fonts.googleapis.com und fonts.gstatic.com herunter. Danach liefert die Konsole die Schrift selbst aus.
 
 ### Anmeldeanbieter {#sign-in-providers}
 

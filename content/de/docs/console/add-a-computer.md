@@ -46,7 +46,7 @@ Jedes Feld der Einladung ist optional:
 |---|---|
 | Name | Der Name, den der Computer unter Geräte bekommt. Bleibt das Feld leer, gilt der eigene Name des Computers. |
 | Ordner | Der Ordner, in den er kommt. **Nicht zugeordnet** legt ihn in keinen. |
-| Senden an | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail** eingerichtet ist. |
+| Senden an | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
 | Gilt für | 1 Tag, 7 Tage (Standard) oder 30 Tage. |
 | Kann benutzt werden | **Einmal** (Standard), **5-mal**, **25-mal** oder **Bis zum Ablauf**. Mit mehreren Nutzungen richtest du mehrere Computer mit einem Link ein; lass **Name** dann leer. |
 
@@ -85,7 +85,7 @@ Mail. Die Mail sagt, wer die Person zu welchem Server eingeladen hat, etwa „Sa
 hat dich zu Acme IT eingeladen“, und enthält:
 
 - Oben das Logo des Servers, in der Akzentfarbe des Servers. Das Logo erscheint,
-  wenn unter **Einstellungen**, **Branding** ein Bild-Logo als PNG, JPEG oder
+  wenn unter **Einstellungen**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
   GIF eingestellt ist und die Mail es über HTTPS laden kann. Sonst zeigt die
   Mail den Namen des Servers.
 - Eine Schaltfläche, **NeoDesk einrichten**, in der Akzentfarbe.

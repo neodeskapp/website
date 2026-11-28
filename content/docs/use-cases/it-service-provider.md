@@ -112,9 +112,11 @@ guest gets full control. See
 
 The **Audit log** under **Activity** records who
 signed in, approved, banned or changed what, with the time and the address.
-The **Sessions** tab of **Activity**, **Billing** lists the remote sessions that count against a
-customer's support package, with a filter for each organization, and, when
-you require work reports, the sessions still waiting for one. See [Activity and audit log](/docs/console/activity).
+Under **Activity**, **Billing**, you give each customer's device group a
+support package with included time per month. The **Sessions** tab lists the
+remote sessions that count against it, with a filter for each organization,
+and the **Reports** tab the sessions still waiting for a work report. See
+[Activity and audit log](/docs/console/activity) and [Billing](/docs/console/billing).
 
 ## Before you start
 

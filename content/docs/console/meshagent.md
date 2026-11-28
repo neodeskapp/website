@@ -18,6 +18,8 @@ The layer is on unless the server starts with `MESH_ENABLED=N`, see [Configurati
 | **Server ID** | The ID of the agent certificate, which every .msh file names |
 | **Agent certificate** | Whether the file `mesh_agent_server.pem` exists, and since when |
 
+![The MeshCentral tab with the layer enabled, the server ID, the default mesh group and the .msh download](shot:settings-meshcentral)
+
 Agents connect to the console's own address, at `/agent.ashx`, over HTTPS. The console passes `/agent.ashx`, `/meshrelay.ashx` and `/control.ashx` to the layer, which runs in the same program. So the console has to be reachable over HTTPS under the address the agents use, either behind a [reverse proxy with TLS](/docs/operations/reverse-proxy-tls) that passes WebSocket upgrades, or with the [console's own HTTPS](/docs/operations/reverse-proxy-tls#https-without-a-proxy).
 
 ## Install the agent on a device

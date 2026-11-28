@@ -118,10 +118,12 @@ und an einem RustDesk-Gerät hat der Gast volle Kontrolle. Siehe
 
 Das **Audit-Protokoll** unter **Aktivität**
 hält fest, wer sich angemeldet, etwas genehmigt, gesperrt oder geändert hat,
-mit Zeit und Adresse. Der Tab **Sitzungen** unter **Aktivität**, **Abrechnung** listet die Remote-Sitzungen,
-die auf das Supportpaket eines Kunden zählen, mit einem Filter pro
-Organisation, und, wenn du Arbeitsberichte verlangst, die Sitzungen, die noch
-auf einen warten. Siehe [Aktivität und Audit-Protokoll](/docs/console/activity).
+mit Zeit und Adresse. Unter **Aktivität**, **Abrechnung** gibst du der Gerätegruppe jedes
+Kunden ein Supportpaket mit enthaltener Zeit pro Monat. Der Tab **Sitzungen**
+listet die Remote-Sitzungen, die darauf zählen, mit einem Filter pro
+Organisation, und der Tab **Berichte** die Sitzungen, die noch auf einen
+Arbeitsbericht warten. Siehe [Aktivität und Audit-Protokoll](/docs/console/activity)
+und [Abrechnung](/docs/console/billing).
 
 ## Bevor du anfängst {#before-you-start}
 

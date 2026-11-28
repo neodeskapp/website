@@ -121,7 +121,7 @@ die Nachricht und hat einen Knopf, der **Hilfeanfragen** öffnet. Unten steht
 ein Link, der diese E-Mails für die Adresse abstellt.
 
 Diese E-Mails stellst du unter **Aktivität**,
-[Abrechnung](/docs/console/activity#billing) ein, im zugeklappten Abschnitt
+[Abrechnung](/docs/console/billing#billing-settings) ein, im zugeklappten Abschnitt
 **Abrechnungseinstellungen**, Gruppe **E-Mail-Benachrichtigungen**:
 
 | Einstellung | Standard | Was sie tut |
@@ -133,7 +133,8 @@ Diese E-Mails stellst du unter **Aktivität**,
 
 Den Abschnitt sehen braucht **Abrechnung ansehen**, ihn ändern
 **Abrechnungspakete und Verträge verwalten**. Keine E-Mail geht raus, bevor
-unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist.
+unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
+[E-Mail-Einstellungen](/docs/console/settings/email).
 
 ## Wer sie nutzen kann {#who-can-use-it}
 
