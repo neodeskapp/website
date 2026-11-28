@@ -126,7 +126,7 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --join <enrollme
 
 Der Installer richtet den Dienst `neodesk-relay-node` ein, der das Server-Binary im Knotenmodus unter einem eigenen Systemkonto ausführt. Das Binary liegt in `/opt/neodesk-relay-node`, die Einstellungen in `/etc/neodesk-relay-node/node.env` und der Schlüssel in `/var/lib/neodesk-relay-node`. Ein NeoDesk-Server auf demselben Rechner bleibt, wie er ist. Sobald der Knoten beigetreten ist, entfernt der Installer den Beitrittsschlüssel aus der env-Datei.
 
-Ohne weitere Optionen nimmt der Knoten die LAN-Adresse des Rechners mit Port 21117 und keine öffentliche Adresse. Gib sie mit `--lan-addr` und `--public-addr` an, als `host:port` oder als Host allein, der Port 21117 bekommt. Setze die öffentliche Adresse des Knotens für `<public-address>` ein:
+Ohne weitere Optionen nimmt der Knoten die LAN-Adresse des Rechners mit Port 21117 und keine öffentliche Adresse. Gib sie mit `--lan-addr` und `--public-addr` an, als `host:port` oder als Host allein, der Port 21117 bekommt. Setze den Beitrittsschlüssel für `<enrollment-string>` und die öffentliche Adresse des Knotens für `<public-address>` ein:
 
 ```bash
 curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --join <enrollment-string> --public-addr <public-address>
@@ -226,7 +226,19 @@ Die Zusammenfassung des Standorts auf der Seite Standorte zeigt es: „Sein Rela
 
 ## Fehlersuche {#troubleshooting}
 
-Schau zuerst ins Log des Knotens: `journalctl -u neodesk-relay-node -f` unter Linux, `docker compose -f docker-compose.relay-node.yml logs -f relay-node` mit Docker und `C:\NeoDeskRelayNode\logs\server.log` unter Windows. Ein Knoten, der immer wieder scheitert, versucht es mit wachsender Pause von bis zu einer Minute erneut.
+Schau zuerst ins Log des Knotens. Unter Linux:
+
+```bash
+journalctl -u neodesk-relay-node -f
+```
+
+Mit Docker, im Ordner des Knotens:
+
+```bash
+docker compose -f docker-compose.relay-node.yml logs -f relay-node
+```
+
+Unter Windows ist es die Datei `C:\NeoDeskRelayNode\logs\server.log`. Ein Knoten, der immer wieder scheitert, versucht es mit wachsender Pause von bis zu einer Minute erneut.
 
 ### Der Knoten steht auf offline {#the-node-shows-as-offline}
 

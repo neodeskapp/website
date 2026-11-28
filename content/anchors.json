@@ -1388,6 +1388,26 @@
 		"block-addresses-and-devices",
 		"protect-the-secrets"
 	],
+	"operations/sites-and-relay-nodes": [
+		"what-a-relay-node-does",
+		"requirements",
+		"ports",
+		"how-a-devices-site-is-found",
+		"add-a-site",
+		"add-a-relay-node",
+		"on-linux-and-a-raspberry-pi",
+		"with-docker",
+		"on-windows",
+		"site-to-site",
+		"sites-without-internet-access",
+		"when-a-node-is-down",
+		"security",
+		"troubleshooting",
+		"the-node-shows-as-offline",
+		"sessions-still-go-through-the-central-relay",
+		"stock-rustdesk-clients",
+		"without-a-relay-node-the-central-server-on-your-vpn"
+	],
 	"operations/troubleshooting": [
 		"where-the-logs-are",
 		"health-checks",

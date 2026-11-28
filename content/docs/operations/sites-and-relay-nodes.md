@@ -128,7 +128,7 @@ curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --join <enrollme
 
 The installer installs the service `neodesk-relay-node`, which runs the server binary in node mode under its own system account. The binary is in `/opt/neodesk-relay-node`, the settings in `/etc/neodesk-relay-node/node.env`, and the key in `/var/lib/neodesk-relay-node`. A NeoDesk server on the same machine stays as it is. Once the node has joined, the installer removes the enrollment string from the env file.
 
-Without more options the node takes the machine's LAN address with port 21117 and no public address. Give them with `--lan-addr` and `--public-addr`, as `host:port` or a bare host, which gets port 21117. Put the node's public address in place of `<public-address>`:
+Without more options the node takes the machine's LAN address with port 21117 and no public address. Give them with `--lan-addr` and `--public-addr`, as `host:port` or a bare host, which gets port 21117. Put the enrollment string in place of `<enrollment-string>` and the node's public address in place of `<public-address>`:
 
 ```bash
 curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --join <enrollment-string> --public-addr <public-address>
@@ -228,7 +228,19 @@ The site's summary on the Sites page shows it: "Its relay node is offline. Sessi
 
 ## Troubleshooting
 
-The node's log is the first place to look: `journalctl -u neodesk-relay-node -f` on Linux, `docker compose -f docker-compose.relay-node.yml logs -f relay-node` with Docker, and `C:\NeoDeskRelayNode\logs\server.log` on Windows. A node that keeps failing retries with a growing wait of up to a minute.
+The node's log is the first place to look. On Linux:
+
+```bash
+journalctl -u neodesk-relay-node -f
+```
+
+With Docker, in the node's folder:
+
+```bash
+docker compose -f docker-compose.relay-node.yml logs -f relay-node
+```
+
+On Windows it is the file `C:\NeoDeskRelayNode\logs\server.log`. A node that keeps failing retries with a growing wait of up to a minute.
 
 ### The node shows as offline
 
