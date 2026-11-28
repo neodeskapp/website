@@ -107,8 +107,8 @@ Sitzungen und verschwindet, wenn du keine hast.
 
 ## Benachrichtigungen und E-Mail {#notifications-and-mail}
 
-Die Glocke in der oberen Leiste listet neue Hilfeanfragen, ein Klick auf eine
-öffnet **Hilfeanfragen**. Die [Übersicht](/docs/console/overview) kann
+Die Glocke in der oberen Leiste listet neue Hilfeanfragen für Konten mit
+**Support-Chat beantworten**, ein Klick auf eine öffnet **Hilfeanfragen**. Die [Übersicht](/docs/console/overview) kann
 die offenen in einem Widget zählen.
 
 Die Konsole schickt außerdem für jede neue Hilfeanfrage eine E-Mail. Sie geht
@@ -145,10 +145,10 @@ unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
 | **Mit Geräten verbinden** | **Verbinden**, **Schnellhilfe**, **Rückmeldungen** und **Deine Schnellhilfe-Sitzungen** | Super-Admin, Globaler Administrator, Remote-Operator |
 
 Ohne **Support-Chat beantworten** sagt die Seite statt der Liste
-„Hilfeanfragen sehen nur Rollen mit Chat-Zugriff.“ Ein Konto mit
-**Support-Chat beantworten** sieht die Hilfeanfragen aller Geräte, auch von
-Geräten außerhalb seines [Gerätezugriffs](/docs/people/users-and-roles). Die
-Berechtigungen einer Rolle änderst du auf der Seite
+„Hilfeanfragen sehen nur Rollen mit Chat-Zugriff.“ Ein Konto sieht, nimmt an
+und erledigt nur die Hilfeanfragen der Geräte, die es sehen kann, nach
+denselben [Gerätezugriffen](/docs/people/users-and-roles) wie in der
+Geräteliste; die Glocke folgt derselben Regel. Die Berechtigungen einer Rolle änderst du auf der Seite
 [Berechtigungen](/docs/people/permissions).
 
 Die Kommandozeile hat dieselben drei Schritte:

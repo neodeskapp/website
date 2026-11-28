@@ -103,8 +103,8 @@ only and is gone when you have none.
 
 ## Notifications and mail
 
-The bell in the top bar lists new help requests, and a click on one opens
-**Help requests**. The [overview page](/docs/console/overview) can count the
+The bell in the top bar lists new help requests for accounts with **Answer
+support chat**, and a click on one opens **Help requests**. The [overview page](/docs/console/overview) can count the
 open ones in a widget.
 
 The console also sends a mail for each new help request. It goes to the
@@ -138,10 +138,11 @@ under **Settings**, **Email**; see [Email settings](/docs/console/settings/email
 | **Connect to devices** | **Connect**, **Quick support**, **Feedback** and **Your quick support sessions** | Super admin, Global admin, Remote operator |
 
 Without **Answer support chat** the page says "Help requests are shown to
-roles with chat access." instead of the list. An account with **Answer support
-chat** sees the help requests of every device, also of devices outside its
-[device access](/docs/people/users-and-roles). You change the permissions of a
-role on the [Permissions](/docs/people/permissions) page.
+roles with chat access." instead of the list. An account sees, accepts and
+resolves only the help requests of the devices it can see, by the same
+[device access](/docs/people/users-and-roles) as the device list; the bell
+follows the same rule. You change the permissions of a role on the
+[Permissions](/docs/people/permissions) page.
 
 The command line has the same three steps:
 [neodesk help-requests](/docs/command-line/reference/help-requests).
