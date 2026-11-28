@@ -207,6 +207,9 @@
 .prose .anchor { flex: none; color: var(--muted); text-decoration: none; opacity: 0; }
 .prose .anchor::after { content: "#"; }
 .prose .heading:hover .anchor, .prose .anchor:focus-visible { opacity: 1; }
+/* After a click copied the section's address, the link says so for a moment */
+.prose .anchor.is-copied { opacity: 1; font-size: 14px; font-weight: 500; }
+.prose .anchor.is-copied::after { content: attr(data-copied); }
 .prose strong { font-weight: 600; }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
 .prose blockquote { margin: 0 0 18px; padding-left: 18px; border-left: 3px solid var(--rule); color: var(--muted); }

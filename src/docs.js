@@ -1,4 +1,4 @@
-/* The docs' behaviour in the browser: search, copy buttons, the "On this page"
+/* The docs' behaviour in the browser: search, copy buttons and heading links, the "On this page"
    marker and the sidebar panel on small screens. The pages read fine without it.
    Its words come from the page, in the page's language: data-copied on a copy
    button and the search dialog's data attributes. */
@@ -62,6 +62,19 @@
       flash(btn, btn.getAttribute('data-copied') || 'Copied');
     }, function () {
       flash(btn, btn.getAttribute('data-failed') || "Couldn't copy");
+    });
+  });
+
+  /* ---- The "#" next to a heading: it still goes to the section, and copies its address ---- */
+  doc.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.prose a.anchor');
+    if (!link || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    copyText(link.href, function () {
+      var text = link.getAttribute('data-copied') || 'Link copied';
+      link.classList.add('is-copied');
+      sayCopy(text);
+      clearTimeout(link._t);
+      link._t = setTimeout(function () { link.classList.remove('is-copied'); }, 1600);
     });
   });
 
