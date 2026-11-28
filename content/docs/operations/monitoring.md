@@ -5,7 +5,7 @@ order: 9
 icon: monitoring
 ---
 
-This page lists what an outside monitor can ask the server, who may read it, and where the audit entries end up. For the logs and quick checks by hand, see [Troubleshooting](/docs/operations/troubleshooting#where-the-logs-are). The console itself shows the machine's load of the last minutes under [Server status](/docs/operations/server-status), and the [capacity test](/docs/operations/capacity-test) measures how many connections the server handles.
+This page lists what an outside monitor can ask the server, who may read it, and where the audit entries end up. For the logs and quick checks by hand, see [Troubleshooting](/docs/operations/troubleshooting#where-the-logs-are). The console itself shows the machine's load of the last minutes under [Server status](/docs/operations/server-status), and the [capacity test](/docs/operations/capacity-test) measures how many connections the server handles. To have the server watch other hosts and ports, such as the office router, use [Network monitoring](/docs/console/network-monitoring).
 
 ## Health checks
 
