@@ -144,7 +144,8 @@ selbstsignierten Zertifikat selbst ein.
 - Öffnet diese Ports in der Windows-Firewall, für alle Netzwerkprofile: 21114
   für RustDesk-Clients ohne API-Server-Einstellung, 21115, 21116 für TCP und
   UDP, 21117, 21121, 21122 für CDAP-Geräte-Agents, außer die
-  env-Datei setzt `CDAP_ENABLED=N`, und die Ports 3375 und 5443 der Konsole.
+  env-Datei setzt `CDAP_ENABLED=N`, 21123 für Relay-Knoten, außer sie setzt
+  `NODE_CONTROL_PORT=0`, und die Ports 3375 und 5443 der Konsole.
   Sagt `TRUST_PROXY`, dass ein Reverse Proxy davor steht, schließt es die
   beiden Regeln der Konsole wieder.
 - Startet den Server und wartet, bis die API, die Konsole und die Ports 21116

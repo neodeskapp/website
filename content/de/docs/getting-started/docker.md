@@ -20,8 +20,8 @@ Repository baust, steht am Ende.
   Versionen nicht.
 - Zugriff auf `ghcr.io`, wo das Image veröffentlicht ist.
 - Freie Ports auf dem Host: 3375 und 5443 für die Konsole; 21114, die API für
-  RustDesk-Clients, deren Feld **API-Server** leer ist; 21115 bis 21119, 21121
-  und 21122 über TCP; und 21116 über UDP. Der Container veröffentlicht sie
+  RustDesk-Clients, deren Feld **API-Server** leer ist; 21115 bis 21119 und 21121
+  bis 21123 über TCP; und 21116 über UDP. Der Container veröffentlicht sie
   alle. [HTTPS mit Let's Encrypt](#https-with-lets-encrypt) braucht zusätzlich
   80 und 443.
 
@@ -73,8 +73,8 @@ siehe [Aktualisieren](/docs/operations/updating).
 
 ### Die Firewall des Hosts {#the-host-firewall}
 
-Ist ufw oder firewalld aktiv, öffnet das Skript 21114 bis 21119, 21121 und
-21122 über TCP und 21116 über UDP und den Port 3375 der Konsole. 5443 öffnet
+Ist ufw oder firewalld aktiv, öffnet das Skript 21114 bis 21119 und 21121 bis
+21123 über TCP und 21116 über UDP und den Port 3375 der Konsole. 5443 öffnet
 es nur, wenn `HTTPS_ENABLED=true` gesetzt ist, und die Ports der Konsole lässt
 es zu, wenn ein Reverse Proxy davor steht (`TRUST_PROXY`) oder die Konsole nur
 auf diesem Host antwortet (`NEODESK_CONSOLE_BIND=127.0.0.1`). Mit `--domain`

@@ -3,7 +3,7 @@ title: Ports and firewall
 description: Which ports NeoDesk listens on, who connects to each, which to open to the internet, and firewall commands for Linux and Windows.
 order: 2
 seoTitle: NeoDesk ports and firewall for RustDesk clients
-related: /docs/operations/reverse-proxy-tls, /docs/operations/configuration, /docs/operations/troubleshooting
+related: /docs/operations/reverse-proxy-tls, /docs/operations/sites-and-relay-nodes, /docs/operations/configuration, /docs/operations/troubleshooting
 icon: router
 ---
 
@@ -21,6 +21,7 @@ RustDesk clients reach the server on a handful of ports, and people open the web
 | 21121 | TCP (HTTP) | RustDesk clients: the client API, for system information, sign-in and the address book | Yes |
 | 21114 | TCP (HTTP) | RustDesk clients whose **API server** is empty: the client API. On Linux and Windows also the server's own API, which only this machine and the addresses in `API_ALLOW_FROM` get in full | Yes, for clients without an API server setting. The installers open it |
 | 21122 | TCP | CDAP device agents | Only when you use them |
+| 21123 | TCP (TLS) | Relay nodes at your sites: their control connection | Only for relay nodes that reach the server over the internet |
 | 3375 | TCP (HTTP) | Browsers: the web console, and remote desktop in the browser | Only through a reverse proxy with TLS |
 | 5443 | TCP (HTTPS) | Browsers: the console when it serves HTTPS itself | Only when no reverse proxy is in front |
 | 80, 443 | TCP (HTTP, HTTPS) | Browsers and Let's Encrypt: Traefik in front of the console, on Docker with [HTTPS with Let's Encrypt](/docs/getting-started/docker#https-with-lets-encrypt) | Yes, when you use it |
@@ -67,6 +68,7 @@ The installers' self-signed certificate is not used on 21121: they set `RUSTDESK
 
 - 21118 and 21119 take TLS only while the ID server and relay use TLS (`TLS_SIGNAL` and `TLS_RELAY`), which the Linux and Windows installers turn on with their self-signed certificate.
 - 21122, the CDAP gateway, is on by default. RustDesk clients don't use it. The Docker compose files publish it, and the Docker install script opens it in ufw or firewalld whether the gateway is on or off. The Linux and Windows installers open it unless the env file sets `CDAP_ENABLED=N`; **Disable gateway** on the IoT devices page doesn't change what they open. [The gateway](/docs/console/cdap#the-gateway) explains how to turn it off.
+- 21123, the control port for relay nodes, is on by default. RustDesk clients don't use it. The relay nodes of your sites connect to it, see [Sites and relay nodes](/docs/operations/sites-and-relay-nodes). The compose files publish it, and the installers open it unless the env file sets `NODE_CONTROL_PORT=0`, which turns relay nodes off. It carries its own TLS, so a reverse proxy has to pass it on as plain TCP.
 - `ADMIN_PORT`: a management interface that is off by default, only ever listens on 127.0.0.1, and starts only with `ADMIN_PASSWORD` set.
 - PostgreSQL: the `postgres` service in the compose file publishes no port.
 
@@ -96,7 +98,7 @@ sudo ufw allow 3375/tcp
 sudo ufw allow 5443/tcp
 ```
 
-Add `21118/tcp` and `21119/tcp` only for clients that use WebSocket, `21122/tcp` for CDAP agents, and 443 on the machine that runs your reverse proxy.
+Add `21118/tcp` and `21119/tcp` only for clients that use WebSocket, `21122/tcp` for CDAP agents, `21123/tcp` for relay nodes, and 443 on the machine that runs your reverse proxy.
 
 With firewalld:
 
@@ -111,9 +113,9 @@ sudo firewall-cmd --reload
 
 The lines with 3375 and 5443 are for the console, as long as no reverse proxy is in front of it.
 
-The Linux installer opens the ports itself when ufw or firewalld is active, and adds iptables rules only when neither of them is installed. A ufw or firewalld that is installed but switched off stays as it is, with no rules added. The ports it opens are 21114 to 21117 over TCP, 21116 over UDP, the client API port 21121, 21122 unless the env file sets `CDAP_ENABLED=N`, and the console's port (3375 on a new install) and, with HTTPS on, 5443. With `TRUST_PROXY` on it leaves the console's ports closed. It takes the ID server and relay ports from the env file, and at the end it prints the list for a firewall outside the machine, such as your cloud provider's.
+The Linux installer opens the ports itself when ufw or firewalld is active, and adds iptables rules only when neither of them is installed. A ufw or firewalld that is installed but switched off stays as it is, with no rules added. The ports it opens are 21114 to 21117 over TCP, 21116 over UDP, the client API port 21121, 21122 unless the env file sets `CDAP_ENABLED=N`, 21123 unless it sets `NODE_CONTROL_PORT=0`, and the console's port (3375 on a new install) and, with HTTPS on, 5443. With `TRUST_PROXY` on it leaves the console's ports closed. It takes the ID server and relay ports from the env file, and at the end it prints the list for a firewall outside the machine, such as your cloud provider's.
 
-The Docker install script, `neodesk-docker.sh`, opens its ports in ufw or firewalld only when one of them is active, before the container starts, and adds no iptables rules. `install.sh` leaves this step to it, so both paths do the same. It opens 21114 to 21119, 21121 and 21122 over TCP and 21116 over UDP. It opens the console's ports by the same rule as the Linux installer, read from the `.env` file: 3375, plus 5443 with `HTTPS_ENABLED=true`, and neither with `TRUST_PROXY` on or `NEODESK_CONSOLE_BIND=127.0.0.1`. With `--domain` it opens 80 and 443 instead. Its rules carry the comment "NeoDesk port ...". A later run closes the rules it added for ports it no longer serves, so `--no-traefik` closes 80 and 443, and `uninstall` closes all of them. When `TRUST_PROXY` keeps the console's port closed, it prints the command to open it by hand. `--skip-firewall`, on both scripts, or `NEODESK_SKIP_FIREWALL=true` leaves ufw and firewalld as they are; see [Install with the script](/docs/getting-started/docker#install-with-the-script).
+The Docker install script, `neodesk-docker.sh`, opens its ports in ufw or firewalld only when one of them is active, before the container starts, and adds no iptables rules. `install.sh` leaves this step to it, so both paths do the same. It opens 21114 to 21119 and 21121 to 21123 over TCP and 21116 over UDP. It opens the console's ports by the same rule as the Linux installer, read from the `.env` file: 3375, plus 5443 with `HTTPS_ENABLED=true`, and neither with `TRUST_PROXY` on or `NEODESK_CONSOLE_BIND=127.0.0.1`. With `--domain` it opens 80 and 443 instead. Its rules carry the comment "NeoDesk port ...". A later run closes the rules it added for ports it no longer serves, so `--no-traefik` closes 80 and 443, and `uninstall` closes all of them. When `TRUST_PROXY` keeps the console's port closed, it prints the command to open it by hand. `--skip-firewall`, on both scripts, or `NEODESK_SKIP_FIREWALL=true` leaves ufw and firewalld as they are; see [Install with the script](/docs/getting-started/docker#install-with-the-script).
 
 ::: note
 Docker publishes container ports over IPv4 through its own firewall rules, and ufw doesn't filter them. With the IPv6 network that a new install on Docker Engine 27 or newer gets (`NEODESK_IPV6=true`), it does the same on IPv6, so a port closed in ufw doesn't block it on either. An install without the IPv6 network sends IPv6 visitors through the host's firewall, which is why the script opens the ports there; see [IPv6](/docs/getting-started/docker#ipv6). To keep the console off the network, publish it on the loopback address only: set `NEODESK_CONSOLE_BIND=127.0.0.1` in the `.env` file next to the compose file, or `[::1]` for IPv6 loopback, and recreate the container in that folder:
@@ -135,7 +137,7 @@ New-NetFirewallRule -DisplayName "NeoDesk console" -Direction Inbound -Protocol 
 
 The last line opens the console, for as long as no reverse proxy is in front of it.
 
-The Windows installer creates inbound rules for the same ports as the Linux installer, for every network profile, each named "NeoDesk - " and what the port is for. With `TRUST_PROXY` on it removes the two rules of the console's ports, and an uninstall removes every "NeoDesk - " rule.
+The Windows installer creates inbound rules for the same ports as the Linux installer, relay nodes' 21123 included, for every network profile, each named "NeoDesk - " and what the port is for. With `TRUST_PROXY` on it removes the two rules of the console's ports, and an uninstall removes every "NeoDesk - " rule.
 
 ## Check the ports from outside
 

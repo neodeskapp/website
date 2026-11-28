@@ -21,8 +21,8 @@ hand. Building the image from the repository is covered at the end.
   `.env` file, which older versions can't do.
 - Access to `ghcr.io`, where the image is published.
 - Free ports on the host: 3375 and 5443 for the console; 21114, the API for
-  RustDesk clients whose **API server** field is empty; 21115 to 21119, 21121
-  and 21122 over TCP; and 21116 over UDP. The container publishes all of them.
+  RustDesk clients whose **API server** field is empty; 21115 to 21119 and 21121
+  to 21123 over TCP; and 21116 over UDP. The container publishes all of them.
   [HTTPS with Let's Encrypt](#https-with-lets-encrypt) needs 80 and 443 as
   well.
 
@@ -69,8 +69,8 @@ Run the script again later to update the install; see
 
 ### The host firewall {#the-host-firewall}
 
-When ufw or firewalld is active, the script opens 21114 to 21119, 21121 and
-21122 over TCP and 21116 over UDP, and the console's 3375. It opens 5443 only
+When ufw or firewalld is active, the script opens 21114 to 21119 and 21121 to
+21123 over TCP and 21116 over UDP, and the console's 3375. It opens 5443 only
 when `HTTPS_ENABLED=true` is set, and leaves the console's ports closed when a
 reverse proxy is in front (`TRUST_PROXY`) or the console answers on this host
 only (`NEODESK_CONSOLE_BIND=127.0.0.1`). With `--domain` it opens 80 and 443
