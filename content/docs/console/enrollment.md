@@ -28,7 +28,7 @@ The mode only decides about new devices. A device the server already knows can a
 - **For one computer**: it works only for the first computer that joins with it.
 - **For many computers**: a rollout token, for example for the [receiver app's installer](/docs/console/receiver-app). Computers join with it until it expires or **Computers allowed** is reached. Both are required; the dialog starts at 100 computers and 30 days. Each computer gets its own access, so the rollout token never signs in as any of them.
 
-Both kinds can name a **Folder** and **Policies**: a computer that joins with the token goes into that folder and gets the policies of that organization. On **Device tokens**, a rollout token shows how many computers joined and how many places are left, for example "12 joined, 88 left". You can raise its limit later but not its expiry. Revoking it stops new computers from joining; computers that already joined keep working.
+Both kinds can name a **Folder** and **Policies**: a computer that joins with the token goes into that folder and gets the [policies](/docs/console/policies) of that organization. On **Device tokens**, a rollout token shows how many computers joined and how many places are left, for example "12 joined, 88 left". You can raise its limit later but not its expiry. Revoking it stops new computers from joining; computers that already joined keep working.
 
 In **Open** mode an expired, revoked or used-up token doesn't turn the computer away: it joins as any computer would there, without the token's folder and policies.
 

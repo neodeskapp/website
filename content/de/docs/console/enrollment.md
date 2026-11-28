@@ -27,7 +27,7 @@ Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon k
 - **Für einen Computer**: Es gilt nur für den ersten Computer, der damit beitritt.
 - **Für viele Computer**: ein Rollout-Token, zum Beispiel für den [Installer der Empfänger-App](/docs/console/receiver-app). Computer treten damit bei, bis es abläuft oder **Erlaubte Computer** erreicht ist. Beides ist Pflicht; der Dialog beginnt mit 100 Computern und 30 Tagen. Jeder Computer bekommt seinen eigenen Zugang, das Rollout-Token meldet sich also nie als einer von ihnen an.
 
-Beide Arten können einen **Ordner** und **Richtlinien** nennen: Ein Computer, der mit dem Token beitritt, kommt in diesen Ordner und bekommt die Richtlinien dieser Organisation. Auf **Gerätetokens** zeigt ein Rollout-Token, wie viele Computer beigetreten sind und wie viele Plätze übrig sind, etwa „12 beigetreten, 88 übrig“. Das Limit kannst du später erhöhen, den Ablauf nicht. Widerrufst du es, kommen keine neuen Computer mehr dazu; die schon beigetretenen arbeiten weiter.
+Beide Arten können einen **Ordner** und **Richtlinien** nennen: Ein Computer, der mit dem Token beitritt, kommt in diesen Ordner und bekommt die [Richtlinien](/docs/console/policies) dieser Organisation. Auf **Gerätetokens** zeigt ein Rollout-Token, wie viele Computer beigetreten sind und wie viele Plätze übrig sind, etwa „12 beigetreten, 88 übrig“. Das Limit kannst du später erhöhen, den Ablauf nicht. Widerrufst du es, kommen keine neuen Computer mehr dazu; die schon beigetretenen arbeiten weiter.
 
 Im Modus **Offen** weist ein abgelaufenes, widerrufenes oder aufgebrauchtes Token den Computer nicht ab: Er tritt bei wie jeder Computer dort, ohne Ordner und Richtlinien des Tokens.
 

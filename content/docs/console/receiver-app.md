@@ -136,7 +136,7 @@ An installed receiver counts as a device, also for a tenant's device limit.
 
 ## Unattended access
 
-The installed app follows **Session approval** in the policies of the
+The installed app follows **Session approval** in the [policies](/docs/console/policies) of the
 computer's organization, under **Rules**, **Policies**, group **Connection**.
 It checks them every five minutes.
 

@@ -141,7 +141,7 @@ eines Tenants.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
-Die installierte App folgt **Freigabe von Sitzungen** in den Richtlinien der
+Die installierte App folgt **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der
 Organisation des Computers, unter **Regeln**, **Richtlinien**, Gruppe
 **Verbindung**. Sie prüft sie alle fünf Minuten.
 

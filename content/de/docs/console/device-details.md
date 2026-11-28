@@ -37,7 +37,7 @@ Ist das Gerät gesperrt, steht oben ein Hinweis, wann und von wem, und der Grund
 
 ### Hardware {#hardware}
 
-Was der Client über den Rechner gemeldet hat: System, Prozessor, Arbeitsspeicher, Bildschirme und Encoding-Fähigkeiten. Bei einem Gerät mit dem NeoDesk-Agenten folgt sein Inventarbericht mit Laufwerken, Netzwerkadaptern und den installierten Programmen, die du durchsuchen kannst. **Erneut auslesen** bittet das Gerät, seine Hardwaredaten noch einmal zu senden; dafür brauchst du die Berechtigung, Geräte zu bearbeiten.
+Was der Client über den Rechner gemeldet hat: System, Prozessor, Arbeitsspeicher, Bildschirme und Encoding-Fähigkeiten. Bei einem Gerät mit dem NeoDesk-Agenten folgt sein Inventarbericht mit Laufwerken, Netzwerkadaptern und den installierten Programmen, die du durchsuchen kannst. Die Seite [Inventar](/docs/console/inventory) listet diese Berichte für alle Geräte. **Erneut auslesen** bittet das Gerät, seine Hardwaredaten noch einmal zu senden; dafür brauchst du die Berechtigung, Geräte zu bearbeiten.
 
 Hat das Gerät nie etwas gemeldet, steht im Tab „Keine Hardwareinformationen verfügbar“.
 

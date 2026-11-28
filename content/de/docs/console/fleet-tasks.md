@@ -1,0 +1,126 @@
+---
+title: Flottenaufgaben
+description: Skripte, Installationen und Updates auf vielen Computern ausführen, Drucker und Laufwerke verteilen, Workflows bauen und Computer auf Lücken prüfen.
+order: 16
+---
+
+**Flottenaufgaben** unter **Geräte** in der Seitenleiste, bei den Seiten hinter
+**N weitere anzeigen**, erledigt Arbeit auf vielen Computern auf einmal. Die
+Seite hat vier Tabs: **Ressourcen**, **Aufgaben**, **Workflows** und
+**Compliance**.
+
+Die Seite braucht **Organisationsgeräte verwalten**, das von Haus aus
+Globaler Administrator und Remote-Operator haben, neben Super-Admin und
+Administrator.
+
+## Wie die Arbeit zum Computer kommt {#how-the-work-reaches-a-computer}
+
+Der Server gibt jeden Auftrag mit der Antwort auf den nächsten Heartbeat an den
+Computer, und die NeoDesk-App führt ihn dort aus. Ein Computer, der offline
+ist, bekommt seinen Auftrag, wenn er zurückkommt: Eine Aufgabe wartet bis zu
+sieben Tage, eine Ressourcenliste oder ein Scan einen Tag. Die
+[Empfänger-App](/docs/console/receiver-app) nimmt Flottenarbeit an wie die
+volle App. Die Schnellhilfe-App nimmt keine an, und der Server lässt sie aus,
+wenn eine Gruppe oder Organisation sie mitbringt.
+
+Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
+Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
+ein Workflow lässt sich weiter aufbauen und exportieren.
+
+## Ressourcen {#resources}
+
+Eine Ressource ist ein Drucker, ein Netzlaufwerk, DNS-Server, ein VPN oder ein
+Proxy, den die Computer einer Organisation bekommen. Wähle die
+**Organisation** und klicke auf **Ressource hinzufügen**:
+
+- **Name** und **Typ**.
+- **Adresse oder Pfad**: zum Beispiel `\\server\printer` für einen Drucker,
+  `\\server\share` für ein Netzlaufwerk, `8.8.8.8, 1.1.1.1` für DNS-Server.
+- **Geräte, die sie erhalten**: die ganze **Organisation**, eine **Gruppe**
+  oder ein **Zielgerät**, mit dem Namen der Gruppe oder der Geräte-ID unter
+  **Name oder ID**.
+
+Die Liste ist der ganze Stand, den die Computer haben sollen. Jeder Computer
+prüft sie alle fünf Minuten mit seinem Heartbeat und richtet ein, was neu ist.
+Was eine spätere Liste nicht mehr enthält, nimmt die App wieder weg. **Status**
+in der Tabelle sagt, auf wie vielen Geräten eine Ressource übernommen ist. Eine
+gelöschte Ressource verschwindet von den Computern.
+
+## Aufgaben {#tasks}
+
+Eine Aufgabe führt einen Auftrag auf den Computern aus, die du nennst, sofort
+oder nach Zeitplan.
+
+![Der Tab Aufgaben mit drei Aufgaben: ein Skript einmal zu einer festen Zeit, Updates jede Woche und eine Installation sofort, jede wartet auf ihre Geräte](shot:fleet-tasks)
+
+Klicke auf **Aufgabe erstellen**:
+
+- Name der **Aufgabe** und **Typ**.
+- **Geräte**: Geräte-IDs oder Gruppennamen, durch Kommas getrennt. `org:` mit
+  der ID einer Organisation, `group:` und `tag:` mit einem Namen wählen alle
+  ihre Geräte. Eine Aufgabe kann bis zu 500 Einträge nennen.
+- Wann sie läuft: **Sofort**, **Einmal, zu einer festen Zeit** oder
+  **Wiederholt (Cron)** mit einem Cron-Ausdruck wie `*/5 * * * *`. Der Server
+  liest die Zeiten in seiner eigenen Zeitzone.
+- **Skript oder Befehl**: was der Typ braucht, siehe die Tabelle.
+- **Wiederholungen**, 0 bis 3, und **Zeitlimit in Sekunden**, 30 bis 3600.
+  Ein Lauf, der länger dauert, wird abgebrochen und zählt als
+  **Zeit überschritten**.
+
+| Typ | Was auf dem Computer läuft | Skript oder Befehl |
+|---|---|---|
+| **Skript** | Das Skript, unter Windows in PowerShell, unter Linux und macOS in einer Shell | Das Skript |
+| **Installation** | Das Paket aus winget unter Windows, Homebrew unter macOS oder apt-get, dnf, zypper oder yum unter Linux; oder ein Installer, der über https geladen wird | Ein Paketname, oder eine https-Adresse mit den Argumenten des Installers dahinter |
+| **Aktualisierung** | Die Updates des Systems | Nichts |
+| **Neustart** | Ein Neustart des Computers eine Minute später, mit einem Hinweis | Nichts |
+| **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, mit `"sha256"`, um die Datei zu prüfen |
+| **Registry ändern** | Ein Import des Texts als .reg-Datei, nur unter Windows | Die Registry-Einträge |
+
+Klicke auf eine Aufgabe, um ihren letzten Lauf Computer für Computer zu sehen:
+Zustand, Exit-Code, Versuch und wann er fertig war, darunter, was die Computer
+ausgegeben haben. Ein fehlgeschlagener Lauf geht erneut los, solange die
+Aufgabe Wiederholungen übrig hat. **Wiederholen** startet eine
+fehlgeschlagene Aufgabe neu. Ein Computer, der einen früheren Lauf der Aufgabe
+noch nicht beendet hat, wird übersprungen, damit ein Zeitplan für einen
+Computer, der offline ist, keine Läufe aufstaut.
+
+## Workflows {#workflows}
+
+Ein Workflow verkettet Schritte. Füge Schritte aus der Liste links hinzu,
+indem du sie anklickst oder auf die Fläche ziehst. Verbinde dann den Punkt
+rechts an einem Schritt mit dem Punkt links am nächsten, oder nimm
+**Verbinden mit** in den Schritt-Einstellungen rechts. Die Werkzeugleiste hat
+die Liste der gespeicherten Workflows, **Neuer Workflow**, **Exportieren**, um
+ihn als JSON-Datei zu speichern, **Probelauf**, **Ausführen…** und
+**Speichern**, das nach einem Namen fragt.
+
+| Gruppe | Schritte | Was sie bei einem Lauf tun |
+|---|---|---|
+| Start | **Manueller Start**, **Zeitplan**, **Start bei Ereignis** | Jeder nennt die **Geräte**, auf denen er läuft. **Zeitplan** startet den Workflow nach einem Cron-Ausdruck. Ereignisse werden noch nicht beobachtet, ein Start bei Ereignis startet seinen Zweig also, wenn du den Workflow ausführst. |
+| Bedingungen | **Betriebssystem prüfen**, **Schwellenwert**, **Zeitfenster** | Behalten nur die Computer mit diesem System oder mit einer CPU-, Speicher- oder Festplattenauslastung über einem Wert beim letzten Bericht, oder machen nur innerhalb der Stunden und Tage weiter, die du festlegst, in der Zeit des Servers. |
+| Aktionen | **Skript ausführen**, **Software installieren**, **Dienst neu starten**, **Datei kopieren** | Jede wird zu einer Aufgabe auf den Computern, die bis hierher gekommen sind. |
+| Ergebnisse | **Ausgabe protokollieren**, **Warnung senden**, **Anderen Workflow starten** | Die Ausgabe bleibt bei jeder Aufgabe. Warnungen werden noch nicht gesendet. Bis zu drei Workflows können sich in einer Kette gegenseitig starten. |
+| Daten ändern | **JSON auslesen**, **Filter**, **Verzögerung** | **Verzögerung** startet die Schritte danach bis zu einen Tag später. **JSON auslesen** und **Filter** laufen noch nicht. |
+
+Auch **Nachricht senden** bei den Aktionen wird noch nicht gesendet.
+**Probelauf** geht den Workflow durch und zeigt, was jeder Schritt tun würde,
+ohne etwas auf den Computern zu ändern. Nimm ihn vor **Ausführen…**, das erst
+fragt und dann die Aufgaben anlegt.
+
+## Compliance {#compliance}
+
+**Compliance** zeigt, wie jeder Computer deiner Organisationen in einem
+Sicherheitsscan abschneidet: Firewall, Festplattenverschlüsselung,
+Systemupdates, Virenschutz und Bildschirmsperre, soweit das System sie
+beantworten kann. Die **Bewertung** ist der Anteil der bestandenen Prüfungen.
+Eine Zusammenfassung über der Tabelle zählt die Computer, die die Regeln
+erfüllen, die mit Warnungen und die kritischen.
+
+Der Server scannt jeden Computer einer Organisation einmal am Tag. **Scannen**
+in einer Zeile oder **Alle Geräte scannen** fordert einen neuen Scan an, der
+auf den nächsten Heartbeat des Computers wartet. Das Menü der Zeile hat
+**Prüfungen und Software** mit jeder Prüfung, dem, was der Computer gemeldet
+hat, und seiner installierten Software, und **Automatisch beheben**. Das bittet
+den Computer, zu reparieren, was er kann, etwa eine ausgeschaltete Firewall
+oder fehlende Updates, und kann Dienste neu starten. Ein Klick auf die Zeile
+öffnet den Seitenbereich des Geräts.

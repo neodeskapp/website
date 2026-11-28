@@ -1,0 +1,117 @@
+---
+title: Fleet tasks
+description: Run scripts, installs and updates on many computers, hand out printers and drives, chain steps into workflows and scan computers for security gaps.
+order: 16
+icon: deployed_code
+related: /docs/console/alerts-and-automation, /docs/console/inventory, /docs/people/organizations
+---
+
+**Fleet tasks**, under **Devices** in the sidebar, among the pages behind
+**Show N more**, does work on many computers at once. It has four tabs: **Resources**, **Tasks**,
+**Workflows** and **Compliance**.
+
+The page needs **Manage organization devices**, which Global admin and Remote
+operator have by default, besides Super admin and Administrator.
+
+## How the work reaches a computer
+
+The server hands each job to the computer with the answer to its next
+heartbeat, and the NeoDesk app runs it there. A computer that is offline gets
+its job when it comes back: a task waits up to seven days, a resource list or
+a scan one day. The [receiver app](/docs/console/receiver-app) takes fleet
+work like the full app. The quick support app takes none, and the server
+leaves it out when a group or organization brings it in.
+
+When the server has no fleet functions, a notice at the top says so. The
+forms still open, so you can see what can be set, and a workflow can still be
+laid out and exported.
+
+## Resources
+
+A resource is a printer, a network drive, DNS servers, a VPN or a proxy that
+the computers of one organization get. Pick the **Organization**, then click
+**Add resource**:
+
+- **Name** and **Type**.
+- **Address or path**: for example `\\server\printer` for a printer,
+  `\\server\share` for a network drive, `8.8.8.8, 1.1.1.1` for DNS servers.
+- **Devices that receive it**: the whole **Organization**, a **Group** or a
+  **Device**, with the group's name or the device ID in **Name or ID**.
+
+The list is the whole state the computers should have. Each computer checks
+it every five minutes with its heartbeat and sets up what is new. What a
+later list no longer has, the app takes away again. **Status** in the table
+says on how many devices a resource is applied. Deleting a resource removes it
+from the computers.
+
+## Tasks
+
+A task runs one job on the computers you name, right away or on a schedule.
+
+![The Tasks tab with three tasks: a script once at a set time, updates every week and an install right away, each waiting for its devices](shot:fleet-tasks)
+
+Click **Create task**:
+
+- **Task** name and **Type**.
+- **Devices**: device IDs or group names, separated by commas. `org:` with an
+  organization's ID, `group:` and `tag:` with a name pick all their devices.
+  A task can name up to 500 entries.
+- When it runs: **Right away**, **Once, at a set time**, or **Repeating
+  (cron)** with a cron expression such as `*/5 * * * *`. The server reads the
+  times in its own time zone.
+- **Script or command**: what the type needs, see the table.
+- **Retries**, 0 to 3, and **Time limit in seconds**, 30 to 3600. A run that
+  takes longer is stopped and counts as timed out.
+
+| Type | What runs on the computer | Script or command |
+|---|---|---|
+| **Script** | The script, in PowerShell on Windows and a shell on Linux and macOS | The script |
+| **Install** | The package from winget on Windows, Homebrew on macOS, or apt-get, dnf, zypper or yum on Linux; or an installer downloaded over https | A package name, or an https address with the installer's arguments after it |
+| **Update** | The system's updates | Nothing |
+| **Restart** | A restart of the computer one minute later, with a notice | Nothing |
+| **Copy file** | A download to a path on the computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, with `"sha256"` to check the file |
+| **Change registry** | An import of the text as a .reg file, on Windows only | The registry entries |
+
+Click a task to see its last run computer by computer: the state, the exit
+code, the attempt and when it finished, and below that what the computers
+printed. A failed run goes again while the task has retries left. **Retry**
+starts a failed task again. A computer that hasn't finished an earlier run of
+the task is skipped, so a schedule doesn't pile up runs for an offline
+computer.
+
+## Workflows
+
+A workflow chains steps. Add steps from the list on the left by clicking or
+dragging them onto the canvas, then connect the dot on the right of one step
+to the dot on the left of the next, or use **Connect to** in the step
+settings on the right. The toolbar has the list of saved workflows, **New
+workflow**, **Export** to save it as a JSON file, **Dry run**, **Run…** and
+**Save**, which asks for a name.
+
+| Group | Steps | What they do in a run |
+|---|---|---|
+| Start | **Manual trigger**, **Schedule**, **Event trigger** | Each names the **Devices** it runs on. **Schedule** starts the workflow on a cron expression. Events aren't watched yet, so an event trigger starts its branch when you run the workflow. |
+| Conditions | **Operating system check**, **Threshold**, **Time window** | Keep only the computers with that system, or with CPU, memory or disk use past a value at their last report, or go on only inside the hours and days you set, in the server's time. |
+| Actions | **Run script**, **Install software**, **Restart service**, **Copy file** | Each becomes a task on the computers that got this far. |
+| Results | **Log output**, **Send alert**, **Start another workflow** | The output stays with each task. Alerts aren't sent yet. Up to three workflows can start each other in a chain. |
+| Change data | **Read JSON**, **Filter**, **Delay** | **Delay** starts the steps after it up to a day later. **Read JSON** and **Filter** don't run yet. |
+
+**Send message** in the actions isn't sent yet either. **Dry run** walks the
+workflow and shows what each step would do, with nothing changed on the
+computers. Use it before **Run…**, which asks first and then makes the tasks.
+
+## Compliance
+
+**Compliance** shows how each computer of your organizations does in a
+security scan: firewall, disk encryption, system updates, antivirus and
+screen lock, as far as the system can answer them. The **Score** is the share
+of checks it passed. A summary above the table counts the computers that meet
+the rules, those with warnings and the critical ones.
+
+The server scans every computer in an organization once a day. **Scan** in a
+row, or **Scan all devices**, asks for a new scan, which waits for the
+computer's next heartbeat. The row menu has **Checks and software**, with each
+check, what the computer reported and its installed software, and **Fix
+automatically**. That asks the computer to repair what it can, such as a
+firewall that is off or missing updates, and can restart services. A click on
+the row opens the device panel.

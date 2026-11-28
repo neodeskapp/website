@@ -595,6 +595,99 @@
 					"wait": 800
 				}
 			]
+		},
+		{
+			"name": "policies",
+			"path": "/policies",
+			"steps": [
+				{
+					"click": "role=link[name=\"Mossgate Labs\"]"
+				},
+				{
+					"waitFor": "h2:text-is(\"Connection\")"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "automation",
+			"path": "/automation",
+			"steps": [
+				{
+					"waitFor": "text=Disk almost full"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "fleet-tasks",
+			"path": "/fleet?tab=tasks",
+			"steps": [
+				{
+					"waitFor": "text=Weekly system updates"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "inventory",
+			"path": "/inventory",
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "network-monitoring",
+			"path": "/network",
+			"steps": [
+				{
+					"waitFor": "text=NeoDesk website"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "network-tools",
+			"path": "/toolkit",
+			"steps": [
+				{
+					"click": "#tool-tcp summary"
+				},
+				{
+					"fill": [
+						"#tool-tcp input >> nth=0",
+						"neode.sk"
+					]
+				},
+				{
+					"fill": [
+						"#tool-tcp input[type=number]",
+						"443"
+					]
+				},
+				{
+					"click": "#tool-tcp >> role=button[name=\"Check port\"]"
+				},
+				{
+					"waitFor": "text=Open, accepts connections"
+				},
+				{
+					"wait": 500
+				}
+			]
 		}
 	]
 }

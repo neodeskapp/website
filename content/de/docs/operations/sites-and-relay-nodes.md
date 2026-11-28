@@ -371,7 +371,7 @@ Ein Knoten an einem Standort ohne Internet schreibt abgelehnte weitergeleitete V
 
 - Das Gerät ist nicht am Standort. Die Zeile **Standort** auf dem Tab **Übersicht** des Geräts zeigt seinen Standort oder „Kein Standort“. Trag die Adresse, die der zentrale Server sieht, als Netz des Standorts ein, oder ordne das Gerät oder seinen Ordner zu.
 - Der Knoten hat keine Adresse für den Computer. Ein Computer, der sich von einer öffentlichen Adresse angemeldet hat, braucht die öffentliche Adresse des Knotens, einer von einer privaten Adresse seine LAN-Adresse. Die Spalte **Adressen** auf der Seite Standorte zeigt, was der Knoten gemeldet hat. Siehe [Wie der Standort eines Geräts bestimmt wird](#how-a-devices-site-is-found).
-- Die Netzwerkrichtlinie der Organisation **Erlaubte Relay-Server** nennt die Adresse des Knotens nicht. Der zentrale Server überspringt den Knoten dann, und sein Log sagt „excluded by allowed_relay_servers“.
+- Die [Netzwerkrichtlinie](/docs/console/policies#what-takes-effect-today) der Organisation **Erlaubte Relay-Server** nennt die Adresse des Knotens nicht. Der zentrale Server überspringt den Knoten dann, und sein Log sagt „excluded by allowed_relay_servers“.
 - Die Computer haben sich direkt verbunden. **Verbindungssitzungen** zeigt dann **Direkt** unter der Verbindungsart.
 
 ### Computer an einem Standort ohne Internet bleiben offline {#computers-at-a-site-without-internet-stay-offline}

@@ -74,8 +74,8 @@ Mit LDAP oder Active Directory verbindet sich der Server mit dem Verzeichnisserv
 
 Diese Funktionen erreichen nur die Adressen, die jemand in der Konsole einträgt:
 
-- **Netzwerküberwachung** pingt die Ziele, öffnet ihre Ports oder ruft ihre URLs ab.
-- **Netzwerk-Tools** prüft Zertifikate und fragt DNS-Einträge der Namen ab, die du einträgst.
+- [Netzwerküberwachung](/docs/console/network-monitoring) pingt die Ziele, öffnet ihre Ports oder ruft ihre URLs ab.
+- [Netzwerk-Tools](/docs/console/network-tools) prüft Zertifikate und fragt DNS-Einträge der Namen ab, die du einträgst.
 - [RDP- und VNC-Ziele](/docs/console/remote-targets) verbinden sich über guacd mit den RDP- und VNC-Hosts, die du hinzufügst.
 - Wake-on-LAN sendet einen Broadcast im eigenen Netz des Servers.
 
