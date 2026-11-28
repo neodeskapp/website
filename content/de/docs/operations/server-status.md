@@ -27,7 +27,7 @@ Unter Docker können diese Werte die des Docker-Hosts statt die des Containers s
 
 **Laufzeit** zeigt, wie lange ID- und Relay-Server, die Web-Konsole und der Rechner schon laufen. Ein Neustart der Konsole setzt die Zeit des Rechners nicht zurück. Neustarts des Servers stehen im [Audit-Protokoll](/docs/console/activity#audit-log).
 
-**Technische Angaben** klappt Hostname, Plattform, Kernel und Prozess-ID auf.
+**Technische Angaben** klappt Hostname, Plattform, Kernel, Go-Version und Prozess-ID auf.
 
 Das Widget **Serverstatus** auf der [Übersicht](/docs/console/overview#server-status) öffnet diesen Reiter.
 
