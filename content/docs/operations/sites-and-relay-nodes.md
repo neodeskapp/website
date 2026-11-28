@@ -107,6 +107,8 @@ To pin a folder, choose **Edit** in the folder's menu and pick the site under **
 
 The device list has a **Site** column too, hidden until you turn it on under **Columns**.
 
+![The device list with the Site column turned on](shot:devices-site-column)
+
 ## Add a site
 
 Sites are under **Devices**, **Sites** in the sidebar. Accounts that may change settings can add and change sites; accounts that may see devices can read them. An organization's admins see their organization's sites only.
@@ -117,9 +119,13 @@ Sites are under **Devices**, **Sites** in the sidebar. Accounts that may change 
 
 Without networks, only pinned devices and devices in pinned folders are at the site.
 
+![The Sites page with a site open: its networks and its relay nodes, one online and one offline](shot:sites)
+
 ## Add a relay node
 
 On the site, click **Add relay node**. The dialog shows the install command for **Linux**, **Docker** and **Windows** and the **Enrollment string** in it, each with **Copy**. The string adds one node and works for 24 hours. It is shown only now; close the dialog and you need a new one.
+
+![The Add relay node dialog with the Linux install command and the enrollment string](shot:sites-add-relay-node)
 
 Run the command on the machine at the site, as described below. The dialog says "Waiting for the node to connect…" and then that the node joined the site. The node shows under **Relay nodes** with its status, its LAN and public address, its active sessions and its traffic. **Rename…** changes its name.
 
@@ -215,6 +221,8 @@ The Windows script opens 21125 in Windows Firewall, and the compose file publish
 
 The nodes check each other when they connect and every five minutes. For each online node of the organization at another site, the central server asks the node to open a TLS connection to the address a session would use and check the other node's key, with a timeout of 3 seconds. Once two sites have nodes, the **Site to site** section on the Sites page lists these checks: from which site and node to which, **Over** a **Private network** or the **Internet**, the **Result**, which is the time the connection took or **Not reached**, and when it was **Checked**.
 
+![The Site to site section with the checks between three sites' relay nodes](shot:sites-site-to-site)
+
 The central server first tries the direction from the initiating computer's node to the other one, then the reverse, so one node that can be reached is enough. A site behind NAT without a port forward can still dial out. A direction whose last check failed is skipped; a pair that wasn't checked yet counts as reachable. When neither direction works, the session goes through one node that both computers can reach, and when there is none, through the central relay. The same happens when a node of the pair is offline, doesn't confirm the session in time or refuses it.
 
 Your sites are connected by a VPN but you don't want relay nodes? See [Without a relay node](#without-a-relay-node-the-central-server-on-your-vpn).
@@ -263,6 +271,8 @@ In the client's network settings at the site:
 The Linux and Windows installers print these settings at the end. Add the site's private network under **Networks** too, so the computers show at the site.
 
 On the Sites page, the node's row gets a **Forwarded devices** column while it forwards any. The device's **Overview** tab shows **Connects through** with "Relay node" and the node's name.
+
+![A relay node's row with its forwarded devices, and a device's Connects through row](shot:sites-forwarded)
 
 ### How sessions run
 

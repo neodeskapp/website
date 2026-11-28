@@ -105,6 +105,8 @@ Um einen Ordner zuzuordnen, wähle im Menü des Ordners **Bearbeiten** und unter
 
 Die Geräteliste hat auch eine Spalte **Standort**. Sie ist ausgeblendet, bis du sie unter **Spalten** einschaltest.
 
+![Die Geräteliste mit eingeschalteter Spalte Standort](shot:devices-site-column)
+
 ## Einen Standort hinzufügen {#add-a-site}
 
 Standorte findest du in der Seitenleiste unter **Geräte**, **Standorte**. Konten, die Einstellungen ändern dürfen, können Standorte anlegen und ändern; Konten, die Geräte sehen dürfen, können sie lesen. Die Admins einer Organisation sehen nur die Standorte ihrer Organisation.
@@ -115,9 +117,13 @@ Standorte findest du in der Seitenleiste unter **Geräte**, **Standorte**. Konte
 
 Ohne Netze sind nur zugeordnete Geräte und Geräte in zugeordneten Ordnern am Standort.
 
+![Die Seite Standorte mit einem geöffneten Standort: seine Netze und seine Relay-Knoten, einer online und einer offline](shot:sites)
+
 ## Einen Relay-Knoten hinzufügen {#add-a-relay-node}
 
 Klicke beim Standort auf **Relay-Knoten hinzufügen**. Der Dialog zeigt den Installationsbefehl für **Linux**, **Docker** und **Windows** und den **Beitrittsschlüssel** darin, jeweils mit **Kopieren**. Der Schlüssel fügt einen Knoten hinzu und gilt 24 Stunden. Er wird nur jetzt angezeigt; schließt du den Dialog, brauchst du einen neuen.
+
+![Der Dialog zum Hinzufügen eines Relay-Knotens mit dem Linux-Installationsbefehl und dem Beitrittsschlüssel](shot:sites-add-relay-node)
 
 Führe den Befehl auf dem Rechner am Standort aus, wie unten beschrieben. Der Dialog zeigt „Warte auf die Verbindung des Knotens…“ und dann, dass der Knoten dem Standort beigetreten ist. Der Knoten steht unter **Relay-Knoten** mit seinem Status, seiner LAN- und öffentlichen Adresse, seinen aktiven Sitzungen und seinem Verkehr. **Umbenennen…** ändert seinen Namen.
 
@@ -213,6 +219,8 @@ Das Windows-Skript öffnet 21125 in der Windows-Firewall, und die Compose-Datei 
 
 Die Knoten prüfen einander, wenn sie sich verbinden, und alle fünf Minuten. Für jeden Knoten der Organisation, der an einem anderen Standort online ist, bittet der zentrale Server den Knoten, eine TLS-Verbindung zu der Adresse zu öffnen, die eine Sitzung nehmen würde, und den Schlüssel des anderen Knotens zu prüfen, mit einer Zeitgrenze von 3 Sekunden. Sobald zwei Standorte Knoten haben, listet der Abschnitt **Standort zu Standort** auf der Seite Standorte diese Prüfungen: von welchem Standort und Knoten zu welchem, **Über** ein **Privates Netz** oder das **Internet**, das **Ergebnis**, also die Zeit, die die Verbindung brauchte, oder **Nicht erreicht**, und wann **Geprüft** wurde.
 
+![Der Abschnitt Standort zu Standort mit den Prüfungen zwischen den Relay-Knoten dreier Standorte](shot:sites-site-to-site)
+
 Der zentrale Server versucht zuerst die Richtung vom Knoten des anfragenden Computers zum anderen, dann umgekehrt. Es reicht also, wenn ein Knoten erreichbar ist, und ein Standort hinter NAT ohne Portweiterleitung kann trotzdem nach außen wählen. Eine Richtung, deren letzte Prüfung gescheitert ist, überspringt er; ein Paar, das noch nicht geprüft wurde, gilt als erreichbar. Klappt keine Richtung, läuft die Sitzung über einen Knoten, den beide Computer erreichen, und gibt es keinen, über das zentrale Relay. Dasselbe passiert, wenn ein Knoten des Paars offline ist, die Sitzung nicht rechtzeitig bestätigt oder sie ablehnt.
 
 Deine Standorte sind über ein VPN verbunden, aber du willst keine Relay-Knoten? Siehe [Ohne Relay-Knoten](#without-a-relay-node-the-central-server-on-your-vpn).
@@ -261,6 +269,8 @@ In den Netzwerkeinstellungen des Clients am Standort:
 Der Linux- und der Windows-Installer nennen diese Einstellungen am Ende. Trag unter **Netze** auch das private Netz des Standorts ein, damit die Computer am Standort erscheinen.
 
 Auf der Seite Standorte bekommt die Zeile des Knotens eine Spalte **Weitergeleitete Geräte**, solange er welche weiterleitet. Der Tab **Übersicht** des Geräts zeigt **Verbunden über** mit „Relay-Knoten“ und dem Namen des Knotens.
+
+![Die Zeile eines Relay-Knotens mit seinen weitergeleiteten Geräten und die Zeile Verbunden über eines Geräts](shot:sites-forwarded)
 
 ### Wie Sitzungen laufen {#how-sessions-run}
 
