@@ -18,6 +18,8 @@ under **More**. The chat opens beside the screen. Type in **Type a message**
 and press Enter or click **Send**. The person's replies show in the same
 place.
 
+![The viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
+
 In the NeoDesk desktop app, click **Chat** in the session's toolbar. In
 RustDesk it is **Text chat** under the chat button.
 
@@ -31,8 +33,12 @@ button.
 ![The bar at the top of the screen: Sam Keller is viewing and controlling your computer, with Chat, Stop and a button to show details](shot:client-bar)
 
 When you write, the chat opens below the bar by itself, with "Chat with" and
-your name as its title. The person types into the field and presses Enter.
-**Chat** or the close button folds it away again. See
+your name as its title. The person types into **Write a message** and presses
+Enter. **Chat** or the close button folds it away again.
+
+![The bar with the chat open below it: Chat with Mara Jensen, your message and Write a message](shot:quick-support-chat-app)
+
+See
 [The bar at the top of the screen](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
 for the rest of the bar.
 
