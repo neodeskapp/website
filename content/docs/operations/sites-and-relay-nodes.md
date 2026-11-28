@@ -297,7 +297,7 @@ The central server limits how many connections and UDP packets each node, and ea
 
 ## When a node is down
 
-A session never fails only because a relay node is down. When the node a session should use is offline, the session uses the central relay. When the node doesn't confirm a session within 1.5 seconds, the central server sends the session to its own relay and logs why. For a session between two sites, a node that fails moves the session to one node, then to the central relay. A [site without internet access](#sites-without-internet-access) is the exception: its computers have no other way out.
+A session never fails only because a relay node is down. When the node a session should use is offline, the session uses the central relay. When the node doesn't confirm a session within 2 seconds, the central server sends the session to its own relay and logs why. For a session between two sites, a node that fails moves the session to one node, then to the central relay. A [site without internet access](#sites-without-internet-access) is the exception: its computers have no other way out.
 
 The site's summary on the Sites page shows it: "Its relay node is offline. Sessions of its devices use this server's relay until it is back."
 
