@@ -875,7 +875,12 @@
 		"devices",
 		"trends",
 		"client-setup",
-		"server-status"
+		"server-status",
+		"customize-the-overview",
+		"arrange-the-widgets",
+		"widgets",
+		"several-dashboards",
+		"share-a-dashboard-with-others"
 	],
 	"console/quick-support": [
 		"make-a-session-link",

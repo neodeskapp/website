@@ -1,6 +1,6 @@
 ---
 title: Die Übersicht
-description: Was die erste Seite nach der Anmeldung zeigt, von dem, worum sich jemand kümmern muss, bis zu den Werten für einen RustDesk-Client.
+description: Was die erste Seite nach der Anmeldung zeigt, wie du ihre Widgets anordnest, mehrere Dashboards anlegst und sie mit anderen Konten teilst.
 order: 1
 ---
 
@@ -9,6 +9,60 @@ order: 1
 ![Die Übersicht mit den Abschnitten Benötigt Aufmerksamkeit, Geräte, Verlauf und Client-Einrichtung](shot:overview)
 
 Die Seite lädt ihre Zahlen alle 30 Sekunden neu, solange der Browser-Tab sichtbar ist. Manche Teile erscheinen nur für Konten, die sie nutzen dürfen; bei jedem Abschnitt unten steht, für welche.
+
+Die Abschnitte unten sind die Widgets, mit denen die Übersicht kommt. Du kannst sie anordnen, weitere hinzufügen und mehrere Dashboards anlegen, siehe [Die Übersicht anpassen](#customize-the-overview).
+
+## Die Übersicht anpassen {#customize-the-overview}
+
+Jedes Konto kann seine Übersicht ändern. Die Konsole speichert das Layout für dieses Konto auf dem Server, deshalb sieht es in jedem Browser gleich aus, in dem du dich anmeldest.
+
+### Die Widgets anordnen {#arrange-the-widgets}
+
+1. Klicke über den Widgets auf **Anpassen**. Jedes Widget bekommt eine Leiste mit seinem Namen und seinen Schaltflächen.
+2. Verschiebe ein Widget mit **Nach vorne** und **Nach hinten** oder zieh es mit der Maus an seiner Leiste.
+3. Öffne das Menü in der Leiste, um die Breite festzulegen (**Ein Drittel**, **Halb**, **Zwei Drittel** oder **Volle Breite**), um **Einstellungen** zu öffnen oder um das Widget zu **entfernen**.
+4. Klicke auf **Widget hinzufügen**, um eins hinzuzufügen. Die Liste enthält die Widgets **Aus der Übersicht** und **Eigene**.
+5. Klicke auf **Fertig**, um zu speichern. **Abbrechen** fragt nach, bevor es deine Änderungen verwirft.
+
+In den **Einstellungen** ersetzt **Titel** den Namen des Widgets; lass ihn leer, um den Namen zu behalten. Manche Widgets haben weitere Einstellungen, siehe unten. **Verlauf** ist zwei Drittel oder die ganze Zeile breit, weil seine Diagramme den Platz brauchen. Auf einem Handy stehen die Widgets in einer Spalte, egal wie breit sie eingestellt sind.
+
+### Widgets {#widgets}
+
+Jedes Widget aus der Übersicht kann einmal auf einem Dashboard sein: **Benötigt Aufmerksamkeit**, **Geräte**, **Verlauf**, **Client-Einrichtung** und **Serverstatus**. Sie funktionieren wie in den Abschnitten unten beschrieben. Diese kannst du beliebig oft hinzufügen:
+
+- **Einzelne Zahl**: ein Wert in großer Schrift, der auf die passende Seite verlinkt. **Angezeigte Zahl** ist **Geräte online**, **Geräte offline**, **Geräte insgesamt**, **Gesperrte Geräte**, **Beitrittsanfragen** oder **Hilfeanfragen**.
+- **Notiz**: dein eigener Text, etwa Anleitungen, Kontakte oder eine Checkliste. Es ist reiner Text; Zeilenumbrüche bleiben erhalten.
+- **Links**: Verknüpfungen, jede mit **Name** und **Adresse**. Eine Adresse ist eine Konsolenseite, die mit `/` beginnt, etwa `/devices?status=offline`, oder eine `http://`- oder `https://`-Adresse.
+- **Dashboards**: Verknüpfungen zu deinen anderen Dashboards. Unter **Angezeigte Dashboards** wählst du, welche; ist keines angehakt, erscheinen alle anderen.
+
+Ein Widget wird nur Konten angeboten, die sehen dürfen, was es zeigt, und **Widget hinzufügen** lässt die weg, die schon auf dem Dashboard sind und nur einmal vorkommen können. Auf einem geteilten Dashboard sieht jedes Konto nur die Widgets, die es sehen darf.
+
+### Mehrere Dashboards {#several-dashboards}
+
+Das Menü neben **Anpassen** (**Dashboard-Optionen**) enthält:
+
+- **Neues Dashboard**: ein leeres Dashboard mit einem Namen, den du wählst.
+- **Dashboard umbenennen**
+- **Kopie erstellen**: ein eigenes Dashboard mit denselben Widgets, auch aus einem geteilten.
+- **Dashboard löschen**
+- **Für mich ausblenden**: nimmt ein geteiltes Dashboard aus deinen Tabs. **Ausgeblendete Dashboards anzeigen** holt sie zurück.
+- **Meine Dashboards zurücksetzen**: löscht deine eigenen Dashboards und stellt die Übersicht wieder her, wie sie ausgeliefert wird, mit allen geteilten Dashboards.
+
+Bei mehr als einem Dashboard wechseln Tabs über den Widgets zwischen ihnen. Die Konsole öffnet das, das du zuletzt angesehen hast.
+
+### Ein Dashboard mit anderen teilen {#share-a-dashboard-with-others}
+
+Konten mit der Berechtigung **Servereinstellungen ändern** können Dashboards für andere Konten veröffentlichen, siehe [Benutzer und Rollen](/docs/people/users-and-roles).
+
+1. Öffne dein Dashboard und wähle in den **Dashboard-Optionen** **Mit anderen teilen**.
+2. Wähle unter **Wer es sieht** **Alle Konten** oder **Konten mit diesen Rollen** und hake die Rollen an.
+3. Hake **Zuerst öffnen** an, damit es der erste Tab ist und sich bei der Anmeldung öffnet, außer jemand hat ein anderes Dashboard gewählt. Nur ein geteiltes Dashboard öffnet sich zuerst; hakst du es bei einem anderen an, geht es auf dieses über.
+4. Hake **Kann nicht ausgeblendet werden** an, damit es in allen Tabs bleibt. Eine eigene Kopie erstellen und ändern geht trotzdem.
+5. Klicke auf **Teilen**.
+
+Die Konsole teilt eine Kopie, dein eigenes Dashboard bleibt also, wie es ist. Um ein geteiltes Dashboard zu ändern, öffne es und klicke auf **Anpassen**; alle, die es sehen, bekommen die Änderungen, sobald du auf **Fertig** klickst. **Freigabe-Einstellungen** in den **Dashboard-Optionen** ändert den Namen und wer es sieht. **Nicht mehr teilen** nimmt es allen weg; Kopien, die andere erstellt haben, bleiben. Jede Änderung steht im [Audit-Protokoll](/docs/console/activity) als „Geteilte Dashboards veröffentlicht“.
+
+Andere Konten können ein geteiltes Dashboard nicht ändern. Sie können es ausblenden, außer es kann nicht ausgeblendet werden, oder eine eigene Kopie erstellen.
 
 ## Benötigt Aufmerksamkeit {#needs-attention}
 
