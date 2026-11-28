@@ -16,6 +16,8 @@ unter **Mehr**. Der Chat öffnet sich neben dem Bildschirm. Schreib in
 **Nachricht eingeben** und drück Enter oder klicke auf **Senden**. Die Antworten
 der Person erscheinen an derselben Stelle.
 
+![Der Viewer mit geöffnetem Chat neben dem Bildschirm und deiner Nachricht darin](shot:quick-support-chat-viewer)
+
 In der NeoDesk-Desktop-App klickst du in der Werkzeugleiste der Sitzung auf
 **Chat**. In RustDesk ist es **Text-Chat** unter dem Chat-Knopf.
 
@@ -29,9 +31,13 @@ Knopf **Chat**.
 ![Die Leiste oben auf dem Bildschirm: Sam Keller is viewing and controlling your computer, mit Chat, Stop und einer Schaltfläche für die Details](shot:client-bar)
 
 Wenn du schreibst, öffnet sich der Chat von selbst unter der Leiste, mit
-„Chat mit“ und deinem Namen als Titel. Die Person schreibt in das Feld und
-drückt Enter. **Chat** oder der Schließen-Knopf klappt ihn wieder weg. Den Rest
-der Leiste beschreibt
+„Chat mit“ und deinem Namen als Titel. Die Person schreibt in **Nachricht
+schreiben** und drückt Enter. **Chat** oder der Schließen-Knopf klappt ihn
+wieder weg.
+
+![Die Leiste mit dem Chat darunter: Chat with Mara Jensen, deine Nachricht und Write a message](shot:quick-support-chat-app)
+
+Den Rest der Leiste beschreibt
 [Die Leiste oben auf dem Bildschirm](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen).
 
 ## Dateien {#files}
