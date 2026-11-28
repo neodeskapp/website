@@ -112,7 +112,8 @@ session is stored in the conversation, and what you write to the computer, also
 from the chat page or the panel, goes into the session as plain text. Replies,
 edits and reactions don't reach the session, and a file arrives there as
 "File:" and its name, without a link. Without **Answer support chat**, the session's
-chat stays in the session and isn't stored.
+chat stays in the session and isn't stored. The same goes for a
+[quick support](/docs/console/quick-support/chat) session.
 
 ## Team
 

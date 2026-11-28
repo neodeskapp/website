@@ -86,11 +86,16 @@ Bildschirm eine Leiste:
   deinen Computer“. Während die Person Maus oder Tastatur benutzt, steht dort
   „benutzt deinen Computer“. Sind zwei oder mehr Personen verbunden, steht
   dort, wie viele.
-- **Chat** öffnet unter der Leiste einen Chat mit ihnen. **Dateien** erscheint,
-  sobald Dateien zwischen den beiden Computern übertragen werden.
+- **Chat** öffnet unter der Leiste einen Chat mit ihnen. Wenn sie dir
+  schreiben, öffnet er sich von selbst. Schreib deine Antwort und drück Enter.
+  **Dateien** erscheint, sobald Dateien zwischen den beiden Computern
+  übertragen werden.
 - Der Pfeil rechts zeigt die Details: was die Person darf, mit einem Schalter
   für jedes. Schalte einen aus, um es zurückzunehmen.
 - Du kannst die Leiste verschieben: Zieh sie an den Punkten links.
 
 Um die Sitzung zu beenden, klick auf **Beenden**. Alle Verbundenen werden auf
 einmal getrennt, und die Leiste verschwindet.
+
+Dieselbe Leiste mit ihrem Chat erscheint auch in einer
+[Schnellhilfe-Sitzung](/docs/console/quick-support/chat).

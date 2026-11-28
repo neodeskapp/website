@@ -118,7 +118,8 @@ der Unterhaltung gespeichert, und was du dem Computer schreibst, auch auf der
 Chat-Seite oder im Chat-Bereich, kommt als reiner Text in die Sitzung.
 Antworten, Änderungen und Reaktionen erreichen die Sitzung nicht, und eine Datei
 kommt dort als „File:“ mit ihrem Namen an, ohne Link. Ohne **Support-Chat beantworten**
-bleibt der Chat der Sitzung in der Sitzung und wird nicht gespeichert.
+bleibt der Chat der Sitzung in der Sitzung und wird nicht gespeichert. Für eine
+[Schnellhilfe](/docs/console/quick-support/chat)-Sitzung gilt dasselbe.
 
 ## Team {#team}
 
