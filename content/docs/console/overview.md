@@ -1,6 +1,6 @@
 ---
 title: The overview page
-description: What the first page after sign-in shows, from the things that need someone to the values a RustDesk client needs.
+description: What the first page after sign-in shows, how to arrange its widgets, keep several dashboards and share them with other accounts.
 order: 1
 icon: dashboard
 ---
@@ -10,6 +10,60 @@ icon: dashboard
 ![The overview page with Needs attention, Devices, Trends and Client setup](shot:overview)
 
 The page loads its numbers again every 30 seconds while the browser tab is visible. Some parts only show for accounts that may use them; each section below says which.
+
+The sections below are the widgets the overview comes with. You can arrange them, add more and keep several dashboards, see [Customize the overview](#customize-the-overview).
+
+## Customize the overview
+
+Every account can change its overview. The console saves the layout on the server for that account, so it looks the same in every browser you sign in from.
+
+### Arrange the widgets
+
+1. Click **Customize** above the widgets. Each widget gets a bar with its name and its controls.
+2. Move a widget with **Move earlier** and **Move later**, or drag it by its bar with the mouse.
+3. Open the menu on the bar to set the width (**A third**, **Half**, **Two thirds** or **Full width**), to open **Settings**, or to **Remove** the widget.
+4. Click **Add widget** to add one. The list has the widgets **From the overview** and **Your own** ones.
+5. Click **Done** to save. **Cancel** asks before it throws your changes away.
+
+In **Settings**, **Title** replaces the widget's name; leave it empty to keep the name. Some widgets have more settings, see below. **Trends** is two thirds or the whole row wide, since its charts need the space. On a phone the widgets sit in one column, whatever their width.
+
+### Widgets
+
+Each widget from the overview can be on a dashboard once: **Needs attention**, **Devices**, **Trends**, **Client setup** and **Server status**. They work as described in the sections below. These can be added as often as you like:
+
+- **Single number**: one count in large type, which links to the matching page. **Number to show** is **Devices online**, **Devices offline**, **Devices in total**, **Banned devices**, **Join requests** or **Help requests**.
+- **Note**: your own text, such as instructions, contacts or a checklist. It is plain text; line breaks are kept.
+- **Links**: shortcuts, each with a **Name** and an **Address**. An address is a console page starting with `/`, such as `/devices?status=offline`, or an `http://` or `https://` address.
+- **Dashboards**: shortcuts to your other dashboards. Under **Dashboards to list** you pick which; with none ticked it lists every other dashboard.
+
+A widget is offered only to accounts that may see what it shows, and **Add widget** leaves out the ones that are already on the dashboard and can be there once. On a shared dashboard, each account sees only the widgets it may see.
+
+### Several dashboards
+
+The menu next to **Customize** (**Dashboard options**) holds:
+
+- **New dashboard**: an empty dashboard with a name you choose.
+- **Rename dashboard**
+- **Make a copy**: a dashboard of your own with the same widgets, also from a shared one.
+- **Delete dashboard**
+- **Hide for me**: takes a shared dashboard out of your tabs. **Show hidden dashboards** brings them back.
+- **Reset my dashboards**: deletes your own dashboards and brings back the overview as it came, with every shared dashboard shown.
+
+With more than one dashboard, tabs above the widgets switch between them. The console opens the one you looked at last.
+
+### Share a dashboard with others
+
+Accounts with the **Change server settings** permission can publish dashboards for other accounts, see [Users and roles](/docs/people/users-and-roles).
+
+1. Open your dashboard and choose **Share with others** in **Dashboard options**.
+2. Under **Who sees it**, pick **Every account** or **Accounts with these roles** and tick the roles.
+3. Tick **Open it first** to make it the first tab, which opens on sign-in unless someone picked another dashboard. Only one shared dashboard opens first; ticking it on another one moves it there.
+4. Tick **People can't hide it** to keep it in everyone's tabs. They can still make their own copy and change that.
+5. Click **Share**.
+
+The console shares a copy, so your own dashboard stays as it is. To change a shared dashboard, open it and click **Customize**; everyone who sees it gets the changes when you click **Done**. **Sharing settings** in **Dashboard options** changes the name and who sees it. **Stop sharing** takes it away from everyone; copies people made stay. Each change is in the [audit log](/docs/console/activity) as "Shared dashboards published".
+
+Other accounts can't change a shared dashboard. They can hide it, unless it can't be hidden, or make a copy of their own.
 
 ## Needs attention
 
