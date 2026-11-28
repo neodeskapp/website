@@ -75,11 +75,12 @@ also reopens it and puts it back in the inbox, without anyone assigned.
 When a computer that has an open help request writes in the chat, its
 conversation links to the help request: **Open help request** in the head leads
 to **Help requests**. **Help requests** has a **Chat** button for each request
-from a computer, and the device panel has one for the computer.
+from a computer, and the device panel has one for the computer. See
+[Help requests](/docs/console/help-requests).
 
 **New ticket** in the conversation's menu opens a new ticket with the computer
 filled in and the title "Support for" and the computer's name. The conversation
-then links to the ticket.
+then links to the ticket. See [Tickets](/docs/console/tickets).
 
 ### Whether the person sees your messages
 

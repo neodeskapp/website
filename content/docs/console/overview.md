@@ -71,7 +71,7 @@ This list shows what needs someone right now. Each line appears only while there
 
 - **Server status**: the ID server or the relay server is not running. The line says which one and what fails because of it, for example "The relay server is not running. Connections that need the relay will fail." It also shows "Unknown" when the console could not ask the server. The click opens **Server status** under **Server**, for accounts that may change server settings.
 - **Join requests**: how many devices wait for approval. It opens [Join requests](/docs/console/enrollment). Only accounts that may approve devices see this line.
-- **Help requests**: how many help requests are open. It opens **Help requests** under **Support**. It needs the permissions to see devices and to use chat.
+- **Help requests**: how many help requests are open. It opens [Help requests](/docs/console/help-requests) under **Support**. It needs the permissions to see devices and to use chat.
 - **Banned devices**: how many devices are banned. It opens the device list with the **Banned** filter on.
 
 When nothing is waiting, the list says "Nothing needs attention. The ID and relay servers are running."

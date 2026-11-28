@@ -79,11 +79,12 @@ Schreibt ein Computer mit einer offenen Hilfeanfrage im Chat, wird seine
 Unterhaltung mit der Hilfeanfrage verknüpft: **Offene Hilfeanfrage** im Kopf
 führt zu **Hilfeanfragen**. **Hilfeanfragen** hat einen Knopf **Chat** für jede
 Anfrage von einem Computer, und der Seitenbereich des Geräts hat einen für den
-Computer.
+Computer. Siehe [Hilfeanfragen](/docs/console/help-requests).
 
 **Neues Ticket** im Menü der Unterhaltung öffnet ein neues Ticket mit dem
 Computer und dem Titel „Support für“ und dem Namen des Computers. Die
-Unterhaltung ist dann mit dem Ticket verknüpft.
+Unterhaltung ist dann mit dem Ticket verknüpft. Siehe
+[Tickets](/docs/console/tickets).
 
 ### Ob die Person deine Nachrichten sieht {#whether-the-person-sees-your-messages}
 

@@ -37,6 +37,8 @@ interface Shot {
 	signedIn?: boolean;
 	steps?: Step[];
 	annotations?: Annotation[];
+	/** A viewport for this shot instead of the one of shots.json */
+	viewport?: { width: number; height: number };
 }
 interface ShotsConfig {
 	base: string;
@@ -150,12 +152,13 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 
 async function take(context: Context, shot: Shot, theme: string) {
 	const page = await context.newPage();
+	if (shot.viewport) await page.setViewportSize(shot.viewport);
 	await page.goto(BASE + shot.path);
 	await page.waitForLoadState('load');
 	await page.waitForTimeout(1200);
 	for (const step of shot.steps || []) await runStep(page, step);
 	// No text cursor or hover state in the picture
-	await page.mouse.move(0, 799);
+	await page.mouse.move(0, (shot.viewport ?? config.viewport).height - 1);
 	await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
 	if (shot.annotations?.length) {
 		const items: Item[] = [];

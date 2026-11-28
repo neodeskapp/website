@@ -864,6 +864,15 @@
 		"join-by-script-with-a-device-token",
 		"token-kinds"
 	],
+	"console/help-requests": [
+		"where-help-requests-come-from",
+		"the-list",
+		"statuses",
+		"work-on-a-request",
+		"your-quick-support-sessions",
+		"notifications-and-mail",
+		"who-can-use-it"
+	],
 	"console/meshagent": [
 		"the-meshcentral-layer",
 		"install-the-agent-on-a-device",
@@ -955,6 +964,18 @@
 		"where-the-details-are-kept",
 		"the-audit-log",
 		"on-the-command-line"
+	],
+	"console/tickets": [
+		"who-can-use-them",
+		"the-list",
+		"open-a-ticket",
+		"work-on-a-ticket",
+		"status-and-assignee",
+		"comments",
+		"files",
+		"edit-and-delete",
+		"tickets-from-computers",
+		"tickets-and-chat"
 	],
 	"console/unattended-access": [
 		"set-the-permanent-password",
