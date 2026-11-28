@@ -47,7 +47,7 @@ If the device never reported anything, the tab says "No hardware information ava
 - **Server metrics**: a short summary.
 - **Usage history**: a chart of CPU, memory and disk use in percent, and under it a chart of the network traffic in bytes per second, received and sent. Each point is a sample from the heartbeats the device sends. A break in the lines means no samples came in for a while, usually because the device was off. With only one sample so far, the section gives its values in a sentence.
 - **Availability history**: the status changes of one day as a band and a table, with **Previous day** and **Next day**. The server records these only while **Availability history** is turned on in **Settings**, **Joining**.
-- **Connection sessions**: who connected to the device, when, from which IP address, whether the connection was **Direct / punch** or went through the **Relay**, and how long it lasted.
+- **Connection sessions**: who connected to the device, when, from which IP address, whether the connection was **Direct / punch** or went through the **Relay**, and how long it lasted. On a server with [relay nodes](/docs/operations/sites-and-relay-nodes), the relay that carried it is under the transport: the central relay, a node, or two nodes for a session between two sites.
 
 ### Usage data
 
