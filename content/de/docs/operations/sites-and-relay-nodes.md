@@ -9,6 +9,8 @@ Ein Standort ist ein Büro, eine Filiale, ein Lager oder jeder andere Ort mit ei
 
 Der zentrale Server behält die Kontrolle. Er hält die Konten, Geräte, Richtlinien und das Audit-Log, und er entscheidet für jede Sitzung, welches Relay sie trägt. Ein Relay-Knoten hat keine Datenbank und keine Web-Konsole: Er hält eine Verbindung zum zentralen Server und leitet die Sitzungen weiter, die der zentrale Server ihm schickt.
 
+![Die Seite Standorte mit vier Standorten, ihren Netzen, Relay-Knoten und Geräten](shot:sites-list)
+
 ## Was ein Relay-Knoten tut {#what-a-relay-node-does}
 
 Braucht eine Sitzung ein Relay, sieht der zentrale Server nach, an welchem Standort die beiden Computer sind:
