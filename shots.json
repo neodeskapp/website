@@ -353,6 +353,30 @@
 					"side": "left"
 				}
 			]
+		},
+		{
+			"name": "quick-support-feedback-form",
+			"path": "/settings?tab=quicksupport",
+			"steps": [
+				{
+					"waitFor": "text=How happy are you with the help?"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "quick-support-feedback",
+			"path": "/help-requests/feedback",
+			"steps": [
+				{
+					"waitFor": "text=Anna Weber"
+				},
+				{
+					"wait": 800
+				}
+			]
 		}
 	]
 }

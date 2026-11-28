@@ -73,6 +73,9 @@ they click **Stop** at the top of their screen or close the app. The app
 comes from the same signed client releases as
 [Add a computer](/docs/console/add-a-computer#what-the-person-sees).
 
+When the session ends, the app can ask the person your feedback questions.
+See [Feedback after quick support](/docs/console/quick-support/feedback).
+
 After the session, the app on Windows can offer to stay on the computer as
 the receiver app, which then joins your server. See
 [The offer after quick support](/docs/console/receiver-app#the-offer-after-quick-support).
