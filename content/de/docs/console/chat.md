@@ -164,7 +164,7 @@ auf ihr liegt:
 - Reaktionen setzen ein Emoji unter die Nachricht. Der Chat zeichnet seine Emoji
   mit Twemoji, damit sie auf jedem System gleich aussehen.
 - **Bearbeitungsverlauf** zeigt den früheren Text einer geänderten oder
-  gelöschten Nachricht, für Konten mit **Audit anzeigen**.
+  gelöschten Nachricht, für Konten mit **Audit-Protokoll ansehen**.
 
 Änderungen und Löschungen stehen auch im Audit-Protokoll. Links erscheinen so,
 wie sie sind, und öffnen sich in einem neuen Tab; der Chat zeigt keine Vorschau

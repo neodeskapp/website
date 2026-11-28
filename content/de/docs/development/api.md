@@ -119,7 +119,7 @@ Zusätzlich zur Berechtigung legt kein Konto ein Konto an oder ändert es, und k
 | `GET /api/peers/status/summary` | Geräte anzeigen | Zahlen zu den verbundenen Geräten: online, beeinträchtigt, kritisch, nach Transportweg, gesperrt und deaktiviert |
 | `GET /api/peers/online` | Geräte anzeigen | Die Geräte, die gerade online sind |
 | `POST /api/peers/<id>/wol` | Mit Geräten verbinden | Wake-on-LAN, siehe unten |
-| `POST /api/peers/<id>/exec` | Terminal auf MeshCentral-Agenten oder CDAP-Terminal verwenden | Führt einen Befehl aus, siehe unten |
+| `POST /api/peers/<id>/exec` | Terminal auf MeshCentral-Agenten oder Terminal auf CDAP-Geräten | Führt einen Befehl aus, siehe unten |
 
 `GET /api/peers` antwortet mit einer Liste. Mit `limit` (oder `page_size`, höchstens 500) und `page` antwortet die Route stattdessen mit `{"total": ..., "data": [...]}`. `include_deleted=true` nimmt gelöschte Geräte dazu. Jedes Gerät hat unter anderem `id`, `hostname`, `display_name`, `os`, `version`, `ip`, `tags`, `note`, `user`, `banned`, `soft_deleted`, `last_online`, `live_online` (gerade über irgendeinen Transportweg verbunden), `cdap_connected` und `mesh_connected`. Sein `status` ist 1 für ein aktives und 0 für ein deaktiviertes Gerät; `status_text` enthält `ONLINE`, `OFFLINE`, `DEGRADED` oder `CRITICAL`.
 
@@ -152,13 +152,13 @@ Diese Routen lesen und steuern Geräte, die mit dem CDAP-Gateway verbunden sind.
 
 | Methode und Pfad | Berechtigung | Was sie macht |
 |---|---|---|
-| `GET /api/cdap/status` | CDAP anzeigen | `{"enabled": true, "connected": 3, "port": 21122, "tls": false}` |
-| `GET /api/cdap/devices` | CDAP anzeigen | Die verbundenen Geräte, `{"devices": [...], "total": 3}` |
-| `GET /api/cdap/devices/<id>` | CDAP anzeigen | Ein verbundenes Gerät: sein Manifest, die aktuellen Werte, Verbindungszeit, letzter Heartbeat und Zähler |
-| `GET /api/cdap/devices/<id>/manifest` | CDAP anzeigen | Das Manifest, das das Gerät registriert hat |
-| `GET /api/cdap/devices/<id>/state` | CDAP anzeigen | `{"device_id": "...", "widget_state": {...}, "connected": true}` |
-| `POST /api/cdap/devices/<id>/command` | CDAP-Befehle ausführen | Schickt einen Befehl, siehe unten |
-| `GET /api/cdap/alerts` | CDAP anzeigen | Die gerade ausgelösten Warnungen, mit `device_id` für ein einzelnes Gerät |
+| `GET /api/cdap/status` | CDAP-Geräte ansehen | `{"enabled": true, "connected": 3, "port": 21122, "tls": false}` |
+| `GET /api/cdap/devices` | CDAP-Geräte ansehen | Die verbundenen Geräte, `{"devices": [...], "total": 3}` |
+| `GET /api/cdap/devices/<id>` | CDAP-Geräte ansehen | Ein verbundenes Gerät: sein Manifest, die aktuellen Werte, Verbindungszeit, letzter Heartbeat und Zähler |
+| `GET /api/cdap/devices/<id>/manifest` | CDAP-Geräte ansehen | Das Manifest, das das Gerät registriert hat |
+| `GET /api/cdap/devices/<id>/state` | CDAP-Geräte ansehen | `{"device_id": "...", "widget_state": {...}, "connected": true}` |
+| `POST /api/cdap/devices/<id>/command` | Befehle an CDAP-Geräte senden | Schickt einen Befehl, siehe unten |
+| `GET /api/cdap/alerts` | CDAP-Geräte ansehen | Die gerade ausgelösten Warnungen, mit `device_id` für ein einzelnes Gerät |
 
 Ein Befehl nennt ein Widget aus dem Manifest des Geräts und eine Aktion:
 

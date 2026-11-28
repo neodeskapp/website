@@ -1,10 +1,10 @@
 ---
 title: CDAP-Protokoll
 description: Das WebSocket-Protokoll zwischen einem Gerät oder einer Bridge und dem CDAP-Gateway des Servers, Nachricht für Nachricht, so wie der Server es umsetzt.
-order: 13
+order: 14
 ---
 
-CDAP ist das Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Steuerungen, Bridges zu anderen Systemen und Agenten. Ein Gerät öffnet einen WebSocket zum Gateway, meldet sich an und schickt ein Manifest mit seinen Werten und Bedienelementen. Danach hält es den Server auf dem Laufenden und beantwortet Befehle. Diese Seite ist für alle, die so ein Gerät oder so eine Bridge schreiben. Wie du das Gateway betreibst und die Geräte in der Konsole nutzt, steht unter [CDAP-Geräte](/docs/console/cdap); fertige Clients findest du unter [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
+CDAP (Connected Device Access Protocol) ist das Protokoll des Servers für Geräte, die keine RustDesk-Clients sind: Sensoren, Steuerungen, Bridges zu anderen Systemen und Agenten. Ein Gerät öffnet einen WebSocket zum Gateway, meldet sich an und schickt ein Manifest mit seinen Werten und Bedienelementen. Danach hält es den Server auf dem Laufenden und beantwortet Befehle. Diese Seite ist für alle, die so ein Gerät oder so eine Bridge schreiben; den Überblick gibt [So funktioniert CDAP](/docs/development/how-cdap-works). Wie du das Gateway betreibst und die Geräte in der Konsole nutzt, steht unter [CDAP-Geräte](/docs/console/cdap); fertige Clients findest du unter [CDAP-SDKs und Bridges](/docs/development/cdap-sdks).
 
 Maßgeblich ist der Go-Code in [`neodesk-server/cdap`](https://github.com/neodeskapp/neodesk/tree/main/neodesk-server/cdap); seine Typen benennen jedes Feld.
 
@@ -71,7 +71,7 @@ Scheitert Schritt 1, schickt der Server einen `error` mit Code 1001 und dem Grun
 - `user_password`: Das Gerät handelt mit der Rolle des Kontos. Bei einem Konto mit Zwei-Faktor-Anmeldung gehört der Code in `totp_code` derselben Nachricht; fehlt er, antwortet der Server mit `2fa_required` und schließt die Verbindung. Nach 5 fehlgeschlagenen Anmeldungen mit Passwort innerhalb von 5 Minuten für ein Konto oder von einer Adresse lehnt das Gateway dieses Konto oder diese Adresse ab, bis die 5 Minuten vorbei sind.
 - `device_token`: Der Token muss aktiv und genau an diese `device_id` gebunden sein. Das Gerät muss schon auf dem Server sein und darf nicht gesperrt, deaktiviert oder gelöscht sein. Tokens werden an IDs mit 6 bis 16 Zeichen gebunden; siehe [Gerätetokens](/docs/development/api#device-tokens).
 
-Mit `api_key` oder `user_password` registriert sich das Gerät selbst. Deshalb braucht die Rolle die Berechtigung **Registrierungen genehmigen**, wie [Wie sich ein Gerät anmeldet](/docs/console/cdap#how-a-device-signs-in) erklärt.
+Mit `api_key` oder `user_password` registriert sich das Gerät selbst. Deshalb braucht die Rolle die Berechtigung **Beitrittsanfragen genehmigen**, wie [Wie sich ein Gerät anmeldet](/docs/console/cdap#how-a-device-signs-in) erklärt.
 
 Die Antwort:
 
@@ -142,7 +142,7 @@ Jedes Widget braucht eine `id` (bis zu 64 Zeichen, eindeutig im Manifest) und ei
 
 Ein Befehl nennt eine Aktion, und die `permissions` des Widgets legen fest, welche Rolle sie braucht: `query` braucht `read`, `execute` braucht `execute`, und `set`, `trigger`, `reset` und jede andere Aktion brauchen `control`. Jeder dieser Einträge nimmt `viewer`, `operator` oder `admin`. Ohne Wert ist `read` gleich `viewer`, und `control` und `execute` sind `operator`; bei Widgets vom Typ `terminal`, `desktop` und `file_browser` sind `control` und `execute` gleich `admin`.
 
-Die Rollen steigen in der Reihenfolge viewer, operator, admin. Serveradministratoren und globale Administratoren liegen zwischen operator und admin, und Super-Admins zählen als admin. Ein Befehl braucht außerdem die Berechtigung **CDAP-Befehle ausführen**.
+Die Rollen steigen in der Reihenfolge viewer, operator, admin. Serveradministratoren und globale Administratoren liegen zwischen operator und admin, und Super-Admins zählen als admin. Ein Befehl braucht außerdem die Berechtigung **Befehle an CDAP-Geräte senden**.
 
 ### Warnungen {#alerts}
 

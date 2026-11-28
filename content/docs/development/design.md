@@ -1,7 +1,7 @@
 ---
 title: Design
 description: How NeoDesk's interfaces look and read: the design tokens, the components, the icons, layout and dialogs, and the words.
-order: 15
+order: 16
 related: /docs/development/translations, /docs/development/architecture
 icon: palette
 ---

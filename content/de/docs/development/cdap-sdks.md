@@ -1,7 +1,7 @@
 ---
 title: CDAP-SDKs und Bridges
 description: Was die SDKs für Python und Node.js und die drei Referenz-Bridges tun, wie du sie gegen einen Server startest und was der Ablauf-Editor der Konsole macht.
-order: 14
+order: 15
 ---
 
 Das Repository hat zwei SDKs, mit denen du ein CDAP-Gerät oder eine Bridge schreibst, und drei Bridges, die auf dem Python-SDK aufbauen. Die Konsole hat dazu einen Ablauf-Editor. Diese Seite sagt, was jedes davon heute kann und wie du es startest. Die Nachrichten, die sie mit dem Gateway austauschen, stehen unter [CDAP-Protokoll](/docs/development/cdap-protocol); wie du das Gateway betreibst und die Geräte nutzt, steht unter [CDAP-Geräte](/docs/console/cdap).
@@ -9,7 +9,7 @@ Das Repository hat zwei SDKs, mit denen du ein CDAP-Gerät oder eine Bridge schr
 ## Was ein Gerät braucht {#what-a-device-needs}
 
 - **Die Adresse des Gateways**: `ws://<server-address>:21122/cdap`, oder `wss://` mit eingeschaltetem TLS; siehe [Das Gateway](/docs/console/cdap#the-gateway).
-- **Zugangsdaten**: ein API-Schlüssel, ein Konto der Konsole oder ein Gerätetoken, wie unter [Anmelden](/docs/development/cdap-protocol#signing-in). Die Rolle eines API-Schlüssels oder Kontos braucht **Registrierungen genehmigen**. Super-Admins, Administratoren und globale Administratoren haben diese Berechtigung standardmäßig; siehe [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do). Schlüssel bekommst du über die API, siehe [API-Schlüssel](/docs/development/api#api-keys).
+- **Zugangsdaten**: ein API-Schlüssel, ein Konto der Konsole oder ein Gerätetoken, wie unter [Anmelden](/docs/development/cdap-protocol#signing-in). Die Rolle eines API-Schlüssels oder Kontos braucht **Beitrittsanfragen genehmigen**. Super-Admins, Administratoren und globale Administratoren haben diese Berechtigung standardmäßig; siehe [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do). Schlüssel bekommst du über die API, siehe [API-Schlüssel](/docs/development/api#api-keys).
 - **Eine Geräte-ID** aus 1 bis 64 Buchstaben, Ziffern, `-` und `_`. Keines der beiden SDKs denkt sich eine aus: Ohne ID wirft das Python-SDK `ValueError`, und das Node.js-SDK wirft einen Fehler.
 - **Ein Gerätetyp**, den das Gateway annimmt: `scada`, `iot`, `os_agent`, `network`, `camera`, `desktop` oder `custom`.
 

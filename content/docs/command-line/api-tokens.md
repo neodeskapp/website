@@ -81,34 +81,34 @@ device.ban".
 | Delete organizations | `org.delete` |
 | Manage organization users | `org.manage_users` |
 | Manage organization devices | `org.manage_devices` |
-| Manage enrollment | `enrollment.manage` |
-| Approve enrollment | `enrollment.approve` |
-| Support chat | `chat.support` |
-| Team chat | `chat.team` |
+| Manage joining | `enrollment.manage` |
+| Approve join requests | `enrollment.approve` |
+| Answer support chat | `chat.support` |
+| Use team chat | `chat.team` |
 | Assign conversations | `chat.assign` |
 | Manage canned replies | `chat.canned_manage` |
-| View audit logs | `audit.view` |
+| View the audit log | `audit.view` |
 | View metrics | `metrics.view` |
 | Edit blocklist | `blocklist.edit` |
-| Server configuration | `server.config` |
-| Manage API keys | `server.keys` |
+| Change server settings | `server.config` |
+| Manage server API keys | `server.keys` |
 | Run capacity tests | `server.attestation` |
-| Edit appearance | `branding.edit` |
+| Change appearance and branding | `branding.edit` |
 | View billing | `billing.view` |
 | Manage billing packages and contracts | `billing.manage` |
 | Write work reports | `billing.reports` |
 | Export billing data | `billing.export` |
 | View CDAP devices | `cdap.view` |
-| Send CDAP commands | `cdap.command` |
-| CDAP terminal access | `cdap.terminal` |
-| CDAP file access | `cdap.files` |
+| Send commands to CDAP devices | `cdap.command` |
+| Terminal on CDAP devices | `cdap.terminal` |
+| Files on CDAP devices | `cdap.files` |
 | Terminal on MeshCentral agents | `mesh.terminal` |
 | Files on MeshCentral agents | `mesh.files` |
 | Power actions on MeshCentral agents | `mesh.power` |
 | Terminal on NeoDesk agents | `agent.terminal` |
 | Files on NeoDesk agents | `agent.files` |
 
-**Server configuration** reaches the server's files and secrets, so a token
+**Change server settings** reaches the server's files and secrets, so a token
 gets it only together with every other permission your account has. The form
 refuses it alone: "A token gets server.config only together with all of your
 permissions".
@@ -132,7 +132,7 @@ A token acts as the account that made it, with less:
   has right now: checks that go by the account's role, changes to accounts,
   roles, user groups, panel access, organization and tenant members, and the
   sign-in settings (LDAP, OIDC, two-factor sign-in, enrollment). A token that is
-  not full also loses **Server configuration**.
+  not full also loses **Change server settings**.
 - The server's secrets need a full token with read and write access, even to
   read them: the full backup and restore, the server's files, the advanced
   settings files and where scheduled backups go.

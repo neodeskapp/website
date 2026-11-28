@@ -1073,6 +1073,15 @@
 		"rules",
 		"glossary"
 	],
+	"development/how-cdap-works": [
+		"what-it-is-for",
+		"the-parts",
+		"a-connection-from-start-to-end",
+		"the-manifest",
+		"commands",
+		"sessions",
+		"security"
+	],
 	"development/installers": [
 		"the-scripts",
 		"where-the-server-comes-from",

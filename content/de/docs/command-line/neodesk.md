@@ -194,14 +194,14 @@ neodesk devices get <device-id>
 
 Erstell eine Einladung mit Link und Code, die einen Computer hinzufügt, wie
 [Computer hinzufügen](/docs/console/add-a-computer) in der Konsole. Das
-braucht **Registrierungen genehmigen** und ein Token mit Lese- und
+braucht **Beitrittsanfragen genehmigen** und ein Token mit Lese- und
 Schreibzugriff:
 
 ```bash
 neodesk invites create --name "Empfang-PC"
 ```
 
-Lies die letzten 20 Einträge des Audit-Protokolls, wofür du **Audit anzeigen**
+Lies die letzten 20 Einträge des Audit-Protokolls, wofür du **Audit-Protokoll ansehen**
 brauchst:
 
 ```bash
