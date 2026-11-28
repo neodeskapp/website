@@ -50,8 +50,8 @@ The central server needs nothing extra installed. Relay nodes are on by default 
 
 A relay node needs little memory. These figures were measured on linux/amd64, in a container limited to 1 GB:
 
-- Idle, the node uses about 35 MiB (RSS). About 11 MiB of that is its own working memory, the rest is the mapped program file.
-- With 10 relayed sessions at 4 Mbit/s each way, it stays below 40 MiB, and the figure stays flat over time. At that load it uses about 8% of one x86 core.
+- Idle, the node uses 35 to 38 MiB (RSS). About 11 MiB of that is its own working memory, the rest is the mapped program file.
+- With 10 relayed sessions at 4 Mbit/s each way, it stays below 40 MiB, and the figure stays flat over time. At that load it uses 8 to 12% of one x86 core.
 
 CPU use on a Raspberry Pi wasn't measured. The arm64 build only ran under emulation (qemu), which gives an upper bound and no exact figure. A Raspberry Pi 4 with 1 GB has plenty of headroom for a node.
 
@@ -103,7 +103,7 @@ Only sites of the device's organization count. Private addresses are those in 10
 
 The address is the one the central server sees. Computers that reach the central server through the site's NAT router all register from the site's public address, so give the site that address as a public network. Computers that reach the central server over a VPN, or in the same network, register from their private address.
 
-The same rule decides which address of the node a computer gets: a computer that registered from a private address gets the node's LAN address, one that registered from a public address gets the node's public address. So for a site whose computers reach the central server through NAT, the node needs a public address with a port forward, and the router has to pass connections from inside the network to its own public address back in (NAT loopback, also called hairpin NAT). The session's traffic then turns around at the router and stays at the site.
+The same addresses decide which address of the node a computer gets. A computer inside the site's networks gets the node's LAN address: one that registered from a private address, or from a public address in one of the site's public networks, such as the site's NAT router. A computer outside the site's networks gets the node's public address. So computers that reach the central server through the site's NAT router still dial the node in the LAN, and the router needs no NAT loopback for them.
 
 To pin a device, open it, and on the **Overview** tab click **Change…** next to **Site**. Pick the site, or **Not pinned** to remove the pin. The list has only the sites of the device's organization, since a site serves that organization alone. A pinned device stays at its site from any address. The **Site** row also says where the site came from: pinned, from its folder or from its address.
 
@@ -161,7 +161,7 @@ Run the command again without `--join` to update the node. To remove it:
 curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --uninstall
 ```
 
-The key stays in `/var/lib/neodesk-relay-node`; add `--purge` to delete it too. Remove the node in the console as well.
+The key stays in `/var/lib/neodesk-relay-node`; add `--purge` to delete it too. Revoke the node in the console as well: **Revoke** on its row.
 
 The release the installer downloads must have the relay node mode. An older one stops with "This neodesk-server has no relay node mode yet".
 
@@ -231,7 +231,7 @@ The nodes check each other when they connect and every five minutes. For each on
 
 ![The Site to site section with the checks between three sites' relay nodes](shot:sites-site-to-site)
 
-The central server first tries the direction from the initiating computer's node to the other one, then the reverse, so one node that can be reached is enough. A site behind NAT without a port forward can still dial out. A direction whose last check failed is skipped; a pair that wasn't checked yet counts as reachable. When neither direction works, the session goes through one node that both computers can reach, and when there is none, through the central relay. The same happens when a node of the pair is offline, doesn't confirm the session in time or refuses it.
+The central server first tries the direction from the initiating computer's node to the other one, then the reverse, so one node that can be reached is enough. A site behind NAT without a port forward can still dial out. A direction whose last check failed is skipped; a pair that wasn't checked yet counts as reachable. When a node can't open a leg in a direction the last check found working, the central server checks that direction again at once, so the next session takes the other direction. When neither direction works, the session goes through one node that both computers can reach, and when there is none, through the central relay. The same happens when a node of the pair is offline, doesn't confirm the session in time or refuses it.
 
 Your sites are connected by a VPN but you don't want relay nodes? See [Without a relay node](#without-a-relay-node-the-central-server-on-your-vpn).
 
@@ -347,7 +347,7 @@ On Windows it is the file `C:\NeoDeskRelayNode\logs\server.log`. A node that kee
 
 ### Refusals in the node's log
 
-When the central server refuses a node, the node logs "central refused the node: " with a code and a short reason, such as "central refused the node: site_gone (the node's site was deleted)". It tries again after its wait. "Join again" below means: remove the node with `--purge` (`-Purge`, or `down -v` with Docker) and install it with a new enrollment string from **Add relay node**.
+When the central server refuses a node, the node logs "central refused the node: " with a code and a short reason, such as "central refused the node: revoked (this node was revoked)". It tries again after its wait. "Join again" below means: remove the node with `--purge` (`-Purge`, or `down -v` with Docker) and install it with a new enrollment string from **Add relay node**.
 
 | Code | What it means | What to do |
 |---|---|---|
@@ -372,7 +372,7 @@ A node at a site without internet logs refused forwarded connections as "Central
 ### Sessions still go through the central relay
 
 - The device isn't at the site. The **Site** row on the device's **Overview** tab shows its site, or "No site". Add the address the central server sees as a network of the site, or pin the device or its folder.
-- The node has no address for the computer. A computer that registered from a public address needs the node's public address, one from a private address its LAN address. The **Addresses** column on the Sites page shows what the node reported. See [How a device's site is found](#how-a-devices-site-is-found).
+- The node has no address for the computer. A computer outside the site's networks needs the node's public address, one inside them its LAN address. The **Addresses** column on the Sites page shows what the node reported. See [How a device's site is found](#how-a-devices-site-is-found).
 - The organization's [network policy](/docs/console/policies#what-takes-effect-today) **Allowed relay servers** doesn't list the node's address. The central server then skips the node, and its log says "excluded by allowed_relay_servers".
 - The computers connected directly. **Connection sessions** then shows **Direct** under the transport.
 
