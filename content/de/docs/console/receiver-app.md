@@ -176,11 +176,11 @@ die App mit `msiexec /x` trotzdem entfernen.
 ## Das Angebot nach der Schnellhilfe {#the-offer-after-quick-support}
 
 Am Ende einer [Schnellhilfe](/docs/console/quick-support)-Sitzung, nach der
-Rückmeldung, fragt die App „Den Support von Fernhill IT auf diesem Computer
+[Rückmeldung](/docs/console/quick-support/feedback), fragt die App „Den Support von Fernhill IT auf diesem Computer
 behalten?“ mit dem Namen deiner Firma, dazu **Installieren** oder
 **Nein, danke**.
 
-![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks](shot:receiver-offer)
+![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:receiver-offer "side by side")
 
 **Installieren** fragt Windows nach Administratorrechten, installiert die App
 und lässt den Computer deinem Server beitreten. Einen Token braucht es nicht:

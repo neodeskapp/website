@@ -99,6 +99,9 @@ export interface Strings {
 	tableTopic: string;
 	/** Hidden words after a screenshot's description in its link: ", full size" */
 	fullSize: string;
+	/** The labels under a screenshot shown in light and dark side by side */
+	lightTheme: string;
+	darkTheme: string;
 	/** The names of a code block, a command's output and a table a reader can scroll sideways */
 	codeBlock: string;
 	outputBlock: string;
@@ -185,6 +188,8 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		copyCode: 'Copy this code',
 		tableTopic: 'Topic',
 		fullSize: ', full size',
+		lightTheme: 'Light',
+		darkTheme: 'Dark',
 		codeBlock: 'Code',
 		outputBlock: 'Output',
 		tableBlock: 'Table',
@@ -259,6 +264,8 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		copyCode: 'Diesen Code kopieren',
 		tableTopic: 'Thema',
 		fullSize: ', in voller Größe',
+		lightTheme: 'Hell',
+		darkTheme: 'Dunkel',
 		codeBlock: 'Code',
 		outputBlock: 'Ausgabe',
 		tableBlock: 'Tabelle',
