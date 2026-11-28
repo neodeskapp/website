@@ -48,8 +48,8 @@ Auf dem zentralen Server musst du nichts zusätzlich installieren. Relay-Knoten 
 
 Ein Relay-Knoten braucht wenig Arbeitsspeicher. Diese Werte stammen von linux/amd64, in einem Container mit 1 GB Grenze:
 
-- Im Leerlauf belegt der Knoten etwa 35 MiB (RSS). Davon sind etwa 11 MiB sein eigener Arbeitsspeicher, der Rest ist die eingeblendete Programmdatei.
-- Mit 10 weitergeleiteten Sitzungen zu je 4 Mbit/s in jede Richtung bleibt er unter 40 MiB, und der Wert bleibt über die Zeit gleich. Bei dieser Last braucht er etwa 8 % eines x86-Kerns.
+- Im Leerlauf belegt der Knoten 35 bis 38 MiB (RSS). Davon sind etwa 11 MiB sein eigener Arbeitsspeicher, der Rest ist die eingeblendete Programmdatei.
+- Mit 10 weitergeleiteten Sitzungen zu je 4 Mbit/s in jede Richtung bleibt er unter 40 MiB, und der Wert bleibt über die Zeit gleich. Bei dieser Last braucht er 8 bis 12 % eines x86-Kerns.
 
 Die CPU-Last auf einem Raspberry Pi wurde nicht gemessen. Das arm64-Build lief nur unter Emulation (qemu), und das ergibt nur eine Obergrenze, keinen genauen Wert. Ein Raspberry Pi 4 mit 1 GB hat für einen Knoten reichlich Luft.
 
@@ -101,7 +101,7 @@ Es zählen nur Standorte der Organisation des Geräts. Private Adressen sind die
 
 Gemeint ist die Adresse, die der zentrale Server sieht. Computer, die den zentralen Server über den NAT-Router des Standorts erreichen, melden sich alle von der öffentlichen Adresse des Standorts an. Gib dem Standort diese Adresse deshalb als öffentliches Netz. Computer, die den zentralen Server über ein VPN oder im selben Netz erreichen, melden sich von ihrer privaten Adresse an.
 
-Dieselbe Regel entscheidet, welche Adresse des Knotens ein Computer bekommt: Ein Computer, der sich von einer privaten Adresse angemeldet hat, bekommt die LAN-Adresse des Knotens, einer von einer öffentlichen Adresse die öffentliche Adresse des Knotens. Für einen Standort, dessen Computer den zentralen Server über NAT erreichen, braucht der Knoten also eine öffentliche Adresse mit Portweiterleitung, und der Router muss Verbindungen von innen an seine eigene öffentliche Adresse wieder nach innen leiten (NAT-Loopback, auch Hairpin-NAT genannt). Der Verkehr der Sitzung kehrt dann am Router um und bleibt am Standort.
+Dieselben Adressen entscheiden, welche Adresse des Knotens ein Computer bekommt. Ein Computer in den Netzen des Standorts bekommt die LAN-Adresse des Knotens: einer, der sich von einer privaten Adresse angemeldet hat, oder von einer öffentlichen Adresse in einem öffentlichen Netz des Standorts, etwa dem NAT-Router des Standorts. Ein Computer außerhalb der Netze des Standorts bekommt die öffentliche Adresse des Knotens. Computer, die den zentralen Server über den NAT-Router des Standorts erreichen, wählen den Knoten also trotzdem im LAN, und der Router braucht für sie kein NAT-Loopback.
 
 Um ein Gerät zuzuordnen, öffne es und klicke auf dem Tab **Übersicht** neben **Standort** auf **Ändern…**. Wähle den Standort, oder **Nicht zugeordnet**, um die Zuordnung zu entfernen. Die Liste enthält nur die Standorte der Organisation des Geräts, denn ein Standort dient nur seiner Organisation. Ein zugeordnetes Gerät bleibt an seinem Standort, egal von welcher Adresse es kommt. Die Zeile **Standort** sagt auch, woher der Standort kommt: zugeordnet, über seinen Ordner oder über seine Adresse.
 
@@ -159,7 +159,7 @@ Führe den Befehl ohne `--join` erneut aus, um den Knoten zu aktualisieren. So e
 curl -fsSL https://neode.sk/install.sh | sudo bash -s -- --node --uninstall
 ```
 
-Der Schlüssel bleibt in `/var/lib/neodesk-relay-node`; mit `--purge` wird er auch gelöscht. Entferne den Knoten auch in der Konsole.
+Der Schlüssel bleibt in `/var/lib/neodesk-relay-node`; mit `--purge` wird er auch gelöscht. Widerrufe den Knoten auch in der Konsole: **Widerrufen** in seiner Zeile.
 
 Das Release, das der Installer herunterlädt, muss den Knotenmodus haben. Ein älteres bricht mit „This neodesk-server has no relay node mode yet“ ab.
 
@@ -229,7 +229,7 @@ Die Knoten prüfen einander, wenn sie sich verbinden, und alle fünf Minuten. F�
 
 ![Der Abschnitt Standort zu Standort mit den Prüfungen zwischen den Relay-Knoten dreier Standorte](shot:sites-site-to-site)
 
-Der zentrale Server versucht zuerst die Richtung vom Knoten des anfragenden Computers zum anderen, dann umgekehrt. Es reicht also, wenn ein Knoten erreichbar ist, und ein Standort hinter NAT ohne Portweiterleitung kann trotzdem nach außen wählen. Eine Richtung, deren letzte Prüfung gescheitert ist, überspringt er; ein Paar, das noch nicht geprüft wurde, gilt als erreichbar. Klappt keine Richtung, läuft die Sitzung über einen Knoten, den beide Computer erreichen, und gibt es keinen, über das zentrale Relay. Dasselbe passiert, wenn ein Knoten des Paars offline ist, die Sitzung nicht rechtzeitig bestätigt oder sie ablehnt.
+Der zentrale Server versucht zuerst die Richtung vom Knoten des anfragenden Computers zum anderen, dann umgekehrt. Es reicht also, wenn ein Knoten erreichbar ist, und ein Standort hinter NAT ohne Portweiterleitung kann trotzdem nach außen wählen. Eine Richtung, deren letzte Prüfung gescheitert ist, überspringt er; ein Paar, das noch nicht geprüft wurde, gilt als erreichbar. Kann ein Knoten in einer Richtung, die die letzte Prüfung als erreichbar fand, keine Verbindung öffnen, prüft der zentrale Server diese Richtung sofort neu, und die nächste Sitzung nimmt die andere Richtung. Klappt keine Richtung, läuft die Sitzung über einen Knoten, den beide Computer erreichen, und gibt es keinen, über das zentrale Relay. Dasselbe passiert, wenn ein Knoten des Paars offline ist, die Sitzung nicht rechtzeitig bestätigt oder sie ablehnt.
 
 Deine Standorte sind über ein VPN verbunden, aber du willst keine Relay-Knoten? Siehe [Ohne Relay-Knoten](#without-a-relay-node-the-central-server-on-your-vpn).
 
@@ -345,7 +345,7 @@ Unter Windows ist es die Datei `C:\NeoDeskRelayNode\logs\server.log`. Ein Knoten
 
 ### Ablehnungen im Log des Knotens {#refusals-in-the-nodes-log}
 
-Lehnt der zentrale Server einen Knoten ab, schreibt der Knoten „central refused the node: “ mit einem Code und einem kurzen Grund ins Log, etwa „central refused the node: site_gone (the node's site was deleted)“. Nach seiner Pause versucht er es erneut. „Neu beitreten“ heißt unten: Entferne den Knoten mit `--purge` (`-Purge`, mit Docker `down -v`) und installiere ihn mit einem neuen Beitrittsschlüssel aus **Relay-Knoten hinzufügen**.
+Lehnt der zentrale Server einen Knoten ab, schreibt der Knoten „central refused the node: “ mit einem Code und einem kurzen Grund ins Log, etwa „central refused the node: revoked (this node was revoked)“. Nach seiner Pause versucht er es erneut. „Neu beitreten“ heißt unten: Entferne den Knoten mit `--purge` (`-Purge`, mit Docker `down -v`) und installiere ihn mit einem neuen Beitrittsschlüssel aus **Relay-Knoten hinzufügen**.
 
 | Code | Was er bedeutet | Was du tust |
 |---|---|---|
@@ -370,7 +370,7 @@ Ein Knoten an einem Standort ohne Internet schreibt abgelehnte weitergeleitete V
 ### Sitzungen laufen weiter über das zentrale Relay {#sessions-still-go-through-the-central-relay}
 
 - Das Gerät ist nicht am Standort. Die Zeile **Standort** auf dem Tab **Übersicht** des Geräts zeigt seinen Standort oder „Kein Standort“. Trag die Adresse, die der zentrale Server sieht, als Netz des Standorts ein, oder ordne das Gerät oder seinen Ordner zu.
-- Der Knoten hat keine Adresse für den Computer. Ein Computer, der sich von einer öffentlichen Adresse angemeldet hat, braucht die öffentliche Adresse des Knotens, einer von einer privaten Adresse seine LAN-Adresse. Die Spalte **Adressen** auf der Seite Standorte zeigt, was der Knoten gemeldet hat. Siehe [Wie der Standort eines Geräts bestimmt wird](#how-a-devices-site-is-found).
+- Der Knoten hat keine Adresse für den Computer. Ein Computer außerhalb der Netze des Standorts braucht die öffentliche Adresse des Knotens, einer darin seine LAN-Adresse. Die Spalte **Adressen** auf der Seite Standorte zeigt, was der Knoten gemeldet hat. Siehe [Wie der Standort eines Geräts bestimmt wird](#how-a-devices-site-is-found).
 - Die [Netzwerkrichtlinie](/docs/console/policies#what-takes-effect-today) der Organisation **Erlaubte Relay-Server** nennt die Adresse des Knotens nicht. Der zentrale Server überspringt den Knoten dann, und sein Log sagt „excluded by allowed_relay_servers“.
 - Die Computer haben sich direkt verbunden. **Verbindungssitzungen** zeigt dann **Direkt** unter der Verbindungsart.
 
