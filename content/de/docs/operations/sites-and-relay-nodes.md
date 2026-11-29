@@ -7,7 +7,7 @@ seoTitle: Standorte und Relay-Knoten für Büros und Filialen
 
 Ein Standort ist ein Büro, eine Filiale, ein Lager oder jeder andere Ort mit eigenem Netz. Ein Relay-Knoten ist ein kleiner NeoDesk-Server an diesem Standort. Können sich zwei Computer am Standort nicht direkt verbinden, läuft ihre Sitzung über den Relay-Knoten des Standorts statt über das Relay deines zentralen Servers, und der Verkehr der Sitzung bleibt im Netz des Standorts.
 
-Der zentrale Server behält die Kontrolle. Er hält die Konten, Geräte, Richtlinien und das Audit-Log, und er entscheidet für jede Sitzung, welches Relay sie trägt. Ein Relay-Knoten hat keine Datenbank und keine Web-Konsole: Er hält eine Verbindung zum zentralen Server und leitet die Sitzungen weiter, die der zentrale Server ihm schickt.
+Der zentrale Server behält die Kontrolle. Er hält die Konten, Geräte, Richtlinien und das Audit-Log, und er entscheidet für jede Sitzung, welches Relay sie trägt. Ein Relay-Knoten hat keine Datenbank und keine Web-Konsole: Er hält eine Verbindung zum zentralen Server und leitet die Sitzungen weiter, die der zentrale Server ihm schickt. Außerdem sendet er die [Wake-on-LAN-Pakete](#wake-on-lan-at-a-site) für die Computer des Standorts, die der zentrale Server von außerhalb des Standortnetzes nicht erreicht.
 
 ![Die Seite Standorte mit vier Standorten, ihren Netzen, Relay-Knoten und Geräten](shot:sites-list)
 
@@ -80,6 +80,7 @@ Der Knoten liest diese Einstellungen, aus seiner env-Datei, der `.env` der Compo
 | `NODE_FORWARD_SIGNAL_PORT` | `21116` | Mit `NODE_FORWARD`: der Port des ID-Servers, TCP und UDP. Der NAT-Typ-Test lauscht einen Port darunter, der ID-Server über WebSocket zwei Ports darüber. |
 | `NODE_FORWARD_API_PORT` | `21121` | Mit `NODE_FORWARD`: der Port der Client-API. |
 | `NODE_FORWARD_LISTEN` | der Host von `NODE_LAN_ADDR`, wenn er eine IP-Adresse ist, sonst jede Adresse | Mit `NODE_FORWARD`: die Adresse, auf der die weitergeleiteten Ports lauschen. |
+| `NODE_WAKE` | an | Mit `N` sendet der Knoten keine [Wake-on-LAN-Pakete](#wake-on-lan-at-a-site). Der zentrale Server sendet sie dann selbst. |
 | `NODE_DATA_DIR` | der Datenordner des Servers | Wo der Knoten `node.key`, seine Identität, und `node.json`, seine Anmeldung, ablegt. |
 
 Der zentrale Server liest eine:
@@ -184,7 +185,7 @@ Starte ihn:
 docker compose -f docker-compose.relay-node.yml up -d
 ```
 
-Setze `NODE_LAN_ADDR` unter Docker. Ohne die Einstellung meldet der Knoten die Adresse, die er in Dockers Netz hat, und die erreichen die Computer nicht. Unter Linux geht auch `network_mode: host` statt der veröffentlichten Ports.
+Setze `NODE_LAN_ADDR` unter Docker. Ohne die Einstellung meldet der Knoten die Adresse, die er in Dockers Netz hat, und die erreichen die Computer nicht. Unter Linux geht auch `network_mode: host` statt der veröffentlichten Ports, und [Wake-on-LAN](#wake-on-lan-at-a-site) braucht es: Mit veröffentlichten Ports bleiben die Broadcasts des Knotens in Dockers Netz.
 
 Der Knoten hält seinen Schlüssel im Volume `neodesk-relay-node-data`. `docker compose -f docker-compose.relay-node.yml logs -f relay-node` zeigt sein Log. So aktualisierst du ihn:
 
@@ -299,6 +300,32 @@ Die Weiterleitung reicht die Bytes unverändert durch. Die Ende-zu-Ende-Verschl�
 
 Der zentrale Server begrenzt, wie viele Verbindungen und UDP-Pakete jeder Knoten und jeder Computer dahinter pro Minute schicken darf. Der Knoten antwortet über UDP nur Computern, von denen er in den letzten fünf Minuten etwas gehört hat. Nutzen zwei Standorte ohne Internet denselben privaten Adressbereich und haben zwei Computer dort dieselbe Adresse und denselben UDP-Port, schickt der zentrale Server UDP-Antworten über den Knoten, von dem er zuletzt gehört hat.
 
+## Wake-on-LAN an einem Standort {#wake-on-lan-at-a-site}
+
+Ein Wake-on-LAN-Paket ist ein Broadcast, und Router leiten Broadcasts nicht weiter. Ein Paket vom zentralen Server weckt deshalb nur Computer im eigenen Netzwerk des zentralen Servers. Für einen Computer an einem Standort bittet der zentrale Server den Relay-Knoten des Standorts, das Paket zu senden, über die Steuerverbindung, die der Knoten ohnehin hält. Der Knoten sendet es als Broadcast in jedes Netzwerk, in dem er ist, an UDP-Port 9.
+
+Das gilt überall, wo ein Computer geweckt wird: **Wake** im Tab **Aktionen** eines Geräts, **Wake-on-LAN** in den [Netzwerk-Tools](/docs/console/unattended-access#wake-on-lan), die [API](/docs/development/api) und die Kommandozeile. Die Konsole und die Antwort der API zeigen, von wo das Paket ausging:
+
+| Lage | Wer das Paket sendet |
+|---|---|
+| Der Standort des Computers hat einen Relay-Knoten, der online ist | Der Knoten, in das Netzwerk des Standorts |
+| Der Computer gehört zu keinem Standort | Der zentrale Server, wie auf einem Server ohne Standorte |
+| Der Standort hat keinen Relay-Knoten, oder seine Knoten sind offline | Der zentrale Server |
+| Der Knoten läuft mit einer älteren Version, die das Paket noch nicht senden kann | Der zentrale Server. Die Konsole zeigt, dass der Knoten ein Update braucht: Aktualisiere ihn so, wie du ihn [installiert hast](#add-a-relay-node). |
+| Der Knoten konnte das Paket nicht senden | Der zentrale Server. Das Log des Knotens nennt den Grund. |
+
+Ein Paket, das der zentrale Server sendet, erreicht nur Computer im eigenen Netzwerk des zentralen Servers und hilft einem Computer an einem Standort deshalb selten. Hat ein Standort mehrere Knoten, fragt der zentrale Server den ersten, der online ist und senden kann.
+
+Der Knoten sendet ein Paket nur, wenn all das zutrifft:
+
+- Der zentrale Server hat über die Steuerverbindung darum gebeten. Nichts im Netzwerk des Standorts kann den Knoten dazu bringen, eines zu senden.
+- Die Bitte gilt einem Gerät am eigenen Standort des Knotens. Jede Bitte nennt den Standort des Geräts, und der Knoten lehnt eine ab, die einen anderen Standort nennt. Der zentrale Server fragt ohnehin nur einen Knoten am Standort des Geräts.
+- In den Netzwerk-Tools, wo du die MAC-Adresse selbst eingibst: Ein Gerät, das du sehen darfst, hat diese Adresse in seinem Inventar oder über seinen MeshAgent gemeldet, und es steht am Standort des Knotens. Jede andere Adresse geht vom zentralen Server aus.
+
+Jedes Wecken wird mit dem Gerät, dem Konto und dem Knoten festgehalten, der das Paket gesendet hat: unter **Server-Ereignisse** für **Wake** an einem Gerät und für die API, im **Audit-Protokoll** für die Netzwerk-Tools.
+
+Mit Docker braucht der Knoten dafür `network_mode: host`, siehe [Mit Docker](#with-docker). `NODE_WAKE=N` schaltet es an einem Knoten ab.
+
 ## Wenn ein Knoten ausfällt {#when-a-node-is-down}
 
 Eine Sitzung scheitert nie nur daran, dass ein Relay-Knoten ausgefallen ist. Ist der Knoten, den eine Sitzung nutzen soll, offline, nutzt sie das zentrale Relay. Bestätigt der Knoten eine Sitzung nicht innerhalb von 2 Sekunden, schickt der zentrale Server die Sitzung an sein eigenes Relay und schreibt den Grund ins Log. Bei einer Sitzung zwischen zwei Standorten geht die Sitzung bei einem ausgefallenen Knoten auf einen Knoten über, dann auf das zentrale Relay. Die Ausnahme ist ein [Standort ohne Internetzugang](#sites-without-internet-access): Seine Computer haben keinen anderen Weg nach draußen.
@@ -311,6 +338,7 @@ Die Zusammenfassung des Standorts auf der Seite Standorte zeigt es: „Sein Rela
 - Der Beitrittsschlüssel enthält die Adresse des zentralen Servers, den Fingerabdruck seines Zertifikats und ein Token. Das Token gilt einmal und 24 Stunden, und der zentrale Server speichert nur seinen Hash.
 - Die Steuerverbindung nutzt TLS in beide Richtungen. Der Knoten prüft das Zertifikat des zentralen Servers gegen den Fingerabdruck aus dem Beitrittsschlüssel, und der zentrale Server erkennt den Knoten an dem Schlüssel, den der Knoten bei seinem ersten Start erzeugt hat.
 - Der Knoten hält seinen Schlüssel in `node.key` und seine Anmeldung in `node.json`, lesbar nur für das Konto des Knotens. Beides erscheint in keinem Log.
+- Ein Knoten sendet Wake-on-LAN-Pakete nur, wenn der zentrale Server darum bittet, und nur für Geräte an seinem eigenen Standort, siehe [Wake-on-LAN an einem Standort](#wake-on-lan-at-a-site).
 - Ein gestohlener Knotenschlüssel bekommt nur die Sitzungen, die der zentrale Server diesem Knoten schickt, also die seines Standorts. Widerrufe den Knoten in der Konsole: **Widerrufen** in seiner Zeile. Er bekommt keine neuen Sitzungen und wird getrennt. Sitzungen, die er gerade weiterleitet, laufen, bis sie enden, und der Knoten kann nicht wieder beitreten. Einen Standort zu löschen, tut dasselbe für alle seine Knoten.
 - **Aktivität**, **Audit-Protokoll** hält fest, was Konten in der Konsole tun: Beitrittsschlüssel erzeugen, Knoten umbenennen und widerrufen, Standorte und ihre Netze ändern. **Server-Ereignisse** hält fest, was der zentrale Server von den Knoten sieht, mit dem Knoten als Ziel: Knoten, die beitreten, abgelehnte Beitritte, widerrufene Knoten, die Sitzungen, die jeder Knoten bekam, abgelehnte Verbindungen zwischen Knoten und abgelehnte weitergeleitete Verbindungen.
 - Der zentrale Server hält sein Steuerzertifikat in `node_control.crt` und `node_control.key` in seinem Schlüsselordner, neben dem Schlüsselpaar des Servers. Ein vollständiges Backup enthält beide, und wenn du es zurückspielst, kommen sie zurück. Ohne sie muss jeder Knoten neu beitreten.

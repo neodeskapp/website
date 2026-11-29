@@ -30,7 +30,7 @@ Metadatendienste von Clouds ab. Die Adresse merkt sich den Tab, zum Beispiel
 | Netzwerk | **DNS-Abfrage** | Die IP-Adresse, zu der ein Name auf dem Server aufgelöst wird | Mit Geräten verbinden |
 | Netzwerk | **DNS-Einträge** | Die A-, AAAA-, MX-, TXT- und NS-Einträge einer Domain | |
 | Netzwerk | **Geschwindigkeitstest** | Wie schnell dein Browser 1 MB vom Server lädt | Metriken anzeigen |
-| Netzwerk | **Wake-on-LAN** | Schickt ein Weckpaket vom Server an einen schlafenden Computer | Mit Geräten verbinden |
+| Netzwerk | **Wake-on-LAN** | Schickt ein Weckpaket an einen schlafenden Computer, vom Relay-Knoten an seinem Standort oder vom Server | Mit Geräten verbinden |
 | Passwörter und Hashes | **Hash** | Der MD5-, SHA-1-, SHA-256- oder SHA-512-Hash eines Texts | |
 | Passwörter und Hashes | **Passwortgenerator** | Ein zufälliges Passwort, auf dem Server erzeugt und nicht gespeichert | |
 | Passwörter und Hashes | **JWT-Decoder** | Header und Payload eines JSON Web Tokens, ohne die Signatur zu prüfen | |
@@ -51,6 +51,9 @@ bleiben nur die Tools, die nur lesen: **Geschwindigkeitstest** und der Tab
 ## Wake-on-LAN {#wake-on-lan}
 
 Gib die **MAC-Adresse** des Computers ein. **Broadcast-Adresse** kann leer
-bleiben, dann gilt 255.255.255.255. Das Paket geht vom Server aus und erreicht
-deshalb nur Computer im eigenen Netz des Servers. Siehe
+bleiben, dann gilt 255.255.255.255. Gehört die Adresse zu einem Gerät an einem
+[Standort](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site), dessen
+Relay-Knoten online ist, sendet der Knoten das Paket in das Netz des Standorts.
+Sonst sendet es der Server, und es erreicht nur Computer im eigenen Netz des
+Servers. Das Ergebnis zeigt, welcher der beiden Wege es war und warum. Siehe
 [Unbeaufsichtigter Zugriff und Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).

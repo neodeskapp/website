@@ -1,6 +1,6 @@
 ---
 title: Unattended access and Wake-on-LAN
-description: Reach a device when nobody is at it, with a permanent password in NeoDesk Desktop or in RustDesk, and wake a sleeping computer from the server.
+description: Reach a device when nobody is at it, with a permanent password in NeoDesk Desktop or in RustDesk, and wake a sleeping computer.
 order: 10
 seoTitle: Unattended access with RustDesk and NeoDesk - NeoDesk docs
 related: /docs/console/add-a-computer, /docs/console/device-details
@@ -77,7 +77,7 @@ Apart from the organization's policy, whether a connection needs the password or
 
 ## Wake-on-LAN
 
-The server can send a Wake-on-LAN packet to a computer in its own network. The packet leaves from the server, so it only reaches computers in the server's network.
+The console can wake a sleeping computer with a Wake-on-LAN packet. The packet is a broadcast, so it only reaches computers in the network it is sent into. For a computer at a [site](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site) with a relay node online, the node sends it into the site's network. For every other computer the server sends it, into the server's own network.
 
 1. Open **Support**, then [Network tools](/docs/console/network-tools).
 2. On the **Network** tab, open **Wake-on-LAN**.
@@ -87,6 +87,11 @@ The server can send a Wake-on-LAN packet to a computer in its own network. The p
 
 ![Network tools with Wake-on-LAN open and a MAC address filled in](shot:wake-on-lan)
 
-The server sends the packet to UDP port 9 of the broadcast address, and the console says where it went. The tool needs the permission **Connect to devices**, which Super admin, Global admin and Remote operator accounts have by default.
+The console then says where the packet left from:
 
-A device that connects through a MeshAgent has **Wake** in its **Actions** tab. While the agent is offline, the server sends the packet itself when it knows the device's MAC address. **Wake** needs the permission **Power actions on MeshCentral agents**.
+- The relay node of the computer's site sent it. This happens when a device you may see reported the MAC address in its inventory, and that device is at a site with a relay node online. The **Broadcast address** isn't used then: the node sends into every network it is in.
+- The server sent it to UDP port 9 of the broadcast address. The console gives the reason: no computer at a site has this address, the computer belongs to no site, the site has no relay node, or its node is offline or needs an update.
+
+The tool needs the permission **Connect to devices**, which Super admin, Global admin and Remote operator accounts have by default. Every packet is in **Activity**, **Audit log** with the address, the device, your account and the node that sent it.
+
+A device that connects through a MeshAgent has **Wake** in its **Actions** tab. While the agent is offline, a Wake-on-LAN packet goes out when the server knows the device's MAC address: from the relay node of the device's site, or from the server when the device has no site or the node can't send it. The console says which. **Wake** needs the permission **Power actions on MeshCentral agents**, and each one is in **Server events** with the device, your account and the node.

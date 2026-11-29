@@ -9,7 +9,7 @@ icon: lan
 
 A site is an office, a branch, a warehouse or any other place with its own network. A relay node is a small NeoDesk server at the site. When two computers at the site can't connect directly, their session goes through the site's relay node instead of the relay on your central server, so the session's traffic stays on the site's network.
 
-The central server stays in charge. It keeps the accounts, devices, policies and the audit log, and it decides for every session which relay carries it. A relay node has no database and no web console: it keeps one connection to the central server and relays the sessions the central server sends it.
+The central server stays in charge. It keeps the accounts, devices, policies and the audit log, and it decides for every session which relay carries it. A relay node has no database and no web console: it keeps one connection to the central server and relays the sessions the central server sends it. It also sends the [Wake-on-LAN packets](#wake-on-lan-at-a-site) for the site's computers, which the central server can't reach from outside the site's network.
 
 ![The Sites page with four sites, their networks, relay nodes and devices](shot:sites-list)
 
@@ -82,6 +82,7 @@ The node reads these settings, from its env file, the compose file's `.env` or t
 | `NODE_FORWARD_SIGNAL_PORT` | `21116` | With `NODE_FORWARD`: the ID server port, TCP and UDP. The NAT type test listens one port below, the ID server over WebSocket two ports above. |
 | `NODE_FORWARD_API_PORT` | `21121` | With `NODE_FORWARD`: the client API port. |
 | `NODE_FORWARD_LISTEN` | the host of `NODE_LAN_ADDR` when it is an IP address, else every address | With `NODE_FORWARD`: the address the forwarded ports listen on. |
+| `NODE_WAKE` | on | `N` stops the node from sending [Wake-on-LAN packets](#wake-on-lan-at-a-site). The central server then sends them itself. |
 | `NODE_DATA_DIR` | the server's data folder | Where the node keeps `node.key`, its identity, and `node.json`, its enrollment. |
 
 The central server reads one:
@@ -186,7 +187,7 @@ Start it:
 docker compose -f docker-compose.relay-node.yml up -d
 ```
 
-Set `NODE_LAN_ADDR` with Docker. Without it the node reports the address it has inside Docker's network, which the computers can't reach. On Linux, `network_mode: host` in place of the published ports works too.
+Set `NODE_LAN_ADDR` with Docker. Without it the node reports the address it has inside Docker's network, which the computers can't reach. On Linux, `network_mode: host` in place of the published ports works too, and [Wake-on-LAN](#wake-on-lan-at-a-site) needs it: with published ports, the node's broadcasts stay inside Docker's network.
 
 The node keeps its key in the volume `neodesk-relay-node-data`. `docker compose -f docker-compose.relay-node.yml logs -f relay-node` shows its log. To update it:
 
@@ -301,6 +302,32 @@ Forwarding passes the bytes on unchanged. The end-to-end encryption between the 
 
 The central server limits how many connections and UDP packets each node, and each computer behind it, may send per minute. The node answers over UDP only to computers it heard from in the last five minutes. When two sites without internet use the same private range, and two computers there have the same address and UDP port, the central server sends UDP replies through the node it heard from last.
 
+## Wake-on-LAN at a site
+
+A Wake-on-LAN packet is a broadcast, and routers don't pass broadcasts on. A packet from the central server therefore only wakes computers in the central server's own network. For a computer at a site, the central server asks the site's relay node to send the packet, over the control connection the node already keeps. The node broadcasts it on every network it is in, to UDP port 9.
+
+This covers every place that wakes a computer: **Wake** in a device's **Actions** tab, **Wake-on-LAN** in [Network tools](/docs/console/unattended-access#wake-on-lan), the [API](/docs/development/api) and the command line. The console and the API's answer say where the packet left from:
+
+| Situation | Who sends the packet |
+|---|---|
+| The computer's site has a relay node online | The node, into the site's network |
+| The computer belongs to no site | The central server, as on a server without sites |
+| The site has no relay node, or its nodes are offline | The central server |
+| The node runs an older release that can't send the packet yet | The central server. The console says the node needs an update: update it the way you [installed it](#add-a-relay-node). |
+| The node couldn't send the packet | The central server. The node's log says why. |
+
+A packet the central server sends only reaches computers in the central server's own network, so for a computer at a site it seldom helps. With several nodes at a site, the central server asks the first one that is online and can send.
+
+The node sends a packet only when all of this holds:
+
+- The central server asked for it over the control connection. Nothing in the site's network can make the node send one.
+- The request is for a device at the node's own site. Each request names the device's site, and the node refuses one that names another site. The central server asks only a node of the device's site in the first place.
+- In Network tools, where you type the MAC address yourself: a device you may see reported that address in its inventory or through its MeshAgent, and that device is at the node's site. Any other address leaves from the central server.
+
+Every wake is recorded with the device, the account and the node that sent the packet: in **Server events** for **Wake** on a device and for the API, in **Audit log** for Network tools.
+
+With Docker, the node needs `network_mode: host` for this, see [With Docker](#with-docker). `NODE_WAKE=N` turns it off on a node.
+
 ## When a node is down
 
 A session never fails only because a relay node is down. When the node a session should use is offline, the session uses the central relay. When the node doesn't confirm a session within 2 seconds, the central server sends the session to its own relay and logs why. For a session between two sites, a node that fails moves the session to one node, then to the central relay. A [site without internet access](#sites-without-internet-access) is the exception: its computers have no other way out.
@@ -313,6 +340,7 @@ The site's summary on the Sites page shows it: "Its relay node is offline. Sessi
 - The enrollment string holds the central server's address, the fingerprint of its certificate and a token. The token works once and for 24 hours, and the central server keeps only its hash.
 - The control connection uses TLS both ways. The node checks the central server's certificate against the fingerprint from the enrollment string, and the central server knows the node by the key the node made when it first started.
 - The node keeps its key in `node.key` and its enrollment in `node.json`, readable by the node's account only. Neither shows in a log.
+- A node sends Wake-on-LAN packets only when the central server asks for them, and only for devices at its own site, see [Wake-on-LAN at a site](#wake-on-lan-at-a-site).
 - A stolen node key gets only the sessions the central server sends to that node, which are those of its site. Revoke the node in the console: **Revoke** on its row. It gets no new sessions and is disconnected. Sessions it relays at that moment run until they end, and the node can't join again. Deleting a site does the same for all of its nodes.
 - **Activity**, **Audit log** records what accounts do in the console: creating enrollment strings, renaming and revoking nodes, and changes to sites and their networks. **Server events** records what the central server sees from the nodes, with the node as the target: nodes that join, refused joins, revoked nodes, the sessions each node was sent, refused connections between nodes, and refused forwarded connections.
 - The central server keeps its control certificate in `node_control.crt` and `node_control.key` in its key folder, next to the server's key pair. A full backup includes both, and restoring it puts them back. Without them every node has to join again.

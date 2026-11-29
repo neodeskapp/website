@@ -1825,7 +1825,8 @@
 		"how-sessions-run",
 		"what-the-central-server-trusts",
 		"refusals-in-the-nodes-log",
-		"computers-at-a-site-without-internet-stay-offline"
+		"computers-at-a-site-without-internet-stay-offline",
+		"wake-on-lan-at-a-site"
 	],
 	"operations/troubleshooting": [
 		"where-the-logs-are",
