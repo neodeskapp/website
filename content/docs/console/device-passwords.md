@@ -132,7 +132,10 @@ with **Show device passwords**:
 1. The account needs two-factor sign-in. Without it the sheet says "Turn on
    two-factor sign-in for your account to show device passwords."
 2. Enter your own password (for an account of the console) and the code of
-   your second factor, then click **Show password**.
+   your second factor, then click **Show password**. An account with a
+   passkey confirms with the passkey instead of the code; with both, **Use a
+   passkey instead** switches to it. Passkeys need the console at a host
+   name over HTTPS.
 3. The password shows for 30 seconds and hides again.
 
 A wrong password or code counts as a failed sign-in, and the lockout after
