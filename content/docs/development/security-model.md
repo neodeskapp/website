@@ -52,7 +52,7 @@ The ID server's and the relay's WebSockets accept the origins in `WS_ALLOWED_ORI
 - **Who may start one.** For each connection request the ID server works out which registered device is asking, or refuses. See [Who may start a session](/docs/development/rustdesk-compatibility#who-may-start-a-session) for the order of the checks.
 - **The relay.** The ID server records the UUID of each relay session it authorizes, with the two devices, before either reaches the relay. The relay pairs only those UUIDs, once each; a UUID that was used can't be authorized again until it expires. These tickets live only in the process's memory, which is why the ID server and the relay can't run apart. After pairing the relay copies bytes between the two ends without reading them, and closes a pair that is silent for 30 seconds.
 - **The session.** The two clients encrypt the session between themselves; the relay has no key for it.
-- **The browser viewer.** It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
+- **NeoDesk Viewer**, which runs in the browser. It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
 
 ### The browser's bridge
 

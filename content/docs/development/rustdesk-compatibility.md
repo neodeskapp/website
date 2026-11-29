@@ -23,7 +23,7 @@ On TCP the ID server first offers newer clients a key exchange and then encrypts
 
 ### The messages
 
-The messages are protobuf, defined in `neodesk-server/protos/rendezvous.proto` (the ID server's messages) and `message.proto` (what two clients send each other), in the package `hbb`. The Go code generated from them is committed in `neodesk-server/proto/`. The browser viewer generates its own from the same files at every build. The relay reads only the first message of each connection, to pair the two ends by their UUID, and copies everything after it without reading it.
+The messages are protobuf, defined in `neodesk-server/protos/rendezvous.proto` (the ID server's messages) and `message.proto` (what two clients send each other), in the package `hbb`. The Go code generated from them is committed in `neodesk-server/proto/`. NeoDesk Viewer, which runs in the browser, generates its own from the same files at every build. The relay reads only the first message of each connection, to pair the two ends by their UUID, and copies everything after it without reading it.
 
 ### The client API
 
@@ -103,14 +103,14 @@ A stock client registers, connects in both directions, runs the remote session i
 - **Connection mode**: switching a device to incoming-only.
 - **A device token**: the server issues one only when a device joins through one of NeoDesk's own steps, and an account's sign-in proves no device. Without it the device routes stay closed: help requests from the device, chat with an operator outside a session, remote commands, files sent from the console and data loss prevention policies.
 
-## The browser viewer
+## NeoDesk Viewer {alias=the-browser-viewer}
 
-Remote desktop in the browser speaks the same protocol from `web-ui/src/lib/remote/client`:
+The Viewer speaks the same protocol from `web-ui/src/lib/remote/client`:
 
 - Its message classes are generated from `neodesk-server/protos` by `web-ui/vite-plugins/protos.ts` at every build, dev server start and test run, into `src/lib/remote/client/generated`, which git ignores.
-- It encodes a message with `fromObject()`, not `create()`. `create()` keeps an enum name such as `Backspace` as a string, which goes on the wire as 0, and the device drops the key. `fromObject()` turns names into numbers and keeps byte fields as they are. `web-ui/tests/unit/remote/wire-bytes.test.ts` pins the bytes of every message the viewer sends.
+- It encodes a message with `fromObject()`, not `create()`. `create()` keeps an enum name such as `Backspace` as a string, which goes on the wire as 0, and the device drops the key. `fromObject()` turns names into numbers and keeps byte fields as they are. `web-ui/tests/unit/remote/wire-bytes.test.ts` pins the bytes of every message the Viewer sends.
 - A mouse event's mask is the event type in the low three bits and the button shifted left by three.
-- Over HTTPS it decodes with WebCodecs. A WebCodecs decoder must start from a keyframe, so after it is set up or after an error the viewer drops frames until a keyframe arrives, and asks the device for one with `refresh_video`; it does the same when no frames arrive for 3 seconds, or frames arrive and none decodes for 2. Where the browser has no WebCodecs, as on a console opened over plain HTTP from another computer, it falls back to JMuxer, which decodes H.264 only. A device without a hardware H.264 encoder sends VP9 whatever the viewer offers, and takes a VP9 preference without looking at the viewer's abilities. Without WebCodecs the viewer therefore prefers only Auto or H.264, and ends the session with a message about HTTPS when the device's `PeerInfo` says it has no H.264 encoder, or when the first frame comes in another codec.
+- Over HTTPS it decodes with WebCodecs. A WebCodecs decoder must start from a keyframe, so after it is set up or after an error the Viewer drops frames until a keyframe arrives, and asks the device for one with `refresh_video`; it does the same when no frames arrive for 3 seconds, or frames arrive and none decodes for 2. Where the browser has no WebCodecs, as on a console opened over plain HTTP from another computer, it falls back to JMuxer, which decodes H.264 only. A device without a hardware H.264 encoder sends VP9 whatever the Viewer offers, and takes a VP9 preference without looking at the Viewer's abilities. Without WebCodecs the Viewer therefore prefers only Auto or H.264, and ends the session with a message about HTTPS when the device's `PeerInfo` says it has no H.264 encoder, or when the first frame comes in another codec.
 - It introduces itself to the device as `NeoDesk-Web/1.4.9`.
 
 ## The checklist for a new RustDesk release

@@ -1,15 +1,15 @@
 ---
 title: Gespeicherte Anmeldung
-description: Namen und Passwort eines Windows-Kontos für ein Gerät speichern und den Browser-Viewer damit am Sperrbildschirm des Computers anmelden lassen.
+description: Namen und Passwort eines Windows-Kontos für ein Gerät speichern und NeoDesk Viewer damit am Sperrbildschirm des Computers anmelden lassen.
 order: 11
 ---
 
 Die gespeicherte Anmeldung hält Namen und Passwort eines Windows-Kontos für ein
-Gerät bereit. Beginnt eine Sitzung im
-[Browser-Viewer](/docs/console/remote-in-browser) am Sperr- oder
+Gerät bereit. Beginnt eine Sitzung in
+[NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, am Sperr- oder
 Anmeldebildschirm des Computers, meldet sich der Viewer damit an, und du musst
 das Passwort nicht kennen. Das geht auf Windows-Computern, auf denen NeoDesk
-als Dienst läuft, im Browser-Viewer und über eine Sitzung, die bis zum Computer
+als Dienst läuft, im Viewer und über eine Sitzung, die bis zum Computer
 verschlüsselt ist.
 
 ## Berechtigungen {#permissions}
@@ -86,7 +86,7 @@ Computer ab.
 
 ### Client 1.5.0-rc.7 und älter {#the-client-150-rc7-and-older}
 
-Der Browser-Viewer gibt die Daten ein. Das Passwort kommt im Moment der
+Der Viewer gibt die Daten ein. Das Passwort kommt im Moment der
 Verwendung über HTTPS vom Server und bleibt etwa zwei Sekunden im Browser,
 während der Viewer es eingibt.
 

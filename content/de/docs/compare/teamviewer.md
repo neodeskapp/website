@@ -40,8 +40,8 @@ Lizenzen pro Benutzer oder Kanal zahlen willst.
 | Verzeichnis und Single Sign-on | LDAP und Active Directory sowie OIDC, in jeder Installation | AD Connector bei Corporate und Tensor. Bei Tensor Single Sign-on mit Entra ID, Okta, OneLogin, Google, ADFS und Centrify sowie SCIM-Bereitstellung aus Entra ID |
 | Protokoll | Das Audit-Protokoll der Konsole und die Ereignisse des Servers | Verbindungsberichte bei Corporate und Tensor. Ein Audit-Protokoll mit API bei Tensor |
 | Hilfe ohne Einrichtung | Ein Schnellhilfe-Link und eine kleine App, die nichts installiert | QuickSupport, aufgeführt bei Business, Corporate und Tensor |
-| Sitzungen aufzeichnen | Im Browser-Viewer, als WebM-Datei | „Record and playback remote sessions“ bei Business, Corporate und Tensor |
-| Handys und Tablets | Handys steuern über die RustDesk-App. Der Browser-Viewer von NeoDesk läuft auf Tablets | Apps Remote Control und QuickSupport für Android ab 8 sowie für iOS und iPadOS ab 17, dazu eine Host-App für Android. Verbindungen zu Mobilgeräten brauchen das Add-on Mobile Device Support, das es für Business, Premium, Corporate und Tensor gibt |
+| Sitzungen aufzeichnen | In NeoDesk Viewer, der im Browser läuft, als WebM-Datei | „Record and playback remote sessions“ bei Business, Corporate und Tensor |
+| Handys und Tablets | Handys steuern über die RustDesk-App. Der Viewer läuft auf Tablets | Apps Remote Control und QuickSupport für Android ab 8 sowie für iOS und iPadOS ab 17, dazu eine Host-App für Android. Verbindungen zu Mobilgeräten brauchen das Add-on Mobile Device Support, das es für Business, Premium, Corporate und Tensor gibt |
 | Erreichbare Computer | Geräte mit dem RustDesk-Client, der NeoDesk-Client unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows 11, auch auf ARM, und macOS ab 14. Windows 10 22H2 und Windows Server 2016 bis 2022 stehen mit Support bis Oktober 2026 in der Liste. Linux über TeamViewer Classic. ChromeOS über die Android-Apps, nur als Bildschirmfreigabe |
 
 Die Tarife von TeamViewer laut Lizenzübersicht:
@@ -90,7 +90,7 @@ Die Tarife von TeamViewer laut Lizenzübersicht:
   [LDAP und Active Directory](/docs/people/ldap) und [OIDC](/docs/people/oidc)
   melden Leute an der Konsole und im RustDesk-Client an.
 - **RDP und VNC.** [RDP- und VNC-Hosts](/docs/console/remote-targets) öffnest
-  du im Browser-Viewer, ohne Agent auf dem Host.
+  du im Viewer, ohne Agent auf dem Host.
 
 ## Lizenz und Kosten {#license-and-cost}
 

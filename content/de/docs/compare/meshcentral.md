@@ -39,7 +39,7 @@ MeshAgent-Geräte sowie RDP- und VNC-Hosts in einer Geräteliste haben willst.
 | Gesteuert wird aus | Einem Browser auf Desktop oder Tablet, der RustDesk-App, dem NeoDesk-Client | Dem Browser; dazu gibt es eine mobile Website |
 | Anmeldung | Passwort mit Codes aus einer Authenticator-App, LDAP oder Active Directory, OIDC | SAML, OAuth2 und OpenID Connect, LDAP; Anmeldung in zwei Schritten mit einer Authenticator-App; YubiKey |
 | Werkzeuge am Gerät | Remote Desktop mit Dateiübertragung. Bei MeshAgent-Geräten zusätzlich Terminal, Dateien, Port-Weiterleitungen und Energiebefehle | Die Tabs Desktop, Terminal und Files, dazu die Tabs General, Events, Details, Intel AMT und Console |
-| Aufzeichnung | Im Browser-Viewer als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | „Record Session to file“ im Tab Desktop |
+| Aufzeichnung | In NeoDesk Viewer, der im Browser läuft, als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | „Record Session to file“ im Tab Desktop |
 | Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Der Tab Events jedes Agenten, „your audit log“ |
 | Um Hilfe bitten | Ein Schnellhilfe-Link und Hilfeanfragen aus dem NeoDesk-Client | MeshCentral Assistant, ein Werkzeug im Infobereich, das den Zustand des Agenten zeigt und eine Hilfeanfrage senden kann |
 
@@ -56,7 +56,7 @@ MeshAgent-Geräte sowie RDP- und VNC-Hosts in einer Geräteliste haben willst.
   installierst du mit Docker, unter Linux oder unter Windows.
 - **Intel AMT.** MeshCentral erreicht Computer, auf denen Intel AMT aktiviert
   ist. NeoDesk nicht.
-- **Eine mobile Website.** MeshCentral hat eine. Der Browser-Viewer von
+- **Eine mobile Website.** MeshCentral hat eine. Der Viewer
   NeoDesk braucht einen Bildschirm in Desktop- oder Tablet-Größe; auf dem Handy
   nimmst du die RustDesk-App.
 - **Eine freizügige Lizenz.** Unter Apache 2.0 darfst du MeshCentral ändern

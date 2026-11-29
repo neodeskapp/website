@@ -142,7 +142,7 @@ Solange der Seitenbereich der Einladung offen ist, prüft er alle paar Sekunden,
 ob ein Computer beigetreten ist. Tritt einer bei, wird daraus „Annas Laptop ist
 beigetreten“ mit vier kurzen Schritten:
 
-1. **Name**: der Name, den er unter Geräte und im Viewer zeigt.
+1. **Name**: der Name, den er unter Geräte und in NeoDesk Viewer zeigt, dem Remote Desktop im Browser.
 2. **Ordner**: Wer den Computer sehen und erreichen kann, richtet sich nach
    seinem Ordner.
 3. **So erreichst du ihn**: die zwei Wege, sich zu verbinden. Ohne Passwort

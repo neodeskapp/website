@@ -10,8 +10,8 @@ du verbunden bist, und endet mit ihr. Er überträgt nur Text.
 
 ## Den Chat öffnen {#open-the-chat}
 
-Klicke [im Browser](/docs/console/remote-in-browser) in den Bedienelementen des
-Viewers auf **Chat**. Ist der Viewer schmaler als 760 Pixel, steht **Chat**
+Klicke in [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser
+läuft, in den Bedienelementen auf **Chat**. Ist der Viewer schmaler als 760 Pixel, steht **Chat**
 unter **Mehr**. Der Chat öffnet sich neben dem Bildschirm. Schreib in
 **Nachricht eingeben** und drück Enter oder klicke auf **Senden**. Die Antworten
 der Person erscheinen an derselben Stelle.

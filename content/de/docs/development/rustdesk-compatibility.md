@@ -22,7 +22,7 @@ Der ID-Server lauscht auf 21116 über UDP und TCP, der NAT-Test einen Port darun
 
 ### Die Nachrichten {#the-messages}
 
-Die Nachrichten sind Protobuf, definiert in `neodesk-server/protos/rendezvous.proto` (die Nachrichten des ID-Servers) und `message.proto` (was zwei Clients einander schicken), im Paket `hbb`. Der daraus erzeugte Go-Code ist in `neodesk-server/proto/` eingecheckt. Der Viewer im Browser erzeugt bei jedem Build seinen eigenen aus denselben Dateien. Das Relay liest nur die erste Nachricht jeder Verbindung, um die beiden Enden über ihre UUID zusammenzuführen, und kopiert alles danach, ohne es zu lesen.
+Die Nachrichten sind Protobuf, definiert in `neodesk-server/protos/rendezvous.proto` (die Nachrichten des ID-Servers) und `message.proto` (was zwei Clients einander schicken), im Paket `hbb`. Der daraus erzeugte Go-Code ist in `neodesk-server/proto/` eingecheckt. NeoDesk Viewer, der im Browser läuft, erzeugt bei jedem Build seinen eigenen aus denselben Dateien. Das Relay liest nur die erste Nachricht jeder Verbindung, um die beiden Enden über ihre UUID zusammenzuführen, und kopiert alles danach, ohne es zu lesen.
 
 ### Die Client-API {#the-client-api}
 
@@ -102,9 +102,9 @@ Ein normaler Client registriert sich, verbindet sich in beide Richtungen, führt
 - **Verbindungsmodus**: ein Gerät auf nur eingehende Verbindungen umstellen.
 - **Ein Geräte-Token**: Der Server gibt nur dann einen aus, wenn ein Gerät über einen der eigenen Wege von NeoDesk beitritt, und die Anmeldung eines Kontos beweist kein Gerät. Ohne ihn bleiben die Geräte-Routen geschlossen: Hilfeanfragen vom Gerät, Chat mit einem Operator außerhalb einer Sitzung, Remote-Befehle, Dateien aus der Konsole und Richtlinien zum Schutz vor Datenabfluss.
 
-## Der Viewer im Browser {#the-browser-viewer}
+## NeoDesk Viewer {#neodesk-viewer alias=the-browser-viewer}
 
-Der Viewer für Remote Desktop im Browser spricht dasselbe Protokoll. Sein Code liegt in `web-ui/src/lib/remote/client`:
+Der Viewer spricht dasselbe Protokoll. Sein Code liegt in `web-ui/src/lib/remote/client`:
 
 - Seine Nachrichtenklassen erzeugt `web-ui/vite-plugins/protos.ts` bei jedem Build, jedem Start des Dev-Servers und jedem Testlauf aus `neodesk-server/protos`, und zwar in `src/lib/remote/client/generated`, das git ignoriert.
 - Er kodiert eine Nachricht mit `fromObject()`, nicht mit `create()`. `create()` behält einen Enum-Namen wie `Backspace` als String, der auf der Leitung als 0 ankommt, und das Gerät verwirft die Taste. `fromObject()` macht aus Namen Zahlen und lässt Byte-Felder, wie sie sind. `web-ui/tests/unit/remote/wire-bytes.test.ts` legt die Bytes jeder Nachricht fest, die der Viewer schickt.

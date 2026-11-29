@@ -6,7 +6,7 @@ icon: support_agent
 ---
 
 Quick support lets you help a person whose computer is not on your server. You
-send them a link; they download a small support app, open it and click
+send them a link; they download NeoDesk Companion, open it and click
 **Allow**. You connect without an ID or a password, and the session ends when
 they close the app. Nothing gets installed.
 
@@ -74,12 +74,12 @@ The chat works in every session; see
 ## What the person sees
 
 The link opens a page that says who wants to help and offers
-**Download NeoDesk Quick Support** for their system, with the steps: open
-the file, check that it names you, and click **Allow**. The app comes from the
-same signed client releases as
-[Add a computer](/docs/console/add-a-computer#what-the-person-sees).
+**Download NeoDesk Companion** for their system, with the steps: open
+the file, check that it names you, and click **Allow**. The file is
+NeoDesk Companion from its signed releases. Started without installing, it
+runs only this session.
 
-![The quick support app asking whether Mara Jensen from Fernhill IT may see the screen, with the two choices for text and files, Allow and Decline](shot:quick-support-consent-app "side by side")
+![NeoDesk Companion asking whether Mara Jensen from Fernhill IT may see the screen, with the two choices for text and files, Allow and Decline](shot:quick-support-consent-app "side by side")
 
 The app names you and your company, lists what you can do, and offers the
 two choices above. **Decline** ends the session. After **Allow**, the app
@@ -90,6 +90,6 @@ who is connected, with **Chat** and **Stop**. When they are done, they click
 When the session ends, the app can ask the person your feedback questions.
 See [Feedback after quick support](/docs/console/quick-support/feedback).
 
-After the session, the app on Windows can offer to stay on the computer as
-the receiver app, which then joins your server. See
+After the session, the app on Windows can offer to install the Companion on
+the computer, which then joins your server. See
 [The offer after quick support](/docs/console/companion#the-offer-after-quick-support).

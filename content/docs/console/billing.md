@@ -176,9 +176,9 @@ Click **Write report** in a session's row. The form asks for:
 **Save report** stores the report and closes the session. A session has one
 work report; it can't be changed afterwards.
 
-In [the browser viewer](/docs/console/remote-in-browser), accounts with
+In [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, accounts with
 **Write work reports** get the form in the session panel when a billed session
-ends; **Skip for now** leaves it for later. **Work report** in the viewer's
+ends; **Skip for now** leaves it for later. **Work report** in the Viewer's
 menu during the session makes the form open when the session ends.
 
 ## From the command line

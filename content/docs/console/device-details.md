@@ -92,27 +92,27 @@ Editing needs permission to edit devices. By default Super admin, Global admin a
 
 ## Connecting
 
-**Connect** in the footer opens a session with the device in the web viewer, inside the console; a device with a session open already goes back to it. An RDP/VNC target opens the viewer in a new browser tab. The row menu and the **Actions** tab offer more ways:
+**Connect** in the footer opens a session with the device in NeoDesk Viewer, which runs in the browser, inside the console; a device with a session open already goes back to it. An RDP/VNC target opens the Viewer in a new browser tab. The row menu and the **Actions** tab offer more ways:
 
 | Option | What it does | What it needs |
 |---|---|---|
 | **Web remote** (the **Connect** button) | Opens the device in the browser, without installing anything | An account that may connect to devices, and a desktop or tablet browser. See [Remote desktop in the browser](/docs/console/remote-in-browser) |
 | **Desktop client** (**Open in NeoDesk** or **Open in RustDesk** in the row menu) | Opens a `neodesk://` link with the device's ID, which starts the NeoDesk client on this computer, or a `rustdesk://` link for stock RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app) | The NeoDesk client or RustDesk installed on this computer and set up for this server, see [Connect a RustDesk client](/docs/getting-started/connect-a-client) |
 | **CDAP snapshot viewer** | Opens a viewer in a new tab that shows pictures of the screen instead of a live stream | A device that is reachable through its agent's channel (CDAP), not only through RustDesk |
-| **Guest access link** | Creates a link to the web viewer that works without a console account, for a limited time | Permission to create guest links |
+| **Guest access link** | Creates a link to the Viewer that works without a console account, for a limited time | Permission to create guest links |
 
-The device may still ask for the password set in RustDesk on that device; the web viewer asks for it when it does.
+The device may still ask for the password set in RustDesk on that device; the Viewer asks for it when it does.
 
 Connecting needs permission to connect to devices. By default Super admin, Global admin and Remote operator accounts have it. Viewer and Server admin accounts don't.
 
 ### On a phone
 
-The web viewer needs a phone held sideways, at 640 pixels wide or more. On a phone, **Connect** asks how to connect:
+The Viewer needs a phone held sideways, at 640 pixels wide or more. On a phone, **Connect** asks how to connect:
 
 - **Web viewer** opens the session anyway; it shows once you turn the phone sideways.
 - **RustDesk app** opens the RustDesk app on the phone with the device's ID. Nothing happens if the app isn't installed.
 
-RDP/VNC targets only offer the web viewer.
+RDP/VNC targets only offer the Viewer.
 
 ### Guest access links
 
@@ -122,7 +122,7 @@ RDP/VNC targets only offer the web viewer.
 - **Label (optional)**.
 - **View only**: offered only when every device is a mesh or CDAP device. A RustDesk device can't be limited to watching, so a link that includes one gives full control.
 
-**Create link** shows the address to copy. Whoever opens it sees the devices on the link, until when it works, and whether they may control the screen or only watch. **Connect** opens a device in the web viewer. They can't see any other device.
+**Create link** shows the address to copy. Whoever opens it sees the devices on the link, until when it works, and whether they may control the screen or only watch. **Connect** opens a device in the Viewer. They can't see any other device.
 
 A link made here works for any number of sessions until it expires. The console doesn't list the links it made, so it can't end one early; keep **Valid for (minutes)** as short as the job allows.
 

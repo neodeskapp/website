@@ -41,7 +41,7 @@ schon den RustDesk-Client nutzen.
 | Verzeichnis und Single Sign-on | LDAP und Active Directory sowie OIDC, in jeder Installation | OIDC und LDAP bei Ultimate Cloud |
 | API | Eine HTTP-API mit API-Schlüsseln | Eine REST-API bei Standard, Advanced, Ultimate Cloud und On-Premises |
 | Konsole | Die Web-Konsole auf deinem Server | Das Portal my.anydesk |
-| Handys und Tablets | Handys steuern über die RustDesk-App. Der Browser-Viewer von NeoDesk läuft auf Tablets | Eigene Apps von AnyDesk. Die Android-App startet und empfängt Sitzungen; Android ab 5 und Fire OS ab 4 lassen sich mit einem Steuerungs-Plugin fernsteuern. iOS und iPadOS ab 16 lassen sich nicht fernsteuern, und um dich von dort zu verbinden, brauchst du einen bezahlten ausgehenden Client. ChromeOS-Geräte mit Play Store kannst du ansehen, aber nicht steuern |
+| Handys und Tablets | Handys steuern über die RustDesk-App. NeoDesk Viewer läuft im Browser, auch auf Tablets | Eigene Apps von AnyDesk. Die Android-App startet und empfängt Sitzungen; Android ab 5 und Fire OS ab 4 lassen sich mit einem Steuerungs-Plugin fernsteuern. iOS und iPadOS ab 16 lassen sich nicht fernsteuern, und um dich von dort zu verbinden, brauchst du einen bezahlten ausgehenden Client. ChromeOS-Geräte mit Play Store kannst du ansehen, aber nicht steuern |
 | Erreichbare Computer | Geräte mit dem RustDesk-Client, der NeoDesk-Client unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows ab XP SP2 und Windows Server ab 2003 SP2, macOS ab 11, Linux mit Xorg für eingehende Sitzungen (Wayland nur für ausgehende), Raspberry Pi OS ab 12 (ARM64). tvOS 16 kann nur ausgehende Sitzungen |
 
 Die Tarife von AnyDesk laut Lizenzseite:
@@ -89,7 +89,7 @@ und einen Namespace als Add-on.
   [Benutzer und Rollen](/docs/people/users-and-roles) legen fest, was jemand
   darf und welche Geräte die Person sieht.
 - **RDP und VNC.** [RDP- und VNC-Hosts](/docs/console/remote-targets) öffnest
-  du im Browser-Viewer, ohne Agent auf dem Host.
+  du im Viewer, ohne Agent auf dem Host.
 - **Keine Analysedaten.** NeoDesk schickt keine Analysedaten, Absturzberichte
   oder Nutzungsdaten.
 

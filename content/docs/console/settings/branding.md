@@ -1,6 +1,6 @@
 ---
 title: Branding settings
-description: Your name and logo on the console, the sign-in and download pages and the browser viewer, and the name, contacts, colour and logo of the NeoDesk app.
+description: Your name and logo on the console, the sign-in and download pages and NeoDesk Viewer, and the name, contacts, colour and logo of the NeoDesk app.
 order: 2
 icon: brush
 related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/development/rustdesk-compatibility
@@ -8,7 +8,7 @@ related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/
 
 **Settings**, **Branding** puts your name on what other people see: the
 console's sidebar and browser tab, the sign-in page, the download page, the
-background of the browser viewer, and the NeoDesk app on the computers you look
+background of NeoDesk Viewer, which runs in the browser, and the NeoDesk app on the computers you look
 after. Every account can open the tab. Changing it needs **Change appearance
 and branding**, which Super admin and Global admin accounts have by default.
 Without it, the **Client app** section is left out.

@@ -92,7 +92,7 @@ Konten, die Geräte bearbeiten, löschen oder teilen dürfen, bekommen ein Kontr
 
 - **Tags**: Angehakte Tags kommen auf jedes ausgewählte Gerät, abgewählte werden entfernt, halb angehakte bleiben, wie sie sind.
 - **In Ordner verschieben**: legt alle in einen Ordner.
-- **Gastzugriff-Link**: ein zeitlich begrenzter Link zum Web-Viewer für diese Geräte, für jemanden ohne Konto in der Konsole. Siehe [Gerätedetails und Verbinden](/docs/console/device-details#guest-access-links).
+- **Gastzugriff-Link**: ein zeitlich begrenzter Link zu NeoDesk Viewer, der im Browser läuft, für diese Geräte, für jemanden ohne Konto in der Konsole. Siehe [Gerätedetails und Verbinden](/docs/console/device-details#guest-access-links).
 - **Löschen**: löscht sie nach einer Bestätigung. Sie lassen sich wiederherstellen, siehe [Gelöschte Geräte](#deleted-devices).
 - **Auswahl aufheben**.
 

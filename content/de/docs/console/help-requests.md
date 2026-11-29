@@ -73,7 +73,7 @@ Jede Zeile hat die Knöpfe für die nächsten Schritte:
 
 - **Annehmen** markiert eine wartende Anfrage als deine. Es verbindet nicht.
 - **Verbinden** öffnet ein Menü: **Im Browser** öffnet die
-  [Web-Viewer](/docs/console/remote-in-browser) in einem neuen Tab,
+  [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, in einem neuen Tab,
   **In NeoDesk** und **In RustDesk** öffnen die Desktop-App auf deinem
   Computer, die dort installiert sein muss.
 - **Chat** öffnet die Unterhaltung des Geräts im Chat-Bereich, wo du der

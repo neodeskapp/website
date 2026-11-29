@@ -5,7 +5,7 @@ order: 9
 icon: lan
 ---
 
-An RDP or VNC target is a computer without a RustDesk or NeoDesk client, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. The server connects to it, and people use it in a browser tab through the [web viewer](/docs/console/remote-in-browser). The browser talks only to the console. The server opens the connection to the computer and fills in a saved password itself, so that password never reaches the browser.
+An RDP or VNC target is a computer without a RustDesk or NeoDesk client, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. The server connects to it, and people use it in a browser tab through [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. The browser talks only to the console. The server opens the connection to the computer and fills in a saved password itself, so that password never reaches the browser.
 
 ## What the server needs
 
@@ -44,15 +44,15 @@ In [the device list](/docs/console/devices), click **Add RDP/VNC target**. The f
 
 **Test connection** checks that the server can open a connection to the host and port within five seconds. It doesn't sign in. The answer is "Reached ... on port ...", "Could not reach ... on port ..." or, for one of the addresses the server won't connect to, "This server is not allowed to connect to that address."
 
-After **Save** the target shows in the device list like a device, and **Connect** opens it in the web viewer. **Edit** opens the same form; leave **Saved password** empty to keep the saved one. **Delete** in the row menu removes the target after a confirmation, and nobody can connect to it afterwards.
+After **Save** the target shows in the device list like a device, and **Connect** opens it in the Viewer. **Edit** opens the same form; leave **Saved password** empty to keep the saved one. **Delete** in the row menu removes the target after a confirmation, and nobody can connect to it afterwards.
 
 ## Passwords and certificates
 
-With **Ask at every connection** the server keeps the username, and the viewer asks for the password each time someone connects. With **Save on this server** the password is stored encrypted and filled in at each connection, so the viewer connects without asking. **No password** sends none.
+With **Ask at every connection** the server keeps the username, and the Viewer asks for the password each time someone connects. With **Save on this server** the password is stored encrypted and filled in at each connection, so the Viewer connects without asking. **No password** sends none.
 
-With a fingerprint in **Trusted certificate fingerprint**, the server checks the computer's certificate before every session and refuses one with another fingerprint. Leave the field empty and the viewer can ask instead: when the connection fails on a certificate whose fingerprint it receives, it shows **Untrusted certificate** with that fingerprint. **Trust certificate** saves the fingerprint on the target and connects again. Trusting a certificate needs permission to connect to RDP and VNC targets.
+With a fingerprint in **Trusted certificate fingerprint**, the server checks the computer's certificate before every session and refuses one with another fingerprint. Leave the field empty and the Viewer can ask instead: when the connection fails on a certificate whose fingerprint it receives, it shows **Untrusted certificate** with that fingerprint. **Trust certificate** saves the fingerprint on the target and connects again. Trusting a certificate needs permission to connect to RDP and VNC targets.
 
-## In the viewer
+## In the Viewer
 
 An RDP or VNC session shows the screen and passes the mouse and the keyboard. Text you paste onto the screen goes to the computer's clipboard, and text copied on the computer reaches this computer's clipboard when the browser allows it. There is no sound, no file transfer and no choice of screens, and **Type text** isn't available. Of the display settings, only **Disable clipboard** under **Settings** has an effect; **View only** works as in other sessions.
 

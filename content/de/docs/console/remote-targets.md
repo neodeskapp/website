@@ -4,7 +4,7 @@ description: Computer ohne RustDesk-Client hinzufügen, das Gateway einrichten, 
 order: 9
 ---
 
-Ein RDP- oder VNC-Ziel ist ein Computer ohne RustDesk- oder NeoDesk-Client, etwa ein Windows-PC mit eingeschaltetem Remotedesktop oder ein Linux-Rechner mit VNC-Server. Der Server verbindet sich mit ihm, und Benutzer arbeiten darauf in einem Browser-Tab über den [Web-Viewer](/docs/console/remote-in-browser). Der Browser spricht nur mit der Konsole. Der Server baut die Verbindung zum Computer auf und setzt ein gespeichertes Passwort selbst ein, sodass dieses Passwort nie beim Browser ankommt.
+Ein RDP- oder VNC-Ziel ist ein Computer ohne RustDesk- oder NeoDesk-Client, etwa ein Windows-PC mit eingeschaltetem Remotedesktop oder ein Linux-Rechner mit VNC-Server. Der Server verbindet sich mit ihm, und Benutzer arbeiten darauf in einem Browser-Tab über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Der Browser spricht nur mit der Konsole. Der Server baut die Verbindung zum Computer auf und setzt ein gespeichertes Passwort selbst ein, sodass dieses Passwort nie beim Browser ankommt.
 
 ## Was der Server braucht {#what-the-server-needs}
 
@@ -43,7 +43,7 @@ Klicke in [der Geräteliste](/docs/console/devices) auf **RDP/VNC-Ziel hinzufüg
 
 **Verbindung testen** prüft, ob der Server innerhalb von fünf Sekunden eine Verbindung zu Host und Port aufbauen kann. Angemeldet wird dabei nicht. Die Antwort lautet „... ist auf Port ... erreichbar.“, „... ist auf Port ... nicht erreichbar.“ oder, bei einer der Adressen, mit denen sich der Server nicht verbindet, „Dieser Server darf sich nicht mit dieser Adresse verbinden.“
 
-Nach **Speichern** erscheint das Ziel wie ein Gerät in der Geräteliste, und **Verbinden** öffnet es im Web-Viewer. **Bearbeiten** öffnet dasselbe Formular; lass **Gespeichertes Passwort** leer, um das gespeicherte Passwort zu behalten. **Löschen** im Zeilenmenü entfernt das Ziel nach einer Bestätigung, und danach kann sich niemand mehr damit verbinden.
+Nach **Speichern** erscheint das Ziel wie ein Gerät in der Geräteliste, und **Verbinden** öffnet es im Viewer. **Bearbeiten** öffnet dasselbe Formular; lass **Gespeichertes Passwort** leer, um das gespeicherte Passwort zu behalten. **Löschen** im Zeilenmenü entfernt das Ziel nach einer Bestätigung, und danach kann sich niemand mehr damit verbinden.
 
 ## Passwörter und Zertifikate {#passwords-and-certificates}
 

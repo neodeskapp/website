@@ -1,12 +1,12 @@
 ---
 title: Branding-Einstellungen
-description: Dein Name und Logo auf Konsole, Anmelde- und Downloadseite und im Browser-Viewer, und Name, Kontakte, Farbe und Logo der NeoDesk-App.
+description: Dein Name und Logo auf Konsole, Anmelde- und Downloadseite und in NeoDesk Viewer, und Name, Kontakte, Farbe und Logo der NeoDesk-App.
 order: 2
 ---
 
 **Einstellungen**, **Branding** bringt deinen Namen auf das, was andere sehen:
 die Seitenleiste und den Browser-Tab der Konsole, die Anmeldeseite, die
-Downloadseite, den Hintergrund des Browser-Viewers und die NeoDesk-App auf den
+Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und die NeoDesk-App auf den
 Computern, die du betreust. Jedes Konto kann den Tab öffnen. Ändern braucht
 **Darstellung und Branding ändern**, das Konten mit den Rollen Super-Admin und
 Globaler Administrator standardmäßig haben. Ohne diese Berechtigung fehlt der

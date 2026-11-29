@@ -71,7 +71,7 @@ Each row has the buttons for the next steps:
 
 - **Accept** marks a waiting request as yours. It doesn't connect.
 - **Connect** opens a menu: **In the browser** opens the
-  [web viewer](/docs/console/remote-in-browser) in a new tab, **In NeoDesk**
+  [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, in a new tab, **In NeoDesk**
   and **In RustDesk** open the desktop app on your computer, which has to be
   installed there.
 - **Chat** opens the device's conversation in the chat panel, where you can

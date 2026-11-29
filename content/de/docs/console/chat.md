@@ -113,7 +113,7 @@ sein.
 
 ### In einer Fernsitzung {#in-a-remote-session}
 
-Der Chat einer Fernsitzung im Web-Viewer gehört zur Unterhaltung des Computers,
+Der Chat einer Fernsitzung in NeoDesk Viewer, der im Browser läuft, gehört zur Unterhaltung des Computers,
 wenn du die Berechtigung **Support-Chat beantworten** hast. Was die Person in der Sitzung schreibt, wird in
 der Unterhaltung gespeichert, und was du dem Computer schreibst, auch auf der
 Chat-Seite oder im Chat-Bereich, kommt als reiner Text in die Sitzung.

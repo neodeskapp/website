@@ -40,7 +40,7 @@ and RDP or VNC hosts into the same device list.
 | LDAP and OIDC | Yes | From the Basic plan |
 | Address book | Personal address books, and a shared one per organization | Yes, on every paid plan |
 | Logs | Console actions, server events, and the connection, file transfer and alarm records clients send. Kept 90 days | Connection, file transfer, alarm and console logs. You set how many days they are kept, or 0 to keep them indefinitely |
-| Remote desktop in the browser | The console's web viewer, on every install | The self-hosted web client, only on plans where users × 10 + devices comes to 400 or more |
+| Remote desktop in the browser | NeoDesk Viewer, which runs in the browser, on every install | The self-hosted web client, only on plans where users × 10 + devices comes to 400 or more |
 | Relay servers | One relay, built into the server | Distributed relay servers on every paid plan. With a GeoLite2 database, the server picks the closest relay on its own |
 | Support | Free help on Discord and GitHub; paid support on request at support@neode.sk | RustDesk's customer support on every paid plan |
 | Client with your server preset | No custom build. NeoDesk's own client joins your server from an invite link | Custom client generator, from the Basic plan |

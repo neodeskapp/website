@@ -12,13 +12,13 @@ while you are connected and ends with it. It carries text only.
 
 ## Open the chat
 
-In [the browser](/docs/console/remote-in-browser), click **Chat** in the
-viewer's controls. When the viewer is narrower than 760 pixels, **Chat** is
+In [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the
+browser, click **Chat** in the Viewer's controls. When the Viewer is narrower than 760 pixels, **Chat** is
 under **More**. The chat opens beside the screen. Type in **Type a message**
 and press Enter or click **Send**. The person's replies show in the same
 place.
 
-![The viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
+![The Viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
 
 In the NeoDesk desktop app, click **Chat** in the session's toolbar. In
 RustDesk it is **Text chat** under the chat button.
@@ -46,7 +46,7 @@ for the rest of the bar.
 
 Neither side can send a file through the chat. To copy files, the person has
 to tick **Send and receive files** when they allow the session; you then use
-**Files** in the viewer. See
+**Files** in the Viewer. See
 [What a session gives you](/docs/console/quick-support#what-a-session-gives-you).
 
 ## What the console keeps

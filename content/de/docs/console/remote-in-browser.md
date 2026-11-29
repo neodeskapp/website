@@ -4,7 +4,7 @@ description: Ein Gerät aus einem Browser-Tab über den Server steuern, was das 
 order: 7
 ---
 
-Die Konsole hat einen eigenen Remote-Desktop-Client, den Web-Viewer. Er läuft in der Konsole in deinem Browser und spricht nur mit dem Server, deshalb muss auf dem Computer, an dem du sitzt, nichts installiert sein. Diese Seite zeigt, wie du eine Sitzung öffnest, was er braucht und was er kann.
+Die Konsole hat einen eigenen Remote-Desktop-Client, NeoDesk Viewer. Er läuft in der Konsole in deinem Browser und spricht nur mit dem Server, deshalb muss auf dem Computer, an dem du sitzt, nichts installiert sein. Diese Seite zeigt, wie du eine Sitzung öffnest, was er braucht und was er kann.
 
 ## Eine Sitzung öffnen {#opening-a-session alias=opening-the-viewer}
 

@@ -134,7 +134,7 @@ While the invite's sheet is open, it checks every few seconds whether a
 computer joined. When one does, the sheet turns into "Anna's laptop joined"
 with four short steps:
 
-1. **Name**: the name it shows in Devices and in the viewer.
+1. **Name**: the name it shows in Devices and in NeoDesk Viewer, the remote desktop in the browser.
 2. **Folder**: who can see and reach the computer follows its folder.
 3. **How you reach it**: the two ways to connect. Without a password, the
    person at the computer sees who wants to connect and clicks Accept. With its

@@ -35,7 +35,7 @@ accounts, roles and an audit log.
 | What it is | A server you run, and the RustDesk client or NeoDesk's client on each computer | Part of Windows: the Remote Desktop host on the PC, and Microsoft's clients that connect to it |
 | How a connection is made | Clients connect out to your server's ID server and relay | Peer to peer: the client needs direct access to the PC. Over the internet that means port forwarding, a VPN, or RD Gateway, a Windows Server role |
 | Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows Pro, Enterprise and Education, and Windows Server. Home editions can't be Remote Desktop hosts |
-| Clients | The RustDesk client, NeoDesk's client and the console's browser viewer. Phones control through the RustDesk app | Windows App for Windows, macOS, iOS and iPadOS, Android and ChromeOS, and Meta Quest, plus Remote Desktop Connection on Windows. Windows App in the browser can't connect to a remote PC. No Microsoft client for Linux |
+| Clients | The RustDesk client, NeoDesk Desktop and NeoDesk Viewer, which runs in the browser. Phones control through the RustDesk app | Windows App for Windows, macOS, iOS and iPadOS, Android and ChromeOS, and Meta Quest, plus Remote Desktop Connection on Windows. Windows App in the browser can't connect to a remote PC. No Microsoft client for Linux |
 | Sessions at a time | No limit set by a license | Windows 10 and 11: one user at a time. Windows Server: two administrative connections; more need the RD Session Host role and RDS CALs |
 | Help for the person at the screen | You see and control the screen they see; a quick support link works without an install | Shadowing works on RD Session Host servers, and the console session can't be shadowed. For this Microsoft has Quick Assist, where the helper needs a Microsoft account |
 | Sign-in | Accounts in the console, with two-factor sign-in, LDAP and Active Directory, and OIDC | Windows accounts, with Network Level Authentication recommended. Microsoft Entra ID sign-in to Entra-joined and hybrid-joined PCs, with Conditional Access when your organization uses it |
@@ -76,7 +76,7 @@ accounts, roles and an audit log.
   [audit log](/docs/console/activity) cover all computers, instead of a log on
   each PC.
 - **RDP hosts as well.** [RDP and VNC targets](/docs/console/remote-targets)
-  open in the browser viewer through your server, which fills in a saved
+  open in the Viewer through your server, which fills in a saved
   password itself so it never reaches the browser. The server needs guacd for
   this, and these sessions have no sound, file transfer or choice of screens.
 

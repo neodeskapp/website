@@ -37,7 +37,7 @@ MeshAgent devices and RDP or VNC hosts in one device list.
 | Controlling side | A desktop or tablet browser, the RustDesk app, NeoDesk's client | The browser; it also has a mobile web site |
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC | SAML, OAuth2 and OpenID Connect, LDAP; two-step sign-in with an authenticator app; YubiKey |
 | Tools on a device | Remote desktop with file transfer. On MeshAgent devices also a terminal, files, port relays and power commands | Desktop, Terminal and Files tabs, plus General, Events, Details, Intel AMT and Console tabs |
-| Recording | In the browser viewer as a WebM file; on the server for MeshAgent sessions | "Record Session to file" in the Desktop tab |
+| Recording | In NeoDesk Viewer, which runs in the browser, as a WebM file; on the server for MeshAgent sessions | "Record Session to file" in the Desktop tab |
 | Audit | An audit log of the console and the server's events, kept 90 days | The Events tab of each agent, "your audit log" |
 | Asking for help | A quick support link, and help requests from NeoDesk's client | MeshCentral Assistant, a tray tool that shows the agent's state and can send a help request |
 
@@ -52,7 +52,7 @@ MeshAgent devices and RDP or VNC hosts in one device list.
   AceBase. NeoDesk installs with Docker, on Linux or on Windows.
 - **Intel AMT.** MeshCentral reaches computers with Intel AMT activated.
   NeoDesk doesn't.
-- **A mobile web site.** MeshCentral has one. NeoDesk's browser viewer needs a
+- **A mobile web site.** MeshCentral has one. The Viewer needs a
   desktop or tablet screen; on a phone you use the RustDesk app.
 - **A permissive license.** Apache 2.0 lets you change it and run it as a
   service without publishing your changes. NeoDesk's AGPL-3.0 asks you to share

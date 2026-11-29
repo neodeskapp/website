@@ -184,7 +184,7 @@ nach:
 **Bericht speichern** legt den Bericht ab und schließt die Sitzung ab. Eine
 Sitzung hat einen Arbeitsbericht; danach lässt er sich nicht mehr ändern.
 
-Im [Browser-Viewer](/docs/console/remote-in-browser) bekommen Konten mit
+In [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, bekommen Konten mit
 **Arbeitsberichte schreiben** das Formular in der Sitzungsleiste, wenn eine
 abgerechnete Sitzung endet; **Vorerst überspringen** schiebt es auf. Mit
 **Arbeitsbericht** im Menü des Viewers während der Sitzung öffnet sich das

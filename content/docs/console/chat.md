@@ -107,7 +107,7 @@ the console's address. No other port has to be open.
 
 ### In a remote session
 
-The chat of a remote session in the browser viewer belongs to the computer's
+The chat of a remote session in NeoDesk Viewer, which runs in the browser, belongs to the computer's
 conversation, when you have the permission **Answer support chat**. What the person writes in the
 session is stored in the conversation, and what you write to the computer, also
 from the chat page or the panel, goes into the session as plain text. Replies,

@@ -93,7 +93,7 @@ Accounts that may edit, delete or share devices get a checkbox on each row and o
 
 - **Tags**: ticked tags go on every selected device, cleared ones come off, half-ticked ones stay as they are.
 - **Move to folder**: puts all of them into one folder.
-- **Guest access link**: a time-limited link to the web viewer for these devices, for someone without a console account. See [Device details and connecting](/docs/console/device-details#guest-access-links).
+- **Guest access link**: a time-limited link to NeoDesk Viewer, which runs in the browser, for these devices, for someone without a console account. See [Device details and connecting](/docs/console/device-details#guest-access-links).
 - **Delete**: deletes them after one confirmation. They can be restored, see [Deleted devices](#deleted-devices).
 - **Clear selection**.
 
