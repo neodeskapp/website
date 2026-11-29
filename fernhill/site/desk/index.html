@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-title-en="Sign in - Fernhill IT service desk" data-title-de="Anmelden - Fernhill IT Service Desk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - Fernhill IT service desk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/fern-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/fernhill.css">
+<script src="/assets/fernhill.js"></script>
+</head>
+<body>
+<main class="signin">
+  <div class="photo">
+    <img src="/assets/desk.webp" alt="" width="2000" height="1333">
+    <a class="brand" href="https://fernhill-it.de/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT</a>
+    <blockquote>
+      <span lang="en">The service desk. Open in every screenshot.</span>
+      <span lang="de">Der Service Desk. In jedem Screenshot geöffnet.</span>
+    </blockquote>
+  </div>
+  <div class="panel">
+    <p class="eyebrow">Service desk</p>
+    <h1><span lang="en">Sign in</span><span lang="de">Anmelden</span></h1>
+    <!-- Nothing typed here is sent or stored anywhere: the form has no
+         action and the script below only swaps the message. -->
+    <form id="signin" autocomplete="off">
+      <label for="user"><span lang="en">Username</span><span lang="de">Benutzername</span></label>
+      <input id="user" type="text" autocomplete="off" spellcheck="false">
+      <label for="pass"><span lang="en">Password</span><span lang="de">Passwort</span></label>
+      <input id="pass" type="password" autocomplete="off">
+      <button class="btn" type="submit"><span lang="en">Sign in</span><span lang="de">Anmelden</span></button>
+    </form>
+    <p class="answer" id="answer" role="status" hidden></p>
+    <p class="below" lang="en">This is the address from the NeoDesk docs. <a href="https://docs.neode.sk/">Set up your own server</a></p>
+    <p class="below" lang="de">Das ist die Adresse aus der NeoDesk-Doku. <a href="https://docs.neode.sk/de/">Eigenen Server einrichten</a></p>
+    <button class="lang" type="button"><span lang="en">Deutsch</span><span lang="de">English</span></button>
+  </div>
+</main>
+<script>
+(function () {
+  var answers = {
+    en: [
+      'Nice try. This console only exists in screenshots.',
+      'Still no. Lena would have to let you in, and Lena is in a screenshot right now.',
+      'Three tries. A real console would lock you out now. Here nothing happens, as always.',
+      'Tom has been trying since 2026. He has view-only access to this page too.',
+      'Your own server has a different address. Your administrator knows it.'
+    ],
+    de: [
+      'Netter Versuch. Diese Konsole gibt es nur in Screenshots.',
+      'Immer noch nicht. Lena müsste Sie reinlassen, und Lena ist gerade in einem Screenshot.',
+      'Drei Versuche. Eine echte Konsole würde Sie jetzt sperren. Hier passiert nichts, wie immer.',
+      'Tom versucht es seit 2026. Auch auf dieser Seite darf er nur zusehen.',
+      'Ihr eigener Server hat eine andere Adresse. Ihr Administrator kennt sie.'
+    ]
+  };
+  var tries = 0;
+  var box = document.getElementById('answer');
+  document.getElementById('signin').addEventListener('submit', function (event) {
+    event.preventDefault();
+    var list = answers[document.documentElement.lang] || answers.en;
+    box.textContent = list[Math.min(tries, list.length - 1)];
+    box.hidden = false;
+    tries++;
+    document.getElementById('pass').value = '';
+  });
+})();
+</script>
+</body>
+</html>
