@@ -26,7 +26,7 @@ Die Liste zeigt die Dateien in drei Gruppen:
 | **Sperrliste des Servers (blocklist.txt)** | Adressen und Geräte-IDs, die der Server ablehnt, siehe [Härtung](/docs/operations/security#block-addresses-and-devices) | Nach einem Neustart |
 | **Prüfprotokoll des Servers (audit.jsonl)** | Die eigenen Audit-Einträge des Servers, nur lesbar | |
 | **Konsolendienst (systemd)**, **Serverdienst (systemd)** | Die systemd-Units einer Linux-Installation | Nach `systemctl daemon-reload` und einem Neustart des Dienstes |
-| **Agent-Build-Umgebung (/etc/neodesk/build.env)** | Einstellungen für die eigenen Client-Builds der Konsole, unter Linux | Sofort |
+| **Build-Umgebung von NeoDesk Companion (/etc/neodesk/build.env)** | Einstellungen für die eigenen Companion-Builds der Konsole, unter Linux | Sofort |
 
 ## Eine Datei bearbeiten {#edit-a-file}
 
