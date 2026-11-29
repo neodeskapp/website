@@ -168,7 +168,7 @@ NeoDesk's own apps, NeoDesk Desktop and NeoDesk Companion, report more than the 
 | `id`, `uuid` | The device ID and the UUID it registered with. A plain heartbeat with another UUID is answered as for an unknown device. |
 | `cpu`, `memory`, `disk` | Usage in percent, stored when above 0, also from a plain heartbeat. |
 | `telemetry_schema` | The contract's version, `1`. |
-| `product_sku` | `neodesk-desktop` for NeoDesk Desktop, `neodesk-companion` for NeoDesk Companion (`neodesk-support` from its releases before the rename). |
+| `product_sku` | `neodesk-desktop` for NeoDesk Desktop, `neodesk-support` for NeoDesk Companion. The server also reads `neodesk-companion` as the Companion. |
 | `conn_mode` | `normal` or `incoming-only`. |
 | `capabilities` | What the client can do, such as `connection-mode.remote-control`. |
 | `telemetry` | Metrics, snapshots and command results, see below. |
