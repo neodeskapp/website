@@ -9,7 +9,7 @@ ein Status, eine Priorität mit Fälligkeit, eine Kategorie, wer sich kümmert,
 das Gerät, um das es geht, Kommentare und Dateien. Du findest sie in der
 Seitenleiste unter **Support**, **Tickets**. Dein Team eröffnet Tickets in der
 Konsole, und die Personen an Computern mit der
-[Empfänger-App](/docs/console/receiver-app) eröffnen sie unter **Meine
+[Empfänger-App](/docs/console/companion) eröffnen sie unter **Meine
 Tickets**.
 
 ![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen From computers und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
@@ -156,7 +156,7 @@ Kategorie und Priorität.
 
 Die Person an einem Computer mit der Empfänger-App eröffnet ein Ticket unter
 **Meine Tickets** mit **Etwas funktioniert nicht**; siehe
-[Die NeoDesk-App benutzen](/docs/console/receiver-app/using-the-app#my-tickets).
+[Die NeoDesk-App benutzen](/docs/console/companion/using-the-app#my-tickets).
 So ein Ticket:
 
 - sagt unter seinem Titel, wer es eröffnet hat, zum Beispiel „Von Anna Weber

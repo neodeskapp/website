@@ -24,7 +24,7 @@ Symbol einen roten Punkt, und das Menü zeigt, wie viel neu ist, zum Beispiel
 
 Das Fenster zeigt oben den Namen deines Supports und hat links drei Bereiche.
 
-![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, links Messages und My tickets](shot:receiver-home)
+![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, links Messages und My tickets](shot:companion-home)
 
 ## Hilfe holen {#get-help}
 
@@ -63,7 +63,7 @@ sich jemand darum kümmert.
    **Dateien anhängen**.
 4. Klick auf **Senden**.
 
-![Das Formular Something isn't working mit einer Beschreibung, einem Bild des Bildschirms und einer Datei](shot:receiver-ticket-form)
+![Das Formular Something isn't working mit einer Beschreibung, einem Bild des Bildschirms und einer Datei](shot:companion-ticket-form)
 
 Dein Name und Angaben zu diesem Computer gehen mit dem Ticket mit, damit dein
 Support weiß, wo er suchen muss.

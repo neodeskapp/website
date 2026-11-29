@@ -37,7 +37,7 @@ tab for the accounts that may use it: **Invites and install links**,
 **Device tokens**, **Pairing codes**, **Support agents**, **Receiver app** and
 **Manual setup**. **Receiver app** installs the app for the person at the
 computer silently on many Windows computers; see
-[The receiver app](/docs/console/receiver-app).
+[The receiver app](/docs/console/companion).
 
 Every field of the invite is optional:
 

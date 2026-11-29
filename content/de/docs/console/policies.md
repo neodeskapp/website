@@ -93,7 +93,7 @@ das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis.
   zeigt die Zeile die Verbindungsstrategie des Servers unter
   **Einstellungen**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
   **Wert des Servers** statt **Nicht festgelegt**.
-- Die [Empfänger-App](/docs/console/receiver-app) wendet zwei Einstellungen
+- Die [Empfänger-App](/docs/console/companion) wendet zwei Einstellungen
   an: **Freigabe von Sitzungen** und **Personen können die App entfernen**.
   Sie fragt alle fünf Minuten nach ihrer Richtlinie.
 - Die NeoDesk-Desktop-App wendet die übrigen Gruppen noch nicht an.

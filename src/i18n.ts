@@ -73,6 +73,8 @@ export interface Strings {
 	docsDescription: string;
 	notFound: string;
 	notFoundLead: string;
+	/** On the old address of a renamed page; {page} is the link to the new one */
+	redirectNote: string;
 	notFoundDescription: string;
 	notFoundTitle: string;
 	goToDocs: string;
@@ -166,6 +168,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		notFound: 'Page not found',
 		notFoundTitle: 'The part you wanted is missing',
 		notFoundLead: 'Page not found (404). The link may be mistyped, or the page has moved.',
+		redirectNote: 'This page has moved: {page}.',
 		notFoundDescription: 'There is no page at this address.',
 		goToDocs: 'Go to the documentation',
 		footer: 'NeoDesk works with RustDesk clients. Open source under AGPL-3.0.',
@@ -239,6 +242,7 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		notFound: 'Seite nicht gefunden',
 		notFoundTitle: 'Der Teil, den du suchst, fehlt',
 		notFoundLead: 'Seite nicht gefunden (404). Vielleicht ist der Link falsch geschrieben, oder die Seite ist umgezogen.',
+		redirectNote: 'Diese Seite ist umgezogen: {page}.',
 		notFoundDescription: 'Unter dieser Adresse gibt es keine Seite.',
 		goToDocs: 'Zur Dokumentation',
 		footer: 'NeoDesk funktioniert mit RustDesk-Clients. Open Source unter der AGPL-3.0.',

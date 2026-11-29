@@ -16,7 +16,7 @@ anderen Computern verbinden. Ihr Fenster hat drei Bereiche:
   Problem und liest deine Antworten.
 
 Firmenname, Logo und Akzentfarbe kommen aus dem Branding deines Servers.
-[Die NeoDesk-App benutzen](/docs/console/receiver-app/using-the-app)
+[Die NeoDesk-App benutzen](/docs/console/companion/using-the-app)
 beschreibt die App für die Person am Computer; diese Seite kannst du ihr
 schicken.
 
@@ -36,7 +36,7 @@ für macOS und Linux gibt es sie noch nicht.
 Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Empfänger-App**. Der Tab
 braucht die Berechtigung **Beitritt verwalten**.
 
-![Der Tab Receiver app mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:receiver-app)
+![Der Tab Receiver app mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:silent-install)
 
 ### Der Token {#the-token}
 
@@ -48,7 +48,7 @@ Download zeigt der Tab, sobald ein Token eingetragen ist.
 Klicke auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
 beitreten:
 
-![Der Dialog Create token mit gewähltem For many computers, einem Namen, Computers allowed und Expires after](shot:receiver-rollout-token)
+![Der Dialog Create token mit gewähltem For many computers, einem Namen, Computers allowed und Expires after](shot:silent-install-rollout-token)
 
 | Feld | Was es macht |
 |---|---|
@@ -180,7 +180,7 @@ Am Ende einer [Schnellhilfe](/docs/console/quick-support)-Sitzung, nach der
 behalten?“ mit dem Namen deiner Firma, dazu **Installieren** oder
 **Nein, danke**.
 
-![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:receiver-offer "side by side")
+![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:companion-offer "side by side")
 
 **Installieren** fragt Windows nach Administratorrechten, installiert die App
 und lässt den Computer deinem Server beitreten. Einen Token braucht es nicht:

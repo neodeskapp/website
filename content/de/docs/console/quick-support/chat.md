@@ -38,7 +38,7 @@ wieder weg.
 ![Die Leiste mit dem Chat darunter: Chat with Mara Jensen, deine Nachricht und Write a message](shot:quick-support-chat-app)
 
 Den Rest der Leiste beschreibt
-[Die Leiste oben auf dem Bildschirm](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen).
+[Die Leiste oben auf dem Bildschirm](/docs/console/companion/using-the-app#the-bar-at-the-top-of-the-screen).
 
 ## Dateien {#files}
 

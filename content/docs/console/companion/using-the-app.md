@@ -25,7 +25,7 @@ dot, and the menu shows how many are new, for example "Messages (1 new)".
 The window shows your support team's name at the top and has three areas on
 the left.
 
-![The app with Get help open: a field for the code or link, and Messages and My tickets on the left](shot:receiver-home)
+![The app with Get help open: a field for the code or link, and Messages and My tickets on the left](shot:companion-home)
 
 ## Get help
 
@@ -61,7 +61,7 @@ looks at it.
 3. If it helps, click **Add a picture of my screen** or **Add files**.
 4. Click **Send**.
 
-![The form Something isn't working with a description, a picture of the screen and a file](shot:receiver-ticket-form)
+![The form Something isn't working with a description, a picture of the screen and a file](shot:companion-ticket-form)
 
 Your name and details about this computer go with the ticket, so your support
 team knows where to look.

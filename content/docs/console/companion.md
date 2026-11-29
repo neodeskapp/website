@@ -18,7 +18,7 @@ has three areas:
   working** and reads your answers.
 
 The company name, logo and accent colour come from your server's branding.
-[Using the NeoDesk app](/docs/console/receiver-app/using-the-app) describes
+[Using the NeoDesk app](/docs/console/companion/using-the-app) describes
 the app for the person at the computer; you can send them that page.
 
 The same app runs in two ways:
@@ -37,7 +37,7 @@ Linux don't have it yet.
 Open **Devices**, then **Add computers**, tab **Receiver app**. The tab needs
 the permission **Manage joining**.
 
-![The Receiver app tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:receiver-app)
+![The Receiver app tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
 
 ### The token
 
@@ -48,7 +48,7 @@ filled in.
 
 Click **Create rollout token** for a token that many computers join with:
 
-![The Create token dialog with For many computers chosen, a name, Computers allowed and Expires after](shot:receiver-rollout-token)
+![The Create token dialog with For many computers chosen, a name, Computers allowed and Expires after](shot:silent-install-rollout-token)
 
 | Field | What it does |
 |---|---|
@@ -173,7 +173,7 @@ At the end of a [quick support](/docs/console/quick-support) session, after
 the [feedback](/docs/console/quick-support/feedback), the app asks "Keep Fernhill IT support on this computer?" with
 your company's name, and **Install** or **No thanks**.
 
-![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:receiver-offer "side by side")
+![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:companion-offer "side by side")
 
 **Install** asks Windows for administrator rights, installs the app and
 joins the computer to your server. It needs no token: the session carries a

@@ -3,7 +3,7 @@ title: Policies
 description: Set session approval, features, passwords, network routes and updates for every computer in an organization, and see which settings apply today.
 order: 14
 icon: policy
-related: /docs/people/organizations, /docs/console/receiver-app, /docs/operations/sites-and-relay-nodes
+related: /docs/people/organizations, /docs/console/companion, /docs/operations/sites-and-relay-nodes
 ---
 
 A policy is a set of rules for every computer in one
@@ -86,7 +86,7 @@ Each group on the page says so in a note.
 - While **Always connect through a relay server** is not set, the row shows
   the server's own connection strategy under **Settings**, **General**, with
   a link there. Its first choice is **Server value** instead of **Not set**.
-- The [receiver app](/docs/console/receiver-app) applies two settings:
+- The [receiver app](/docs/console/companion) applies two settings:
   **Session approval** and **People can remove the app**. It asks for its
   policy every five minutes.
 - The NeoDesk desktop app applies none of the other groups yet. Features,

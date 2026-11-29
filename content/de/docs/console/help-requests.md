@@ -25,7 +25,7 @@ Server:
   `POST /api/nd/help-request` an der Konsole. Der Weg über die Konsole behält
   die ersten 500 Zeichen.
 
-Die NeoDesk-App und die [Empfänger-App](/docs/console/receiver-app) schicken
+Die NeoDesk-App und die [Empfänger-App](/docs/console/companion) schicken
 keine Hilfeanfragen. Die Person an so einem Computer schreibt dir unter
 **Nachrichten**, was im [Chat](/docs/console/chat) ankommt, oder meldet ein
 Problem unter **Meine Tickets**, was unter [Tickets](/docs/console/tickets)

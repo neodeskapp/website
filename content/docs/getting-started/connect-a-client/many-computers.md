@@ -13,7 +13,7 @@ page covers both, and what happens when many new devices join at once.
 
 To put the receiver app, the app for the person at the computer, on many
 Windows computers with Intune, group policy or an RMM tool, use its MSI with
-one rollout token; see [The receiver app](/docs/console/receiver-app#install-it-silently).
+one rollout token; see [The receiver app](/docs/console/companion#install-it-silently).
 
 ## With one invite
 

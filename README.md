@@ -95,6 +95,18 @@ host with a 301; the web server's rule is the same mapping:
 `/docs/<path>` to `https://docs.neode.sk/<path>` and `/de/docs/<path>` to
 `https://docs.neode.sk/de/<path>`.
 
+### Renamed pages
+
+When a docs page gets another address, put its old slug and the new one in
+`redirects` in `site.config.ts`. After its checks pass, the build writes a
+page at the old address in every language that sends the visitor on to the
+new one at once, with the hash, and lists every old address with its new one
+in `dist/redirects.txt`, one pair per line. The web server should answer
+each old address there with a 301 to the new one; until it does, the pages
+do the job. Move the page's ids in `content/anchors.json` to the new slug,
+so links to a heading of the old page still land on it. The build stops when
+an old address is a page again or leads to no page.
+
 A new section needs a folder under `content/docs` and an entry in
 `site.config.ts`. Docs pages get an "Edit on GitHub" link and an "Updated"
 date once `content/docs` is in a git repository and `editBase` in

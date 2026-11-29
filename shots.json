@@ -263,11 +263,11 @@
 			]
 		},
 		{
-			"name": "receiver-app",
+			"name": "silent-install",
 			"path": "/devices/add",
 			"steps": [
 				{
-					"click": "role=tab[name=\"Receiver app\"]"
+					"click": "role=tab[name=\"Silent install\"]"
 				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
@@ -302,11 +302,11 @@
 			]
 		},
 		{
-			"name": "receiver-rollout-token",
+			"name": "silent-install-rollout-token",
 			"path": "/devices/add",
 			"steps": [
 				{
-					"click": "role=tab[name=\"Receiver app\"]"
+					"click": "role=tab[name=\"Silent install\"]"
 				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"

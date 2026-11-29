@@ -39,7 +39,7 @@ Enter. **Chat** or the close button folds it away again.
 ![The bar with the chat open below it: Chat with Mara Jensen, your message and Write a message](shot:quick-support-chat-app)
 
 See
-[The bar at the top of the screen](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+[The bar at the top of the screen](/docs/console/companion/using-the-app#the-bar-at-the-top-of-the-screen)
 for the rest of the bar.
 
 ## Files

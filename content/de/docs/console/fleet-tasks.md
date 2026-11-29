@@ -19,7 +19,7 @@ Der Server gibt jeden Auftrag mit der Antwort auf den nächsten Heartbeat an den
 Computer, und die NeoDesk-App führt ihn dort aus. Ein Computer, der offline
 ist, bekommt seinen Auftrag, wenn er zurückkommt: Eine Aufgabe wartet bis zu
 sieben Tage, eine Ressourcenliste oder ein Scan einen Tag. Die
-[Empfänger-App](/docs/console/receiver-app) nimmt Flottenarbeit an wie die
+[Empfänger-App](/docs/console/companion) nimmt Flottenarbeit an wie die
 volle App. Die Schnellhilfe-App nimmt keine an, und der Server lässt sie aus,
 wenn eine Gruppe oder Organisation sie mitbringt.
 

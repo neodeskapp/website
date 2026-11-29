@@ -2,7 +2,7 @@
 title: Feedback after quick support
 description: Ask the person a few questions when a quick support session ends, and read their stars and answers in the console.
 order: 1
-related: /docs/console/quick-support, /docs/console/receiver-app
+related: /docs/console/quick-support, /docs/console/companion
 icon: edit_note
 ---
 
@@ -50,7 +50,7 @@ questions, and **Send feedback** or **Close**.
 takes one answer. **Close** ends the app without sending anything.
 
 After the feedback, the app on Windows can offer to stay on the computer. See
-[The offer after quick support](/docs/console/receiver-app#the-offer-after-quick-support).
+[The offer after quick support](/docs/console/companion#the-offer-after-quick-support).
 Closing the app at the feedback skips that offer too.
 
 ## Read the answers

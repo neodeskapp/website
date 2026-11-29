@@ -96,4 +96,4 @@ stellen. Siehe [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/
 
 Nach der Sitzung kann die App unter Windows anbieten, als Empfänger-App auf
 dem Computer zu bleiben, die dann deinem Server beitritt. Siehe
-[Das Angebot nach der Schnellhilfe](/docs/console/receiver-app#the-offer-after-quick-support).
+[Das Angebot nach der Schnellhilfe](/docs/console/companion#the-offer-after-quick-support).

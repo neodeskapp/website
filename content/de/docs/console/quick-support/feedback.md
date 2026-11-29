@@ -52,7 +52,7 @@ senden.
 
 Nach der Rückmeldung kann die App unter Windows anbieten, auf dem Computer zu
 bleiben. Siehe
-[Das Angebot nach der Schnellhilfe](/docs/console/receiver-app#the-offer-after-quick-support).
+[Das Angebot nach der Schnellhilfe](/docs/console/companion#the-offer-after-quick-support).
 Wer die App bei der Rückmeldung schließt, überspringt auch dieses Angebot.
 
 ## Die Antworten lesen {#read-the-answers}

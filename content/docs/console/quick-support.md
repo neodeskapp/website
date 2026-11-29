@@ -92,4 +92,4 @@ See [Feedback after quick support](/docs/console/quick-support/feedback).
 
 After the session, the app on Windows can offer to stay on the computer as
 the receiver app, which then joins your server. See
-[The offer after quick support](/docs/console/receiver-app#the-offer-after-quick-support).
+[The offer after quick support](/docs/console/companion#the-offer-after-quick-support).

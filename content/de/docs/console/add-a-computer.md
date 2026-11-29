@@ -38,7 +38,7 @@ kommt, jeden als Tab für die Konten, die ihn nutzen dürfen:
 **Einladungen und Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
 **Support-Agenten**, **Empfänger-App** und **Manuelle Einrichtung**.
 **Empfänger-App** installiert die App für die Person am Computer still auf
-vielen Windows-Computern; siehe [Die Empfänger-App](/docs/console/receiver-app).
+vielen Windows-Computern; siehe [Die Empfänger-App](/docs/console/companion).
 
 Jedes Feld der Einladung ist optional:
 

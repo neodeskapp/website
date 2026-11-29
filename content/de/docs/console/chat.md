@@ -102,7 +102,7 @@ Das Chatfenster der NeoDesk-App kommt mit einem Client-Release nach 1.5.0-rc.7.
 Mit 1.5.0-rc.7 oder älter und mit einem RustDesk-Client kann die Person nur in
 einer Fernsitzung lesen und antworten.
 
-Die [Empfänger-App](/docs/console/receiver-app) hält den Chat offen, solange
+Die [Empfänger-App](/docs/console/companion) hält den Chat offen, solange
 sie installiert ist: Die Person liest und antwortet unter **Nachrichten** und
 bekommt für jede neue Nachricht eine Benachrichtigung.
 

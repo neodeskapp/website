@@ -97,7 +97,7 @@ The chat window of the NeoDesk app comes with a client release after 1.5.0-rc.7.
 With 1.5.0-rc.7 or older, and with a RustDesk client, the person can only read
 and answer inside a remote session.
 
-The [receiver app](/docs/console/receiver-app) keeps the chat open while it is
+The [receiver app](/docs/console/companion) keeps the chat open while it is
 installed: the person reads and answers under **Messages** and gets a
 notification for each new message.
 
