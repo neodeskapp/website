@@ -123,6 +123,8 @@
 .crumb a { text-decoration: none; }
 .crumb a:hover { color: var(--text); text-decoration: underline; }
 .crumb-actions { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.crumb-actions .edit-link { gap: 6px; }
+.crumb-actions .edit-link svg { width: 16px; height: 16px; flex: none; }
 
 .article h1 {
   margin: 0 0 20px;
