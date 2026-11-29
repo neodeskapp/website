@@ -1,6 +1,6 @@
 ---
 title: Sitzungsaufzeichnungen
-description: Aufzeichnungen von Fernsitzungen auf dem Server aufbewahren, festlegen, wer aufgezeichnet wird, und Aufzeichnungen finden, abspielen, herunterladen und löschen.
+description: Aufzeichnungen von Fernsitzungen auf dem Server aufbewahren, festlegen, wer aufgezeichnet wird, und Aufzeichnungen finden, abspielen und löschen.
 order: 8.2
 ---
 
@@ -9,7 +9,7 @@ Browser-Viewer aufzeichnet, was die NeoDesk-App auf einem Computer
 aufzeichnet, und Terminalsitzungen als Text. **Aufzeichnungen** in der
 Seitenleiste (unter **Aktivität**) listet sie für Konten mit
 **Aufzeichnungen ansehen**. Die Regeln und der Speicher stehen unter
-[Einstellungen, Aufzeichnungen](/de/docs/console/settings/recordings).
+[Einstellungen, Aufzeichnungen](/docs/console/settings/recordings).
 
 ## Was aufgezeichnet wird
 
@@ -44,7 +44,7 @@ Jedes Gerät hat eine Regel: **Aus**, **Auf Wunsch** oder **Immer**.
 Ein Gerät folgt seiner eigenen Regel, sonst der strengsten Regel seiner
 Gerätegruppen, sonst der seiner Organisation, sonst der des ganzen Servers.
 Zwei Schalter gewinnen über jede Regel: **Sitzungsaufzeichnung erlauben**
-aus in der [Richtlinie](/de/docs/console/policies) der Organisation, und
+aus in der [Richtlinie](/docs/console/policies) der Organisation, und
 **Aufzeichnung der Sitzung erlauben** aus in der NeoDesk-App auf dem
 Computer. Dann wird nichts aufgezeichnet, und die Sitzung öffnet trotzdem.
 Hat der Schalter am Computer eine Sitzung unter „Immer“ von der
@@ -62,7 +62,7 @@ jeden Computer durch.
 
 ## Gastlinks {#guest-links}
 
-Sitzungen über einen [Gastzugriff-Link](/de/docs/console/device-details#guest-access-links)
+Sitzungen über einen [Gastzugriff-Link](/docs/console/device-details#guest-access-links)
 werden auch aufgezeichnet:
 
 - Ein Gerät unter **Immer** zeichnet jede Gastsitzung auf. Kann die
@@ -150,4 +150,4 @@ Die Speichereinstellungen brauchen **Servereinstellungen ändern**.
 
 `neodesk recordings` listet, zeigt, lädt herunter und löscht Aufzeichnungen
 und setzt die Regeln und den Speicher; siehe die
-[Befehlsreferenz](/de/docs/command-line/reference/recordings).
+[Befehlsreferenz](/docs/command-line/reference/recordings).

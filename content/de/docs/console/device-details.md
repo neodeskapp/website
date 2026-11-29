@@ -120,7 +120,7 @@ RDP/VNC-Ziele bieten nur den Web-Viewer.
 - **Gültig für (Minuten)**: von 15 bis 1440, standardmäßig 120.
 - **Bezeichnung (optional)**.
 - **Nur Ansicht**: nur verfügbar, wenn jedes Gerät ein Mesh- oder CDAP-Gerät ist. Ein RustDesk-Gerät lässt sich nicht aufs Zuschauen beschränken, deshalb gibt ein Link, der eines enthält, volle Kontrolle.
-- **Die Sitzungen dieses Links aufzeichnen**: zeichnet die Sitzungen des Links auf Geräten auf, die auf Wunsch aufgezeichnet werden. Geräte, die immer aufgezeichnet werden, werden ohnehin aufgezeichnet, und der Gast erfährt es, bevor die Sitzung startet. Siehe [Sitzungsaufzeichnungen](/de/docs/console/recordings#guest-links).
+- **Die Sitzungen dieses Links aufzeichnen**: zeichnet die Sitzungen des Links auf Geräten auf, die auf Wunsch aufgezeichnet werden. Geräte, die immer aufgezeichnet werden, werden ohnehin aufgezeichnet, und der Gast erfährt es, bevor die Sitzung startet. Siehe [Sitzungsaufzeichnungen](/docs/console/recordings#guest-links).
 
 **Link erstellen** zeigt die Adresse zum Kopieren. Wer sie öffnet, sieht die Geräte des Links, bis wann er gilt und ob man den Bildschirm steuern oder nur zusehen darf. **Verbinden** öffnet ein Gerät im Web-Viewer. Andere Geräte sind über den Link nicht zu sehen.
 

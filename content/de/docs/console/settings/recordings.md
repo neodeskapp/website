@@ -8,7 +8,7 @@ order: 5
 wird** für Konten mit **Aufzeichnungsregeln festlegen**, und **Speicher**
 für Konten mit **Servereinstellungen ändern**. Was die Aufzeichnungen sind
 und wie man sie abspielt, steht unter
-[Sitzungsaufzeichnungen](/de/docs/console/recordings).
+[Sitzungsaufzeichnungen](/docs/console/recordings).
 
 ## Wer aufgezeichnet wird
 
