@@ -1,7 +1,7 @@
 ---
 title: neodesk support
-description: 7 commands. Quick support sessions.
-order: 52
+description: 12 commands. Quick support sessions.
+order: 53
 quoted: true
 icon: support_agent
 ---
@@ -9,6 +9,30 @@ icon: support_agent
 Quick support sessions.
 
 `neodesk support --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk support companion-offer
+
+Show whether quick support offers to keep NeoDesk Companion on the computer afterwards.
+
+```text quoted
+neodesk support companion-offer [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/support/companion-offer`.
+
+## neodesk support companion-offer-set
+
+Turn the offer to keep NeoDesk Companion after quick support on or off.
+
+```text quoted
+neodesk support companion-offer-set --enabled  [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--enabled` | true to offer the Companion after a session, false to offer nothing (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/support/companion-offer`.
 
 ## neodesk support create
 
@@ -55,6 +79,42 @@ neodesk support end <id> [flags]
 | `<id>` | The session ID (see support list) |
 
 Needs device.connect; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/support/sessions/{id}`.
+
+## neodesk support feedback
+
+List what people answered after quick support, newest first, with the average stars.
+
+```text quoted
+neodesk support feedback [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--helper N` | only this helper's sessions (account id) |
+
+Needs device.connect; only reads. Calls `GET /api/support/feedback`.
+
+## neodesk support feedback-form
+
+Show the feedback form the quick support app asks after a session.
+
+```text quoted
+neodesk support feedback-form [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/support/feedback/form`.
+
+## neodesk support feedback-form-set
+
+Replace the feedback form after quick support: on or off and the questions.
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk support feedback-form-set [flags]
+```
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/support/feedback/form`.
 
 ## neodesk support get
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk automation
 description: 13 commands. Alert rules, alerts, queued device commands and alert mail.
-order: 7
+order: 6
 quoted: true
 icon: notifications_active
 ---

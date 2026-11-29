@@ -1,11 +1,11 @@
 ---
 title: neodesk client-branding
-description: 2 Befehle. Name, Logo und Links, die die Desktop-Clients zeigen.
-order: 14
+description: 2 Befehle. Name, Logo und Links, die NeoDesk Desktop und der Companion zeigen.
+order: 13
 quoted: true
 ---
 
-Name, Logo und Links, die die Desktop-Clients zeigen.
+Name, Logo und Links, die NeoDesk Desktop und der Companion zeigen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk client-branding --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

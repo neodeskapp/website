@@ -1,7 +1,7 @@
 ---
 title: neodesk automation
 description: 13 Befehle. Alarmregeln, Alarme, wartende Gerätebefehle und Alarm-Mails.
-order: 7
+order: 6
 quoted: true
 ---
 

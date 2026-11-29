@@ -1,6 +1,6 @@
 ---
 title: neodesk roles
-description: 5 commands. Roles and their permissions.
+description: 6 commands. Roles and their permissions.
 order: 45
 quoted: true
 icon: badge
@@ -19,6 +19,22 @@ neodesk roles list [flags]
 ```
 
 Needs user.view; only reads. Calls `GET /api/panel/roles`.
+
+## neodesk roles override-batch
+
+Change several permissions of a role at once (super admins).
+
+Give the body with --data JSON: {"role":"operator","changes":[{"permission":"device.edit","granted":true}]}. granted null puts the role's built-in permission back. Every change is checked before the first is written. The answer's previous, sent back as changes, undoes the batch.
+
+```text quoted
+neodesk roles override-batch [flags]
+```
+
+Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/panel/role-permissions/batch`.
+
+```bash quoted
+neodesk roles override-batch --data '{"role":"operator","changes":[{"permission":"device.edit","granted":true},{"permission":"device.ban","granted":null}]}'
+```
 
 ## neodesk roles override-delete
 

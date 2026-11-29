@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 30 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
+description: 43 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
 order: 49
 quoted: true
 ---
@@ -254,6 +254,67 @@ neodesk settings files [flags]
 
 Needs server.config; only reads. Calls `GET /api/settings/advanced/files`.
 
+## neodesk settings impersonation
+
+Show whether people get a mail when an admin views NeoDesk as them.
+
+notice_mail is the switch in Settings, Sign-in. It is on unless it was turned off.
+
+```text quoted
+neodesk settings impersonation [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/impersonation`.
+
+## neodesk settings impersonation-set
+
+Turn the mail about Sign in as on or off.
+
+On (the default): a person gets a mail with who viewed NeoDesk as them, when and why. Their recent sign-ins show it either way.
+
+```text quoted
+neodesk settings impersonation-set --notice-mail  [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--notice-mail` | mail the person viewed (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/impersonation`.
+
+## neodesk settings inactive-accounts
+
+Show the rule that disables accounts that don't sign in.
+
+days is 0 while the rule is off.
+
+```text quoted
+neodesk settings inactive-accounts [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/inactive-accounts`.
+
+## neodesk settings inactive-accounts-set
+
+Disable accounts that haven't signed in for a number of days, or turn that off with 0.
+
+The person gets an email a week before the account is disabled. Accounts with the exception (users update --inactive-exempt true), open invites, pro accounts and the last Super admin are left alone.
+
+```text quoted
+neodesk settings inactive-accounts-set --days N [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--days N` | days without a sign-in, 14 to 3650; 0 turns the rule off (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/inactive-accounts`.
+
+```bash quoted
+neodesk settings inactive-accounts-set --days 90
+neodesk settings inactive-accounts-set --days 0
+```
+
 ## neodesk settings ldap
 
 Show the LDAP sign-in settings.
@@ -292,6 +353,90 @@ neodesk settings ldap-test [flags]
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/ldap/test`.
 
+## neodesk settings mail-identity
+
+Show the sender name and the footer details of the console's mails.
+
+```text quoted
+neodesk settings mail-identity [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/email/identity`.
+
+## neodesk settings mail-identity-set
+
+Set the sender name and who runs this server, for the mails' footer.
+
+```text quoted
+neodesk settings mail-identity-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--from-name FROM_NAME` | the sender's display name |
+| `--organisation ORGANISATION` | who runs this server |
+| `--support-email SUPPORT_EMAIL` | where people get help; replies go there |
+| `--support-url SUPPORT_URL` | a page where people get help |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/email/identity`.
+
+```bash quoted
+neodesk settings mail-identity-set --organisation "Acme IT" --support-email it@example.com
+```
+
+## neodesk settings mail-resubscribe
+
+Send a kind of notification mail to an address again.
+
+```text quoted
+neodesk settings mail-resubscribe --kind KIND --address ADDRESS [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--kind KIND` | chat, alert or help (required) |
+| `--address ADDRESS` | the address (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/email/unsubscribed/resubscribe`.
+
+## neodesk settings mail-send-me
+
+Send one of the console's mails to your own address, with made-up facts.
+
+```text quoted
+neodesk settings mail-send-me <kind> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<kind>` | The mail (see settings mails) |
+
+| Flag | What it is |
+|---|---|
+| `--lang LANG` | its language, like de |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/email/previews/{kind}/send`.
+
+## neodesk settings mail-unsubscribed
+
+List the addresses that turned a notification mail off.
+
+```text quoted
+neodesk settings mail-unsubscribed [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/email/unsubscribed`.
+
+## neodesk settings mails
+
+List the mails the console sends, for previews.
+
+```text quoted
+neodesk settings mails [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/email/previews`.
+
 ## neodesk settings oidc
 
 Show the single sign-on (OIDC) settings.
@@ -325,6 +470,33 @@ neodesk settings oidc-test [flags]
 ```
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/oidc/test`.
+
+## neodesk settings security-notices
+
+Show which security notices people get by mail.
+
+```text quoted
+neodesk settings security-notices [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/security-notices`.
+
+## neodesk settings security-notices-set
+
+Turn security notices by mail on or off.
+
+```text quoted
+neodesk settings security-notices-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--new-signin` | a sign-in from a new browser |
+| `--password-changed` | a new password |
+| `--two-factor-changed` | two-factor sign-in and recovery codes |
+| `--email-changed` | a new email address (to the old one) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/security-notices`.
 
 ## neodesk settings server-config
 
@@ -400,3 +572,13 @@ neodesk settings smtp-test [flags]
 | `--to TO` | who gets it |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/email/smtp/test`.
+
+## neodesk settings sources
+
+Show where each server setting's value comes from: saved, the environment or the built-in default.
+
+```text quoted
+neodesk settings sources [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/panel/settings/sources`.

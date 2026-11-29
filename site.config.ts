@@ -51,7 +51,8 @@ const config: SiteConfig = {
 	// dist/redirects.txt lists them for the web server's 301s (README.md, Renamed pages).
 	redirects: {
 		'console/receiver-app': 'console/companion',
-		'console/receiver-app/using-the-app': 'console/companion/using-the-app'
+		'console/receiver-app/using-the-app': 'console/companion/using-the-app',
+		'command-line/reference/agents': 'command-line/reference/companion'
 	},
 	// The docs sections in sidebar order. `intro` is the paragraph on the section's own page.
 	sections: [

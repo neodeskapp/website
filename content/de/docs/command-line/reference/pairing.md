@@ -11,7 +11,7 @@ Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk 
 
 ## neodesk pairing activate
 
-Approve a waiting agent under a name.
+Approve a waiting NeoDesk Companion under a name.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
@@ -19,7 +19,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk pairing activate [flags]
 ```
 
-Needs enrollment.approve; changes something: needs a token with read and write access. Calls `POST /api/agent-pairing/activate`.
+Needs enrollment.approve; changes something: needs a token with read and write access. Calls `POST /api/companion-pairing/activate`.
 
 ## neodesk pairing create
 

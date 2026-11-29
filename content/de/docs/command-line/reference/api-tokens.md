@@ -1,7 +1,7 @@
 ---
 title: neodesk api-tokens
 description: 4 Befehle. API-Tokens für Skripte, diese Kommandozeile und KI-Agenten.
-order: 4
+order: 3
 quoted: true
 ---
 
