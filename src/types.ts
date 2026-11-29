@@ -17,6 +17,8 @@ export interface SiteConfig {
 	/** Where the docs are served on production: their own host */
 	docsUrl: string;
 	repo: string;
+	/** The repository's stars for the header's GitHub button, read by the build; without them the button shows no count */
+	stars?: number;
 	discord: string;
 	license: string;
 	downloadUrl: string;

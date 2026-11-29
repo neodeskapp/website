@@ -172,7 +172,8 @@ function frame(o: FrameOptions) {
 		download: inLocale(o, '/download/'),
 		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
 		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
-		tools
+		tools,
+		path: o.path
 	};
 	return `<!doctype html>
 <html lang="${locale.code}">

@@ -38,7 +38,7 @@ src/download.css     its styles; the build adds them to docs.css
 src/client-release.ts  which client release the download page offers, and what each file is
 src/client-release.json  the client release the last build read from GitHub, the fallback
 src/detect.ts        which file the download page recommends for the visitor's system
-test/                unit tests of the release choice and the detection (npm test)
+test/                unit tests of the header, the release choice and the detection (npm test)
 download-test.ts     checks the download page in a headless browser
 a11y-test.ts         checks accessibility in a headless browser: axe-core, keyboard, screen reader states
 src/zip.ts           writes the zip of the logo files

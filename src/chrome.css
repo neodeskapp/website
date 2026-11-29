@@ -42,12 +42,42 @@
 .top .logo { display: block; flex: none; }
 .top .logo img { display: block; width: 118px; height: 28px; }
 .top-tools { display: flex; flex: 1 1 auto; align-items: center; justify-content: flex-end; gap: 8px; min-width: 0; }
-.top-nav { display: flex; flex: none; align-items: center; gap: 24px; margin-left: 16px; }
-.top-nav a, .top-menu-panel a { font-weight: 500; text-decoration: none; }
-.top-nav a { padding: 8px 0; }
-.top-nav a:hover, .top-menu-panel a:hover { text-decoration: underline; }
-.top-nav .top-lang { padding-left: 24px; border-left: 1px solid var(--rule); color: var(--muted); }
+.top { --top-hover: color-mix(in srgb, var(--text) 9%, transparent); }
+.top-nav { display: flex; flex: none; align-items: center; gap: 2px; margin-left: 16px; }
+.top-nav a, .top-menu-panel a { display: flex; align-items: center; gap: 8px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.top-nav svg, .top-menu-panel svg { flex: none; }
+/* Every entry is a 40 px high target that fills on hover */
+.top-nav a { position: relative; height: 40px; padding: 0 12px; border-radius: 4px; }
+.top-nav a:hover { background: var(--top-hover); }
+/* The entry the page is under: a blue line on the header's lower edge */
+.top-nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  bottom: -12px;
+  left: 12px;
+  height: 2px;
+  background: var(--blue);
+}
+.top-menu-panel a[aria-current] { color: var(--blue); }
+/* Discord is its mark alone in the row, with its name for screen readers */
+.top-nav .top-discord { justify-content: center; width: 40px; margin-left: 8px; padding: 0; color: var(--muted); }
+.top-nav .top-discord:hover { color: var(--text); }
+.top-nav .top-discord span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The GitHub button: the mark and the name, then the repository's stars */
+.top-github-name, .top-stars { display: flex; align-items: center; }
+.top-github-name { gap: 8px; }
+.top-stars { gap: 5px; font-variant-numeric: tabular-nums; }
+.top-stars svg { color: var(--lime); }
+.top-nav .top-github { gap: 0; height: 36px; margin-left: 6px; padding: 0; border: 1px solid var(--control); }
+.top-nav .top-github:hover { border-color: var(--text); }
+.top-nav .top-github-name { padding: 0 11px 0 10px; }
+.top-nav .top-stars { align-self: stretch; padding: 0 11px 0 9px; border-left: 1px solid var(--control); }
+.top-menu-panel .top-stars { margin-left: auto; color: var(--muted); }
+.top-nav .top-lang { margin-left: 17px; color: var(--muted); }
+.top-nav .top-lang::before { content: ""; position: absolute; top: 8px; bottom: 8px; left: -9px; width: 1px; background: var(--rule); }
 .top-nav .top-lang:hover { color: var(--text); }
+.top-menu-panel a:hover { text-decoration: underline; }
 
 /* Narrow screens: the entries go into a menu that opens without scripts */
 .top-menu { display: none; position: static; flex: none; }
@@ -76,7 +106,7 @@
   border-bottom: 1px solid var(--rule);
   background: var(--bg);
 }
-.top-menu-panel a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--rule); }
+.top-menu-panel a { min-height: 48px; border-bottom: 1px solid var(--rule); }
 .top-menu-panel a:last-child { border-bottom: 0; }
 .top-menu-panel .top-lang { color: var(--muted); }
 
