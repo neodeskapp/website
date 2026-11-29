@@ -160,6 +160,7 @@ ${group(t.footProduct, [
 ${group(t.footHelp, [
 	[o.pages.support.href, o.pages.support.title],
 	[o.pages.security.href, o.pages.security.title],
+	[o.pages.abuse.href, o.pages.abuse.title],
 	[config.discord, 'Discord', true]
 ])}
 ${group(t.footProject, [

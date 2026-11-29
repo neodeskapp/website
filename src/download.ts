@@ -1,6 +1,6 @@
 // The download page, /download/ and /de/download/: the desktop client's file for the
-// visitor's computer beside the mark, a one-line warning about phone scams that opens
-// into its details, every file of the release with its checksum, and what the client needs. The release comes from src/client-release.ts at
+// visitor's computer beside the mark, a one-line warning about phone scams with a link to
+// the abuse page, whose details open on a click, every file of the release with its checksum, and what the client needs. The release comes from src/client-release.ts at
 // build time; the recommendation from src/detect.ts, in the visitor's browser.
 //
 // The page is static. Every recommendation the script can make is in the HTML as a hidden
@@ -56,6 +56,8 @@ export interface DownloadStrings {
 	releaseNotes: string;
 	noRelease: string;
 	scamTitle: string;
+	/** HTML, shown under the title; {abuse} is the abuse page */
+	scamReport: string;
 	/** What opens the notice's details */
 	scamMore: string;
 	scam: string[];
@@ -130,6 +132,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		releaseNotes: 'Release notes',
 		noRelease: 'There is no published release of the client yet.',
 		scamTitle: 'Only install NeoDesk if you, or someone you know and trust, asked for it.',
+		scamReport: 'If a caller asked you to install it, hang up. <a href="{abuse}">Report abuse</a> says what to do next.',
 		scamMore: 'How phone scams work, and what to do if it happened',
 		scam: [
 			'Banks, Microsoft, the police, delivery firms and "refund departments" don\'t call and ask you to install a remote desktop app.',
@@ -222,6 +225,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		releaseNotes: 'Release Notes',
 		noRelease: 'Vom Client gibt es noch kein veröffentlichtes Release.',
 		scamTitle: 'Installiere NeoDesk nur, wenn du oder jemand, den du kennst und dem du vertraust, darum gebeten hat.',
+		scamReport: 'Hat dich ein Anrufer gebeten, es zu installieren: Leg auf. <a href="{abuse}">Missbrauch melden</a> sagt, was du dann tust.',
 		scamMore: 'Wie Telefonbetrug abläuft, und was du tust, wenn es passiert ist',
 		scam: [
 			'Banken, Microsoft, die Polizei, Paketdienste und „Rückerstattungsabteilungen“ rufen nicht an, damit du ein Fernwartungsprogramm installierst.',
@@ -294,6 +298,8 @@ export interface DownloadLinks {
 	discussions: string;
 	/** The client's releases on GitHub, for when the build has no release to show */
 	releases: string;
+	/** The abuse page, in the page's language */
+	abuse: string;
 }
 
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
@@ -477,6 +483,7 @@ ${after(esc(d.phoneHere))}
 	const scam = `    <section class="dl-scam" aria-labelledby="scam-title">
       ${WARN_ICON}
       <h2 id="scam-title">${esc(d.scamTitle)}</h2>
+      <p class="dl-scam-report">${fill(d.scamReport, { abuse: esc(links.abuse) })}</p>
       <details class="dl-scam-more">
         <summary>${esc(d.scamMore)}</summary>
         <ul>
