@@ -1,0 +1,4 @@
+# Flathub app verification tokens for neode.sk, one per line.
+# Lines starting with # are ignored. The token for an app comes from the
+# Flathub developer portal: Developer Portal, the app, Verification.
+# sk.neode.neodesk

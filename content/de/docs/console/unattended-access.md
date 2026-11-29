@@ -5,11 +5,11 @@ order: 10
 seoTitle: Unbeaufsichtigter Zugriff mit RustDesk und NeoDesk
 ---
 
-Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
+Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Computer mit [NeoDesk Companion](/docs/console/companion#unattended-access) brauchen kein Passwort, weil der Server bestätigt, wer sich verbindet. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
 
 ## Das permanente Passwort setzen {#set-the-permanent-password}
 
-Die Konsole kann weder das Passwort setzen noch festlegen, wie das Gerät eine Sitzung annimmt. Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt in NeoDesk Desktop den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Desktop-Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
+Die Konsole kann das Passwort nicht setzen. Wie das Gerät eine Sitzung annimmt, legst du ebenfalls auf dem Gerät fest, außer die Richtlinie der Organisation entscheidet es für einen beigetretenen NeoDesk Desktop, siehe [Freigabe von Sitzungen aus der Richtlinie](#session-approval-from-the-policy). Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt in NeoDesk Desktop den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Desktop-Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
 
 ### In NeoDesk Desktop {#in-neodesk-desktop alias=in-the-neodesk-client}
 
@@ -49,6 +49,18 @@ Setze das Passwort in RustDesk auf dem Gerät, oder setze es beim Ausrollen mit 
 
 Entferne das `#` am Anfang der zweiten Zeile und setze für `YourPermanentPassword` das Passwort ein. Jeder Computer, auf dem das Skript läuft, bekommt dann dieses Passwort. Wer das Skript lesen kann, kann auch das Passwort lesen; bewahre es deshalb so auf, dass nur Administratoren es sehen. [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers) erklärt den Rest des Skripts.
 
+## Freigabe von Sitzungen aus der Richtlinie {#session-approval-from-the-policy}
+
+NeoDesk Desktop folgt **Freigabe von Sitzungen** und **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den [Richtlinien](/docs/console/policies) seiner Organisation, wenn es beigetreten ist und die Konsole über HTTPS läuft. Es liest sie alle fünf Minuten. Das normale RustDesk tut das nicht.
+
+| Freigabe von Sitzungen | Was NeoDesk Desktop tut |
+|---|---|
+| **Immer fragen** | Jede Sitzung braucht jemanden am Computer, der auf **Erlauben** klickt. Die App lehnt eine Anmeldung mit Passwort ab, auch mit dem permanenten Passwort, und sagt dem Anrufer, er soll sich ohne Passwort verbinden und warten. |
+| **Unbetreut: ohne Rückfrage verbinden** oder **Betreut** mit **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie des Geräts | Mitarbeiter, die der Server bestätigt, kommen ohne Nachfrage und ohne Passwort hinein, im Zeitplan der Zugriffsrichtlinie und nach den Listen der Mitarbeiter, wie bei [NeoDesk Companion](/docs/console/companion#what-you-set) beschrieben. Alle anderen gehen über die eigenen Einstellungen der App. |
+| **Betreut: die Person am Gerät muss zustimmen** ohne unbeaufsichtigten Zugriff oder nicht festgelegt | Die eigenen Einstellungen der App entscheiden, wie bisher. |
+
+Solange **Immer fragen** oder der bestätigte Weg gilt, steht auf der Seite **Einstellungen**, **Sicherheit** der App oben im Abschnitt **Passwort**: „Die Richtlinie deiner Organisation legt fest, wie Sitzungen auf diesem Computer angenommen werden.“ Die eigenen Einstellungen der Person bleiben, wie sie sind, und gelten wieder, sobald die Richtlinie nicht mehr entscheidet.
+
 ## Das Passwort mit deinem Team teilen {#share-the-password-with-your-team}
 
 Wer sich im RustDesk-Client mit seinem Konto anmeldet, kann das Passwort eines Geräts vom Server bekommen und muss es nicht eintippen. Füge das Gerät als Kontakt zum gemeinsamen Adressbuch einer Organisation hinzu und wähle beim Kontakt **Passwort setzen**. Das Passwort muss mit dem übereinstimmen, das auf dem Gerät gesetzt ist. [Das gemeinsame Adressbuch](/docs/people/organizations#the-shared-address-book) erklärt, wer es bekommt.
@@ -59,7 +71,7 @@ Wer sich im RustDesk-Client mit seinem Konto anmeldet, kann das Passwort eines G
 
 Das Gerätepasswort bringt dich zum Bildschirm des Computers, und der kann ein gesperrter Windows-Desktop sein. Die [gespeicherte Anmeldung](/docs/console/saved-sign-in) hält Namen und Passwort eines Windows-Kontos für ein Gerät bereit, und der Viewer meldet sich damit am Sperrbildschirm an.
 
-Die Konsole hat keinen Zugriffszeitplan und keine Liste erlaubter Operatoren pro Gerät: Ob eine Verbindung das Passwort braucht oder jemanden am Gerät, der sie annimmt, entscheidet der Client auf dem Gerät, NeoDesk oder RustDesk. Eine Zugriffsrichtlinie, die für ein Gerät gespeichert wurde, bleibt gespeichert, aber beim Verbinden prüft sie niemand.
+Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Gerät, NeoDesk oder RustDesk, ob eine Verbindung das Passwort braucht oder jemanden am Gerät, der sie annimmt. Das normale RustDesk prüft die Zugriffsrichtlinie eines Geräts, also Zeitplan und erlaubte Operatoren, nicht. NeoDesk Desktop und [NeoDesk Companion](/docs/console/companion#unattended-access) prüfen sie für Mitarbeiter, die der Server bestätigt.
 
 ## Wake-on-LAN {#wake-on-lan}
 

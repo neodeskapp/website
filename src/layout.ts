@@ -172,7 +172,8 @@ function frame(o: FrameOptions) {
 		download: inLocale(o, '/download/'),
 		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
 		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
-		tools
+		tools,
+		path: o.path
 	};
 	return `<!doctype html>
 <html lang="${locale.code}">
@@ -381,7 +382,7 @@ ${tocItems.map((h) => `      <li${h.level === 3 ? ' class="sub"' : ''}><a href="
 	const actions = [
 		`<span>${esc(t.updated)} <time datetime="${page.updated}">${formatDate(page.updated, locale.dateLocale)}</time></span>`,
 		// editBase points at content/docs; another language's files are in content/<code>/docs
-		config.editBase ? `<a href="${esc(locale.default ? config.editBase : config.editBase.replace(/\/docs$/, `/${locale.code}/docs`))}/${page.slug}.md" rel="noopener">${esc(t.editOnGitHub)}</a>` : ''
+		config.editBase ? `<a href="${esc(locale.default ? config.editBase : config.editBase.replace(/\/docs$/, `/${locale.code}/docs`))}/${page.slug}.md" rel="noopener" class="edit-link">${iconSvg('edit')}${esc(t.editOnGitHub)}</a>` : ''
 	]
 		.filter(Boolean)
 		.join('\n        ');

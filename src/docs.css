@@ -38,7 +38,9 @@
 .search-button:hover { color: var(--text); border-color: var(--muted); }
 .search-button svg { flex: none; }
 .search-button span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.search-button kbd { margin-left: auto; font-family: var(--sans); font-size: 13px; }
+.search-button kbd { margin-left: auto; font-family: var(--sans); font-size: 13px; white-space: nowrap; }
+/* The row of entries leaves the search little room just above the width where it becomes the menu */
+@media (min-width: 1200px) and (max-width: 1339px) { .top .search-button kbd { display: none; } }
 .search-button-wide { margin: 0; width: min(100%, 420px); height: 48px; font-size: 16px; }
 
 /* Three columns */
@@ -123,6 +125,8 @@
 .crumb a { text-decoration: none; }
 .crumb a:hover { color: var(--text); text-decoration: underline; }
 .crumb-actions { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.crumb-actions .edit-link { gap: 6px; }
+.crumb-actions .edit-link svg { width: 16px; height: 16px; flex: none; }
 
 .article h1 {
   margin: 0 0 20px;

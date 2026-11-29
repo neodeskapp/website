@@ -145,7 +145,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
 | `ENROLLMENT_MODE` | `open` | | `open`, `managed` or `locked`, the mode of the first start. The installers and a new Docker volume set `managed`. After that the mode chosen in the console wins, unless `ENROLLMENT_MODE_ENV_OVERRIDE` is on. See [Join requests](/docs/console/enrollment). |
-| `TRUST_PROXY`, `TRUSTED_PROXIES` | off | `-trust-proxy`, `-trusted-proxies` | Trust a reverse proxy's forwarded headers. The console needs only `TRUST_PROXY`. `TRUSTED_PROXIES` is for a proxy in front of the server's API and WebSocket ports; without it those ports ignore forwarded headers, and the server says so at start. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
+| `TRUST_PROXY`, `TRUSTED_PROXIES` | off | `-trust-proxy`, `-trusted-proxies` | Trust a reverse proxy's forwarded headers. The console needs only `TRUST_PROXY`. `TRUSTED_PROXIES` is for a proxy in front of the server's API and WebSocket ports, and for a proxy in front of a console that NeoDesk Companion uses as its API address; without it the server's API ignores forwarded headers, and the server says so at start. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 | `HTTPS_ENABLED`, `HTTPS_PORT`, `SSL_CERT_PATH`, `SSL_KEY_PATH` | off, `5443` | | HTTPS served by the console itself. See [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy). |
 | `TLS_CERT`, `TLS_KEY`, `TLS_SIGNAL`, `TLS_RELAY`, `TLS_API` | off | `-tls-cert`, `-tls-key`, `-tls-signal`, `-tls-relay`, `-tls-api` | TLS on the server's own ports. Signal and relay then take plain and TLS connections on the same port, and their WebSocket ports TLS only; `TLS_API` makes the API port HTTPS only. |
 | `JWT_SECRET` | made and stored in the database | `-jwt-secret` | Signs API tokens. |
@@ -153,7 +153,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `REMOTE_TARGET_VAULT_KEY` | | | Encrypts stored RDP and VNC credentials. Without it, that store is off. The installers write one into the env file; Docker makes one at the first start and keeps it in the data volume as `.remote_target_vault_key`. |
 | `WS_ALLOWED_ORIGINS`, `API_WS_ALLOWED_ORIGINS` | | | Comma-separated origins of browser pages allowed to open WebSockets on the server's ports: `WS_ALLOWED_ORIGINS` for the ID server and the relay, `API_WS_ALLOWED_ORIGINS` for the API's event stream. Empty lets the ID server and relay take pages from localhost only, and the event stream pages from its own host only. RustDesk clients send no origin and are not affected. |
 | `API_ALLOW_FROM` | | | Comma-separated IP addresses and CIDR ranges, such as `192.0.2.10,198.51.100.0/24`, that get the whole API on 21114 on Linux and Windows, besides this machine. Other hosts get only the client API there. For scripts, SDK clients and monitoring on other hosts. See [The API port on Linux and Windows](/docs/operations/ports#the-api-port-on-linux-and-windows). |
-| `METRICS_IP_ALLOWLIST`, `METRICS_PUBLIC` | | | Who may read `/metrics` and `/api/health/detail` on the API port without an API key. See [Monitoring](/docs/operations/monitoring#prometheus-metrics). |
+| `METRICS_IP_ALLOWLIST`, `METRICS_PUBLIC`, `METRICS_TOKEN` | | | Who may read `/metrics`, `/api/health/detail` and `/api/server/stats` without an API key. See [Metrics](#metrics). |
 | `BLOCKLIST_FILE` | `blocklist.txt` next to the key file | `-blocklist` | File of IP addresses, ranges and device IDs to refuse. See [Hardening](/docs/operations/security#block-addresses-and-devices). |
 | `AUDIT_LOG_FILE` | | `-audit-log` | Write the server's audit events to this file, as JSON lines. See [Monitoring](/docs/operations/monitoring#audit-entries). |
 
@@ -173,6 +173,29 @@ These limits count the client's address. Behind a reverse proxy, set `TRUST_PROX
 | `API_IP_RATE_LIMIT` | `30` | Failed sign-ins from one address, for any account, within the window before the address is refused. |
 | `SIGNAL_RATE_LIMIT_PER_IP` | `20` | New device registrations per address per minute (flag `-signal-rate-limit-per-ip`). Raise it when many devices share one public address; `0` turns it off. |
 | `RELAY_MAX_CONNS_PER_IP` | `20` | Relay connections per address (flag `-relay-max-conns-ip`). `0` means no limit. |
+
+## Metrics
+
+The Prometheus metrics of the server, the console and relay nodes. Every group is on by default. See [Monitoring](/docs/operations/monitoring#prometheus-metrics) for what each group holds, who may read the metrics and how to set up Prometheus.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `METRICS_ENABLED` | on | Every `/metrics` endpoint. Off: none answers. |
+| `METRICS_RUNTIME` | on | The Go runtime and process metrics, `go_*` and `process_*`. |
+| `METRICS_HTTP` | on | Request counts and times of the server's API and the console, `neodesk_http_*`. |
+| `METRICS_RENDEZVOUS` | on | The ID server's punch-hole and relay requests, `neodesk_rendezvous_*`. |
+| `METRICS_RELAY` | on | Relayed bytes and session lengths, on the server and on relay nodes. |
+| `METRICS_DB` | on | Statement times and the connection pool of the server's database, `neodesk_db_*`. |
+| `METRICS_AUTH` | on | Sign-ins and refused second-factor codes, `neodesk_auth_*`. |
+| `METRICS_EVENTS` | on | Published and dropped events of the server's event bus, `neodesk_events_*`. |
+| `METRICS_JOBS` | on | Runs of the background jobs, `neodesk_job_*`. |
+| `METRICS_CONSOLE` | on | The console's own `/metrics`, on its port. |
+| `METRICS_HTTP_BUCKETS` | `0.005,0.01,0.025,0.05,0.1,0.25,0.5,1,2.5,5,10` | Bounds of the HTTP duration histogram in seconds, comma-separated and ascending. |
+| `METRICS_LISTEN` | | A port of its own for the server's `/metrics`, as a port, `:port` or `host:port`, such as `21130`. The API port then stops serving `/metrics`. |
+| `METRICS_PUBLIC` | off | Everyone may read the metrics. Only behind a firewall. |
+| `METRICS_IP_ALLOWLIST` | | IP addresses and CIDR ranges, comma-separated, that may read the metrics without a key. |
+| `METRICS_TOKEN` | | A token every metrics endpoint accepts as `Authorization: Bearer <token>`. |
+| `NODE_METRICS_PORT` | | Relay nodes only: the port of the node's `/metrics`. Empty or `0`: off. |
 
 ## Mail
 

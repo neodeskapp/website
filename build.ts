@@ -204,6 +204,28 @@ async function currentVersion(): Promise<string> {
 }
 
 /**
+ * The repository's stars for the header's GitHub button, read from GitHub (ND_STARS
+ * overrides it). The count is as old as the build. When GitHub can't be reached, the
+ * button shows no count.
+ */
+async function repoStars(): Promise<number | undefined> {
+	const given = process.env.ND_STARS?.trim();
+	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
+	try {
+		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
+		if (!res.ok) throw new Error(`${res.status}`);
+		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
+		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
+		return stars;
+	} catch (e) {
+		console.warn(`Could not read the stars of ${config.repo} (${(e as Error).message}); the GitHub button shows no count. Set ND_STARS to choose one.`);
+		return undefined;
+	}
+}
+
+/**
  * The releases of NeoDesk Desktop and NeoDesk Companion for the download page, each with a
  * newer release candidate as a preview (src/client-release.ts), read from GitHub with each
  * release's SHA256SUMS.
@@ -482,14 +504,31 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	};
 
 	// ![alt](shot:name) is a console screenshot in the reader's theme;
+	// ![alt](https://img.rath.li/...) is another picture, hosted there;
 	// ![alt](shot:name "side by side") shows the light and the dark one next to each other
 	const defaultImage = md.renderer.rules.image!;
 	md.renderer.rules.image = (tokens, i, opts, env, self) => {
 		const token = tokens[i];
 		const src = token.attrGet('src') ?? '';
 		const alt = self.renderInlineAsText(token.children ?? [], opts, env);
+		// A picture of something other than the console (a Grafana dashboard)
+		// is hosted on img.rath.li and shown in both themes as it is:
+		// ![alt](https://img.rath.li/x.png "1520x1867"), its size as the
+		// title and a WebP copy next to it (x.webp)
+		if (src.startsWith('https://img.rath.li/')) {
+			if (!alt.trim()) problems.push(`${page.rel}: image "${src}" has no alt text`);
+			const size = /^(\d+)x(\d+)$/.exec(token.attrGet('title') ?? '');
+			if (!size) problems.push(`${page.rel}: image "${src}" needs its size as the title, as "1520x1867"`);
+			if (!/\.png$/.test(src)) problems.push(`${page.rel}: image "${src}" is no PNG`);
+			const [w, h] = size ? [size[1], size[2]] : ['', ''];
+			const webp = src.replace(/\.png$/, '.webp');
+			return (
+				`<a class="shot" href="${esc(src)}"><picture><source type="image/webp" srcset="${esc(webp)}">` +
+				`<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture><span class="vh">${esc(t.fullSize)}</span></a>`
+			);
+		}
 		if (!src.startsWith('shot:')) {
-			problems.push(`${page.rel}: image "${src}" is not a shot: screenshot`);
+			problems.push(`${page.rel}: image "${src}" is not a shot: screenshot or an image on img.rath.li`);
 			return defaultImage(tokens, i, opts, env, self);
 		}
 		const name = src.slice(5);
@@ -718,6 +757,7 @@ async function build() {
 	const searchSizes: string[] = [];
 	const version = await currentVersion();
 	const client = await clientOffer();
+	config.stars = await repoStars();
 
 	// Every language with docs files: the default from content/docs, the others from content/<code>/docs
 	const sites: Site[] = [];
@@ -1125,7 +1165,8 @@ async function build() {
 			brand: `${locale.prefix}/brand/`,
 			download: `${locale.prefix}/download/`,
 			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` }))
+			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
+			path: '/'
 		};
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())

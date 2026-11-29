@@ -41,6 +41,10 @@ phone or by mail.
 Nobody sees your screen before you click **Allow**. No code? Click
 **Write a message** and ask your support team.
 
+Your company can also let its support team connect without asking you. The
+app then says so under **Get help**; see
+[When support connects without asking](#when-support-connects-without-asking).
+
 ## Messages
 
 **Messages** is a chat with your support team. Type your message and press
@@ -95,3 +99,24 @@ once, and the bar goes away.
 
 The same bar, with its chat, shows in a
 [quick support session](/docs/console/quick-support/chat).
+
+## When support connects without asking
+
+Your company can let its support team connect to this computer without you
+clicking **Allow**. If it does, the app says so under **Get help**, with the
+days and times when it applies:
+
+![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
+
+When someone connects this way:
+
+- A notification says who it is, for example "Sam Keller from Fernhill IT
+  connected to this computer."
+- The bar at the top of the screen shows their name, as in any session. You
+  can end the session with **Stop**.
+
+![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
+
+There is no switch for this in the app: your company decides it. If you
+have questions about it, ask your support team. Without the line under
+**Get help**, nobody gets in without you clicking **Allow**.

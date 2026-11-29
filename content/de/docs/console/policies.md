@@ -66,7 +66,7 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Mindestlänge für Passwörter** | 6 bis 128 Zeichen |
 | Sicherheit | **Sonderzeichen in Passwörtern verlangen** | An oder aus |
 | Sicherheit | **Passwörter laufen ab nach (Tage)** | 0 bis 365, 0 heißt nie |
-| Sicherheit | **Erlaubte Bedienerrollen** | Eine Liste von Rollen |
+| Sicherheit | **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** | Eine Liste von Benutzernamen von Konten, einer pro Zeile |
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
@@ -93,12 +93,17 @@ das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis.
   zeigt die Zeile die Verbindungsstrategie des Servers unter
   **Einstellungen**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
   **Wert des Servers** statt **Nicht festgelegt**.
-- [NeoDesk Companion](/docs/console/companion) wendet zwei Einstellungen
-  an: **Freigabe von Sitzungen** und **Personen können die App entfernen**.
-  Er fragt alle fünf Minuten nach seiner Richtlinie.
-- NeoDesk Desktop wendet die übrigen Gruppen noch nicht an.
-  Funktionen, der Rest von Sicherheit und Verbindung sowie Updates werden
-  gespeichert und warten auf ein Client-Release, das sie liest.
+- [NeoDesk Companion](/docs/console/companion#unattended-access) wendet
+  drei Einstellungen an: **Freigabe von Sitzungen**, **Mitarbeiter, die sich
+  ohne Nachfrage verbinden dürfen** und **Personen können die App
+  entfernen**. Er fragt alle fünf Minuten nach seiner Richtlinie.
+- NeoDesk Desktop wendet **Freigabe von Sitzungen** und
+  **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, nur wenn es
+  beigetreten ist und die Konsole über HTTPS läuft; siehe
+  [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
+- Die übrigen Einstellungen wendet noch keine App an. Funktionen, der Rest
+  von Sicherheit und Verbindung sowie Updates werden gespeichert und warten
+  auf ein Client-Release, das sie liest.
 
 Um den Ton in Sitzungen heute abzuschalten, nimm eine
 [Zugriffsregel](/docs/console/devices#access-rules) mit ausgeschaltetem Ton

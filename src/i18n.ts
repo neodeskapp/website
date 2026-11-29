@@ -112,6 +112,9 @@ export interface Strings {
 	tableBlock: string;
 	/** "{name} home", the logo's label */
 	homeLabel: string;
+	/** After the star count on the header's GitHub button, for screen readers: "9 stars", "1 star" */
+	stars: string;
+	star: string;
 	/** "{count} results", under the search field */
 	resultsCount: string;
 	/** "Nothing found for "{query}". ...", under the search field */
@@ -195,6 +198,8 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		outputBlock: 'Output',
 		tableBlock: 'Table',
 		homeLabel: '{name} home',
+		stars: 'stars',
+		star: 'star',
 		resultsCount: '{count} results',
 		nothingFound: 'Nothing found for "{query}". Try fewer or other words.',
 		searchFailed: 'The search index could not be loaded.',
@@ -269,6 +274,8 @@ export const STRINGS: Record<string, Partial<Strings>> = {
 		outputBlock: 'Ausgabe',
 		tableBlock: 'Tabelle',
 		homeLabel: '{name} Startseite',
+		stars: 'Sterne',
+		star: 'Stern',
 		resultsCount: '{count} Ergebnisse',
 		nothingFound: 'Nichts gefunden für „{query}“. Versuch es mit weniger oder anderen Wörtern.',
 		searchFailed: 'Der Suchindex ließ sich nicht laden.',

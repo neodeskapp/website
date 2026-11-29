@@ -38,7 +38,7 @@ src/download.css     its styles; the build adds them to docs.css
 src/client-release.ts  which client release the download page offers, and what each file is
 src/client-release.json  the client release the last build read from GitHub, the fallback
 src/detect.ts        which file the download page recommends for the visitor's system
-test/                unit tests of the release choice and the detection (npm test)
+test/                unit tests of the header, the release choice and the detection (npm test)
 download-test.ts     checks the download page in a headless browser
 a11y-test.ts         checks accessibility in a headless browser: axe-core, keyboard, screen reader states
 src/zip.ts           writes the zip of the logo files
@@ -362,6 +362,9 @@ The build checks the pages as it reads them and the files it wrote to
   the only sentences that may name them, each on its own page, in English and
   German: the notices on the license page and the copyright policy on the
   contributing page. When one of those sentences changes, change it there too.
+  `OLD_NAME_PAGES` lists the pages about the old project (the BetterDesk
+  comparison), which may name it anywhere; elsewhere only the links to them
+  may, such as the sidebar, the pager, lists of pages and the llms files.
 - The console port: 21114 is the server's API port on Linux and Windows. A
   sentence that names 21114 with the console, the browser or signing in, but
   not the API, fails.

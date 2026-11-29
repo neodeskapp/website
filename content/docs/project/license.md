@@ -6,9 +6,9 @@ related: /docs/project/privacy
 icon: gavel
 ---
 
-NeoDesk is free software under the GNU Affero General Public License, version 3 (AGPL-3.0). The [LICENSE file](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) in the repository holds the full text and the notes this page sums up; where the two differ, the file counts. Neither is legal advice.
+NeoDesk is free software under the GNU Affero General Public License, version 3 (AGPL-3.0). The [LICENSE file](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) in the repository holds the full text, and [NOTICE.md](https://github.com/neodeskapp/neodesk/blob/main/NOTICE.md) holds the notes this page sums up; where they differ from this page, the files count. None of them is legal advice.
 
-NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGPL-3.0. UNITRONIX holds the copyright the LICENSE file names. NeoDesk is maintained by Linus Rath at [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk).
+NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGPL-3.0. UNITRONIX holds the copyright NOTICE.md names. NeoDesk is maintained by Linus Rath at [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk).
 
 ## AGPL-3.0
 
@@ -18,7 +18,7 @@ NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGP
 
 ### Which versions
 
-The AGPL-3.0 applies to all commits on the development branch since June 2026. The LICENSE file names v3.4.0 as the first stable release under the AGPL-3.0, and releases v3.3.x and earlier remain under the Apache License 2.0, as published in their release artifacts. These are releases of the original project, from before NeoDesk.
+The AGPL-3.0 applies to all commits on the development branch since June 2026. NOTICE.md names v3.4.0 as the first stable release under the AGPL-3.0, and releases v3.3.x and earlier remain under the Apache License 2.0, as published in their release artifacts. These are releases of the original project, from before NeoDesk.
 
 NeoDesk's own releases in neodeskapp/neodesk, from the release candidates of 3.6.0 to the stable 3.6.0 and later, are all under the AGPL-3.0; see [Updating](/docs/operations/updating#releases-so-far).
 
@@ -38,7 +38,7 @@ The RustDesk client is separate software under its own license.
 
 ## Clean-room notice
 
-The LICENSE file states that the NeoDesk server (`neodesk-server`) is an independent, clean-room implementation of the RustDesk rendezvous and relay protocol, and contains no code derived from the RustDesk project. It also states that the protocol definitions (the `.proto` files) describe message formats for interoperability and are not derived from any copyrighted source code.
+NOTICE.md states that the NeoDesk server (`neodesk-server`) is an independent, clean-room implementation of the RustDesk rendezvous and relay protocol, and contains no code derived from the RustDesk project. It also states that the protocol definitions (the `.proto` files) describe message formats for interoperability and are not derived from any copyrighted source code.
 
 ## Third-party notices
 

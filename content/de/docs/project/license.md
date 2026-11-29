@@ -4,9 +4,9 @@ description: Die NeoDesk-Lizenz AGPL-3.0, Preis und Support, der Markenhinweis u
 order: 1
 ---
 
-NeoDesk ist freie Software unter der GNU Affero General Public License, Version 3 (AGPL-3.0). Die [LICENSE-Datei](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) im Repository enthält den vollständigen Text und die Hinweise, die diese Seite zusammenfasst. Wo die beiden voneinander abweichen, gilt die Datei. Keine von beiden ist eine Rechtsberatung.
+NeoDesk ist freie Software unter der GNU Affero General Public License, Version 3 (AGPL-3.0). Die [LICENSE-Datei](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) im Repository enthält den vollständigen Text, [NOTICE.md](https://github.com/neodeskapp/neodesk/blob/main/NOTICE.md) die Hinweise, die diese Seite zusammenfasst. Wo sie von dieser Seite abweichen, gelten die Dateien. Keine davon ist eine Rechtsberatung.
 
-NeoDesk ist eine veränderte Version von BetterDesk von UNITRONIX, veröffentlicht unter der AGPL-3.0. UNITRONIX hält das Urheberrecht, das die LICENSE-Datei nennt. NeoDesk wird von Linus Rath unter [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk) gepflegt.
+NeoDesk ist eine veränderte Version von BetterDesk von UNITRONIX, veröffentlicht unter der AGPL-3.0. UNITRONIX hält das Urheberrecht, das NOTICE.md nennt. NeoDesk wird von Linus Rath unter [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk) gepflegt.
 
 ## AGPL-3.0 {#agpl-30}
 
@@ -16,7 +16,7 @@ NeoDesk ist eine veränderte Version von BetterDesk von UNITRONIX, veröffentlic
 
 ### Welche Versionen {#which-versions}
 
-Die AGPL-3.0 gilt für alle Commits auf dem Entwicklungs-Branch seit Juni 2026. Die LICENSE-Datei nennt v3.4.0 als erstes stabiles Release unter der AGPL-3.0, und die Releases v3.3.x und älter bleiben unter der Apache License 2.0, so wie sie in ihren Release-Artefakten veröffentlicht sind. Das sind Releases des ursprünglichen Projekts, aus der Zeit vor NeoDesk.
+Die AGPL-3.0 gilt für alle Commits auf dem Entwicklungs-Branch seit Juni 2026. NOTICE.md nennt v3.4.0 als erstes stabiles Release unter der AGPL-3.0, und die Releases v3.3.x und älter bleiben unter der Apache License 2.0, so wie sie in ihren Release-Artefakten veröffentlicht sind. Das sind Releases des ursprünglichen Projekts, aus der Zeit vor NeoDesk.
 
 Die Releases von NeoDesk selbst in neodeskapp/neodesk, von den Release Candidates von 3.6.0 bis zum stabilen 3.6.0 und später, stehen alle unter der AGPL-3.0; siehe [Aktualisieren](/docs/operations/updating#releases-so-far).
 
@@ -36,7 +36,7 @@ Der RustDesk-Client ist eigenständige Software unter einer eigenen Lizenz.
 
 ## Clean-Room-Hinweis {#clean-room-notice}
 
-Die LICENSE-Datei hält fest, dass der NeoDesk-Server (`neodesk-server`) eine unabhängige Clean-Room-Implementierung des Rendezvous- und Relay-Protokolls von RustDesk ist und keinen Code enthält, der vom RustDesk-Projekt abgeleitet ist. Sie hält außerdem fest, dass die Protokolldefinitionen (die `.proto`-Dateien) Nachrichtenformate für die Interoperabilität beschreiben und von keinem urheberrechtlich geschützten Quellcode abgeleitet sind.
+NOTICE.md hält fest, dass der NeoDesk-Server (`neodesk-server`) eine unabhängige Clean-Room-Implementierung des Rendezvous- und Relay-Protokolls von RustDesk ist und keinen Code enthält, der vom RustDesk-Projekt abgeleitet ist. Sie hält außerdem fest, dass die Protokolldefinitionen (die `.proto`-Dateien) Nachrichtenformate für die Interoperabilität beschreiben und von keinem urheberrechtlich geschützten Quellcode abgeleitet sind.
 
 ## Hinweise zu Drittanbietern {#third-party-notices}
 

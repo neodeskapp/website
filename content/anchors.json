@@ -47,6 +47,15 @@
 		"neodesk-activity-list",
 		"neodesk-activity-top"
 	],
+	"command-line/reference/agents": [
+		"neodesk-agents-installers",
+		"neodesk-agents-release-signing",
+		"neodesk-agents-releases",
+		"neodesk-agents-releases-sync",
+		"neodesk-agents-template-create",
+		"neodesk-agents-template-delete",
+		"neodesk-agents-templates"
+	],
 	"command-line/reference/api-tokens": [
 		"neodesk-api-tokens-current",
 		"neodesk-api-tokens-list",
@@ -808,6 +817,34 @@
 		"move-from-anydesk-to-neodesk",
 		"sources"
 	],
+	"compare/apache-guacamole": [
+		"who-each-one-suits",
+		"how-neodesk-uses-guacd",
+		"the-facts-side-by-side",
+		"what-guacamole-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"use-both-or-move-over",
+		"sources"
+	],
+	"compare/betterdesk": [
+		"who-each-one-suits",
+		"the-facts-side-by-side",
+		"what-betterdesk-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"move-from-betterdesk-to-neodesk",
+		"sources"
+	],
+	"compare/chrome-remote-desktop": [
+		"who-each-one-suits",
+		"the-facts-side-by-side",
+		"what-chrome-remote-desktop-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"move-from-chrome-remote-desktop-to-neodesk",
+		"sources"
+	],
 	"compare/meshcentral": [
 		"who-each-one-suits",
 		"the-facts-side-by-side",
@@ -833,6 +870,15 @@
 		"what-neodesk-does-differently",
 		"license-and-cost",
 		"move-from-server-pro-to-neodesk",
+		"sources"
+	],
+	"compare/splashtop": [
+		"who-each-one-suits",
+		"the-facts-side-by-side",
+		"what-splashtop-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"move-from-splashtop-to-neodesk",
 		"sources"
 	],
 	"compare/teamviewer": [
@@ -929,14 +975,20 @@
 		"unattended-access",
 		"removing-the-app",
 		"the-offer-after-quick-support",
-		"where-you-answer"
+		"where-you-answer",
+		"how-it-works",
+		"what-you-set",
+		"what-the-person-at-the-computer-sees",
+		"nobody-signed-in",
+		"in-the-audit-log"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",
 		"get-help",
 		"messages",
 		"my-tickets",
-		"the-bar-at-the-top-of-the-screen"
+		"the-bar-at-the-top-of-the-screen",
+		"when-support-connects-without-asking"
 	],
 	"console/device-details": [
 		"tabs",
@@ -1148,7 +1200,8 @@
 		"in-the-neodesk-client",
 		"in-stock-rustdesk",
 		"sign-in-at-the-lock-screen",
-		"in-neodesk-desktop"
+		"in-neodesk-desktop",
+		"session-approval-from-the-policy"
 	],
 	"development/api": [
 		"where-it-listens",
@@ -1566,14 +1619,40 @@
 		"security",
 		"sign-in-and-rate-limits",
 		"mail",
-		"billing-and-time"
+		"billing-and-time",
+		"metrics"
 	],
 	"operations/monitoring": [
 		"health-checks",
 		"prometheus-metrics",
 		"log-format",
 		"audit-entries",
-		"how-long-records-are-kept"
+		"how-long-records-are-kept",
+		"where-the-metrics-answer",
+		"who-may-read-the-metrics",
+		"scrapers-on-other-hosts",
+		"settings",
+		"the-metrics",
+		"always-there",
+		"runtime",
+		"http-requests",
+		"rendezvous",
+		"relay",
+		"database",
+		"sign-ins",
+		"events",
+		"background-jobs",
+		"what-the-metrics-dont-measure",
+		"set-up-prometheus",
+		"docker",
+		"linux",
+		"windows",
+		"relay-nodes",
+		"the-scrape-config",
+		"helm",
+		"kubernetes-manifests",
+		"grafana-dashboards",
+		"alert-rules"
 	],
 	"operations/ports": [
 		"the-ports",

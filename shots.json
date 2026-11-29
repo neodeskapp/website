@@ -876,7 +876,7 @@
 				{
 					"fill": [
 						"role=textbox[name=/^Display name/]",
-						"Elmbrook front desk PC"
+						"Pineapple front desk PC"
 					]
 				},
 				{
@@ -936,7 +936,7 @@
 				{
 					"fill": [
 						"role=textbox[name=/^Account name/]",
-						"ELMBROOK\\reception"
+						"PINEAPPLE\\reception"
 					]
 				},
 				{
