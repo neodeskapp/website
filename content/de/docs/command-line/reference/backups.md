@@ -1,7 +1,7 @@
 ---
 title: neodesk backups
 description: 10 Befehle. Vollständige Sicherungen, der Sicherungsplan und Wiederherstellungen.
-order: 8
+order: 7
 quoted: true
 ---
 

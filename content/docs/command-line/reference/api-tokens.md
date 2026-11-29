@@ -1,7 +1,7 @@
 ---
 title: neodesk api-tokens
 description: 4 commands. API tokens for scripts, this command line and AI agents.
-order: 4
+order: 3
 quoted: true
 icon: token
 ---

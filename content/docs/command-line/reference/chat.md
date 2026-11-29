@@ -1,7 +1,7 @@
 ---
 title: neodesk chat
-description: 23 commands. Chat search and files.
-order: 13
+description: 27 commands. Chat search and files.
+order: 12
 quoted: true
 icon: chat
 ---
@@ -278,13 +278,65 @@ Needs chat.support or chat.team; only reads. Calls `GET /api/chat/summary`.
 
 ## neodesk chat team
 
-List your direct and group conversations and the colleagues you can write to.
+List your direct, group and team conversations and the colleagues you can write to.
 
 ```text quoted
 neodesk chat team [flags]
 ```
 
 Needs chat.team; only reads. Calls `GET /api/chat/team`.
+
+## neodesk chat team-add
+
+Make a team (-f title=..., -F people='[2,3]', -F groups='["&lt;user group guid>"]').
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk chat team-add [flags]
+```
+
+Needs chat.team and chat.teams_manage; changes something: needs a token with read and write access. Calls `POST /api/chat/team/teams`.
+
+## neodesk chat team-delete
+
+Delete a team with its messages.
+
+```text quoted
+neodesk chat team-delete <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The team's conversation id, team:&lt;id> |
+
+Needs chat.team and chat.teams_manage; changes something: needs a token with read and write access. Calls `DELETE /api/chat/team/teams/{id}`.
+
+## neodesk chat team-set
+
+Rename a team or change its people and user groups.
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk chat team-set <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The team's conversation id, team:&lt;id> |
+
+Needs chat.team and chat.teams_manage; changes something: needs a token with read and write access. Calls `PATCH /api/chat/team/teams/{id}`.
+
+## neodesk chat teams
+
+List every team with its people and user groups, and the user groups a team can include.
+
+```text quoted
+neodesk chat teams [flags]
+```
+
+Needs chat.team and chat.teams_manage; only reads. Calls `GET /api/chat/team/teams`.
 
 ## neodesk chat trail
 

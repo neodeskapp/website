@@ -1,7 +1,7 @@
 ---
 title: neodesk branding
 description: 17 Befehle. Das Aussehen der Konsole: Logo, Farben, Profile und Schriften.
-order: 10
+order: 9
 quoted: true
 ---
 

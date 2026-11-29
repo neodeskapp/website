@@ -1,6 +1,6 @@
 ---
 title: neodesk devices
-description: 31 Befehle. Geräte: Liste, Details, Notizen, Tags, Sperren, Verbindungseinstellungen.
+description: 33 Befehle. Geräte: Liste, Details, Notizen, Tags, Sperren, Verbindungseinstellungen.
 order: 22
 quoted: true
 ---
@@ -35,7 +35,7 @@ neodesk devices access-policy-delete <id> [flags]
 |---|---|
 | `<id>` | The device ID (see devices list) |
 
-Needs device.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/devices/{id}/access-policy`.
+Needs org.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/devices/{id}/access-policy`.
 
 ## neodesk devices access-policy-set
 
@@ -51,7 +51,7 @@ neodesk devices access-policy-set <id> [flags]
 |---|---|
 | `<id>` | The device ID (see devices list) |
 
-Needs device.edit; changes something: needs a token with read and write access. Calls `PUT /api/devices/{id}/access-policy`.
+Needs org.edit; changes something: needs a token with read and write access. Calls `PUT /api/devices/{id}/access-policy`.
 
 ## neodesk devices activity
 
@@ -308,6 +308,20 @@ neodesk devices processes <id> [flags]
 
 Needs a signed-in account; only reads. Calls `GET /api/devices/{id}/processes`.
 
+## neodesk devices reach
+
+Say why a session to a device can or cannot start: online, offline, unknown, revoked, blocked, banned, deleted or a changed key.
+
+```text quoted
+neodesk devices reach <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+Needs device.view; only reads. Calls `GET /api/devices/{id}/reach`.
+
 ## neodesk devices rename
 
 Set a device's display name.
@@ -514,6 +528,20 @@ neodesk devices unban <id> [flags]
 | `<id>` | The device ID (see devices list) |
 
 Needs device.ban; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/unban`.
+
+## neodesk devices unblock
+
+Take a revoked or blocked device ID off the server's blocklist, so the computer can register and join again.
+
+```text quoted
+neodesk devices unblock <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+Needs device.delete; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/unblock`.
 
 ## neodesk devices update
 
