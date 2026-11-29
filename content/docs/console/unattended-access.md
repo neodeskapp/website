@@ -11,7 +11,7 @@ Unattended access means connecting to a device when nobody is there to accept th
 
 ## Set the permanent password
 
-The console can't set the password. How the device accepts a session is set on the device too, except where the organization's policy decides it for an enrolled NeoDesk Desktop, see [Session approval from the policy](#session-approval-from-the-policy). An invite from [Add a computer](/docs/console/add-a-computer) sets the server, key and device token of NeoDesk Desktop, not its password. Strategies, the settings the server pushes to clients, carry only session permissions such as file transfer and the clipboard. Set the password on the device, in one of the ways below.
+The console sets the permanent password of a current NeoDesk Desktop or NeoDesk Companion, typed or generated, for one computer or many: see [Device passwords](/docs/console/device-passwords). It can't set it in stock RustDesk or an older NeoDesk Desktop; set it on those devices in one of the ways below. How the device accepts a session is set on the device, except where the organization's policy decides it for an enrolled NeoDesk Desktop, see [Session approval from the policy](#session-approval-from-the-policy). An invite from [Add a computer](/docs/console/add-a-computer) sets the server, key and device token of NeoDesk Desktop, not its password. Strategies, the settings the server pushes to clients, carry only session permissions such as file transfer and the clipboard.
 
 ### In NeoDesk Desktop {alias=in-the-neodesk-client}
 

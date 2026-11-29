@@ -67,6 +67,9 @@ device.ban".
 | Change device connection mode | `device.connection_mode` |
 | Use saved sign-in | `device.signin_use` |
 | Manage saved sign-in | `device.signin_manage` |
+| Set device passwords | `device.password_set` |
+| Use device passwords | `device.password_use` |
+| Show device passwords | `device.password_view` |
 | View RDP and VNC targets | `remote_target.view` |
 | Connect to RDP and VNC targets | `remote_target.connect` |
 | Add and edit RDP and VNC targets | `remote_target.edit` |

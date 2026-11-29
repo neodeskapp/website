@@ -68,6 +68,9 @@ device.ban“.
 | Verbindungsmodus des Geräts ändern | `device.connection_mode` |
 | Gespeicherte Anmeldung verwenden | `device.signin_use` |
 | Gespeicherte Anmeldung verwalten | `device.signin_manage` |
+| Gerätepasswörter festlegen | `device.password_set` |
+| Gerätepasswörter verwenden | `device.password_use` |
+| Gerätepasswörter anzeigen | `device.password_view` |
 | RDP- und VNC-Ziele ansehen | `remote_target.view` |
 | Mit RDP- und VNC-Zielen verbinden | `remote_target.connect` |
 | RDP- und VNC-Ziele hinzufügen und bearbeiten | `remote_target.edit` |
