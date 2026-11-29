@@ -42,7 +42,7 @@ Connecting needs permission to connect to devices, and for RDP/VNC targets permi
 
 ### A large enough screen
 
-The Viewer runs on desktop computers and tablets, and on a phone held sideways when the screen is at least 640 pixels wide. A phone held upright shows "The web viewer needs a larger screen", and adds "Or turn the phone sideways: in landscape the session opens here in the browser." when turning it would be enough. On a phone, **Remote sessions** also offers to open devices in the RustDesk app, and **Connect** in the console offers the choice. On a tablet and a phone held sideways, the Viewer adds buttons to switch between **Touch** and **Touchpad** input and to bring up the **Keyboard**.
+The Viewer runs on desktop computers and tablets, and on a phone held sideways when the screen is at least 640 pixels wide. A phone held upright shows "NeoDesk Viewer needs a larger screen", and adds "Or turn the phone sideways: in landscape the session opens here in the browser." when turning it would be enough. On a phone, **Remote sessions** also offers to open devices in the RustDesk app, and **Connect** in the console offers the choice. On a tablet and a phone held sideways, the Viewer adds buttons to switch between **Touch** and **Touchpad** input and to bring up the **Keyboard**.
 
 ### Only the console's address
 

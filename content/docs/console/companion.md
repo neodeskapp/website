@@ -86,7 +86,7 @@ administrator rights.
 ## Install it silently
 
 The MSI takes your server's values as properties. **MSI properties** on the
-tab shows each one with a copy button, and **Silent install** shows the whole
+tab shows each one with a copy button, and **Install command** shows the whole
 command.
 
 | Property | What goes in | Needed |
@@ -108,7 +108,7 @@ msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<ap
 Put in the values from the tab: `SERVER` for `<id-server>`, `KEY` for
 `<server-key>`, `API` for `<api-address>`, your token for `<rollout-token>`
 and the folder's id for `<folder-id>`. Or copy the whole command from
-**Silent install**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
+**Install command**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
 only when it holds a space or a quote, and double a quote inside it.
 
 `TOKEN` is a hidden property: the MSI keeps it out of its log. A value that a

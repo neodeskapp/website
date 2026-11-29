@@ -88,8 +88,8 @@ es keine Administratorrechte hat.
 ## Still installieren {#install-it-silently}
 
 Das MSI nimmt die Werte deines Servers als Eigenschaften. **MSI-Eigenschaften**
-auf dem Tab zeigt jede mit einer Kopieren-Schaltfläche, **Stille
-Installation** den ganzen Befehl.
+auf dem Tab zeigt jede mit einer Kopieren-Schaltfläche, **Installationsbefehl**
+den ganzen Befehl.
 
 | Eigenschaft | Was hinein gehört | Nötig |
 |---|---|---|
@@ -110,7 +110,7 @@ msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<ap
 Setz die Werte vom Tab ein: `SERVER` für `<id-server>`, `KEY` für
 `<server-key>`, `API` für `<api-address>`, deinen Token für
 `<rollout-token>` und die ID des Ordners für `<folder-id>`. Oder kopiere den
-ganzen Befehl aus **Stille Installation**. Lass `GROUP` weg, wenn der Token
+ganzen Befehl aus **Installationsbefehl**. Lass `GROUP` weg, wenn der Token
 einen Ordner hat. Setze einen Wert nur dann
 in doppelte Anführungszeichen, wenn er ein Leerzeichen oder ein
 Anführungszeichen enthält, und verdopple ein Anführungszeichen darin.

@@ -281,7 +281,7 @@ A link can start a client app on the computer it is clicked on:
 
 The console opens a device in NeoDesk Desktop with a `neodesk://` link:
 **Open in NeoDesk** in the device list, the **NeoDesk app** action on the
-device's page, and **NeoDesk** under **Open in the desktop app** in
+device's page, and **NeoDesk** under **Open in NeoDesk Desktop** in
 [Quick support](/docs/console/quick-support). **Open in RustDesk** and the
 other RustDesk choices next to them use `rustdesk://` for stock RustDesk.
 Phones have no NeoDesk app, so there the console offers the RustDesk app.
@@ -340,7 +340,7 @@ under the password form.
    way you always do: password, two-factor code or
    [single sign-on](/docs/people/oidc). The console then comes back to the
    request.
-3. The page **Sign in to the NeoDesk app** shows the computer that asks: its
+3. The page **Sign in to NeoDesk Desktop** shows the computer that asks: its
    name, system, NeoDesk ID, IP address and when it asked. Check that it is
    the computer in front of you, then click **Allow**.
 4. The page says "The app is signed in" and Desktop is signed in as you.

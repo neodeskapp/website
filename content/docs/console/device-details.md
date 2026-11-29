@@ -56,10 +56,10 @@ NeoDesk Desktop sends the computer's CPU, memory, disk and network use with its 
 When there are no values, both sections say why:
 
 - "No data yet. The device's client sends its first values within two minutes of starting." The device has NeoDesk Desktop, which hasn't sent values yet.
-- "This device's client doesn't send usage data. Stock RustDesk clients don't; the NeoDesk client does."
+- "This device's client doesn't send usage data. Stock RustDesk clients don't; NeoDesk does."
 - "The client on this device doesn't send usage data: it is turned off there, or the system doesn't allow it."
 
-NeoDesk Desktop 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update the NeoDesk client to see it." NeoDesk Desktop releases after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
+NeoDesk Desktop 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update NeoDesk on the device to see it." NeoDesk Desktop releases after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
 
 ### Live data
 
@@ -97,7 +97,7 @@ Editing needs permission to edit devices. By default Super admin, Global admin a
 | Option | What it does | What it needs |
 |---|---|---|
 | **Web remote** (the **Connect** button) | Opens the device in the browser, without installing anything | An account that may connect to devices, and a desktop or tablet browser. See [Remote desktop in the browser](/docs/console/remote-in-browser) |
-| **Desktop client** (**Open in NeoDesk** or **Open in RustDesk** in the row menu) | Opens a `neodesk://` link with the device's ID, which starts NeoDesk Desktop on this computer, or a `rustdesk://` link for stock RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop or RustDesk installed on this computer and set up for this server, see [Connect a RustDesk client](/docs/getting-started/connect-a-client) |
+| NeoDesk Desktop or RustDesk (**Open in NeoDesk** or **Open in RustDesk** in the row menu) | Opens a `neodesk://` link with the device's ID, which starts NeoDesk Desktop on this computer, or a `rustdesk://` link for stock RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop or RustDesk installed on this computer and set up for this server, see [Connect a RustDesk client](/docs/getting-started/connect-a-client) |
 | **CDAP snapshot viewer** | Opens a viewer in a new tab that shows pictures of the screen instead of a live stream | A device that is reachable through its agent's channel (CDAP), not only through RustDesk |
 | **Guest access link** | Creates a link to the Viewer that works without a console account, for a limited time | Permission to create guest links |
 
@@ -109,7 +109,7 @@ Connecting needs permission to connect to devices. By default Super admin, Globa
 
 The Viewer needs a phone held sideways, at 640 pixels wide or more. On a phone, **Connect** asks how to connect:
 
-- **Web viewer** opens the session anyway; it shows once you turn the phone sideways.
+- **NeoDesk Viewer** opens the session anyway; it shows once you turn the phone sideways.
 - **RustDesk app** opens the RustDesk app on the phone with the device's ID. Nothing happens if the app isn't installed.
 
 RDP/VNC targets only offer the Viewer.

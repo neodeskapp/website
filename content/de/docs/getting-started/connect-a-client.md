@@ -295,7 +295,7 @@ starten:
 
 Die Konsole öffnet ein Gerät in NeoDesk Desktop mit einem `neodesk://`-Link:
 **In NeoDesk öffnen** in der Geräteliste, die Aktion **NeoDesk-App** auf der
-Seite des Geräts und **NeoDesk** unter **In der Desktop-App öffnen** in der
+Seite des Geräts und **NeoDesk** unter **In NeoDesk Desktop öffnen** in der
 [Schnellhilfe](/docs/console/quick-support). **In RustDesk öffnen** und die
 anderen RustDesk-Auswahlen daneben nutzen `rustdesk://` für das normale
 RustDesk. Für Handys gibt es keine NeoDesk-App, dort bietet die Konsole die
@@ -358,7 +358,7 @@ Passwortformular.
    zuerst an, wie sonst auch: mit Passwort, Zwei-Faktor-Code oder
    [Single Sign-on](/docs/people/oidc). Die Konsole kehrt danach zur Anfrage
    zurück.
-3. Die Seite **Bei der NeoDesk-App anmelden** zeigt den Computer, der fragt:
+3. Die Seite **Bei NeoDesk Desktop anmelden** zeigt den Computer, der fragt:
    Name, System, NeoDesk-ID, IP-Adresse und wann er gefragt hat. Prüfe, dass es
    der Computer vor dir ist, und klicke auf **Erlauben**.
 4. Die Seite sagt „Die App ist angemeldet“, und der Client ist mit deinem Konto

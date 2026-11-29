@@ -55,10 +55,10 @@ NeoDesk Desktop sendet die Auslastung von CPU, Arbeitsspeicher, Festplatte und N
 Fehlen die Werte, sagen beide Abschnitte, warum:
 
 - „Noch keine Daten. Der Client des Geräts sendet seine ersten Werte innerhalb von zwei Minuten nach dem Start.“ Das Gerät hat NeoDesk Desktop, das noch keine Werte gesendet hat.
-- „Der Client dieses Geräts sendet keine Auslastungsdaten. Der normale RustDesk-Client tut das nicht, der NeoDesk-Client schon.“
+- „Der Client dieses Geräts sendet keine Auslastungsdaten. Der normale RustDesk-Client tut das nicht, NeoDesk schon.“
 - „Der Client auf diesem Gerät sendet keine Auslastungsdaten: Sie sind dort ausgeschaltet, oder das System erlaubt es nicht.“
 
-NeoDesk Desktop 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unter Windows 100 % und unter Linux 0 %, und keinen Netzwerkverkehr. Der Server behält ihren CPU-Wert als unbekannt. Das Panel zeigt dann Arbeitsspeicher und Festplatte, keine Zeile **Netzwerk** und kein Netzwerkdiagramm und sagt „Diese Client-Version misst die CPU-Last nicht. Aktualisiere den NeoDesk-Client, um sie zu sehen.“ Releases von NeoDesk Desktop nach 1.5.0-rc.7 messen CPU und Netzwerk über die Zeit seit ihrem letzten Heartbeat, und das Panel zeigt alle vier Werte.
+NeoDesk Desktop 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unter Windows 100 % und unter Linux 0 %, und keinen Netzwerkverkehr. Der Server behält ihren CPU-Wert als unbekannt. Das Panel zeigt dann Arbeitsspeicher und Festplatte, keine Zeile **Netzwerk** und kein Netzwerkdiagramm und sagt „Diese Client-Version misst die CPU-Last nicht. Aktualisiere NeoDesk auf dem Gerät, um sie zu sehen.“ Releases von NeoDesk Desktop nach 1.5.0-rc.7 messen CPU und Netzwerk über die Zeit seit ihrem letzten Heartbeat, und das Panel zeigt alle vier Werte.
 
 ### Live-Daten {#live-data}
 
@@ -96,7 +96,7 @@ Zum Bearbeiten brauchst du die Berechtigung, Geräte zu bearbeiten. Standardmä�
 | Option | Was sie tut | Was sie braucht |
 |---|---|---|
 | **Web-Remote** (die Schaltfläche **Verbinden**) | Öffnet das Gerät im Browser, ohne etwas zu installieren | Ein Konto, das sich mit Geräten verbinden darf, und einen Browser auf einem Desktop-Rechner oder Tablet. Siehe [Remote Desktop im Browser](/docs/console/remote-in-browser) |
-| **Desktop-Client** (**In NeoDesk öffnen** oder **In RustDesk öffnen** im Zeilenmenü) | Öffnet einen `neodesk://`-Link mit der ID des Geräts, der NeoDesk Desktop auf diesem Computer startet, oder einen `rustdesk://`-Link für das normale RustDesk; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop oder RustDesk, auf diesem Computer installiert und für diesen Server eingerichtet, siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client) |
+| NeoDesk Desktop oder RustDesk (**In NeoDesk öffnen** oder **In RustDesk öffnen** im Zeilenmenü) | Öffnet einen `neodesk://`-Link mit der ID des Geräts, der NeoDesk Desktop auf diesem Computer startet, oder einen `rustdesk://`-Link für das normale RustDesk; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop oder RustDesk, auf diesem Computer installiert und für diesen Server eingerichtet, siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client) |
 | **CDAP Snapshot Viewer** | Öffnet in einem neuen Tab einen Viewer, der Bilder des Bildschirms statt eines Live-Streams zeigt | Ein Gerät, das über den Kanal seines Agenten (CDAP) erreichbar ist, nicht nur über RustDesk |
 | **Gastzugriff-Link** | Erstellt einen Link zum Viewer, der für begrenzte Zeit ohne Konto in der Konsole funktioniert | Die Berechtigung, Gastlinks zu erstellen |
 
@@ -108,7 +108,7 @@ Zum Verbinden brauchst du die Berechtigung, dich mit Geräten zu verbinden. Stan
 
 Der Viewer braucht ein Handy im Querformat, ab 640 Pixel Breite. Auf dem Handy fragt **Verbinden**, wie du dich verbinden willst:
 
-- **Viewer** öffnet die Sitzung trotzdem; sie erscheint, sobald du das Handy quer drehst.
+- **NeoDesk Viewer** öffnet die Sitzung trotzdem; sie erscheint, sobald du das Handy quer drehst.
 - **RustDesk-App** öffnet die RustDesk-App auf dem Handy mit der ID des Geräts. Ist die App nicht installiert, passiert nichts.
 
 RDP/VNC-Ziele bieten nur den Viewer.

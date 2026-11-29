@@ -41,7 +41,7 @@ Zum Verbinden braucht ein Konto die Berechtigung, sich mit Geräten zu verbinden
 
 ### Ein ausreichend großer Bildschirm {#a-large-enough-screen}
 
-Der Viewer läuft auf Desktop-Computern und Tablets, und auf einem Handy im Querformat, wenn der Bildschirm mindestens 640 Pixel breit ist. Ein Handy im Hochformat zeigt „Die Web-Ansicht braucht einen größeren Bildschirm“ und dazu „Oder dreh das Telefon quer: Im Querformat öffnet sich die Sitzung hier im Browser.“, wenn das Drehen reicht. Auf einem Handy bietet **Fernsitzungen** außerdem an, Geräte in der RustDesk-App zu öffnen, und **Verbinden** in der Konsole lässt dich wählen. Auf einem Tablet und einem Handy im Querformat bekommt der Viewer zusätzliche Schaltflächen, um zwischen **Touch** und **Touchpad** zu wechseln und die **Tastatur** einzublenden.
+Der Viewer läuft auf Desktop-Computern und Tablets, und auf einem Handy im Querformat, wenn der Bildschirm mindestens 640 Pixel breit ist. Ein Handy im Hochformat zeigt „NeoDesk Viewer braucht einen größeren Bildschirm“ und dazu „Oder dreh das Telefon quer: Im Querformat öffnet sich die Sitzung hier im Browser.“, wenn das Drehen reicht. Auf einem Handy bietet **Fernsitzungen** außerdem an, Geräte in der RustDesk-App zu öffnen, und **Verbinden** in der Konsole lässt dich wählen. Auf einem Tablet und einem Handy im Querformat bekommt der Viewer zusätzliche Schaltflächen, um zwischen **Touch** und **Touchpad** zu wechseln und die **Tastatur** einzublenden.
 
 ### Nur die Adresse der Konsole {#only-the-consoles-address}
 
