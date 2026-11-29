@@ -85,6 +85,10 @@ den Schritten: die Datei öffnen, prüfen, dass dort dein Name steht, und auf
 **Erlauben** klicken. Die Datei ist NeoDesk Companion aus seinen signierten
 Releases. Ohne Installation gestartet, führt er nur diese Sitzung aus.
 
+Ist NeoDesk auf dem Computer schon installiert, bietet die Seite zuerst
+**In NeoDesk Companion öffnen** an, mit **Erneut herunterladen** daneben;
+siehe [Die Marker-Schrift](/docs/getting-started/connect-a-client/marker-font).
+
 ![NeoDesk Companion fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, mit den beiden Auswahlen für Text und Dateien, Allow und Decline](shot:quick-support-consent-app "side by side")
 
 Die App nennt dich und deine Firma, zählt auf, was du tun kannst, und bietet

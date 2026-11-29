@@ -1562,6 +1562,12 @@
 		"other-systems",
 		"when-the-new-devices-join"
 	],
+	"getting-started/connect-a-client/marker-font": [
+		"what-the-page-does-with-it",
+		"how-the-page-finds-it",
+		"browsers-that-hide-the-font",
+		"where-the-font-goes"
+	],
 	"getting-started/docker": [
 		"requirements",
 		"install-with-the-script",
