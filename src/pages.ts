@@ -1,13 +1,14 @@
-// The site's small pages on the www host: /support/, /releases/, /security/, /imprint/
-// and /privacy/, each in every language. Their facts come from the security policy in
-// neodeskapp/.github, the docs (Hardening, Security model, Privacy) and the release data
-// the build reads; what those don't say is not on the pages.
+// The site's small pages on the www host: /support/, /releases/, /security/, /abuse/,
+// /imprint/ and /privacy/, each in every language. Their facts come from the security
+// policy in neodeskapp/.github, the docs (Hardening, Security model, Privacy) and the
+// release data the build reads; what those don't say is not on the pages. The desktop
+// client's "Report abuse" entry opens https://neode.sk/abuse, so that address has to stay.
 import type { ClientOffer, ClientRelease } from './client-release.ts';
 import { iconSvg } from './icons.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-export const SITE_PAGES = ['support', 'releases', 'security', 'imprint', 'privacy'] as const;
+export const SITE_PAGES = ['support', 'releases', 'security', 'abuse', 'imprint', 'privacy'] as const;
 export type SitePageSlug = (typeof SITE_PAGES)[number];
 
 export interface SitePage {
@@ -41,6 +42,10 @@ export interface SitePageContext {
 /** Who runs the site: the imprint and the privacy page name them */
 const COMPANY = { name: 'Rath & Blume GbR', street: 'Weingärten 22', city: '31134 Hildesheim', email: 'support@neode.sk' };
 const SECURITY_MAIL = 'security@neode.sk';
+const ABUSE_MAIL = 'abuse@neode.sk';
+/** Where to report a scam to the police, as the download page's scam notice names them */
+const POLICE_DE = 'https://portal.onlinewache.polizei.de/de/';
+const ECONSUMER = 'https://econsumer.gov/';
 
 const dateOf = (iso: string, dateLocale: string) => new Date(iso).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const mail = (address: string) => `<a href="mailto:${address}">${address}</a>`;
@@ -50,6 +55,9 @@ const head = (title: string, lead: string) => `    <h1 class="display">${esc(tit
 const h2 = (id: string, text: string) => `    <h2 id="${id}">${esc(text)}</h2>`;
 const p = (html: string) => `    <p>${html}</p>`;
 const list = (items: string[]) => `    <ul>\n${items.map((x) => `      <li>${x}</li>`).join('\n')}\n    </ul>`;
+/** The abuse page's first block, for someone a scammer just called: a label, a paragraph and numbered steps */
+const urgent = (label: string, text: string, steps: string[]) =>
+	`    <div class="note note-warning page-urgent">\n      <p class="note-label">${esc(label)}</p>\n      <p>${text}</p>\n      <ol>\n${steps.map((x) => `        <li>${x}</li>`).join('\n')}\n      </ol>\n    </div>`;
 /** Links with a line under each and a glyph of src/icons in front, as the docs list their pages */
 type Row = [icon: string, link: string, text: string];
 const rows = (items: Row[]) =>
@@ -165,6 +173,63 @@ function en(c: SitePageContext): SitePage[] {
 			].join('\n')
 		},
 		{
+			slug: 'abuse',
+			title: 'Report abuse',
+			pageTitle: 'Report abuse of NeoDesk: scams and misuse',
+			description: 'What to do if someone used NeoDesk to get into your computer, how to report scams and misuse to us, and what we can and can\'t do about it.',
+			previewTitle: 'Report abuse',
+			main: [
+				head('Report abuse', 'What to do if someone used NeoDesk to get into your computer, how to report misuse to us, and what we can do about it.'),
+				h2('if-someone-called', 'If someone called and asked for access'),
+				urgent('This is a scam', 'Banks, Microsoft, the police and refund departments don\'t call to ask you to install a remote desktop app or to let them into your computer. Nor does anyone who calls out of the blue to say your computer has a virus.', [
+					'Hang up.',
+					'Close NeoDesk, or disconnect the computer from the internet: unplug the cable or turn off Wi-Fi.',
+					'If you entered banking details while they were connected, or they could see them, call your bank now on the number on your card.',
+					'Change your passwords from another device, email and online banking first.',
+					'Uninstall NeoDesk. If you want to report the scam, note the server address first, as <a href="#report">How to report it</a> describes.',
+					`Report it to the police: in Germany at the ${out(POLICE_DE, 'police online station')}. Elsewhere, at your local police or ${out(ECONSUMER, 'econsumer.gov')}.`
+				]),
+				h2('what-counts', 'What counts as abuse'),
+				p('Any use of NeoDesk that harms people or gets into a computer without permission, for example:'),
+				list([
+					'tech-support and refund scams, and callers who pretend to be a bank, a company or the police',
+					'connecting to someone\'s computer without their informed consent, or tricking them into giving it',
+					'watching or tracking a person in secret, such as a partner or a family member',
+					'using someone else\'s NeoDesk server without their permission',
+					'taking money or files, or installing malware, through a remote session'
+				]),
+				h2('report', 'How to report it'),
+				p(`Write to ${mail(ABUSE_MAIL)} and send what you have of this:`),
+				list([
+					'<b>Server address:</b> the server NeoDesk was set to. In NeoDesk, open Settings, then Server, and copy the Server address. In the RustDesk app it is under Settings, Network, ID/Relay server.',
+					'<b>ID:</b> your own ID from NeoDesk\'s home screen, and the other side\'s ID if you saw it.',
+					'<b>Time:</b> the date and time it happened, with your time zone.',
+					'<b>What happened:</b> in your own words.',
+					'<b>Screenshots:</b> if you have any.'
+				]),
+				p('Don\'t send passwords, PINs or banking details.'),
+				h2('what-we-can-do', 'What we can and can\'t do'),
+				p('NeoDesk is open-source software that people run on their own servers. The app has no server of its own: every session goes through the server it was set to, and whoever runs that server controls it.'),
+				p('We don\'t run those servers. We can\'t see their sessions, block a device or an ID, or shut a server down.'),
+				p('What we can do:'),
+				list([
+					'Act on the services we run ourselves, listed below. If the server address is demo.neode.sk, it is our demo and we can act on it directly.',
+					'Find out from the server address who hosts the server, and tell you where to send your report: usually the hosting provider\'s abuse contact, and the police or a fraud reporting office in your country.',
+					'Use what reports tell us to improve the protections built into NeoDesk.'
+				]),
+				h2('our-services', 'Rules for our own services'),
+				p(`These rules apply to the services we run ourselves, such as the demo at demo.neode.sk. They are run by Rath & Blume GbR, see the ${to(c.page('imprint'), 'Imprint')}.`),
+				list([
+					'The demo is for trying NeoDesk, nothing else.',
+					'Don\'t use our services to reach anyone\'s computer without their consent.',
+					'No scams, fraud or other illegal use.',
+					'Don\'t use them for production work or sensitive data.',
+					'Don\'t try to break into them, overload them or get around their limits.',
+					'We may reset or remove accounts and data at any time, and block access for misuse.'
+				])
+			].join('\n')
+		},
+		{
 			slug: 'imprint',
 			title: 'Imprint',
 			pageTitle: 'Imprint - NeoDesk',
@@ -177,6 +242,7 @@ function en(c: SitePageContext): SitePage[] {
 				h2('contact', 'Contact'),
 				p(`Email: ${mail(COMPANY.email)}`),
 				p(`Security problems go to ${mail(SECURITY_MAIL)}, as ${to(c.page('security'), 'Security')} describes.`),
+				p(`Scams and other misuse of NeoDesk go to ${mail(ABUSE_MAIL)}, as ${to(c.page('abuse'), 'Report abuse')} describes.`),
 				h2('more', 'See also'),
 				p(`${to(c.page('privacy'), 'Privacy of this website')} says what neode.sk records about a visit.`)
 			].join('\n')
@@ -325,6 +391,63 @@ function de(c: SitePageContext): SitePage[] {
 			].join('\n')
 		},
 		{
+			slug: 'abuse',
+			title: 'Missbrauch melden',
+			pageTitle: 'Missbrauch von NeoDesk melden: Betrug und Fremdzugriff',
+			description: 'Was du tust, wenn jemand über NeoDesk auf deinen Computer zugegriffen hat, wie du Betrug und Missbrauch meldest und was wir tun können.',
+			previewTitle: 'Missbrauch melden',
+			main: [
+				head('Missbrauch melden', 'Was du tust, wenn jemand über NeoDesk auf deinen Computer zugegriffen hat, wie du uns Missbrauch meldest und was wir dagegen tun können.'),
+				h2('if-someone-called', 'Wenn dich jemand angerufen und um Zugriff gebeten hat'),
+				urgent('Das ist Betrug', 'Banken, Microsoft, die Polizei und „Rückerstattungsabteilungen“ rufen nicht an, damit du ein Fernwartungsprogramm installierst oder sie auf deinen Computer lässt. Das tut auch niemand, der unaufgefordert anruft, weil dein Computer angeblich einen Virus hat.', [
+					'Leg auf.',
+					'Schließ NeoDesk oder trenn den Computer vom Internet: Kabel ziehen oder WLAN ausschalten.',
+					'Hast du Bankdaten eingegeben, während sie verbunden waren, oder konnten sie sie sehen: Ruf sofort deine Bank an, unter der Nummer auf deiner Karte.',
+					'Ändere deine Passwörter auf einem anderen Gerät, zuerst E-Mail und Online-Banking.',
+					'Deinstalliere NeoDesk. Willst du den Betrug melden, notier dir vorher die Serveradresse, wie es unter <a href="#report">So meldest du es</a> steht.',
+					`Zeig es bei der Polizei an, in Deutschland über die ${out(POLICE_DE, 'Onlinewache')}. Anderswo bei der Polizei vor Ort oder auf ${out(ECONSUMER, 'econsumer.gov')}.`
+				]),
+				h2('what-counts', 'Was als Missbrauch gilt'),
+				p('Jede Nutzung von NeoDesk, die Menschen schadet oder ohne Erlaubnis auf einen Computer zugreift, zum Beispiel:'),
+				list([
+					'Betrug mit falschem technischem Support oder angeblichen Rückerstattungen, und Anrufer, die sich als Bank, Firma oder Polizei ausgeben',
+					'auf den Computer eines Menschen zugreifen, ohne dass er informiert zugestimmt hat, oder ihn zur Zustimmung verleiten',
+					'einen Menschen heimlich überwachen oder verfolgen, etwa den Partner oder ein Familienmitglied',
+					'den NeoDesk-Server eines anderen ohne dessen Erlaubnis nutzen',
+					'über eine Fernsitzung Geld oder Dateien stehlen oder Schadsoftware installieren'
+				]),
+				h2('report', 'So meldest du es'),
+				p(`Schreib an ${mail(ABUSE_MAIL)} und schick mit, was du davon hast:`),
+				list([
+					'<b>Serveradresse:</b> der Server, auf den NeoDesk eingestellt war. Öffne in NeoDesk Einstellungen, dann Server, und kopier die Serveradresse. In der RustDesk-App steht sie unter Einstellungen, Netzwerk, ID/Relay-Server.',
+					'<b>ID:</b> deine eigene ID vom Startbildschirm von NeoDesk, und die ID der Gegenseite, wenn du sie gesehen hast.',
+					'<b>Zeitpunkt:</b> Datum und Uhrzeit, mit deiner Zeitzone.',
+					'<b>Was passiert ist:</b> in deinen eigenen Worten.',
+					'<b>Screenshots:</b> wenn du welche hast.'
+				]),
+				p('Schick keine Passwörter, PINs oder Bankdaten.'),
+				h2('what-we-can-do', 'Was wir tun können und was nicht'),
+				p('NeoDesk ist Open-Source-Software, die Menschen auf ihren eigenen Servern betreiben. Die App hat keinen eigenen Server: Jede Sitzung läuft über den Server, auf den sie eingestellt ist, und wer diesen Server betreibt, hat ihn in der Hand.'),
+				p('Wir betreiben diese Server nicht. Wir können ihre Sitzungen nicht sehen, kein Gerät und keine ID sperren und keinen Server abschalten.'),
+				p('Was wir tun können:'),
+				list([
+					'Gegen Missbrauch der Dienste vorgehen, die wir selbst betreiben, siehe unten. Ist die Serveradresse demo.neode.sk, ist es unsere Demo, und wir können direkt eingreifen.',
+					'Anhand der Serveradresse herausfinden, wer den Server hostet, und dir sagen, wohin du deine Meldung schickst: meist an die Abuse-Adresse des Hosters und an die Polizei oder eine Meldestelle für Betrug in deinem Land.',
+					'Aus den Meldungen lernen und die Schutzfunktionen in NeoDesk verbessern.'
+				]),
+				h2('our-services', 'Regeln für unsere eigenen Dienste'),
+				p(`Diese Regeln gelten für die Dienste, die wir selbst betreiben, etwa die Demo unter demo.neode.sk. Sie werden von der Rath & Blume GbR betrieben, siehe ${to(c.page('imprint'), 'Impressum')}.`),
+				list([
+					'Die Demo ist zum Ausprobieren von NeoDesk da, für nichts anderes.',
+					'Greif über unsere Dienste nicht ohne Zustimmung auf den Computer anderer zu.',
+					'Kein Betrug und keine andere rechtswidrige Nutzung.',
+					'Nutze sie nicht für den produktiven Einsatz oder für sensible Daten.',
+					'Versuch nicht, in sie einzudringen, sie zu überlasten oder ihre Grenzen zu umgehen.',
+					'Wir können Konten und Daten jederzeit zurücksetzen oder löschen und den Zugang bei Missbrauch sperren.'
+				])
+			].join('\n')
+		},
+		{
 			slug: 'imprint',
 			title: 'Impressum',
 			pageTitle: 'Impressum - NeoDesk',
@@ -337,6 +460,7 @@ function de(c: SitePageContext): SitePage[] {
 				h2('contact', 'Kontakt'),
 				p(`E-Mail: ${mail(COMPANY.email)}`),
 				p(`Sicherheitsprobleme gehen an ${mail(SECURITY_MAIL)}, wie es unter ${to(c.page('security'), 'Sicherheit')} steht.`),
+				p(`Betrug und anderer Missbrauch von NeoDesk gehen an ${mail(ABUSE_MAIL)}, wie es unter ${to(c.page('abuse'), 'Missbrauch melden')} steht.`),
 				h2('more', 'Siehe auch'),
 				p(`${to(c.page('privacy'), 'Datenschutz dieser Website')} nennt, was neode.sk über einen Besuch aufzeichnet.`)
 			].join('\n')
@@ -381,7 +505,7 @@ const BY_LOCALE: Record<string, (c: SitePageContext) => SitePage[]> = { en, de }
 /** Whether these pages exist in a language */
 export const hasSitePages = (code: string) => code in BY_LOCALE;
 
-/** The five pages in one language */
+/** The pages in one language */
 export const sitePages = (code: string, c: SitePageContext): SitePage[] => (BY_LOCALE[code] ?? en)(c);
 
 /** The pages' names in a language, for the header and the footer, without building them */
