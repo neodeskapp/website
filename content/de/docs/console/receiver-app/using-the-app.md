@@ -41,6 +41,10 @@ Mail hilft.
 Niemand sieht deinen Bildschirm, bevor du auf **Erlauben** klickst. Kein
 Code? Klick auf **Nachricht schreiben** und frag deinen Support.
 
+Deine Firma kann ihrem Support auch erlauben, sich ohne Nachfrage zu
+verbinden. Dann sagt die App das unter **Hilfe holen**; siehe
+[Wenn sich der Support ohne Nachfrage verbindet](#when-support-connects-without-asking).
+
 ## Nachrichten {#messages}
 
 **Nachrichten** ist ein Chat mit deinem Support. Schreib deine Nachricht und
@@ -99,3 +103,24 @@ einmal getrennt, und die Leiste verschwindet.
 
 Dieselbe Leiste mit ihrem Chat erscheint auch in einer
 [Schnellhilfe-Sitzung](/docs/console/quick-support/chat).
+
+## Wenn sich der Support ohne Nachfrage verbindet {#when-support-connects-without-asking}
+
+Deine Firma kann ihrem Support erlauben, sich mit diesem Computer zu
+verbinden, ohne dass du auf **Erlauben** klickst. Wenn sie das tut, sagt die
+App das unter **Hilfe holen**, mit den Tagen und Zeiten, an denen es gilt:
+
+![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+
+Wenn sich jemand auf diese Art verbindet:
+
+- Eine Benachrichtigung sagt, wer es ist, zum Beispiel „Sam Keller von
+  Fernhill IT hat sich mit diesem Computer verbunden.“
+- Die Leiste oben auf dem Bildschirm zeigt den Namen, wie bei jeder
+  Sitzung. Mit **Beenden** beendest du die Sitzung.
+
+![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+
+In der App gibt es dafür keinen Schalter: Das entscheidet deine Firma. Wenn
+du Fragen dazu hast, frag deinen Support. Steht unter **Hilfe holen** keine
+solche Zeile, kommt niemand hinein, ohne dass du auf **Erlauben** klickst.

@@ -114,6 +114,15 @@ einen Ordner hat. Setze einen Wert nur dann
 in doppelte Anführungszeichen, wenn er ein Leerzeichen oder ein
 Anführungszeichen enthält, und verdopple ein Anführungszeichen darin.
 
+Ist `API` die Adresse der Konsole und steht ein Reverse Proxy vor der
+Konsole, setz auf dem Server `TRUSTED_PROXIES` auf die Adresse des Proxys,
+zusätzlich zu `TRUST_PROXY`. Die Konsole gibt einige Aufrufe der App, etwa
+den Beitritt, an die API des Servers weiter, und die nimmt die Adresse der
+App nur von einem Proxy in `TRUSTED_PROXIES` aus dessen Headern. Ohne das
+zählt jede Empfänger-App für die Limits des Servers als die Adresse des
+Proxys. Siehe
+[Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+
 `TOKEN` ist eine verborgene Eigenschaft: Das MSI hält sie aus seinem Protokoll
 heraus. Ein Wert, den eine signierte Konfiguration der App schon festlegt,
 hat Vorrang vor einer Eigenschaft; das NeoDesk Support Agent Release hat
@@ -141,18 +150,146 @@ eines Tenants.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
-Die installierte App folgt **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der
-Organisation des Computers, unter **Regeln**, **Richtlinien**, Gruppe
-**Verbindung**. Sie prüft sie alle fünf Minuten.
+Deine Mitarbeiter können sich mit einem Computer mit der installierten App
+verbinden, ohne dass dort jemand auf **Erlauben** klickt, wenn die
+Richtlinien es erlauben. Auf dem Computer gibt es dafür kein Passwort. Der
+Server bestätigt, wer sich verbindet, und Server und App prüfen beide die
+Richtlinien.
 
-| Freigabe von Sitzungen | Wer hineinkommt |
+### So funktioniert es {#how-it-works}
+
+Mitarbeiter verbinden sich auf einem von zwei Wegen:
+
+- Mit **Verbinden** im
+  [Browser-Viewer](/docs/console/remote-in-browser) der Konsole.
+- Aus der NeoDesk-Desktop-App, die bei deinem Server
+  [angemeldet](/docs/getting-started/connect-a-client#sign-in-from-the-client)
+  ist.
+
+Wenn die Verbindung ankommt, fragt die App den Server, wer das ist. Der
+Server bestätigt den Mitarbeiter, wenn sein Konto aktiv ist, das Recht
+**Mit Geräten verbinden** hat, den Computer sehen kann und die Regeln unten
+den Zugriff ohne Nachfrage für ihn in diesem Moment erlauben. Die App prüft
+dann dieselben Regeln mit ihrer eigenen Kopie der Richtlinien und lässt ihn
+hinein. Klappt davon etwas nicht, bekommt die Person am Computer die übliche
+Frage mit **Erlauben**, und ist niemand da, kommt niemand hinein.
+
+- Es geht nur über HTTPS: Die API-Adresse der App muss mit `https://`
+  beginnen. So ist es, wenn das MSI keine Eigenschaft `API` bekommen hat.
+  Über einfaches HTTP bekommt jeder die Frage mit **Erlauben**. Steht ein
+  Reverse Proxy vor der Konsole, beachte den Hinweis zu `TRUSTED_PROXIES`
+  unter [Still installieren](#install-it-silently).
+- Mitarbeiter, die sich aus der Desktop-App verbinden, brauchen eine
+  aktuelle Version davon. Eine ältere Version bekommt die Frage mit
+  **Erlauben**.
+- Eine Desktop-App, die nicht angemeldet ist oder nur ein im Adressbuch
+  gespeichertes Passwort hat, bekommt die Frage mit **Erlauben**. Die App
+  hat kein dauerhaftes Passwort, also öffnet sie ein gespeichertes Passwort
+  nicht.
+- Verbindungen zur App laufen immer über einen Relay-Server. So weiß der
+  Server, welches Konto am anderen Ende ist.
+- Eine Sitzung über **Hilfe holen** ändert sich nicht: Sie beginnt immer
+  damit, dass die Person auf **Erlauben** klickt.
+
+Auch die vollständige NeoDesk-Desktop-App folgt **Freigabe von Sitzungen**
+und den Listen der Mitarbeiter, wenn sie beigetreten ist und die Konsole
+über HTTPS läuft. Siehe
+[Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
+
+### Was du einstellst {#what-you-set}
+
+Drei Stellen entscheiden, in dieser Reihenfolge:
+
+1. **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der Organisation des
+   Computers, unter **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
+2. Die eigene Zugriffsrichtlinie des Computers.
+3. **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den
+   Richtlinien der Organisation, Gruppe **Sicherheit**, und **Zugelassene
+   Operatoren** in der Zugriffsrichtlinie des Computers.
+
+| Freigabe von Sitzungen | Mitarbeiter kommen ohne Nachfrage hinein |
 |---|---|
-| **Unbetreut: ohne Rückfrage verbinden** | Jemand aus deinem Team mit dem dauerhaften Passwort des Computers oder jeder, den die Person zulässt. |
-| **Immer fragen** | Nur jemand, den die Person am Computer zulässt. |
-| **Betreut: die Person am Gerät muss zustimmen** oder nicht festgelegt | Die eigene Zugriffsrichtlinie des Geräts entscheidet. Ohne eine nur jemand, den die Person am Computer zulässt. |
+| **Immer fragen** | Nie. Jemand am Computer muss immer auf **Erlauben** klicken. |
+| **Unbetreut: ohne Rückfrage verbinden** | Ja, im Zeitplan des Computers und nach den Listen der Mitarbeiter. **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie ist nicht nötig. |
+| **Betreut: die Person am Gerät muss zustimmen** oder nicht festgelegt | Nur wenn **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie des Computers an ist, dann im Zeitplan und nach den Listen der Mitarbeiter. Ein Computer ohne Zugriffsrichtlinie fragt immer. |
 
-Die App hat dafür keine eigenen Einstellungen. Eine Support-Sitzung über
-**Hilfe holen** beginnt immer damit, dass die Person auf **Erlauben** klickt.
+Zeitplan und Listen grenzen das weiter ein:
+
+- **Zeitplan**: Mit **Zeitplan aktivieren** kommen Mitarbeiter nur an den
+  Tagen unter **Zugelassene Tage** hinein, von **Startzeit** bis
+  **Endzeit**, in der **Zeitzone** der Zugriffsrichtlinie, zum Beispiel
+  Europe/Berlin. Eine Endzeit
+  vor der Startzeit läuft über Mitternacht, und gleiche Start- und Endzeit
+  bedeuten den ganzen Tag. Eine Zeitzone, die der Server nicht kennt, lässt
+  niemanden hinein.
+- **Listen der Mitarbeiter**: Beide Listen nehmen Benutzernamen von Konten.
+  Ist eine Liste gesetzt, muss der Benutzername des Mitarbeiters darin
+  stehen, und sind beide gesetzt, in beiden. Der Benutzername muss genau
+  stimmen, auch in Groß- und Kleinschreibung. Eine leere Liste lässt alle hinein, die sich mit dem
+  Computer verbinden dürfen.
+
+Die Zugriffsrichtlinie eines Computers öffnest du unter **Geräte** mit
+**Zugriffsrichtlinie** im Menü des Computers oder in seinem Tab
+**Aktionen**. Kann dein Konto die Richtlinien der Organisation lesen, hat
+ein Computer mit der App auf seiner **Übersicht** auch einen Abschnitt
+**Unbeaufsichtigter Zugriff**, der das alles in einem Satz sagt, zum
+Beispiel „Mitarbeiter können sich ohne Nachfrage verbinden, Mo bis Fr 8:00
+bis 18:00.“, „Mitarbeiter können sich ohne Nachfrage verbinden, nur anna
+und ben.“ oder „Jemand am Computer muss auf Erlauben klicken.“ Die Zeiten
+sind die des Computers; liegt er in einer anderen Zeitzone als du, nennt
+der Satz sie. **Ändern** daneben öffnet die Zugriffsrichtlinie. Ändern
+kann die Zugriffsrichtlinie eines Computers nur ein Administratorkonto mit
+dem Recht **Organisationen bearbeiten**.
+
+Der Server prüft jede Verbindung mit den Einstellungen, wie sie gerade
+sind. Die App liest die Richtlinien alle fünf Minuten, daher kann eine
+Änderung, die mehr Mitarbeiter hineinlässt, ein paar Minuten brauchen, bis
+sie auf dem Computer ankommt.
+
+### Was die Person am Computer sieht {#what-the-person-at-the-computer-sees}
+
+Unter **Hilfe holen** sagt die App, dass sich dein Support ohne Nachfrage
+verbinden kann, zum Beispiel „Der Support deiner Firma kann sich ohne
+Nachfrage mit diesem Computer verbinden, Mo bis Fr 8:00 bis 18:00.“ Tage
+und Zeiten stehen nur da, wenn die Zugriffsrichtlinie einen Zeitplan hat,
+und zwar in der Zeitzone des Computers. Fragen die Richtlinien immer, gibt
+es keine Zeile.
+
+![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+
+Wenn eine Sitzung beginnt, zeigt Windows eine Benachrichtigung mit dem
+Namen des Mitarbeiters und deiner Firma, zum Beispiel „Sam Keller von
+Fernhill IT hat sich mit diesem Computer verbunden.“ Während der Sitzung
+zeigt die
+[Leiste oben auf dem Bildschirm](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+den Namen, den der Server bestätigt hat, und die Person kann die Sitzung
+mit **Beenden** beenden.
+
+![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+
+Die App hat keinen Schalter, um das auszuschalten. Das entscheidest du in
+den Richtlinien.
+
+### Niemand angemeldet {#nobody-signed-in}
+
+Der Zugriff ohne Nachfrage geht auch, wenn niemand bei Windows angemeldet
+ist oder der Computer gesperrt ist. Der Mitarbeiter kommt ohne Klick hinein
+und sieht den Anmelde- oder Sperrbildschirm von Windows. Auf dem
+Anmeldebildschirm erscheint nichts, und die Benachrichtigung erscheint nur
+in der Sitzung von jemandem, der angemeldet ist.
+
+### Im Audit-Protokoll {#in-the-audit-log}
+
+Jede Sitzung ohne Nachfrage steht unter **Aktivität**, **Audit-Protokoll**:
+
+| Eintrag | Wann | Details |
+|---|---|---|
+| **Sitzung ohne Nachfrage begonnen** | Der Server hat einen Mitarbeiter bestätigt. | Der Mitarbeiter, worüber er sich verbunden hat (die Webkonsole oder die Desktop-App) und die Relay-Sitzung. |
+| **Sitzung ohne Nachfrage beendet** | Die Sitzung ist zu Ende. | Wann sie begonnen hat und wie lange sie gedauert hat, in Sekunden. |
+| **Sitzung ohne Nachfrage abgelehnt** | Ein Mitarbeiter hat sich verbunden, und der Server hat ihn nicht bestätigt. | Der Grund, zum Beispiel „außerhalb der erlaubten Zeiten“ oder „kein erlaubter Mitarbeiter“. |
+
+Eine Sitzung, die noch läuft, wenn der Server neu startet, oder die ein
+anderer Server eines Clusters beendet, bekommt keinen Eintrag zum Ende.
 
 ## Die App entfernen {#removing-the-app}
 

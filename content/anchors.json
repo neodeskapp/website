@@ -965,14 +965,20 @@
 		"unattended-access",
 		"removing-the-app",
 		"the-offer-after-quick-support",
-		"where-you-answer"
+		"where-you-answer",
+		"how-it-works",
+		"what-you-set",
+		"what-the-person-at-the-computer-sees",
+		"nobody-signed-in",
+		"in-the-audit-log"
 	],
 	"console/receiver-app/using-the-app": [
 		"open-the-app",
 		"get-help",
 		"messages",
 		"my-tickets",
-		"the-bar-at-the-top-of-the-screen"
+		"the-bar-at-the-top-of-the-screen",
+		"when-support-connects-without-asking"
 	],
 	"console/remote-in-browser": [
 		"opening-the-viewer",
@@ -1068,7 +1074,8 @@
 		"wake-on-lan",
 		"in-the-neodesk-client",
 		"in-stock-rustdesk",
-		"sign-in-at-the-lock-screen"
+		"sign-in-at-the-lock-screen",
+		"session-approval-from-the-policy"
 	],
 	"development/api": [
 		"where-it-listens",

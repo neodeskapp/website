@@ -111,6 +111,14 @@ and the folder's id for `<folder-id>`. Or copy the whole command from
 **Silent install**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
 only when it holds a space or a quote, and double a quote inside it.
 
+When `API` is the console's address and a reverse proxy sits in front of
+the console, set `TRUSTED_PROXIES` to the proxy's address on the server, as
+well as `TRUST_PROXY`. The console hands some of the app's calls, such as
+joining, to the server's API, which takes the app's address from the
+proxy's headers only from a proxy in `TRUSTED_PROXIES`. Without it every
+receiver counts as the proxy's address for the server's limits. See
+[Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
+
 `TOKEN` is a hidden property: the MSI keeps it out of its log. A value that a
 signed configuration of the app already fixes wins over a property; the
 NeoDesk Support Agent release has none, so for its MSI the properties are
@@ -136,18 +144,132 @@ An installed receiver counts as a device, also for a tenant's device limit.
 
 ## Unattended access
 
-The installed app follows **Session approval** in the [policies](/docs/console/policies) of the
-computer's organization, under **Rules**, **Policies**, group **Connection**.
-It checks them every five minutes.
+Your staff can connect to a computer with the installed app without anyone
+there clicking **Allow**, when the policies allow it. There is no password
+for this on the computer. The server confirms who is connecting, and the
+server and the app both check the policies.
 
-| Session approval | Who gets in |
+### How it works
+
+Staff connect in one of two ways:
+
+- With **Connect** in the console's
+  [browser viewer](/docs/console/remote-in-browser).
+- From the NeoDesk desktop app,
+  [signed in](/docs/getting-started/connect-a-client#sign-in-from-the-client)
+  to your server.
+
+When the connection comes in, the app asks the server who it is. The server
+confirms the staff member when their account is enabled, has the permission
+**Connect to devices**, can see the computer, and the rules below allow
+unattended access for them at this moment. The app then checks the same
+rules with its own copy of the policies and lets them in. If any of this
+fails, the person at the computer gets the usual **Allow** prompt, and with
+nobody there, nobody gets in.
+
+- It works only over HTTPS: the app's API address has to start with
+  `https://`, which it does when the MSI got no `API` property. Over plain
+  HTTP everyone gets the **Allow** prompt. With a reverse proxy in front of
+  the console, see the note on `TRUSTED_PROXIES` under
+  [Install it silently](#install-it-silently).
+- Staff connecting from the desktop app need a current version of it. An
+  older version gets the **Allow** prompt.
+- A desktop app that isn't signed in, or that only has a password saved in
+  the address book, gets the **Allow** prompt. The app has no permanent
+  password, so a saved password doesn't open it.
+- Connections to the app always go through a relay server. That is how the
+  server knows which account is on the other end.
+- A session from **Get help** isn't affected: it always starts with the
+  person clicking **Allow**.
+
+The full NeoDesk desktop app follows **Session approval** and the lists of
+staff too, when it is enrolled and the console is on HTTPS. See
+[Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
+
+### What you set
+
+Three places decide, in this order:
+
+1. **Session approval** in the [policies](/docs/console/policies) of the computer's organization,
+   under **Rules**, **Policies**, group **Connection**.
+2. The computer's own access policy.
+3. **Staff who may connect without asking** in the organization's policies,
+   group **Security**, and **Allowed operators** in the computer's access
+   policy.
+
+| Session approval | Staff get in without asking |
 |---|---|
-| **Unattended: connect without asking** | An operator with the computer's permanent password, or anyone the person allows. |
-| **Always ask** | Only someone the person at the computer allows. |
-| **Attended: the person at the device must accept**, or not set | The device's own access policy decides. Without one, only someone the person at the computer allows. |
+| **Always ask** | Never. Someone at the computer always has to click **Allow**. |
+| **Unattended: connect without asking** | Yes, within the computer's schedule and the lists of staff. **Enable unattended access** in the access policy isn't needed. |
+| **Attended: the person at the device must accept**, or not set | Only when **Enable unattended access** is on in the computer's access policy, then within its schedule and the lists of staff. A computer without an access policy always asks. |
 
-The app has no settings of its own for this. A support session from **Get
-help** always starts with the person clicking **Allow**.
+The schedule and the lists narrow it down further:
+
+- **Schedule**: with **Enable time-based access** on, staff get in only on
+  the **Allowed days**, from **Start time** to **End time**, in the access
+  policy's **Timezone**, for example Europe/Berlin. An end time before the
+  start time runs over midnight, and the same start and end time means the
+  whole day. A time zone the server doesn't know lets nobody in.
+- **Lists of staff**: both lists take account usernames. When a list is set,
+  the staff member's username has to be in it, and when both are set, in
+  both. The username has to match exactly, upper and lower case included.
+  An empty list lets in everyone who may connect to the computer.
+
+To open a computer's access policy, go to **Devices** and choose **Access
+policy** in the computer's menu or in its **Actions** tab. When your
+account can read the organization's policies, a computer with the app also
+has an **Unattended access** section on its **Overview**, which sums up all of the above in one sentence, for example "Staff can
+connect without asking, Mon to Fri 8:00 to 18:00.", "Staff can connect
+without asking, only anna and ben." or "Someone at the computer must click
+Allow." The times are the computer's; when its time zone isn't yours, the
+sentence names it. **Change** next to it opens the access policy. Only an
+administrator account with the permission **Edit organizations** can change
+a computer's access policy.
+
+The server checks every connection against the settings as they are now. The
+app reads the policies every five minutes, so a change that lets more staff
+in can take a few minutes to reach the computer.
+
+### What the person at the computer sees
+
+Under **Get help**, the app says that your support can connect without
+asking, for example "Your company's support can connect to this computer
+without asking you, Mon to Fri 8:00 to 18:00." The days and times show only
+when the access policy has a schedule, in the computer's own time zone.
+When the policies always ask, there is no line.
+
+![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+
+When a session starts, Windows shows a notification with the staff
+member's name and your company's, for example "Sam Keller from Fernhill IT
+connected to this computer." During the session the
+[bar at the top of the screen](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+shows the name the server confirmed, and the person can end the session
+with **Stop**.
+
+![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+
+The app has no switch to turn this off. You decide it in the policies.
+
+### Nobody signed in
+
+Unattended access also works when nobody is signed in to Windows or the
+computer is locked. The staff member gets in without a click and sees the
+Windows sign-in or lock screen. Nothing shows on the sign-in screen, and
+the notification appears only in the session of someone who is signed in.
+
+### In the audit log
+
+Each unattended session shows under **Activity**, **Audit log**:
+
+| Entry | When | Details |
+|---|---|---|
+| **Unattended session started** | The server confirmed a staff member. | The staff member, how they connected (the web console or the desktop app) and the relay session. |
+| **Unattended session ended** | The session ended. | When it started and how long it took, in seconds. |
+| **Unattended session refused** | A staff member connected and the server didn't confirm them. | The reason, for example "outside the allowed times" or "not an allowed operator". |
+
+A session that is still running when the server restarts, or that another
+server of a cluster ends, gets no end entry.
 
 ## Removing the app
 
