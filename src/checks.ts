@@ -39,17 +39,17 @@ const sentence = (text: string) => new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g
 export const OLD_NAME_ALLOW: { page: string; sentence: RegExp }[] = [
 	...[
 		'NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGPL-3.0.',
-		'UNITRONIX holds the copyright the LICENSE file names.',
+		'UNITRONIX holds the copyright NOTICE.md names.',
 		'NeoDesk ist eine veränderte Version von BetterDesk von UNITRONIX, veröffentlicht unter der AGPL-3.0.',
-		'UNITRONIX hält das Urheberrecht, das die LICENSE-Datei nennt.'
+		'UNITRONIX hält das Urheberrecht, das NOTICE.md nennt.'
 	].map((s) => ({ page: 'project/license', sentence: sentence(s) })),
 	...[
-		"The copyright notice in LICENSE names the project's copyright holder, UNITRONIX.",
+		"The copyright notice in NOTICE.md names the project's copyright holder, UNITRONIX.",
 		'It does not transfer the copyright in later contributions to UNITRONIX.',
 		"Where UNITRONIX has no assignment, the contributor's copyright and the AGPL treatment of their code are kept, and nobody claims exclusive ownership of it.",
 		'Where UNITRONIX needs exclusive control of a contribution, it gets a written copyright assignment or a suitable contributor agreement before the code is accepted.',
 		'A commercial grant or a dual license can only be offered for material whose copyright and third-party permissions UNITRONIX actually controls.',
-		'Der Urheberrechtsvermerk in LICENSE nennt den Urheberrechtsinhaber des Projekts, UNITRONIX.',
+		'Der Urheberrechtsvermerk in NOTICE.md nennt den Urheberrechtsinhaber des Projekts, UNITRONIX.',
 		'Er überträgt das Urheberrecht an späteren Beiträgen nicht auf UNITRONIX.',
 		'Wo UNITRONIX keine Abtretung hat, bleiben das Urheberrecht der Mitwirkenden und die AGPL-Behandlung ihres Codes erhalten, und niemand beansprucht exklusives Eigentum daran.',
 		'Wo UNITRONIX die exklusive Kontrolle über einen Beitrag braucht, bekommt es vor der Annahme des Codes eine schriftliche Abtretung des Urheberrechts oder eine passende Vereinbarung mit den Mitwirkenden.',
