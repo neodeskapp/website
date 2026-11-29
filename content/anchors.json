@@ -1029,6 +1029,19 @@
 		"guest-access-links",
 		"usage-data"
 	],
+	"console/device-passwords": [
+		"what-the-computer-needs",
+		"permissions",
+		"set-a-password-for-one-computer",
+		"when-the-computer-changes-it",
+		"set-passwords-for-many-computers",
+		"keep-the-passwords-with-a-policy",
+		"connect-with-the-password",
+		"show-the-password",
+		"where-the-passwords-are-kept",
+		"the-audit-log",
+		"on-the-command-line"
+	],
 	"console/devices": [
 		"searching",
 		"status-filters",
@@ -1109,7 +1122,8 @@
 		"set-a-rule",
 		"the-settings",
 		"what-takes-effect-today",
-		"recent-changes"
+		"recent-changes",
+		"device-passwords"
 	],
 	"console/quick-support": [
 		"make-a-session-link",
