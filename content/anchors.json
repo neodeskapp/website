@@ -306,9 +306,7 @@
 		"neodesk-devices-telemetry-refresh",
 		"neodesk-devices-unban",
 		"neodesk-devices-unblock",
-		"neodesk-devices-update",
-		"neodesk-devices-shell",
-		"neodesk-devices-shell-user"
+		"neodesk-devices-update"
 	],
 	"command-line/reference/enrollment": [
 		"neodesk-enrollment-approve",
