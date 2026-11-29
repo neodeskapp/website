@@ -11,7 +11,7 @@ Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk 
 
 ## neodesk client-branding set
 
-Change the name, logo and links the desktop clients show.
+Change the name, logo and links NeoDesk Desktop and the Companion show.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
@@ -23,7 +23,7 @@ Needs branding.edit; changes something: needs a token with read and write access
 
 ## neodesk client-branding show
 
-Show the name, logo and links the desktop clients show.
+Show the name, logo and links NeoDesk Desktop and the Companion show.
 
 ```text quoted
 neodesk client-branding show [flags]

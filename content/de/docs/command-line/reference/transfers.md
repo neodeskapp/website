@@ -1,7 +1,7 @@
 ---
 title: neodesk transfers
 description: 5 Befehle. Dateiübertragungen zwischen der Konsole und Geräten.
-order: 58
+order: 60
 quoted: true
 ---
 

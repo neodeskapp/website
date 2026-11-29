@@ -1,7 +1,7 @@
 ---
 title: neodesk languages
 description: 9 Befehle. Die Sprachen und Übersetzungen der Konsole.
-order: 32
+order: 33
 quoted: true
 ---
 

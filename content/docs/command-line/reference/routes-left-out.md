@@ -57,6 +57,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/operator/sessions`
 - `GET /api/nd/peer/{id}`
 - `GET /api/nd/peers`
+- `GET /api/nd/recording-rule`
 - `GET /api/nd/register-status`
 - `GET /api/nd/resource-policy`
 - `GET /api/nd/rules`
@@ -68,6 +69,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/{id}/top`
 - `GET /api/tickets/nd`
 - `GET /api/tickets/nd/{id}`
+- `POST /api/record`
 - `POST /api/tickets/nd/{id}/comments`
 - `GET /api/tickets/nd/{id}/attachments/{aid}`
 - `POST /api/tickets/nd/{id}/read`
@@ -110,6 +112,11 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
 
+Called by the browser viewer of a guest link, which has no console account.
+
+- `GET /api/recordings/guest/rule`
+- `POST /api/recordings/guest`
+
 Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its device token, not by people.
 
 - `POST /api/chat/device/files`
@@ -119,6 +126,12 @@ Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its devi
 Making API tokens needs a browser session: a token never makes another token.
 
 - `POST /api/panel/api-tokens`
+
+NeoDesk Desktop's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
+
+- `GET /api/device-login/{id}`
+- `POST /api/device-login/{id}/approve`
+- `POST /api/device-login/{id}/deny`
 
 Part of the remote viewer, which runs in the browser.
 
@@ -214,15 +227,19 @@ The RustDesk client API: desktop clients call it with their own sign-in.
 - `POST /api/user-groups`
 - `PUT /api/strategies/{guid}/status`
 
+The browser viewer starts its recording here while it records a session; use the console.
+
+- `POST /api/recordings`
+- `POST /api/recordings/{id}/end`
+- `PUT /api/recordings/{id}/upload/{pos}`
+
 The browser viewer's answer to a device's password question; it needs the device's question from an open session.
 
 - `POST /api/devices/{id}/connect-password/answer`
 
-The desktop app's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
+The controlled device reports its stretches without input for billing; only the NeoDesk client sends it, checked by the device id and uuid.
 
-- `GET /api/device-login/{id}`
-- `POST /api/device-login/{id}/approve`
-- `POST /api/device-login/{id}/deny`
+- `POST /api/billing/activity`
 
 The invite page the person who got a link opens in a browser, not an admin's command.
 
@@ -242,6 +259,10 @@ The overview's dashboard layout of the web console: it only changes what the con
 The page of the link in a notification mail, for its reader, who has no account.
 
 - `GET /mail/unsubscribe`
+
+The player's address in the web console; use recordings download.
+
+- `GET /api/recordings/{id}/media`
 
 The public page a confirmation mail links to, without a session.
 

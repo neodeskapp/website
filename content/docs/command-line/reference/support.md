@@ -1,7 +1,7 @@
 ---
 title: neodesk support
 description: 12 commands. Quick support sessions.
-order: 53
+order: 55
 quoted: true
 icon: support_agent
 ---
@@ -96,7 +96,7 @@ Needs device.connect; only reads. Calls `GET /api/support/feedback`.
 
 ## neodesk support feedback-form
 
-Show the feedback form the quick support app asks after a session.
+Show the feedback form NeoDesk Companion asks after a quick support session.
 
 ```text quoted
 neodesk support feedback-form [flags]

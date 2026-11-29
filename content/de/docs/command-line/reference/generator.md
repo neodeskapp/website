@@ -1,11 +1,11 @@
 ---
 title: neodesk generator
-description: 18 Befehle. Der Generator für den Support-Client: Pakete und Builds.
+description: 18 Befehle. Der Generator für NeoDesk Companion: Pakete und Builds.
 order: 26
 quoted: true
 ---
 
-Der Generator für den Support-Client: Pakete und Builds.
+Der Generator für NeoDesk Companion: Pakete und Builds.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk generator --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

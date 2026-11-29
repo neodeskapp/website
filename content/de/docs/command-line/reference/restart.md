@@ -1,7 +1,7 @@
 ---
 title: neodesk restart
 description: 6 Befehle. Neustarts des Servers, die nach einer Änderung anstehen.
-order: 44
+order: 46
 quoted: true
 ---
 

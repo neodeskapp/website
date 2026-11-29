@@ -114,6 +114,9 @@
 		"neodesk-billing-packages",
 		"neodesk-billing-reports",
 		"neodesk-billing-reports-export",
+		"neodesk-billing-rules",
+		"neodesk-billing-rules-set",
+		"neodesk-billing-session",
 		"neodesk-billing-session-report",
 		"neodesk-billing-sessions",
 		"neodesk-billing-sessions-export",
@@ -369,6 +372,19 @@
 		"neodesk-help-requests-list",
 		"neodesk-help-requests-resolve"
 	],
+	"command-line/reference/integrations": [
+		"neodesk-integrations-create",
+		"neodesk-integrations-delete",
+		"neodesk-integrations-deliveries",
+		"neodesk-integrations-delivery",
+		"neodesk-integrations-events",
+		"neodesk-integrations-list",
+		"neodesk-integrations-redeliver",
+		"neodesk-integrations-rotate-secret",
+		"neodesk-integrations-show",
+		"neodesk-integrations-test",
+		"neodesk-integrations-update"
+	],
 	"command-line/reference/inventory": [
 		"neodesk-inventory-get",
 		"neodesk-inventory-list"
@@ -495,6 +511,20 @@
 		"neodesk-policies-security-set",
 		"neodesk-policies-update-clear",
 		"neodesk-policies-update-set"
+	],
+	"command-line/reference/recordings": [
+		"neodesk-recordings-delete",
+		"neodesk-recordings-download",
+		"neodesk-recordings-list",
+		"neodesk-recordings-rule",
+		"neodesk-recordings-rule-delete",
+		"neodesk-recordings-rule-set",
+		"neodesk-recordings-rules",
+		"neodesk-recordings-show",
+		"neodesk-recordings-storage",
+		"neodesk-recordings-storage-check",
+		"neodesk-recordings-storage-set",
+		"neodesk-recordings-usage"
 	],
 	"command-line/reference/registrations": [
 		"neodesk-registrations-approve",
@@ -638,6 +668,8 @@
 		"neodesk-settings-security-notices-set",
 		"neodesk-settings-server-config",
 		"neodesk-settings-server-config-set",
+		"neodesk-settings-server-key-check",
+		"neodesk-settings-server-key-check-set",
 		"neodesk-settings-smtp",
 		"neodesk-settings-smtp-set",
 		"neodesk-settings-smtp-test",

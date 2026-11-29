@@ -1,7 +1,7 @@
 ---
 title: neodesk organizations
 description: 26 Befehle. Organisationen mit ihren Benutzern, Geräten und Einstellungen.
-order: 35
+order: 36
 quoted: true
 ---
 
