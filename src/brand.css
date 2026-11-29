@@ -12,6 +12,11 @@
 .plain .mono { font-family: var(--mono); }
 .plain .article > ul:not(.rows) { margin: 0 0 16px; padding-left: 22px; max-width: 68ch; }
 .plain .article > ul:not(.rows) li { margin: 6px 0; }
+/* The abuse page's first block (src/pages.ts): the warning note with its steps */
+.page-urgent { margin: 0 0 16px; max-width: 68ch; }
+.page-urgent p { margin: 0 0 10px; }
+.page-urgent ol { margin: 0; padding-left: 22px; }
+.page-urgent li { margin: 6px 0; }
 .plain .article > .rows:has(+ h2) { border-bottom: 0; }
 .page-address { margin: 0 0 16px; font-style: normal; line-height: 1.7; }
 

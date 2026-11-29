@@ -114,6 +114,7 @@
 }
 .dl-scam-icon { grid-row: 1 / span 2; margin-top: 1px; color: var(--warn); }
 .dl-scam h2 { margin: 0; font-size: clamp(19px, 1.7vw, 23px); font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.dl-scam-report { grid-column: 2; margin: 6px 0 0; }
 .dl-scam-more { grid-column: 2; }
 .dl-scam-more summary { padding: 8px 0 2px; color: var(--muted); cursor: pointer; }
 .dl-scam-more summary:hover { color: var(--text); }

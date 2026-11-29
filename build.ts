@@ -1016,12 +1016,13 @@ async function build() {
 				server: `${url(`${locale.prefix}/`)}#server`,
 				discord: config.discord,
 				discussions: `${config.repo}/discussions`,
-				releases: `${config.clientRepo}/releases`
+				releases: `${config.clientRepo}/releases`,
+				abuse: url(`${locale.prefix}/abuse/`)
 			});
 			const pageUrl = url(`${locale.prefix}/download/`);
 			write(out('download/index.html'), downloadPage({ ...shared, title: dl.title, fullTitle: dl.pageTitle, description: dl.description, main, jsonLd: clientSoftware(locale.code, client, pageUrl, SITE_URL) }));
 		}
-		// Support, releases, security, the imprint and the website's privacy page
+		// Support, releases, security, abuse reports, the imprint and the website's privacy page
 		if (!hasSitePages(locale.code)) problems.push(`src/pages.ts: no pages for ${locale.label}`);
 		else for (const x of sitePages(locale.code, pageContext(locale))) write(out(`${x.slug}/index.html`), sitePage({ ...shared, slug: x.slug, title: x.title, fullTitle: x.pageTitle, description: x.description, main: x.main }));
 		// The web server sends 404.html for an address that does not exist, on each host;
