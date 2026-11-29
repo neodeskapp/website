@@ -1,6 +1,7 @@
 ---
-title: Remote Desktop im Browser
-description: Ein Gerät aus einem Browser-Tab über den Server steuern, was das braucht und worin es sich von der RustDesk-App unterscheidet.
+title: NeoDesk Viewer
+description: Remote Desktop im Browser. Ein Gerät aus einem Browser-Tab über den Server steuern, was das braucht und was anders ist als in der RustDesk-App.
+seoTitle: NeoDesk Viewer, Remote Desktop im Browser
 order: 7
 ---
 
