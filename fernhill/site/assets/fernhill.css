@@ -113,22 +113,26 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .hero .frame { position: relative; aspect-ratio: 4 / 3; border-radius: var(--leaf); overflow: hidden; }
 .clientline .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 56px; padding-top: 8px; padding-bottom: 8px; }
 .clientline .wrap > span[lang] { color: var(--muted); font-size: 0.95rem; }
-.clientline .logo { color: var(--muted); }
+.clientline .logo { color: var(--muted); --brand: var(--muted); }
 
-/* client logos: a mark in the client's colour, the name, and a small line under it */
-.logo { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; line-height: 1; --brand: currentColor; }
-.logo svg { width: 36px; height: 36px; margin: 0; flex: none; }
+/* client logos: each has its own shape and lettering, so they don't look like one family */
+.logo { display: inline-flex; align-items: center; white-space: nowrap; line-height: 1; --brand: var(--text); }
+.logo svg { margin: 0; flex: none; }
 .logo .badge { fill: var(--brand); }
 .logo .knock { fill: var(--bg); }
-.logo .wm { display: flex; flex-direction: column; gap: 4px; }
-.logo b { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
-.logo small { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.logo.kestrel b { font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
-.logo.kestrel small { letter-spacing: 0.42em; }
-.logo.kestrel svg { width: 40px; }
-.logo.mossgate b { font-weight: 600; letter-spacing: 0; }
-.logo.mossgate small { letter-spacing: 0.34em; }
-.logo.mossgate svg { width: 32px; height: 32px; }
+.logo .line { stroke: var(--brand); }
+.logo.elmbrook { gap: 12px; font-family: Georgia, "Times New Roman", serif; font-size: 1.45rem; letter-spacing: -0.01em; }
+.logo.elmbrook svg { width: 34px; height: 34px; }
+.logo.elmbrook b { font-weight: 400; }
+.logo.elmbrook i { font-size: 0.72em; font-weight: 400; opacity: 0.8; }
+.logo.kestrel { font-size: 1.3rem; font-style: italic; text-transform: uppercase; }
+.logo.kestrel .wm { display: inline-flex; align-items: stretch; transform: skewX(-8deg); }
+.logo.kestrel b { font-weight: 700; letter-spacing: 0.01em; padding: 5px 8px 5px 0; border-bottom: 3px solid var(--brand); }
+.logo.kestrel em { font-weight: 600; font-size: 0.7em; letter-spacing: 0.12em; background: var(--brand); color: var(--bg); padding: 0 9px; display: inline-flex; align-items: center; }
+.logo.mossgate { gap: 10px; font-family: ui-monospace, "Cascadia Mono", Consolas, "DejaVu Sans Mono", monospace; font-size: 1.15rem; letter-spacing: -0.02em; text-transform: lowercase; }
+.logo.mossgate svg { width: 26px; height: 26px; }
+.logo.mossgate b { font-weight: 600; }
+.logo.mossgate .wm span { opacity: 0.65; }
 .clients .logo.elmbrook { --brand: #1d7f8c; }
 .clients .logo.kestrel { --brand: #c8581d; }
 .clients .logo.mossgate { --brand: #6a8a2c; }
