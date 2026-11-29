@@ -4,7 +4,7 @@ description: Codes einer Authenticator-App einschalten, damit anmelden, Wiederhe
 order: 3
 ---
 
-Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr: Nach dem Passwort tippst du zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy ein, etwa Google Authenticator, Microsoft Authenticator oder Authy. Jede Person schaltet sie für ihr eigenes Konto ein, und ein Admin kann sie für Passwortkonten zur Pflicht machen.
+Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr: Nach dem Passwort tippst du zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy ein, etwa Google Authenticator, Microsoft Authenticator oder Authy. Jede Person schaltet sie für ihr eigenes Konto ein, und ein Admin kann sie für Passwortkonten zur Pflicht machen. Auch ein Passkey oder Sicherheitsschlüssel taugt als zweiter Faktor; siehe [Passkeys und Sicherheitsschlüssel](/docs/people/passkeys).
 
 ## Einschalten {#turn-it-on}
 
@@ -63,7 +63,7 @@ Hat jemand sowohl das Handy als auch die Wiederherstellungscodes verloren, nimmt
    - **Zwei-Faktor-Anmeldung ausschalten…**, wenn nichts die Zwei-Faktor-Anmeldung von der Person verlangt. Sie meldet sich nur mit dem Passwort an, bis sie die Zwei-Faktor-Anmeldung wieder einrichtet.
    - **Zwei-Faktor-Anmeldung zurücksetzen…**, wenn sie von ihr verlangt wird, für alle (siehe [Zur Pflicht machen](#make-it-mandatory)) oder für diese Person. Sie richtet sie bei ihrer nächsten Anmeldung an der Konsole mit dem neuen Handy wieder ein.
 
-Beides löscht Schlüssel und Wiederherstellungscodes der Person und beendet ihre Konsolensitzungen und Anmeldungen im RustDesk-Client. Die Einträge gibt es bei Konten mit eingeschalteter Zwei-Faktor-Anmeldung, und zwar für Personen mit **Anmeldesicherheit von Benutzern verwalten**, deren Rolle das Konto ändern darf (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Standardmäßig sind das Super-Admin, Administrator und Globaler Administrator. Für dein eigenes Konto gibt es sie nie: Deine eigene Zwei-Faktor-Anmeldung schaltest du unter **Dein Konto** aus.
+Beides löscht Schlüssel, Wiederherstellungscodes und Passkeys der Person und beendet ihre Konsolensitzungen und Anmeldungen im RustDesk-Client. Die Einträge gibt es bei Konten mit eingeschalteter Zwei-Faktor-Anmeldung, und zwar für Personen mit **Anmeldesicherheit von Benutzern verwalten**, deren Rolle das Konto ändern darf (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Standardmäßig sind das Super-Admin, Administrator und Globaler Administrator. Für dein eigenes Konto gibt es sie nie: Deine eigene Zwei-Faktor-Anmeldung schaltest du unter **Dein Konto** aus.
 
 **Wiederherstellungscodes ungültig machen…** in derselben Gruppe beendet nur die Wiederherstellungscodes, etwa wenn jemand anderes sie gesehen hat. Neue erstellt die Person unter **Dein Konto** mit ihrer App.
 

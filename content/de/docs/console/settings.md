@@ -14,7 +14,7 @@ die Seiten darunter behandeln Darstellung, Branding, E-Mail und Zeit.
 | Tab | Was er enthält | Beschrieben in |
 |---|---|---|
 | **Allgemein** | Die Adressen, die Clients nutzen, und wie sie sich verbinden | [Die Adressen prüfen, die Clients bekommen](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get) |
-| **Anmeldung** | Wie lange RustDesk-Apps angemeldet bleiben, die Anmelderegeln für jedes Konto der Konsole und die Sicherheits-Mails | [Anmeldung](/docs/operations/security#sign-in), [Zwei-Faktor-Anmeldung](/docs/people/two-factor) |
+| **Anmeldung** | Wie lange RustDesk-Apps angemeldet bleiben, die Anmelderegeln für jedes Konto der Konsole, Passkeys und die Sicherheits-Mails | [Anmeldung](/docs/operations/security#sign-in), [Zwei-Faktor-Anmeldung](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Verzeichnis (LDAP)** | Anmeldung mit einem Verzeichnis wie Active Directory | [LDAP und Active Directory](/docs/people/ldap) |
 | **Single Sign-on** | Anmeldung über einen OpenID-Connect-Anbieter | [Single Sign-on mit OIDC](/docs/people/oidc) |
 | **Beitritt** | Wie ein neues Gerät auf den Server kommt, und was Personen standardmäßig von Geräten sehen | [Beitrittsanfragen](/docs/console/enrollment) |
