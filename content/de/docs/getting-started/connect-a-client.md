@@ -281,6 +281,34 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+## Die Apps aktualisieren {#update-the-apps}
+
+NeoDesk Desktop und NeoDesk Companion installieren sich über eine vorhandene
+Installation, auch über eine aus der Zeit vor ihren jetzigen Namen, NeoDesk
+Client und NeoDesk Support Agent. Der Computer behält seine ID, seinen Server
+und seine Einstellungen.
+
+- **Windows:** Starte die neue exe oder das neue MSI über der installierten
+  App. Sie ersetzen den alten Ordner, den Dienst und die Einträge im
+  Startmenü. Desktop liegt in `C:\Program Files\NeoDesk Desktop\` und läuft
+  als Dienst NeoDesk Desktop, der Companion in
+  `C:\Program Files\NeoDesk Companion\` als Dienst NeoDesk Companion.
+- **Linux:** Das Paket von Desktop heißt weiter `neodesk`, deshalb
+  aktualisiert die Paketverwaltung es wie jedes andere Paket, aus dem
+  Paket-Repository oder aus einer heruntergeladenen Datei.
+- **macOS:** Die Apps heißen `NeoDesk Desktop.app` und
+  `NeoDesk Companion.app`. Das erste Update von NeoDesk Client 1.5.0 machst
+  du von Hand: das neue Disk-Image herunterladen, NeoDesk Desktop in
+  Programme ziehen und öffnen. Es bietet an, seinen Dienst neu zu
+  installieren, und entfernt die alte `NeoDesk Client.app`.
+
+::: note
+Die Builds für macOS sind nicht notarisiert. Beim ersten Start meldet macOS,
+dass es die App nicht prüfen kann: Öffne **Systemeinstellungen**,
+**Datenschutz & Sicherheit** und klicke auf **Dennoch öffnen**. Nach jedem
+Update fragt macOS erneut nach Bildschirmaufnahme und Bedienungshilfen.
+:::
+
 ## Links, die die App öffnen {#links-that-open-the-app}
 
 Ein Link kann auf dem Computer, auf dem jemand ihn anklickt, eine Client-App
@@ -294,8 +322,8 @@ starten:
   Unter Linux und macOS übernimmt es sie nie.
 
 Die Konsole öffnet ein Gerät in NeoDesk Desktop mit einem `neodesk://`-Link:
-**In NeoDesk öffnen** in der Geräteliste, die Aktion **NeoDesk-App** auf der
-Seite des Geräts und **NeoDesk** unter **In NeoDesk Desktop öffnen** in der
+**In NeoDesk Desktop öffnen** in der Geräteliste und auf der Seite des Geräts
+und **NeoDesk Desktop** unter **In NeoDesk Desktop öffnen** in der
 [Schnellhilfe](/docs/console/quick-support). **In RustDesk öffnen** und die
 anderen RustDesk-Auswahlen daneben nutzen `rustdesk://` für das normale
 RustDesk. Für Handys gibt es keine NeoDesk-App, dort bietet die Konsole die

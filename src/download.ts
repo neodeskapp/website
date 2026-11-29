@@ -121,13 +121,13 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		downloadFor: { windows: 'Download for Windows', macos: 'Download for Mac', linux: 'Download for Linux' },
 		arch: { x64: 'x64', arm64: 'ARM64' },
 		macArch: { x64: 'Intel', arm64: 'Apple silicon' },
-		windowsSteps: ['Open the file and click Install.', 'Windows asks if Windows Command Processor, by Microsoft Windows, may make changes. That is the NeoDesk setup installing itself: click Yes.'],
+		windowsSteps: ['Open the file and click Install.', 'Windows asks if Windows Command Processor, by Microsoft Windows, may make changes. That is the NeoDesk Desktop setup installing itself: click Yes.'],
 		windowsGuess: 'For Intel and AMD processors. On a PC with an ARM processor, such as a Snapdragon, take the <a href="#windows">ARM64 file</a>.',
-		macSteps: ['Open the file and drag NeoDesk into Applications.', 'If your Mac says it can\'t check the app, open System Settings, Privacy &amp; Security, and click Open Anyway.', 'When NeoDesk asks, allow Screen Recording and Accessibility.'],
+		macSteps: ['Open the file and drag NeoDesk Desktop into Applications.', 'If your Mac says it can\'t check the app, open System Settings, Privacy &amp; Security, and click Open Anyway.', 'When NeoDesk Desktop asks, allow Screen Recording and Accessibility. macOS asks again after each update.'],
 		macWhich: 'Which Mac is this? In the Apple menu, choose About This Mac. If it lists a chip, such as Apple M1, take Apple silicon. If it lists an Intel processor, take Intel.',
 		linuxAfter: 'In the folder with the file, install it with your package manager: {command}',
 		linuxWhich: 'Take the .deb for Debian and Ubuntu, the .rpm for Fedora and RHEL. openSUSE has its own .rpm, <a href="#linux">listed below</a>.',
-		join: 'Join the computer to your server with the code of an invite: in NeoDesk, Settings, Server, Join a server.',
+		join: 'Join the computer to your server with the code of an invite: in NeoDesk Desktop, Settings, Server, Join a server.',
 		stepsTitle: 'After the download',
 		windowTitle: 'Your download has started',
 		windowFile: '{file} is downloading. Then:',
@@ -166,7 +166,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			msi: { title: 'MSI package', text: 'Installs NeoDesk, or updates an installed one. For deployment tools such as Intune.' },
 			portable: { title: 'Portable', text: 'NeoDesk without installing: unpack the archive and run it.' },
 			macPortable: { title: 'Portable', text: 'NeoDesk without installing: unpack the zip and run it.' },
-			dmg: { title: 'Disk image', text: 'Open it and drag NeoDesk into Applications.' },
+			dmg: { title: 'Disk image', text: 'Open it and drag NeoDesk Desktop into Applications.' },
 			deb: { title: 'Debian and Ubuntu', text: 'For apt: Debian, Ubuntu and the systems built on them.' },
 			rpm: { title: 'Fedora and RHEL', text: 'For dnf: Fedora, RHEL, Rocky Linux and AlmaLinux.' },
 			suse: { title: 'openSUSE and SLES', text: 'For zypper.' },
@@ -181,7 +181,8 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			msi: { title: 'MSI package', text: 'Installs the Companion silently, with the server\'s values as properties. For deployment tools such as Intune.' },
 			portable: { title: 'Portable', text: 'The Companion without installing: unpack the zip and run it.' },
 			macPortable: { title: 'Archive', text: 'The app for macOS: unpack the archive and open it.' },
-			linuxPortable: { title: 'Archive', text: 'The app\'s files for Linux, to unpack.' }
+			linuxPortable: { title: 'Archive', text: 'The app\'s files for Linux, to unpack.' },
+			dmg: { title: 'Disk image', text: 'Open it and drag NeoDesk Companion into Applications.' }
 		},
 		companionNone: 'There is no published release of NeoDesk Companion yet.',
 		companionCheck: 'Each file\'s SHA-256 is under its row and in the Companion\'s <a href="{sums}" rel="noopener">SHA256SUMS</a>.',
@@ -205,7 +206,8 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		adminTitle: 'For administrators',
 		admin: [
 			{ title: 'Many computers', text: '<a href="{many}">Set up many computers at once</a> with one invite, or hand the stock RustDesk client its settings from a script.' },
-			{ title: 'Linux updates', text: '<a href="{repo}">Install from the package repository</a> and your system updates NeoDesk with everything else.' }
+			{ title: 'Linux updates', text: '<a href="{repo}">Install from the package repository</a> and your system updates NeoDesk with everything else.' },
+			{ title: 'Updating', text: '<a href="{update}">Update the apps</a> says what changes on Windows, Linux and macOS, also when coming from NeoDesk Client or NeoDesk Support Agent.' }
 		],
 		helpTitle: 'Help',
 		help: 'Ask on the <a href="{discord}" rel="noopener">NeoDesk Discord</a> or in the <a href="{discussions}" rel="noopener">discussions on GitHub</a>.',
@@ -225,13 +227,13 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		downloadFor: { windows: 'Für Windows herunterladen', macos: 'Für Mac herunterladen', linux: 'Für Linux herunterladen' },
 		arch: { x64: 'x64', arm64: 'ARM64' },
 		macArch: { x64: 'Intel', arm64: 'Apple-Chip' },
-		windowsSteps: ['Öffne die Datei und klick auf Installieren.', 'Windows fragt, ob der Windows-Befehlsprozessor von Microsoft Windows Änderungen vornehmen darf. Das ist die Einrichtung von NeoDesk, die sich installiert: Klick auf Ja.'],
+		windowsSteps: ['Öffne die Datei und klick auf Installieren.', 'Windows fragt, ob der Windows-Befehlsprozessor von Microsoft Windows Änderungen vornehmen darf. Das ist die Einrichtung von NeoDesk Desktop, die sich installiert: Klick auf Ja.'],
 		windowsGuess: 'Für Prozessoren von Intel und AMD. Auf einem PC mit ARM-Prozessor, etwa einem Snapdragon, nimm die <a href="#windows">ARM64-Datei</a>.',
-		macSteps: ['Öffne die Datei und zieh NeoDesk in „Programme“.', 'Meldet dein Mac, dass er die App nicht prüfen kann: Systemeinstellungen öffnen, Datenschutz &amp; Sicherheit, dort auf „Dennoch öffnen“ klicken.', 'Wenn NeoDesk fragt, erlaube Bildschirmaufnahme und Bedienungshilfen.'],
+		macSteps: ['Öffne die Datei und zieh NeoDesk Desktop in „Programme“.', 'Meldet dein Mac, dass er die App nicht prüfen kann: Systemeinstellungen öffnen, Datenschutz &amp; Sicherheit, dort auf „Dennoch öffnen“ klicken.', 'Wenn NeoDesk Desktop fragt, erlaube Bildschirmaufnahme und Bedienungshilfen. macOS fragt nach jedem Update erneut.'],
 		macWhich: 'Welcher Mac ist das? Wähl im Apple-Menü „Über diesen Mac“. Steht dort ein Chip, etwa Apple M1, nimm Apple-Chip. Steht dort ein Intel-Prozessor, nimm Intel.',
 		linuxAfter: 'Installiere sie im Ordner mit der Datei über deine Paketverwaltung: {command}',
 		linuxWhich: 'Nimm die .deb für Debian und Ubuntu, die .rpm für Fedora und RHEL. openSUSE hat eine eigene .rpm, sie steht <a href="#linux">weiter unten</a>.',
-		join: 'Lass den Computer mit dem Code einer Einladung deinem Server beitreten: in NeoDesk unter Einstellungen, Server, Server beitreten.',
+		join: 'Lass den Computer mit dem Code einer Einladung deinem Server beitreten: in NeoDesk Desktop unter Einstellungen, Server, Server beitreten.',
 		stepsTitle: 'Nach dem Download',
 		windowTitle: 'Dein Download hat begonnen',
 		windowFile: '{file} wird heruntergeladen. Danach:',
@@ -270,7 +272,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			msi: { title: 'MSI-Paket', text: 'Installiert NeoDesk oder aktualisiert eine Installation. Für Verteilwerkzeuge wie Intune.' },
 			portable: { title: 'Portabel', text: 'NeoDesk ohne Installation: Archiv entpacken und starten.' },
 			macPortable: { title: 'Portabel', text: 'NeoDesk ohne Installation: ZIP entpacken und starten.' },
-			dmg: { title: 'Disk-Image', text: 'Öffnen und NeoDesk in „Programme“ ziehen.' },
+			dmg: { title: 'Disk-Image', text: 'Öffnen und NeoDesk Desktop in „Programme“ ziehen.' },
 			deb: { title: 'Debian und Ubuntu', text: 'Für apt: Debian, Ubuntu und die Systeme, die darauf aufbauen.' },
 			rpm: { title: 'Fedora und RHEL', text: 'Für dnf: Fedora, RHEL, Rocky Linux und AlmaLinux.' },
 			suse: { title: 'openSUSE und SLES', text: 'Für zypper.' },
@@ -285,7 +287,8 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			msi: { title: 'MSI-Paket', text: 'Installiert den Companion still, mit den Werten des Servers als Eigenschaften. Für Verteilwerkzeuge wie Intune.' },
 			portable: { title: 'Portabel', text: 'Der Companion ohne Installation: ZIP entpacken und starten.' },
 			macPortable: { title: 'Archiv', text: 'Die App für macOS: Archiv entpacken und öffnen.' },
-			linuxPortable: { title: 'Archiv', text: 'Die Dateien der App für Linux, zum Entpacken.' }
+			linuxPortable: { title: 'Archiv', text: 'Die Dateien der App für Linux, zum Entpacken.' },
+			dmg: { title: 'Disk-Image', text: 'Öffnen und NeoDesk Companion in „Programme“ ziehen.' }
 		},
 		companionNone: 'Von NeoDesk Companion gibt es noch kein veröffentlichtes Release.',
 		companionCheck: 'Die SHA-256 jeder Datei steht unter ihrer Zeile und in den <a href="{sums}" rel="noopener">SHA256SUMS</a> des Companions.',
@@ -309,7 +312,8 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		adminTitle: 'Für Administratoren',
 		admin: [
 			{ title: 'Viele Computer', text: '<a href="{many}">Viele Computer auf einmal einrichten</a>, mit einer Einladung, oder dem normalen RustDesk-Client seine Einstellungen aus einem Skript geben.' },
-			{ title: 'Updates unter Linux', text: '<a href="{repo}">Aus dem Paket-Repository installieren</a>, dann aktualisiert dein System NeoDesk mit allem anderen.' }
+			{ title: 'Updates unter Linux', text: '<a href="{repo}">Aus dem Paket-Repository installieren</a>, dann aktualisiert dein System NeoDesk mit allem anderen.' },
+			{ title: 'Aktualisieren', text: '<a href="{update}">Die Apps aktualisieren</a> sagt, was sich unter Windows, Linux und macOS ändert, auch beim Update von NeoDesk Client oder NeoDesk Support Agent.' }
 		],
 		helpTitle: 'Hilfe',
 		help: 'Frag auf dem <a href="{discord}" rel="noopener">NeoDesk-Discord</a> oder in den <a href="{discussions}" rel="noopener">Diskussionen auf GitHub</a>.',
@@ -631,6 +635,7 @@ ${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${
 		rustdesk: links.docs('/docs/getting-started/connect-a-client'),
 		many: links.docs('/docs/getting-started/connect-a-client/many-computers'),
 		repo: links.docs('/docs/getting-started/connect-a-client#install-from-the-package-repository'),
+		update: links.docs('/docs/getting-started/connect-a-client#update-the-apps'),
 		discord: links.discord,
 		discussions: links.discussions
 	};

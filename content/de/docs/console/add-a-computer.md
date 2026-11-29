@@ -114,10 +114,10 @@ System, die anderen Systeme und den Code.
 Unter Windows sagt die Seite, was Windows fragt, bevor sich die Einrichtung
 installiert. Beim Installationsprogramm (`.exe`) nennt die Abfrage den
 Windows-Befehlsprozessor von Microsoft Windows, und die Seite sagt, dass das die
-Einrichtung von NeoDesk ist. Beim MSI nennt die Abfrage NeoDesk, und die Seite
+Einrichtung von NeoDesk Desktop ist. Beim MSI nennt die Abfrage NeoDesk Desktop, und die Seite
 bittet die Person, den genannten Herausgeber zu prüfen. Auf dem Mac ergänzt die
-Seite die Schritte für den Mac: NeoDesk in Programme ziehen, öffnen,
-zurückkommen und **NeoDesk öffnen** klicken, und Bildschirmaufnahme und
+Seite die Schritte für den Mac: NeoDesk Desktop in Programme ziehen, öffnen,
+zurückkommen und **NeoDesk Desktop öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
 Die Downloads sind die offiziellen Releases von NeoDesk Desktop. Dein Server
@@ -134,7 +134,7 @@ Paketverwaltung das als Downgrade sieht, etwa nach einem Release Candidate, und
 installiert ihn erneut, wenn dieselbe Version schon da ist.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person in
-NeoDesk **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
+NeoDesk Desktop **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
 eingeben.
 
 ## Den Computer beim Beitritt einrichten {#set-up-the-computer-as-it-joins}

@@ -102,7 +102,7 @@ Die Sammelaktionen überspringen gelöschte Geräte und RDP/VNC-Ziele in der Aus
 
 Jede Zeile hat an ihrem Ende ein Menü (die drei Punkte); ein Rechtsklick auf die Zeile öffnet es ebenfalls. Es enthält nur, was dein Konto mit diesem Gerät tun darf:
 
-- **Web-Remote**, **Gastzugriff-Link**, **CDAP Snapshot Viewer**, **In NeoDesk öffnen** und **In RustDesk öffnen**. Was jeder Eintrag tut und braucht, steht in [Gerätedetails und Verbinden](/docs/console/device-details#connecting).
+- **Web-Remote**, **Gastzugriff-Link**, **CDAP Snapshot Viewer**, **In NeoDesk Desktop öffnen** und **In RustDesk öffnen**. Was jeder Eintrag tut und braucht, steht in [Gerätedetails und Verbinden](/docs/console/device-details#connecting).
 - **Gerätedetails** öffnet den Seitenbereich, **Bearbeiten** öffnet ihn gleich zum Bearbeiten.
 - **Tags verwalten**, **Gruppen verwalten** und **In Ordner verschieben**.
 - **Gespeicherte Anmeldung** hält Namen und Passwort eines Windows-Kontos für das Gerät bereit, siehe [Gespeicherte Anmeldung](/docs/console/saved-sign-in).

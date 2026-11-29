@@ -75,8 +75,9 @@ Ordner hat.
 
 ### Der Download {#the-download}
 
-**Installationsprogramm herunterladen** liefert ein Zip mit
-`neodesk-companion.msi` und `install.cmd`. Das MSI ist das Release von
+**Installationsprogramm herunterladen** liefert ein Zip,
+`neodesk-companion-<server-address>.zip`, mit `neodesk-companion.msi` und
+`install.cmd`. Das MSI ist das Release von
 NeoDesk Companion, das dein Server auf dem Tab **NeoDesk Companion** importiert hat;
 ohne eines sagt der Tab das und verlinkt dorthin. Unter **Prozessor** wählst
 du x64 oder ARM64, wenn das Release beides hat.

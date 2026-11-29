@@ -73,8 +73,8 @@ of its own.
 
 ### The download
 
-**Download installer** gives a zip with `neodesk-companion.msi` and
-`install.cmd`. The MSI is the NeoDesk Companion release your server
+**Download installer** gives a zip, `neodesk-companion-<server-address>.zip`,
+with `neodesk-companion.msi` and `install.cmd`. The MSI is the NeoDesk Companion release your server
 imported on the **NeoDesk Companion** tab; without one, the tab says so and
 links there. Under **Processor** you pick x64 or ARM64 when the release has
 both.

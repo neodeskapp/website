@@ -107,11 +107,11 @@ system, the other systems and the code.
 
 On Windows the page says what Windows asks before the setup installs. For the
 installer (`.exe`), the prompt names Windows Command Processor, by Microsoft
-Windows, and the page says that this is the NeoDesk setup installing itself.
-For the MSI, the prompt names NeoDesk, and the page asks the person to check
+Windows, and the page says that this is the NeoDesk Desktop setup installing itself.
+For the MSI, the prompt names NeoDesk Desktop, and the page asks the person to check
 the publisher it names. On a Mac the page adds the Mac's own steps: drag
-NeoDesk into Applications, open it, come back and click **Open NeoDesk**, and
-allow Screen Recording and Accessibility.
+NeoDesk Desktop into Applications, open it, come back and click **Open NeoDesk
+Desktop**, and allow Screen Recording and Accessibility.
 
 The downloads are the official releases of NeoDesk Desktop. Your server fetches
 them from GitHub, checks their signature, and serves them itself. When it has
@@ -126,7 +126,7 @@ when the package manager counts it as a downgrade, for example after a release
 candidate, and installs it again when the same version is there already.
 
 If the computer has not shown up after the install, have the person open
-**Settings**, **Server**, **Join a server** in NeoDesk and type the code.
+**Settings**, **Server**, **Join a server** in NeoDesk Desktop and type the code.
 
 ## Set up the computer as it joins
 

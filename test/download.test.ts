@@ -99,7 +99,9 @@ test('the Companion\'s files by name, old and new', () => {
 		['NeoDesk-Support-0.0.12-macOS-arm64.tar.gz', { os: 'macos', arch: 'arm64', kind: 'portable' }],
 		['NeoDesk-Companion-0.0.13-x64.exe', { os: 'windows', arch: 'x64', kind: 'exe' }],
 		['NeoDesk-Companion-0.0.13-rc.1-Linux-x64.tar.gz', { os: 'linux', arch: 'x64', kind: 'portable' }],
-		['NeoDesk-Companion-0.0.13-macOS-x64.tar.gz', { os: 'macos', arch: 'x64', kind: 'portable' }]
+		['NeoDesk-Companion-0.0.13-macOS-x64.tar.gz', { os: 'macos', arch: 'x64', kind: 'portable' }],
+		['NeoDesk-Companion-0.0.13-macOS-arm64.dmg', { os: 'macos', arch: 'arm64', kind: 'dmg' }],
+		['neodesk-companion-generic-macos-x86_64.dmg', { os: 'macos', arch: 'x64', kind: 'dmg' }]
 	];
 	for (const [name, want] of cases) assert.deepEqual(fileOf(name, 'companion'), want, name);
 	for (const other of ['manifest.json', 'manifest.sig', 'SHA256SUMS', 'neodesk-1.5.0-windows-x86_64.exe', 'neodesk-companion-3f2a-windows-x86_64.zip']) assert.equal(fileOf(other, 'companion'), null, other);

@@ -268,6 +268,32 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+## Update the apps
+
+NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
+over one from before they had these names, NeoDesk Client and NeoDesk Support
+Agent. The computer keeps its ID, its server and its settings.
+
+- **Windows:** run the new exe or MSI over the installed app. It replaces the
+  old folder, service and Start menu entries. Desktop lives in
+  `C:\Program Files\NeoDesk Desktop\` and runs as the service NeoDesk
+  Desktop, the Companion in `C:\Program Files\NeoDesk Companion\` as the
+  service NeoDesk Companion.
+- **Linux:** Desktop's package is still called `neodesk`, so the package
+  manager updates it like any other package, from the package repository or
+  from a downloaded file.
+- **macOS:** the apps are `NeoDesk Desktop.app` and `NeoDesk Companion.app`.
+  The first update from NeoDesk Client 1.5.0 is done by hand: download the new
+  disk image, drag NeoDesk Desktop into Applications and open it. It offers
+  to install its service again and removes the old `NeoDesk Client.app`.
+
+::: note
+The macOS builds are not notarised. On the first start macOS says it can't
+check the app: open **System Settings**, **Privacy & Security** and click
+**Open Anyway**. After each update macOS asks again for Screen Recording and
+Accessibility.
+:::
+
 ## Links that open the app
 
 A link can start a client app on the computer it is clicked on:
@@ -280,8 +306,8 @@ A link can start a client app on the computer it is clicked on:
   takes them.
 
 The console opens a device in NeoDesk Desktop with a `neodesk://` link:
-**Open in NeoDesk** in the device list, the **NeoDesk app** action on the
-device's page, and **NeoDesk** under **Open in NeoDesk Desktop** in
+**Open in NeoDesk Desktop** in the device list and on the device's page,
+and **NeoDesk Desktop** under **Open in NeoDesk Desktop** in
 [Quick support](/docs/console/quick-support). **Open in RustDesk** and the
 other RustDesk choices next to them use `rustdesk://` for stock RustDesk.
 Phones have no NeoDesk app, so there the console offers the RustDesk app.

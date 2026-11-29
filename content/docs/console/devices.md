@@ -103,7 +103,7 @@ The bulk actions skip deleted devices and RDP/VNC targets in the selection.
 
 Each row has a menu at its end (the three dots); a right-click on the row opens it too. It holds only what your account may do with that device:
 
-- **Web remote**, **Guest access link**, **CDAP snapshot viewer**, **Open in NeoDesk** and **Open in RustDesk**. What each one does and needs is in [Device details and connecting](/docs/console/device-details#connecting).
+- **Web remote**, **Guest access link**, **CDAP snapshot viewer**, **Open in NeoDesk Desktop** and **Open in RustDesk**. What each one does and needs is in [Device details and connecting](/docs/console/device-details#connecting).
 - **Details** opens the panel, **Edit** opens it ready to edit.
 - **Manage tags**, **Manage groups** and **Move to folder**.
 - **Saved sign-in** keeps a Windows account's name and password for the device, see [Saved sign-in](/docs/console/saved-sign-in).

@@ -41,7 +41,7 @@ Der Dialog zeigt den aktuellen Stand:
   **Erlauben** klickt.
 - Der Computer hat den Zugriff erlaubt. **Verbinden** öffnet die Sitzung
   [im Browser](/docs/console/remote-in-browser); **In NeoDesk Desktop öffnen**
-  bietet NeoDesk und RustDesk an und öffnet sie in dem, das du wählst (siehe
+  bietet NeoDesk Desktop und RustDesk an und öffnet sie in dem, das du wählst (siehe
   [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app)).
   Du brauchst kein Passwort: Die App übergibt es für dich an den Server.
 - Die Person hat abgelehnt, die Sitzung ist beendet oder der Link ist
