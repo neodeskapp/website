@@ -88,15 +88,12 @@ Unterhaltung ist dann mit dem Ticket verknüpft. Siehe
 
 ### Ob die Person deine Nachrichten sieht {#whether-the-person-sees-your-messages}
 
-Eine Zeile unter dem Kopf sagt, ob deine Nachrichten gerade jemanden erreichen:
-
-- „Die Person sieht deine Nachrichten jetzt in der NeoDesk-App.“ NeoDesk Desktop
-  oder der Companion auf dem Computer hält den Chat offen.
-- „Der Agent des Computers empfängt deine Nachrichten.“ Auf dem Computer läuft
-  ein Agent, der Chatnachrichten annimmt.
-- „Gerade nicht erreichbar. Die Person sieht deine Nachrichten, sobald der Chat
-  der NeoDesk-App öffnet, oder in einer Fernsitzung.“ Der Server hebt auf, was du
-  schreibst.
+Kann gerade niemand am Computer deine Nachrichten lesen, sagt das eine Warnung
+über dem Nachrichtenfeld: „Gerade nicht erreichbar. Die Person sieht deine
+Nachrichten, sobald der Chat von NeoDesk öffnet, oder in einer Fernsitzung.“
+Der Server hebt auf, was du schreibst. Die Warnung erscheint nicht, solange
+NeoDesk Desktop oder der Companion auf dem Computer den Chat offen hält oder
+auf dem Computer ein Agent läuft, der Chatnachrichten annimmt.
 
 Das Chatfenster kommt mit Releases von NeoDesk Desktop nach 1.5.0-rc.7.
 Mit 1.5.0-rc.7 oder älter und mit einem RustDesk-Client kann die Person nur in

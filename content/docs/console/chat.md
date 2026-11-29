@@ -84,14 +84,12 @@ then links to the ticket. See [Tickets](/docs/console/tickets).
 
 ### Whether the person sees your messages
 
-A line under the head says whether your messages reach someone now:
-
-- "The person sees your messages in the NeoDesk app now." NeoDesk Desktop or
-  the Companion on the computer holds the chat open.
-- "The computer's agent receives your messages." The computer runs an agent
-  that takes chat messages.
-- "Not reachable now. They see your messages when the NeoDesk app's chat opens,
-  or in a remote session." The server keeps what you write.
+When nobody at the computer can read your messages now, a warning above the
+message field says so: "Not reachable now. They see your messages when
+NeoDesk's chat opens on their computer, or in a remote session." The server
+keeps what you write. The warning doesn't show while NeoDesk Desktop or the
+Companion on the computer holds the chat open, or while the computer runs an
+agent that takes chat messages.
 
 The chat window comes with NeoDesk Desktop releases after 1.5.0-rc.7.
 With 1.5.0-rc.7 or older, and with a RustDesk client, the person can only read
