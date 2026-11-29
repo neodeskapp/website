@@ -29,6 +29,8 @@ workflow. `nginx.conf` is the vhost on the web server.
 
 The photos are public domain (CC0), from StockSnap and rawpixel, resized to
 WebP. None shows a person: the team's pictures are their desks and chairs.
+All of them have the same colour grade (less colour, green-tinted shadows) so
+they look like one shoot; grade a new photo the same way before adding it.
 
 | File | Source |
 |---|---|
