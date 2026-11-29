@@ -115,15 +115,23 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .clientline .wrap > span[lang] { color: var(--muted); font-size: 0.95rem; }
 .clientline .logo { color: var(--muted); }
 
-/* client logos */
-.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 1.2rem; line-height: 1; white-space: nowrap; }
-.logo svg { width: 26px; height: 26px; margin: 0; flex: none; }
-.logo b { font-weight: 700; }
-.logo.elmbrook { letter-spacing: -0.01em; }
-.logo.kestrel { text-transform: uppercase; letter-spacing: 0.06em; font-size: 1.05rem; font-style: italic; }
-.logo.kestrel svg { width: 24px; height: 24px; }
-.logo.mossgate { letter-spacing: 0.01em; gap: 8px; }
-.logo.mossgate b { font-weight: 600; }
+/* client logos: a mark in the client's colour, the name, and a small line under it */
+.logo { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; line-height: 1; --brand: currentColor; }
+.logo svg { width: 36px; height: 36px; margin: 0; flex: none; }
+.logo .badge { fill: var(--brand); }
+.logo .knock { fill: var(--bg); }
+.logo .wm { display: flex; flex-direction: column; gap: 4px; }
+.logo b { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
+.logo small { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.logo.kestrel b { font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
+.logo.kestrel small { letter-spacing: 0.42em; }
+.logo.kestrel svg { width: 40px; }
+.logo.mossgate b { font-weight: 600; letter-spacing: 0; }
+.logo.mossgate small { letter-spacing: 0.34em; }
+.logo.mossgate svg { width: 32px; height: 32px; }
+.clients .logo.elmbrook { --brand: #1d7f8c; }
+.clients .logo.kestrel { --brand: #c8581d; }
+.clients .logo.mossgate { --brand: #6a8a2c; }
 
 section { padding: clamp(64px, 9vw, 120px) 0; }
 .sectionhead { max-width: 44em; margin-bottom: clamp(32px, 5vw, 56px); }
@@ -162,9 +170,7 @@ figcaption { font-size: 0.9rem; color: var(--muted); padding-top: 8px; }
 .clients { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
 .clients li { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px 32px; align-items: baseline; border-top: 1px solid var(--line); padding: 26px 0; }
 .clients h3 { font-size: 1rem; }
-.clients .logo { font-size: 1.45rem; }
-.clients .logo.kestrel { font-size: 1.25rem; }
-.clients .logo svg { width: 30px; height: 30px; }
+.clients li { align-items: center; }
 .clients p { margin: 0; color: var(--muted); }
 
 /* contact */
