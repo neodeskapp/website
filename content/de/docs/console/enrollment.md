@@ -16,9 +16,15 @@ Der Beitrittsmodus entscheidet, ob ein neues Gerät dem Server von selbst beitre
 | **Verwaltet** | Ein neues Gerät braucht einen Token, sonst wartet es unter **Beitrittsanfragen**, bis jemand es genehmigt. |
 | **Gesperrt** | Nur Geräte mit einem gültigen Token können beitreten. Andere werden abgewiesen und erscheinen nicht als Anfragen. |
 
-Die Seitenspalte von **Beitrittsanfragen** zeigt, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, oder er nutzt **Offen**, wenn die Variable nicht gesetzt ist. Die Installer und der Docker-Container setzen bei einer neuen Installation `managed`.
+Die Seitenspalte von **Beitrittsanfragen** zeigt, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, Ohne die Variable startet eine neue Installation in **Verwaltet** und speichert das. Eine Installation, die vor dem Update schon Konten, Geräte oder ein Schlüsselpaar hatte, bleibt **Offen**, bis jemand einen Modus wählt.
 
 Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Geräte**, **Computer hinzufügen** auf dem Tab **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk Desktop und NeoDesk Companion senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
+
+### Server-Schlüssel {#server-key}
+
+Ein RustDesk-Server kann von jedem Client seinen Schlüssel verlangen, bevor er eine Verbindung vermittelt, und NeoDesk macht das genauso. Eine neue Installation verlangt den Schlüssel ab dem ersten Start. Eine Anfrage mit einem anderen oder ohne Schlüssel wird abgewiesen, und der Client zeigt „Key mismatch“. Geräte, die mit einem Einladungslink oder in der **Client-Einrichtung** eingerichtet wurden, haben den Schlüssel und brauchen nichts weiter.
+
+Eine Installation, die von einer Version ohne diese Prüfung aktualisiert wurde, nimmt Geräte ohne Schlüssel weiter an, damit keines wegfällt. **Einstellungen**, **Beitritt** zeigt dann unter **Server-Schlüssel**, wie viele Geräte sich ohne den Schlüssel verbunden haben, mit **Schlüssel verlangen** zum Einschalten der Prüfung. **Server-Schlüssel verlangen** an derselben Stelle schaltet sie wieder aus.
 
 ### Ein Computer oder viele {#token-kinds}
 

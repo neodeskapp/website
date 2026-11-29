@@ -952,7 +952,8 @@
 		"alert-rules",
 		"alert-mail",
 		"alert-history",
-		"remote-commands"
+		"remote-commands",
+		"security-alerts"
 	],
 	"console/billing": [
 		"who-can-use-it",
@@ -1052,7 +1053,8 @@
 		"what-a-waiting-device-can-do",
 		"who-can-approve",
 		"join-by-script-with-a-device-token",
-		"token-kinds"
+		"token-kinds",
+		"server-key"
 	],
 	"console/fleet-tasks": [
 		"how-the-work-reaches-a-computer",

@@ -67,6 +67,16 @@ E-Mail geht über den Mailserver unter **Einstellungen**, **E-Mail** (siehe
 [E-Mail-Einstellungen](/docs/console/settings/email)) hinaus, in
 der Sprache und Zeitzone des Kontos jedes Empfängers.
 
+### Sicherheitswarnungen {#security-alerts}
+
+Drei Warnungen brauchen keine Regel und sind immer eingeschaltet:
+
+- **Neue Geräte**: Ein Gerät hat sich registriert, ohne dass ein Admin es genehmigt hat, zum Beispiel im Modus **Offen** oder mit einem Token. Die temporären Geräte der Schnellhilfe und Geräte, die unter **Beitrittsanfragen** genehmigt wurden, zählen nicht.
+- **Beitrittsanfragen**: Ein Gerät wartet unter **Beitrittsanfragen**.
+- **Wiederholt fehlgeschlagene Anmeldungen**: Ein Konto hat 10 fehlgeschlagene Anmeldungen erreicht oder eine Adresse 30, innerhalb von 15 Minuten.
+
+Sie erscheinen im **Alarmverlauf** und gehen per E-Mail an jedes Admin-Konto mit einer Adresse, oder an die Warnadresse der E-Mail-Einstellungen, wenn keines eine hat. Die Mails werden gesammelt: Die erste geht zwei Minuten nach dem ersten Ereignis raus und listet alles seitdem, und solange weitere Ereignisse kommen, folgen die nächsten nach 1, 3, 6 und 12 Stunden. Ein Rollout von 50 Geräten an einem Tag schickt eine Handvoll Mails, jede mit ihren Geräten. Der Link in der Mail, der Warn-Mails abschaltet, gilt auch für diese.
+
 ## Alarmverlauf {#alert-history}
 
 **Alarmverlauf** listet die Warnungen, die neuesten zuerst, mit Zeit, Regel,

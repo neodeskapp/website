@@ -17,9 +17,15 @@ The join mode decides whether a new device can join the server by itself or has 
 | **Managed** | A new device needs a token, or it waits under **Join requests** until someone approves it. |
 | **Locked** | Only devices with a valid token can join. Others are turned away and don't show up as requests. |
 
-The side column of **Join requests** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode, or uses **Open** when the variable isn't set. The installers and the Docker container set `managed` for a new install.
+The side column of **Join requests** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode. Without the variable, a new install starts in **Managed** and saves that. An install that already had accounts, devices or a key pair before it was upgraded stays **Open** until someone picks a mode.
 
 The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Devices**, **Add computers**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk Desktop and NeoDesk Companion send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
+
+### Server key {#server-key}
+
+A RustDesk server can ask every client for its key before it brokers a connection, and NeoDesk does the same. A new install asks for the key from its first start. A request with another key or none is refused, and the client shows "Key mismatch". Devices set up with an invite link or **Client setup** have the key, so they need nothing.
+
+An install upgraded from a version without this check keeps accepting devices that have no key, so none of them drops off. **Settings**, **Joining** then shows under **Server key** how many devices connected without the key, with **Require the key** to switch the check on. **Require the server key** in the same place switches it off again.
 
 ### One computer or many {#token-kinds}
 
