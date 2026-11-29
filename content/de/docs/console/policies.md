@@ -110,6 +110,18 @@ Um den Ton in Sitzungen heute abzuschalten, nimm eine
 oder schalte den Ton in den
 [Client-Funktionen](/docs/people/permissions#client-features) einer Person aus.
 
+## Gerätepasswörter {#device-passwords}
+
+Konten mit **Gerätepasswörter festlegen** sehen über den letzten Änderungen
+einen Abschnitt **Gerätepasswörter**. Er sagt, wie der Server die dauerhaften
+Passwörter der Computer der Organisation pflegt: **Jeder Computer erhält ein
+eigenes, vom Server erzeugtes Passwort**, **Passwort ändern alle (Tage)** und
+**Passwort nach jeder Sitzung ändern**, gespeichert mit **Richtlinie
+speichern**. **Passwörter jetzt festlegen** legt sie sofort für alle Computer
+der Organisation fest. Dieser Abschnitt speichert für sich und läuft nicht
+über die Speicherleiste. [Gerätepasswörter](/docs/console/device-passwords)
+erklärt den Rest.
+
 ## Letzte Änderungen {#recent-changes}
 
 **Letzte Änderungen** am Ende der Seite listet, wann die Richtlinien dieser
