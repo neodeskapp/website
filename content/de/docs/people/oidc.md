@@ -4,7 +4,7 @@ description: Personen über einen OpenID-Connect-Identitätsanbieter an der Kons
 order: 5
 ---
 
-Ist Single Sign-on eingeschaltet, bekommt die Anmeldeseite eine Schaltfläche, die Personen zu deinem OpenID-Connect-Identitätsanbieter schickt, etwa Keycloak, Okta, Azure AD oder Google. Nachdem sie sich dort angemeldet haben, kommen sie angemeldet zur Konsole zurück. Die erste Anmeldung legt ihr Konto an.
+Ist Single Sign-on eingeschaltet, bekommt die Anmeldeseite eine Schaltfläche, die Personen zu deinem OpenID-Connect-Identitätsanbieter schickt, etwa Keycloak, Okta, Azure AD oder Google. Nachdem sie sich dort angemeldet haben, kommen sie angemeldet zur Konsole zurück. Die erste Anmeldung legt ihr Konto an. Für einen SAML-2.0-Anbieter siehe [Single Sign-on mit SAML](/docs/people/saml); dort steht auch, wie du die Anmeldung mit Passwort ausschaltest, sobald Single Sign-on funktioniert.
 
 ## Wo du es einstellst {#where-it-is-set}
 

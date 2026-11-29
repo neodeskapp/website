@@ -17,7 +17,7 @@ cover Appearance, Branding, Email and Time.
 | **General** | The addresses clients use and how they connect | [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get) |
 | **Sign-in** | How long RustDesk apps stay signed in, the sign-in rules for every console account, passkeys, and the security mails | [Sign-in](/docs/operations/security#sign-in), [Two-factor sign-in](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Directory (LDAP)** | Sign-in with a directory such as Active Directory | [LDAP and Active Directory](/docs/people/ldap) |
-| **Single sign-on** | Sign-in through an OpenID Connect provider | [Single sign-on with OIDC](/docs/people/oidc) |
+| **Single sign-on** | Sign-in through an OpenID Connect or SAML 2.0 provider, and turning password sign-in off | [Single sign-on with OIDC](/docs/people/oidc), [Single sign-on with SAML](/docs/people/saml) |
 | **Joining** | How a new device gets onto the server, and what people see of devices by default | [Join requests](/docs/console/enrollment) |
 | **Appearance** | The theme and its colours, fonts and the background | [Appearance settings](/docs/console/settings/appearance) |
 | **Branding** | Your name and logo, the sign-in and download pages, and the client app | [Branding settings](/docs/console/settings/branding) |

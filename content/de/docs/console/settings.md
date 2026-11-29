@@ -16,7 +16,7 @@ die Seiten darunter behandeln Darstellung, Branding, E-Mail und Zeit.
 | **Allgemein** | Die Adressen, die Clients nutzen, und wie sie sich verbinden | [Die Adressen prüfen, die Clients bekommen](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get) |
 | **Anmeldung** | Wie lange RustDesk-Apps angemeldet bleiben, die Anmelderegeln für jedes Konto der Konsole, Passkeys und die Sicherheits-Mails | [Anmeldung](/docs/operations/security#sign-in), [Zwei-Faktor-Anmeldung](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Verzeichnis (LDAP)** | Anmeldung mit einem Verzeichnis wie Active Directory | [LDAP und Active Directory](/docs/people/ldap) |
-| **Single Sign-on** | Anmeldung über einen OpenID-Connect-Anbieter | [Single Sign-on mit OIDC](/docs/people/oidc) |
+| **Single Sign-on** | Anmeldung über einen OpenID-Connect- oder SAML-2.0-Anbieter und das Ausschalten der Anmeldung mit Passwort | [Single Sign-on mit OIDC](/docs/people/oidc), [Single Sign-on mit SAML](/docs/people/saml) |
 | **Beitritt** | Wie ein neues Gerät auf den Server kommt, und was Personen standardmäßig von Geräten sehen | [Beitrittsanfragen](/docs/console/enrollment) |
 | **Darstellung** | Das Design und seine Farben, Schriften und der Hintergrund | [Darstellungs-Einstellungen](/docs/console/settings/appearance) |
 | **Branding** | Dein Name und Logo, die Anmelde- und die Downloadseite und die Client-App | [Branding-Einstellungen](/docs/console/settings/branding) |

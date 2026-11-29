@@ -5,7 +5,7 @@ order: 5
 icon: verified_user
 ---
 
-With single sign-on turned on, the sign-in page gets a button that sends people to your OpenID Connect identity provider, such as Keycloak, Okta, Azure AD or Google. After they sign in there, they come back to the console signed in. The first sign-in makes their account.
+With single sign-on turned on, the sign-in page gets a button that sends people to your OpenID Connect identity provider, such as Keycloak, Okta, Azure AD or Google. After they sign in there, they come back to the console signed in. The first sign-in makes their account. For a SAML 2.0 provider, see [Single sign-on with SAML](/docs/people/saml); how to turn password sign-in off once single sign-on works is there too.
 
 ## Where it is set
 
