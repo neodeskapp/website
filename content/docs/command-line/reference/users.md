@@ -1,6 +1,6 @@
 ---
 title: neodesk users
-description: 41 commands. Console accounts: create, change, disable, delete.
+description: 42 commands. Console accounts: create, change, disable, delete.
 order: 63
 quoted: true
 icon: group
@@ -467,6 +467,22 @@ neodesk users organizations <id> [flags]
 
 Needs user.view; only reads. Calls `GET /api/users/{id}/organizations`.
 
+## neodesk users passkeys
+
+List an account's passkeys and security keys.
+
+Names, when each was added and last used, and whether it is synced. users reset-two-factor removes them with the rest of the account's second factor.
+
+```text quoted
+neodesk users passkeys <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The account ID (see users list) |
+
+Needs user.view; only reads. Calls `GET /api/users/{id}/passkeys`.
+
 ## neodesk users require-password-change
 
 Make accounts choose a new password at their next sign-in.
@@ -563,7 +579,7 @@ Needs user.edit; changes something: needs a token with read and write access; de
 
 Clear an account's two-factor sign-in; where it is required, the person sets it up again at the next sign-in.
 
-The secret and the recovery codes go and the account's sessions end. Where nothing requires two-factor sign-in, this turns it off.
+The secret, the recovery codes and the passkeys go and the account's sessions end. Where nothing requires two-factor sign-in, this turns it off.
 
 ```text quoted
 neodesk users reset-two-factor <id> [flags]

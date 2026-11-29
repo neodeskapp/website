@@ -110,6 +110,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/smtp/test`
 - `POST /api/nd/telemetry`
 - `POST /api/nd/unattended/caller`
+- `POST /api/nd/shell/caller`
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
 
@@ -123,6 +124,10 @@ Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its devi
 - `POST /api/chat/device/files`
 - `GET /api/chat/device/files/{fileId}`
 - `GET /api/chat/device/helper/picture`
+
+For the sign-in page: whether SAML and password sign-in are on.
+
+- `GET /api/auth/saml/status`
 
 Making API tokens needs a browser session: a token never makes another token.
 
@@ -141,9 +146,25 @@ Part of the remote viewer, which runs in the browser.
 - `GET /api/remote/viewer/{deviceId}`
 - `POST /api/mesh/devices/{id}/desktop`
 
+Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them.
+
+- `GET /api/auth/passkeys`
+- `POST /api/auth/passkeys/register/options`
+- `POST /api/auth/passkeys/register`
+- `PATCH /api/auth/passkeys/{id}`
+- `DELETE /api/auth/passkeys/{id}`
+- `POST /api/auth/passkeys/signin/options`
+- `POST /api/auth/passkeys/signin`
+- `POST /api/auth/passkeys/confirm/options`
+- `POST /api/auth/passkeys/confirm`
+
 Saved sign-in is used by a person in the browser viewer for the session it holds; the console refuses API tokens there.
 
 - `POST /api/devices/{id}/signin/use`
+
+Showing a device password needs a person in the console who proves themselves with a second factor; scripts and tokens never get it.
+
+- `POST /api/devices/{id}/password/reveal`
 
 Sign in as happens in a browser, with the admin's password: API tokens and the command line cannot view NeoDesk as another account.
 
@@ -179,6 +200,14 @@ Signing in and out, second factors, passwords and sessions happen in the browser
 - `POST /logout`
 - `PUT /api/settings/two-factor`
 
+Starts a SAML sign-in in the browser, which the identity provider sends back.
+
+- `GET /api/auth/saml/login`
+
+Starts a SAML test sign-in in the browser; settings saml-test shows the result.
+
+- `GET /api/auth/saml/test`
+
 The HTML of a mail for the settings page's preview; on the command line, settings mail-send-me sends the mail.
 
 - `GET /api/settings/email/previews/{kind}`
@@ -209,6 +238,7 @@ The RustDesk client API: desktop clients call it with their own sign-in.
 - `GET /api/strategies`
 - `GET /api/strategies/{guid}`
 - `GET /api/telemetry/key`
+- `POST /api/device-password/answer`
 - `GET /api/user-groups`
 - `GET /api/user/group`
 - `POST /api/ab`
@@ -237,6 +267,10 @@ The browser viewer starts its recording here while it records a session; use the
 The browser viewer's answer to a device's password question; it needs the device's question from an open session.
 
 - `POST /api/devices/{id}/connect-password/answer`
+
+The console's SAML metadata, for the identity provider to read.
+
+- `GET /api/auth/saml/metadata`
 
 The controlled device reports its stretches without input for billing; only the NeoDesk client sends it, checked by the device id and uuid.
 
@@ -441,6 +475,10 @@ What the web console loads for its own pages and layout.
 - `GET /api/ui-shell`
 - `POST /api/desktop/layout`
 - `POST /api/ui-shell`
+
+Where the identity provider posts its answer from the browser.
+
+- `POST /api/auth/saml/acs`
 
 Your own account's sessions: API tokens cannot end them (a stolen token must not sign its owner out). Signed-in devices in the account menu does it; sessions end does it for other accounts.
 
