@@ -18,6 +18,10 @@ export interface HomeStrings {
 	/** The link next to Install, to the download page */
 	downloadClient: string;
 	readDocs: string;
+	/** The label in front of the sponsors' logos (src/sponsors.ts) */
+	sponsoredBy: string;
+	/** The box after the logos, a link to GitHub Sponsors */
+	becomeSponsor: string;
 	markLabel: string;
 	serverTitle: string;
 	serverLead: string;
@@ -66,6 +70,8 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		install: 'Install',
 		downloadClient: 'Download the client',
 		readDocs: 'Read the docs',
+		sponsoredBy: 'Sponsored by',
+		becomeSponsor: 'Become a sponsor',
 		markLabel: 'The NeoDesk mark: a square for your server and a circle for the RustDesk client, overlapping where they share the console',
 		serverTitle: 'One binary on <span class="blue">your server</span>',
 		serverLead: 'RustDesk\'s own server is two programs, hbbs and hbbr. NeoDesk does both jobs in one Go binary, and the same binary serves the web console.',
@@ -107,6 +113,8 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		install: 'Installieren',
 		downloadClient: 'Client herunterladen',
 		readDocs: 'Zur Doku',
+		sponsoredBy: 'Gesponsert von',
+		becomeSponsor: 'Sponsor werden',
 		markLabel: 'Das NeoDesk-Zeichen: ein Quadrat für deinen Server und ein Kreis für den RustDesk-Client. Wo sie sich überlappen, teilen sie sich die Konsole.',
 		serverTitle: 'Ein Binary auf <span class="blue">deinem Server</span>',
 		serverLead: 'Der Server von RustDesk besteht aus zwei Programmen, hbbs und hbbr. NeoDesk erledigt beides in einem Go-Binary, und dasselbe Binary liefert auch die Web-Konsole aus.',

@@ -208,6 +208,15 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 .hero-client { position: absolute; left: 0; top: 50%; width: 50%; }
 .hero-client img { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.2); }
 
+/* Sponsors: the label and the logos in one row under the hero (src/sponsors.ts) */
+.sponsors { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: clamp(40px, 6vw, 80px) var(--edge) 0; }
+.sponsors-label { color: var(--muted); font-size: 15px; }
+.sponsors-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; list-style: none; padding: 0; }
+.sponsors-list a:not(.sponsors-become), .sponsors-list img { display: block; }
+.sponsors-list img { width: auto; height: 32px; }
+.sponsors-become { display: flex; align-items: center; height: 40px; padding: 0 14px; border: 1px solid var(--control); border-radius: 4px; font-size: 15px; font-weight: 600; text-decoration: none; }
+.sponsors-become:hover { border-color: var(--text); }
+
 /* Install */
 .tabs { display: flex; flex-wrap: wrap; gap: 4px 30px; margin-top: 8px; }
 .tabs button {
@@ -350,6 +359,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
       </div>
     </section>
 
+{{SPONSORS}}
     <section class="row" id="server" aria-labelledby="server-title">
       <div class="copy">
         <h2 class="display" id="server-title">{{t:serverTitle}}</h2>

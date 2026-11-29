@@ -37,6 +37,7 @@ import { checkCommands } from './src/commands.ts';
 import { AGENT_TOOLS } from './src/agents.ts';
 import { INSTALLS, blocksOf, clientPorts, protocolsOf, PORTS_PAGE } from './src/install.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
+import { sponsorsMarkup } from './src/sponsors.ts';
 import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
@@ -1177,6 +1178,7 @@ async function build() {
 			.replace('{{CLIENT_PORTS}}', portList)
 			.replace('{{INSTALL_TABS}}', tabs)
 			.replace('{{INSTALL_PANELS}}', panels)
+			.replace('{{SPONSORS}}', sponsorsMarkup(h.sponsoredBy, h.becomeSponsor))
 			.replace(
 				'{{SOCIAL}}',
 				socialTags({ type: 'website', siteName: config.name, title: h.title, description: h.description, url: `${SITE_URL}${locale.prefix}/`, locale: locale.ogLocale, image: previewOf(`${locale.prefix}/`) })

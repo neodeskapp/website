@@ -27,6 +27,7 @@ content/docs/<section>/<page>/<child>.md   a page under another page
 content/screenshots/<name>-dark.png, <name>-light.png
 src/home.html        the landing page; its install tabs come from src/install.ts
 src/install.ts       the install commands of the landing page and llms.txt
+src/sponsors.ts      the sponsors in the bar under the landing page's hero; their logos are in public/img/sponsors/
 src/og.ts            the link preview images
 src/layout.ts        the frame around every docs page, and the docs index
 src/chrome.ts        the header and footer of every page, home page included
