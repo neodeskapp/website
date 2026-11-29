@@ -1,58 +1,123 @@
 <!doctype html>
-<html lang="en" data-title-en="Fernhill IT" data-title-de="Fernhill IT">
+<html lang="en" data-title-en="Fernhill IT: IT support and remote maintenance" data-title-de="Fernhill IT: IT-Support und Fernwartung">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernhill IT</title>
+<title>Fernhill IT: IT support and remote maintenance</title>
 <meta name="description" content="Fernhill IT looks after the computers of three companies.">
 <link rel="icon" href="/assets/fern-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fernhill.css">
 <script src="/assets/fernhill.js"></script>
 </head>
 <body>
+<div class="notice">
+  <div class="wrap">
+    <i class="dot"></i>
+    <span lang="en">All systems are running, except the printer in room 2.</span>
+    <span lang="de">Alle Systeme laufen, außer dem Drucker in Raum 2.</span>
+    <a href="https://status.fernhill-it.de/"><span lang="en">View status</span><span lang="de">Status ansehen</span></a>
+  </div>
+</div>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT</a>
     <nav>
-      <a href="#people"><span lang="en">People</span><span lang="de">Menschen</span></a>
+      <a href="#services"><span lang="en">Services</span><span lang="de">Leistungen</span></a>
+      <a href="#team">Team</a>
       <a href="#clients"><span lang="en">Clients</span><span lang="de">Kunden</span></a>
-      <a href="https://status.fernhill-it.de/">Status</a>
-      <a href="https://desk.fernhill-it.de/">Service desk</a>
+      <a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a>
     </nav>
     <button class="lang" type="button"><span lang="en">Deutsch</span><span lang="de">English</span></button>
+    <a class="btn small" href="https://desk.fernhill-it.de/"><span lang="en">Remote support</span><span lang="de">Fernwartung</span></a>
   </div>
 </header>
 
 <main>
   <div class="hero">
-    <img src="/assets/hero.webp" alt="" width="2400" height="1600" fetchpriority="high">
     <div class="wrap">
       <div>
+        <p class="eyebrow"><span lang="en">IT support and remote maintenance</span><span lang="de">IT-Support und Fernwartung</span></p>
         <h1>
           <span lang="en">Fernhill IT looks after the computers of three companies.</span>
           <span lang="de">Fernhill IT betreut die Computer von drei Unternehmen.</span>
         </h1>
-        <p class="lede" lang="en">We have done this since 2026. The computers are online whenever someone takes a screenshot of them.</p>
-        <p class="lede" lang="de">Das machen wir seit 2026. Die Computer sind immer dann online, wenn jemand einen Screenshot von ihnen macht.</p>
-        <a class="more" href="https://desk.fernhill-it.de/"><span lang="en">Open the service desk</span><span lang="de">Zum Service Desk</span></a>
+        <p class="lead" lang="en">We have done this since 2026, mostly from a distance. When something doesn't work, we connect to your screen and fix it while you watch.</p>
+        <p class="lead" lang="de">Das machen wir seit 2026, meistens aus der Ferne. Wenn etwas nicht funktioniert, verbinden wir uns mit Ihrem Bildschirm und beheben es, während Sie zusehen.</p>
+        <div class="actions">
+          <a class="btn" href="https://desk.fernhill-it.de/"><span lang="en">Start remote support</span><span lang="de">Fernwartung starten</span></a>
+          <a class="btn ghost" href="#contact"><span lang="en">Contact us</span><span lang="de">Kontakt aufnehmen</span></a>
+        </div>
       </div>
+      <div class="frame"><img src="/assets/boardroom.webp" alt="" width="1800" height="1200" fetchpriority="high"></div>
     </div>
   </div>
 
-  <section>
+  <div class="clientline">
     <div class="wrap">
-      <div class="cols">
-        <p class="eyebrow"><span lang="en">About us</span><span lang="de">Über uns</span></p>
-        <div class="body">
-          <p class="statement" lang="en">We have three clients and don't plan to take on a fourth, because the three we have fit on one page of the device list.</p>
-          <p class="statement" lang="de">Wir haben drei Kunden und wollen keinen vierten aufnehmen, weil die drei auf eine Seite der Geräteliste passen.</p>
+      <span lang="en">Our clients</span><span lang="de">Unsere Kunden</span>
+      <b>Elmbrook Dental Clinic</b>
+      <b>Kestrel Freight</b>
+      <b>Mossgate Labs</b>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionhead">
+        <p class="eyebrow"><span lang="en">Services</span><span lang="de">Leistungen</span></p>
+        <h2><span lang="en">What we do for our clients</span><span lang="de">Was wir für unsere Kunden tun</span></h2>
+      </div>
+      <div class="services">
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="24" height="16" rx="2"/><path d="M12 27h8M16 22v5M13 12l3 3 5-5"/></svg>
+          <h3><span lang="en">Remote support</span><span lang="de">Fernwartung</span></h3>
+          <p lang="en">We connect to your computer and fix the problem while you watch. Mara always asks before she looks at your screen.</p>
+          <p lang="de">Wir verbinden uns mit Ihrem Computer und beheben das Problem, während Sie zusehen. Mara fragt immer, bevor sie auf Ihren Bildschirm schaut.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 9h16M11 16h16M11 23h16"/><circle cx="5.5" cy="9" r="1.5"/><circle cx="5.5" cy="16" r="1.5"/><circle cx="5.5" cy="23" r="1.5"/></svg>
+          <h3><span lang="en">Device management</span><span lang="de">Geräteverwaltung</span></h3>
+          <p lang="en">We keep all computers of a client in one list, so we can see which ones are online. They are online whenever someone takes a screenshot of the list.</p>
+          <p lang="de">Wir führen alle Computer eines Kunden in einer Liste und sehen so, welche online sind. Online sind sie immer dann, wenn jemand einen Screenshot der Liste macht.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="22" height="9" rx="2"/><rect x="5" y="18" width="22" height="9" rx="2"/><path d="M10 9.5h.01M10 22.5h.01M15 9.5h7M15 22.5h7"/></svg>
+          <h3><span lang="en">Servers and network</span><span lang="de">Server und Netzwerk</span></h3>
+          <p lang="en">Lena looks after the server and its settings. The network cabinet has had a lock since Tom unplugged the wrong cable.</p>
+          <p lang="de">Lena kümmert sich um den Server und seine Einstellungen. Der Netzwerkschrank hat ein Schloss, seit Tom das falsche Kabel gezogen hat.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12V5h14v7M9 23H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-3"/><rect x="9" y="19" width="14" height="8"/></svg>
+          <h3><span lang="en">Printers</span><span lang="de">Drucker</span></h3>
+          <p lang="en">We no longer look after printers. The one in room 2 has been offline since 2026, and we have learned from it.</p>
+          <p lang="de">Drucker betreuen wir nicht mehr. Der in Raum 2 ist seit 2026 offline, und wir haben daraus gelernt.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="wrap">
+      <div class="frame"><img src="/assets/desk.webp" alt="" width="2000" height="1333" loading="lazy"></div>
+      <div>
+        <p class="eyebrow"><span lang="en">Remote support</span><span lang="de">Fernwartung</span></p>
+        <h2><span lang="en">How we help you from a distance</span><span lang="de">So helfen wir Ihnen aus der Ferne</span></h2>
+        <p lang="en">You call us or write to us. Mara then sends a request to your computer, and a dialog asks whether Mara Jensen from Fernhill IT may see your screen. As soon as you click Allow, she can help you.</p>
+        <p lang="de">Sie rufen uns an oder schreiben uns. Mara schickt dann eine Anfrage an Ihren Computer, und ein Dialog fragt, ob Mara Jensen von Fernhill IT Ihren Bildschirm sehen darf. Sobald Sie auf Erlauben klicken, kann sie Ihnen helfen.</p>
+        <p lang="en">One client has not clicked yet. Mara has been waiting in that dialog since 2026.</p>
+        <p lang="de">Ein Kunde hat noch nicht geklickt. Mara wartet seit 2026 in diesem Dialog.</p>
+        <a class="more" href="https://desk.fernhill-it.de/"><span lang="en">Open the service desk</span><span lang="de">Zum Service Desk</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
       <div class="figures">
         <div>
           <b>3</b>
-          <p lang="en">We have three clients and are not taking on new ones.</p>
-          <p lang="de">Wir haben drei Kunden und nehmen keine neuen an.</p>
+          <p lang="en">We have three clients and don't plan to take on a fourth, because the three we have fit on one page of the device list.</p>
+          <p lang="de">Wir haben drei Kunden und wollen keinen vierten aufnehmen, weil die drei auf eine Seite der Geräteliste passen.</p>
         </div>
         <div>
           <b>100&#8239;%</b>
@@ -68,32 +133,31 @@
     </div>
   </section>
 
-  <figure class="plate">
-    <div class="frame"><img src="/assets/boardroom.webp" alt="" width="1800" height="1200" loading="lazy"></div>
-    <figcaption><span lang="en">The boardroom is kept free for the next screenshot.</span><span lang="de">Der Konferenzraum wird für den nächsten Screenshot freigehalten.</span></figcaption>
-  </figure>
-
-  <section id="people">
+  <section id="team" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow"><span lang="en">People</span><span lang="de">Menschen</span></p>
-      <h2 class="heading"><span lang="en">Our five employees are rarely in the office.</span><span lang="de">Unsere fünf Mitarbeiter sind selten im Büro.</span></h2>
+      <div class="sectionhead">
+        <p class="eyebrow">Team</p>
+        <h2><span lang="en">The people at Fernhill IT</span><span lang="de">Die Menschen bei Fernhill IT</span></h2>
+        <p class="lead" lang="en">Our five employees are rarely in the office, so we photographed their desks instead.</p>
+        <p class="lead" lang="de">Unsere fünf Mitarbeiter sind selten im Büro, deshalb haben wir stattdessen ihre Arbeitsplätze fotografiert.</p>
+      </div>
       <div class="people">
-        <article class="wide">
+        <article>
           <figure>
             <div class="frame"><img src="/assets/mara.webp" alt="" width="1024" height="683" loading="lazy"></div>
             <figcaption><span lang="en">This is Mara's chair. She is in a dialog at the moment.</span><span lang="de">Das ist Maras Stuhl. Sie ist gerade in einem Dialog.</span></figcaption>
           </figure>
-          <p class="eyebrow">Operator</p>
+          <p class="role">Operator</p>
           <h3>Mara Jensen</h3>
           <p lang="en">Mara asks whether she may see your screen. She has been waiting for an answer in the same dialog since 2026.</p>
           <p lang="de">Mara fragt, ob sie Ihren Bildschirm sehen darf. Sie wartet seit 2026 im selben Dialog auf die Antwort.</p>
         </article>
-        <article class="wide">
+        <article>
           <figure>
             <div class="frame"><img src="/assets/sam.webp" alt="" width="1400" height="960" loading="lazy"></div>
             <figcaption><span lang="en">This is Sam's desk as we found it.</span><span lang="de">Das ist Sams Schreibtisch, so wie wir ihn vorgefunden haben.</span></figcaption>
           </figure>
-          <p class="eyebrow">Support</p>
+          <p class="role">Support</p>
           <h3>Sam Keller</h3>
           <p lang="en">Sam shows up in notifications as "Sam Keller from Fernhill IT", but nobody at Fernhill IT has met Sam.</p>
           <p lang="de">Sam taucht in Benachrichtigungen als „Sam Keller von Fernhill IT“ auf, aber bei Fernhill IT hat Sam noch niemand getroffen.</p>
@@ -103,7 +167,7 @@
             <div class="frame"><img src="/assets/tom.webp" alt="" width="1024" height="683" loading="lazy"></div>
             <figcaption><span lang="en">This was Tom's last project.</span><span lang="de">Das war Toms letztes Projekt.</span></figcaption>
           </figure>
-          <p class="eyebrow">Viewer</p>
+          <p class="role">Viewer</p>
           <h3>Tom Becker</h3>
           <p lang="en">Tom may look at everything and change nothing, and he says he prefers it that way.</p>
           <p lang="de">Tom darf alles ansehen und nichts ändern, und er sagt, das sei ihm ganz recht.</p>
@@ -113,7 +177,7 @@
             <div class="frame"><img src="/assets/lena.webp" alt="" width="1400" height="971" loading="lazy"></div>
             <figcaption><span lang="en">This is where Lena is at the moment.</span><span lang="de">Hier ist Lena zurzeit.</span></figcaption>
           </figure>
-          <p class="eyebrow"><span lang="en">Server administrator</span><span lang="de">Serveradministratorin</span></p>
+          <p class="role"><span lang="en">Server administrator</span><span lang="de">Serveradministratorin</span></p>
           <h3>Lena Hoffmann</h3>
           <p lang="en">Lena is the only one who may change the settings. She changes them back afterwards so that the screenshots still match.</p>
           <p lang="de">Lena darf als Einzige die Einstellungen ändern. Danach stellt sie alles zurück, damit die Screenshots noch stimmen.</p>
@@ -123,10 +187,15 @@
             <div class="frame"><img src="/assets/jonas.webp" alt="" width="1400" height="933" loading="lazy"></div>
             <figcaption><span lang="en">Jonas keeps his desk tidy.</span><span lang="de">Jonas hält seinen Schreibtisch ordentlich.</span></figcaption>
           </figure>
-          <p class="eyebrow">Helpdesk</p>
+          <p class="role">Helpdesk</p>
           <h3>Jonas Wolf</h3>
           <p lang="en">Jonas was called demo_helpdesk until a script renamed him. He hasn't complained about it.</p>
           <p lang="de">Jonas hieß demo_helpdesk, bis ein Skript ihn umbenannt hat. Beschwert hat er sich darüber nicht.</p>
+        </article>
+        <article class="hiring">
+          <h3><span lang="en">We are not hiring at the moment</span><span lang="de">Wir stellen zurzeit niemanden ein</span></h3>
+          <p lang="en">There are five desks in the office, and all of them are taken.</p>
+          <p lang="de">Im Büro stehen fünf Schreibtische, und alle sind vergeben.</p>
         </article>
       </div>
     </div>
@@ -134,8 +203,10 @@
 
   <section id="clients" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow"><span lang="en">Clients</span><span lang="de">Kunden</span></p>
-      <h2 class="heading"><span lang="en">These are all of our clients.</span><span lang="de">Das sind alle unsere Kunden.</span></h2>
+      <div class="sectionhead">
+        <p class="eyebrow"><span lang="en">Clients</span><span lang="de">Kunden</span></p>
+        <h2><span lang="en">The companies we work for</span><span lang="de">Die Unternehmen, für die wir arbeiten</span></h2>
+      </div>
       <ul class="clients">
         <li>
           <h3>Elmbrook Dental Clinic</h3>
@@ -156,36 +227,43 @@
     </div>
   </section>
 
-  <section class="split">
-    <div class="frame"><img src="/assets/corridor.webp" alt="" width="1024" height="683" loading="lazy"></div>
-    <div class="text">
-      <p class="eyebrow"><span lang="en">Opening hours</span><span lang="de">Öffnungszeiten</span></p>
-      <p class="statement" lang="en">We are open whenever a screenshot is taken and closed the rest of the time.</p>
-      <p class="statement" lang="de">Wir haben geöffnet, wenn ein Screenshot gemacht wird, und sonst geschlossen.</p>
-      <p class="muted" lang="en">The waiting area is empty because nobody has ever come by.</p>
-      <p class="muted" lang="de">Der Wartebereich ist leer, weil noch nie jemand vorbeigekommen ist.</p>
-    </div>
-  </section>
-
-  <section class="deep" id="contact">
+  <section class="contact" id="contact">
+    <img src="/assets/hero.webp" alt="" width="2400" height="1600" loading="lazy">
     <div class="wrap">
-      <p class="eyebrow"><span lang="en">Contact</span><span lang="de">Kontakt</span></p>
-      <p class="mail">team@fernhill-it.de</p>
-      <p class="muted" lang="en">There is no mail server behind this address, so mail to it bounces. That is also the fastest reply we give.</p>
-      <p class="muted" lang="de">Hinter dieser Adresse steht kein Mailserver, deshalb kommen Mails zurück. Schneller antworten wir sonst nie.</p>
-      <div class="facts">
-        <div>
-          <span class="eyebrow"><span lang="en">Phone</span><span lang="de">Telefon</span></span>
-          <p><span lang="en">Our phone only rings in screenshots.</span><span lang="de">Unser Telefon klingelt nur in Screenshots.</span></p>
-        </div>
-        <div>
-          <span class="eyebrow">Service desk</span>
-          <p><a href="https://desk.fernhill-it.de/">desk.fernhill-it.de</a></p>
-        </div>
-        <div>
-          <span class="eyebrow">Status</span>
-          <p><a href="https://status.fernhill-it.de/">status.fernhill-it.de</a></p>
-        </div>
+      <div>
+        <p class="eyebrow"><span lang="en">Contact</span><span lang="de">Kontakt</span></p>
+        <h2><span lang="en">How to reach us</span><span lang="de">So erreichen Sie uns</span></h2>
+        <p class="lead" lang="en">The quickest way is the service desk. There is no mail server behind our email address, so mail to it bounces, which is also the fastest reply we give.</p>
+        <p class="lead" lang="de">Am schnellsten geht es über den Service Desk. Hinter unserer E-Mail-Adresse steht kein Mailserver, deshalb kommen Mails zurück, und schneller antworten wir sonst nie.</p>
+        <p style="margin-top:28px"><a class="btn" href="https://desk.fernhill-it.de/"><span lang="en">Open the service desk</span><span lang="de">Zum Service Desk</span></a></p>
+      </div>
+      <div>
+        <table class="hours">
+          <tr>
+            <th scope="row"><span lang="en">Monday to Friday</span><span lang="de">Montag bis Freitag</span></th>
+            <td><span lang="en">Open whenever a screenshot is taken</span><span lang="de">Geöffnet, wenn ein Screenshot gemacht wird</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Saturday and Sunday</span><span lang="de">Samstag und Sonntag</span></th>
+            <td><span lang="en">Closed</span><span lang="de">Geschlossen</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Email</span><span lang="de">E-Mail</span></th>
+            <td>team@fernhill-it.de</td>
+          </tr>
+          <tr>
+            <th scope="row"><span lang="en">Phone</span><span lang="de">Telefon</span></th>
+            <td><span lang="en">Our phone only rings in screenshots.</span><span lang="de">Unser Telefon klingelt nur in Screenshots.</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Service desk</th>
+            <td><a href="https://desk.fernhill-it.de/">desk.fernhill-it.de</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Status</th>
+            <td><a href="https://status.fernhill-it.de/">status.fernhill-it.de</a></td>
+          </tr>
+        </table>
       </div>
     </div>
   </section>
@@ -194,9 +272,29 @@
 <footer>
   <div class="wrap">
     <div>
-      <p lang="en">Fernhill IT doesn't exist. It is the sample company in the screenshots of the <a href="https://neode.sk/">NeoDesk</a> documentation, the remote support software these people would use if they were real. Your own server has a different address. Your administrator knows it.</p>
-      <p lang="de">Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation, der Fernwartungssoftware, die diese Leute nutzen würden, wenn es sie gäbe. Ihr eigener Server hat eine andere Adresse. Ihr Administrator kennt sie.</p>
-      <p class="legal"><a href="https://neode.sk/imprint/"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+      <div>
+        <a class="brand" href="/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT</a>
+        <p lang="en">Fernhill IT doesn't exist. It is the sample company in the screenshots of the <a href="https://neode.sk/">NeoDesk</a> documentation, the remote support software these people would use if they were real. Your own server has a different address. Your administrator knows it.</p>
+        <p lang="de">Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation, der Fernwartungssoftware, die diese Leute nutzen würden, wenn es sie gäbe. Ihr eigener Server hat eine andere Adresse. Ihr Administrator kennt sie.</p>
+      </div>
+      <div>
+        <b>Fernhill IT</b>
+        <ul>
+          <li><a href="#services"><span lang="en">Services</span><span lang="de">Leistungen</span></a></li>
+          <li><a href="#team">Team</a></li>
+          <li><a href="#clients"><span lang="en">Clients</span><span lang="de">Kunden</span></a></li>
+          <li><a href="#contact"><span lang="en">Contact</span><span lang="de">Kontakt</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <b><span lang="en">More</span><span lang="de">Mehr</span></b>
+        <ul>
+          <li><a href="https://desk.fernhill-it.de/">Service desk</a></li>
+          <li><a href="https://status.fernhill-it.de/">Status</a></li>
+          <li><a href="https://neode.sk/">NeoDesk</a></li>
+          <li><a href="https://neode.sk/imprint/"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></li>
+        </ul>
+      </div>
     </div>
   </div>
 </footer>
