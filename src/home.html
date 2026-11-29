@@ -176,6 +176,8 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   font-size: clamp(50px, 6vw, 100px);
   line-height: 0.9;
   letter-spacing: -0.048em;
+  /* At this size a word broken by the browser ("eige-ner") reads as a mistake. Lines break at spaces and written hyphens only. */
+  hyphens: manual;
 }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 8px; }
 .btn {
