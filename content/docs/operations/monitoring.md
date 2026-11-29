@@ -423,7 +423,7 @@ The console and the server keep separate audit records, both in the database:
 - The console's audit log: what people did in the console, such as sign-ins, approvals and changes to devices, people and settings.
 - The server's events: sign-ins to the API, failed sign-ins, bans, blocked addresses, configuration changes and refused connections. Each one also goes to the log as a line with `[audit]`, with passwords, secrets, tokens and keys in its details hidden.
 
-Both show under **Activity**, **Audit log**; see [Activity and audit log](/docs/console/activity#audit-log). Scripts read the server's events from `/api/audit/events` on the API port, with `limit`, `offset` and `action` in the query, as an account or API key that may view audit logs.
+Both show under **Activity**, **Audit log**; see [Activity and audit log](/docs/console/activity#audit-log). Scripts read the server's events from `/api/audit/events` on the API port, with `limit`, `offset` and `action` in the query, as an account or API key that may view audit logs. To send the audit log and every sign-in to a SIEM as they happen, see [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
 With `AUDIT_LOG_FILE`, the server also appends each of its events to that file, one JSON object per line with `timestamp`, `action`, `actor`, `target` and `details`. Only the server's own account may read the file. The server keeps the file open and never shortens it, so rotate it with a tool that truncates in place, such as logrotate's `copytruncate`.
 
@@ -433,8 +433,8 @@ Once an hour the server deletes what is older than these limits:
 
 | Record | Kept for |
 |---|---|
-| The console's audit log | 90 days |
-| The server's events | 90 days |
+| The console's audit log | 90 days, or what **Keep the audit log and server events for** on the audit log's **Forwarding** tab says |
+| The server's events | The same as the audit log |
 | Connection, file transfer and alarm records that clients send | 90 days |
 | Connection sessions | 90 days |
 | Alert history, remote commands, app usage, data loss prevention events and network checks | 90 days |
@@ -442,4 +442,4 @@ Once an hour the server deletes what is older than these limits:
 | Join requests nobody answered | 30 days |
 | Availability history, when it is on | 30 days, or what **Keep history for (days)** under **Settings**, **Joining**, **Availability history** says |
 
-Only the availability history can be changed. The log and the `AUDIT_LOG_FILE` file are not pruned by the server.
+Only the audit log with the server's events and the availability history can be changed; see [Retention](/docs/console/activity#retention). The log and the `AUDIT_LOG_FILE` file are not pruned by the server.

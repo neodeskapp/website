@@ -13,7 +13,7 @@ The **Activity** section in the sidebar holds what the console and the server re
 
 ## Audit log {alias=security-and-audit,your-sessions}
 
-The page has two tabs: **Audit log** and **Server events**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on either tab loads it at once.
+The page has three tabs: **Audit log**, **Server events** and **Forwarding**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
 
 ![The audit log with sign-ins and device group changes](shot:security-audit)
 
@@ -42,7 +42,7 @@ Type into **Search by person, action, device or details** to find entries, or na
 
 The tab loads the newest 2,000 entries and shows 50 per page. The search and the filter go into the address bar, so you can share or bookmark a filtered view.
 
-The console replaces passwords, secrets, tokens and keys in the details with three stars before it stores them. It deletes entries older than 90 days.
+The console replaces passwords, secrets, tokens and keys in the details with three stars before it stores them. Each entry is sealed into a [hash chain](#hash-chain) as it is written, and entries older than the [retention](#retention) are deleted, after 90 days unless you change it.
 
 ### Server events
 
@@ -50,9 +50,73 @@ Events the server records itself, 25 per page. **Show** narrows them to one kind
 
 **Actor** names who acted: the account, for an action taken in the console, else the account or API key that called the server, else the address the request came from, as for a sign-in or a device.
 
-The server keeps these events in its database and deletes them after 90 days, so they stay across restarts. Above the table, a chart shows events per day for the last 14 days once the events reach back that far; until then one sentence says which range they cover.
+The server keeps these events in its database, so they stay across restarts, and deletes them after the same [retention](#retention) as the audit log. Above the table, a chart shows events per day for the last 14 days once the events reach back that far; until then one sentence says which range they cover.
 
 Your own sign-ins to the console are on [Your account](/docs/people/your-account), under **Signed-in devices**.
+
+### Forwarding
+
+How long the audit log and the server events are kept, the check of the audit log's hash chain, and the SIEM targets that get a copy of every entry. **Retention** and **Hash chain** show for everyone who may view the audit log; changing the retention and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
+
+![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+
+#### Retention
+
+**Keep the audit log and server events for** sets one retention for both: 0 to 3650 days, 90 by default. With 0 they stay until someone deletes them. Once an hour the server deletes what is older. It deletes the oldest entries only and keeps the number and hash of the last one it deleted, so the hash chain stays checkable. A change writes the audit entry "Audit retention changed".
+
+The retention covers the audit log and the server events only. Connection records, app usage and the other records keep their own limits; see [How long records are kept](/docs/operations/monitoring#how-long-records-are-kept).
+
+With the command line:
+
+```bash
+neodesk audit retention
+neodesk audit retention-set --days 365
+```
+
+`neodesk audit retention-set --days 0` keeps everything.
+
+#### Hash chain
+
+Every audit entry is sealed as it is written: it gets the next chain number, the hash of the entry before it, and its own SHA-256 hash over its content and that hash. If someone changes or removes an entry in the database, the entries no longer fit together, and the check finds the first one that doesn't. Entries that reached the database another way, such as from an older backup, are sealed in the order of their ID the next time the server writes one.
+
+**Check the audit log** walks the chain from the oldest entry the retention left to the newest. When every entry fits, it says how many it checked and shows **Last entry's number** and **Last entry's hash**. Note both somewhere outside NeoDesk: a later check that passes the same number with the same hash proves the entries up to it weren't rewritten.
+
+When an entry doesn't fit, **The hash chain is broken** names it by its ID and chain number, with the reason:
+
+| Reason | What it means |
+|---|---|
+| Changed after it was sealed | The entry's content no longer matches its hash |
+| The entry before it is missing or was replaced | An entry before it was removed, or the chain number skips one |
+| Names another account | The entry names another account than it was written with. An account deleted since then doesn't count |
+| The chain number repeats or goes back | The entry's chain number isn't after the one before it |
+
+The hashes use no secret key, so someone who can write to the database could rewrite an entry and every hash after it. The check catches that only against a copy outside the database: the number and hash you noted, or the hashes a SIEM got with each entry. See [Forwarding to a SIEM](/docs/operations/siem-forwarding).
+
+Each check writes the audit entry "Audit log checked" with its result. With the command line:
+
+```bash
+neodesk audit verify
+```
+
+A whole chain:
+
+```text quoted
+anchor.hash:
+anchor.seq: 0
+checked: 102
+first_seq: 1
+head.hash: 335fac18e814b69a534e151f850712df2be729d9180b82b63084e50b33a057bf
+head.seq: 102
+last_seq: 102
+ok: true
+sealed: 0
+```
+
+`head` is the newest entry, and `anchor` the last one the retention deleted, 0 while it has deleted none. A broken chain ends the command with exit code 6 and the sentence naming the entry, so a scheduled check can raise an alarm.
+
+#### SIEM targets
+
+Syslog receivers that get every audit entry and sign-in as it happens, over TLS, TCP or UDP, as JSON or CEF. See [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
 ## Security checks
 

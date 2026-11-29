@@ -39,7 +39,7 @@ and RDP or VNC hosts into the same device list.
 | Two-factor sign-in | Yes | Yes, on every paid plan |
 | LDAP and OIDC | Yes | From the Basic plan |
 | Address book | Personal address books, and a shared one per organization | Yes, on every paid plan |
-| Logs | Console actions, server events, and the connection, file transfer and alarm records clients send. Kept 90 days | Connection, file transfer, alarm and console logs. You set how many days they are kept, or 0 to keep them indefinitely |
+| Logs | Console actions, server events, and the connection, file transfer and alarm records clients send. Console actions and server events are kept as long as you set, 0 to keep them until deleted, and can go to a SIEM over syslog; the client records are kept 90 days | Connection, file transfer, alarm and console logs. You set how many days they are kept, or 0 to keep them indefinitely |
 | Remote desktop in the browser | NeoDesk Viewer, which runs in the browser, on every install | The self-hosted web client, only on plans where users × 10 + devices comes to 400 or more |
 | Relay servers | One relay, built into the server | Distributed relay servers on every paid plan. With a GeoLite2 database, the server picks the closest relay on its own |
 | Support | Free help on Discord and GitHub; paid support on request at support@neode.sk | RustDesk's customer support on every paid plan |
@@ -58,10 +58,11 @@ and RDP or VNC hosts into the same device list.
 - **Several relays.** Every paid plan has distributed relay servers, and the
   server can send each connection to the closest one. NeoDesk gives every
   device one relay address.
-- **Longer log retention.** Pro keeps logs as long as you set, indefinitely
-  too. NeoDesk deletes its records after 90 days. Only the server's own events
-  can also go to a file you keep, with `AUDIT_LOG_FILE`; see
-  [Monitoring](/docs/operations/monitoring#audit-entries).
+- **Longer retention of connection logs.** Pro keeps connection, file
+  transfer and alarm logs as long as you set, indefinitely too. NeoDesk keeps
+  these client records 90 days. Only its audit log and server events follow a
+  [retention you set](/docs/console/activity#retention), and they can also go
+  to a SIEM; see [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 - **Vendor support.** Every paid plan includes RustDesk's customer support.
   NeoDesk's paid support is on request, with no plan behind it.
 

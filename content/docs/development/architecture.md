@@ -62,7 +62,7 @@ When the console asks for a restart after an update or a restore, the process en
 | `crypto` | The key pair, address encoding, the secure TCP handshake of the ID server, `devicevault`, which encrypts saved sign-in details and the device passwords organizations store with the key file `.device_vault_key`, and `peervault`, the older key that only opens passwords stored before 3.6.0-rc.5. |
 | `codec` | RustDesk's wire framing. |
 | `config` | Settings from flags and the environment, and the TLS listeners. |
-| `audit`, `events` | Server events, kept in the database for 90 days with the account or API key that acted, and the event bus that feeds the console. |
+| `audit`, `events` | Server events, kept in the database with the account or API key that acted for as long as the audit log's retention says (90 days by default), and the event bus that feeds the console. |
 | `security`, `ratelimit` | The blocklist, and the rate, connection and bandwidth limits. |
 | `policy` | Organization network policies: a forced relay and allowed relay servers. |
 | `guestaccess`, `sessiongrant` | Guest links, and signed short grants for support sessions. |

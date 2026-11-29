@@ -67,7 +67,7 @@ Browser läuft, und die Konsole treten an die Stelle der Webanwendung von Guacam
 | Anmeldung | Passwort mit Codes aus einer Authenticator-App, LDAP oder Active Directory, OIDC | Konten aus der Datenbank oder aus LDAP und Active Directory, TOTP, Duo, CAS, OpenID Connect, SAML, Smartcards, RADIUS, HTTP-Header, verschlüsseltes JSON |
 | In einer RDP- oder VNC-Sitzung | Bildschirm, Maus, Tastatur und Zwischenablage. Kein Ton, keine Dateiübertragung, keine Auswahl des Bildschirms | Zwischenablage, Dateiübertragung über SFTP oder ein virtuelles RDP-Laufwerk, Ton, Wake-on-LAN |
 | Aufzeichnung | Im Viewer als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | Auf dem Server für jede Verbindung, bei der ein Admin sie einschaltet, abspielbar im Browser oder mit guacenc in ein Video umgewandelt |
-| Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Ein Verlauf der Verbindungen und eine Liste aktiver Sitzungen, die ein Admin beenden kann |
+| Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage oder so lange aufbewahrt, wie du einstellst, in einer Hash-Kette versiegelt und über syslog an ein SIEM gesendet | Ein Verlauf der Verbindungen und eine Liste aktiver Sitzungen, die ein Admin beenden kann |
 | Sitzung teilen | Gastzugriff-Links, von 15 Minuten bis 24 Stunden | Freigabe-Links, die gelten, bis die teilende Person die Verbindung trennt |
 | Um Hilfe bitten | Ein Schnellhilfe-Link, Nachrichten und Tickets aus NeoDesk Companion und Tickets per Mail | Kein Werkzeug dafür: Auf dem Computer muss schon RDP, VNC oder SSH laufen |
 

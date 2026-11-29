@@ -42,7 +42,7 @@ zahlen willst.
 | Benutzer und Computer | Keine Grenze durch eine Lizenz | Je Lizenz. Solo: 1 Benutzer und 2 Computer. Pro und Performance: 10 Computer pro Benutzerlizenz. Remote Support SOS: 10 Benutzer pro Lizenz, davon einer gleichzeitig in einer Sitzung |
 | Zwei-Faktor-Anmeldung | Ja | Ja, mit einer Authenticator-App. Der Team-Inhaber kann sie für alle vorschreiben |
 | Verzeichnis und Single Sign-on | LDAP und Active Directory sowie OIDC, in jeder Installation | Nur bei Enterprise: SAML 2.0 und OpenID Connect, mit Bereitstellung über SCIM oder Just-in-Time. On-Prem: SAML 2.0 mit Entra ID, Okta, Ping oder einem lokalen Active Directory, dazu SCIM |
-| Protokoll | Das Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Sitzungs- und Dateiübertragungsprotokolle 90 Tage, Verlauf der Teamverwaltung drei Jahre, CSV-Export von 12 Monaten. SIEM-Export und eine API bei Enterprise |
+| Protokoll | Das Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage oder so lange aufbewahrt, wie du einstellst, und über syslog an ein SIEM gesendet | Sitzungs- und Dateiübertragungsprotokolle 90 Tage, Verlauf der Teamverwaltung drei Jahre, CSV-Export von 12 Monaten. SIEM-Export und eine API bei Enterprise |
 | Hilfe ohne Einrichtung | Ein Schnellhilfe-Link und eine kleine App, die nichts installiert | SOS: die Person lädt eine App herunter und startet sie, vorher muss nichts installiert sein. Bildschirmfreigabe per Weblink |
 | Sitzungen aufzeichnen | In NeoDesk Viewer, der im Browser läuft, als WebM-Datei | Ab Pro, gespeichert auf dem Computer des Technikers. Enterprise zeichnet zusätzlich in der Cloud auf, 90 Tage aufbewahrt |
 | Fernsteuerung im Browser | Der Viewer, in Browsern auf Desktop und Tablet | Nicht aufgeführt. Du verbindest dich mit der Splashtop Business App |
@@ -63,12 +63,6 @@ zahlen willst.
   Windows, macOS, Linux, Chromebook, iOS und Android. NeoDesk hat keine App
   fürs Handy; dort nimmst du die RustDesk-App, und laut Doku von RustDesk lässt
   sich ein iPhone oder iPad nicht fernsteuern.
-- **Längerer Verlauf und SIEM.** Splashtop hebt den Verlauf der
-  Teamverwaltung drei Jahre auf, und Enterprise schickt Protokolle an ein
-  SIEM. NeoDesk löscht seine Einträge nach 90 Tagen. Nur die Ereignisse des
-  Servers können zusätzlich in eine Datei gehen, die du behältst, mit
-  `AUDIT_LOG_FILE`; siehe
-  [Überwachung](/docs/operations/monitoring#audit-entries).
 - **Benutzerbereitstellung.** Enterprise und On-Prem legen Benutzer über SCIM
   an. NeoDesk meldet Leute über OIDC oder LDAP an und legt ihr Konto bei der
   ersten Anmeldung an, kennt aber kein SCIM.
@@ -94,6 +88,11 @@ zahlen willst.
   Konsole, ohne App auf dem Computer dessen, der steuert.
 - **RDP und VNC in jeder Installation.** [RDP- und VNC-Hosts](/docs/console/remote-targets)
   öffnest du im Viewer, ohne Agent auf dem Host.
+- **Das Audit-Protokoll in deinem SIEM, in jeder Installation.** Jeder
+  Audit-Eintrag und jede Anmeldung geht über syslog an ein SIEM, als JSON oder
+  CEF, und das Audit-Protokoll bleibt so lange, wie du einstellst, bis zu zehn
+  Jahre; siehe [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
+  Splashtop schickt Protokolle bei Enterprise an ein SIEM.
 
 ## Lizenz und Kosten {#license-and-cost}
 

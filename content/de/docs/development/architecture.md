@@ -61,7 +61,7 @@ Verlangt die Konsole nach einem Update oder einer Wiederherstellung einen Neusta
 | `crypto` | Das Schlüsselpaar, die Kodierung der Adressen, der sichere TCP-Handshake des ID-Servers, `devicevault`, das gespeicherte Anmeldedaten und die Gerätepasswörter von Organisationen mit der Schlüsseldatei `.device_vault_key` verschlüsselt, und `peervault`, der ältere Schlüssel, der nur Passwörter von vor 3.6.0-rc.5 öffnet. |
 | `codec` | Das Framing der RustDesk-Nachrichten auf der Leitung. |
 | `config` | Einstellungen aus Flags und Umgebung sowie die TLS-Listener. |
-| `audit`, `events` | Die Server-Ereignisse, 90 Tage lang in der Datenbank gespeichert, mit dem Konto oder API-Schlüssel, der gehandelt hat, und der Event-Bus, der die Konsole versorgt. |
+| `audit`, `events` | Die Server-Ereignisse, mit dem Konto oder API-Schlüssel, der gehandelt hat, so lange in der Datenbank gespeichert, wie die Aufbewahrung des Audit-Protokolls sagt (standardmäßig 90 Tage), und der Event-Bus, der die Konsole versorgt. |
 | `security`, `ratelimit` | Die Sperrliste und die Limits für Anfragerate, Verbindungen und Bandbreite. |
 | `policy` | Netzwerkrichtlinien von Organisationen: ein erzwungenes Relay und erlaubte Relay-Server. |
 | `guestaccess`, `sessiongrant` | Gastlinks und signierte, kurz gültige Freigaben für Support-Sitzungen. |

@@ -982,7 +982,11 @@
 		"billable-sessions",
 		"audit-log-tab",
 		"security-checks-tab",
-		"billing"
+		"billing",
+		"forwarding",
+		"retention",
+		"hash-chain",
+		"siem-targets"
 	],
 	"console/add-a-computer": [
 		"make-an-invite",
@@ -1883,6 +1887,21 @@
 		"overview",
 		"files",
 		"services"
+	],
+	"operations/siem-forwarding": [
+		"what-goes-out",
+		"the-syslog-target",
+		"settings",
+		"the-message",
+		"json",
+		"cef",
+		"order-and-catch-up",
+		"in-the-console",
+		"with-the-command-line",
+		"example-rsyslog-over-tls",
+		"on-the-receiver",
+		"in-neodesk",
+		"check-that-it-arrived"
 	],
 	"operations/sites-and-relay-nodes": [
 		"what-a-relay-node-does",
