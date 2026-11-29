@@ -158,6 +158,24 @@ Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them
 - `POST /api/auth/passkeys/confirm/options`
 - `POST /api/auth/passkeys/confirm`
 
+SCIM 2.0 provisioning, for identity providers such as Entra ID and Okta with a SCIM token; API tokens of the command line don't reach it.
+
+- `GET /scim/v2/ServiceProviderConfig`
+- `GET /scim/v2/ResourceTypes`
+- `GET /scim/v2/Schemas`
+- `GET /scim/v2/Users`
+- `POST /scim/v2/Users`
+- `GET /scim/v2/Users/{id}`
+- `PUT /scim/v2/Users/{id}`
+- `PATCH /scim/v2/Users/{id}`
+- `DELETE /scim/v2/Users/{id}`
+- `GET /scim/v2/Groups`
+- `POST /scim/v2/Groups`
+- `GET /scim/v2/Groups/{id}`
+- `PUT /scim/v2/Groups/{id}`
+- `PATCH /scim/v2/Groups/{id}`
+- `DELETE /scim/v2/Groups/{id}`
+
 Saved sign-in is used by a person in the browser viewer for the session it holds; the console refuses API tokens there.
 
 - `POST /api/devices/{id}/signin/use`
