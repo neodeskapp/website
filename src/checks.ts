@@ -57,6 +57,33 @@ export const OLD_NAME_ALLOW: { page: string; sentence: RegExp }[] = [
 	].map((s) => ({ page: 'development/contributing', sentence: sentence(s) }))
 ];
 
+// Pages about the old project, which may name it anywhere on them: the comparison with
+// BetterDesk, in English and German. Links to them elsewhere (navigation, pager, lists of
+// pages, sitemap) may name it too, but only inside the link.
+export const OLD_NAME_PAGES = ['compare/betterdesk'];
+
+/** Where a file links to a page of OLD_NAME_PAGES: HTML links with what they hold, Markdown links, sitemap entries. */
+export function oldNamePageLinks(text: string) {
+	const ranges: [number, number][] = [];
+	for (const page of OLD_NAME_PAGES) {
+		const url = `[^"\\s)<]*\\/${page.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(?:\\/|\\.md)?`;
+		const link = new RegExp(
+			[
+				`<a\\b[^>]*\\bhref="${url}"[^>]*>[\\s\\S]*?<\\/a>`,
+				`\\[[^\\]\\n]*\\]\\(${url}\\)`,
+				`<loc>${url}<\\/loc>`,
+				// its link preview image, in the gallery of previews
+				`<img\\b[^>]*\\bsrc="${url.replace('(?:\\/|\\.md)?', '\\.png')}"[^>]*>`,
+				// its section in a collected llms file: from its title and Source line to the next section
+				`^# [^\\n]*\\n+Source: ${url}\\n[\\s\\S]*?(?=^---$|^# [^\\n]*\\n+Source: |(?![\\s\\S]))`
+			].join('|'),
+			'gm'
+		);
+		for (const m of text.matchAll(link)) ranges.push([m.index, m.index + m[0].length]);
+	}
+	return ranges;
+}
+
 /** The docs page a file is the copy of: docs/a/b/index.html, docs/a/b.md and docs/de/a/b.md are page a/b. */
 function pageOfFile(urls: Urls, rel: string) {
 	const m = urls.withoutLocale(rel).match(/^docs\/(.+?)(?:\/index\.html|\.md)$/);
@@ -103,7 +130,7 @@ export function checkOldNames({ dist, urls }: CheckInput) {
 			// The index holds the words of each page, not its sentences: a page that may name
 			// the old project (its page is checked sentence by sentence) may have them in its rows
 			const index = JSON.parse(raw) as { p: [string, number, string, string, string][]; e: [number, number, string, string, string][] };
-			const allowed = new Set(OLD_NAME_ALLOW.map((x) => x.page));
+			const allowed = new Set([...OLD_NAME_ALLOW.map((x) => x.page), ...OLD_NAME_PAGES]);
 			index.p.forEach((row, n) => {
 				const page = pageOfFile(urls, `docs/${row[2]}index.html`);
 				if (page && allowed.has(page)) return;
@@ -113,8 +140,19 @@ export function checkOldNames({ dist, urls }: CheckInput) {
 			});
 			continue;
 		}
-		// Blank out the allowed sentences where they are on their own page, keeping every other character where it was
+		// A page about the old project may name it anywhere
+		const page = pageOfFile(urls, rel);
+		if (page && OLD_NAME_PAGES.includes(page)) continue;
+		// Blank out the allowed sentences where they are on their own page, and the links to the
+		// pages about the old project, keeping every other character where it was
 		let text = raw;
+		const blank = (start: number, end: number) => (text = text.slice(0, start) + ' '.repeat(end - start) + text.slice(end));
+		for (const [start, end] of oldNamePageLinks(raw)) blank(start, end);
+		// A line of a page list or an llms file that belongs to such a page (its link and description)
+		for (const m of raw.matchAll(OLD_NAME)) {
+			const at = pageAt(urls, raw, m.index, rel);
+			if (at && at !== page && OLD_NAME_PAGES.includes(at)) blank(m.index, m.index + m[0].length);
+		}
 		for (const a of OLD_NAME_ALLOW) {
 			for (const m of raw.matchAll(a.sentence)) {
 				if (pageAt(urls, raw, m.index, rel) === a.page) text = text.slice(0, m.index) + ' '.repeat(m[0].length) + text.slice(m.index + m[0].length);
