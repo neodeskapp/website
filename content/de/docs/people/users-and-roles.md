@@ -37,7 +37,7 @@ Verzeichniskonten bekommen ihre Rolle aus dem Verzeichnis, deshalb ist die Rolle
 
 Das Menü der Zeile eines Kontos gruppiert, was du damit tun kannst. Es zeigt nur die Einträge, die deine Berechtigungen und das Konto erlauben.
 
-- **Konto**: **Benutzerseite öffnen**, **Bearbeiten…**, **Einladung erneut senden** (ein eingeladenes Konto, das sich noch nicht angemeldet hat), **Konto aktivieren** (ein deaktiviertes Konto), **Nachricht senden** im Team-Chat (auf der Benutzerseite) und **Anmeldelink kopieren**, das die Adresse der Anmeldeseite der Konsole mit eingetragenem Benutzernamen kopiert.
+- **Konto**: **Benutzerseite öffnen**, **Bearbeiten…**, **Einladung erneut senden** (ein eingeladenes Konto, das sich noch nicht angemeldet hat), **Konto aktivieren** (ein deaktiviertes Konto), **Nachricht senden** im Team-Chat (auf der Benutzerseite) **Anmeldelink kopieren**, das die Adresse der Anmeldeseite der Konsole mit eingetragenem Benutzernamen kopiert, und **Personenbezogene Daten exportieren…** (siehe [Daten einer Person exportieren oder löschen](#export-or-erase-a-persons-data)).
 - **Zugriff**: **Organisationen…**, **Konsolenzugriff…** (siehe [Konsolenzugriff](/docs/people/permissions#console-access)) und **Anmelden als…**, das die Konsole schreibgeschützt so zeigt, wie die Person sie sieht. Anmelden als braucht **Die Konsole als anderer Benutzer ansehen**, das standardmäßig nur Super-Admin und Administrator haben, und geht nur bei Konten mit weniger Rechten als deinen.
 - **Anmeldesicherheit**:
   - **Passwort zurücksetzen…** für ein Passwortkonto: einen Link zum Zurücksetzen per E-Mail senden (er gilt 24 Stunden), ein vorläufiges Passwort festlegen, das die Person bei der nächsten Anmeldung ersetzt, oder gleich ein neues Passwort festlegen.
@@ -46,7 +46,7 @@ Das Menü der Zeile eines Kontos gruppiert, was du damit tun kannst. Es zeigt nu
   - **Zwei-Faktor-Anmeldung verlangen** oder **Zwei-Faktor-Anmeldung nicht mehr verlangen** für ein Passwortkonto.
   - **Zwei-Faktor-Anmeldung ausschalten…** oder **Zwei-Faktor-Anmeldung zurücksetzen…** und **Wiederherstellungscodes ungültig machen…** für ein Konto mit eingeschalteter Zwei-Faktor-Anmeldung (siehe [Zwei-Faktor-Anmeldung](/docs/people/two-factor#when-someone-has-lost-the-phone)).
   - **Angemeldete Geräte…** listet die Browser, auf denen die Person angemeldet ist, mit **Abmelden** für jeden und **Überall abmelden** (siehe [Dein Konto](/docs/people/your-account#for-administrators)).
-- **Deaktivieren oder löschen**: **Einladung zurückziehen…** (löscht ein eingeladenes Konto, das sich nie angemeldet hat), **Konto deaktivieren…** und **Löschen…**.
+- **Deaktivieren oder löschen**: **Einladung zurückziehen…** (löscht ein eingeladenes Konto, das sich nie angemeldet hat), **Konto deaktivieren…**, **Löschen…** und **Konto restlos löschen…**.
 
 Alles unter **Anmeldesicherheit** außer **Passwort zurücksetzen…** und **Angemeldete Geräte…** braucht **Anmeldesicherheit von Benutzern verwalten**, und nichts davon gibt es für dein eigenes Konto. Bearbeiten, Passwort zurücksetzen und Deaktivieren brauchen **Benutzer bearbeiten**. Alle brauchen außerdem eine Rolle, die das Konto ändern darf (siehe [wer welche Rolle vergeben darf](#who-can-give-which-role)).
 
@@ -61,6 +61,45 @@ Wer ein deaktiviertes Konto hat, sieht nach dem richtigen Passwort auf der Anmel
 ## Benutzer löschen {#delete-a-user}
 
 Wähle **Löschen…** im Menü der Zeile und bestätige. Das Löschen lässt sich nicht rückgängig machen. Ein Passwortkonto kann sich danach nicht mehr anmelden. Bei einem Verzeichnis- oder Single-Sign-on-Konto legt die nächste Anmeldung ein neues Konto an, solange **Benutzer automatisch anlegen** bzw. **Benutzer automatisch erstellen** eingeschaltet ist. Deaktiviere ein solches Konto deshalb, statt es zu löschen. Dein eigenes Konto kannst du nicht löschen, ebenso wenig das letzte Konto mit der Rolle Super-Admin oder Administrator. Dieses letzte Konto kann auch keine andere Rolle bekommen.
+
+## Daten einer Person exportieren oder löschen {#export-or-erase-a-persons-data}
+
+Für eine Anfrage nach Datenschutzrecht kann die Konsole alles exportieren, was der Server über ein Konto speichert, und das Konto mit den Daten der Person in den Einträgen löschen, die bleiben. Beides steht im Menü der Zeile und auf der Benutzerseite: **Personenbezogene Daten exportieren…** unter **Konto** und **Konto restlos löschen…** unter **Deaktivieren oder löschen**. Du brauchst dafür **Personenbezogene Daten exportieren und löschen**, das nur Super-Admin und Administrator haben, solange eine Rolle es nicht auf der Seite [Berechtigungen](/docs/people/permissions) bekommt, und eine Rolle, die das Konto ändern darf. Zum Löschen brauchst du außerdem Schreibzugriff auf **Benutzer** im [Konsolenzugriff](/docs/people/permissions#console-access).
+
+Beides fragt noch einmal nach deinem eigenen Passwort und, wenn du die Zwei-Faktor-Anmeldung nutzt, nach dem Code aus deiner Authenticator-App oder deinem Passkey. Ein falsches Passwort zählt als fehlgeschlagene Anmeldung deines Kontos. Meldet sich dein Konto über einen Verzeichnisdienst oder Single Sign-on an, hat es kein Konsolenpasswort; schalte dann zuerst die [Zwei-Faktor-Anmeldung](/docs/people/two-factor) ein. API-Tokens und die Kommandozeile können nicht exportieren oder löschen: Der Server lehnt sie ab und verweist auf die Konsole. Jeder Export und jede Löschung schreibt einen Eintrag ins Audit-Log.
+
+### Was der Export enthält {#what-the-export-holds}
+
+Der Export ist eine ZIP-Datei mit einer JSON-Datei pro Teil und einer README.txt, die sagt, was in jeder Datei steht:
+
+| Datei | Inhalt |
+| --- | --- |
+| `account.json` | Das Konto: Benutzername, Name, E-Mail-Adresse, Rolle, Sprache, Zeitzone, Enddatum, Anmelderegeln, Einstellungen und Dashboards. |
+| `memberships.json` | Organisationen, Benutzergruppen, Gerätegruppen, einzeln zugewiesene Geräte, Konsolenzugriff und die Geräte, die dem Konto gehören. |
+| `sign-in.json` | Ob es ein Passwort hat, seine Zwei-Faktor-Anmeldung, Passkeys mit Namen und Daten, eine verknüpfte Verzeichnis-, Single-Sign-on- oder SCIM-Identität, API-Tokens mit Namen und Daten, Anmeldungen in Clients, bekannte Browser und letzte Anmeldeversuche. |
+| `audit-log.json` | Einträge im Audit-Log, die die Person geschrieben hat, und Einträge über das Konto. |
+| `sessions.json` | Konsolensitzungen und die Fernverbindungen, die die Person geführt hat. |
+| `recordings.json` | Die Aufzeichnungen der Sitzungen der Person: Gerät, Zeiten, Länge, Größe und Legal Hold. Nicht die Aufnahmen selbst. |
+| `tickets.json` | Tickets, die die Person angelegt hat, die ihr zugewiesen waren oder die sie kommentiert hat, mit ihren Kommentaren und angehängten Dateien. |
+| `chat.json` | Chat-Unterhaltungen, an denen die Person teilnimmt, mit ihren Nachrichten, die Nachrichten, die sie anderswo geschrieben hat, Reaktionen und Textbausteine. |
+| `other-records.json` | Wie viele andere Einträge die Person als diejenige nennen, die sie angelegt oder geändert hat, etwa gespeicherte Berichte und Alarmregeln. |
+
+Der Export enthält nie Passwörter, Passwort- oder Token-Hashes, das Geheimnis der Authenticator-App, Wiederherstellungscodes, Passkey-Schlüssel oder Sitzungs-IDs. Ein Profilbild liegt als Bilddatei in der ZIP-Datei. Auch deine eigenen Daten kannst du exportieren.
+
+### Was das restlose Löschen tut {#what-erasing-does}
+
+Der Dialog zeigt mit Anzahlen, was gelöscht wird und was ohne den Namen bleibt. Das Konto geht wie bei **Löschen…**, und außerdem:
+
+- Seine Anmeldemethoden gehen: Passwort, Zwei-Faktor-Anmeldung, Wiederherstellungscodes, Passkeys, API-Tokens, Anmeldungen in Clients und die Verknüpfung mit einer Verzeichnis-, Single-Sign-on- oder SCIM-Identität. Ebenso sein Bild, seine Einstellungen, Dashboards und Mitgliedschaften. Laufende Sitzungen enden.
+- Einträge im Audit-Log bleiben mit Ereignis, Zeit und Ziel, verlieren aber die Person: Das Konto steht nicht mehr als Handelnder oder als Betroffener darin, Einträge der Person verlieren ihre IP-Adresse, und Benutzername, Name und E-Mail-Adresse der Person in den Details werden zu "Erased account".
+- Tickets, Kommentare zu Tickets und Chat-Nachrichten behalten ihren Text. Als Verfasser steht "Gelöschtes Konto" in der Sprache der jeweiligen Leser. Die eigenen Direktnachrichten der Person im Team-Chat werden mit ihren Nachrichten und Dateien gelöscht. Support-Unterhaltungen bleiben.
+- Konsolensitzungen und Fernverbindungen bleiben ohne Namen, Benutzer-ID und Adresse.
+- Andere Einträge, die die Person als diejenige nennen, die sie angelegt oder geändert hat, etwa gespeicherte Berichte, Alarmregeln und Gerätepasswörter, nennen stattdessen "Erased account".
+- Der Audit-Eintrag der Löschung nennt, wer gelöscht hat, und die ID des Kontos, nicht seinen Namen.
+
+Der Dialog fragt, was mit den Aufzeichnungen der Sitzungen der Person geschieht, und gibt nichts vor: **Aufzeichnungen löschen** löscht sie mit ihren Aufnahmen, **Ohne den Namen behalten** behält sie und entfernt Name und Benutzer-ID der Person. Ist eine dieser Aufzeichnungen gesperrt ([Legal Hold](/docs/console/recordings#legal-hold)), lässt sich das Konto nicht löschen, egal was du wählst. Der Dialog zeigt die gesperrten Aufzeichnungen mit Gerät, Datum und Grund, damit du die Sperren auf der Seite Aufzeichnungen aufheben oder ihr Ende abwarten kannst.
+
+Dein eigenes Konto und das letzte Konto mit der Rolle Super-Admin oder Administrator kannst du nicht restlos löschen. Ein Konto aus [LDAP](/docs/people/ldap), [Single Sign-on](/docs/people/oidc) oder [SCIM](/docs/people/scim) lässt sich löschen, aber der Verzeichnisdienst oder Identitätsanbieter legt es bei der nächsten Anmeldung oder Synchronisierung wieder an. Entferne die Person auch dort.
 
 ## Rollen {#roles}
 
@@ -107,6 +146,7 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Benutzer erstellen, Benutzer bearbeiten, Benutzer löschen | Nein | Ja | Nein | Nein |
 | Anmeldesicherheit von Benutzern verwalten | Nein | Ja | Nein | Nein |
 | Die Konsole als anderer Benutzer ansehen | Nein | Nein | Nein | Nein |
+| Personenbezogene Daten exportieren und löschen | Nein | Nein | Nein | Nein |
 | Organisationen erstellen, Organisationen bearbeiten, Organisationen löschen | Nein | Ja | Nein | Nein |
 | Organisationsbenutzer verwalten | Nein | Ja | Nein | Nein |
 | Organisationsgeräte verwalten | Nein | Ja | Ja | Nein |

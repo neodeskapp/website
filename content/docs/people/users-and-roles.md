@@ -38,7 +38,7 @@ Directory accounts get their role from the directory, so the role choices are lo
 
 The row menu of an account groups what you can do with it. It shows only the entries your permissions and the account allow.
 
-- **Account**: **Open user page**, **Edit…**, **Resend invite** (an invited account that hasn't signed in yet), **Enable account** (a disabled account), **Send a message** in team chat (on the user page), and **Copy sign-in link**, which copies the console's sign-in address with the username filled in.
+- **Account**: **Open user page**, **Edit…**, **Resend invite** (an invited account that hasn't signed in yet), **Enable account** (a disabled account), **Send a message** in team chat (on the user page), **Copy sign-in link**, which copies the console's sign-in address with the username filled in, and **Export personal data…** (see [Export or erase a person's data](#export-or-erase-a-persons-data)).
 - **Access**: **Organizations…**, **Console access…** (see [Console access](/docs/people/permissions#console-access)) and **Sign in as…**, which shows the console read-only as that person sees it. Sign in as needs **View the console as another user**, which only Super admin and Administrator have by default, and works only for accounts with fewer rights than yours.
 - **Sign-in security**:
   - **Reset password…** for a password account: send a reset link by email (it works for 24 hours), set a temporary password the person replaces at the next sign-in, or set a new password now.
@@ -47,7 +47,7 @@ The row menu of an account groups what you can do with it. It shows only the ent
   - **Require two-factor sign-in** or **Don't require two-factor sign-in** for a password account.
   - **Turn off two-factor sign-in…** or **Reset two-factor sign-in…**, and **Make recovery codes unusable…**, for an account with two-factor sign-in on (see [Two-factor sign-in](/docs/people/two-factor#when-someone-has-lost-the-phone)).
   - **Signed-in devices…** lists the browsers the person is signed in on, with **Sign out** for each and **Sign out everywhere** (see [Your account](/docs/people/your-account#for-administrators)).
-- **Disable or delete**: **Withdraw invite…** (deletes an invited account that never signed in), **Disable account…** and **Delete…**.
+- **Disable or delete**: **Withdraw invite…** (deletes an invited account that never signed in), **Disable account…**, **Delete…** and **Erase account…**.
 
 Everything in **Sign-in security** except **Reset password…** and **Signed-in devices…** needs **Manage sign-in security of users**, and none of it is offered for your own account. Editing, resetting a password and disabling need **Edit users**. All of them also need a role that may change the account (see [who can give which role](#who-can-give-which-role)).
 
@@ -62,6 +62,45 @@ Someone whose account is disabled sees "This account is disabled. Ask an adminis
 ## Delete a user
 
 Choose **Delete…** in the row menu and confirm. The deletion cannot be undone. A password account can no longer sign in. For a directory or single sign-on account, the next sign-in makes a new account while **Auto-create users** is on, so disable such an account instead. You cannot delete your own account or the last account with the Super admin or Administrator role. That last account also cannot be given another role.
+
+## Export or erase a person's data
+
+For a request under data protection law, the console can export everything the server stores about one account, and erase the account with the person's data in the records that stay. Both are in the row menu and on the user's page: **Export personal data…** under **Account** and **Erase account…** under **Disable or delete**. They need **Export and erase personal data**, which only Super admin and Administrator have unless a role is given it on the [Permissions](/docs/people/permissions) page, and a role that may change the account. Erasing also needs write access to **Users** in [Console access](/docs/people/permissions#console-access).
+
+Both ask for your own password again, and for the code from your authenticator app or your passkey when you have two-factor sign-in. A wrong password counts as a failed sign-in of your account. If your account signs in through a directory or single sign-on, it has no console password, so turn on [two-factor sign-in](/docs/people/two-factor) first. API tokens and the command line can't export or erase: the server refuses them and says to use the console. Each export and each erasure writes an entry to the audit log.
+
+### What the export holds
+
+The export is one ZIP file with a JSON file per part and a README.txt that says what each file is:
+
+| File | What it holds |
+| --- | --- |
+| `account.json` | The account: username, name, email address, role, language, time zone, end date, sign-in rules, preferences and dashboards. |
+| `memberships.json` | Organizations, user groups, device groups, devices given one by one, console access and the devices it owns. |
+| `sign-in.json` | Whether it has a password, its two-factor sign-in, passkeys with names and dates, a linked directory, single sign-on or SCIM identity, API tokens with names and dates, client sign-ins, known browsers and recent sign-in attempts. |
+| `audit-log.json` | Audit log entries the person made and entries about the account. |
+| `sessions.json` | Console sessions and the remote connection sessions the person ran. |
+| `recordings.json` | The recordings of sessions the person ran: device, times, length, size and legal hold. Not the recordings themselves. |
+| `tickets.json` | Tickets the person opened, was assigned or commented on, with their comments and attached files. |
+| `chat.json` | Chat conversations the person is part of with their messages, the messages they wrote elsewhere, reactions and canned replies. |
+| `other-records.json` | How many other records name the person as the one who made or changed them, such as saved reports and alert rules. |
+
+The export never holds passwords, password or token hashes, the authenticator app's secret, recovery codes, passkey credentials or session IDs. The profile picture, if there is one, is in the ZIP as a picture file. You can also export your own data.
+
+### What erasing does
+
+The dialog lists what will be deleted and what stays without the name, with counts. The account goes as with **Delete…**, and then:
+
+- Its sign-in methods go: password, two-factor sign-in, recovery codes, passkeys, API tokens, client sign-ins and the link to a directory, single sign-on or SCIM identity. So do its picture, preferences, dashboards and memberships. Its running sessions end.
+- Audit log entries stay with their event, time and target, but lose the person: the account no longer shows as who acted or as who the entry is about, entries the person made lose their IP address, and the person's username, name and email address in the details become "Erased account".
+- Tickets, ticket comments and chat messages keep their text. Their author shows as "Erased account" in each viewer's language. The person's own direct conversations in Team chat are deleted with their messages and files. Support conversations stay.
+- Console sessions and remote connection sessions stay without the name, user ID and address.
+- Other records that name the person as the one who made or changed them, such as saved reports, alert rules and device passwords, name "Erased account" instead.
+- The audit entry of the erasure names who erased and the account's ID, not its name.
+
+The dialog asks what becomes of the recordings of sessions the person ran, and there is no default: **Delete the recordings** deletes them with their media, **Keep them without the name** keeps them and removes the operator's name and user ID. If any of those recordings is under [legal hold](/docs/console/recordings#legal-hold), the account can't be erased, whichever you choose. The dialog lists the held recordings with device, date and reason, so you can lift the holds on the Recordings page or wait until they end.
+
+You can't erase your own account or the last account with the Super admin or Administrator role. An account from [LDAP](/docs/people/ldap), [single sign-on](/docs/people/oidc) or [SCIM](/docs/people/scim) can be erased, but the directory or identity provider makes it again at the next sign-in or sync. Remove the person there too.
 
 ## Roles
 
@@ -108,6 +147,7 @@ These are the default permissions. Super admin and Administrator have all of the
 | Create users, Edit users, Delete users | No | Yes | No | No |
 | Manage sign-in security of users | No | Yes | No | No |
 | View the console as another user | No | No | No | No |
+| Export and erase personal data | No | No | No | No |
 | Create organizations, Edit organizations, Delete organizations | No | Yes | No | No |
 | Manage organization users | No | Yes | No | No |
 | Manage organization devices | No | Yes | Yes | No |

@@ -1,6 +1,6 @@
 ---
 title: neodesk users
-description: 42 commands. Console accounts: create, change, disable, delete.
+description: 45 commands. Console accounts: create, change, disable, delete.
 order: 64
 quoted: true
 icon: group
@@ -325,6 +325,50 @@ neodesk users delete-preview <id> [flags]
 
 Needs user.delete; only reads. Calls `GET /api/users/{id}/delete-preview`.
 
+## neodesk users erase
+
+Erase an account and its personal data in the records that stay (needs the console).
+
+The server refuses API tokens here: exporting and erasing personal data need a person in the console who confirms with their own password (and two-factor code), as Sign in as does. Run it to see that answer; do it in the console from the account's menu on Users.
+
+```text quoted
+neodesk users erase <id> --recordings delete|keep [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The account ID (see users list) |
+
+| Flag | What it is |
+|---|---|
+| `--recordings delete\|keep` | delete: the recordings of the sessions it ran go; keep: they stay without the name (required) |
+
+Needs user.personal_data; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/users/{id}/erase`.
+
+```bash quoted
+neodesk users erase 7 --recordings keep --yes
+```
+
+## neodesk users export-personal-data
+
+Export everything the server stores about an account as a zip (needs the console).
+
+The server refuses API tokens here: exporting and erasing personal data need a person in the console who confirms with their own password (and two-factor code), as Sign in as does. Run it to see that answer; do it in the console from the account's menu on Users.
+
+```text quoted
+neodesk users export-personal-data <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The account ID (see users list) |
+
+Needs user.personal_data; changes something: needs a token with read and write access. Calls `POST /api/users/{id}/personal-data/export`.
+
+```bash quoted
+neodesk users export-personal-data 7 --output anna.zip
+```
+
 ## neodesk users import
 
 Make accounts from a CSV file.
@@ -482,6 +526,22 @@ neodesk users passkeys <id> [flags]
 | `<id>` | The account ID (see users list) |
 
 Needs user.view; only reads. Calls `GET /api/users/{id}/passkeys`.
+
+## neodesk users personal-data
+
+Show what exporting or erasing an account's personal data takes and what erasing removes.
+
+The answer says whether the export and the erasure are allowed (and why not), what they ask of you, what erasing changes as counts, and the recordings under legal hold that stop the erasure.
+
+```text quoted
+neodesk users personal-data <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The account ID (see users list) |
+
+Needs user.personal_data; only reads. Calls `GET /api/users/{id}/personal-data`.
 
 ## neodesk users require-password-change
 

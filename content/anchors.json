@@ -856,6 +856,8 @@
 		"neodesk-users-create",
 		"neodesk-users-delete",
 		"neodesk-users-delete-preview",
+		"neodesk-users-erase",
+		"neodesk-users-export-personal-data",
 		"neodesk-users-import",
 		"neodesk-users-import-preview",
 		"neodesk-users-invalidate-recovery-codes",
@@ -865,6 +867,7 @@
 		"neodesk-users-organization-add",
 		"neodesk-users-organizations",
 		"neodesk-users-passkeys",
+		"neodesk-users-personal-data",
 		"neodesk-users-require-password-change",
 		"neodesk-users-require-two-factor",
 		"neodesk-users-resend-email-change",
@@ -2065,7 +2068,10 @@
 		"example-an-operator-for-some-devices",
 		"password-rules",
 		"sessions-and-failed-sign-ins",
-		"the-row-menu"
+		"the-row-menu",
+		"export-or-erase-a-persons-data",
+		"what-the-export-holds",
+		"what-erasing-does"
 	],
 	"people/your-account": [
 		"signed-in-devices",
