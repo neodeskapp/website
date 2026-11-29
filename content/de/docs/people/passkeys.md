@@ -38,11 +38,11 @@ Dein Konto hat weiterhin sein Passwort. Meldest du dich mit dem Passwort an, ist
 
 Ein Admin kann die Anmeldung nur mit Passkey ausschalten (siehe [Einstellungen](#settings)). Der Passkey bleibt dann dein zweiter Faktor nach dem Passwort.
 
-## Die Desktop-App und die Befehlszeile {#the-desktop-app-and-the-command-line}
+## NeoDesk Desktop und die Befehlszeile {#neodesk-desktop-and-the-command-line alias=the-desktop-app-and-the-command-line}
 
-Die Passwortanmeldung der Desktop-App und die API können nicht nach einem Passkey fragen. Ein Konto, dessen einziger zweiter Faktor ein Passkey ist oder dessen Rolle einen nutzen muss, bekommt „This account signs in with a passkey or security key. Sign in through the web console instead (Sign in with NeoDesk in the desktop app).“ Wähle in der Desktop-App **Mit NeoDesk anmelden**: Die App öffnet die Konsole in deinem Browser, du meldest dich dort mit dem Passkey an und erlaubst die App (siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
+Die Passwortanmeldung von NeoDesk Desktop und die API können nicht nach einem Passkey fragen. Ein Konto, dessen einziger zweiter Faktor ein Passkey ist oder dessen Rolle einen nutzen muss, bekommt „This account signs in with a passkey or security key. Sign in through the web console instead (Sign in with NeoDesk in the desktop app).“ Wähle in NeoDesk Desktop **Mit NeoDesk anmelden**: Desktop öffnet die Konsole in deinem Browser, du meldest dich dort mit dem Passkey an und erlaubst die Anmeldung (siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
 
-Ein Konto, das zusätzlich die Authenticator-App hat, meldet sich in der Desktop-App weiter mit deren Code an, außer seine Rolle muss einen Passkey nutzen.
+Ein Konto, das zusätzlich die Authenticator-App hat, meldet sich bei NeoDesk Desktop weiter mit dem Code der Authenticator-App an, außer seine Rolle muss einen Passkey nutzen.
 
 ## Mit einem Passkey bestätigen {#confirm-with-a-passkey}
 

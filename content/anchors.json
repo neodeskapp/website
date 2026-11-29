@@ -1896,7 +1896,8 @@
 		"when-someone-has-lost-their-passkeys",
 		"settings",
 		"command-line",
-		"audit-log"
+		"audit-log",
+		"neodesk-desktop-and-the-command-line"
 	],
 	"people/permissions": [
 		"roles-and-permissions",
