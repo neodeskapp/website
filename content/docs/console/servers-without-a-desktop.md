@@ -49,6 +49,13 @@ can't be installed on the same computer.
 **Devices**, **Add computers**, **Server** shows the commands for this
 server. You need **Approve join requests** to see the tab.
 
+The browser and the server both have to reach NeoDesk over HTTPS: the
+console's own address, and the **Public API URL** under **Settings**,
+**General**, **Public client endpoints**, start with `https://`. The server
+confirms a session only over HTTPS, so on plain HTTP the terminal says
+"Can't open a shell here: the server is not reached over HTTPS." See
+[Reverse proxy and TLS](/docs/operations/reverse-proxy-tls).
+
 ### One server: an invite link
 
 Click **Make an invite link** and run the command it shows on the server.

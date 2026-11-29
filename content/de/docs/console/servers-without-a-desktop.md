@@ -51,6 +51,13 @@ lassen sich nicht auf demselben Computer installieren.
 **Geräte**, **Computer hinzufügen**, **Server** zeigt die Befehle für diesen
 Server. Für den Tab brauchst du **Beitrittsanfragen genehmigen**.
 
+Browser und Server müssen NeoDesk beide über HTTPS erreichen: Die Adresse
+der Konsole und die **Öffentliche API-URL** unter **Einstellungen**,
+**Allgemein**, **Öffentliche Client-Endpunkte** beginnen mit `https://`. Der
+Server bestätigt eine Sitzung nur über HTTPS; über einfaches HTTP zeigt das
+Terminal die Meldung des Geräts „Can't open a shell here: the server is not
+reached over HTTPS.“ Siehe [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls).
+
 ### Ein Server: ein Einladungslink {#one-server-an-invite-link}
 
 Klicke **Einladungslink erstellen** und führe den angezeigten Befehl auf dem
