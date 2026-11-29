@@ -1,11 +1,11 @@
 ---
 title: neodesk remote-targets
-description: 11 Befehle. RDP-, VNC- und SSH-Ziele.
+description: 11 Befehle. RDP- und VNC-Ziele.
 order: 41
 quoted: true
 ---
 
-RDP-, VNC- und SSH-Ziele.
+RDP- und VNC-Ziele.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk remote-targets --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 
@@ -29,7 +29,7 @@ Needs remote_target.connect; changes something: needs a token with read and writ
 
 ## neodesk remote-targets create
 
-Add an RDP, VNC or SSH target.
+Add an RDP or VNC target.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
