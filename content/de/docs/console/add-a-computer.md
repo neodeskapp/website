@@ -4,7 +4,7 @@ description: Ein Einladungslink installiert NeoDesk auf einem Computer und verbi
 order: 3
 ---
 
-Ein Einladungslink richtet den NeoDesk-Client auf einem Computer ein und
+Ein Einladungslink richtet NeoDesk Desktop auf einem Computer ein und
 verbindet ihn mit deinem Server. Die Person am Computer öffnet den Link und
 installiert den Client. Danach erscheint der Computer unter **Geräte**, schon
 genehmigt, mit dem Namen und dem Ordner, die du gewählt hast. Niemand tippt eine
@@ -36,9 +36,10 @@ RustDesk-Client nimmst du stattdessen die Werte unter **Geräte**,
 **Computer hinzufügen** sammelt alle Wege, auf denen ein Computer auf den Server
 kommt, jeden als Tab für die Konten, die ihn nutzen dürfen:
 **Einladungen und Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
-**Support-Agenten**, **Empfänger-App** und **Manuelle Einrichtung**.
-**Empfänger-App** installiert die App für die Person am Computer still auf
-vielen Windows-Computern; siehe [Die Empfänger-App](/docs/console/companion).
+**NeoDesk Companion**, **Stille Installation** und **Manuelle Einrichtung**.
+**Stille Installation** installiert NeoDesk Companion, die App für die Person
+am Computer, still auf vielen Windows-Computern; siehe
+[NeoDesk Companion](/docs/console/companion).
 
 Jedes Feld der Einladung ist optional:
 
@@ -119,13 +120,13 @@ Seite die Schritte für den Mac: NeoDesk in Programme ziehen, öffnen,
 zurückkommen und **NeoDesk öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
-Die Downloads sind die offiziellen Releases des NeoDesk-Clients. Dein Server
+Die Downloads sind die offiziellen Releases von NeoDesk Desktop. Dein Server
 holt sie von GitHub, prüft ihre Signatur und liefert sie selbst aus. Hat er
 noch kein Release, sagt die Seite, dass es gerade keinen Download gibt.
 
-Unter Linux installiert der Befehl das Paket des Clients mit der Paketverwaltung
+Unter Linux installiert der Befehl das Paket von NeoDesk Desktop mit der Paketverwaltung
 des Systems (apt-get, dnf, zypper oder yum) und lässt den Computer dann deinem
-Server beitreten. Der NeoDesk-Client installiert sich neben einem normalen
+Server beitreten. NeoDesk Desktop installiert sich neben einem normalen
 RustDesk und lässt es, wo es ist: Er läuft als eigener Dienst,
 `neodesk.service`, und sein Programm ist `/usr/bin/neodesk`. Der Befehl
 installiert den Build, den dein Server anbietet, auch dann, wenn die
@@ -181,7 +182,7 @@ Einladung schon verbraucht ist. Siehe
 ## Ein Computer tritt erneut bei {#a-computer-that-joins-again}
 
 Die ID eines Computers ist kein Geheimnis, deshalb prüft der Server, wer unter
-einer ID beitritt, die er schon kennt. Ein NeoDesk-Client ab 1.5.0 weist mit
+einer ID beitritt, die er schon kennt. NeoDesk Desktop ab 1.5.0 weist mit
 dem Schlüssel des Computers nach, dass er dieser Computer ist, und tritt wie
 gewohnt erneut bei. Ein neuer Computer, den der Server noch nicht kennt, tritt
 mit jeder Client-Version bei.

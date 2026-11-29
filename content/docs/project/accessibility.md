@@ -1,6 +1,6 @@
 ---
 title: Accessibility statement
-description: How accessible the NeoDesk console, NeoDesk Desktop, the website and the mails are today, how we tested, what doesn't work yet, and how to report a problem.
+description: How accessible the NeoDesk console, NeoDesk Desktop, the website and the mails are, how we tested, what doesn't work yet, and how to report a problem.
 order: 3
 icon: fact_check
 ---
@@ -32,8 +32,8 @@ tests with screen readers are still open.
 
 ## How we tested
 
-Last check: 26 November 2026. The checks of the console and the desktop
-client belong to the changes for their next releases, which are in review.
+Last check: 26 November 2026. The checks of the console and NeoDesk
+Desktop belong to the changes for their next releases, which are in review.
 
 - **Automated:** axe-core 4.14 on every page of the console, signed in and
   signed out, in light and dark, at 320 and 1280 pixels wide, and on all 24

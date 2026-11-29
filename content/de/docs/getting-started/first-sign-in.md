@@ -165,8 +165,8 @@ andere Konten sehen die Seiten, die ihre Rolle erlaubt, siehe
 
 **Computer hinzufügen** sammelt alle Wege, auf denen ein Computer auf den
 Server kommt, als Tabs: **Einladungen und Installationslinks**,
-**Gerätetokens**, **Kopplungscodes**, **Support-Agenten** und
-**Manuelle Einrichtung**. Jeder Tab erscheint nur für Konten, die ihn nutzen
+**Gerätetokens**, **Kopplungscodes**, **NeoDesk Companion**,
+**Stille Installation** und **Manuelle Einrichtung**. Jeder Tab erscheint nur für Konten, die ihn nutzen
 dürfen; **Manuelle Einrichtung** mit den Werten, die ein Client braucht,
 erscheint für alle. Siehe [Computer hinzufügen](/docs/console/add-a-computer).
 
@@ -269,7 +269,7 @@ funktionieren also weiter.
 
 ## Nächste Schritte {#next-steps}
 
-- [Computer hinzufügen](/docs/console/add-a-computer) mit dem NeoDesk-Client
+- [Computer hinzufügen](/docs/console/add-a-computer) mit NeoDesk Desktop
   oder [einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client)
 - [Die Übersicht](/docs/console/overview) und
   [die Geräteliste](/docs/console/devices)

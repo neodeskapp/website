@@ -1038,7 +1038,8 @@
 		"sign-in-page",
 		"download-page",
 		"web-remote-client",
-		"client-app"
+		"client-app",
+		"neodesk-viewer"
 	],
 	"console/settings/email": [
 		"mail-server",
@@ -1068,7 +1069,8 @@
 		"wake-on-lan",
 		"in-the-neodesk-client",
 		"in-stock-rustdesk",
-		"sign-in-at-the-lock-screen"
+		"sign-in-at-the-lock-screen",
+		"in-neodesk-desktop"
 	],
 	"development/api": [
 		"where-it-listens",
@@ -1099,7 +1101,8 @@
 		"heartbeat-fields",
 		"telemetry-snapshots-and-commands",
 		"the-envelope",
-		"connection-mode"
+		"connection-mode",
+		"the-companion-generator"
 	],
 	"development/building": [
 		"what-you-need",
@@ -1217,7 +1220,8 @@
 		"clean-room-workflow",
 		"the-support-agent-boundary",
 		"schema-rules",
-		"safeguards-in-the-repository"
+		"safeguards-in-the-repository",
+		"the-companion-boundary"
 	],
 	"development/releasing": [
 		"branches",
@@ -1253,7 +1257,9 @@
 		"6-a-release-of-rustdesks-server",
 		"7-close-out",
 		"the-upstream-watch",
-		"link-schemes"
+		"link-schemes",
+		"what-needs-neodesks-apps",
+		"neodesk-viewer"
 	],
 	"development/security-model": [
 		"trust-boundaries",
@@ -1701,7 +1707,8 @@
 		"what-the-browser-loads",
 		"installers-and-docker",
 		"report-a-connection-this-page-misses",
-		"this-website"
+		"this-website",
+		"neodesk-companion-releases"
 	],
 	"use-cases/company-it": [
 		"sign-in-with-the-companys-accounts",

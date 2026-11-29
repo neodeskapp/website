@@ -90,25 +90,25 @@ Unterhaltung ist dann mit dem Ticket verknüpft. Siehe
 
 Eine Zeile unter dem Kopf sagt, ob deine Nachrichten gerade jemanden erreichen:
 
-- „Die Person sieht deine Nachrichten jetzt in der NeoDesk-App.“ Die NeoDesk-App
-  des Computers hält den Chat offen.
+- „Die Person sieht deine Nachrichten jetzt in der NeoDesk-App.“ NeoDesk Desktop
+  oder der Companion auf dem Computer hält den Chat offen.
 - „Der Agent des Computers empfängt deine Nachrichten.“ Auf dem Computer läuft
   ein Agent, der Chatnachrichten annimmt.
 - „Gerade nicht erreichbar. Die Person sieht deine Nachrichten, sobald der Chat
   der NeoDesk-App öffnet, oder in einer Fernsitzung.“ Der Server hebt auf, was du
   schreibst.
 
-Das Chatfenster der NeoDesk-App kommt mit einem Client-Release nach 1.5.0-rc.7.
+Das Chatfenster kommt mit Releases von NeoDesk Desktop nach 1.5.0-rc.7.
 Mit 1.5.0-rc.7 oder älter und mit einem RustDesk-Client kann die Person nur in
 einer Fernsitzung lesen und antworten.
 
-Die [Empfänger-App](/docs/console/companion) hält den Chat offen, solange
-sie installiert ist: Die Person liest und antwortet unter **Nachrichten** und
+[NeoDesk Companion](/docs/console/companion) hält den Chat offen, solange
+er installiert ist: Die Person liest und antwortet unter **Nachrichten** und
 bekommt für jede neue Nachricht eine Benachrichtigung.
 
-Die NeoDesk-App erreicht den Chat und sendet und holt seine Dateien über den
-API-Port des Servers (standardmäßig 21121), über den sie auch alles andere
-schickt, oder über die Adresse der Konsole. Ein weiterer Port muss nicht offen
+NeoDesk Desktop und der Companion erreichen den Chat und senden und holen seine
+Dateien über den API-Port des Servers (standardmäßig 21121), über den sie auch
+alles andere schicken, oder über die Adresse der Konsole. Ein weiterer Port muss nicht offen
 sein.
 
 ### In einer Fernsitzung {#in-a-remote-session}
@@ -237,7 +237,7 @@ findet sie auch, zum Beispiel mit „chat mit computern“.
 | **Chat mit Computern** | Ein | Aus: Computer können den Chat nicht öffnen, und die Konsole erreicht die Personen daran nicht per Chat. |
 
 Schaltest du **Chat mit Computern** aus, lehnt der Server den Chat jedes
-Computers ab und schließt die Chats, die offen sind. Die NeoDesk-App zeigt dann
-keinen Chat. Der Chat zwischen Kollegen funktioniert weiter, und **Support**
+Computers ab und schließt die Chats, die offen sind. Desktop und der Companion zeigen
+dann keinen Chat. Der Chat zwischen Kollegen funktioniert weiter, und **Support**
 sagt, dass der Chat mit Computern aus ist. Jede Änderung dieser Einstellungen
 steht im Audit-Protokoll.

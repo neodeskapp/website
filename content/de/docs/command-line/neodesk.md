@@ -52,9 +52,9 @@ bloßes `sudo neodesk` in einem Terminal öffnet das Menü des Installers. Ohne
 Terminal, etwa in cron oder in einem Skript über ssh, zeigt ein bloßes
 `neodesk` die Hilfe der Kommandozeile.
 
-Auf einem Computer, auf dem auch der NeoDesk-Desktop-Client läuft, gibt
-`neodesk` die eigenen Optionen des Clients, etwa `--join`, `--service`,
-`--password` und `--connect`, an den Client unter `/usr/bin/neodesk` weiter,
+Auf einem Computer, auf dem auch NeoDesk Desktop läuft, gibt
+`neodesk` die eigenen Optionen der App, etwa `--join`, `--service`,
+`--password` und `--connect`, an die App unter `/usr/bin/neodesk` weiter,
 ebenso einen Beitritts- oder Support-Link, der allein dasteht. `--config` und
 `--version` bleiben bei der Kommandozeile, `--update`, `--uninstall` und
 `--relay` beim Installer.

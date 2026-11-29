@@ -16,11 +16,11 @@ Administrator.
 ## Wie die Arbeit zum Computer kommt {#how-the-work-reaches-a-computer}
 
 Der Server gibt jeden Auftrag mit der Antwort auf den nächsten Heartbeat an den
-Computer, und die NeoDesk-App führt ihn dort aus. Ein Computer, der offline
+Computer, und NeoDesk Desktop führt ihn dort aus. Ein Computer, der offline
 ist, bekommt seinen Auftrag, wenn er zurückkommt: Eine Aufgabe wartet bis zu
-sieben Tage, eine Ressourcenliste oder ein Scan einen Tag. Die
-[Empfänger-App](/docs/console/companion) nimmt Flottenarbeit an wie die
-volle App. Die Schnellhilfe-App nimmt keine an, und der Server lässt sie aus,
+sieben Tage, eine Ressourcenliste oder ein Scan einen Tag. Der installierte
+[NeoDesk Companion](/docs/console/companion) nimmt Flottenarbeit an wie
+Desktop. Der Companion in einer Schnellhilfe-Sitzung nimmt keine an, und der Server lässt sie aus,
 wenn eine Gruppe oder Organisation sie mitbringt.
 
 Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die

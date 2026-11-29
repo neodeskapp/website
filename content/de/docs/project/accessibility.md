@@ -7,7 +7,7 @@ order: 3
 NeoDesk soll für alle nutzbar sein: mit Screenreader, allein mit der
 Tastatur, mit Bildschirmlupe, in einem Kontrastdesign, per Sprache oder mit
 einem Schalter. Diese Erklärung sagt, wie weit wir sind. Sie gilt für die
-Webkonsole von NeoDesk {{VERSION}}, den Desktop-Client 1.5, diese Website
+Webkonsole von NeoDesk {{VERSION}}, NeoDesk Desktop 1.5, diese Website
 mit ihrer Dokumentation und die Mails, die der Server verschickt.
 
 ## Standard und Stand
@@ -19,7 +19,7 @@ geprüft haben.
 
 - **Webkonsole:** teilweise erfüllt, nicht vollständig geprüft. Was noch
   fehlt, steht unten.
-- **Desktop-Client:** noch nicht erfüllt. Unter Windows bekommen
+- **NeoDesk Desktop:** noch nicht erfüllt. Unter Windows bekommen
   Screenreader nichts von ihm. Das beheben wir zuerst.
 - **Website und Dokumentation:** teilweise erfüllt, nicht vollständig
   geprüft. Ein Farbpaar liegt unter der Grenze.
@@ -31,8 +31,8 @@ A und AA und Tests mit Screenreadern stehen noch aus.
 
 ## Wie wir getestet haben
 
-Letzte Prüfung: 26. November 2026. Die Prüfungen der Konsole und des
-Desktop-Clients gehören zu den Änderungen für ihre nächsten Versionen, die
+Letzte Prüfung: 26. November 2026. Die Prüfungen der Konsole und von NeoDesk
+Desktop gehören zu den Änderungen für ihre nächsten Versionen, die
 gerade geprüft werden.
 
 - **Automatisch:** axe-core 4.14 auf jeder Seite der Konsole, angemeldet
@@ -53,7 +53,7 @@ gerade geprüft werden.
   dass sie gespeichert ist, einen Benutzer anlegen, einen Anmeldefehler
   lesen und darauf reagieren, sich mit einem eingefügten Zwei-Faktor-Code
   anmelden.
-- **Desktop-Client:** die Barrierefreiheitsprüfungen von Flutter
+- **NeoDesk Desktop:** die Barrierefreiheitsprüfungen von Flutter
   (Zielgrößen, Beschriftungen, Textkontrast) auf den Ansichten, die sich
   ohne Server testen lassen.
 - **Screenreader: noch nicht.** Mit NVDA, JAWS, der Sprachausgabe von
@@ -67,9 +67,9 @@ gerade geprüft werden.
 
 | Was | Wen es betrifft | Stand |
 |---|---|---|
-| Der Desktop-Client gibt Screenreadern unter Windows gar keine Informationen. | Screenreader-Nutzende | Offen |
-| Im Desktop-Client 1.5 lassen sich mehrere Bedienelemente (Titelleiste, Tabs, Einstellungsseiten, Dateilisten, die Verbindungsanfrage) nicht mit der Tastatur erreichen, und eine Sitzung hält die Tastatur fest. | Wer mit Tastatur oder Schalter bedient | Eine Korrektur für die nächste Version des Clients ist in Prüfung; sie erscheint, sobald sie in unserem Labor geprüft ist |
-| Der Desktop-Client 1.5 folgt nicht der Textgröße des Systems und nicht der Einstellung für hohen Kontrast. | Menschen mit Sehbehinderung | Eine Korrektur für die nächste Version des Clients ist in Prüfung; sie erscheint, sobald sie in unserem Labor geprüft ist |
+| NeoDesk Desktop gibt Screenreadern unter Windows gar keine Informationen. | Screenreader-Nutzende | Offen |
+| In NeoDesk Desktop 1.5 lassen sich mehrere Bedienelemente (Titelleiste, Tabs, Einstellungsseiten, Dateilisten, die Verbindungsanfrage) nicht mit der Tastatur erreichen, und eine Sitzung hält die Tastatur fest. | Wer mit Tastatur oder Schalter bedient | Eine Korrektur für die nächste Version des Clients ist in Prüfung; sie erscheint, sobald sie in unserem Labor geprüft ist |
+| NeoDesk Desktop 1.5 folgt nicht der Textgröße des Systems und nicht der Einstellung für hohen Kontrast. | Menschen mit Sehbehinderung | Eine Korrektur für die nächste Version des Clients ist in Prüfung; sie erscheint, sobald sie in unserem Labor geprüft ist |
 | Auf der Website zeigen Codebeispiele Schlüsselwörter und den Kopierknopf in einem Blau, das im hellen Modus 4.27:1 statt 4.5:1 erreicht. | Menschen mit Sehbehinderung | Offen |
 | Die Mails wurden im Browser geprüft, nicht in echten Mailprogrammen wie Outlook und Gmail und nicht in deren dunklem Modus. | Wer Mails mit Screenreader oder im dunklen Modus liest | Offen |
 
@@ -80,7 +80,7 @@ Dateiübertragung und die Zwischenablage. Wer mit Screenreader den Inhalt
 des entfernten Bildschirms braucht, kann auf dem entfernten Computer einen
 Screenreader starten und den Ton der Sitzung einschalten. Im Browser hält
 der entfernte Bildschirm die Tastatur nie fest: F8 oder Strg+Alt+Umschalt+G
-gibt sie zurück. Der Desktop-Client 1.5 hält sie noch fest (siehe Tabelle);
+gibt sie zurück. NeoDesk Desktop 1.5 hält sie noch fest (siehe Tabelle);
 die Korrektur für die nächste Version des Clients gibt sie mit
 Strg+Alt+Umschalt+G zurück (Befehl+Wahl+Umschalt+G auf dem Mac).
 
@@ -91,5 +91,5 @@ Schreib an [support@neode.sk](mailto:support@neode.sk). Sag uns bitte:
 - wo es passiert ist: die Seite oder das Fenster, und was du tun wolltest
 - was schiefging: was du erwartet hast und was passiert ist
 - womit du arbeitest: deine Hilfstechnik und ihre Version (zum Beispiel
-  NVDA 2025.3), der Browser oder der NeoDesk-Client und seine Version, und
+  NVDA 2025.3), der Browser oder die NeoDesk-App und ihre Version, und
   das Betriebssystem

@@ -30,8 +30,8 @@ Dann [meldest du dich zum ersten Mal an](/docs/getting-started/first-sign-in),
 Lege unter **Personen**, **Organisationen** für jeden Kunden eine Organisation
 an. Im Tab **Geräte** ordnest du die Computer des Kunden zu, und im Tab
 **Benutzer** fügst du die Leute hinzu, die mit ihnen arbeiten: die Konten
-deiner Techniker oder eine Client-Anmeldung für jemanden beim Kunden, der den
-NeoDesk-Client nutzt.
+deiner Techniker oder eine Client-Anmeldung für jemanden beim Kunden, der
+NeoDesk Desktop nutzt.
 
 ![Die Seite Organisationen mit drei Organisationen und der Zahl ihrer Benutzer und Geräte](shot:organizations)
 
@@ -48,7 +48,7 @@ Konsole sehen, schränkt sie nicht ein; dafür gibt es
 
 Öffne **Geräte**, wähle **Computer hinzufügen**, wähle den Ordner des Kunden
 und schick den Einladungslink. Die Person am Computer installiert über den Link
-den NeoDesk-Client, und der Computer erscheint in diesem Ordner, schon
+NeoDesk Desktop, und der Computer erscheint in diesem Ordner, schon
 genehmigt. Für ein ganzes Büro stellst du **Kann benutzt werden** auf
 **25-mal** und lässt den Namen leer.
 
@@ -69,7 +69,7 @@ E-Mail, wenn E-Mail eingerichtet ist.
 
 ![Der Dialog Schnellhilfe mit Sitzungslink und QR-Code, der auf die Person wartet](shot:quick-support)
 
-Der Kunde öffnet den Link, lädt NeoDesk Schnellhilfe herunter, prüft, dass
+Der Kunde öffnet den Link, lädt NeoDesk Companion herunter, prüft, dass
 dort dein Name steht, und klickt auf **Erlauben**. **Verbinden** öffnet seinen
 Bildschirm in deinem Browser, ohne ID und ohne Passwort. Schließt er die App,
 endet die Sitzung. Installiert wird nichts. Siehe
@@ -127,7 +127,7 @@ und [Abrechnung](/docs/console/billing).
 
 ## Bevor du anfängst {#before-you-start}
 
-- Schnellhilfe und **Computer hinzufügen** geben den NeoDesk-Client aus. Dein
+- Die Schnellhilfe gibt NeoDesk Companion aus, **Computer hinzufügen** NeoDesk Desktop. Dein
   Server holt die signierten Client-Releases von GitHub und braucht dafür
   Zugriff; siehe [Datenschutz](/docs/project/privacy).
 - Sitzungen im Browser laufen immer über das Relay und damit über die

@@ -30,8 +30,8 @@ the admin password and set the address clients use.
 Under **People**, **Organizations**, create one organization for each
 customer. On its **Devices** tab you assign the customer's computers, and on
 its **Users** tab you add the people who work with them: your technicians'
-accounts, or a client sign-in for someone at the customer who uses NeoDesk's
-client.
+accounts, or a client sign-in for someone at the customer who uses NeoDesk
+Desktop.
 
 ![The Organizations page with three organizations and their user and device counts](shot:organizations)
 

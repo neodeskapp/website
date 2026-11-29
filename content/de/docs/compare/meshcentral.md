@@ -35,13 +35,13 @@ MeshAgent-Geräte sowie RDP- und VNC-Hosts in einer Geräteliste haben willst.
 | Server läuft auf | Docker, Linux mit systemd (x86-64, arm64, armv7), 64-Bit-Windows | Windows, Linux, macOS und FreeBSD |
 | Installation | Das veröffentlichte Docker-Image oder Installationsskripte, die ein Release herunterladen. Ohne Node.js | `npm install meshcentral`, mit Node.js und npm. Die Doku hat auch eine Anleitung für Docker mit einem offiziellen Image |
 | Datenbank | SQLite oder PostgreSQL | MongoDB, PostgreSQL, MariaDB oder MySQL, oder eine lokale Datenbank: standardmäßig NeDB, SQLite oder AceBase |
-| Was sich verbindet | Der normale RustDesk-Client, der NeoDesk-Client, der unveränderte MeshAgent sowie RDP- und VNC-Hosts ohne Agenten | MeshAgent unter Windows, Linux, macOS und FreeBSD, ein Android-Agent und Computer mit Intel AMT |
-| Gesteuert wird aus | Einem Browser auf Desktop oder Tablet, der RustDesk-App, dem NeoDesk-Client | Dem Browser; dazu gibt es eine mobile Website |
+| Was sich verbindet | Der normale RustDesk-Client, NeoDesk Desktop und NeoDesk Companion, der unveränderte MeshAgent sowie RDP- und VNC-Hosts ohne Agenten | MeshAgent unter Windows, Linux, macOS und FreeBSD, ein Android-Agent und Computer mit Intel AMT |
+| Gesteuert wird aus | Einem Browser auf Desktop oder Tablet, der RustDesk-App, NeoDesk Desktop | Dem Browser; dazu gibt es eine mobile Website |
 | Anmeldung | Passwort mit Codes aus einer Authenticator-App, LDAP oder Active Directory, OIDC | SAML, OAuth2 und OpenID Connect, LDAP; Anmeldung in zwei Schritten mit einer Authenticator-App; YubiKey |
 | Werkzeuge am Gerät | Remote Desktop mit Dateiübertragung. Bei MeshAgent-Geräten zusätzlich Terminal, Dateien, Port-Weiterleitungen und Energiebefehle | Die Tabs Desktop, Terminal und Files, dazu die Tabs General, Events, Details, Intel AMT und Console |
 | Aufzeichnung | In NeoDesk Viewer, der im Browser läuft, als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | „Record Session to file“ im Tab Desktop |
 | Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Der Tab Events jedes Agenten, „your audit log“ |
-| Um Hilfe bitten | Ein Schnellhilfe-Link und Hilfeanfragen aus dem NeoDesk-Client | MeshCentral Assistant, ein Werkzeug im Infobereich, das den Zustand des Agenten zeigt und eine Hilfeanfrage senden kann |
+| Um Hilfe bitten | Ein Schnellhilfe-Link, und Nachrichten und Tickets aus NeoDesk Companion | MeshCentral Assistant, ein Werkzeug im Infobereich, das den Zustand des Agenten zeigt und eine Hilfeanfrage senden kann |
 
 ## Was MeshCentral besser kann {#what-meshcentral-does-better}
 

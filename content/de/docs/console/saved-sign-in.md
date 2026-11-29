@@ -81,7 +81,7 @@ Wiederholen.
 
 ## Was mit welchem Client geht {#what-works-with-which-client}
 
-Wie die Daten an den Sperrbildschirm kommen, hängt vom NeoDesk-Client auf dem
+Wie die Daten an den Sperrbildschirm kommen, hängt von der Version von NeoDesk Desktop auf dem
 Computer ab.
 
 ### Client 1.5.0-rc.7 und älter {#the-client-150-rc7-and-older}
@@ -99,7 +99,7 @@ offenen Desktop dort landen würde, wo gerade der Fokus liegt.
 
 ### Clients nach 1.5.0-rc.7 {#clients-after-150-rc7}
 
-Ein späterer NeoDesk-Client, der noch nicht veröffentlicht ist, öffnet die
+Ein späteres Release von NeoDesk Desktop öffnet die
 Daten selbst. Der Server versiegelt sie für das NeoDesk dieses Computers, der
 Viewer reicht das versiegelte Paket nur weiter, und der NeoDesk-Dienst des
 Computers gibt sie an seinem eigenen Sperrbildschirm ein. Das Passwort kommt

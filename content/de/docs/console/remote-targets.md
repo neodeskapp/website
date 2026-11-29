@@ -4,7 +4,7 @@ description: Computer ohne RustDesk-Client hinzufügen, das Gateway einrichten, 
 order: 9
 ---
 
-Ein RDP- oder VNC-Ziel ist ein Computer ohne RustDesk- oder NeoDesk-Client, etwa ein Windows-PC mit eingeschaltetem Remotedesktop oder ein Linux-Rechner mit VNC-Server. Der Server verbindet sich mit ihm, und Benutzer arbeiten darauf in einem Browser-Tab über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Der Browser spricht nur mit der Konsole. Der Server baut die Verbindung zum Computer auf und setzt ein gespeichertes Passwort selbst ein, sodass dieses Passwort nie beim Browser ankommt.
+Ein RDP- oder VNC-Ziel ist ein Computer ohne RustDesk und ohne NeoDesk-App, etwa ein Windows-PC mit eingeschaltetem Remotedesktop oder ein Linux-Rechner mit VNC-Server. Der Server verbindet sich mit ihm, und Benutzer arbeiten darauf in einem Browser-Tab über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Der Browser spricht nur mit der Konsole. Der Server baut die Verbindung zum Computer auf und setzt ein gespeichertes Passwort selbst ein, sodass dieses Passwort nie beim Browser ankommt.
 
 ## Was der Server braucht {#what-the-server-needs}
 

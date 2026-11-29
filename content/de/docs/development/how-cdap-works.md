@@ -4,13 +4,13 @@ description: Wofür CDAP steht, wozu es da ist und wie Gerät, Gateway und Konso
 order: 13
 ---
 
-CDAP steht für **Connected Device Access Protocol**. Es ist das Protokoll von NeoDesk für Geräte, auf denen der NeoDesk-Client nicht laufen kann: Sensoren, Steuerungen, Kameras, Netzwerkgeräte, SCADA-Systeme und Agenten. So ein Gerät verbindet sich mit dem Server, und CDAP gibt der Konsole Zugriff darauf: auf seine Werte, seine Bedienelemente und bei manchen Geräten auf ein Terminal, den Bildschirm, einen Videostream oder die Dateien.
+CDAP steht für **Connected Device Access Protocol**. Es ist das Protokoll von NeoDesk für Geräte, auf denen NeoDesk Desktop nicht laufen kann: Sensoren, Steuerungen, Kameras, Netzwerkgeräte, SCADA-Systeme und Agenten. So ein Gerät verbindet sich mit dem Server, und CDAP gibt der Konsole Zugriff darauf: auf seine Werte, seine Bedienelemente und bei manchen Geräten auf ein Terminal, den Bildschirm, einen Videostream oder die Dateien.
 
 Diese Seite erklärt die Teile und wie sie zusammenarbeiten. Die Nachrichten selbst stehen unter [CDAP-Protokoll](/docs/development/cdap-protocol), die fertigen Clients unter [CDAP-SDKs und Bridges](/docs/development/cdap-sdks), und wie du das Gateway betreibst und die Geräte in der Konsole nutzt, unter [CDAP-Geräte](/docs/console/cdap).
 
 ## Wozu es da ist {#what-it-is-for}
 
-Ein Computer mit dem NeoDesk-Client verbindet sich über das RustDesk-Protokoll, und du steuerst ihn wie einen Desktop. Ein Temperatursensor hat keinen Desktop, und eine SPS spricht nur Modbus. CDAP deckt diese Geräte ab, ohne dass die Konsole vorher etwas über sie wissen muss: Das Gerät beschreibt sich selbst, und die Konsole baut seine Seite aus dieser Beschreibung. Für eine neue Art von Gerät schreibst du ein kleines Programm für das Gerät und änderst nichts am Server.
+Ein Computer mit NeoDesk Desktop verbindet sich über das RustDesk-Protokoll, und du steuerst ihn wie einen Desktop. Ein Temperatursensor hat keinen Desktop, und eine SPS spricht nur Modbus. CDAP deckt diese Geräte ab, ohne dass die Konsole vorher etwas über sie wissen muss: Das Gerät beschreibt sich selbst, und die Konsole baut seine Seite aus dieser Beschreibung. Für eine neue Art von Gerät schreibst du ein kleines Programm für das Gerät und änderst nichts am Server.
 
 ## Die Teile {#the-parts}
 

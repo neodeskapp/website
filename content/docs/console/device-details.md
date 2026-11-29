@@ -59,7 +59,7 @@ When there are no values, both sections say why:
 - "This device's client doesn't send usage data. Stock RustDesk clients don't; the NeoDesk client does."
 - "The client on this device doesn't send usage data: it is turned off there, or the system doesn't allow it."
 
-NeoDesk Desktop 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update the NeoDesk client to see it." NeoDesk clients after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
+NeoDesk Desktop 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update the NeoDesk client to see it." NeoDesk Desktop releases after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
 
 ### Live data
 

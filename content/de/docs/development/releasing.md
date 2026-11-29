@@ -77,7 +77,7 @@ Der stabile Kanal installiert das neueste stabile Release. In einem Repository o
 
 ### Client-Releases {#client-releases}
 
-Der Desktop-Client wird aus seinem eigenen Repository veröffentlicht, [neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client), mit Tags `desktop-v<version>`. Seine `SHA256SUMS.sig` ist mit demselben Schlüssel signiert, und die Konsole prüft sie, bevor **Computer hinzufügen** und **Schnellhilfe** ein Paket herausgeben.
+NeoDesk Desktop und NeoDesk Companion werden aus ihrem eigenen Repository veröffentlicht, [neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client), mit Tags `desktop-v<version>`. Seine `SHA256SUMS.sig` ist mit demselben Schlüssel signiert, und die Konsole prüft sie, bevor **Computer hinzufügen** und **Schnellhilfe** ein Paket herausgeben.
 
 ### Docker-Images {#docker-images}
 

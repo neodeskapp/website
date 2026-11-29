@@ -52,7 +52,7 @@ Eine Sitzung zu einem RustDesk-Gerät läuft immer über den Relay-Server, nie d
 
 ### HTTPS für jedes Gerät {#https-for-every-device alias=https-for-full-speed}
 
-Über einfaches HTTP von einem anderen Computer aus (nicht `localhost`) spielt der Browser nur H.264-Video ab. Ein RustDesk-Gerät, auch eines mit dem NeoDesk-Client, schickt H.264 nur, wenn sein Computer einen Hardware-Encoder für H.264 hat. Jedes andere Gerät schickt VP9, und das kann der Viewer über einfaches HTTP nicht zeigen. Über HTTPS dekodiert der Browser das Video mit WebCodecs, auch VP9, wo es geht in Hardware, und jedes Gerät erscheint.
+Über einfaches HTTP von einem anderen Computer aus (nicht `localhost`) spielt der Browser nur H.264-Video ab. Ein RustDesk-Gerät, auch eines mit NeoDesk Desktop, schickt H.264 nur, wenn sein Computer einen Hardware-Encoder für H.264 hat. Jedes andere Gerät schickt VP9, und das kann der Viewer über einfaches HTTP nicht zeigen. Über HTTPS dekodiert der Browser das Video mit WebCodecs, auch VP9, wo es geht in Hardware, und jedes Gerät erscheint.
 
 Wird die Konsole von einem anderen Computer über einfaches HTTP geöffnet, sagt der Viewer das in einer Leiste: „Über einfaches HTTP spielt dieser Browser nur H.264-Video ab. Geräte ohne H.264-Encoder können nicht angezeigt werden. Öffne die Konsole über HTTPS, um jedes Gerät zu sehen.“ Eine Sitzung zu einem Gerät ohne H.264-Encoder endet dann mit dem Namen des Geräts und „kann über einfaches HTTP nicht angezeigt werden.“, gefolgt von „Dieses Gerät hat keinen H.264-Encoder, und über HTTP spielt der Browser nur H.264 ab. Öffne die Konsole über HTTPS, um seinen Bildschirm zu sehen.“ **So richtest du HTTPS ein** daneben öffnet [Reverse Proxy und TLS](/docs/operations/reverse-proxy-tls). Ein Gerät mit H.264-Encoder erscheint. Über einfaches HTTP bietet **Videocodec** nur **Automatisch (empfohlen)** und **H264** an, und der Viewer bittet das Gerät um höchstens 30 Bilder pro Sekunde.
 
@@ -141,11 +141,11 @@ Text bis 4 MB und Bilder bis 8 MB gehen an den entfernten Computer, und der entf
 
 **Zwischenablage einfügen** unter **Tastatur** schickt die Zwischenablage dieses Computers ebenfalls. Lässt der Browser die Seite sie nicht lesen, sagt der Viewer, dass du stattdessen Strg+V im entfernten Bildschirm drücken sollst.
 
-Eine Kopie aus dem Editor (Notepad) auf einem Windows-Computer mit dem NeoDesk-Client kam in Tests erst mit der nächsten Kopie im Viewer an, eine Kopie zu spät.
+Eine Kopie aus dem Editor (Notepad) auf einem Windows-Computer mit NeoDesk Desktop kam in Tests erst mit der nächsten Kopie im Viewer an, eine Kopie zu spät.
 
 ## Mehrere Bildschirme {#several-displays}
 
-Ein RustDesk-Gerät ab Version 1.2.4, der NeoDesk-Client eingeschlossen, schickt alle seine Bildschirme in einer Sitzung. Hat so ein Gerät mehr als einen Bildschirm, hat **Bildschirme** in der Leiste des Viewers die Teile unten. Ältere Geräte wechseln ihre Bildschirme im selben Menü einzeln.
+Ein RustDesk-Gerät ab Version 1.2.4, NeoDesk Desktop eingeschlossen, schickt alle seine Bildschirme in einer Sitzung. Hat so ein Gerät mehr als einen Bildschirm, hat **Bildschirme** in der Leiste des Viewers die Teile unten. Ältere Geräte wechseln ihre Bildschirme im selben Menü einzeln.
 
 **Bildschirme** hat diese Teile:
 

@@ -110,12 +110,12 @@ Konten, die Geräte freigeben dürfen, finden **Computer hinzufügen** ganz oben
 
 Die Schaltflächen unter den Werten:
 
-- **Mit Code koppeln** erzeugt einen Einmalcode für einen NeoDesk-Agenten. Der Code gilt 10 Minuten. Nur Konten, die Geräte genehmigen dürfen, sehen diese Schaltfläche.
+- **Mit Code koppeln** erzeugt einen Einmalcode für NeoDesk Companion. Der Code gilt 10 Minuten. Nur Konten, die Geräte genehmigen dürfen, sehen diese Schaltfläche.
 - **Alles kopieren** kopiert die vier Werte, einen pro Zeile, jeweils mit seinem Namen.
 - **QR anzeigen** zeigt einen QR-Code, den die RustDesk-App auf einem Handy scannen kann, um die Servereinstellungen auszufüllen.
 - **Mehr** enthält **Deploy-String kopieren** und **Windows-Installationsskript (Intune)**.
 
-Unter den Schaltflächen stehen Links zu **RustDesk herunterladen**, der offiziellen Release-Seite auf GitHub, zu **Support-Agenten** für die Admin-Rollen und zu **Serverschlüssel und QR-Code**. Die letzten beiden öffnen ihre Tabs von [Computer hinzufügen](/docs/console/add-a-computer) unter **Geräte**.
+Unter den Schaltflächen stehen Links zu **RustDesk herunterladen**, der offiziellen Release-Seite auf GitHub, zu **NeoDesk Companion** für die Admin-Rollen und zu **Serverschlüssel und QR-Code**. Die letzten beiden öffnen ihre Tabs von [Computer hinzufügen](/docs/console/add-a-computer) unter **Geräte**.
 
 Wie du diese Werte in einen Client einträgst, steht in [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
 

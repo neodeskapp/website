@@ -111,7 +111,7 @@ explains these.
 
 ## Pair with code
 
-**Pair with code** is for NeoDesk's own client apps. The stock RustDesk client
+**Pair with code** is for NeoDesk's own apps. The stock RustDesk client
 has no field for a code, so use the four values above for it.
 
 1. Choose **Pair with code**. **Server address** is filled in with the client

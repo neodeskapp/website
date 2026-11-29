@@ -1,12 +1,12 @@
 ---
 title: Branding-Einstellungen
-description: Dein Name und Logo auf Konsole, Anmelde- und Downloadseite und in NeoDesk Viewer, und Name, Kontakte, Farbe und Logo der NeoDesk-App.
+description: Dein Name und Logo auf Konsole, Anmelde- und Downloadseite und in NeoDesk Viewer, und Name, Kontakte, Farbe und Logo von Desktop und dem Companion.
 order: 2
 ---
 
 **Einstellungen**, **Branding** bringt deinen Namen auf das, was andere sehen:
 die Seitenleiste und den Browser-Tab der Konsole, die Anmeldeseite, die
-Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und die NeoDesk-App auf den
+Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und NeoDesk Desktop und NeoDesk Companion auf den
 Computern, die du betreust. Jedes Konto kann den Tab öffnen. Ändern braucht
 **Darstellung und Branding ändern**, das Konten mit den Rollen Super-Admin und
 Globaler Administrator standardmäßig haben. Ohne diese Berechtigung fehlt der
@@ -63,13 +63,13 @@ und in der Seitenleiste; sie ist anfangs eingeschaltet.
 
 ## Downloadseite {#download-page}
 
-Die Downloadseite ist die öffentliche Seite, auf der Personen die NeoDesk-App
+Die Downloadseite ist die öffentliche Seite, auf der Personen NeoDesk Desktop
 herunterladen. **Hintergrund** legt fest, was dahinter steht: **Keiner**, eine
 **Farbe**, ein **Farbverlauf** oder ein **Bild**. **"Powered by NeoDesk"
 anzeigen** zeigt den Hinweis auf NeoDesk in ihrer Fußzeile; er ist anfangs
 eingeschaltet.
 
-## Web-Fernzugriff {#web-remote-client}
+## NeoDesk Viewer {#neodesk-viewer alias=web-remote-client}
 
 **Hintergrund** ist hier, was hinter der Geräteliste von
 [Remote Desktop im Browser](/docs/console/remote-in-browser) steht, unter
@@ -77,7 +77,7 @@ eingeschaltet.
 
 ## Client-App {#client-app}
 
-**Client-App** legt fest, was die NeoDesk-App und die Support-App den Personen
+**Client-App** legt fest, was NeoDesk Desktop und NeoDesk Companion den Personen
 zeigen, die sie benutzen. Solange der Server noch die Standardwerte schickt,
 sagt der Abschnitt "Hier ist noch nichts gespeichert".
 
@@ -97,10 +97,10 @@ Computers "Hilfe von" und deinen Firmennamen, mit Telefon, E-Mail und Website
 als Links. Die Titelleiste des Hauptfensters zeigt deinen Namen und dein Logo,
 und Schaltflächen und Links nehmen die Akzentfarbe an.
 
-![Der Startbildschirm der NeoDesk-App mit Name und Logo von Fernhill IT in der Titelleiste und Hilfe von Fernhill IT mit Telefon, E-Mail und Website unten links](shot:client-home-branded "side by side")
+![Der Startbildschirm von NeoDesk Desktop mit Name und Logo von Fernhill IT in der Titelleiste und Hilfe von Fernhill IT mit Telefon, E-Mail und Website unten links](shot:client-home-branded "side by side")
 
 Ein normaler RustDesk-Client bekommt nur den Firmennamen, und nur, wenn er nicht
-NeoDesk ist; siehe [Was den NeoDesk-Client braucht](/docs/development/rustdesk-compatibility#what-needs-neodesks-client).
+NeoDesk ist; siehe [Was die Apps von NeoDesk brauchen](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps).
 
 `neodesk client-branding show` und `neodesk client-branding set` lesen und
 ändern das Branding der Client-App über die Kommandozeile; siehe

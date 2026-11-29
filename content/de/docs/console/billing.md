@@ -41,7 +41,7 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
   API. Einem Ordner lässt sich kein Paket zuweisen.
 - **Wann eine Sitzung zählt.** Der Server beginnt zu zählen, sobald das Relay
   beide Seiten verbunden hat, und hört auf, wenn die Relay-Verbindung endet.
-  Sitzungen im Browser laufen immer über das Relay. Eine Desktop-App, die sich
+  Sitzungen im Browser laufen immer über das Relay. NeoDesk Desktop oder ein RustDesk-Client, der sich
   direkt mit dem anderen Computer verbindet, ohne Relay, wird nicht gezählt.
 - **Rundung.** Jede Sitzung wird auf den Schritt des Pakets aufgerundet, zum
   Beispiel auf volle 15 Minuten. Ein Paket ohne Schritt nimmt

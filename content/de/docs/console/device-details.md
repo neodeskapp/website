@@ -20,7 +20,7 @@ Der Bereich zeigt nur die Tabs, die zum Gerät passen:
 |---|---|
 | **Übersicht** | Jedem Gerät |
 | **Hardware** und **Metriken** | Jedem Gerät außer RDP/VNC-Zielen |
-| **Live-Daten** | Jedem Gerät außer RDP/VNC-Zielen, dem Support-Agenten und gelöschten Geräten |
+| **Live-Daten** | Jedem Gerät außer RDP/VNC-Zielen, NeoDesk Companion und gelöschten Geräten |
 | **Tags und Notizen** | Jedem Gerät |
 | **Aktionen** | Wenn dein Konto mindestens eine Sache mit dem Gerät tun darf |
 
@@ -31,7 +31,7 @@ Ist das Gerät gesperrt, steht oben ein Hinweis, wann und von wem, und der Grund
 - **Aktuelle Auslastung**: **CPU**, **Arbeitsspeicher** und **Festplatte** als Balken, **Netzwerk** mit dem, was das Gerät pro Sekunde empfängt und sendet, und unter **Aktualisiert** die Zeit dieser Werte. [Auslastungsdaten](#usage-data) sagt, welche Clients sie senden und was der Abschnitt zeigt, wenn sie fehlen.
 - **Identität**: **ID**, **Anzeigename**, **Hostname**, **Benutzername**, **Plattform** und, wenn das Gerät sie gesendet hat, seine UUID, **Version** und **Funktionen**.
 - **Verbindung**: nur bei einem RDP/VNC-Ziel, mit Technik, Adresse, dem Umgang mit dem Passwort, TLS und ob das Ziel aktiviert ist.
-- **Verbindungsmodus**: nur bei Clients, die zwischen **Normal** und **Nur eingehend** wechseln können. Wähle den Modus, gib einen Grund an (er kommt ins Audit-Protokoll) und klicke auf **Modus anwenden**. Das Gerät wechselt, wenn es sich das nächste Mal meldet. Beim Support-Agenten sagt dieser Abschnitt nur, dass er bei „nur eingehend“ bleibt.
+- **Verbindungsmodus**: nur bei Clients, die zwischen **Normal** und **Nur eingehend** wechseln können. Wähle den Modus, gib einen Grund an (er kommt ins Audit-Protokoll) und klicke auf **Modus anwenden**. Das Gerät wechselt, wenn es sich das nächste Mal meldet. Bei NeoDesk Companion sagt dieser Abschnitt nur, dass er bei „nur eingehend“ bleibt.
 - **Netzwerk**: **IP-Adresse**, **Ordner** und **Gruppen**.
 - **Zeitstempel**: **Erstmals gesehen** und **Zuletzt gesehen**, dazu **Statusstufe**, wenn die Stufe eines Online-Geräts **Degraded** oder **Critical** ist.
 
@@ -50,15 +50,15 @@ Hat das Gerät nie etwas gemeldet, steht im Tab „Keine Hardwareinformationen v
 
 ### Auslastungsdaten {#usage-data}
 
-Der NeoDesk-Client sendet die Auslastung von CPU, Arbeitsspeicher, Festplatte und Netzwerk mit seinem Heartbeat, alle 60 bis 90 Sekunden. Der Server behält die Werte jedes Heartbeats als Messwert: **Aktuelle Auslastung** zeigt den neuesten, **Auslastungsverlauf** zeichnet alle. Normale RustDesk-Clients senden keine Auslastungsdaten.
+NeoDesk Desktop sendet die Auslastung von CPU, Arbeitsspeicher, Festplatte und Netzwerk mit seinem Heartbeat, alle 60 bis 90 Sekunden. Der Server behält die Werte jedes Heartbeats als Messwert: **Aktuelle Auslastung** zeigt den neuesten, **Auslastungsverlauf** zeichnet alle. Normale RustDesk-Clients senden keine Auslastungsdaten.
 
 Fehlen die Werte, sagen beide Abschnitte, warum:
 
-- „Noch keine Daten. Der Client des Geräts sendet seine ersten Werte innerhalb von zwei Minuten nach dem Start.“ Das Gerät hat einen NeoDesk-Client, der noch keine Werte gesendet hat.
+- „Noch keine Daten. Der Client des Geräts sendet seine ersten Werte innerhalb von zwei Minuten nach dem Start.“ Das Gerät hat NeoDesk Desktop, das noch keine Werte gesendet hat.
 - „Der Client dieses Geräts sendet keine Auslastungsdaten. Der normale RustDesk-Client tut das nicht, der NeoDesk-Client schon.“
 - „Der Client auf diesem Gerät sendet keine Auslastungsdaten: Sie sind dort ausgeschaltet, oder das System erlaubt es nicht.“
 
-Der NeoDesk-Client 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unter Windows 100 % und unter Linux 0 %, und keinen Netzwerkverkehr. Der Server behält ihren CPU-Wert als unbekannt. Das Panel zeigt dann Arbeitsspeicher und Festplatte, keine Zeile **Netzwerk** und kein Netzwerkdiagramm und sagt „Diese Client-Version misst die CPU-Last nicht. Aktualisiere den NeoDesk-Client, um sie zu sehen.“ NeoDesk-Clients nach 1.5.0-rc.7 messen CPU und Netzwerk über die Zeit seit ihrem letzten Heartbeat, und das Panel zeigt alle vier Werte.
+NeoDesk Desktop 1.5.0-rc.7 und ältere messen die CPU-Last nicht: Sie senden unter Windows 100 % und unter Linux 0 %, und keinen Netzwerkverkehr. Der Server behält ihren CPU-Wert als unbekannt. Das Panel zeigt dann Arbeitsspeicher und Festplatte, keine Zeile **Netzwerk** und kein Netzwerkdiagramm und sagt „Diese Client-Version misst die CPU-Last nicht. Aktualisiere den NeoDesk-Client, um sie zu sehen.“ Releases von NeoDesk Desktop nach 1.5.0-rc.7 messen CPU und Netzwerk über die Zeit seit ihrem letzten Heartbeat, und das Panel zeigt alle vier Werte.
 
 ### Live-Daten {#live-data}
 
@@ -79,7 +79,7 @@ Alles, was dein Konto mit dem Gerät tun darf, als Liste mit einer Zeile dazu, w
 - **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Issue a new token** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
 - **Gefahrenbereich**: **Löschen**, das das Gerät ausblendet und seine ID behält oder es endgültig löscht. Siehe [Gelöschte Geräte](/docs/console/devices#deleted-devices).
 
-Beim Support-Agenten, der nur eingehende Verbindungen annimmt, zeigt der Tab statt der Verwaltungsaktionen, was verfügbar ist (grundlegende Statistiken und Remote Desktop). Bei einem gelöschten Gerät bietet er nur **Wiederherstellen** und **Gerät dauerhaft löschen**.
+Beim Companion, der nur eingehende Verbindungen annimmt, zeigt der Tab statt der Verwaltungsaktionen, was verfügbar ist (grundlegende Statistiken und Remote Desktop). Bei einem gelöschten Gerät bietet er nur **Wiederherstellen** und **Gerät dauerhaft löschen**.
 
 ## Ein Gerät bearbeiten {#editing-a-device}
 
@@ -96,7 +96,7 @@ Zum Bearbeiten brauchst du die Berechtigung, Geräte zu bearbeiten. Standardmä�
 | Option | Was sie tut | Was sie braucht |
 |---|---|---|
 | **Web-Remote** (die Schaltfläche **Verbinden**) | Öffnet das Gerät im Browser, ohne etwas zu installieren | Ein Konto, das sich mit Geräten verbinden darf, und einen Browser auf einem Desktop-Rechner oder Tablet. Siehe [Remote Desktop im Browser](/docs/console/remote-in-browser) |
-| **Desktop-Client** (**In NeoDesk öffnen** oder **In RustDesk öffnen** im Zeilenmenü) | Öffnet einen `neodesk://`-Link mit der ID des Geräts, der den NeoDesk-Client auf diesem Computer startet, oder einen `rustdesk://`-Link für das normale RustDesk; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app) | Der NeoDesk-Client oder RustDesk, auf diesem Computer installiert und für diesen Server eingerichtet, siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client) |
+| **Desktop-Client** (**In NeoDesk öffnen** oder **In RustDesk öffnen** im Zeilenmenü) | Öffnet einen `neodesk://`-Link mit der ID des Geräts, der NeoDesk Desktop auf diesem Computer startet, oder einen `rustdesk://`-Link für das normale RustDesk; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop oder RustDesk, auf diesem Computer installiert und für diesen Server eingerichtet, siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client) |
 | **CDAP Snapshot Viewer** | Öffnet in einem neuen Tab einen Viewer, der Bilder des Bildschirms statt eines Live-Streams zeigt | Ein Gerät, das über den Kanal seines Agenten (CDAP) erreichbar ist, nicht nur über RustDesk |
 | **Gastzugriff-Link** | Erstellt einen Link zum Viewer, der für begrenzte Zeit ohne Konto in der Konsole funktioniert | Die Berechtigung, Gastlinks zu erstellen |
 

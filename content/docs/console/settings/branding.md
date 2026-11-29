@@ -1,6 +1,6 @@
 ---
 title: Branding settings
-description: Your name and logo on the console, the sign-in and download pages and NeoDesk Viewer, and the name, contacts, colour and logo of NeoDesk Desktop and NeoDesk Companion.
+description: Your name and logo on the console, the sign-in and download pages and NeoDesk Viewer, and the name, contacts, colour and logo of Desktop and the Companion.
 order: 2
 icon: brush
 related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/development/rustdesk-compatibility

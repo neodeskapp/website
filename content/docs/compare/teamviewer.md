@@ -10,7 +10,7 @@ logo: teamviewer.svg
 
 TeamViewer is a remote access service: TeamViewer runs the servers, and you
 buy a yearly subscription. NeoDesk is a server you run yourself, open source
-under the AGPL-3.0, that the RustDesk client and NeoDesk's own client connect
+under the AGPL-3.0, that the RustDesk client and NeoDesk's own apps connect
 to. Every fact about TeamViewer on this page comes from TeamViewer's own pages,
 read on 25 November 2026 and listed under [Sources](#sources).
 

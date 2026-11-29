@@ -4,7 +4,7 @@ description: Die Regeln zur Barrierefreiheit, die Komponenten, die sie einhalten
 order: 6
 ---
 
-NeoDesk zielt in Konsole, Desktop-Client, Website und Mails auf WCAG 2.2
+NeoDesk zielt in Konsole, NeoDesk Desktop, Website und Mails auf WCAG 2.2
 Stufe AA. EN 301 549 und die BITV 2.0 bauen auf diesen Kriterien auf und
 stellen eigene Anforderungen dazu, die wir noch nicht geprüft haben. Wo AAA
 wenig kostet (7:1 für Fließtext, 44 px große Ziele, keine Zeitlimits),
@@ -74,7 +74,7 @@ lehnen positives `tabindex` und Klick-Handler auf Elementen ab, die keine
 Bedienelemente sind; schalte sie nicht ohne einen Kommentar ab, der sagt,
 warum.
 
-Im Desktop-Client nimm die gemeinsamen Widgets in
+In NeoDesk Desktop und im Companion nimm die gemeinsamen Widgets in
 `flutter/lib/common/widgets/` (die `Nd*`-Widgets). Sie bringen Fokus,
 `Semantics` mit Rolle, Name und Zustand und die Tastatur mit. Ein
 `GestureDetector` oder `InkWell` allein ist kein Bedienelement.

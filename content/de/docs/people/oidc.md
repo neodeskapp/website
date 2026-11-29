@@ -89,9 +89,9 @@ Um eine einzelne Person von der Anmeldung per Single Sign-on abzuhalten, deaktiv
 
 ## Single Sign-on im Client {#single-sign-on-in-the-client alias=single-sign-on-in-the-rustdesk-client}
 
-Am einfachsten kommen Single-Sign-on-Konten mit **Mit NeoDesk anmelden** in die Desktop-App: Sie öffnet die Konsole im Browser, die Person meldet sich dort über den Anbieter an und klickt auf **Erlauben**. Beim Anbieter ist dafür nichts weiter nötig; siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser).
+Am einfachsten kommen Single-Sign-on-Konten mit **Mit NeoDesk anmelden** in NeoDesk Desktop: Es öffnet die Konsole im Browser, die Person meldet sich dort über den Anbieter an und klickt auf **Erlauben**. Beim Anbieter ist dafür nichts weiter nötig; siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser).
 
-Ist Single Sign-on eingeschaltet, bietet der Server dem Client außerdem den Anbieter selbst an, benannt nach dem **Text der Schaltfläche** oder, ohne ihn, SSO. Im NeoDesk-Client steht er unter dem Passwortformular; **Mit NeoDesk anmelden** bleibt vorn. Lautet der **Text der Schaltfläche** `NeoDesk`, zeigt der Client den Anbieter als `NeoDesk SSO`, damit sich die beiden nicht verwechseln lassen. Der Client öffnet den Anbieter im Browser des Computers. Nach der Anmeldung dort zeigt der Browser „Sign-in successful“ und „You can close this window and return to RustDesk.“, und der Client ist angemeldet.
+Ist Single Sign-on eingeschaltet, bietet der Server dem Client außerdem den Anbieter selbst an, benannt nach dem **Text der Schaltfläche** oder, ohne ihn, SSO. In NeoDesk Desktop steht er unter dem Passwortformular; **Mit NeoDesk anmelden** bleibt vorn. Lautet der **Text der Schaltfläche** `NeoDesk`, zeigt der Client den Anbieter als `NeoDesk SSO`, damit sich die beiden nicht verwechseln lassen. Der Client öffnet den Anbieter im Browser des Computers. Nach der Anmeldung dort zeigt der Browser „Sign-in successful“ und „You can close this window and return to RustDesk.“, und der Client ist angemeldet.
 
 Der Client nutzt dieselben Einstellungen, dieselbe **Weiterleitungs-URL** und dieselben Konten wie die Konsole, du registrierst beim Anbieter also nichts weiter. Er braucht Folgendes:
 

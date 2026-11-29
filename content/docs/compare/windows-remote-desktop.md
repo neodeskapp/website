@@ -10,7 +10,7 @@ logo: windows.svg
 Windows Remote Desktop is part of Windows: a Windows PC or server runs the
 Remote Desktop host, and Microsoft's clients connect to it over RDP. NeoDesk
 is a server you run yourself, open source under the AGPL-3.0, that the
-RustDesk client and NeoDesk's own client connect to. NeoDesk can also open RDP
+RustDesk client and NeoDesk's own apps connect to. NeoDesk can also open RDP
 hosts in the browser, so you can use both. Every fact about Windows Remote
 Desktop on this page comes from Microsoft's own pages, read on 25 November
 2026 and listed under [Sources](#sources).

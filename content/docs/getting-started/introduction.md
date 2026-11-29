@@ -25,12 +25,13 @@ the same work and adds:
 
 Your devices can keep using the standard RustDesk client, on computers and on
 phones: you point it at your server and nothing else changes on the client side.
-NeoDesk also has its own client for Windows, macOS and Linux, which joins
-your server from an invite link. Its releases are on
+NeoDesk also has its own apps for Windows, macOS and Linux: NeoDesk Desktop,
+which joins your server from an invite link, and NeoDesk Companion for the
+computers you support. Their releases are on
 [github.com/neodeskapp/neodesk-client](https://github.com/neodeskapp/neodesk-client/releases):
 `.exe` and `.msi` for Windows, `.dmg` for macOS, and `.deb`, `.rpm` and a
 portable archive for Linux. The [download page](/download/) recommends the
-file for your computer and lists every file with its checksum.
+file of NeoDesk Desktop for your computer and lists every file with its checksum.
 
 ## What it is made of
 

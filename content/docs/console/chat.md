@@ -86,8 +86,8 @@ then links to the ticket. See [Tickets](/docs/console/tickets).
 
 A line under the head says whether your messages reach someone now:
 
-- "The person sees your messages in the NeoDesk app now." The computer's
-  NeoDesk app holds the chat open.
+- "The person sees your messages in the NeoDesk app now." NeoDesk Desktop or
+  the Companion on the computer holds the chat open.
 - "The computer's agent receives your messages." The computer runs an agent
   that takes chat messages.
 - "Not reachable now. They see your messages when the NeoDesk app's chat opens,

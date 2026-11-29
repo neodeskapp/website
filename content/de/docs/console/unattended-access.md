@@ -5,27 +5,27 @@ order: 10
 seoTitle: Unbeaufsichtigter Zugriff mit RustDesk und NeoDesk
 ---
 
-Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, im NeoDesk-Client oder im normalen RustDesk. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
+Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
 
 ## Das permanente Passwort setzen {#set-the-permanent-password}
 
-Die Konsole kann weder das Passwort setzen noch festlegen, wie das Gerät eine Sitzung annimmt. Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt im NeoDesk-Client den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Desktop-Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
+Die Konsole kann weder das Passwort setzen noch festlegen, wie das Gerät eine Sitzung annimmt. Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt in NeoDesk Desktop den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Desktop-Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
 
-### Im NeoDesk-Client {#in-the-neodesk-client}
+### In NeoDesk Desktop {#in-neodesk-desktop alias=in-the-neodesk-client}
 
-Der Client muss installiert sein: Ein nicht installiertes NeoDesk nimmt Verbindungen nur an, solange sein Fenster offen ist. Der Download einer Einladung installiert ihn unter Windows und Linux.
+Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Der Download einer Einladung installiert es unter Windows und Linux.
 
-1. Öffne in NeoDesk **Einstellungen**, dann **Sicherheit**. In einem installierten Client ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
+1. Öffne in NeoDesk Desktop **Einstellungen**, dann **Sicherheit**. In einem installierten Desktop ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
 2. Wähle im Abschnitt **Passwort**, wie eine Sitzung angenommen wird. **Sitzung mit Klick und Passwort bestätigen**, der Standard, nimmt das Passwort oder einen Klick auf **Erlauben** am Computer. **Sitzung mit Passwort bestätigen** nimmt nur das Passwort. **Sitzung mit einem Klick bestätigen** nimmt gar kein Passwort, dann muss jemand am Computer sein.
 3. Wähle, welches Passwort gilt: **Permanentes Passwort verwenden** oder **Beide Passwörter verwenden**, der Standard, bei dem das Einmalpasswort weiter gilt.
 4. Klicke auf **Permanentes Passwort festlegen** und gib das Passwort zweimal ein. Es braucht mindestens 8 Zeichen, mit einer Ziffer, einem Groß- und einem Kleinbuchstaben.
 
-Der Client zeigt das permanente Passwort danach nicht mehr an.
+Desktop zeigt das permanente Passwort danach nicht mehr an.
 
-Ein Administrator kann das Passwort in einem installierten Client auch auf der Kommandozeile setzen, zum Beispiel aus einem Werkzeug zur Softwareverteilung. Unter Windows, in PowerShell als Administrator, mit dem Client in seinem Standardordner und dem Passwort anstelle von `<permanent-password>`:
+Ein Administrator kann das Passwort in einem installierten Desktop auch auf der Kommandozeile setzen, zum Beispiel aus einem Werkzeug zur Softwareverteilung. Unter Windows, in PowerShell als Administrator, mit dem Client in seinem Standardordner und dem Passwort anstelle von `<permanent-password>`:
 
 ```powershell
-Start-Process -FilePath "$env:ProgramFiles\NeoDesk Client\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
 ```
 
 Unter Linux, wieder mit dem Passwort anstelle von `<permanent-password>`:
@@ -36,7 +36,7 @@ sudo neodesk --password '<permanent-password>'
 
 Dasselbe Programm setzt die beiden anderen Wahlen mit `--option`: `--option approve-mode password` ist **Sitzung mit Passwort bestätigen**, und `--option verification-method use-permanent-password` ist **Permanentes Passwort verwenden**.
 
-Das **Windows-Installationsskript (Intune)** der Konsole erreicht den NeoDesk-Client nicht: Es startet `rustdesk.exe` aus dem RustDesk-Ordner, für das normale RustDesk.
+Das **Windows-Installationsskript (Intune)** der Konsole erreicht NeoDesk Desktop nicht: Es startet `rustdesk.exe` aus dem RustDesk-Ordner, für das normale RustDesk.
 
 ### Im normalen RustDesk {#in-stock-rustdesk}
 

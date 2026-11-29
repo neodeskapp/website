@@ -1,10 +1,10 @@
 ---
 title: Architektur
-description: Wie das Repository aufgebaut ist, was im einen Prozess neodesk-server läuft, wo die Daten liegen und der Telemetrie-Vertrag der NeoDesk-Clients.
+description: Wie das Repository aufgebaut ist, was im einen Prozess neodesk-server läuft, wo die Daten liegen und der Telemetrie-Vertrag der Apps von NeoDesk.
 order: 4
 ---
 
-Diese Seite ist für alle, die den Code von NeoDesk ändern. Sie erklärt, wo was im Repository liegt, was das Server-Binary startet, wie die Web-Konsole und ihre Web-App darin zusammenpassen, wie die Daten gespeichert werden und welchen Vertrag es zwischen dem Server und den eigenen Desktop-Clients von NeoDesk gibt.
+Diese Seite ist für alle, die den Code von NeoDesk ändern. Sie erklärt, wo was im Repository liegt, was das Server-Binary startet, wie die Web-Konsole und ihre Web-App darin zusammenpassen, wie die Daten gespeichert werden und welchen Vertrag es zwischen dem Server und den eigenen Apps von NeoDesk gibt.
 
 ## Das Repository {#the-repository}
 
@@ -116,9 +116,9 @@ Die eigenen Dateien der Konsole in `console/static/files` (Sprachen, Bilder, The
 
 Die Konsole liefert die App unter der Wurzel aus. Dateien mit Hash im Namen unter `/_ui/immutable/` werden ein Jahr lang gecacht und vorkomprimiert gesendet, andere Dateien des Builds eine Stunde lang, und jedes andere GET bekommt die Seite der App. Eine Adresse, zu der die App keine Seite hat, bekommt die Seite mit Status 404, und `/api` und `/ws` bekommen sie nie. Seiten der Konsole brauchen eine Sitzung. Ohne Sitzung öffnen sich die Anmeldeseiten, das Portal, Gerätelinks, die Einladungsseite, die Seiten für Einladungen und Schnellhilfe (`/join/<code>`, `/s/<code>`) und NeoDesk Viewer, der Remote Desktop im Browser. Die Content-Security-Policy der Seite kommt aus dem Build.
 
-### Der Generator für Support-Clients {#the-support-client-generator}
+### Der Generator für den Companion {#the-companion-generator alias=the-support-client-generator}
 
-`console/generator` enthält die Support-Client-Pakete des älteren Generators: ihre Profile, die Warteschlange, die sie baut, und die Download-Seiten ihrer Links (`/d/<id>`). Die Web-App hat keine Seite, auf der man Pakete erstellt; [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support) verteilen stattdessen den offiziellen Client aus dem Release-Cache. Der Build-Worker läuft im Server, außer bei `AGENT_BUILD_WORKER=off`, und legt die fertigen Installer in `AGENT_ARTIFACT_DIR` ab (standardmäßig `DATA_DIR/agent-builds`).
+`console/generator` enthält die Companion-Pakete des älteren Generators: ihre Profile, die Warteschlange, die sie baut, und die Download-Seiten ihrer Links (`/d/<id>`). Die Web-App hat keine Seite, auf der man Pakete erstellt; [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support) verteilen stattdessen die offiziellen Apps aus dem Release-Cache. Der Build-Worker läuft im Server, außer bei `AGENT_BUILD_WORKER=off`, und legt die fertigen Installer in `AGENT_ARTIFACT_DIR` ab (standardmäßig `DATA_DIR/agent-builds`).
 
 ## Die Datenbank {#the-database}
 
@@ -158,7 +158,7 @@ AUTH_DB_PATH=<data-dir>/auth.db neodesk-server -db <data-dir>/db_v2.sqlite3 \
 
 ## Der Vertrag für Gerätetelemetrie {#the-device-telemetry-contract}
 
-Die eigenen Desktop-Clients von NeoDesk melden mehr als der normale RustDesk-Client: ihre Art, ihre Fähigkeiten, Inventar und die Ergebnisse von Befehlen. Das läuft über denselben `POST /api/heartbeat`, den auch der RustDesk-Client nutzt, mit zusätzlichen Feldern. Ein Heartbeat ohne diese Felder ist ein gewöhnlicher RustDesk-Heartbeat und wird wie gewohnt beantwortet.
+Die eigenen Apps von NeoDesk, NeoDesk Desktop und NeoDesk Companion, melden mehr als der normale RustDesk-Client: ihre Art, ihre Fähigkeiten, Inventar und die Ergebnisse von Befehlen. Das läuft über denselben `POST /api/heartbeat`, den auch der RustDesk-Client nutzt, mit zusätzlichen Feldern. Ein Heartbeat ohne diese Felder ist ein gewöhnlicher RustDesk-Heartbeat und wird wie gewohnt beantwortet.
 
 ### Heartbeat-Felder {#heartbeat-fields}
 
@@ -167,14 +167,14 @@ Die eigenen Desktop-Clients von NeoDesk melden mehr als der normale RustDesk-Cli
 | `id`, `uuid` | Die Geräte-ID und die UUID, mit der sich das Gerät registriert hat. Ein einfacher Heartbeat mit einer anderen UUID wird wie bei einem unbekannten Gerät beantwortet. |
 | `cpu`, `memory`, `disk` | Auslastung in Prozent, gespeichert, wenn der Wert über 0 liegt, auch aus einem einfachen Heartbeat. |
 | `telemetry_schema` | Die Version des Vertrags, `1`. |
-| `product_sku` | `neodesk-desktop` für den verwalteten Desktop-Client, `neodesk-support` für den Support-Client. |
+| `product_sku` | `neodesk-desktop` für NeoDesk Desktop, `neodesk-companion` für NeoDesk Companion (`neodesk-support` bei seinen Releases vor der Umbenennung). |
 | `conn_mode` | `normal` oder `incoming-only`. |
 | `capabilities` | Was der Client kann, etwa `connection-mode.remote-control`. |
 | `telemetry` | Metriken, Snapshots und Befehlsergebnisse, siehe unten. |
 | `neodesk_envelope`, `telemetry_envelope` | Die signierten und verschlüsselten Formen, siehe unten. |
 | `effective_conn_mode`, `policy_revision`, `policy_status`, `last_command_id`, `policy_error` | Der Bericht des Clients über den letzten Befehl zum Verbindungsmodus. |
 
-Der Server ordnet ein Gerät nach `product_sku` ein: `neodesk-support` ist ein Support-Client, `neodesk-desktop` ein Desktop-Client, auch wenn er nur eingehende Verbindungen annimmt. Ein Gerät ohne SKU, das `incoming-only` meldet, zählt als Support-Client. Was ein Client über sich selbst meldet, berechtigt für sich allein nie zu etwas: Der Server prüft zusätzlich die Berechtigung des Operators.
+Der Server ordnet ein Gerät nach `product_sku` ein: `neodesk-companion` und `neodesk-support` sind der Companion, `neodesk-desktop` ist Desktop, auch wenn es nur eingehende Verbindungen annimmt. Ein Gerät ohne SKU, das `incoming-only` meldet, zählt als Companion. Was ein Client über sich selbst meldet, berechtigt für sich allein nie zu etwas: Der Server prüft zusätzlich die Berechtigung des Operators.
 
 ### Telemetrie, Snapshots und Befehle {#telemetry-snapshots-and-commands}
 
@@ -184,7 +184,7 @@ Das Objekt `telemetry` enthält `telemetry_schema`, `sample_id`, `collected_at`,
 - Ein Status ist `ok`, `unsupported`, `permission_denied`, `unavailable` oder `error`; alles andere wird als `error` gespeichert.
 - Die Telemetrie darf bis zu 512 KiB groß sein, das Ergebnis eines Befehls bis zu 256 KiB.
 
-Befehle stehen auf einer Positivliste: `collect.hardware`, `collect.metrics`, `collect.services`, `collect.processes`, `collect.events`, `collect.activity`, `files.browse`, `files.read`, `service.control` und `process.terminate`. Ein Operator stellt einen Befehl mit `POST /api/peers/<id>/telemetry/command` in die Warteschlange (Berechtigung zum Verbinden) oder fordert mit `POST /api/peers/<id>/telemetry/refresh` ein Hardware-Inventar an (Berechtigung zum Bearbeiten). Für einen Support-Client stellt der Server nur `collect.metrics` ein. Ein Befehl gilt 10 Minuten. Er geht nur in der versiegelten Antwort auf einen signierten Heartbeat hinaus, als `telemetry_commands` mit `id`, `command`, `args` und `expires_at`, höchstens 10 auf einmal. Der Client gibt jedes Ergebnis in `results` zurück, mit der `id` des Befehls und einem Status `queued`, `ok`, `rejected`, `unsupported`, `permission_denied` oder `error`. Der Server nimmt Ergebnisse nur für Befehle an, die er für dieses Gerät eingereiht hat.
+Befehle stehen auf einer Positivliste: `collect.hardware`, `collect.metrics`, `collect.services`, `collect.processes`, `collect.events`, `collect.activity`, `files.browse`, `files.read`, `service.control` und `process.terminate`. Ein Operator stellt einen Befehl mit `POST /api/peers/<id>/telemetry/command` in die Warteschlange (Berechtigung zum Verbinden) oder fordert mit `POST /api/peers/<id>/telemetry/refresh` ein Hardware-Inventar an (Berechtigung zum Bearbeiten). Für NeoDesk Companion stellt der Server nur `collect.metrics` ein. Ein Befehl gilt 10 Minuten. Er geht nur in der versiegelten Antwort auf einen signierten Heartbeat hinaus, als `telemetry_commands` mit `id`, `command`, `args` und `expires_at`, höchstens 10 auf einmal. Der Client gibt jedes Ergebnis in `results` zurück, mit der `id` des Befehls und einem Status `queued`, `ok`, `rejected`, `unsupported`, `permission_denied` oder `error`. Der Server nimmt Ergebnisse nur für Befehle an, die er für dieses Gerät eingereiht hat.
 
 ### Das Envelope {#the-envelope}
 
@@ -201,9 +201,9 @@ Nach diesem ersten signierten Heartbeat kann auch jede andere API-Anfrage versie
 
 ### Verbindungsmodus {#connection-mode}
 
-Ein Operator mit der Berechtigung `device.connection_mode` kann einen Desktop-Client zwischen `normal` und `incoming-only` umschalten: mit `POST /api/peers/<id>/connection-mode` an der API oder `POST /api/devices/<id>/connection-mode` in der Konsole, beide mit `mode` und einem Pflichtfeld `reason` mit bis zu 500 Zeichen.
+Ein Operator mit der Berechtigung `device.connection_mode` kann NeoDesk Desktop zwischen `normal` und `incoming-only` umschalten: mit `POST /api/peers/<id>/connection-mode` an der API oder `POST /api/devices/<id>/connection-mode` in der Konsole, beide mit `mode` und einem Pflichtfeld `reason` mit bis zu 500 Zeichen.
 
-- Umschalten lässt sich nur ein Gerät, dessen signierte Identität `neodesk-desktop` mit der Fähigkeit `connection-mode.remote-control` ist. Ein Support-Client bleibt im Modus incoming-only.
+- Umschalten lässt sich nur ein Gerät, dessen signierte Identität `neodesk-desktop` mit der Fähigkeit `connection-mode.remote-control` ist. Der Companion bleibt im Modus incoming-only.
 - Der Server speichert den angeforderten Modus und schickt den Befehl als `connection_mode_command` mit `command_id`, `revision`, `target_id`, `target_uuid`, `mode`, `issued_at`, `expires_at` und `reason`, und zwar nur in der versiegelten Antwort auf einen signierten Heartbeat. Nie in einer einfachen Antwort und nie in `strategy` oder `config_options`. Der Befehl gilt 10 Minuten.
 - Der nächste signierte Heartbeat des Clients meldet das Ergebnis in `effective_conn_mode`, `policy_revision`, `policy_status`, `last_command_id` und `policy_error`.
-- Einem Support-Client oder einem Gerät im Modus incoming-only schickt der Server keine Strategieoptionen von RustDesk.
+- Dem Companion oder einem Gerät im Modus incoming-only schickt der Server keine Strategieoptionen von RustDesk.

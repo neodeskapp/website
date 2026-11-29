@@ -11,7 +11,7 @@ logo: anydesk.svg
 AnyDesk is a remote access service with yearly subscriptions. Its top plan,
 Ultimate, can be hosted in AnyDesk's cloud or On-Premises, on an appliance in
 your network. NeoDesk is a server you run yourself, open source
-under the AGPL-3.0, that the RustDesk client and NeoDesk's own client connect
+under the AGPL-3.0, that the RustDesk client and NeoDesk's own apps connect
 to. Every fact about AnyDesk on this page comes from AnyDesk's own help
 center, read on 25 November 2026 and listed under [Sources](#sources).
 

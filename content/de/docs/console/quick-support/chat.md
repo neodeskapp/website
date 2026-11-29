@@ -18,7 +18,7 @@ der Person erscheinen an derselben Stelle.
 
 ![Der Viewer mit geöffnetem Chat neben dem Bildschirm und deiner Nachricht darin](shot:quick-support-chat-viewer)
 
-In der NeoDesk-Desktop-App klickst du in der Werkzeugleiste der Sitzung auf
+In NeoDesk Desktop klickst du in der Werkzeugleiste der Sitzung auf
 **Chat**. In RustDesk ist es **Text-Chat** unter dem Chat-Knopf.
 
 Du kannst zuerst schreiben, die Person ebenso.
@@ -58,7 +58,7 @@ sehen. Was du dem Computer auf der Chat-Seite oder im Chat-Bereich schreibst,
 kommt als reiner Text auch in die Sitzung. Was die Sitzung erreicht und was
 nicht, steht unter [In einer Fernsitzung](/docs/console/chat#in-a-remote-session).
 
-Nichts vom Chat wird gespeichert, wenn du dich mit der Desktop-App verbindest
+Nichts vom Chat wird gespeichert, wenn du dich mit NeoDesk Desktop oder RustDesk verbindest
 oder dein Konto **Support-Chat beantworten** nicht hat. Die Sitzung ist Ende zu
 Ende verschlüsselt, der Server kann sie also nicht lesen.
 
@@ -73,7 +73,7 @@ zeigt „Die Sitzung ist beendet“ mit einer Übersicht: **Geholfen hat**,
 **Chatnachrichten** zählt die Nachrichten, die ihr beide geschrieben habt. Die
 App zeigt nur die Zahl, nicht die Nachrichten.
 
-![Die Schnellhilfe-App nach der Sitzung: Helped by Mara Jensen, Duration 14 min, Files 2 und Chat messages 3](shot:quick-support-ended-app "side by side")
+![NeoDesk Companion nach der Sitzung: Helped by Mara Jensen, Duration 14 min, Files 2 und Chat messages 3](shot:quick-support-ended-app "side by side")
 
 War der Computer vorher nicht auf deinem Server, entfernt der Server ihn zehn
 Minuten nach dem Ende der Sitzung. Seine Unterhaltung steht dann nicht mehr im

@@ -66,7 +66,7 @@ aus wie gewohnt, etwa über Intune. Danach lässt du das Skript aus
 **Übersicht**, **Client-Einrichtung**, **Mehr**,
 **Windows-Installationsskript (Intune)** laufen: Es gibt RustDesk die vier
 Werte deines Servers und kann auch ein permanentes Passwort für den
-unbeaufsichtigten Zugriff setzen. Für den NeoDesk-Client erstellst du unter
+unbeaufsichtigten Zugriff setzen. Für NeoDesk Desktop erstellst du unter
 **Geräte**, **Computer hinzufügen** einen Einladungslink, der mehrmals
 funktioniert. Siehe
 [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers).

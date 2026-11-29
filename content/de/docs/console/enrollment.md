@@ -18,14 +18,14 @@ Der Beitrittsmodus entscheidet, ob ein neues Gerät dem Server von selbst beitre
 
 Die Seitenspalte von **Beitrittsanfragen** zeigt, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, oder er nutzt **Offen**, wenn die Variable nicht gesetzt ist. Die Installer und der Docker-Container setzen bei einer neuen Installation `managed`.
 
-Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Geräte**, **Computer hinzufügen** auf dem Tab **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk-Clients senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
+Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Geräte**, **Computer hinzufügen** auf dem Tab **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk Desktop und NeoDesk Companion senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
 
 ### Ein Computer oder viele {#token-kinds}
 
 **Token erstellen** fragt, wofür das Token ist:
 
 - **Für einen Computer**: Es gilt nur für den ersten Computer, der damit beitritt.
-- **Für viele Computer**: ein Rollout-Token, zum Beispiel für den [Installer der Empfänger-App](/docs/console/companion). Computer treten damit bei, bis es abläuft oder **Erlaubte Computer** erreicht ist. Beides ist Pflicht; der Dialog beginnt mit 100 Computern und 30 Tagen. Jeder Computer bekommt seinen eigenen Zugang, das Rollout-Token meldet sich also nie als einer von ihnen an.
+- **Für viele Computer**: ein Rollout-Token, zum Beispiel für die [stille Installation von NeoDesk Companion](/docs/console/companion#install-it-silently). Computer treten damit bei, bis es abläuft oder **Erlaubte Computer** erreicht ist. Beides ist Pflicht; der Dialog beginnt mit 100 Computern und 30 Tagen. Jeder Computer bekommt seinen eigenen Zugang, das Rollout-Token meldet sich also nie als einer von ihnen an.
 
 Beide Arten können einen **Ordner** und **Richtlinien** nennen: Ein Computer, der mit dem Token beitritt, kommt in diesen Ordner und bekommt die [Richtlinien](/docs/console/policies) dieser Organisation. Auf **Gerätetokens** zeigt ein Rollout-Token, wie viele Computer beigetreten sind und wie viele Plätze übrig sind, etwa „12 beigetreten, 88 übrig“. Das Limit kannst du später erhöhen, den Ablauf nicht. Widerrufst du es, kommen keine neuen Computer mehr dazu; die schon beigetretenen arbeiten weiter.
 

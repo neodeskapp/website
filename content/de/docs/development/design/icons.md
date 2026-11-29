@@ -1,6 +1,6 @@
 ---
 title: Icons
-description: Material Symbols Outlined im 20-px-Design, ein Icon pro Bedeutung, gleich in der Konsole und im Desktop-Client.
+description: Material Symbols Outlined im 20-px-Design, ein Icon pro Bedeutung, gleich in der Konsole und in den Apps.
 order: 3
 ---
 
@@ -9,7 +9,7 @@ ohne Füllung, Stärke 400, Grad 0 und die optische Größe des 20-px-Designs. I
 der Konsole ist das die Klasse `.material-icons` in
 `web-ui/src/lib/styles/base.css`, 18 px als Standard und 20 px in
 Schaltflächen nur mit Icon (`--icon-btn-glyph`). Dieselbe Aktion bekommt in
-der Konsole und im Desktop-Client dasselbe Icon.
+der Konsole und in NeoDesk Desktop dasselbe Icon.
 
 ## Ein Icon pro Bedeutung {#one-icon-per-meaning}
 

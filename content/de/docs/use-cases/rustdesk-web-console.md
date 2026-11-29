@@ -38,8 +38,8 @@ installiert sein muss:
   [Aktivität und Audit-Protokoll](/docs/console/activity).
 
 Telemetrie, Hardware-Inventar, Branding des Clients, „Computer hinzufügen“,
-„Schnellhilfe“ und „Mit Code koppeln“ brauchen den NeoDesk-Client. Die Seite
-[Kompatibilität mit RustDesk](/docs/development/rustdesk-compatibility#what-needs-neodesks-client)
+„Schnellhilfe“ und „Mit Code koppeln“ brauchen die eigenen Apps von NeoDesk. Die Seite
+[Kompatibilität mit RustDesk](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps)
 nennt, was ihn braucht und warum.
 
 ## Einrichten {#set-it-up}
