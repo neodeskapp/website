@@ -81,6 +81,10 @@ the file, check that it names you, and click **Allow**. The file is
 NeoDesk Companion from its signed releases. Started without installing, it
 runs only this session.
 
+When NeoDesk is installed on the computer already, the page offers
+**Open in NeoDesk Companion** first, with **Download again** next to it; see
+[The marker font](/docs/getting-started/connect-a-client/marker-font).
+
 ![NeoDesk Companion asking whether Mara Jensen from Fernhill IT may see the screen, with the two choices for text and files, Allow and Decline](shot:quick-support-consent-app "side by side")
 
 The app names you and your company, lists what you can do, and offers the

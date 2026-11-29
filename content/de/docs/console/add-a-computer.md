@@ -111,6 +111,11 @@ stattdessen auf dem Computer zu öffnen. Die Seite funktioniert auch ohne
 JavaScript: Der Browser bekommt dann die Schritte, den Download für sein
 System, die anderen Systeme und den Code.
 
+Ist NeoDesk auf dem Computer schon installiert, bietet die Seite zuerst
+**NeoDesk Desktop öffnen** an, mit **Erneut herunterladen** daneben. Sie
+erkennt die App an einer kleinen Schrift, die NeoDesk auf den Computer legt;
+siehe [Die Marker-Schrift](/docs/getting-started/connect-a-client/marker-font).
+
 Unter Windows sagt die Seite, was Windows fragt, bevor sich die Einrichtung
 installiert. Beim Installationsprogramm (`.exe`) nennt die Abfrage den
 Windows-Befehlsprozessor von Microsoft Windows, und die Seite sagt, dass das die

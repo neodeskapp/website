@@ -105,6 +105,11 @@ phone it asks them to open the link on the computer instead. The page works
 without JavaScript too: the browser then gets the steps, the download for its
 system, the other systems and the code.
 
+When NeoDesk is installed on the computer already, the page offers
+**Open NeoDesk Desktop** first, with **Download again** next to it. It finds
+the app by a small font that NeoDesk puts on the computer; see
+[The marker font](/docs/getting-started/connect-a-client/marker-font).
+
 On Windows the page says what Windows asks before the setup installs. For the
 installer (`.exe`), the prompt names Windows Command Processor, by Microsoft
 Windows, and the page says that this is the NeoDesk Desktop setup installing itself.
