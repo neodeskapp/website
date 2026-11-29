@@ -22,10 +22,25 @@ screen next to the clock. If you don't see it, click the small arrow there.
 When your support team wrote to you or answered a ticket, the icon gets a red
 dot, and the menu shows how many are new, for example "Messages (1 new)".
 
-The window shows your support team's name at the top and has three areas on
-the left.
+The window shows your support team's name at the top and has three areas
+under it: **Get help**, **Messages** and **My tickets**.
 
-![The app with Get help open: a field for the code or link, and Messages and My tickets on the left](shot:companion-home)
+![The app with Get help open: a field for the code or link, and Get help, Messages and My tickets across the top](shot:companion-home "side by side")
+
+## If the app asks for an invite
+
+An app you downloaded yourself doesn't know your support team yet. It opens
+with **Connect to your support team**.
+
+1. Paste the invite link or code your support team gave you into
+   **Invite link or code**. For a code without a link, the app also asks for
+   the **Server address**. It is under the code on the invite page.
+2. Click **Continue**.
+3. When the app says this computer is connected, click **Done**.
+
+![The app asking to Connect to your support team, with the field Invite link or code and Continue](shot:companion-setup "side by side")
+
+An app your company installed for you skips this.
 
 ## Get help
 
@@ -65,7 +80,7 @@ looks at it.
 3. If it helps, click **Add a picture of my screen** or **Add files**.
 4. Click **Send**.
 
-![The form Something isn't working with a description, a picture of the screen and a file](shot:companion-ticket-form)
+![The form Something isn't working with a description and a picture of the screen](shot:companion-ticket-form "side by side")
 
 Your name and details about this computer go with the ticket, so your support
 team knows where to look.
@@ -106,7 +121,7 @@ Your company can let its support team connect to this computer without you
 clicking **Allow**. If it does, the app says so under **Get help**, with the
 days and times when it applies:
 
-![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
+![The Get help page with the line Your support team can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended "side by side")
 
 When someone connects this way:
 
