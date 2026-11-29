@@ -5,6 +5,7 @@ order: 8
 seoTitle: Kostenlose Splashtop-Alternative zum Selbsthosten
 og: comparison
 product: Splashtop
+icon: desktop_windows
 ---
 
 Splashtop ist ein Dienst für Fernzugriff und Fernwartung: Splashtop betreibt
