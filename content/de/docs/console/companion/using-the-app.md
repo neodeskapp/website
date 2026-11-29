@@ -22,9 +22,27 @@ Wenn dein Support dir geschrieben oder ein Ticket beantwortet hat, bekommt das
 Symbol einen roten Punkt, und das Menü zeigt, wie viel neu ist, zum Beispiel
 „Nachrichten (1 neu)“.
 
-Das Fenster zeigt oben den Namen deines Supports und hat links drei Bereiche.
+Das Fenster zeigt oben den Namen deines Supports und hat darunter drei
+Bereiche: **Hilfe holen**, **Nachrichten** und **Meine Tickets**.
 
-![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, links Messages und My tickets](shot:companion-home)
+![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, oben Get help, Messages und My tickets](shot:companion-home "side by side")
+
+## Wenn die App nach einer Einladung fragt {#if-the-app-asks-for-an-invite}
+
+Eine App, die du selbst heruntergeladen hast, kennt deinen Support noch
+nicht. Sie öffnet sich mit **Mit deinem Support-Team verbinden**.
+
+1. Füg den Einladungslink oder Code, den dir dein Support gegeben hat, in
+   **Einladungslink oder Code** ein. Bei einem Code ohne Link fragt die App
+   auch nach der **Serveradresse**. Sie steht auf der Einladungsseite unter
+   dem Code.
+2. Klick auf **Weiter**.
+3. Wenn die App sagt, dass dieser Computer verbunden ist, klick auf
+   **Fertig**.
+
+![Die App mit Connect to your support team, dem Feld Invite link or code und Continue](shot:companion-setup "side by side")
+
+Eine App, die deine Firma für dich installiert hat, überspringt das.
 
 ## Hilfe holen {#get-help}
 
@@ -67,7 +85,7 @@ sich jemand darum kümmert.
    **Dateien anhängen**.
 4. Klick auf **Senden**.
 
-![Das Formular Something isn't working mit einer Beschreibung, einem Bild des Bildschirms und einer Datei](shot:companion-ticket-form)
+![Das Formular Something isn't working mit einer Beschreibung und einem Bild des Bildschirms](shot:companion-ticket-form "side by side")
 
 Dein Name und Angaben zu diesem Computer gehen mit dem Ticket mit, damit dein
 Support weiß, wo er suchen muss.
@@ -110,7 +128,7 @@ Deine Firma kann ihrem Support erlauben, sich mit diesem Computer zu
 verbinden, ohne dass du auf **Erlauben** klickst. Wenn sie das tut, sagt die
 App das unter **Hilfe holen**, mit den Tagen und Zeiten, an denen es gilt:
 
-![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
+![Die Seite Get help mit der Zeile Your support team can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended "side by side")
 
 Wenn sich jemand auf diese Art verbindet:
 

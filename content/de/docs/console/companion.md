@@ -260,7 +260,7 @@ und Zeiten stehen nur da, wenn die Zugriffsrichtlinie einen Zeitplan hat,
 und zwar in der Zeitzone des Computers. Fragen die Richtlinien immer, gibt
 es keine Zeile.
 
-![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
+![Die Seite Get help mit der Zeile Your support team can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended "side by side")
 
 Wenn eine Sitzung beginnt, zeigt Windows eine Benachrichtigung mit dem
 Namen des Mitarbeiters und deiner Firma, zum Beispiel „Sam Keller von

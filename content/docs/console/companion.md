@@ -235,12 +235,12 @@ in can take a few minutes to reach the computer.
 ### What the person at the computer sees
 
 Under **Get help**, the Companion says that your support can connect without
-asking, for example "Your company's support can connect to this computer
+asking, for example "Your support team can connect to this computer
 without asking you, Mon to Fri 8:00 to 18:00." The days and times show only
 when the access policy has a schedule, in the computer's own time zone.
 When the policies always ask, there is no line.
 
-![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
+![The Get help page with the line Your support team can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended "side by side")
 
 When a session starts, Windows shows a notification with the staff
 member's name and your company's, for example "Sam Keller from Fernhill IT

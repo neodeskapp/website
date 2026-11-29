@@ -1030,7 +1030,8 @@
 		"messages",
 		"my-tickets",
 		"the-bar-at-the-top-of-the-screen",
-		"when-support-connects-without-asking"
+		"when-support-connects-without-asking",
+		"if-the-app-asks-for-an-invite"
 	],
 	"console/device-details": [
 		"tabs",
