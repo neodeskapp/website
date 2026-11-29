@@ -55,7 +55,7 @@ A RustDesk device checks the relay in an incoming relay request against the rela
 
 ### Strategy options
 
-The heartbeat answer can carry `config_options` for the client. The server sends only these keys from the strategies assigned to a device: `enable-file-transfer`, `disable-clipboard`, `enable-clipboard`, `enable-audio`, `enable-tunnel`, `enable-camera`, `enable-remote-restart` and `enable-block-input`, each `Y` or `N`. Other keys are dropped when a strategy is saved and again when the answer is built.
+The heartbeat answer can carry `config_options` for the client. The server sends only these keys from the strategies assigned to a device: `enable-file-transfer`, `disable-clipboard`, `enable-clipboard`, `enable-audio`, `enable-tunnel`, `enable-camera`, `enable-remote-restart`, `enable-block-input` and `enable-privacy-mode`, each `Y` or `N`. Other keys are dropped when a strategy is saved and again when the answer is built.
 
 RustDesk 1.5.3 and later ignore heartbeat changes to `api-server`, `custom-rendezvous-server`, `relay-server`, `key`, `2fa`, `bot`, `enable-trusted-devices`, `trusted-device-expiration-days` and `websocket-port`. None of them is on the list, and a test keeps it that way.
 
