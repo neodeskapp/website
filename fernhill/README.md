@@ -5,9 +5,15 @@ so nobody else can put something behind the addresses the docs show, and it
 serves a joke site for readers who type them in:
 
 - `site/index.html`: fernhill-it.de, the company's website
-- `site/desk/`: desk.fernhill-it.de, the console address from the screenshots.
-  A sign-in form that sends nothing and answers every try with a joke.
 - `site/status/`: status.fernhill-it.de, a status page with made-up incidents
+
+desk.fernhill-it.de, the console address from the screenshots, is a NeoDesk
+test server of ours with Fernhill IT's branding. It follows every release,
+release candidates included, and only our own accounts sign in. Its client
+API is api.fernhill-it.de and devices reach it on relay.fernhill-it.de.
+`nginx.conf` passes both web names on to that server. None of the names
+sends HSTS, because the docs screenshot tools open http://desk.fernhill-it.de
+mapped to a local console.
 
 Every page says at the bottom that the company doesn't exist and links to
 neode.sk. Texts are in English and German, side by side in the HTML as
@@ -19,7 +25,7 @@ The site is plain files, with no build. To look at it locally:
 
 ```sh
 cd fernhill/site && python -m http.server 8377
-# http://localhost:8377/  http://localhost:8377/desk/  http://localhost:8377/status/
+# http://localhost:8377/  http://localhost:8377/status/
 ```
 
 Deploy with `bash fernhill/deploy.sh`. It isn't part of the website's deploy
