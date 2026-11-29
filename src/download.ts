@@ -527,7 +527,8 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
 
 	/* ---- every file, by system, a row per kind with a link per processor ---- */
 	const KINDS: Record<ClientOs, FileKind[]> = { windows: ['exe', 'msi', 'portable'], macos: ['dmg', 'portable'], linux: ['deb', 'rpm', 'suse', 'portable'] };
-	const fileList = (rel: ClientRelease, idPrefix: string, kinds: Kinds = d.kinds, notes: Partial<Record<ClientOs, string>> = d.osNote) =>
+	/** label: said before each system's name to screen readers, so the sections of the Companion and of a preview are landmarks of their own */
+	const fileList = (rel: ClientRelease, idPrefix: string, kinds: Kinds = d.kinds, notes: Partial<Record<ClientOs, string>> = d.osNote, label = '') =>
 		(['windows', 'macos', 'linux'] as const)
 			.map((os) => {
 				const rows = KINDS[os]
@@ -545,7 +546,7 @@ ${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</sum
 					.join('\n');
 				if (!rows) return '';
 				return `      <section class="dl-os" id="${idPrefix}${os}" aria-labelledby="${idPrefix}${os}-title">
-        <h3 id="${idPrefix}${os}-title">${esc(d.os[os])}</h3>
+        <h3 id="${idPrefix}${os}-title">${label ? `<span class="dl-vh">${esc(label)}, </span>` : ''}${esc(d.os[os])}</h3>
 ${notes[os] ? `        <p class="dl-os-note">${esc(notes[os])}</p>\n` : ''}        <ul class="dl-rows">
 ${rows}
         </ul>
@@ -591,7 +592,7 @@ ${check}
       <h2 id="preview-title">${esc(d.previewTitle)}</h2>
       <p><span class="dl-badge">${esc(d.candidate)}</span> ${esc(fill(d.previewText, { version: p.version, date: dateOf(p.published, dateLocale) }))} <a href="${esc(p.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>
       <details class="dl-preview-files"><summary>${esc(d.previewFiles)}</summary>
-${fileList(p, 'preview-')}
+${fileList(p, 'preview-', d.kinds, d.osNote, `${d.previewTitle} ${p.version}`)}
       </details>
     </section>`
 		: '';
@@ -611,13 +612,13 @@ ${fileList(p, 'preview-')}
 ${c ? companionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
         </div>
       </div>
-${c ? fileList(c, 'companion-', companionKinds, {}) : ''}
+${c ? fileList(c, 'companion-', companionKinds, {}, d.companionTitle) : ''}
 ${c?.sums ? `      <p class="dl-companion-check">${fill(d.companionCheck, { sums: esc(c.sums) })}</p>` : ''}
 ${
 	cp
 		? `      <details class="dl-preview-files"><summary>${esc(d.previewFiles)}: ${esc(cp.version)}</summary>
 ${companionLine(cp, d.previewText)}
-${fileList(cp, 'companion-preview-', companionKinds, {})}
+${fileList(cp, 'companion-preview-', companionKinds, {}, `${d.companionTitle} ${cp.version}`)}
       </details>`
 		: ''
 }
