@@ -322,7 +322,7 @@ Am Ende einer [Schnellhilfe](/docs/console/quick-support)-Sitzung, nach der
 behalten?“ mit dem Namen deiner Firma, dazu **Installieren** oder
 **Nein, danke**.
 
-![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:companion-offer "side by side")
+![Das Fenster von NeoDesk Companion mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:companion-offer "side by side")
 
 **Installieren** fragt Windows nach Administratorrechten, installiert den
 Companion und lässt den Computer deinem Server beitreten. Einen Token braucht es nicht:

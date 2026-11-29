@@ -13,7 +13,7 @@ the sidebar. Your team opens tickets in the console, and the people at
 computers with [NeoDesk Companion](/docs/console/companion) open them under
 **My tickets**.
 
-![The Tickets page with the search, the status filter, the From computers and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
+![The Tickets page with the search, the status filter, the source and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
 
 ## Who can use them
 
@@ -85,7 +85,7 @@ A ticket opens in a sheet. Its top lists the status, priority, category,
 assignee, device, who created it, when, and when it is due. The device's ID
 opens the device's panel.
 
-![An open ticket with its details, the buttons Mark resolved, Close ticket, Assign to me and Unassign, the description and the field for a new comment](shot:ticket)
+![An open ticket with its details, the buttons Mark in progress, Mark resolved, Close ticket and Assign to me, the description and the field for a new comment](shot:ticket)
 
 ### Status and assignee
 

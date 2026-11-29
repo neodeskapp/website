@@ -19,7 +19,9 @@ Click **Quick support** in the top bar, or on the
 
 ![The top bar with the Quick support button marked](shot:quick-support-start)
 
-The console makes the link at once. It works once, for one hour.
+The dialog offers two ways in. **Device ID** with **Connect** opens a device you know the ID of, in
+[NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. For a session link, click
+**Make a new link**. The link works once, for one hour.
 
 ![The Quick support dialog with the session link and the QR code, waiting for the person](shot:quick-support)
 

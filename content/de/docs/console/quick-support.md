@@ -20,7 +20,9 @@ Klicke in der oberen Leiste oder auf der Seite
 
 ![Die obere Leiste mit markierter Schaltfläche Schnellhilfe](shot:quick-support-start)
 
-Die Konsole erstellt den Link sofort. Er gilt einmal, für eine Stunde.
+Der Dialog bietet zwei Wege. **Geräte-ID** mit **Verbinden** öffnet ein Gerät, dessen ID du kennst, in
+[NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Für einen Sitzungslink klickst du
+auf **Neuen Link erstellen**. Der Link gilt einmal, für eine Stunde.
 
 ![Der Dialog Schnellhilfe mit Sitzungslink und QR-Code, der auf die Person wartet](shot:quick-support)
 

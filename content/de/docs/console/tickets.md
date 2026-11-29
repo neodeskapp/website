@@ -12,7 +12,7 @@ Konsole, und die Personen an Computern mit
 [NeoDesk Companion](/docs/console/companion) eröffnen sie unter **Meine
 Tickets**.
 
-![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen From computers und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
+![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen für Quelle und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
 
 ## Wer sie nutzen kann {#who-can-use-them}
 
@@ -87,7 +87,7 @@ Ein Ticket öffnet sich in einem Blatt. Oben stehen Status, Priorität,
 Kategorie, Zuständigkeit, Gerät, wer es erstellt hat, wann und wann es fällig
 ist. Die ID des Geräts öffnet den Seitenbereich des Geräts.
 
-![Ein geöffnetes Ticket mit seinen Angaben, den Knöpfen Mark resolved, Close ticket, Assign to me und Unassign, der Beschreibung und dem Feld für einen neuen Kommentar](shot:ticket)
+![Ein geöffnetes Ticket mit seinen Angaben, den Knöpfen Mark in progress, Mark resolved, Close ticket und Assign to me, der Beschreibung und dem Feld für einen neuen Kommentar](shot:ticket)
 
 ### Status und Zuständigkeit {#status-and-assignee}
 

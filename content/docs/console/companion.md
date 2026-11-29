@@ -297,7 +297,7 @@ At the end of a [quick support](/docs/console/quick-support) session, after
 the [feedback](/docs/console/quick-support/feedback), the Companion asks "Keep Fernhill IT support on this computer?" with
 your company's name, and **Install** or **No thanks**.
 
-![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:companion-offer "side by side")
+![The NeoDesk Companion window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:companion-offer "side by side")
 
 **Install** asks Windows for administrator rights, installs the Companion and
 joins the computer to your server. It needs no token: the session carries a
