@@ -1,11 +1,11 @@
 ---
-title: Die NeoDesk-App benutzen
+title: NeoDesk Companion benutzen
 description: Für die Person am Computer. Hol dir Hilfe von deinem Support, schreib ihm, melde ein Problem und sieh, wer auf deinem Bildschirm ist.
 order: 1
 ---
 
-Diese Seite ist für dich, wenn der IT-Support deiner Firma die NeoDesk-App
-auf deinen Computer gebracht hat. Mit ihr bittest du deinen Support um Hilfe,
+Diese Seite ist für dich, wenn der IT-Support deiner Firma NeoDesk Companion
+auf deinen Computer gebracht hat. Mit ihm bittest du deinen Support um Hilfe,
 schreibst ihm und sagst Bescheid, wenn etwas nicht funktioniert. Einrichten
 musst du nichts.
 

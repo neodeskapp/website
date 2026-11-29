@@ -1,11 +1,11 @@
 ---
-title: Using the NeoDesk app
+title: Using NeoDesk Companion
 description: For the person at the computer. Get help from your support team, write to them, report a problem and see who is on your screen.
 order: 1
 icon: help
 ---
 
-This page is for you if your company's IT support put the NeoDesk app on
+This page is for you if your company's IT support put NeoDesk Companion on
 your computer. With it you can ask your support team for help, write to them
 and tell them when something isn't working. You don't have to set anything
 up.

@@ -1,12 +1,12 @@
 ---
-title: The receiver app
-description: Put the NeoDesk app on the computers you support, so people can get help, write to you and open tickets, and install it silently with an MSI.
+title: NeoDesk Companion
+description: Put NeoDesk Companion on the computers you support, so people can get help, write to you and open tickets, and install it silently with an MSI.
 order: 6.5
 related: /docs/console/quick-support, /docs/console/chat, /docs/console/add-a-computer
 icon: install_desktop
 ---
 
-The receiver app is the NeoDesk app on the computer you support. It is made
+NeoDesk Companion is the app for the computer you support. It is made
 for the person who sits there, not for the people who help: it has no
 settings, no ID or password and can't connect to other computers. Its window
 has three areas:
@@ -18,26 +18,26 @@ has three areas:
   working** and reads your answers.
 
 The company name, logo and accent colour come from your server's branding.
-[Using the NeoDesk app](/docs/console/companion/using-the-app) describes
-the app for the person at the computer; you can send them that page.
+[Using NeoDesk Companion](/docs/console/companion/using-the-app) describes
+the Companion for the person at the computer; you can send them that page.
 
-The same app runs in two ways:
+The Companion runs in two ways:
 
 - **Without installing**, for [quick support](/docs/console/quick-support):
-  one session from a link, and nothing stays on the computer.
+  the quick support link hands out the Companion, it runs one session, and
+  nothing stays on the computer.
 - **Installed**, as a Windows service with an icon in the notification area.
   It joins your server by itself, shows up under **Devices** and keeps
   Messages and My tickets open between sessions.
 
-This page covers the installed app. It exists for Windows only; macOS and
-Linux don't have it yet.
+This page covers the installed Companion, which is for Windows only.
 
 ## Deploy it
 
-Open **Devices**, then **Add computers**, tab **Receiver app**. The tab needs
+Open **Devices**, then **Add computers**, tab **Silent install**. The tab needs
 the permission **Manage joining**.
 
-![The Receiver app tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
+![The Silent install tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
 
 ### The token
 
@@ -68,14 +68,14 @@ computers that joined alone; you can also raise the limit there.
 A token from **Device tokens** made **For one computer** works too, for just
 that one computer.
 
-**Folder** on the Receiver app tab is used only when the token has no folder
+**Folder** on the Silent install tab is used only when the token has no folder
 of its own.
 
 ### The download
 
-**Download installer** gives a zip with `neodesk-support.msi` and
-`install.cmd`. The MSI is the NeoDesk Support Agent release your server
-imported on the **Support agents** tab; without one, the tab says so and
+**Download installer** gives a zip with `neodesk-companion.msi` and
+`install.cmd`. The MSI is the NeoDesk Companion release your server
+imported on the **NeoDesk Companion** tab; without one, the tab says so and
 links there. Under **Processor** you pick x64 or ARM64 when the release has
 both.
 
@@ -97,12 +97,12 @@ command.
 | `TOKEN` | A rollout token or a token for one computer | On **Managed** and **Locked** servers |
 | `GROUP` | A folder, by id or name. The token's own folder wins. | No |
 
-Run the command where `neodesk-support.msi` is, for example as the install
+Run the command where `neodesk-companion.msi` is, for example as the install
 command of a Win32 app in Intune, in a script of your RMM tool, or in a
 computer startup script set by group policy:
 
 ```powershell
-msiexec /i neodesk-support.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Put in the values from the tab: `SERVER` for `<id-server>`, `KEY` for
@@ -113,12 +113,12 @@ only when it holds a space or a quote, and double a quote inside it.
 
 `TOKEN` is a hidden property: the MSI keeps it out of its log. A value that a
 signed configuration of the app already fixes wins over a property; the
-NeoDesk Support Agent release has none, so for its MSI the properties are
+NeoDesk Companion release has none, so for its MSI the properties are
 the only server settings.
 
 ## What happens on the computer
 
-The MSI installs the app to `C:\Program Files\NeoDesk Support Agent\` and
+The MSI installs the Companion to `C:\Program Files\NeoDesk Companion\` and
 writes the properties into `neodesk-install.txt` in that folder. The app
 reads the file only when it is in its own folder under Program Files and only
 administrators and the system can change it.
@@ -130,13 +130,15 @@ the file. An icon in the notification area opens the app for each person who
 signs in.
 
 Installing the MSI again without properties keeps the existing settings, so
-an upgrade doesn't need them.
+an upgrade doesn't need them. The Companion's MSI also updates a NeoDesk
+Support Agent installed before the rename in place: the computer keeps its ID,
+its server and its settings.
 
-An installed receiver counts as a device, also for a tenant's device limit.
+An installed Companion counts as a device, also for a tenant's device limit.
 
 ## Unattended access
 
-The installed app follows **Session approval** in the [policies](/docs/console/policies) of the
+The installed Companion follows **Session approval** in the [policies](/docs/console/policies) of the
 computer's organization, under **Rules**, **Policies**, group **Connection**.
 It checks them every five minutes.
 
@@ -146,7 +148,7 @@ It checks them every five minutes.
 | **Always ask** | Only someone the person at the computer allows. |
 | **Attended: the person at the device must accept**, or not set | The device's own access policy decides. Without one, only someone the person at the computer allows. |
 
-The app has no settings of its own for this. A support session from **Get
+The Companion has no settings of its own for this. A support session from **Get
 help** always starts with the person clicking **Allow**.
 
 ## Removing the app
@@ -157,7 +159,7 @@ service and removes the files, including `neodesk-install.txt`. From a
 deployment tool, run as administrator where the MSI is:
 
 ```powershell
-msiexec /x neodesk-support.msi /qn
+msiexec /x neodesk-companion.msi /qn
 ```
 
 To keep people from removing it, turn off **People can remove the app** in
@@ -170,17 +172,17 @@ can still remove the app with `msiexec /x`.
 ## The offer after quick support
 
 At the end of a [quick support](/docs/console/quick-support) session, after
-the [feedback](/docs/console/quick-support/feedback), the app asks "Keep Fernhill IT support on this computer?" with
+the [feedback](/docs/console/quick-support/feedback), the Companion asks "Keep Fernhill IT support on this computer?" with
 your company's name, and **Install** or **No thanks**.
 
 ![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:companion-offer "side by side")
 
-**Install** asks Windows for administrator rights, installs the app and
+**Install** asks Windows for administrator rights, installs the Companion and
 joins the computer to your server. It needs no token: the session carries a
 one-time admission that is valid for 24 hours, for this one computer, also
 on a **Managed** or **Locked** server. The computer lands in no folder.
 
-The app doesn't ask on a computer that has NeoDesk already, and asks only on
+The Companion doesn't ask on a computer that has NeoDesk already, and asks only on
 Windows. Turn the offer off under **Settings**, **Quick support**, with
 **Offer to install after quick support**. It is on by default and applies to
 sessions that start after the change.
