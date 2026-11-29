@@ -363,7 +363,7 @@ Das Repository hat vier Dashboards in [contrib/monitoring/grafana/dashboards](ht
 | NeoDesk / Relay and rendezvous | Relay-Sitzungen, Datenmenge und Sitzungsdauer, Treffer des Bandbreitenlimits, Verbindungen der Relay-Knoten, Rendezvous-Anfragen, Fehler nach Grund und ihre Dauer |
 | NeoDesk / Runtime and database | CPU, Arbeitsspeicher, Dateideskriptoren, Goroutinen, Heap, Garbage Collection, Latenz und Fehler der Abfragen und der Verbindungspool |
 
-<!-- ![Grafana overview dashboard](SCREENSHOT_URL) -->
+![Das NeoDesk-Übersichts-Dashboard in Grafana: Geräte nach Zustand, Relay-Sitzungen, Laufzeit und Version](https://img.rath.li/neodeskapp/website/docs-monitoring/grafana-overview-light-11ec0902.png "1520x1867")
 
 Jedes Dashboard hat oben zwei Variablen, die Prometheus-Datenquelle und die NeoDesk-Instanz, und Links, die zwischen den Dashboards wechseln und beide behalten. Die Latenz-Panels lassen WebSocket-, Tunnel- und Stream-Routen weg, weil diese Anfragen minutenlang offen bleiben.
 
