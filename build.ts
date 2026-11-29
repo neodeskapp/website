@@ -183,6 +183,28 @@ async function currentVersion(): Promise<string> {
 }
 
 /**
+ * The repository's stars for the header's GitHub button, read from GitHub (ND_STARS
+ * overrides it). The count is as old as the build. When GitHub can't be reached, the
+ * button shows no count.
+ */
+async function repoStars(): Promise<number | undefined> {
+	const given = process.env.ND_STARS?.trim();
+	if (given) return /^\d+$/.test(given) ? Number(given) : undefined;
+	try {
+		const headers: Record<string, string> = { accept: 'application/vnd.github+json' };
+		if (process.env.GITHUB_TOKEN) headers.authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+		const res = await fetch(config.repo.replace('https://github.com/', 'https://api.github.com/repos/'), { headers, signal: AbortSignal.timeout(8000) });
+		if (!res.ok) throw new Error(`${res.status}`);
+		const stars = ((await res.json()) as { stargazers_count?: unknown }).stargazers_count;
+		if (typeof stars !== 'number' || !Number.isInteger(stars) || stars < 0) throw new Error('no stargazers_count');
+		return stars;
+	} catch (e) {
+		console.warn(`Could not read the stars of ${config.repo} (${(e as Error).message}); the GitHub button shows no count. Set ND_STARS to choose one.`);
+		return undefined;
+	}
+}
+
+/**
  * The desktop client's release for the download page, and a newer release candidate as a
  * preview (src/client-release.ts), read from GitHub with each release's SHA256SUMS.
  * ND_CLIENT_RELEASES=<file> reads the list from a file in the API's shape instead, to try
@@ -707,6 +729,7 @@ async function build() {
 	const searchSizes: string[] = [];
 	const version = await currentVersion();
 	const client = await clientOffer();
+	config.stars = await repoStars();
 
 	// Every language with docs files: the default from content/docs, the others from content/<code>/docs
 	const sites: Site[] = [];
@@ -1106,7 +1129,8 @@ async function build() {
 			brand: `${locale.prefix}/brand/`,
 			download: `${locale.prefix}/download/`,
 			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
-			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` }))
+			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
+			path: '/'
 		};
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
