@@ -69,7 +69,7 @@ def justified(ttfont, text, size, x, baseline, width):
 
 
 def elmbrook():
-    # a tooth drawn as one line with a leaf growing from it, the name in a serif,
+    # a tooth with a leaf on top and a bite out of its side, the name in a serif,
     # the second line in spaced capitals of the same width
     serif = font('logo-elmbrook.woff2')
     x0 = 39
@@ -79,7 +79,10 @@ def elmbrook():
              '.9 1.9 3.1 1.5 3.5-.6l1.2-5.3c.5-2.5 1.7-3.8 3.5-3.8s3 1.3 3.5 3.8l1.2 5.3c.4 2.1 2.6 2.5 3.5.6'
              ' 1.5-3 1.7-7.1 2.7-10.5.7-2.6 1.7-4.7 1.7-7.5 0-4-2.4-7-6.2-7-2 0-4 1-6.4 2.9Z')
     leaf = 'M15.6 9.2C15.8 5 18.6 1.8 23.8 1.4 24 5.6 21 8.8 15.6 9.2Z'
-    body = ('<path class="line" d="%s"/><path class="badge" d="%s"/>'
+    # the bite is a mask, so whatever is behind the logo shows through it
+    bite = ('<mask id="elmbrook-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">'
+            '<rect width="40" height="40" fill="#fff"/><circle cx="28.8" cy="19.4" r="7.6" fill="#000"/></mask>')
+    body = (bite + '<path class="badge" mask="url(#elmbrook-bite)" d="%s"/><path class="badge" d="%s"/>'
             '<path class="ink" d="%s"/><path class="badge" d="%s"/>' % (tooth, leaf, d1, d2))
     return x1 + 1, 40, body
 
