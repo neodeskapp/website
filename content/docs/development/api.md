@@ -5,7 +5,7 @@ order: 12
 icon: api
 ---
 
-The NeoDesk server has one HTTP API. The web console, RustDesk clients and your own scripts all talk to it. This page is for scripts and integrations: where the API listens, how to sign in, and the routes worth building on. The console's own addresses under `/api/` on the console's port (3375 by default, 5000 on installs from before 3.6.0-rc.5) serve the browser and are not covered here. A script can use them too, with an API token of the console, as the `neodesk` command line does; see [API tokens](/docs/command-line/api-tokens) and the [command reference](/docs/command-line/reference).
+The NeoDesk server has one HTTP API. The web console, RustDesk clients and your own scripts all talk to it. This page is for scripts and integrations: where the API listens, how to sign in, and the routes worth building on. The console's own addresses under `/api/` on the console's port (3375 by default, 5000 on installs from before 3.6.0-rc.5) serve the browser and are not covered here. A script can use them too, with an API token of the console, as the `neodesk` command line does; see [API tokens](/docs/command-line/api-tokens) and the [command reference](/docs/command-line/reference). The [API reference](/docs/development/api-reference) lists every route of both, with its parameters, request body and answer, from the API's OpenAPI description.
 
 ## Where it listens
 

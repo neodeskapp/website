@@ -88,6 +88,8 @@ export interface Page {
 	 * code keeps NeoDesk's placeholders (`--file PATH`, `{id}`); see src/commands.ts
 	 */
 	quoted?: boolean;
+	/** Made by the build, not read from a Markdown file: the API reference's pages (src/openapi.ts) */
+	generated?: boolean;
 }
 
 export interface Section extends SectionConfig {

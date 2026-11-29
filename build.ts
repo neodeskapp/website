@@ -36,6 +36,8 @@ import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, che
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
 import { checkCommands } from './src/commands.ts';
 import { AGENT_TOOLS } from './src/agents.ts';
+import { apiReference, counts as apiCounts, REFERENCE as API_REFERENCE } from './src/openapi.ts';
+import type { OpenAPI } from './src/openapi.ts';
 import { INSTALLS, blocksOf, clientPorts, protocolsOf, PORTS_PAGE } from './src/install.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
 import { sponsorsMarkup } from './src/sponsors.ts';
@@ -382,7 +384,64 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			}
 		}
 	}
+	addApiReference(pages, locale);
 	return pages;
+}
+
+// The OpenAPI description the API reference is made from (src/openapi.ts, openapi-sync.ts)
+const OPENAPI = at('content/openapi.json');
+
+/**
+ * The API reference's pages, made from content/openapi.json under the hand-written
+ * development/api-reference.md, whose <!-- api-areas --> becomes the list of them.
+ */
+function addApiReference(pages: Page[], locale: Locale) {
+	const index = pages.find((p) => p.slug === API_REFERENCE);
+	if (!index) return;
+	if (!fs.existsSync(OPENAPI)) {
+		problems.push(`${index.rel}: content/openapi.json is missing; copy it with node openapi-sync.ts <server-checkout>`);
+		return;
+	}
+	let spec: OpenAPI;
+	try {
+		spec = JSON.parse(read(OPENAPI)) as OpenAPI;
+	} catch (e) {
+		problems.push(`content/openapi.json: not JSON: ${(e as Error).message}`);
+		return;
+	}
+	if (!spec.openapi?.startsWith('3.1')) problems.push(`content/openapi.json: OpenAPI ${spec.openapi}, the reference reads 3.1`);
+	const { pages: made, areas } = apiReference(spec, locale.code, () => undefined);
+	if (!index.body.includes('<!-- api-areas -->')) problems.push(`${index.rel}: no <!-- api-areas --> for the list of the reference's pages`);
+	const n = apiCounts(spec);
+	index.body = index.body
+		.replace('<!-- api-areas -->', areas)
+		.replaceAll('{{API_OPERATIONS}}', String(n.operations))
+		.replaceAll('{{API_CONSOLE}}', String(n.console))
+		.replaceAll('{{API_SERVER}}', String(n.server));
+	const rel = 'content/openapi.json';
+	const updated = updatedOf(OPENAPI);
+	for (const m of made) {
+		pages.push({
+			file: OPENAPI,
+			rel,
+			locale: locale.code,
+			slug: m.slug,
+			section: index.section,
+			parent: m.parent,
+			title: m.title,
+			description: m.description,
+			order: m.order,
+			icon: m.icon,
+			quoted: true,
+			generated: true,
+			body: m.body.trim() + '\n',
+			updated,
+			bodyLine: 1,
+			headings: [],
+			links: [],
+			html: ''
+		});
+	}
 }
 
 /** A section's pages as the sidebar shows them: top-level pages by order, each followed by its children. */
@@ -1334,7 +1393,8 @@ async function build() {
 	// CI only reads the file.
 	if (!problems.length && !process.env.DOCS_DIR && !process.env.CI) {
 		const next: Record<string, string[]> = { ...recorded };
-		for (const page of main.pages) next[page.slug] = [...new Set([...(recorded[page.slug] ?? []), ...page.headings.map((h) => h.id)])];
+		// The API reference's pages follow content/openapi.json, so their ids are not kept
+		for (const page of main.pages.filter((p) => !p.generated)) next[page.slug] = [...new Set([...(recorded[page.slug] ?? []), ...page.headings.map((h) => h.id)])];
 		const sorted = Object.fromEntries(Object.keys(next).sort().map((k) => [k, next[k]]));
 		const text = `${JSON.stringify(sorted, null, '\t')}\n`;
 		if (!fs.existsSync(anchorsFile) || read(anchorsFile) !== text) {
