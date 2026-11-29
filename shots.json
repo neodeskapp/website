@@ -1026,6 +1026,27 @@
 			]
 		},
 		{
+			"name": "reports-schedule",
+			"path": "/reports",
+			"steps": [
+				{
+					"waitFor": "text=Create a report"
+				},
+				{
+					"click": "role=button[name=\"Open Monthly device summary\"]"
+				},
+				{
+					"waitFor": "role=button[name=\"Save schedule\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Schedule\"]"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
 			"name": "billing-packages",
 			"path": "/billing?tab=packages",
 			"steps": [

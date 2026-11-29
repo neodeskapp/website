@@ -1,6 +1,6 @@
 ---
 title: Berichte
-description: Zusammenfassungen zu Geräten, App-Nutzung, Sicherheit, Tickets, Netzwerk, Inventar und Alarmen erstellen, herunterladen und als Kopie aufbewahren.
+description: Zusammenfassungen zu Geräten, App-Nutzung, Sicherheit, Tickets, Netzwerk, Inventar und Alarmen erstellen, speichern und nach Zeitplan mailen.
 order: 8.2
 ---
 
@@ -8,7 +8,8 @@ order: 8.2
 wie viele Geräte es gibt, welche Apps genutzt werden, gesperrte Geräte und
 Einträge im Audit-Protokoll, Tickets, überwachte Hosts, Inventar und Alarme.
 Erstelle einen Bericht für einen Zeitraum, lies ihn auf der Seite, lade ihn
-herunter oder speichere eine Kopie, um ihn später wieder zu lesen.
+herunter oder speichere eine Kopie, um ihn später wieder zu lesen. Ein
+gespeicherter Bericht kann auch nach Zeitplan per E-Mail rausgehen.
 
 Öffne **Aktivität**, dann **Berichte**.
 
@@ -24,8 +25,8 @@ standardmäßig hat. Einen Bericht erstellen und ihn als CSV herunterladen zähl
 für den [Konsolenzugriff](/docs/people/permissions#console-access) als
 Änderungen: Ein Konto, dessen Zugriff auf Berichte **Lesen** ist, sieht die
 Seite und die gespeicherten Berichte, kann aber keinen Bericht erstellen. Kopien
-speichern und löschen dürfen nur Konten mit den Rollen Super-Admin,
-Administrator und Globaler Administrator.
+speichern und löschen und ihre Zeitpläne ändern dürfen nur Konten mit den Rollen
+Super-Admin, Administrator und Globaler Administrator.
 
 ## Einen Bericht erstellen {#generate-a-report}
 
@@ -66,6 +67,52 @@ geschickt hat.
 und der Angabe, wer sie wann gespeichert hat. **Öffnen** zeigt eine Kopie
 wieder an. **Bericht löschen** im Menü einer Kopie löscht sie endgültig.
 
+## Einen Bericht nach Zeitplan mailen {#mail-a-report-on-a-schedule}
+
+Ein gespeicherter Bericht kann jeden Tag, jede Woche oder jeden Monat per
+E-Mail rausgehen. Öffne die Kopie unter **Gespeicherte Berichte**; ihr Abschnitt
+**Zeitplan** steht unter dem Bericht. Den Abschnitt sehen Konten mit den Rollen
+Super-Admin, Administrator und Globaler Administrator.
+
+![Der Abschnitt Zeitplan eines gespeicherten Berichts: jeden Monat am 1. um 08:00, zwei Konten und eine weitere Adresse als Empfänger und das Format CSV](shot:reports-schedule)
+
+- **Wie oft**: **Jeden Tag**, **Jede Woche** mit einem **Wochentag** oder
+  **Jeden Monat** mit einem **Tag im Monat**. In einem Monat mit weniger Tagen
+  geht der Bericht an dessen letztem Tag raus.
+- **Uhrzeit** gilt in der Zeitzone des Servers, die das Feld nennt.
+- **Konten** bekommen die Mail an ihre eigene Adresse und in ihrer Sprache. Ein
+  Konto ohne Adresse ist markiert und bekommt nichts. **Weitere Adressen** nimmt
+  jede andere Adresse; diese Mails sind in der Standardsprache der Konsole.
+- **Format**: die Haupttabelle des Berichts als CSV-Datei im Anhang der Mail.
+  Berichte haben kein PDF.
+
+Der Zeitraum folgt dem Zeitplan. Eine tägliche Mail deckt den Vortag ab, eine
+wöchentliche die sieben Tage vor dem Tag, an dem sie rausgeht, und eine
+monatliche den letzten vollen Monat, egal an welchem Tag. Die Mail enthält einen
+Link zurück zum gespeicherten Bericht.
+
+**Zeitplan speichern** macht dich zum Besitzer des Zeitplans. Der Bericht wird
+so erstellt, wie dein Konto ihn sieht; Empfänger bekommen also nie Geräte, die
+du selbst nicht siehst. Wird das Konto des Besitzers deaktiviert oder gelöscht
+oder darf es keine Berichte mehr lesen, schaltet sich der Zeitplan ab und sagt
+warum; speicherst du ihn erneut, läuft er unter deinem Konto.
+
+**Jetzt senden** mailt den Bericht sofort, für den Zeitraum, den ein Lauf in
+diesem Moment abdeckt, auch wenn der Zeitplan aus ist. **Zeitplan entfernen**
+beendet ihn. Wer den gespeicherten Bericht löscht, entfernt auch seinen
+Zeitplan.
+
+Der Abschnitt zeigt, wann die nächste Mail rausgeht und wann die letzte
+rausging. Ein fehlgeschlagener Versand steht dort mit dem Grund, zum Beispiel
+einer Adresse, die der Mailserver abgelehnt hat, und im
+[Audit-Protokoll](/docs/console/activity). Ein Bericht geht pro Zeitraum
+einmal raus, auch wenn mehrere Server eine Datenbank teilen. Nach einem Ausfall
+schickt die Konsole den letzten verpassten Bericht einmal und lässt die älteren
+aus.
+
+Solange [E-Mail](/docs/console/settings/email) nicht eingerichtet ist, hat der
+Abschnitt kein Formular und sagt, was fehlt.
+
 ## Verlauf {#trends}
 
 Unter den Berichten zeigt **Verlauf** zwei Diagramme der letzten 14 Tage:
@@ -78,5 +125,6 @@ dieselben Diagramme wie im Widget **Verlauf** auf
 ## Über die Kommandozeile {#from-the-command-line}
 
 `neodesk reports` erstellt dieselben Berichte, schreibt die Haupttabelle als CSV
-und verwaltet gespeicherte Kopien. Siehe
+und verwaltet gespeicherte Kopien und ihre Zeitpläne: `schedule-set` legt einen
+fest, `schedule-send` mailt den Bericht sofort. Siehe
 [neodesk reports](/docs/command-line/reference/reports).

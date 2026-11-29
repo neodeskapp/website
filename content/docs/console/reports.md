@@ -1,6 +1,6 @@
 ---
 title: Reports
-description: Generate summaries of devices, app usage, security, tickets, network checks, inventory and alerts for a period, download them and keep saved copies.
+description: Generate summaries of devices, app usage, security, tickets, network checks, inventory and alerts, save copies and mail them on a schedule.
 order: 8.2
 icon: bar_chart
 related: /docs/console/activity, /docs/console/overview, /docs/console/billing
@@ -9,7 +9,8 @@ related: /docs/console/activity, /docs/console/overview, /docs/console/billing
 **Reports** turns what the console recorded into summaries: how many devices
 there are, what apps people use, banned devices and audit entries, tickets,
 monitored hosts, inventory and alerts. Generate one for a period, read it on the
-page, download it, or save a copy to read again later.
+page, download it, or save a copy to read again later. A saved report can also
+go out by email on a schedule.
 
 Open **Activity**, then **Reports**.
 
@@ -24,8 +25,8 @@ The page needs **View the audit log**, which every console role has by default.
 Generating a report and its CSV download count as changes for
 [Console access](/docs/people/permissions#console-access): an account whose
 access to Reports is **Read** sees the page and the saved reports but can't
-generate one. Saving and deleting copies is limited to Super admin,
-Administrator and Global admin accounts.
+generate one. Saving and deleting copies, and their schedules, are limited to
+Super admin, Administrator and Global admin accounts.
 
 ## Generate a report
 
@@ -64,6 +65,47 @@ and for which period. It is not kept until you save it.
 saved them and when. **Open** shows a copy again. **Delete report** in a copy's
 menu deletes it for good.
 
+## Mail a report on a schedule
+
+A saved report can go out by email every day, week or month. Open the copy
+under **Saved reports**; its **Schedule** section is below the report. The
+section is there for Super admin, Administrator and Global admin accounts.
+
+![The Schedule section of a saved report: every month on day 1 at 08:00, two accounts and one other address as recipients, and the CSV format](shot:reports-schedule)
+
+- **How often**: **Every day**, **Every week** with a **Day of the week**, or
+  **Every month** with a **Day of the month**. In a month with fewer days the
+  report goes out on its last day.
+- **Time of day** is read in the server's time zone, which the field names.
+- **Accounts** get the mail at their own address and in their language. An
+  account without an address is marked and gets nothing. **Other addresses**
+  takes any other address; those mails are in the console's default language.
+- **Format**: the report's main table as a CSV file, attached to the mail.
+  Reports have no PDF.
+
+The period follows the schedule. A daily mail covers the day before, a weekly
+one the seven days before the day it is sent, and a monthly one the last full
+month, whatever its day. The mail links back to the saved report.
+
+**Save schedule** makes you the schedule's owner. The report is made as your
+account sees it, so recipients never get devices you can't see yourself. When
+the owner's account is disabled or deleted, or may no longer read reports, the
+schedule turns itself off and says why; saving it again runs it as you.
+
+**Send now** mails the report at once, for the period a run at that moment
+covers, also while the schedule is off. **Remove schedule** ends it. Deleting
+the saved report removes its schedule too.
+
+The section shows when the next mail goes out and when the last one went. A
+send that failed shows there with the reason, for example an address the mail
+server refused, and is in the [audit log](/docs/console/activity). A
+report is sent once per period, also with several servers on one database.
+After downtime the console sends the latest missed report once and skips the
+older ones.
+
+While [email](/docs/console/settings/email) isn't set up, the section has no
+form and says what is missing.
+
 ## Trends
 
 Below the reports, **Trends** shows two charts of the last 14 days: remote
@@ -75,4 +117,5 @@ values as a table. These are the same charts as the **Trends** widget on
 ## From the command line
 
 `neodesk reports` generates the same reports, writes the main table as CSV and
-manages saved copies. See [neodesk reports](/docs/command-line/reference/reports).
+manages saved copies and their schedules: `schedule-set` sets one,
+`schedule-send` mails the report now. See [neodesk reports](/docs/command-line/reference/reports).
