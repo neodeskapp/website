@@ -15,7 +15,7 @@ cover Appearance, Branding, Email and Time.
 | Tab | What it holds | Described in |
 |---|---|---|
 | **General** | The addresses clients use and how they connect | [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get) |
-| **Sign-in** | How long RustDesk apps stay signed in, the sign-in rules for every console account, and the security mails | [Sign-in](/docs/operations/security#sign-in), [Two-factor sign-in](/docs/people/two-factor) |
+| **Sign-in** | How long RustDesk apps stay signed in, the sign-in rules for every console account, passkeys, and the security mails | [Sign-in](/docs/operations/security#sign-in), [Two-factor sign-in](/docs/people/two-factor), [Passkeys](/docs/people/passkeys#settings) |
 | **Directory (LDAP)** | Sign-in with a directory such as Active Directory | [LDAP and Active Directory](/docs/people/ldap) |
 | **Single sign-on** | Sign-in through an OpenID Connect provider | [Single sign-on with OIDC](/docs/people/oidc) |
 | **Joining** | How a new device gets onto the server, and what people see of devices by default | [Join requests](/docs/console/enrollment) |

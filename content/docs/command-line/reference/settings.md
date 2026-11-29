@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 46 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
+description: 53 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
 order: 51
 quoted: true
 icon: settings
@@ -481,6 +481,124 @@ neodesk settings oidc-test [flags]
 ```
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/oidc/test`.
+
+## neodesk settings passkeys
+
+Show whether passkeys sign in without a password, and which roles must use one.
+
+signin is Sign in with a passkey alone (on by default); required_roles lists the roles whose accounts must sign in with a passkey or security key.
+
+```text quoted
+neodesk settings passkeys [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/passkeys`.
+
+## neodesk settings passkeys-set
+
+Turn sign-in with a passkey alone on or off, or set the roles that must use a passkey.
+
+Off: passkeys stay a second factor after the password. A role in the list must sign in with a passkey or security key; its accounts without one add one at their next sign-in, and the authenticator app's code no longer counts for them once they have one. Needs a full token.
+
+```text quoted
+neodesk settings passkeys-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--signin` | a passkey may sign in without the password |
+| `--required-roles A,B` | roles that must use a passkey, comma separated: super_admin, server_admin, global_admin, operator, viewer, guest_issuer (empty: none) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/passkeys`.
+
+```bash quoted
+neodesk settings passkeys-set --required-roles super_admin,server_admin
+```
+
+## neodesk settings password-signin
+
+Show whether password sign-in is on, and whether you may turn it off.
+
+why says what is missing when may_turn_off is false: role (only a super admin), no_sso (SAML or OIDC is off) or no_test (no single sign-on worked in your session in the last 30 minutes).
+
+```text quoted
+neodesk settings password-signin [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/password-signin`.
+
+## neodesk settings password-signin-set
+
+Turn password sign-in back on, or off for everyone.
+
+Turning it off needs a super admin with SAML or OIDC on and a single sign-on that worked in their own session, so with an API token it is refused. If the identity provider is down while it is off, run neodesk-server password-sign-in on on the server. Needs a full token.
+
+```text quoted
+neodesk settings password-signin-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--off` | true turns password sign-in off for everyone, false turns it back on |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/password-signin`.
+
+```bash quoted
+neodesk settings password-signin-set --off false
+```
+
+## neodesk settings saml
+
+Show the SAML single sign-on settings, the identity provider and the console's addresses for it.
+
+console holds the entity ID, the ACS address and the metadata address to give the identity provider; idp is what the imported metadata names, with its signing certificates; https says whether the console's address is HTTPS, which SAML needs.
+
+```text quoted
+neodesk settings saml [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/saml`.
+
+## neodesk settings saml-set
+
+Set the SAML single sign-on settings and import the identity provider's metadata.
+
+--metadata-url fetches the metadata now; for a metadata file, give --data '{"metadata_xml": "..."}' or --data @body.json. Assertions must be signed by the identity provider. Groups map to roles as for OIDC: Group=role|Group=role. Needs a full token.
+
+```text quoted
+neodesk settings saml-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--enabled` | sign in with SAML (needs metadata) |
+| `--display-name DISPLAY_NAME` | the name on the sign-in button |
+| `--metadata-url METADATA_URL` | the identity provider's metadata address, fetched now |
+| `--attr-username ATTR_USERNAME` | attribute with the username (empty: the NameID) |
+| `--attr-email ATTR_EMAIL` | attribute with the email address |
+| `--attr-name ATTR_NAME` | attribute with the name |
+| `--attr-groups ATTR_GROUPS` | attribute with the groups |
+| `--default-role DEFAULT_ROLE` | role without a matching group: super_admin, server_admin, global_admin, operator, viewer, guest_issuer |
+| `--group-role-map GROUP_ROLE_MAP` | groups to roles, as Group=role\|Group=role |
+| `--allow-signup` | make an account at a person's first sign-in |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/saml`.
+
+```bash quoted
+neodesk settings saml-set --metadata-url https://idp.example.com/metadata --enabled true --display-name Example
+```
+
+## neodesk settings saml-test
+
+Show your last SAML test sign-in: whether it passed, and the attributes the identity provider sent.
+
+The test itself runs in the browser: Test sign-in in Settings, Single sign-on, SAML.
+
+```text quoted
+neodesk settings saml-test [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/saml/test`.
 
 ## neodesk settings security-notices
 

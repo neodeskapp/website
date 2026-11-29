@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 669 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 685 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -58,7 +58,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [device-files](/docs/command-line/reference/device-files) | Files on a device with a NeoDesk agent | 6 |
 | [device-groups](/docs/command-line/reference/device-groups) | Device groups (manual and by tag) | 3 |
 | [device-tokens](/docs/command-line/reference/device-tokens) | Tokens that let a new device join without approval | 6 |
-| [devices](/docs/command-line/reference/devices) | Devices: list, details, notes, tags, bans, connection settings | 33 |
+| [devices](/docs/command-line/reference/devices) | Devices: list, details, notes, tags, bans, connection settings | 41 |
 | [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 7 |
 | [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 23 |
 | [folders](/docs/command-line/reference/folders) | Folders that sort devices | 6 |
@@ -87,7 +87,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
 | [server](/docs/command-line/reference/server) | The server: health, versions, resources, services and logs | 15 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers and devices an account is signed in on | 4 |
-| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 46 |
+| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 53 |
 | [setup-guide](/docs/command-line/reference/setup-guide) | The setup guide a new install shows its first admin on the overview | 3 |
 | [sites](/docs/command-line/reference/sites) | Sites with their networks and relay nodes, and pinning devices and folders to a site | 11 |
 | [strategies](/docs/command-line/reference/strategies) | Strategies: settings pushed to clients | 7 |
@@ -99,7 +99,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [transfers](/docs/command-line/reference/transfers) | File transfers between the console and devices | 5 |
 | [updates](/docs/command-line/reference/updates) | Server updates and the backups taken before them | 16 |
 | [user-groups](/docs/command-line/reference/user-groups) | User groups | 4 |
-| [users](/docs/command-line/reference/users) | Console accounts: create, change, disable, delete | 41 |
+| [users](/docs/command-line/reference/users) | Console accounts: create, change, disable, delete | 42 |
 
 ## Commands of the command line itself
 

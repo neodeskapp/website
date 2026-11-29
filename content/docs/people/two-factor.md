@@ -5,7 +5,7 @@ order: 3
 icon: pin
 ---
 
-With two-factor sign-in, a password alone no longer opens your account: after the password you also type a six-digit code from an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or Authy. Each person turns it on for their own account, and an administrator can make it mandatory for password accounts.
+With two-factor sign-in, a password alone no longer opens your account: after the password you also type a six-digit code from an authenticator app on your phone, such as Google Authenticator, Microsoft Authenticator or Authy. Each person turns it on for their own account, and an administrator can make it mandatory for password accounts. A passkey or security key works as the second factor too; see [Passkeys and security keys](/docs/people/passkeys).
 
 ## Turn it on
 
@@ -64,7 +64,7 @@ If someone has lost both the phone and the recovery codes, an administrator take
    - **Turn off two-factor sign-in…** when nothing requires two-factor sign-in of the person. They sign in with the password alone until they set it up again.
    - **Reset two-factor sign-in…** when it is required of them, for everyone (see [Make it mandatory](#make-it-mandatory)) or for this person. They set it up again, with the new phone, at their next console sign-in.
 
-Both delete the person's key and recovery codes and end their console sessions and RustDesk client sign-ins. The entries show for accounts with two-factor sign-in on, to people with **Manage sign-in security of users** whose role may change the account (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). By default that is Super admin, Administrator and Global admin. They are never offered for your own account: your own two-factor sign-in you turn off under **Your account**.
+Both delete the person's key, recovery codes and passkeys and end their console sessions and RustDesk client sign-ins. The entries show for accounts with two-factor sign-in on, to people with **Manage sign-in security of users** whose role may change the account (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). By default that is Super admin, Administrator and Global admin. They are never offered for your own account: your own two-factor sign-in you turn off under **Your account**.
 
 **Make recovery codes unusable…** in the same group ends only the recovery codes, for example when someone else has seen them. The person makes new ones under **Your account** with their app.
 
