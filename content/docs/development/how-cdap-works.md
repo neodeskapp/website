@@ -5,13 +5,13 @@ order: 13
 icon: hub
 ---
 
-CDAP stands for **Connected Device Access Protocol**. It is NeoDesk's protocol for devices that can't run the NeoDesk client: sensors, controllers, cameras, network devices, SCADA systems and agents. Such a device connects to the server, and CDAP gives the console access to it: its values, its controls, and for some devices a terminal, its screen, a video stream or its files.
+CDAP stands for **Connected Device Access Protocol**. It is NeoDesk's protocol for devices that can't run NeoDesk Desktop: sensors, controllers, cameras, network devices, SCADA systems and agents. Such a device connects to the server, and CDAP gives the console access to it: its values, its controls, and for some devices a terminal, its screen, a video stream or its files.
 
 This page explains the parts and how they work together. The messages themselves are on [CDAP protocol](/docs/development/cdap-protocol), the ready-made clients on [CDAP SDKs and bridges](/docs/development/cdap-sdks), and running the gateway and using the devices in the console on [CDAP devices](/docs/console/cdap).
 
 ## What it is for
 
-A computer with the NeoDesk client connects over the RustDesk protocol, and you control it like a desktop. A temperature sensor has no desktop, and a PLC only speaks Modbus. CDAP covers those devices without the console knowing anything about them in advance: the device describes itself, and the console builds its page from that description. Adding a new kind of device means writing a small program for the device, not changing the server.
+A computer with NeoDesk Desktop connects over the RustDesk protocol, and you control it like a desktop. A temperature sensor has no desktop, and a PLC only speaks Modbus. CDAP covers those devices without the console knowing anything about them in advance: the device describes itself, and the console builds its page from that description. Adding a new kind of device means writing a small program for the device, not changing the server.
 
 ## The parts
 

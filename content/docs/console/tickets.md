@@ -10,7 +10,7 @@ A ticket tracks an issue until it is solved: a title and description, a
 status, a priority with a due time, a category, who handles it, the device it
 is about, comments and files. You find them under **Support**, **Tickets** in
 the sidebar. Your team opens tickets in the console, and the people at
-computers with the [receiver app](/docs/console/companion) open them under
+computers with [NeoDesk Companion](/docs/console/companion) open them under
 **My tickets**.
 
 ![The Tickets page with the search, the status filter, the From computers and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
@@ -150,9 +150,9 @@ and priority.
 
 ## Tickets from computers
 
-The person at a computer with the receiver app opens a ticket under **My
+The person at a computer with the Companion opens a ticket under **My
 tickets** with **Something isn't working**; see
-[Using the NeoDesk app](/docs/console/companion/using-the-app#my-tickets).
+[Using NeoDesk Companion](/docs/console/companion/using-the-app#my-tickets).
 Such a ticket:
 
 - says under its title who opened it, for example "Opened by Anna Weber at

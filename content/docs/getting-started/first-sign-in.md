@@ -155,7 +155,7 @@ what a super admin sees; other accounts see the pages their role allows, see
 
 **Add computers** gathers every way a computer gets onto the server, as tabs:
 **Invites and install links**, **Device tokens**, **Pairing codes**,
-**Support agents** and **Manual setup**. Each tab shows only for accounts that
+**NeoDesk Companion**, **Silent install** and **Manual setup**. Each tab shows only for accounts that
 may use it; **Manual setup**, with the values a client needs, shows for
 everyone. See [Add a computer](/docs/console/add-a-computer).
 
@@ -250,7 +250,7 @@ lead to the new pages, so bookmarks and links in mails keep working.
 
 ## Next steps
 
-- [Add a computer](/docs/console/add-a-computer) with the NeoDesk client, or
+- [Add a computer](/docs/console/add-a-computer) with NeoDesk Desktop, or
   [connect a RustDesk client](/docs/getting-started/connect-a-client)
 - [The Overview page](/docs/console/overview) and [the device list](/docs/console/devices)
 - [Join requests](/docs/console/enrollment), if new devices should wait for approval

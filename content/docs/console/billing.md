@@ -41,8 +41,8 @@ You change the permissions of a role on the
   to a folder.
 - **When a session counts.** The server starts counting once the relay has
   connected both sides, and stops when the relay connection ends. Sessions in
-  the browser always go through the relay. A desktop app that connects
-  directly to the other computer, without the relay, isn't counted.
+  the browser always go through the relay. NeoDesk Desktop or a RustDesk client
+  that connects directly to the other computer, without the relay, isn't counted.
 - **Rounding.** Each session is rounded up to the package's step, for example
   to whole 15 minutes. A package without a step uses `BILLING_ROUNDING_MINUTES`
   from the server's configuration, 1 minute by default.

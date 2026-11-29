@@ -1,11 +1,11 @@
 ---
 title: Architecture
-description: How the repository is laid out, what runs inside the one neodesk-server process, where the data lives, and the telemetry contract for NeoDesk's clients.
+description: How the repository is laid out, what runs inside the one neodesk-server process, where the data lives, and the telemetry contract for NeoDesk's apps.
 order: 4
 icon: schema
 ---
 
-This page is for people who change NeoDesk's code. It explains where things are in the repository, what the server binary starts, how the web console and its web app fit into it, how the data is stored, and the contract between the server and NeoDesk's own desktop clients.
+This page is for people who change NeoDesk's code. It explains where things are in the repository, what the server binary starts, how the web console and its web app fit into it, how the data is stored, and the contract between the server and NeoDesk's own apps.
 
 ## The repository
 
@@ -117,9 +117,9 @@ The console's own files in `console/static/files` (languages, images, themes and
 
 The console serves the app at the root. Hashed files under `/_ui/immutable/` are cached for a year and sent precompressed, other files of the build for an hour, and every other GET gets the app's page. An address that no page of the app has gets the page with status 404, and `/api` and `/ws` never get it. Console pages need a session; the sign-in pages, the portal, device links, the invitation page, the invite and quick support pages (`/join/<code>`, `/s/<code>`) and NeoDesk Viewer, the remote desktop in the browser, open without one. The page's Content-Security-Policy comes from the build.
 
-### The support client generator
+### The Companion generator {alias=the-support-client-generator}
 
-`console/generator` holds the support client bundles of the older generator: their profiles, the queue that builds them, and the download pages of their links (`/d/<id>`). The web app has no page to make bundles; [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support) hand out the official client from the release cache instead. The build worker runs inside the server unless `AGENT_BUILD_WORKER=off` and keeps the finished installers in `AGENT_ARTIFACT_DIR` (`DATA_DIR/agent-builds` by default).
+`console/generator` holds the Companion bundles of the older generator: their profiles, the queue that builds them, and the download pages of their links (`/d/<id>`). The web app has no page to make bundles; [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support) hand out the official apps from the release cache instead. The build worker runs inside the server unless `AGENT_BUILD_WORKER=off` and keeps the finished installers in `AGENT_ARTIFACT_DIR` (`DATA_DIR/agent-builds` by default).
 
 ## The database
 
@@ -159,7 +159,7 @@ AUTH_DB_PATH=<data-dir>/auth.db neodesk-server -db <data-dir>/db_v2.sqlite3 \
 
 ## The device telemetry contract
 
-NeoDesk's own desktop clients report more than the stock RustDesk client: their kind, their capabilities, inventory, and the results of commands. They do it through the same `POST /api/heartbeat` the RustDesk client uses, with extra fields. A heartbeat without them is an ordinary RustDesk heartbeat and is answered as before.
+NeoDesk's own apps, NeoDesk Desktop and NeoDesk Companion, report more than the stock RustDesk client: their kind, their capabilities, inventory, and the results of commands. They do it through the same `POST /api/heartbeat` the RustDesk client uses, with extra fields. A heartbeat without them is an ordinary RustDesk heartbeat and is answered as before.
 
 ### Heartbeat fields
 
@@ -168,14 +168,14 @@ NeoDesk's own desktop clients report more than the stock RustDesk client: their 
 | `id`, `uuid` | The device ID and the UUID it registered with. A plain heartbeat with another UUID is answered as for an unknown device. |
 | `cpu`, `memory`, `disk` | Usage in percent, stored when above 0, also from a plain heartbeat. |
 | `telemetry_schema` | The contract's version, `1`. |
-| `product_sku` | `neodesk-desktop` for the managed desktop client, `neodesk-support` for the support client. |
+| `product_sku` | `neodesk-desktop` for NeoDesk Desktop, `neodesk-companion` for NeoDesk Companion (`neodesk-support` from its releases before the rename). |
 | `conn_mode` | `normal` or `incoming-only`. |
 | `capabilities` | What the client can do, such as `connection-mode.remote-control`. |
 | `telemetry` | Metrics, snapshots and command results, see below. |
 | `neodesk_envelope`, `telemetry_envelope` | The signed and encrypted forms, see below. |
 | `effective_conn_mode`, `policy_revision`, `policy_status`, `last_command_id`, `policy_error` | The client's report on the last connection mode command. |
 
-The server classifies a device from `product_sku`: `neodesk-support` is a support client, `neodesk-desktop` is a desktop client, also while it runs incoming-only. A device without a SKU that reports `incoming-only` counts as a support client. What a client reports about itself never authorizes anything by itself: the server also checks the operator's permission.
+The server classifies a device from `product_sku`: `neodesk-companion` and `neodesk-support` are the Companion, `neodesk-desktop` is Desktop, also while it runs incoming-only. A device without a SKU that reports `incoming-only` counts as the Companion. What a client reports about itself never authorizes anything by itself: the server also checks the operator's permission.
 
 ### Telemetry, snapshots and commands
 
@@ -196,15 +196,15 @@ The envelope protects telemetry and commands also where the API runs on plain HT
 3. The signature is Ed25519 with the device's own key, the one it registered with the ID server, over `version|device_id|sequence|server_key_id|ephemeral_public_key|nonce|ciphertext`, with `|response_public_key` at the end when present.
 4. The server refuses a wrong signature, another device ID, another server key and a `sequence` that is not higher than the last one. It keeps the last sequence per device in `server_config` (`telemetry_seq_<id>`), so a restart doesn't reset it; a permanent delete of the device removes it.
 
-The answer to a heartbeat in `neodesk_envelope` is sealed the same way to the client's response key and signed with the server's Ed25519 key. NeoDesk's clients take strategy options and connection mode commands only from inside such a sealed answer.
+The answer to a heartbeat in `neodesk_envelope` is sealed the same way to the client's response key and signed with the server's Ed25519 key. NeoDesk's apps take strategy options and connection mode commands only from inside such a sealed answer.
 
 After that first signed heartbeat, any other API request can go sealed too: the client sends `X-NeoDesk-Envelope: 1` and `X-NeoDesk-Device: <id>`, with the envelope as the body. The server opens it, runs the normal handler, and seals the answer.
 
 ### Connection mode
 
-An operator with the permission `device.connection_mode` can switch a desktop client between `normal` and `incoming-only`: `POST /api/peers/<id>/connection-mode` on the API, `POST /api/devices/<id>/connection-mode` in the console, both with `mode` and a required `reason` of up to 500 characters.
+An operator with the permission `device.connection_mode` can switch NeoDesk Desktop between `normal` and `incoming-only`: `POST /api/peers/<id>/connection-mode` on the API, `POST /api/devices/<id>/connection-mode` in the console, both with `mode` and a required `reason` of up to 500 characters.
 
-- Only a device whose signed identity is `neodesk-desktop` with the capability `connection-mode.remote-control` can be switched. A support client stays incoming-only.
+- Only a device whose signed identity is `neodesk-desktop` with the capability `connection-mode.remote-control` can be switched. The Companion stays incoming-only.
 - The server stores the requested mode and sends the command, as `connection_mode_command` with `command_id`, `revision`, `target_id`, `target_uuid`, `mode`, `issued_at`, `expires_at` and `reason`, only inside the sealed answer to a signed heartbeat. Never in a plain answer and never in `strategy` or `config_options`. The command lives 10 minutes.
 - The client's next signed heartbeat reports the outcome in `effective_conn_mode`, `policy_revision`, `policy_status`, `last_command_id` and `policy_error`.
-- The server sends no RustDesk strategy options to a support client or to a device set to incoming-only.
+- The server sends no RustDesk strategy options to the Companion or to a device set to incoming-only.

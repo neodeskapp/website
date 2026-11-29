@@ -86,10 +86,10 @@ Each group on the page says so in a note.
 - While **Always connect through a relay server** is not set, the row shows
   the server's own connection strategy under **Settings**, **General**, with
   a link there. Its first choice is **Server value** instead of **Not set**.
-- The [receiver app](/docs/console/companion) applies two settings:
+- [NeoDesk Companion](/docs/console/companion) applies two settings:
   **Session approval** and **People can remove the app**. It asks for its
   policy every five minutes.
-- The NeoDesk desktop app applies none of the other groups yet. Features,
+- NeoDesk Desktop applies none of the other groups yet. Features,
   the rest of Security, the rest of Connection and Updates are saved and
   wait for a client release that reads them.
 

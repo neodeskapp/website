@@ -1,33 +1,33 @@
 ---
 title: Unattended access and Wake-on-LAN
-description: Reach a device when nobody is at it, with a permanent password in the NeoDesk client or in RustDesk, and wake a sleeping computer from the server.
+description: Reach a device when nobody is at it, with a permanent password in NeoDesk Desktop or in RustDesk, and wake a sleeping computer from the server.
 order: 10
 seoTitle: Unattended access with RustDesk and NeoDesk - NeoDesk docs
 related: /docs/console/add-a-computer, /docs/console/device-details
 icon: power_settings_new
 ---
 
-Unattended access means connecting to a device when nobody is there to accept the connection. It works with a permanent password that is set on the device itself, in the NeoDesk client or in stock RustDesk. This page covers where to set that password, how the console helps you share it, and how to wake a computer that is asleep.
+Unattended access means connecting to a device when nobody is there to accept the connection. It works with a permanent password that is set on the device itself, in NeoDesk Desktop or in stock RustDesk. This page covers where to set that password, how the console helps you share it, and how to wake a computer that is asleep.
 
 ## Set the permanent password
 
-The console can't set the password or how the device accepts a session. An invite from [Add a computer](/docs/console/add-a-computer) sets the NeoDesk client's server, key and device token, not its password. Strategies, the settings the server pushes to desktop clients, carry only session permissions such as file transfer and the clipboard. Set the password on the device, in one of the ways below.
+The console can't set the password or how the device accepts a session. An invite from [Add a computer](/docs/console/add-a-computer) sets the server, key and device token of NeoDesk Desktop, not its password. Strategies, the settings the server pushes to desktop clients, carry only session permissions such as file transfer and the clipboard. Set the password on the device, in one of the ways below.
 
-### In the NeoDesk client
+### In NeoDesk Desktop {alias=in-the-neodesk-client}
 
-The client has to be installed: NeoDesk that isn't installed takes connections only while its window is open. The download of an invite installs it on Windows and Linux.
+Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. The download of an invite installs it on Windows and Linux.
 
-1. In NeoDesk, open **Settings**, then **Security**. On an installed client the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
+1. In NeoDesk Desktop, open **Settings**, then **Security**. On an installed Desktop the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
 2. In the **Password** section, pick how a session gets accepted. **Accept sessions via both**, the default, takes the password or a click on **Allow** at the computer. **Accept sessions via password** takes only the password. **Accept sessions via click** takes no password at all, so someone has to be at the computer.
 3. Pick which password works: **Use permanent password**, or **Use both passwords**, the default, which keeps the one-time password as well.
 4. Click **Set permanent password** and type the password twice. It needs at least 8 characters, with a digit, an upper-case and a lower-case letter.
 
-The client doesn't show the permanent password again.
+Desktop doesn't show the permanent password again.
 
-An administrator can also set the password on the command line of an installed client, for example from a deployment tool. On Windows, in PowerShell as Administrator, with the client in its default folder and the password in place of `<permanent-password>`:
+An administrator can also set the password on the command line of an installed Desktop, for example from a deployment tool. On Windows, in PowerShell as Administrator, with Desktop in its default folder and the password in place of `<permanent-password>`:
 
 ```powershell
-Start-Process -FilePath "$env:ProgramFiles\NeoDesk Client\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
 ```
 
 On Linux, again with the password in place of `<permanent-password>`:
@@ -38,7 +38,7 @@ sudo neodesk --password '<permanent-password>'
 
 The same program sets the other two choices with `--option`: `--option approve-mode password` is **Accept sessions via password**, and `--option verification-method use-permanent-password` is **Use permanent password**.
 
-The console's **Windows install script (Intune)** doesn't reach the NeoDesk client: it runs `rustdesk.exe` from the RustDesk folder, for stock RustDesk.
+The console's **Windows install script (Intune)** doesn't reach NeoDesk Desktop: it runs `rustdesk.exe` from the RustDesk folder, for stock RustDesk.
 
 ### In stock RustDesk
 

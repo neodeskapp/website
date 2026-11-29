@@ -5,7 +5,7 @@ order: 9
 icon: lan
 ---
 
-An RDP or VNC target is a computer without a RustDesk or NeoDesk client, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. The server connects to it, and people use it in a browser tab through [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. The browser talks only to the console. The server opens the connection to the computer and fills in a saved password itself, so that password never reaches the browser.
+An RDP or VNC target is a computer without RustDesk or a NeoDesk app, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. The server connects to it, and people use it in a browser tab through [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. The browser talks only to the console. The server opens the connection to the computer and fills in a saved password itself, so that password never reaches the browser.
 
 ## What the server needs
 

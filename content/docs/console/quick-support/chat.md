@@ -20,7 +20,7 @@ place.
 
 ![The Viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
 
-In the NeoDesk desktop app, click **Chat** in the session's toolbar. In
+In NeoDesk Desktop, click **Chat** in the session's toolbar. In
 RustDesk it is **Text chat** under the chat button.
 
 You can write first, and so can the person.
@@ -61,7 +61,7 @@ panel goes into the session too, as plain text. See
 [In a remote session](/docs/console/chat#in-a-remote-session) for what does
 and doesn't reach the session.
 
-Nothing of the chat is stored when you connect with the desktop app, or
+Nothing of the chat is stored when you connect with NeoDesk Desktop or RustDesk, or
 when your account doesn't have **Answer support chat**. The session is
 encrypted end to end, so the server can't read it.
 
@@ -76,7 +76,7 @@ The chat ends with the session, and the bar goes away. The person's app shows
 the messages both of you wrote. The app shows only the number, not the
 messages.
 
-![The quick support app after the session: Helped by Mara Jensen, Duration 14 min, Files 2 and Chat messages 3](shot:quick-support-ended-app "side by side")
+![NeoDesk Companion after the session: Helped by Mara Jensen, Duration 14 min, Files 2 and Chat messages 3](shot:quick-support-ended-app "side by side")
 
 When the computer wasn't on your server before, the server removes it ten
 minutes after the session ended. Its conversation then no longer shows in the

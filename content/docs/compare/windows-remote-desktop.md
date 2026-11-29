@@ -32,9 +32,9 @@ accounts, roles and an audit log.
 
 | | NeoDesk | Windows Remote Desktop |
 |---|---|---|
-| What it is | A server you run, and the RustDesk client or NeoDesk's client on each computer | Part of Windows: the Remote Desktop host on the PC, and Microsoft's clients that connect to it |
+| What it is | A server you run, and the RustDesk client or NeoDesk Desktop on each computer | Part of Windows: the Remote Desktop host on the PC, and Microsoft's clients that connect to it |
 | How a connection is made | Clients connect out to your server's ID server and relay | Peer to peer: the client needs direct access to the PC. Over the internet that means port forwarding, a VPN, or RD Gateway, a Windows Server role |
-| Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows Pro, Enterprise and Education, and Windows Server. Home editions can't be Remote Desktop hosts |
+| Computers it reaches | Devices with the RustDesk client, NeoDesk Desktop on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows Pro, Enterprise and Education, and Windows Server. Home editions can't be Remote Desktop hosts |
 | Clients | The RustDesk client, NeoDesk Desktop and NeoDesk Viewer, which runs in the browser. Phones control through the RustDesk app | Windows App for Windows, macOS, iOS and iPadOS, Android and ChromeOS, and Meta Quest, plus Remote Desktop Connection on Windows. Windows App in the browser can't connect to a remote PC. No Microsoft client for Linux |
 | Sessions at a time | No limit set by a license | Windows 10 and 11: one user at a time. Windows Server: two administrative connections; more need the RD Session Host role and RDS CALs |
 | Help for the person at the screen | You see and control the screen they see; a quick support link works without an install | Shadowing works on RD Session Host servers, and the console session can't be shadowed. For this Microsoft has Quick Assist, where the helper needs a Microsoft account |
@@ -65,7 +65,7 @@ accounts, roles and an audit log.
   computer behind a home router or a mobile connection is reachable without
   port forwarding or a VPN to it. Microsoft says opening a PC's RDP port to the
   internet "isn't recommended".
-- **More than Windows Pro.** The RustDesk client and NeoDesk's client run on
+- **More than Windows Pro.** The RustDesk client and NeoDesk Desktop run on
   Windows Home, macOS and Linux too.
 - **The same screen as the person there.** A NeoDesk session shows the screen
   the person at the computer sees, which is what help desk work needs. For one-off help,
@@ -112,7 +112,7 @@ You can keep RDP and reach it through NeoDesk:
 3. Where you want the screen the person there sees, or the PC isn't on the
    server's network, roll out a client.
    [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk's client on many computers, and
+   covers an invite link that installs NeoDesk Desktop on many computers, and
    a Windows script that sets up the stock RustDesk client.
 4. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

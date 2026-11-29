@@ -77,7 +77,7 @@ NeoDesk works with the stock RustDesk client from RustDesk's own release
 page. You don't build a custom client. The console's Overview page shows the
 four values a client needs: ID server, relay server, API server and key.
 
-The NeoDesk client needs none of them typed in. **Add a computer** on the
+NeoDesk Desktop needs none of them typed in. **Add a computer** on the
 Devices page makes an invite link that installs it and joins the computer to
 your server, see [Add a computer](/docs/console/add-a-computer).
 
@@ -130,7 +130,7 @@ there, such as a public IP address or a domain name.
    [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows).
 2. [Sign in for the first time](/docs/getting-started/first-sign-in), change the
    admin password and set the address clients use.
-3. Add your computers: with the NeoDesk client through
+3. Add your computers: with NeoDesk Desktop through
    [Add a computer](/docs/console/add-a-computer), or
    [connect a RustDesk client](/docs/getting-started/connect-a-client).
 4. Learn the console, starting with the [Overview page](/docs/console/overview)

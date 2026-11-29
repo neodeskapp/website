@@ -44,7 +44,7 @@ The app asks only after a session the person allowed. Under "The session has
 ended" and the summary of the session, it shows "How did it go?" with your
 questions, and **Send feedback** or **Close**.
 
-![The quick support app after the session, asking How did it go? with five stars and a text field, in light and dark](shot:quick-support-feedback-app "side by side")
+![NeoDesk Companion after the session, asking How did it go? with five stars and a text field, in light and dark](shot:quick-support-feedback-app "side by side")
 
 **Send feedback** works once all required questions have an answer. A session
 takes one answer. **Close** ends the app without sending anything.

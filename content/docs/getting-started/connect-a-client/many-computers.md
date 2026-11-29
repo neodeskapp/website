@@ -6,14 +6,14 @@ icon: devices_other
 ---
 
 There are two ways to set up many computers. An invite from **Add a computer**
-that works several times installs the NeoDesk client and joins each computer
+that works several times installs NeoDesk Desktop and joins each computer
 approved. For the stock RustDesk client, the console gives you the four values
 as one config string, and a PowerShell script that applies it on Windows. This
 page covers both, and what happens when many new devices join at once.
 
-To put the receiver app, the app for the person at the computer, on many
+To put NeoDesk Companion, the app for the person at the computer, on many
 Windows computers with Intune, group policy or an RMM tool, use its MSI with
-one rollout token; see [The receiver app](/docs/console/companion#install-it-silently).
+one rollout token; see [Install it silently](/docs/console/companion#install-it-silently).
 
 ## With one invite
 
@@ -25,7 +25,7 @@ one rollout token; see [The receiver app](/docs/console/companion#install-it-sil
    1, 7 or 30 days. **Until it expires** still ends after 1000 computers.
 4. Choose **Create invite** and send the link to the people at the computers.
 
-Each computer that opens the link gets the NeoDesk client: a download on
+Each computer that opens the link gets NeoDesk Desktop: a download on
 Windows and macOS, one command to paste on Linux. It joins approved, in the
 folder you chose, without a stop under **Join requests**. **Open invites**
 in the same sheet shows how many uses are left, and **Revoke** ends an invite

@@ -25,11 +25,11 @@ A device sends a help request to the server with its own credentials:
   `POST /api/nd/help-request` on the console. The console's route keeps the
   first 500 characters.
 
-The NeoDesk app and the [receiver app](/docs/console/companion) don't send
+NeoDesk Desktop and [NeoDesk Companion](/docs/console/companion) don't send
 help requests. The person at such a computer writes to you under
 **Messages**, which lands in [Chat](/docs/console/chat), or reports a problem
 under **My tickets**, which lands in [Tickets](/docs/console/tickets).
-**Get help** in the app and a [quick support](/docs/console/quick-support)
+**Get help** in the Companion and a [quick support](/docs/console/quick-support)
 link start a remote session; they make no help request either.
 
 ## The list
@@ -72,8 +72,8 @@ Each row has the buttons for the next steps:
 - **Accept** marks a waiting request as yours. It doesn't connect.
 - **Connect** opens a menu: **In the browser** opens the
   [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, in a new tab, **In NeoDesk**
-  and **In RustDesk** open the desktop app on your computer, which has to be
-  installed there.
+  and **In RustDesk** open NeoDesk Desktop or RustDesk on your computer, which
+  has to be installed there.
 - **Chat** opens the device's conversation in the chat panel, where you can
   write to the person there.
 - **Mark resolved** closes the request, from **Waiting** or **Accepted**.

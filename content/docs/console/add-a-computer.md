@@ -6,8 +6,8 @@ related: /docs/console/unattended-access, /docs/console/enrollment, /docs/gettin
 icon: add_to_queue
 ---
 
-An invite link sets up the NeoDesk client on a computer and joins it to your
-server. The person at the computer opens the link, installs the client, and the
+An invite link sets up NeoDesk Desktop on a computer and joins it to your
+server. The person at the computer opens the link, installs Desktop, and the
 computer shows up under **Devices**, already approved, with the name and folder
 you picked. Nobody types a server address or a key. While you wait, the invite
 stays open in the console and walks you through the computer's first steps as
@@ -34,10 +34,10 @@ Open **Add a computer** from one of these places:
 
 **Add computers** gathers every way a computer gets onto the server, each as a
 tab for the accounts that may use it: **Invites and install links**,
-**Device tokens**, **Pairing codes**, **Support agents**, **Receiver app** and
-**Manual setup**. **Receiver app** installs the app for the person at the
-computer silently on many Windows computers; see
-[The receiver app](/docs/console/companion).
+**Device tokens**, **Pairing codes**, **NeoDesk Companion**, **Silent install** and
+**Manual setup**. **Silent install** installs NeoDesk Companion, the app for the
+person at the computer, silently on many Windows computers; see
+[NeoDesk Companion](/docs/console/companion).
 
 Every field of the invite is optional:
 
@@ -113,13 +113,13 @@ the publisher it names. On a Mac the page adds the Mac's own steps: drag
 NeoDesk into Applications, open it, come back and click **Open NeoDesk**, and
 allow Screen Recording and Accessibility.
 
-The downloads are the official NeoDesk client releases. Your server fetches
+The downloads are the official releases of NeoDesk Desktop. Your server fetches
 them from GitHub, checks their signature, and serves them itself. When it has
 no release yet, the page says there is no download right now.
 
-On Linux the command installs the client's package with the system's package
+On Linux the command installs Desktop's package with the system's package
 manager (apt-get, dnf, zypper or yum) and then joins the computer to your
-server. The NeoDesk client installs next to a stock RustDesk and leaves it in
+server. NeoDesk Desktop installs next to a stock RustDesk and leaves it in
 place: it runs as its own service, `neodesk.service`, and its program is
 `/usr/bin/neodesk`. The command installs the build your server offers even
 when the package manager counts it as a downgrade, for example after a release
@@ -168,7 +168,7 @@ used up. See [invites](/docs/command-line/reference/invites).
 ## A computer that joins again
 
 The ID of a computer is no secret, so the server checks who joins under an ID
-it knows already. A NeoDesk client from 1.5.0 on proves with the computer's key
+it knows already. NeoDesk Desktop from 1.5.0 on proves with the computer's key
 that it is that computer, and joins again as before. A new computer, which the
 server doesn't know yet, joins with any client version.
 

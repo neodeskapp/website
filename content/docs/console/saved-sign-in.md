@@ -75,8 +75,8 @@ most one failed sign-in per session and can't lock the account by retries.
 
 ## What works with which client
 
-How the details reach the lock screen depends on the NeoDesk client on the
-computer.
+How the details reach the lock screen depends on the version of NeoDesk
+Desktop on the computer.
 
 ### The client 1.5.0-rc.7 and older
 
@@ -93,7 +93,7 @@ into whatever has the focus.
 
 ### Clients after 1.5.0-rc.7
 
-A later NeoDesk client, not released yet, opens the details itself. The server
+A later release of NeoDesk Desktop opens the details itself. The server
 seals them for that computer's NeoDesk, the Viewer only passes the sealed packet
 on, and the computer's NeoDesk service types at its own lock screen. The
 password never reaches the browser.

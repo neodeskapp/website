@@ -93,16 +93,16 @@ A line under the head says whether your messages reach someone now:
 - "Not reachable now. They see your messages when the NeoDesk app's chat opens,
   or in a remote session." The server keeps what you write.
 
-The chat window of the NeoDesk app comes with a client release after 1.5.0-rc.7.
+The chat window comes with NeoDesk Desktop releases after 1.5.0-rc.7.
 With 1.5.0-rc.7 or older, and with a RustDesk client, the person can only read
 and answer inside a remote session.
 
-The [receiver app](/docs/console/companion) keeps the chat open while it is
+[NeoDesk Companion](/docs/console/companion) keeps the chat open while it is
 installed: the person reads and answers under **Messages** and gets a
 notification for each new message.
 
-The NeoDesk app reaches the chat, and sends and fetches its files, on the
-server's API port (21121 by default), where it sends its other calls too, or at
+NeoDesk Desktop and the Companion reach the chat, and send and fetch its files, on the
+server's API port (21121 by default), where they send their other calls too, or at
 the console's address. No other port has to be open.
 
 ### In a remote session
@@ -223,6 +223,6 @@ example by "chat with computers".
 | **Chat with computers** | On | Off: computers can't open the chat, and the console can't reach the people at them by chat. |
 
 When you turn **Chat with computers** off, the server refuses the chat of every
-computer and closes the chats that are open. The NeoDesk app shows no chat then.
+computer and closes the chats that are open. Desktop and the Companion show no chat then.
 Chat between colleagues keeps working, and **Support** says that chat with
 computers is off. Every change of these settings is in the audit log.

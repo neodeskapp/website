@@ -40,7 +40,7 @@ client.
 | API | An HTTP API with API keys | A REST API on Standard, Advanced, Ultimate Cloud and On-Premises |
 | Console | The web console on your server | The my.anydesk portal |
 | Phones and tablets | Phones control through the RustDesk app. NeoDesk Viewer runs in the browser, also on tablets | AnyDesk's own apps. The Android app starts and receives sessions; Android 5 and newer and Fire OS 4 and newer can be controlled with a control plugin. iOS and iPadOS 16 and newer can't be controlled remotely, and connecting from them needs a paid outgoing client. ChromeOS devices with the Play Store can be viewed but not controlled |
-| Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows XP SP2 and Windows Server 2003 SP2 and newer, macOS 11 and newer, Linux with Xorg for incoming sessions (Wayland only for outgoing ones), Raspberry Pi OS 12 (ARM64) and newer. tvOS 16 runs outgoing sessions only |
+| Computers it reaches | Devices with the RustDesk client, NeoDesk Desktop on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows XP SP2 and Windows Server 2003 SP2 and newer, macOS 11 and newer, Linux with Xorg for incoming sessions (Wayland only for outgoing ones), Raspberry Pi OS 12 (ARM64) and newer. tvOS 16 runs outgoing sessions only |
 
 AnyDesk's plans, from its licenses page:
 
@@ -115,7 +115,7 @@ NeoDesk imports nothing from AnyDesk, so you set the devices up again:
    [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows),
    and put the console behind [TLS](/docs/operations/reverse-proxy-tls).
 2. Roll out a client. [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk's client on many computers, and
+   covers an invite link that installs NeoDesk Desktop on many computers, and
    a Windows script that sets up the stock RustDesk client.
 3. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

@@ -13,13 +13,13 @@ This is a technical provenance process, not legal advice. Licensing, trademarks,
 
 Status: **verification required.**
 
-The NeoDesk Support Agent is a NeoDesk product. Its compatibility surface with the stock desktop client must not be described as a fork, a clone, an independently licensable component or a clean-room implementation until this register and its supporting evidence have been reviewed. The same holds for the server: make no clean-room or relicensing claims in code, documentation or release notes until the register has been reviewed.
+NeoDesk Companion is a NeoDesk product. Its compatibility surface with the stock desktop client must not be described as a fork, a clone, an independently licensable component or a clean-room implementation until this register and its supporting evidence have been reviewed. The same holds for the server: make no clean-room or relicensing claims in code, documentation or release notes until the register has been reviewed.
 
 ### What the review covers
 
 - The protocol schemas in `neodesk-server/protos/`, the copy the console serves (`neodesk-server/console/static/files/protos/`), and the code generated from them (`neodesk-server/proto/` and `web-ui/src/lib/remote/client/generated/`).
 - Compatibility framing, cryptography, generated client configuration and test fixtures.
-- Branded Support Agent binaries and their third-party notices.
+- Branded Companion binaries and their third-party notices.
 
 A protocol name, a port number or interoperability seen from outside is never taken as proof that an implementation was written independently.
 
@@ -46,9 +46,9 @@ For contributors this means:
 - Don't copy external source, generated artifacts, comments or test fixtures. Implement only from NeoDesk's own specifications and black-box test vectors written independently.
 - Don't add direct imports of external source, instructions to clone or build upstream code, or copied protocol artifacts, except in a compatibility test fixture that was explicitly approved and carries its attribution and notice.
 
-## The Support Agent boundary
+## The Companion boundary {alias=the-support-agent-boundary}
 
-Any wire compatibility of the Support Agent with the desktop client must live behind an explicitly named compatibility adapter with a narrow API:
+Any wire compatibility of the Companion with the desktop client must live behind an explicitly named compatibility adapter with a narrow API:
 
 ```text
 Compatibility adapter -> Session authorizer -> Passive session core -> Platform services

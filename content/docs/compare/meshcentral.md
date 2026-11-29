@@ -33,13 +33,13 @@ MeshAgent devices and RDP or VNC hosts in one device list.
 | Server runs on | Docker, Linux with systemd (x86-64, arm64, armv7), 64-bit Windows | Windows, Linux, macOS and FreeBSD |
 | Install | The published Docker image, or install scripts that download a release. No Node.js needed | `npm install meshcentral`, with Node.js and npm. Its docs also have a Docker guide with an official image |
 | Database | SQLite or PostgreSQL | MongoDB, PostgreSQL, MariaDB or MySQL, or a local database: NeDB by default, SQLite or AceBase |
-| What connects | The stock RustDesk client, NeoDesk's client, the unmodified MeshAgent, and RDP and VNC hosts without an agent | MeshAgent on Windows, Linux, macOS and FreeBSD, an Android agent, and Intel AMT computers |
-| Controlling side | A desktop or tablet browser, the RustDesk app, NeoDesk's client | The browser; it also has a mobile web site |
+| What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, and RDP and VNC hosts without an agent | MeshAgent on Windows, Linux, macOS and FreeBSD, an Android agent, and Intel AMT computers |
+| Controlling side | A desktop or tablet browser, the RustDesk app, NeoDesk Desktop | The browser; it also has a mobile web site |
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC | SAML, OAuth2 and OpenID Connect, LDAP; two-step sign-in with an authenticator app; YubiKey |
 | Tools on a device | Remote desktop with file transfer. On MeshAgent devices also a terminal, files, port relays and power commands | Desktop, Terminal and Files tabs, plus General, Events, Details, Intel AMT and Console tabs |
 | Recording | In NeoDesk Viewer, which runs in the browser, as a WebM file; on the server for MeshAgent sessions | "Record Session to file" in the Desktop tab |
 | Audit | An audit log of the console and the server's events, kept 90 days | The Events tab of each agent, "your audit log" |
-| Asking for help | A quick support link, and help requests from NeoDesk's client | MeshCentral Assistant, a tray tool that shows the agent's state and can send a help request |
+| Asking for help | A quick support link, and messages and tickets from NeoDesk Companion | MeshCentral Assistant, a tray tool that shows the agent's state and can send a help request |
 
 ## What MeshCentral does better
 

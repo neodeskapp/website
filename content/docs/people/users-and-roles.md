@@ -74,7 +74,7 @@ Choose **Delete…** in the row menu and confirm. The deletion cannot be undone.
 | Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees users and billing but cannot change users. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |
 | Guest link issuer | `guest_issuer` | Seeing devices and creating guest links to them. Cannot connect to devices or change anything. |
-| Pro license (client API only) | `pro` | Activating RustDesk Pro features in the desktop client. Cannot sign in to the console. |
+| Pro license (client API only) | `pro` | Activating RustDesk Pro features in the RustDesk client. Cannot sign in to the console. |
 
 The name in role maps is how the group to role maps of [LDAP](/docs/people/ldap#roles-from-directory-groups) and [single sign-on](/docs/people/oidc#roles-from-groups) store a role, and what the API takes. In the console you pick the role by its name.
 

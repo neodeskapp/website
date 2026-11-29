@@ -40,8 +40,8 @@ for work use.
 | Audit | The console's audit log and the server's events | Connection reports on Corporate and Tensor. An audit log and API on Tensor |
 | Help without setup | A quick support link and a small app that installs nothing | QuickSupport, listed for Business, Corporate and Tensor |
 | Recording sessions | In NeoDesk Viewer, which runs in the browser, as a WebM file | "Record and playback remote sessions" on Business, Corporate and Tensor |
-| Phones and tablets | Phones control through the RustDesk app. the Viewer runs on tablets | Remote Control and QuickSupport apps for Android 8 and newer and for iOS and iPadOS 17 and newer, plus a Host app for Android. Connecting to mobile devices needs the Mobile Device Support add-on, which Business, Premium, Corporate and Tensor can buy |
-| Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows 11, also on ARM, and macOS 14 and newer. Windows 10 22H2 and Windows Server 2016 to 2022 are listed with support until October 2026. Linux through TeamViewer Classic. ChromeOS through the Android apps, as screen sharing only |
+| Phones and tablets | Phones control through the RustDesk app. The Viewer runs on tablets | Remote Control and QuickSupport apps for Android 8 and newer and for iOS and iPadOS 17 and newer, plus a Host app for Android. Connecting to mobile devices needs the Mobile Device Support add-on, which Business, Premium, Corporate and Tensor can buy |
+| Computers it reaches | Devices with the RustDesk client, NeoDesk Desktop on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows 11, also on ARM, and macOS 14 and newer. Windows 10 22H2 and Windows Server 2016 to 2022 are listed with support until October 2026. Linux through TeamViewer Classic. ChromeOS through the Android apps, as screen sharing only |
 
 TeamViewer's plans, from its licenses overview:
 
@@ -115,7 +115,7 @@ NeoDesk imports nothing from TeamViewer, so you set the devices up again:
    [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows),
    and put the console behind [TLS](/docs/operations/reverse-proxy-tls).
 2. Roll out a client. [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk's client on many computers, and
+   covers an invite link that installs NeoDesk Desktop on many computers, and
    a Windows script that sets up the stock RustDesk client.
 3. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

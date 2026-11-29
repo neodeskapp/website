@@ -21,7 +21,7 @@ The panel shows only the tabs that apply to the device:
 |---|---|
 | **Overview** | Every device |
 | **Hardware** and **Metrics** | Every device except RDP/VNC targets |
-| **Live data** | Every device except RDP/VNC targets, the support agent and deleted devices |
+| **Live data** | Every device except RDP/VNC targets, NeoDesk Companion and deleted devices |
 | **Tags & notes** | Every device |
 | **Actions** | When your account may do at least one thing with the device |
 
@@ -32,7 +32,7 @@ When the device is banned, a notice at the top says when and by whom, and the re
 - **Current load**: **CPU**, **Memory** and **Disk** as bars, **Network** with what the device receives and sends per second, and under **Updated** the time of these values. [Usage data](#usage-data) says which clients send them and what the section says when they don't.
 - **Identity**: **ID**, **Display name**, **Hostname**, **Username**, **Platform** and, when the device sent them, its UUID, **Client version** and **Capabilities**.
 - **Connection**: for an RDP/VNC target only, its technology, address, how the password is handled, TLS and whether it is enabled.
-- **Connection mode**: only for clients that can switch between **Normal** and **Incoming only**. Pick the mode, give a reason (it goes into the audit log) and click **Apply mode**. The device switches the next time it checks in. For the support agent this section only says that it stays incoming-only.
+- **Connection mode**: only for clients that can switch between **Normal** and **Incoming only**. Pick the mode, give a reason (it goes into the audit log) and click **Apply mode**. The device switches the next time it checks in. For NeoDesk Companion this section only says that it stays incoming-only.
 - **Network**: **IP address**, **Folder** and **Groups**.
 - **Timestamps**: **First seen** and **Last seen**, and **Status tier** when an online device's tier is **Degraded** or **Critical**.
 
@@ -51,15 +51,15 @@ If the device never reported anything, the tab says "No hardware information ava
 
 ### Usage data
 
-The NeoDesk client sends the computer's CPU, memory, disk and network use with its heartbeat, every 60 to 90 seconds. The server keeps the values of each heartbeat as a sample: **Current load** shows the newest, and **Usage history** draws them all. Stock RustDesk clients send no usage data.
+NeoDesk Desktop sends the computer's CPU, memory, disk and network use with its heartbeat, every 60 to 90 seconds. The server keeps the values of each heartbeat as a sample: **Current load** shows the newest, and **Usage history** draws them all. Stock RustDesk clients send no usage data.
 
 When there are no values, both sections say why:
 
-- "No data yet. The device's client sends its first values within two minutes of starting." The device has a NeoDesk client that hasn't sent values yet.
+- "No data yet. The device's client sends its first values within two minutes of starting." The device has NeoDesk Desktop, which hasn't sent values yet.
 - "This device's client doesn't send usage data. Stock RustDesk clients don't; the NeoDesk client does."
 - "The client on this device doesn't send usage data: it is turned off there, or the system doesn't allow it."
 
-The NeoDesk client 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update the NeoDesk client to see it." NeoDesk clients after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
+NeoDesk Desktop 1.5.0-rc.7 and older don't measure the CPU load: they send 100 % on Windows and 0 % on Linux, and no network traffic. The server keeps their CPU value as unknown. The panel then shows memory and disk, no **Network** row and no network chart, and says "This client version doesn't measure CPU load. Update the NeoDesk client to see it." NeoDesk clients after 1.5.0-rc.7 measure CPU and network over the time since their last heartbeat, and the panel shows all four.
 
 ### Live data
 
@@ -80,7 +80,7 @@ Everything your account may do with the device, as a list with one line on what 
 - **Management**: **Edit**, **Manage groups**, **Change ID**, **Issue a new token**, and **Ban** or **Unban**. See [The row menu](/docs/console/devices#the-row-menu).
 - **Danger zone**: **Delete**, which hides the device and keeps its ID, or deletes it for good. See [Deleted devices](/docs/console/devices#deleted-devices).
 
-For the support agent, which only accepts incoming connections, the tab shows what is available (basic statistics and remote desktop) instead of the management actions. For a deleted device it offers only **Restore** and **Permanently delete device**.
+For the Companion, which only accepts incoming connections, the tab shows what is available (basic statistics and remote desktop) instead of the management actions. For a deleted device it offers only **Restore** and **Permanently delete device**.
 
 ## Editing a device
 
@@ -97,7 +97,7 @@ Editing needs permission to edit devices. By default Super admin, Global admin a
 | Option | What it does | What it needs |
 |---|---|---|
 | **Web remote** (the **Connect** button) | Opens the device in the browser, without installing anything | An account that may connect to devices, and a desktop or tablet browser. See [Remote desktop in the browser](/docs/console/remote-in-browser) |
-| **Desktop client** (**Open in NeoDesk** or **Open in RustDesk** in the row menu) | Opens a `neodesk://` link with the device's ID, which starts the NeoDesk client on this computer, or a `rustdesk://` link for stock RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app) | The NeoDesk client or RustDesk installed on this computer and set up for this server, see [Connect a RustDesk client](/docs/getting-started/connect-a-client) |
+| **Desktop client** (**Open in NeoDesk** or **Open in RustDesk** in the row menu) | Opens a `neodesk://` link with the device's ID, which starts NeoDesk Desktop on this computer, or a `rustdesk://` link for stock RustDesk; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app) | NeoDesk Desktop or RustDesk installed on this computer and set up for this server, see [Connect a RustDesk client](/docs/getting-started/connect-a-client) |
 | **CDAP snapshot viewer** | Opens a viewer in a new tab that shows pictures of the screen instead of a live stream | A device that is reachable through its agent's channel (CDAP), not only through RustDesk |
 | **Guest access link** | Creates a link to the Viewer that works without a console account, for a limited time | Permission to create guest links |
 

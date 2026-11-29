@@ -53,7 +53,7 @@ A session to a RustDesk device always goes through the relay server, never direc
 
 ### HTTPS for every device {alias=https-for-full-speed}
 
-Over plain HTTP from another computer (not `localhost`), the browser plays only H.264 video. A RustDesk device, the NeoDesk client included, sends H.264 only when its computer has a hardware H.264 encoder. Every other device sends VP9, and the Viewer can't show it over plain HTTP. Over HTTPS the browser decodes the video with WebCodecs, VP9 included, in hardware where it can, so every device shows.
+Over plain HTTP from another computer (not `localhost`), the browser plays only H.264 video. A RustDesk device, NeoDesk Desktop included, sends H.264 only when its computer has a hardware H.264 encoder. Every other device sends VP9, and the Viewer can't show it over plain HTTP. Over HTTPS the browser decodes the video with WebCodecs, VP9 included, in hardware where it can, so every device shows.
 
 When the console is opened over plain HTTP from another computer, the Viewer says so in a bar: "Over plain HTTP this browser plays only H.264 video. Devices without an H.264 encoder can't be shown. Open the console over HTTPS to see every device." A session to a device without an H.264 encoder then ends with the device's name and "can't be shown over plain HTTP.", followed by "This device has no H.264 encoder, and over HTTP the browser plays only H.264. Open the console over HTTPS to see its screen." **How to set up HTTPS** next to it opens [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls). A device with an H.264 encoder shows. Over plain HTTP, **Video codec** offers only **Auto (recommended)** and **H264**, and the Viewer asks the device for at most 30 frames per second.
 
@@ -142,11 +142,11 @@ Over plain HTTP the browser gives the page no clipboard access. Ctrl+V in the re
 
 **Paste clipboard** under **Keyboard** sends this computer's clipboard too. When the browser doesn't let the page read it, the Viewer says to press Ctrl+V in the remote screen instead.
 
-A copy made in Notepad on a Windows computer with the NeoDesk client has been seen to reach the Viewer only with the next copy, one copy late.
+A copy made in Notepad on a Windows computer with NeoDesk Desktop has been seen to reach the Viewer only with the next copy, one copy late.
 
 ## Several displays
 
-A RustDesk device of version 1.2.4 or later, the NeoDesk client included, sends all its displays in one session. When such a device has more than one display, **Displays** in the Viewer's bar has the parts below. Older devices switch between their screens one at a time in the same menu.
+A RustDesk device of version 1.2.4 or later, NeoDesk Desktop included, sends all its displays in one session. When such a device has more than one display, **Displays** in the Viewer's bar has the parts below. Older devices switch between their screens one at a time in the same menu.
 
 **Displays** has these parts:
 

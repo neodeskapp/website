@@ -111,12 +111,12 @@ Accounts that may approve devices find **Add a computer** at the top of the list
 
 The buttons under the values:
 
-- **Pair with code** creates a one-time code for a NeoDesk agent. The code works for 10 minutes. Only accounts that may approve devices see this button.
+- **Pair with code** creates a one-time code for NeoDesk Companion. The code works for 10 minutes. Only accounts that may approve devices see this button.
 - **Copy all** copies the four values, one per line, each with its name.
 - **Show QR** shows a QR code that the RustDesk app on a phone can scan to fill in the server settings.
 - **More** has **Copy deploy string** and **Windows install script (Intune)**.
 
-Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **Support agents** for the admin roles, and to **Server key and QR code**. The last two open their tabs of [Add computers](/docs/console/add-a-computer), under **Devices**.
+Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **NeoDesk Companion** for the admin roles, and to **Server key and QR code**. The last two open their tabs of [Add computers](/docs/console/add-a-computer), under **Devices**.
 
 How to put these values into a client is explained in [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 

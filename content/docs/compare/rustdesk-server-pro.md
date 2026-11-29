@@ -44,7 +44,7 @@ and RDP or VNC hosts into the same device list.
 | Relay servers | One relay, built into the server | Distributed relay servers on every paid plan. With a GeoLite2 database, the server picks the closest relay on its own |
 | Support | Free help on Discord and GitHub; paid support on request at support@neode.sk | RustDesk's customer support on every paid plan |
 | Client with your server preset | No custom build. NeoDesk's own client joins your server from an invite link | Custom client generator, from the Basic plan |
-| What connects | The stock RustDesk client, NeoDesk's client, the unmodified MeshAgent, and RDP and VNC hosts | The RustDesk client |
+| What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, and RDP and VNC hosts | The RustDesk client |
 
 ## What Server Pro does better
 
@@ -82,7 +82,7 @@ and RDP or VNC hosts into the same device list.
 - **Help without setup.** [Quick support](/docs/console/quick-support) makes a
   link that works once for one hour: the person downloads a small app, clicks
   **Allow**, and nothing gets installed. [Add a computer](/docs/console/add-a-computer)
-  makes an invite link that installs NeoDesk's client and joins the computer,
+  makes an invite link that installs NeoDesk Desktop and joins the computer,
   already approved.
 - **Other kinds of device.** Computers with the unmodified
   [MeshAgent](/docs/console/meshagent), and [RDP and VNC hosts](/docs/console/remote-targets)
