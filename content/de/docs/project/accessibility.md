@@ -91,5 +91,5 @@ Schreib an [support@neode.sk](mailto:support@neode.sk). Sag uns bitte:
 - wo es passiert ist: die Seite oder das Fenster, und was du tun wolltest
 - was schiefging: was du erwartet hast und was passiert ist
 - womit du arbeitest: deine Hilfstechnik und ihre Version (zum Beispiel
-  NVDA 2025.3), der Browser oder die NeoDesk-App und ihre Version, und
-  das Betriebssystem
+  NVDA 2025.3), der Browser, NeoDesk Desktop oder NeoDesk Companion mit
+  Version, und das Betriebssystem

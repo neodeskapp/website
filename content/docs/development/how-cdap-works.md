@@ -83,4 +83,4 @@ When the console runs on several instances, a device's WebSocket is held by one 
 - **Sign-in**: a device has to sign in within 30 seconds. A device token works only for the one device it is bound to. Connections and sign-ins per address are limited by `CDAP_RATE_LIMIT`.
 - **IDs**: an ID that another account or API key registered is refused, and so is a banned device. A second connection with the same ID replaces the first.
 - **Permissions in the console**: **View CDAP devices** to see the devices, **Send commands to CDAP devices** for controls, **Terminal on CDAP devices** and **Files on CDAP devices** for sessions. See [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).
-- **Desktop consent**: for a support agent, the desktop start carries a grant signed by the server, which the agent checks before it asks the person at the device for consent.
+- **Desktop consent**: for an OS agent (type `os_agent`, or tagged `support-agent`), the desktop start carries a grant signed by the server, which the agent checks before it asks the person at the device for consent.

@@ -85,5 +85,5 @@ Write to [support@neode.sk](mailto:support@neode.sk). Please tell us:
 - where it happened: the page or window, and what you wanted to do
 - what went wrong: what you expected and what you got
 - what you use: your assistive technology and its version (for example NVDA
-  2025.3), the browser or the NeoDesk app and its version, and the
-  operating system
+  2025.3), the browser, NeoDesk Desktop or NeoDesk Companion and its
+  version, and the operating system
