@@ -25,7 +25,7 @@ cd fernhill/site && python -m http.server 8377
 Deploy with `bash fernhill/deploy.sh`. It isn't part of the website's deploy
 workflow. `nginx.conf` is the vhost on the web server.
 
-## Photos and fonts
+## Photos and font
 
 The photos are public domain (CC0), from StockSnap and rawpixel, resized to
 WebP. None shows a person: the team's pictures are their desks and chairs.
@@ -42,7 +42,7 @@ WebP. None shows a person: the team's pictures are their desks and chairs.
 | jonas.webp | https://stocksnap.io/photo/office-desk-0NML1Q2CFH |
 | desk.webp | https://stocksnap.io/photo/macbook-computer-JPZDGEMDH3 |
 
-Fonts are Instrument Serif and IBM Plex Sans, both under the SIL Open Font
-License (texts next to the files) and served from the site itself.
+The font is IBM Plex Sans, under the SIL Open Font License (text next to the
+file) and served from the site itself.
 
 The domain has no mail: SPF and DMARC refuse everything sent in its name.
