@@ -68,23 +68,24 @@ def justified(ttfont, text, size, x, baseline, width):
     return outline(ttfont, text, size, x, baseline, tracking)
 
 
-def elmbrook():
+def pineapple():
     # a tooth with a leaf on top and a bite out of its side, the name in a serif,
     # the second line in spaced capitals of the same width
-    serif = font('logo-elmbrook.woff2')
+    serif = font('logo-pineapple.woff2')
     x0 = 39
-    d1, x1 = outline(serif, 'Elmbrook', 31, x0, 25)
-    d2, _ = justified(font('logo-elmbrook-caps.woff2'), 'DENTAL CLINIC', 8.6, x0 + 1.2, 38.2, x1 - x0 - 2.4)
+    d1, x1 = outline(serif, 'Pineapple', 31, x0, 25)
+    d2, _ = justified(font('logo-pineapple-caps.woff2'), 'DENTAL CLINIC', 8.6, x0 + 1.2, 44.6, x1 - x0 - 2.4)
     tooth = ('M15 12.5C12.6 10.6 10.6 9.6 8.6 9.6 4.8 9.6 2.4 12.6 2.4 16.6c0 2.8 1 4.9 1.7 7.5 1 3.4 1.2 7.5 2.7 10.5'
              '.9 1.9 3.1 1.5 3.5-.6l1.2-5.3c.5-2.5 1.7-3.8 3.5-3.8s3 1.3 3.5 3.8l1.2 5.3c.4 2.1 2.6 2.5 3.5.6'
              ' 1.5-3 1.7-7.1 2.7-10.5.7-2.6 1.7-4.7 1.7-7.5 0-4-2.4-7-6.2-7-2 0-4 1-6.4 2.9Z')
     leaf = 'M15.6 9.2C15.8 5 18.6 1.8 23.8 1.4 24 5.6 21 8.8 15.6 9.2Z'
     # the bite is a mask, so whatever is behind the logo shows through it
-    bite = ('<mask id="elmbrook-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">'
+    bite = ('<mask id="pineapple-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">'
             '<rect width="40" height="40" fill="#fff"/><circle cx="28.8" cy="19.4" r="7.6" fill="#000"/></mask>')
-    body = (bite + '<path class="badge" mask="url(#elmbrook-bite)" d="%s"/><path class="badge" d="%s"/>'
+    body = (bite + '<path class="badge" mask="url(#pineapple-bite)" d="%s"/><path class="badge" d="%s"/>'
             '<path class="ink" d="%s"/><path class="badge" d="%s"/>' % (tooth, leaf, d1, d2))
-    return x1 + 1, 40, body
+    # taller than the others: the capitals sit below the descenders of the name
+    return x1 + 1, 46, body
 
 
 def kestrel():
@@ -133,7 +134,7 @@ def mossgate():
 
 
 LOGOS = {
-    'elmbrook': ('Elmbrook Dental Clinic', '#1d7f8c', elmbrook),
+    'pineapple': ('Pineapple Dental Clinic', '#1d7f8c', pineapple),
     'kestrel': ('Kestrel Freight', '#c8581d', kestrel),
     'mossgate': ('Mossgate Labs', '#6a8a2c', mossgate),
 }
