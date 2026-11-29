@@ -335,7 +335,7 @@ Needs org.edit; changes something: needs a token with read and write access. Cal
 
 ## neodesk organizations user-create
 
-Make a user of an organization (desktop client sign-in).
+Make a user of an organization (NeoDesk Desktop sign-in).
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 

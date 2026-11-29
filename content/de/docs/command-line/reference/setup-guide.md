@@ -1,7 +1,7 @@
 ---
 title: neodesk setup-guide
 description: 3 Befehle. Die Einrichtungsanleitung, die eine neue Installation ihrem ersten Admin auf der Übersicht zeigt.
-order: 50
+order: 51
 quoted: true
 ---
 

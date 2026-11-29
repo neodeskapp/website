@@ -1,7 +1,7 @@
 ---
 title: neodesk client-branding
 description: 2 Befehle. Name, Logo und Links, die die Desktop-Clients zeigen.
-order: 14
+order: 13
 quoted: true
 ---
 

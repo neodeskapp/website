@@ -1,6 +1,6 @@
 ---
 title: neodesk account
-description: 3 commands. You: the account and permissions the token acts with.
+description: 4 commands. You: the account and permissions the token acts with.
 order: 1
 quoted: true
 icon: person
@@ -29,6 +29,22 @@ neodesk account profile [flags]
 ```
 
 Needs a signed-in account; only reads. Calls `GET /api/users/me/profile`.
+
+## neodesk account security-events
+
+List your account's recent sign-ins and security events.
+
+Sign-ins, password and two-factor changes, and each time an admin viewed NeoDesk as you, with who and why. Newest first; --limit up to 200.
+
+```text quoted
+neodesk account security-events [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--limit N` | how many, at most 200 (default 50) |
+
+Needs a signed-in account; only reads. Calls `GET /api/users/me/security-events`.
 
 ## neodesk account verify
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk billing
 description: 27 commands. Billing: packages, contracts, sessions, reports and the clock.
-order: 9
+order: 8
 quoted: true
 icon: payments
 ---

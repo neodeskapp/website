@@ -1,7 +1,7 @@
 ---
 title: neodesk resource-control
 description: 10 commands. USB, disks, monitors and quotas on devices.
-order: 43
+order: 44
 quoted: true
 icon: usb
 ---

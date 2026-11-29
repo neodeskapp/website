@@ -1,7 +1,7 @@
 ---
 title: neodesk scaling
 description: 12 Befehle. Relay-Server und Regeln zur Skalierung.
-order: 46
+order: 47
 quoted: true
 ---
 

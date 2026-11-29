@@ -1,12 +1,12 @@
 ---
 title: neodesk generator
-description: 18 commands. The support client generator: bundles and builds.
+description: 18 commands. The NeoDesk Companion generator: bundles and builds.
 order: 26
 quoted: true
 icon: build
 ---
 
-The support client generator: bundles and builds.
+The NeoDesk Companion generator: bundles and builds.
 
 `neodesk generator --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
 
@@ -34,7 +34,7 @@ Needs a signed-in account; only reads. Calls `GET /api/generator/build-status`.
 
 ## neodesk generator bundle
 
-Show one support client bundle.
+Show one NeoDesk Companion bundle.
 
 ```text quoted
 neodesk generator bundle <bundleId> [flags]
@@ -48,7 +48,7 @@ Needs a signed-in account; only reads. Calls `GET /api/generator/bundles/{bundle
 
 ## neodesk generator bundle-create
 
-Make a support client bundle.
+Make a NeoDesk Companion bundle.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
@@ -60,7 +60,7 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 ## neodesk generator bundle-delete
 
-Delete a support client bundle.
+Delete a NeoDesk Companion bundle.
 
 ```text quoted
 neodesk generator bundle-delete <bundleId> [flags]
@@ -90,7 +90,7 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 ## neodesk generator bundle-set
 
-Change a support client bundle.
+Change a NeoDesk Companion bundle.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
@@ -106,7 +106,7 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 ## neodesk generator bundles
 
-List support client bundles.
+List NeoDesk Companion bundles.
 
 ```text quoted
 neodesk generator bundles [flags]

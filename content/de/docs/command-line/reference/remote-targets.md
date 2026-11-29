@@ -1,11 +1,11 @@
 ---
 title: neodesk remote-targets
-description: 11 Befehle. RDP- und VNC-Ziele.
-order: 41
+description: 11 Befehle. RDP-, VNC- und SSH-Ziele.
+order: 42
 quoted: true
 ---
 
-RDP- und VNC-Ziele.
+RDP-, VNC- und SSH-Ziele.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk remote-targets --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

@@ -58,6 +58,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/operator/sessions`
 - `GET /api/nd/peer/{id}`
 - `GET /api/nd/peers`
+- `GET /api/nd/recording-rule`
 - `GET /api/nd/register-status`
 - `GET /api/nd/resource-policy`
 - `GET /api/nd/rules`
@@ -68,6 +69,11 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/{id}`
 - `GET /api/nd/{id}/top`
 - `GET /api/tickets/nd`
+- `GET /api/tickets/nd/{id}`
+- `POST /api/record`
+- `POST /api/tickets/nd/{id}/comments`
+- `GET /api/tickets/nd/{id}/attachments/{aid}`
+- `POST /api/tickets/nd/{id}/read`
 - `PATCH /api/nd/rules/{id}`
 - `POST /api/activity/activity`
 - `POST /api/automation/commands/{id}/result`
@@ -103,13 +109,20 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/scaling/relay-heartbeat`
 - `POST /api/nd/smtp/test`
 - `POST /api/nd/telemetry`
+- `POST /api/nd/unattended/caller`
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
 
-Called by the NeoDesk app's chat window with its device token, not by people.
+Called by the browser viewer of a guest link, which has no console account.
+
+- `GET /api/recordings/guest/rule`
+- `POST /api/recordings/guest`
+
+Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its device token, not by people.
 
 - `POST /api/chat/device/files`
 - `GET /api/chat/device/files/{fileId}`
+- `GET /api/chat/device/helper/picture`
 
 Making API tokens needs a browser session: a token never makes another token.
 
@@ -125,6 +138,14 @@ Part of the remote viewer, which runs in the browser.
 Saved sign-in is used by a person in the browser viewer for the session it holds; the console refuses API tokens there.
 
 - `POST /api/devices/{id}/signin/use`
+
+Sign in as happens in a browser, with the admin's password: API tokens and the command line cannot view NeoDesk as another account.
+
+- `GET /api/users/{id}/impersonation`
+- `POST /api/users/{id}/impersonate`
+- `GET /api/impersonation`
+- `POST /api/impersonation/extend`
+- `POST /api/impersonation/stop`
 
 Signing in and out, second factors, passwords and sessions happen in the browser; API tokens cannot use them.
 
@@ -146,10 +167,15 @@ Signing in and out, second factors, passwords and sessions happen in the browser
 - `POST /api/auth/totp/recovery-codes`
 - `POST /api/auth/totp/required/enable`
 - `POST /api/auth/totp/required/setup`
+- `POST /api/auth/password/required`
 - `POST /api/auth/totp/setup`
 - `POST /api/auth/totp/verify`
 - `POST /logout`
 - `PUT /api/settings/two-factor`
+
+The HTML of a mail for the settings page's preview; on the command line, settings mail-send-me sends the mail.
+
+- `GET /api/settings/email/previews/{kind}`
 
 The RustDesk client API: desktop clients call it with their own sign-in.
 
@@ -196,19 +222,60 @@ The RustDesk client API: desktop clients call it with their own sign-in.
 - `POST /api/user-groups`
 - `PUT /api/strategies/{guid}/status`
 
+The browser viewer starts its recording here while it records a session; use the console.
+
+- `POST /api/recordings`
+- `POST /api/recordings/{id}/end`
+- `PUT /api/recordings/{id}/upload/{pos}`
+
 The browser viewer's answer to a device's password question; it needs the device's question from an open session.
 
 - `POST /api/devices/{id}/connect-password/answer`
 
+The desktop app's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
+
+- `GET /api/device-login/{id}`
+- `POST /api/device-login/{id}/approve`
+- `POST /api/device-login/{id}/deny`
+
 The invite page the person who got a link opens in a browser, not an admin's command.
 
 - `GET /join/{code}`
+
+The one-click unsubscribe of a notification mail, for its reader and their mail client.
+
+- `POST /mail/unsubscribe`
+
+The overview's dashboard layout of the web console: it only changes what the console's overview shows in a browser.
+
+- `GET /api/dashboards`
+- `PUT /api/dashboards`
+- `DELETE /api/dashboards`
+- `PUT /api/dashboards/shared`
+
+The page of the link in a notification mail, for its reader, who has no account.
+
+- `GET /mail/unsubscribe`
+
+The player's address in the web console; use recordings download.
+
+- `GET /api/recordings/{id}/media`
+
+The public page a confirmation mail links to, without a session.
+
+- `POST /api/auth/email-change/lookup`
+- `POST /api/auth/email-change/confirm`
 
 The same route at the /api/nd address the old console also served; the command line uses the main address.
 
 - `DELETE /api/nd/api/panel/fleet/resources/{orgId}/{resourceId}`
 - `DELETE /api/nd/api/panel/fleet/tasks/{taskId}`
 - `DELETE /api/nd/api/panel/fleet/workflows/{workflowId}`
+- `DELETE /api/nd/api/panel/policies/{orgId}/connection`
+- `DELETE /api/nd/api/panel/policies/{orgId}/features`
+- `DELETE /api/nd/api/panel/policies/{orgId}/network`
+- `DELETE /api/nd/api/panel/policies/{orgId}/security`
+- `DELETE /api/nd/api/panel/policies/{orgId}/update`
 - `DELETE /api/nd/api/panel/scaling/relays/{nodeId}`
 - `DELETE /api/nd/api/panel/scaling/rules/{ruleId}`
 - `DELETE /api/nd/api/registrations/{id}`
@@ -233,6 +300,7 @@ The same route at the /api/nd address the old console also served; the command l
 - `GET /api/nd/api/panel/policies/{orgId}`
 - `GET /api/nd/api/panel/policies/{orgId}/audit`
 - `GET /api/nd/api/panel/policies/{orgId}/effective/{deviceId}`
+- `GET /api/nd/api/panel/policies/{orgId}/resolved`
 - `GET /api/nd/api/panel/resource-control/compliance`
 - `GET /api/nd/api/panel/resource-control/devices`
 - `GET /api/nd/api/panel/resource-control/org-policy`
@@ -295,6 +363,18 @@ The same route at the /api/nd address the old console also served; the command l
 - `PUT /api/nd/api/registrations/{id}/approve`
 - `PUT /api/nd/api/registrations/{id}/reject`
 
+The signed-in account's own accessibility settings for the web console (motion, contrast, links, font, shortcuts, live updates): they only change how the console looks in a browser.
+
+- `GET /api/accessibility`
+- `PUT /api/accessibility`
+
+The signed-in account's own address on Your account; an API token can't change its own account.
+
+- `GET /api/users/me/email`
+- `POST /api/users/me/email`
+- `DELETE /api/users/me/email-change`
+- `POST /api/users/me/email-change/resend`
+
 Used by the person who got a link or the device that joins with it, not by an admin.
 
 - `GET /api/d/{publicId}/download/{platform}/{arch}/{format}`
@@ -305,11 +385,11 @@ Used by the person who got a link or the device that joins with it, not by an ad
 - `GET /api/mesh/share/validate`
 - `GET /api/onboard/public/{code}`
 - `GET /api/onboard/public/{code}/download`
+- `GET /api/onboard/public/{code}/state`
 - `GET /api/public/server-attestation`
 - `GET /api/remote/guest-info`
 - `GET /api/remote/login-info`
 - `GET /api/support/session`
-- `GET /downloads/generic-agent/{tag}/{name}`
 - `GET /join/{code}/install.sh`
 - `GET /register-status`
 - `GET /s/{code}/run.sh`
@@ -318,11 +398,33 @@ Used by the person who got a link or the device that joins with it, not by an ad
 - `POST /api/invitations/redeem`
 - `POST /api/onboard/join`
 - `POST /api/support/redeem`
+- `POST /api/support/session/caller`
 - `POST /api/support/session/consent`
 - `POST /api/support/session/device`
 - `POST /api/support/session/end`
 - `POST /api/support/session/password`
 - `POST /register-request`
+- `GET /api/support/session/feedback`
+- `POST /api/support/session/feedback`
+- `GET /downloads/companion/{tag}/{name}`
+
+Used by the person who got a link or the device that joins with it, not by an admin. The address from before the NeoDesk Companion rename; links people kept still name it.
+
+- `GET /downloads/generic-agent/{tag}/{name}`
+
+Used by the person who got an invite or a password reset link, not by an admin.
+
+- `POST /api/auth/password-link/lookup`
+- `POST /api/auth/password-link/redeem`
+
+Used by the remote viewer while it waits for the person at a quick support computer, not by an admin.
+
+- `POST /api/support/devices/{id}/caller`
+
+Used by the sign-in page for Forgot password, not by an admin.
+
+- `GET /api/auth/password-reset/available`
+- `POST /api/auth/password-reset/request`
 
 What the web console loads for its own pages and layout.
 
@@ -340,6 +442,14 @@ Your own account's sessions: API tokens cannot end them (a stolen token must not
 
 - `DELETE /api/users/me/sessions/{id}`
 - `POST /api/users/me/sessions/end-others`
+
+Your own profile picture: remove it in the console. API tokens cannot change their account's profile.
+
+- `DELETE /api/users/me/avatar`
+
+Your own profile picture: upload it in the console. API tokens cannot change their account's profile.
+
+- `PUT /api/users/me/avatar`
 
 Your own profile: change it in the console. API tokens cannot change their account's profile.
 

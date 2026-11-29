@@ -121,6 +121,7 @@ RDP/VNC targets only offer the web viewer.
 - **Valid for (minutes)**: from 15 to 1440, 120 by default.
 - **Label (optional)**.
 - **View only**: offered only when every device is a mesh or CDAP device. A RustDesk device can't be limited to watching, so a link that includes one gives full control.
+- **Record the sessions of this link**: records the link's sessions on devices recorded on request. Devices recorded always are recorded anyway, and the guest is told before the session starts. See [Session recordings](/docs/console/recordings#guest-links).
 
 **Create link** shows the address to copy. Whoever opens it sees the devices on the link, until when it works, and whether they may control the screen or only watch. **Connect** opens a device in the web viewer. They can't see any other device.
 
