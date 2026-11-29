@@ -110,6 +110,7 @@ device.ban".
 | Power actions on MeshCentral agents | `mesh.power` |
 | Terminal on NeoDesk agents | `agent.terminal` |
 | Files on NeoDesk agents | `agent.files` |
+| Open a shell on devices | `device.shell` |
 
 **Change server settings** reaches the server's files and secrets, so a token
 gets it only together with every other permission your account has. The form

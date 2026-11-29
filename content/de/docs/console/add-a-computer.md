@@ -162,6 +162,13 @@ Seitenbereich beides an und sagt, dass deine Rolle es nicht ändern kann. Eine
 Einladung für mehrere Computer behält ihren Link nach dem ersten im
 Seitenbereich und führt durch jeden Computer, der beitritt.
 
+## Ein Server ohne Desktop {#a-server-without-a-desktop}
+
+Ein Linux-Server ohne Desktop bekommt NeoDesk Headless statt der App. Der Tab
+**Server** zeigt die Installationsbefehle, erstellt einen Einladungslink für
+einen Server und den Befehl `--enroll` für ein Rollout-Token. Siehe
+[Server ohne Desktop](/docs/console/servers-without-a-desktop).
+
 ## Offene Einladungen {#open-invites}
 
 **Offene Einladungen** unten im Seitenbereich listet die Einladungen, die noch
