@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the command table of the release 3.6.1-rc.1: 640 commands in 61 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 641 commands in 61 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -17,7 +17,7 @@ neodesk <group> --help
 neodesk login --url https://desk.example.com
 ```
 
-The command line is the server binary under the name `neodesk`: the installers put it on the PATH, and the Docker images have it. `neodesk-server cli` works too. On Linux hosts the installer's menu and options are `neodesk-setup`; `sudo neodesk` without arguments and the installer's options, such as `neodesk --update`, reach it too. Where the NeoDesk desktop client is installed too, its options, such as `--join` and `--service`, and a join or support link on its own go to it (`/usr/bin/neodesk`). Sign in once with an API token. Make one in the console: account menu, API tokens. A token can do only what its permissions and its account allow, and a read-only token only reads.
+The command line is the server binary under the name `neodesk`: the installers put it on the PATH, and the Docker images have it. `neodesk-server cli` works too. On Linux hosts the installer's menu and options are `neodesk-setup`; `sudo neodesk` without arguments and the installer's options, such as `neodesk --update`, reach it too. Where NeoDesk Desktop is installed too, its options, such as `--join` and `--service`, and a join or support link on its own go to it (`/usr/bin/neodesk`). Sign in once with an API token. Make one in the console: account menu, API tokens. A token can do only what its permissions and its account allow, and a read-only token only reads.
 
 ## API tokens
 
@@ -62,7 +62,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 7 |
 | [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 23 |
 | [folders](/docs/command-line/reference/folders) | Folders that sort devices | 6 |
-| [generator](/docs/command-line/reference/generator) | The support client generator: bundles and builds | 18 |
+| [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |
 | [guest-links](/docs/command-line/reference/guest-links) | Guest links that let someone without an account connect | 3 |
 | [help-requests](/docs/command-line/reference/help-requests) | Help requests sent from devices | 3 |
 | [inventory](/docs/command-line/reference/inventory) | Hardware and software inventory of devices | 2 |
@@ -72,12 +72,12 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [mesh](/docs/command-line/reference/mesh) | MeshCentral devices, groups and recordings | 16 |
 | [network](/docs/command-line/reference/network) | Network checks: targets, monitoring, ping and port tests | 15 |
 | [organizations](/docs/command-line/reference/organizations) | Organizations with their users, devices and settings | 26 |
-| [pairing](/docs/command-line/reference/pairing) | Pairing codes for agents | 5 |
+| [pairing](/docs/command-line/reference/pairing) | Pairing codes for NeoDesk Desktop and NeoDesk Companion | 5 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections and client features each account may use | 5 |
 | [policies](/docs/command-line/reference/policies) | Organization policies and device attestation | 16 |
 | [registrations](/docs/command-line/reference/registrations) | Devices that asked to register | 7 |
 | [remote](/docs/command-line/reference/remote) | Remote sessions in progress | 1 |
-| [remote-targets](/docs/command-line/reference/remote-targets) | RDP, VNC and SSH targets | 11 |
+| [remote-targets](/docs/command-line/reference/remote-targets) | RDP and VNC targets | 11 |
 | [reports](/docs/command-line/reference/reports) | Reports and trends | 8 |
 | [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 10 |
 | [restart](/docs/command-line/reference/restart) | Pending server restarts after a change | 6 |
@@ -85,7 +85,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
 | [server](/docs/command-line/reference/server) | The server: health, versions, resources, services and logs | 15 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers and devices an account is signed in on | 4 |
-| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 43 |
+| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 44 |
 | [setup-guide](/docs/command-line/reference/setup-guide) | The setup guide a new install shows its first admin on the overview | 3 |
 | [sites](/docs/command-line/reference/sites) | Sites with their networks and relay nodes, and pinning devices and folders to a site | 11 |
 | [strategies](/docs/command-line/reference/strategies) | Strategies: settings pushed to desktop clients | 7 |

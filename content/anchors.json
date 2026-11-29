@@ -47,15 +47,6 @@
 		"neodesk-activity-list",
 		"neodesk-activity-top"
 	],
-	"command-line/reference/agents": [
-		"neodesk-agents-installers",
-		"neodesk-agents-release-signing",
-		"neodesk-agents-releases",
-		"neodesk-agents-releases-sync",
-		"neodesk-agents-template-create",
-		"neodesk-agents-template-delete",
-		"neodesk-agents-templates"
-	],
 	"command-line/reference/api-tokens": [
 		"neodesk-api-tokens-current",
 		"neodesk-api-tokens-list",
@@ -639,6 +630,7 @@
 		"neodesk-settings-mail-send-me",
 		"neodesk-settings-mail-unsubscribed",
 		"neodesk-settings-mails",
+		"neodesk-settings-metrics",
 		"neodesk-settings-oidc",
 		"neodesk-settings-oidc-set",
 		"neodesk-settings-oidc-test",

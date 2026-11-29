@@ -35,7 +35,7 @@ neodesk devices access-policy-delete <id> [flags]
 |---|---|
 | `<id>` | The device ID (see devices list) |
 
-Needs device.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/devices/{id}/access-policy`.
+Needs org.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/devices/{id}/access-policy`.
 
 ## neodesk devices access-policy-set
 
@@ -51,7 +51,7 @@ neodesk devices access-policy-set <id> [flags]
 |---|---|
 | `<id>` | The device ID (see devices list) |
 
-Needs device.edit; changes something: needs a token with read and write access. Calls `PUT /api/devices/{id}/access-policy`.
+Needs org.edit; changes something: needs a token with read and write access. Calls `PUT /api/devices/{id}/access-policy`.
 
 ## neodesk devices activity
 

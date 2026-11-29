@@ -106,10 +106,11 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/scaling/relay-heartbeat`
 - `POST /api/nd/smtp/test`
 - `POST /api/nd/telemetry`
+- `POST /api/nd/unattended/caller`
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
 
-Called by the NeoDesk app's chat window with its device token, not by people.
+Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its device token, not by people.
 
 - `POST /api/chat/device/files`
 - `GET /api/chat/device/files/{fileId}`

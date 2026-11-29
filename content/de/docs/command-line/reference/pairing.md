@@ -51,7 +51,7 @@ Needs enrollment.approve; changes something: needs a token with read and write a
 
 ## neodesk pairing host
 
-Show the address agents pair with.
+Show the address NeoDesk Desktop and NeoDesk Companion pair with.
 
 ```text quoted
 neodesk pairing host [flags]
@@ -61,7 +61,7 @@ Needs enrollment.approve; only reads. Calls `GET /api/panel/pairing/host`.
 
 ## neodesk pairing list
 
-List pairing codes for agents.
+List pairing codes for NeoDesk Desktop and NeoDesk Companion.
 
 ```text quoted
 neodesk pairing list [flags]

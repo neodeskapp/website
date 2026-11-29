@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 43 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
+description: 44 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
 order: 49
 quoted: true
 ---
@@ -436,6 +436,16 @@ neodesk settings mails [flags]
 ```
 
 Needs server.config; only reads. Calls `GET /api/settings/email/previews`.
+
+## neodesk settings metrics
+
+Show the Prometheus metrics settings the server started with and where /metrics answers.
+
+```text quoted
+neodesk settings metrics [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/metrics`.
 
 ## neodesk settings oidc
 
