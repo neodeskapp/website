@@ -169,9 +169,10 @@ Seitenbereich und führt durch jeden Computer, der beitritt.
 
 ## Ein Server ohne Desktop {#a-server-without-a-desktop}
 
-Ein Linux-Server ohne Desktop bekommt NeoDesk Headless statt der App. Der Tab
-**Server** zeigt die Installationsbefehle, erstellt einen Einladungslink für
-einen Server und den Befehl `--enroll` für ein Rollout-Token. Siehe
+Ein Linux- oder Windows-Server ohne Desktop bekommt NeoDesk Headless statt
+der App. Der Tab **Server** zeigt die Installationsbefehle für beide, erstellt
+einen Einladungslink für einen Server und den Befehl `--enroll` für ein
+Rollout-Token. Siehe
 [Server ohne Desktop](/docs/console/servers-without-a-desktop).
 
 ## Offene Einladungen {#open-invites}

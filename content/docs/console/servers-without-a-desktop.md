@@ -1,13 +1,13 @@
 ---
 title: Servers without a desktop
-description: Install NeoDesk Headless on a Linux server, join it from the command line and open a terminal and its files in the web console.
+description: Install NeoDesk Headless on a Linux or Windows server, join it from the command line and open a terminal and its files in the web console.
 order: 6.7
 related: /docs/console/add-a-computer, /docs/people/users-and-roles, /docs/console/policies
 icon: terminal
 ---
 
-NeoDesk Headless is NeoDesk for servers that have no desktop. It runs as a
-service, has no window, and takes two kinds of session from the web console:
+NeoDesk Headless is NeoDesk for servers that have no desktop: Linux servers
+and Windows Server, Server Core included. It runs as a service, has no window, and takes two kinds of session from the web console:
 a terminal and the files. There is no screen to share, so the console shows
 **Terminal** and **Files** where other devices show **Connect**.
 
@@ -20,7 +20,7 @@ Both kinds of session run with the rights of one account on the server, the
 **shell user**. A terminal is that account's login shell. File transfer runs
 in a helper process that starts as that account, with its groups, so the
 files show exactly what the account may read and write. The shell user is
-never root unless you set it to root yourself.
+never root (SYSTEM on Windows) unless you set it to that yourself.
 
 ## Install it
 
@@ -44,6 +44,31 @@ The packages for ARM servers end in `arm64.deb`, `aarch64.rpm` and
 `linux-aarch64.tar.gz`. NeoDesk Headless and the NeoDesk Desktop package
 can't be installed on the same computer.
 
+### Windows Server
+
+NeoDesk Headless runs on Windows Server 2019 and later, Server Core
+included. Download `neodesk-headless-<version>-windows-x86_64.zip` from the
+release page, open an elevated PowerShell in the folder of the download and
+run:
+
+```powershell
+Expand-Archive .\neodesk-headless-*-windows-x86_64.zip .\neodesk-headless -Force
+powershell -ExecutionPolicy Bypass -File (Get-Item .\neodesk-headless\*\install.ps1).FullName
+```
+
+The script copies `neodesk.exe` to `C:\Program Files\NeoDesk Headless` and
+sets it up as the **NeoDesk Headless** service, which runs as SYSTEM and
+starts at every boot. Run it again from a newer zip to update: the ID and
+the join stay. `install.ps1 -Uninstall` removes the service and the
+program. NeoDesk Desktop and NeoDesk Headless can't be installed on the same
+computer: the script stops when NeoDesk Desktop is there.
+
+The terminal is PowerShell 7 when it is installed, else Windows PowerShell.
+It runs as the shell user, with that account's profile, also when nobody is
+signed in on the server. Windows starts it without the account's password,
+so the shell can't open network shares that ask for the account's
+credentials.
+
 ## Join it to your server
 
 **Devices**, **Add computers**, **Server** shows the commands for this
@@ -66,10 +91,17 @@ the link's code for `<invite-code>`:
 sudo neodesk --join "https://<server-address>/join/<invite-code>" --shell-user ops
 ```
 
+On Windows Server the tab shows the same command for the installed
+`neodesk.exe`, to run in an elevated PowerShell:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --join https://<server-address>/join/<invite-code> --shell-user ops
+```
+
 | Flag | What it does |
 |---|---|
-| `--shell-user <account>` | The account terminal and file sessions run as. Left out: the account that ran `sudo`. Without either, the shell stays closed until you set one in the console. |
-| `--allow-root-shell` | Lets the console set the shell user to root later. `--shell-user root` allows it too. |
+| `--shell-user <account>` | The account terminal and file sessions run as. Left out: the account that ran `sudo`, on Windows the account of the elevated PowerShell. Without either, the shell stays closed until you set one in the console. On Windows a local account (`admin`) or a domain account (`CORP\admin`). |
+| `--allow-root-shell` | Lets the console set the shell user to root later, on Windows to SYSTEM. `--shell-user root` (`--shell-user SYSTEM`) allows it too. |
 
 The link works once, for 24 hours.
 
@@ -90,6 +122,16 @@ wins. The command writes the server's settings and the token into
 `/etc/neodesk/neodesk-install.txt`, which only root can read, and restarts
 the service, which registers with the token. The token leaves the file once
 the server answered.
+
+On Windows Server the same flags go to `neodesk.exe`, in an elevated
+PowerShell:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --enroll --server <server-address>:21116 --key '<key>' --api https://<server-address> --token '<token>' --shell-user ops
+```
+
+The file is `C:\ProgramData\NeoDesk Headless\neodesk-install.txt`, which
+only administrators and SYSTEM can read.
 
 ## Open a terminal and the files
 
@@ -112,14 +154,20 @@ the terminal asks for it. Set it on the server, with the password for
 sudo neodesk --password '<password>'
 ```
 
+On Windows, in an elevated PowerShell:
+
+```powershell
+& "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --password '<password>'
+```
+
 ## Change who the shell runs as
 
 In the device panel, **Actions**, **Shell user** shows the account the server
 was joined with and lets you set another one. Leave it empty to go back to
 the one it was joined with. You need **Edit devices** and **Open a shell on
-devices**. Root works only on a server that was joined with `--shell-user
-root` or `--allow-root-shell`: the server refuses it otherwise, and so does
-the device.
+devices**. Root, and SYSTEM on Windows, works only on a server that was
+joined with `--shell-user root` or `--allow-root-shell`: the server refuses
+it otherwise, and so does the device.
 
 The same from the command line, with the device's NeoDesk ID for `<id>`:
 
