@@ -213,7 +213,7 @@ function en(c: SitePageContext): SitePage[] {
 				p('We don\'t run those servers. We can\'t see their sessions, block a device or an ID, or shut a server down.'),
 				p('What we can do:'),
 				list([
-					'Act on the services we run ourselves, listed below. If the server address ends in neode.sk, the server is one of ours.',
+					'Act on the services we run ourselves, listed below. If the server address is demo.neode.sk, it is our demo and we can act on it directly.',
 					'Find out from the server address who hosts the server, and tell you where to send your report: usually the hosting provider\'s abuse contact, and the police or a fraud reporting office in your country.',
 					'Use what reports tell us to improve the protections built into NeoDesk.'
 				]),
@@ -431,7 +431,7 @@ function de(c: SitePageContext): SitePage[] {
 				p('Wir betreiben diese Server nicht. Wir können ihre Sitzungen nicht sehen, kein Gerät und keine ID sperren und keinen Server abschalten.'),
 				p('Was wir tun können:'),
 				list([
-					'Gegen Missbrauch der Dienste vorgehen, die wir selbst betreiben, siehe unten. Endet die Serveradresse auf neode.sk, ist der Server einer von unseren.',
+					'Gegen Missbrauch der Dienste vorgehen, die wir selbst betreiben, siehe unten. Ist die Serveradresse demo.neode.sk, ist es unsere Demo, und wir können direkt eingreifen.',
 					'Anhand der Serveradresse herausfinden, wer den Server hostet, und dir sagen, wohin du deine Meldung schickst: meist an die Abuse-Adresse des Hosters und an die Polizei oder eine Meldestelle für Betrug in deinem Land.',
 					'Aus den Meldungen lernen und die Schutzfunktionen in NeoDesk verbessern.'
 				]),
