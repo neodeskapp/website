@@ -47,4 +47,12 @@ they look like one shoot; grade a new photo the same way before adding it.
 The font is IBM Plex Sans, under the SIL Open Font License (text next to the
 file) and served from the site itself.
 
+The client logos are SVG drawings with the names as outlines, so the site
+loads no font for them. `python fernhill/tools/make_logos.py` draws them, writes
+`site/assets/logos/<client>.svg` and puts the same drawings into `index.html`.
+Their typefaces are DM Serif Display and Jost (Elmbrook), Barlow Condensed
+(Kestrel) and Space Grotesk (Mossgate), all under the SIL Open Font License. The files in
+`tools/fonts` hold only the letters of the names, so a renamed client needs a
+new font file.
+
 The domain has no mail: SPF and DMARC refuse everything sent in its name.

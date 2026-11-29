@@ -113,22 +113,23 @@ h3 { font-size: 1.2rem; letter-spacing: -0.01em; }
 .hero .frame { position: relative; aspect-ratio: 4 / 3; border-radius: var(--leaf); overflow: hidden; }
 .clientline .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 56px; padding-top: 8px; padding-bottom: 8px; }
 .clientline .wrap > span[lang] { color: var(--muted); font-size: 0.95rem; }
-.clientline .logo { color: var(--muted); }
+.clientline .logo { color: var(--muted); --brand: var(--muted); }
 
-/* client logos: a mark in the client's colour, the name, and a small line under it */
-.logo { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; line-height: 1; --brand: currentColor; }
-.logo svg { width: 36px; height: 36px; margin: 0; flex: none; }
+/* client logos: drawn by fernhill/tools/make_logos.py, the classes set the colours */
+.logo { display: inline-flex; line-height: 0; --brand: var(--text); }
+.logo svg { height: 40px; width: auto; margin: 0; flex: none; overflow: visible; }
+.logo.mossgate svg { height: 34px; }
 .logo .badge { fill: var(--brand); }
+.logo .round { stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; }
 .logo .knock { fill: var(--bg); }
-.logo .wm { display: flex; flex-direction: column; gap: 4px; }
-.logo b { font-size: 1.3rem; font-weight: 700; letter-spacing: -0.02em; }
-.logo small { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.logo.kestrel b { font-style: italic; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; }
-.logo.kestrel small { letter-spacing: 0.42em; }
-.logo.kestrel svg { width: 40px; }
-.logo.mossgate b { font-weight: 600; letter-spacing: 0; }
-.logo.mossgate small { letter-spacing: 0.34em; }
-.logo.mossgate svg { width: 32px; height: 32px; }
+.logo .line { stroke: var(--brand); stroke-width: 2.4; stroke-linejoin: round; fill: none; }
+.logo .top { opacity: 0.5; }
+.logo .mid { opacity: 0.75; }
+.logo .cut { stroke: var(--bg); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.logo .ink { fill: currentColor; }
+.logo .soft { opacity: 0.7; }
+.clientline .logo svg { height: 34px; }
+.clientline .logo.mossgate svg { height: 29px; }
 .clients .logo.elmbrook { --brand: #1d7f8c; }
 .clients .logo.kestrel { --brand: #c8581d; }
 .clients .logo.mossgate { --brand: #6a8a2c; }
