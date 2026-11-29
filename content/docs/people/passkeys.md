@@ -39,11 +39,11 @@ Your account still has its password. When you sign in with the password, the pas
 
 An administrator can turn off signing in with a passkey alone (see [Settings](#settings)). The passkey stays your second factor after the password then.
 
-## The desktop app and the command line
+## NeoDesk Desktop and the command line {#neodesk-desktop-and-the-command-line alias=the-desktop-app-and-the-command-line}
 
-The desktop app's password sign-in and the API can't ask for a passkey. An account whose only second factor is a passkey, or whose role must use one, gets "This account signs in with a passkey or security key. Sign in through the web console instead (Sign in with NeoDesk in the desktop app)." In the desktop app, choose **Sign in with NeoDesk**: the app opens the console in your browser, you sign in there with the passkey and allow the app (see [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
+NeoDesk Desktop's password sign-in and the API can't ask for a passkey. An account whose only second factor is a passkey, or whose role must use one, gets "This account signs in with a passkey or security key. Sign in through the web console instead (Sign in with NeoDesk in the desktop app)." In NeoDesk Desktop, choose **Sign in with NeoDesk**: Desktop opens the console in your browser, you sign in there with the passkey and allow the sign-in (see [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser)).
 
-An account with the authenticator app as well keeps signing in to the desktop app with the app's code, unless its role must use a passkey.
+An account with the authenticator app as well keeps signing in to NeoDesk Desktop with the authenticator app's code, unless its role must use a passkey.
 
 ## Confirm with a passkey
 
