@@ -139,7 +139,10 @@ noch mit dem vorherigen. Jede Verwendung steht im Audit-Log.
    „Schalte die Zwei-Faktor-Anmeldung für dein Konto ein, um
    Gerätepasswörter anzuzeigen.“
 2. Gib dein eigenes Passwort (bei einem Konto der Konsole) und den Code
-   deines zweiten Faktors ein und klicke **Passwort anzeigen**.
+   deines zweiten Faktors ein und klicke **Passwort anzeigen**. Hat dein
+   Konto einen Passkey, bestätigst du stattdessen mit dem Passkey; hast du
+   beides, wechselt **Stattdessen Passkey verwenden** dorthin.
+   Passkeys brauchen die Konsole unter einem Hostnamen über HTTPS.
 3. Das Passwort steht 30 Sekunden da und verschwindet dann wieder.
 
 Ein falsches Passwort oder ein falscher Code zählt als fehlgeschlagene
