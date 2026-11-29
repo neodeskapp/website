@@ -1442,7 +1442,8 @@
 		"release-candidates",
 		"remove",
 		"sign-in-through-the-browser",
-		"sign-in-with-a-password"
+		"sign-in-with-a-password",
+		"update-the-apps"
 	],
 	"getting-started/connect-a-client/linux-login-screen": [
 		"how-it-works",
