@@ -131,16 +131,20 @@ the browser's menu. The script for it is part of the header in `src/chrome.ts`.
 
 ## The download page
 
-`/download/` and `/de/download/` on the www host offer the desktop client. The
-first screen has the file for the visitor's computer next to a notice about
-phone scams; below it every file of the release by system, with its size and
-SHA-256, the package repository's commands, and what the client needs.
+`/download/` and `/de/download/` on the www host offer NeoDesk Desktop and
+NeoDesk Companion. The first screen has Desktop's file for the visitor's
+computer next to a notice about phone scams; below it every file of Desktop's
+release by system, with its size and SHA-256, the package repository's
+commands, the Companion's files, and what the apps need.
 
-The build reads the client's releases from the GitHub API
+The build reads the releases of neodeskapp/neodesk-client from the GitHub API
 (`clientReleasesUrl` in `site.config.ts`) and each release's `SHA256SUMS`, and
-stops when a hash there differs from the one GitHub computed. `pickRelease` in
-`src/client-release.ts` chooses: a final release wins over a newer release
-candidate, which the page then shows under "Preview"; while there is no final
+stops when a hash there differs from the one GitHub computed. Desktop's tags
+are `desktop-v<version>`; the Companion's are `companion-v<version>`, and its
+`support-v<version>` releases from before the rename count as the Companion's
+too, in one line of versions. `fileOf` knows both apps' file names, old and
+new. `pickRelease` in `src/client-release.ts` chooses, for each app: a final
+release wins over a newer release candidate, which the page then shows under "Preview"; while there is no final
 release, the newest candidate is offered and marked "Release candidate, for
 testing". A build that read GitHub records the result in
 `src/client-release.json` (not in CI), and a build that can't reach GitHub uses
@@ -180,7 +184,7 @@ so there is none. Converted files are kept in `.cache/`, so a build converts
 only new or changed images.
 
 The home page's first screen shows `public/img/hero-console-*.png` and
-`hero-client-*.png`, the console's device list and the desktop client's window
+`hero-client-*.png`, the console's device list and NeoDesk Desktop's window
 over the mark, at least twice their largest shown size. Their WebP is lossy at quality 88,
 plus a copy at half the width (`-half.webp`) for narrow screens, and the page
 preloads the console's on wide screens, where it is the largest thing on the

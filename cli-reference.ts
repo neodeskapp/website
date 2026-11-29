@@ -46,7 +46,7 @@ const GERMAN: Record<string, string> = {
 	cdap: 'CDAP-Geräte, ihre Widgets und Befehle',
 	'cdap-studio': 'Abläufe in CDAP Studio',
 	chat: 'Chat-Suche und Dateien',
-	'client-branding': 'Name, Logo und Links, die die Desktop-Clients zeigen',
+	'client-branding': 'Name, Logo und Links, die NeoDesk Desktop und der Companion zeigen',
 	'cross-platform': 'Was jede Geräteplattform unterstützt',
 	dashboard: 'Die Zahlen auf dem Dashboard und der Status des Servers',
 	dataguard: 'Data-Guard-Richtlinien und die Ereignisse, die Geräte melden',

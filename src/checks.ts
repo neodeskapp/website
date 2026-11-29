@@ -88,7 +88,7 @@ export interface CheckInput {
 	siteUrl: string;
 	urls: Urls;
 	version: string;
-	/** The desktop client's version the download page offers; its SoftwareApplication names it */
+	/** The version of NeoDesk Desktop the download page offers; its SoftwareApplication names it */
 	clientVersion?: string;
 	production: boolean;
 	aiCrawlers: string[];
@@ -181,7 +181,7 @@ export function checkVersion({ dist, urls, version, clientVersion }: CheckInput)
 	for (const rel of listFiles(dist).filter((f) => TEXT.test(f))) {
 		const raw = fs.readFileSync(path.join(dist, rel), 'utf8');
 		if (raw.includes('{{VERSION}}')) problems.push(`${rel}: "{{VERSION}}" was not replaced`);
-		// The download page is about the desktop client: its softwareVersion is the client's
+		// The download page is about NeoDesk Desktop: its softwareVersion is Desktop's
 		const isDownload = urls.withoutLocale(rel) === 'download/index.html';
 		for (const re of VERSION_MENTIONS) {
 			for (const m of raw.matchAll(re)) {

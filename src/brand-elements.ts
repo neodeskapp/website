@@ -272,7 +272,7 @@ const S: Record<string, ElementStrings> = {
 			loading: 'Loading requests…',
 			error: 'Could not load requests.',
 			retry: 'Try again',
-			empty: 'No help requests. They appear here when someone asks for help from the desktop app.',
+			empty: 'No help requests. They appear here when a device asks for help.',
 			rules: [
 				'A notice is not decoration. If nothing would go wrong without reading it, it is a hint, not a notice.',
 				'An error state offers to try again.',
@@ -453,7 +453,7 @@ const S: Record<string, ElementStrings> = {
 			loading: 'Anfragen werden geladen…',
 			error: 'Anfragen konnten nicht geladen werden.',
 			retry: 'Erneut versuchen',
-			empty: 'Keine Hilfeanfragen. Sie erscheinen hier, wenn jemand in der Desktop-App um Hilfe bittet.',
+			empty: 'Keine Hilfeanfragen. Sie erscheinen hier, wenn ein Gerät um Hilfe bittet.',
 			rules: [
 				'Ein Hinweis ist keine Dekoration. Wenn ohne ihn nichts schiefgeht, ist er ein Hinweistext, kein Hinweis.',
 				'Ein Fehlerzustand bietet an, es erneut zu versuchen.',

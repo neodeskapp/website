@@ -1192,7 +1192,7 @@ async function build() {
 	write(
 		'llms.txt',
 		llmsTxt({ bundles, fullBytes: Buffer.byteLength(full), titleOf: (docs) => main.pages.find((p) => `/docs/${p.slug}` === docs)?.title ?? docs, answers: llmsAnswers }) +
-			`## Start here\n\n- [Source code](${config.repo}): the repository, with the installers and the changelog\n- [Download the desktop client](${url('/download/')}): the NeoDesk client for Windows, macOS and Linux${client.main ? `, version ${client.main.version}${client.main.prerelease ? ', a release candidate for testing' : ''}` : ''}. The page recommends the file for the visitor's computer and lists every file with its SHA-256.\n\n` +
+			`## Start here\n\n- [Source code](${config.repo}): the repository, with the installers and the changelog\n- [Download NeoDesk Desktop](${url('/download/')}): NeoDesk Desktop for Windows, macOS and Linux${client.main ? `, version ${client.main.version}${client.main.prerelease ? ', a release candidate for testing' : ''}` : ''}. The page recommends the file for the visitor's computer and lists every file with its SHA-256.\n\n` +
 			sections.map((s) => `## ${s.label}\n\n${s.intro}\n\n${pageList(s.items)}`).join('\n\n') +
 			'\n'
 	);
