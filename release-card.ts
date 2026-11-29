@@ -5,7 +5,7 @@
 //
 //   --previous <tag>   the release to compare with (default: the tag before <tag> with the
 //                      same prefix, in version order; name it when that one was never published)
-//   --product <name>   says which product above the version, such as "Desktop client"
+//   --product <name>   says which product above the version, such as "NeoDesk Desktop"
 //   --accent lime      the colour of that line: blue (default, the server) or lime (the client)
 //   --note "<text>"    a short sentence after "Since v<previous>." under the numbers, such as
 //                      what makes them large

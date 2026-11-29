@@ -256,7 +256,7 @@ next to the release's screenshots:
 
 ```sh
 node release-card.ts ../neodesk v3.6.0-rc.2 "The first release as NeoDesk" --note "The numbers include the rename of the project."
-node release-card.ts ../neodesk-client desktop-v1.5.0-rc.4 "The desktop client as NeoDesk" --previous desktop-v1.5.0-rc.2 --product "Desktop client" --accent lime
+node release-card.ts ../neodesk-client desktop-v1.6.0-rc.1 "The apps have new names" --previous desktop-v1.5.0 --product "NeoDesk Desktop" --accent lime
 ```
 
 It compares with the tag before by default; name the release with
