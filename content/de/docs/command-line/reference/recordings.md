@@ -105,9 +105,9 @@ Needs recording.manage; changes something: needs a token with read and write acc
 
 ## neodesk recordings rule-set
 
-Set a recording rule: off, on request or always, and for the server or an organization the retention in days.
+Set a recording rule: off, on request or always, the watermark, and for the server or an organization the retention in days.
 
-A device's rule wins over its groups' (the strictest group wins), then its organization's, then the server's. Retention 0 keeps recordings until someone deletes them.
+A device's rule wins over its groups' (the strictest group wins), then its organization's, then the server's. The watermark is resolved the same way, and among groups on wins over off. Saving a rule replaces it: a value left out is taken from the wider rule. Retention 0 keeps recordings until someone deletes them.
 
 ```text quoted
 neodesk recordings rule-set --scope server|org|group|device [flags]
@@ -118,6 +118,7 @@ neodesk recordings rule-set --scope server|org|group|device [flags]
 | `--scope server\|org\|group\|device` | what the rule is for (required) |
 | `--scope-id SCOPE_ID` | the organization ID, device group GUID or device ID (not for server) |
 | `--mode off\|on_request\|always` | off, on_request or always; left out keeps only a retention |
+| `--watermark on\|off` | on or off: the browser viewer shows the operator's name, the time and the device ID over the picture and in the recording; left out takes the wider rule's |
 | `--retention-days N` | days to keep recordings (server and org only), 0 for until deleted |
 
 Needs recording.manage; changes something: needs a token with read and write access. Calls `PUT /api/recordings/rules`.

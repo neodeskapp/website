@@ -1,6 +1,6 @@
 ---
 title: Aufzeichnungseinstellungen
-description: Wer aufgezeichnet wird, wie lange Aufzeichnungen aufbewahrt werden, und wo der Server sie speichert, verschlüsselt und mit Größengrenze.
+description: Wer aufgezeichnet wird, das Wasserzeichen, wie lange Aufzeichnungen bleiben, und wo der Server sie speichert, verschlüsselt und mit Größengrenze.
 order: 5
 ---
 
@@ -20,7 +20,8 @@ Wunsch aufgezeichnet, und seine Aufzeichnungen werden 90 Tage aufbewahrt.
 | Feld | Was es bedeutet |
 |---|---|
 | **Für** | **Ganzer Server**, eine **Organisation**, eine **Gerätegruppe** oder ein **Gerät** (über seine ID) |
-| **Aufzeichnung** | **Aus**, **Auf Wunsch** oder **Immer**. Für den ganzen Server und Organisationen auch **Aus der weiteren Regel**, um nur die Aufbewahrung zu setzen |
+| **Aufzeichnung** | **Aus**, **Auf Wunsch** oder **Immer**, oder **Aus der weiteren Regel**, um nur das Wasserzeichen oder die Aufbewahrung zu setzen |
+| **Wasserzeichen** | **Wasserzeichen an**, **Wasserzeichen aus** oder **Wasserzeichen aus der weiteren Regel** (siehe [Wasserzeichen](#watermark)) |
 | **Aufbewahren (Tage)** | Nur ganzer Server und Organisationen. 0 bewahrt Aufzeichnungen auf, bis jemand sie löscht; leer überlässt die Aufbewahrung der weiteren Regel |
 
 Eine Regel für dieselbe Organisation, Gruppe oder dasselbe Gerät ersetzt
@@ -29,6 +30,34 @@ die weitere Regel. Ein Gerät folgt seiner eigenen Regel, sonst der
 strengsten Regel seiner Gruppen (Immer vor Auf Wunsch vor Aus), sonst der
 seiner Organisation, sonst der des ganzen Servers. Regeln gelten für
 Sitzungen, die nach der Änderung starten.
+
+## Wasserzeichen {#watermark}
+
+Mit Wasserzeichen zeigt der Browser-Viewer drei Zeilen über dem Bild,
+schräg über den ganzen Bildschirm wiederholt:
+
+- den Namen der verbundenen Person: den Namen des angemeldeten Kontos,
+  bei einem [Gastlink](/docs/console/recordings#guest-links) die
+  Bezeichnung des Links ("Gast", wenn er keine hat)
+- Datum und Uhrzeit auf die Sekunde, mit dem Abstand zu UTC
+- die Geräte-ID
+
+Im Viewer gibt es nichts, womit man es ausblendet. Wird die Sitzung
+aufgezeichnet, steht das Wasserzeichen in jedem Bild der WebM-Datei, die
+Aufzeichnung trägt es also auch. Ohne Wasserzeichen bleiben der Viewer und
+seine Aufzeichnungen, wie sie sind.
+
+Das Wasserzeichen gehört zu denselben Regeln wie die Aufzeichnungsart und
+wird genauso, aber für sich aufgelöst: Ein Gerät folgt seiner eigenen
+Regel, sonst seinen Gerätegruppen (an gewinnt über aus), sonst seiner
+Organisation, sonst dem ganzen Server. Ohne Regel ist es aus. Eine Regel
+kann nur das Wasserzeichen setzen: Lass **Aufzeichnung** dafür auf **Aus
+der weiteren Regel**. **Sitzungsaufzeichnung erlauben** aus in der
+Richtlinie der Organisation stoppt die Aufzeichnung, aber nicht das
+Wasserzeichen.
+
+Das Wasserzeichen zeichnet der Browser-Viewer. Sitzungen aus NeoDesk
+Desktop und die Aufzeichnungen, die es macht, zeigen es nicht.
 
 ## Speicher
 
@@ -87,6 +116,7 @@ und nur der Schlüssel wird kopiert.
 ```bash
 neodesk recordings rules
 neodesk recordings rule-set --scope org --scope-id acme --mode always --retention-days 30
+neodesk recordings rule-set --scope device --scope-id 123456789 --watermark on
 neodesk recordings rule-delete org --scope-id acme
 neodesk recordings storage
 neodesk recordings storage-set --cap-bytes 107374182400 --warn-percent 85

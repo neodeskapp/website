@@ -1,6 +1,6 @@
 ---
 title: Recording settings
-description: Who is recorded, how long recordings are kept, and where the server stores them, encrypted, with a size cap.
+description: Who is recorded, the session watermark, how long recordings are kept, and where the server stores them, encrypted, with a size cap.
 order: 5
 icon: video_settings
 related: /docs/console/recordings, /docs/operations/backup
@@ -21,7 +21,8 @@ on request and its recordings are kept 90 days.
 | Field | What it means |
 |---|---|
 | **For** | **Whole server**, an **Organization**, a **Device group** or a **Device** (by its ID) |
-| **Recording** | **Off**, **On request** or **Always**. For the whole server and organizations also **From the wider rule**, to set only the retention |
+| **Recording** | **Off**, **On request** or **Always**, or **From the wider rule** to set only the watermark or the retention |
+| **Watermark** | **Watermark on**, **Watermark off** or **Watermark from the wider rule** (see [Watermark](#watermark)) |
 | **Keep for (days)** | Whole server and organizations only. 0 keeps recordings until someone deletes them; empty leaves the retention to the wider rule |
 
 A rule for the same organization, group or device replaces the one there.
@@ -29,6 +30,33 @@ The trash button removes a rule; the wider rule applies again. A device
 follows its own rule, else the strictest rule of its groups (Always over On
 request over Off), else its organization's, else the whole server's. Rules
 apply to sessions that start after the change.
+
+## Watermark
+
+With the watermark on, the browser viewer shows three lines over the
+picture, repeated across the screen at an angle:
+
+- the name of the person connected: the signed-in account's name, or for
+  a [guest link](/docs/console/recordings#guest-links) the link's label
+  ("Guest" when it has none)
+- the current date and time to the second, with the offset from UTC
+- the device ID
+
+The viewer has no control that hides it. When the session is recorded,
+the watermark is drawn into every frame of the WebM file, so the
+recording carries it too. With the watermark off, the viewer and its
+recordings are unchanged.
+
+The watermark is part of the same rules as the recording mode and is
+resolved the same way, on its own: a device follows its own rule, else
+its device groups (on wins over off), else its organization, else the
+whole server. Without a rule it is off. A rule can set only the
+watermark: leave **Recording** on **From the wider rule**. **Allow session
+recording** off in the organization's policy stops the recording but not
+the watermark.
+
+The watermark is drawn by the browser viewer. Sessions from NeoDesk
+Desktop and the recordings it makes don't show it.
 
 ## Storage
 
@@ -83,6 +111,7 @@ stay in the bucket (back up the bucket) and only the key is copied.
 ```bash
 neodesk recordings rules
 neodesk recordings rule-set --scope org --scope-id acme --mode always --retention-days 30
+neodesk recordings rule-set --scope device --scope-id 123456789 --watermark on
 neodesk recordings rule-delete org --scope-id acme
 neodesk recordings storage
 neodesk recordings storage-set --cap-bytes 107374182400 --warn-percent 85
