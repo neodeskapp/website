@@ -9,8 +9,8 @@ der Konsole festlegst statt am Computer. Du tippst es ein oder lässt den
 Server eines erzeugen, für einen Computer oder für alle Computer einer
 Gruppe, eines Ordners oder einer Organisation, und der Server kann es nach
 Zeitplan oder nach jeder Sitzung ändern. Wer die passende Berechtigung hat,
-verbindet sich damit im Browser-Viewer oder in der NeoDesk-Desktop-App, ohne
-es je zu sehen.
+verbindet sich damit in NeoDesk Viewer oder in NeoDesk Desktop, ohne es je
+zu sehen.
 
 Der Server speichert das Passwort verschlüsselt. Der Computer bekommt nur
 einen daraus berechneten Prüfwert, nie das Passwort, und zwar so
@@ -20,8 +20,8 @@ verschlüsselt, dass nur dieser Computer ihn lesen kann.
 
 | Auf dem Computer | Was passiert |
 |---|---|
-| Ein aktueller NeoDesk-Client oder die NeoDesk-App (Empfänger) | Er übernimmt das Passwort, bestätigt es, und die Konsole zeigt es als festgelegt. |
-| Ein älterer NeoDesk-Client | Er ignoriert das Passwort und behält sein eigenes. Das Blatt des Geräts sagt „NeoDesk auf diesem Computer ist zu alt, um ein Passwort aus der Konsole zu übernehmen.“ |
+| Ein aktueller NeoDesk Desktop oder NeoDesk Companion | Er übernimmt das Passwort, bestätigt es, und die Konsole zeigt es als festgelegt. |
+| Ein älterer NeoDesk Desktop | Er ignoriert das Passwort und behält sein eigenes. Das Blatt des Geräts sagt „NeoDesk auf diesem Computer ist zu alt, um ein Passwort aus der Konsole zu übernehmen.“ |
 | RustDesk | Er kann kein Passwort aus der Konsole übernehmen. Das Blatt sagt das. Leg das Passwort am Computer fest, wie [Unbeaufsichtigter Zugriff](/docs/console/unattended-access#set-the-permanent-password) es beschreibt. |
 
 Der Computer übernimmt das Passwort, wenn er sich das nächste Mal beim
@@ -29,9 +29,9 @@ Server meldet, also etwa zwei Minuten nachdem er online ist. Unter Windows
 speichert es der NeoDesk-Dienst wie ein in den Einstellungen des Clients
 eingetipptes Passwort.
 
-In der NeoDesk-App (dem Empfänger) gilt ein in der Konsole festgelegtes
+In NeoDesk Companion gilt ein in der Konsole festgelegtes
 Passwort genauso wie das **Zulassen** der Person. Ohne ein solches Passwort
-lässt die App außerhalb einer Hilfe-Sitzung weiterhin niemanden mit Passwort
+lässt der Companion außerhalb einer Hilfe-Sitzung weiterhin niemanden mit Passwort
 herein.
 
 ## Berechtigungen {#permissions}
@@ -39,7 +39,7 @@ herein.
 | Berechtigung | Kurzname | Was sie erlaubt |
 |---|---|---|
 | **Gerätepasswörter festlegen** | `device.password_set` | Passwörter für einen oder viele Computer festlegen, erzeugen und entfernen, und die Richtlinien, die sie ändern. |
-| **Gerätepasswörter verwenden** | `device.password_use` | Mit dem Passwort der Konsole im Browser-Viewer oder in der angemeldeten Desktop-App verbinden, ohne es zu sehen. Braucht dazu **Mit Geräten verbinden**. |
+| **Gerätepasswörter verwenden** | `device.password_use` | Mit dem Passwort der Konsole in NeoDesk Viewer oder in einem angemeldeten NeoDesk Desktop verbinden, ohne es zu sehen. Braucht dazu **Mit Geräten verbinden**. |
 | **Gerätepasswörter anzeigen** | `device.password_view` | Das Passwort anzeigen, nach Passwort und zweitem Faktor des Kontos. |
 
 Standardmäßig haben sie nur Super-Admins und Administratoren. Auf der Seite
@@ -118,15 +118,14 @@ Passwort lässt er in Ruhe.
 
 ## Mit dem Passwort verbinden {#connect-with-the-password}
 
-**Verbinden** im Browser-Viewer nimmt das Passwort der Konsole für Konten mit
+**Verbinden** in NeoDesk Viewer nimmt das Passwort der Konsole für Konten mit
 **Gerätepasswörter verwenden** und **Mit Geräten verbinden**. Der Server
 beantwortet die Passwortfrage des Computers selbst, der Browser bekommt das
 Passwort nie.
 
-Die NeoDesk-Desktop-App macht es genauso, wenn sie mit so einem Konto beim
-Server angemeldet ist und kein eigenes Passwort für den Computer hat. Sie
-fragt den Server nach der Antwort und hält das Passwort nie in der Hand.
-RustDesk und ältere NeoDesk-Clients fragen wie bisher nach dem Passwort.
+NeoDesk Desktop macht es genauso, wenn es mit so einem Konto beim Server
+angemeldet ist und kein eigenes Passwort für den Computer hat. Es fragt den Server nach der Antwort und hält das Passwort nie in der Hand.
+RustDesk und ältere Versionen von NeoDesk Desktop fragen wie bisher nach dem Passwort.
 
 Solange ein neues Passwort auf den Computer wartet, funktioniert Verbinden
 noch mit dem vorherigen. Jede Verwendung steht im Audit-Log.
@@ -183,7 +182,7 @@ Das [Audit-Log](/docs/console/activity) zeigt:
 | **Gerätepasswort angezeigt** | Jemand hat ein Passwort angezeigt, mit wer. |
 | **Aktion mit Gerätepasswort abgelehnt** | Festlegen, Entfernen oder Anzeigen wurde abgelehnt, mit Grund. |
 | **Gerätepasswort-Richtlinie geändert** | Jemand hat eine Richtlinie geändert, mit ihren Einstellungen. |
-| **Gerätepasswort zum Verbinden verwendet** | Der Browser-Viewer oder die Desktop-App hat sich damit verbunden. |
+| **Gerätepasswort zum Verbinden verwendet** | NeoDesk Viewer oder NeoDesk Desktop hat sich damit verbunden. |
 | **Gerät hat das Gerätepasswort übernommen**, **Gerät hat das Gerätepasswort entfernt** | Der Computer hat bestätigt. |
 | **Gerätepasswort am Gerät geändert** | Jemand hat am Computer ein anderes Passwort festgelegt. |
 | **Gerät hat das Gerätepasswort nicht übernommen** | Der Computer hat abgelehnt, mit Grund. |

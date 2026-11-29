@@ -10,8 +10,8 @@ A device password is the permanent password of a computer, set from the
 console instead of at the computer. You type it or let the server generate
 one, for one computer or for every computer of a group, folder or
 organization, and the server can change it on a schedule or after each
-session. People with the right permission connect with it from the browser
-viewer or the NeoDesk desktop app without ever seeing it.
+session. People with the right permission connect with it from NeoDesk Viewer or
+NeoDesk Desktop without ever seeing it.
 
 The server keeps the password encrypted. The computer gets only a check
 value made from it, never the password, sealed so that only that computer
@@ -21,16 +21,16 @@ can read it.
 
 | On the computer | What happens |
 |---|---|
-| A current NeoDesk client or the NeoDesk app (receiver) | It takes the password, confirms it, and the console shows it as set. |
-| An older NeoDesk client | It ignores the password and keeps its own. The device's sheet says "This computer's NeoDesk is too old to take a password from the console." |
+| A current NeoDesk Desktop or NeoDesk Companion | It takes the password, confirms it, and the console shows it as set. |
+| An older NeoDesk Desktop | It ignores the password and keeps its own. The device's sheet says "This computer's NeoDesk is too old to take a password from the console." |
 | Stock RustDesk | It can't take a password from the console. The sheet says so. Set the password on the computer as [Unattended access](/docs/console/unattended-access#set-the-permanent-password) describes. |
 
 The computer takes the password the next time it reports to the server,
 within about two minutes of coming online. On Windows the NeoDesk service
 stores it, like a password typed in the client's settings.
 
-On the NeoDesk app (the receiver), a password set from the console works as
-well as the person's **Allow**. Without one, the app still lets nobody in
+On NeoDesk Companion, a password set from the console works as well as the
+person's **Allow**. Without one, the Companion still lets nobody in
 with a password outside a Get help session.
 
 ## Permissions
@@ -38,7 +38,7 @@ with a password outside a Get help session.
 | Permission | Short name | What it allows |
 |---|---|---|
 | **Set device passwords** | `device.password_set` | Set, generate and remove passwords, for one computer or many, and the policies that change them. |
-| **Use device passwords** | `device.password_use` | Connect with the console's password from the browser viewer or the signed-in desktop app, without seeing it. It also needs **Connect to devices**. |
+| **Use device passwords** | `device.password_use` | Connect with the console's password from NeoDesk Viewer or a signed-in NeoDesk Desktop, without seeing it. It also needs **Connect to devices**. |
 | **Show device passwords** | `device.password_view` | Show the password, after the account's password and second factor. |
 
 Only super admins and administrators have them by default. Give them to
@@ -111,15 +111,15 @@ the computer is left alone.
 
 ## Connect with the password
 
-**Connect** in the browser viewer uses the console's password for accounts
+**Connect** in NeoDesk Viewer uses the console's password for accounts
 with **Use device passwords** and **Connect to devices**. The server answers
 the computer's password question itself, so the browser never gets the
 password.
 
-The NeoDesk desktop app does the same when it is signed in to the server
+NeoDesk Desktop does the same when it is signed in to the server
 with such an account and has no password of its own for the computer. It
 asks the server for the answer and never holds the password. Stock RustDesk
-and older NeoDesk clients ask for the password as before.
+and older NeoDesk Desktop versions ask for the password as before.
 
 While a new password waits for the computer, Connect still works with the
 one before. Each use is in the audit log.
@@ -170,7 +170,7 @@ The [audit log](/docs/console/activity) shows:
 | **Device password shown** | Someone showed a password, with who. |
 | **Device password action refused** | A set, removal or Show was refused, with the reason. |
 | **Device password policy changed** | Someone changed a policy, with its settings. |
-| **Device password used to connect** | The browser viewer or the desktop app connected with it. |
+| **Device password used to connect** | NeoDesk Viewer or NeoDesk Desktop connected with it. |
 | **Device took the device password**, **Device removed the device password** | The computer confirmed. |
 | **Device password changed at the device** | Someone set another password at the computer. |
 | **Device did not take the device password** | The computer refused, with the reason. |
