@@ -1128,6 +1128,18 @@
 		"what-the-person-sees",
 		"read-the-answers"
 	],
+	"console/recordings": [
+		"what-is-recorded",
+		"who-is-recorded",
+		"guest-links",
+		"the-person-at-the-computer",
+		"finding-a-recording",
+		"playing-a-recording",
+		"retention",
+		"permissions",
+		"audit-entries",
+		"command-line"
+	],
 	"console/remote-in-browser": [
 		"opening-the-viewer",
 		"what-it-needs",
@@ -1200,6 +1212,13 @@
 		"sender-and-footer",
 		"mails",
 		"turned-off-by-the-reader"
+	],
+	"console/settings/recordings": [
+		"who-is-recorded",
+		"storage",
+		"the-recordings-key",
+		"backups",
+		"command-line"
 	],
 	"console/settings/time": [
 		"billing-time-zone",

@@ -3,7 +3,7 @@ title: neodesk recordings
 description: 12 commands. Session recordings kept on the server: list, download, delete, rules and storage.
 order: 40
 quoted: true
-icon: hard_drive
+icon: video_library
 ---
 
 Session recordings kept on the server: list, download, delete, rules and storage.

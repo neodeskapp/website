@@ -1,11 +1,11 @@
 ---
 title: neodesk recordings
-description: 12 Befehle. Sitzungsaufzeichnungen auf dem Server: Liste, Download, Löschen, Regeln und Speicher.
+description: 12 Befehle. Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Regeln und Speicher.
 order: 40
 quoted: true
 ---
 
-Sitzungsaufzeichnungen auf dem Server: Liste, Download, Löschen, Regeln und Speicher.
+Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Regeln und Speicher.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk recordings --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 
