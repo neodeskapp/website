@@ -81,7 +81,7 @@ def elmbrook():
     leaf = 'M15.6 9.2C15.8 5 18.6 1.8 23.8 1.4 24 5.6 21 8.8 15.6 9.2Z'
     # the bite is a mask, so whatever is behind the logo shows through it
     bite = ('<mask id="elmbrook-bite" maskUnits="userSpaceOnUse" x="0" y="0" width="40" height="40">'
-            '<rect width="40" height="40" fill="#fff"/><circle cx="29.4" cy="19.6" r="5.6" fill="#000"/></mask>')
+            '<rect width="40" height="40" fill="#fff"/><circle cx="28.8" cy="19.4" r="7.6" fill="#000"/></mask>')
     body = (bite + '<path class="badge" mask="url(#elmbrook-bite)" d="%s"/><path class="badge" d="%s"/>'
             '<path class="ink" d="%s"/><path class="badge" d="%s"/>' % (tooth, leaf, d1, d2))
     return x1 + 1, 40, body
