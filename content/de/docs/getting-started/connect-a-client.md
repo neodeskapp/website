@@ -140,17 +140,6 @@ neue Geräte genehmigen dürfen.
 
 ## Aus dem Paket-Repository installieren {#install-from-the-package-repository}
 
-::: note
-Im Moment hat nur die Suite `testing` Pakete: die Release Candidates, zurzeit
-1.5.0-rc.7. Die Suite `stable` bleibt leer, bis es vom Client ein fertiges
-Release gibt. Die Schritte unten nutzen `stable` und finden deshalb auf keinem
-der drei Systeme ein Paket `neodesk`. Bis dahin installierst du aus `testing`:
-Unter Debian und Ubuntu schreibst du in Schritt 3 `testing` statt `stable`,
-unter Fedora und openSUSE nimmst du die Befehle unter
-[Release Candidates](#release-candidates). Oder du installierst den Client mit
-einer Einladung aus [Computer hinzufügen](/docs/console/add-a-computer).
-:::
-
 Den NeoDesk-Client für Linux gibt es auch aus einem signierten
 Paket-Repository unter pkg.neode.sk, für amd64 (x86_64) und arm64 (aarch64).
 Dein System aktualisiert NeoDesk dann mit seinen normalen Updates. Dieselben

@@ -72,7 +72,7 @@ The public install commands fetch the installers and compose files through neode
 
 The signing key is the repository secret `RELEASE_SIGNING_KEY`, an ed25519 private key as a PKCS#8 PEM. Its public half is built into the server and into `install/neodesk.sh`. The console's updater and the installers refuse a release without a valid signature; only a first install on Windows checks just the SHA-256, because Windows has no tool for the signature before the server is there. Without the secret the workflow stops before it publishes anything. When the repository variable `NEODESK_RELEASE_PUBLIC_KEY` is set, the signature is checked against it too. Before publishing, the workflow checks the release the way the updater does. A release it creates itself starts as a draft and goes public once all its files are there.
 
-While there is no stable release, the stable channel installs the newest pre-release, and the development build only when there is no pre-release either. The manifest's branch field names the update channel, `main` for stable and `dev` for development, as installs store it in `UPDATE_GITHUB_BRANCH`; it is not the git branch.
+The stable channel installs the newest stable release. In a repository without one, such as a fork, it installs the newest pre-release, and the development build only when there is no pre-release either. The manifest's branch field names the update channel, `main` for stable and `dev` for development, as installs store it in `UPDATE_GITHUB_BRANCH`; it is not the git branch.
 
 **Build & Release Go Server** is a separate workflow that builds the server without the web console on pushes to `main` and on tags. It keeps the binaries as files of its run and publishes nothing.
 
@@ -89,7 +89,7 @@ The desktop client is released from its own repository, [neodeskapp/neodesk-clie
 
 For `main` it builds only for the bump commits, so an image always carries the version of `main`. A build of `main` gets the tags `dev` and `sha-<commit>`. A `v*` tag gets the version (`3.6.0-rc.1`) and the tag (`v3.6.0-rc.1`), and a stable release also `X.Y`.
 
-`latest` moves to a tag's images when the tag is a stable release, or, while the repository has no stable release, when it is a pre-release and no published pre-release is newer. That is the release the installers install at that point. `latest` never comes from `main`. The step "Decide whether latest moves to this tag" of the run says why it did or did not. Runs of tags take turns, so a later tag decides after the earlier one has published.
+`latest` moves to a tag's images when the tag is a stable release. In a repository without a stable release, it also moves to a pre-release when no published pre-release is newer. That is the release the installers install at that point. `latest` never comes from `main`. The step "Decide whether latest moves to this tag" of the run says why it did or did not. Runs of tags take turns, so a later tag decides after the earlier one has published.
 
 When the arm64 build fails, the amd64 image is still published. A manual run on a `v*` tag with the tag `latest` publishes what the tag push publishes; on `main` it is refused.
 

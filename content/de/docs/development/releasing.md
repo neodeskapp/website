@@ -71,7 +71,7 @@ Die öffentlichen Installationsbefehle holen die Installer und Compose-Dateien �
 
 Der Signaturschlüssel ist das Repository-Secret `RELEASE_SIGNING_KEY`, ein privater ed25519-Schlüssel als PKCS#8-PEM. Seine öffentliche Hälfte ist in den Server und in `install/neodesk.sh` eingebaut. Der Updater der Konsole und die Installer lehnen ein Release ohne gültige Signatur ab. Nur eine Erstinstallation unter Windows prüft allein die SHA-256-Summe, weil Windows kein Werkzeug für die Signatur hat, bevor der Server da ist. Ohne das Secret bricht der Workflow ab, bevor er etwas veröffentlicht. Ist die Repository-Variable `NEODESK_RELEASE_PUBLIC_KEY` gesetzt, wird die Signatur auch gegen sie geprüft. Vor dem Veröffentlichen prüft der Workflow das Release so, wie es der Updater tut. Ein Release, das er selbst anlegt, beginnt als Entwurf und wird öffentlich, sobald alle seine Dateien da sind.
 
-Solange es kein stabiles Release gibt, installiert der stabile Kanal das neueste Pre-Release, und den Entwicklungs-Build nur dann, wenn es auch kein Pre-Release gibt. Das Feld branch im Manifest nennt den Update-Kanal, `main` für stabil und `dev` für Entwicklung, so wie Installationen ihn in `UPDATE_GITHUB_BRANCH` speichern; es ist nicht der git-Branch.
+Der stabile Kanal installiert das neueste stabile Release. In einem Repository ohne stabiles Release, etwa einem Fork, installiert er das neueste Pre-Release, und den Entwicklungs-Build nur dann, wenn es auch kein Pre-Release gibt. Das Feld branch im Manifest nennt den Update-Kanal, `main` für stabil und `dev` für Entwicklung, so wie Installationen ihn in `UPDATE_GITHUB_BRANCH` speichern; es ist nicht der git-Branch.
 
 **Build & Release Go Server** ist ein eigener Workflow, der bei Pushes auf `main` und bei Tags den Server ohne die Web-Konsole baut. Er behält die Binaries als Dateien seines Laufs und veröffentlicht nichts.
 
@@ -88,7 +88,7 @@ Der Desktop-Client wird aus seinem eigenen Repository veröffentlicht, [neodeska
 
 Für `main` baut er nur bei den Bump-Commits, damit ein Image immer die Version von `main` trägt. Ein Build von `main` bekommt die Tags `dev` und `sha-<commit>`. Ein `v*`-Tag bekommt die Version (`3.6.0-rc.1`) und den Tag (`v3.6.0-rc.1`), ein stabiles Release außerdem `X.Y`.
 
-`latest` wandert zu den Images eines Tags, wenn der Tag ein stabiles Release ist. Solange das Repository kein stabiles Release hat, wandert es auch zu einem Pre-Release, wenn kein veröffentlichtes Pre-Release neuer ist. Das ist das Release, das die Installer zu diesem Zeitpunkt installieren. `latest` kommt nie von `main`. Der Schritt „Decide whether latest moves to this tag“ des Laufs sagt, warum es gewandert ist oder nicht. Läufe von Tags kommen nacheinander dran, daher entscheidet ein späterer Tag erst, nachdem der frühere veröffentlicht hat.
+`latest` wandert zu den Images eines Tags, wenn der Tag ein stabiles Release ist. In einem Repository ohne stabiles Release wandert es auch zu einem Pre-Release, wenn kein veröffentlichtes Pre-Release neuer ist. Das ist das Release, das die Installer zu diesem Zeitpunkt installieren. `latest` kommt nie von `main`. Der Schritt „Decide whether latest moves to this tag“ des Laufs sagt, warum es gewandert ist oder nicht. Läufe von Tags kommen nacheinander dran, daher entscheidet ein späterer Tag erst, nachdem der frühere veröffentlicht hat.
 
 Schlägt der arm64-Build fehl, wird das amd64-Image trotzdem veröffentlicht. Ein manueller Lauf auf einem `v*`-Tag mit dem Tag `latest` veröffentlicht dasselbe wie der Push des Tags; auf `main` wird er abgelehnt.
 

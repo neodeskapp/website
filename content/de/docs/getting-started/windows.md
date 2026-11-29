@@ -84,11 +84,7 @@ Das Skript öffnet sein Menü. Bewege dich mit den Pfeiltasten und wähle
 ### Woher der Server kommt {#where-the-server-comes-from}
 
 Standardmäßig installiert das Skript das neueste stabile Release von
-neodeskapp/neodesk. Solange es kein stabiles Release gibt, nimmt es das
-neueste Pre-Release, etwa einen Release Candidate. Gibt es auch das nicht und
-hast du keinen Kanal angegeben, installiert es den Entwicklungs-Build. Spätere
-Updates folgen dann dem Entwicklungskanal, bis du mit
-`-Update -Channel stable` umstellst.
+neodeskapp/neodesk.
 
 Das Skript prüft den SHA-256 des Downloads gegen die `SHA256SUMS` des
 Releases. Windows hat kein Werkzeug, um die Signatur des Releases zu prüfen,

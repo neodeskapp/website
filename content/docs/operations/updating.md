@@ -11,7 +11,7 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 
 ## Releases so far
 
-NeoDesk has no stable release yet. The newest release, {{VERSION}}, is a release candidate, and there is no final 3.6.0. Until there is, the Stable channel installs the newest release candidate, and so does the `latest` image in Docker.
+The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release candidates before it, 3.6.0-rc.1 to 3.6.0-rc.7, were pre-releases. The newest release is {{VERSION}}. The Stable channel installs the newest stable release, and so does the `latest` image in Docker.
 
 ## Update a 3.6.0-rc.4 install
 
@@ -69,7 +69,7 @@ Make a backup, see [Backup and restore](/docs/operations/backup), and note the v
 
 | Channel | What it installs |
 |---------|------------------|
-| Stable | The newest release. While the repository has no stable release, the newest pre-release, such as a release candidate. |
+| Stable | The newest stable release. |
 | Development | The development build: the pre-release tagged `dev`, built again from `main` when the server or the web app changes there. Things can break. |
 
 Stable is the default. A Linux or Windows install keeps its channel as `UPDATE_GITHUB_BRANCH` in the env file: `main` for Stable, `dev` for Development. The values name the channel, not a git branch. Change it with `--channel` (`-Channel` on Windows), with **Update**, then **Switch update channel** in the installer's menu, or with **Update channel** on the console's **Updates** page.
@@ -80,7 +80,7 @@ When the repository has no release at all, a new Linux or Windows install withou
 sudo neodesk-setup --update --channel stable
 ```
 
-In Docker the image tag is the channel: `latest` is the newest release (the newest pre-release while there is no stable release, as for Stable above), `dev` the development build, and a release's version number pins that release.
+In Docker the image tag is the channel: `latest` is the newest stable release, as for Stable above, `dev` the development build, and a release's version number pins that release.
 
 ## Docker
 
@@ -171,7 +171,7 @@ An install made by an older script ran the server through NSSM or as a scheduled
 
 What it does:
 
-- **Check for updates** looks up the newest release of the update channel in neodeskapp/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. While there is no stable release, Stable takes the newest pre-release, as the installers do. The side column shows the channel and the repository it asks.
+- **Check for updates** looks up the newest release of the update channel in neodeskapp/neodesk, or in the repository that `UPDATE_GITHUB_OWNER` and `UPDATE_GITHUB_REPO` name. The side column shows the channel and the repository it asks.
 - **Install**, on a Linux or Windows install, downloads that release's binary for this machine into the data folder and checks its size, its SHA-256 and the release signature. It runs the binary to compare its version and commit with the release. With **Create backup before updating** ticked, it saves the running binary and a full backup of the data. Then it puts the new binary in place, keeps the old one as `neodesk-server.prev`, and the service starts the new one. If the new binary does not get ready within three starts, the fourth start puts the old one back and the page shows the failed update.
 - **Update channel** picks **Stable** or **Development**. The choice is saved as `UPDATE_GITHUB_BRANCH` in the env file.
 - **Before updates**, under **Server**, **Backups**, lists the backups each install made, with **Restore these files** to put that binary back (see [Backups before updates](/docs/operations/backup#backups-before-updates)). **Keep update backups** on the same page sets how many it keeps.

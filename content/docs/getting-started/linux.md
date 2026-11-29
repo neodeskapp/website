@@ -54,14 +54,7 @@ The script opens its menu. Move with the arrow keys and choose
 ### Where the server comes from
 
 By default the script installs the newest stable release of
-neodeskapp/neodesk for this processor. While there is no stable release, it
-takes the newest pre-release, such as a release candidate. When there is none
-either and you gave no channel, it installs the development build, and later
-updates follow the development channel until you switch to stable:
-
-```bash
-sudo neodesk-setup --update --channel stable
-```
+neodeskapp/neodesk for this processor.
 
 Before it installs a download, the script checks its SHA-256 against the
 release's `SHA256SUMS` and the release's signed manifest against the release key.

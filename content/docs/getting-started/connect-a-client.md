@@ -130,16 +130,6 @@ are still active and lets you revoke one. The
 
 ## Install from the package repository
 
-::: note
-Today only the `testing` suite has packages: the release candidates, 1.5.0-rc.7
-at the moment. The `stable` suite stays empty until the client has a final
-release, so the steps below, which use `stable`, find no `neodesk` package yet
-on any of the three systems. Until then, install from `testing`: on Debian and
-Ubuntu, write `testing` in place of `stable` in step 3; on Fedora and openSUSE,
-use the commands under [Release candidates](#release-candidates). Or install
-the client with an invite from [Add a computer](/docs/console/add-a-computer).
-:::
-
 The NeoDesk client for Linux also comes from a signed package repository at
 pkg.neode.sk, for amd64 (x86_64) and arm64 (aarch64). Your system then updates
 NeoDesk with its normal updates. The same packages are on the

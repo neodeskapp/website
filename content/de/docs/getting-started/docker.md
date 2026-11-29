@@ -230,7 +230,7 @@ docker compose up -d
 | Einstellung | Was sie macht |
 |-------------|---------------|
 | `RELAY_SERVERS` | Die Adresse, unter der Clients diesen Server erreichen. Ist sie leer, ermittelt der Container sie bei jedem Start; siehe [Die Relay-Adresse](#the-relay-address). |
-| `NEODESK_IMAGE_TAG` | Der Image-Tag. `latest`, der Standardwert, ist das neueste Release, oder das neueste Pre-Release, solange es kein stabiles Release gibt; eine Versionsnummer legt eine Version fest. |
+| `NEODESK_IMAGE_TAG` | Der Image-Tag. `latest`, der Standardwert, ist das neueste stabile Release; eine Versionsnummer legt eine Version fest. |
 | `NEODESK_CONSOLE_PORT` | Der Host-Port der Konsole, standardmäßig 3375. Bis 3.6.0-rc.4 war es 5000. |
 | `NEODESK_CONSOLE_HTTPS_PORT` | Der Host-Port für HTTPS der Konsole, standardmäßig 5443. Die Installation prüft, ob er frei ist, auch solange HTTPS ausgeschaltet ist. |
 | `NEODESK_CONSOLE_BIND` | Die Host-Adresse, auf der die Konsole veröffentlicht wird, zum Beispiel `127.0.0.1` (oder `[::1]` für IPv6) hinter einem Reverse Proxy auf demselben Rechner. Ohne sie antwortet die Konsole auf jeder IPv4- und IPv6-Adresse. |

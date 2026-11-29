@@ -51,7 +51,7 @@ The requests carry the user agent `NeoDesk-Console/<version>` and no ID of your 
 
 ### Client downloads for invites
 
-An invite link from **Add a computer** or **Quick support** opens a page with the client to download. To fill it, the server looks up the newest release of neodeskapp/neodesk-client on GitHub, or the newest pre-release while there is no stable one, at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
+An invite link from **Add a computer** or **Quick support** opens a page with the client to download. To fill it, the server looks up the newest release of neodeskapp/neodesk-client on GitHub at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
 
 ### Support agents
 
