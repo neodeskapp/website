@@ -2,7 +2,7 @@
 // and which file it recommends for the visitor's system (src/detect.ts).   npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { pickRelease, fileOf, parseSums, compareTags } from '../src/client-release.ts';
+import { pickRelease, fileOf, parseSums, compareTags, versionOf, toClientRelease } from '../src/client-release.ts';
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from '../src/detect.ts';
 import type { Seen } from '../src/detect.ts';
 
@@ -58,6 +58,62 @@ test('the files of a release by name', () => {
 	assert.deepEqual(fileOf('neodesk-1.5.0-rc.7-linux-x86_64-suse.rpm'), { os: 'linux', arch: 'x64', kind: 'suse' });
 	assert.deepEqual(fileOf('neodesk-1.5.0-rc.7-linux-aarch64-portable.tar.gz'), { os: 'linux', arch: 'arm64', kind: 'portable' });
 	for (const other of ['neodesk-template-x86_64.msi', 'SHA256SUMS', 'neodesk-desktop-manifest.json', 'generator-templates-1.5.0-rc.7.tar.gz']) assert.equal(fileOf(other), null, other);
+});
+
+test('Desktop never takes the Companion\'s files', () => {
+	for (const name of ['neodesk-support-generic-windows-x86_64.exe', 'neodesk-companion-generic-linux-x86_64.tar.gz', 'NeoDesk-Companion-0.0.13-x64.msi']) assert.equal(fileOf(name), null, name);
+});
+
+/* ---------- the Companion ---------- */
+
+test('the Companion: companion-v and the support-v tags before the rename, one line of versions', () => {
+	const out = pickRelease([rel('support-v0.0.11', false), rel('companion-v0.0.13', false), rel('support-v0.0.12', false), rel('desktop-v1.6.0', false)], 'companion');
+	assert.equal(out.main?.tag, 'companion-v0.0.13');
+	assert.equal(out.preview, null);
+	assert.ok(compareTags('companion-v0.0.13', 'support-v0.0.12') > 0);
+});
+
+test('the Companion before its first companion-v release: the newest support-v release', () => {
+	const out = pickRelease([rel('support-v0.0.10', false), rel('support-v0.0.11', false), rel('desktop-v1.5.0-rc.10', true)], 'companion');
+	assert.equal(out.main?.tag, 'support-v0.0.11');
+});
+
+test('the Companion\'s tags are not Desktop\'s, and Desktop\'s are not the Companion\'s', () => {
+	assert.equal(pickRelease([rel('companion-v0.0.13', false), rel('support-v0.0.11', false)]).main, null);
+	assert.equal(pickRelease([rel('desktop-v1.5.0', false)], 'companion').main, null);
+	assert.equal(versionOf('companion-v0.0.13-rc.1', 'companion'), '0.0.13-rc.1');
+	assert.equal(versionOf('companion-v0.0.13'), null);
+});
+
+test('the Companion\'s files by name, old and new', () => {
+	const cases: [string, ReturnType<typeof fileOf>][] = [
+		['neodesk-support-generic-windows-x86_64.exe', { os: 'windows', arch: 'x64', kind: 'exe' }],
+		['neodesk-support-generic-windows-aarch64.msi', { os: 'windows', arch: 'arm64', kind: 'msi' }],
+		['neodesk-support-generic-windows-x86_64.zip', { os: 'windows', arch: 'x64', kind: 'portable' }],
+		['neodesk-support-generic-macos-aarch64.tar.gz', { os: 'macos', arch: 'arm64', kind: 'portable' }],
+		['neodesk-support-generic-linux-x86_64.tar.gz', { os: 'linux', arch: 'x64', kind: 'portable' }],
+		['neodesk-companion-generic-windows-x86_64.msi', { os: 'windows', arch: 'x64', kind: 'msi' }],
+		['neodesk-companion-generic-macos-x86_64.tar.gz', { os: 'macos', arch: 'x64', kind: 'portable' }],
+		['NeoDesk-Support-0.0.12-x64.msi', { os: 'windows', arch: 'x64', kind: 'msi' }],
+		['NeoDesk-Support-0.0.12-arm64.zip', { os: 'windows', arch: 'arm64', kind: 'portable' }],
+		['NeoDesk-Support-0.0.12-macOS-arm64.tar.gz', { os: 'macos', arch: 'arm64', kind: 'portable' }],
+		['NeoDesk-Companion-0.0.13-x64.exe', { os: 'windows', arch: 'x64', kind: 'exe' }],
+		['NeoDesk-Companion-0.0.13-rc.1-Linux-x64.tar.gz', { os: 'linux', arch: 'x64', kind: 'portable' }],
+		['NeoDesk-Companion-0.0.13-macOS-x64.tar.gz', { os: 'macos', arch: 'x64', kind: 'portable' }]
+	];
+	for (const [name, want] of cases) assert.deepEqual(fileOf(name, 'companion'), want, name);
+	for (const other of ['manifest.json', 'manifest.sig', 'SHA256SUMS', 'neodesk-1.5.0-windows-x86_64.exe', 'neodesk-companion-3f2a-windows-x86_64.zip']) assert.equal(fileOf(other, 'companion'), null, other);
+});
+
+test('a release from GitHub reads its files by its own app', () => {
+	const asset = (name: string) => ({ name, size: 1, browser_download_url: `https://example.invalid/${name}` });
+	const gh = (tag: string, names: string[]) => ({ tag_name: tag, draft: false, prerelease: false, published_at: '2026-11-28T00:00:00Z', html_url: '', assets: names.map(asset) });
+	const support = toClientRelease(gh('support-v0.0.11', ['manifest.json', 'neodesk-support-generic-windows-x86_64.msi', 'SHA256SUMS']), new Map(), []);
+	assert.equal(support.version, '0.0.11');
+	assert.deepEqual(support.files.map((f) => f.name), ['neodesk-support-generic-windows-x86_64.msi']);
+	const companion = toClientRelease(gh('companion-v0.0.13', ['NeoDesk-Companion-0.0.13-x64.msi', 'NeoDesk-Companion-0.0.13-Linux-arm64.tar.gz']), new Map(), []);
+	assert.equal(companion.version, '0.0.13');
+	assert.deepEqual(companion.files.map((f) => `${f.os}/${f.arch}/${f.kind}`), ['windows/x64/msi', 'linux/arm64/portable']);
 });
 
 test('SHA256SUMS lines', () => {

@@ -183,8 +183,9 @@ async function currentVersion(): Promise<string> {
 }
 
 /**
- * The desktop client's release for the download page, and a newer release candidate as a
- * preview (src/client-release.ts), read from GitHub with each release's SHA256SUMS.
+ * The releases of NeoDesk Desktop and NeoDesk Companion for the download page, each with a
+ * newer release candidate as a preview (src/client-release.ts), read from GitHub with each
+ * release's SHA256SUMS.
  * ND_CLIENT_RELEASES=<file> reads the list from a file in the API's shape instead, to try
  * the page with other releases. When GitHub can't be reached, the build uses the release
  * that src/client-release.json recorded; a build that read GitHub records what it read
@@ -204,7 +205,9 @@ async function clientOffer(): Promise<ClientOffer> {
 			if (!res.ok) throw new Error(`${res.status}`);
 			list = (await res.json()) as GitHubRelease[];
 		}
-		const picked = pickRelease(list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at })));
+		const releases = list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at }));
+		const picked = pickRelease(releases, 'desktop');
+		const companion = pickRelease(releases, 'companion');
 		const withSums = async (r: GitHubRelease | null) => {
 			if (!r) return null;
 			const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
@@ -220,11 +223,15 @@ async function clientOffer(): Promise<ClientOffer> {
 			}
 			return toClientRelease(r, sums, problems);
 		};
-		const offer: ClientOffer = { main: await withSums(picked.main), preview: await withSums(picked.preview) };
+		const offer: ClientOffer = {
+			main: await withSums(picked.main),
+			preview: await withSums(picked.preview),
+			companion: { main: await withSums(companion.main), preview: await withSums(companion.preview) }
+		};
 		const text = `${JSON.stringify(offer, null, '\t')}\n`;
 		if (!fromFile && !process.env.CI && (!fs.existsSync(file) || read(file) !== text)) {
 			fs.writeFileSync(file, text);
-			console.log('Recorded the client release in src/client-release.json; commit it.');
+			console.log('Recorded the client releases in src/client-release.json; commit it.');
 		}
 		return offer;
 	} catch (e) {

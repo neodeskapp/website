@@ -1,12 +1,12 @@
 // Checks the download page in a headless browser: for emulated Windows, macOS, Linux and
 // iPhone browsers the primary button names the right file; without scripts every file of
-// the release is linked; the scam notice is on the first screen at 1280 x 800 and within
+// Desktop's release and of the Companion's is linked; the scam notice is on the first screen at 1280 x 800 and within
 // the first two screens at 390 x 844.   node download-test.ts
 //
 // Like search-test.ts it answers every request from dist/ (DIST_DIR for another folder)
 // for the address the site was built for (SITE_URL and DOCS_URL), so nothing goes to the
 // network, and it needs Playwright with Chromium: PLAYWRIGHT_MODULE, or the playwright
-// package next to this file. The files it expects are the release that the build recorded
+// package next to this file. The files it expects are the releases that the build recorded
 // in src/client-release.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -25,6 +25,11 @@ const offer = JSON.parse(fs.readFileSync(path.join(root, 'src/client-release.jso
 const release = offer.main;
 if (!release) {
 	console.error('src/client-release.json has no release; build the site first');
+	process.exit(1);
+}
+const companion = offer.companion?.main ?? null;
+if (!companion) {
+	console.error('src/client-release.json has no release of the Companion; build the site first');
 	process.exit(1);
 }
 const fileName = (os: string, kind: string, arch: string) => release.files.find((f) => f.os === os && f.kind === kind && f.arch === arch)!.name;
@@ -154,11 +159,16 @@ for (const c of CASES) {
 for (const address of ['/download/', '/de/download/']) {
 	const { context, page } = await open(browser, { javaScriptEnabled: false, viewport: { width: 1280, height: 800 } }, undefined, address);
 	const seen = await page.evaluate(() => ({
-		links: Array.from(document.querySelectorAll<HTMLAnchorElement>('.dl-all a.dl-get')).map((a) => a.href),
+		links: Array.from(document.querySelectorAll<HTMLAnchorElement>('#all a.dl-get')).map((a) => a.href),
+		companion: Array.from(document.querySelectorAll<HTMLAnchorElement>('#companion > .dl-os a.dl-get')).map((a) => a.href),
+		companionTitle: document.querySelector('#companion-title')?.textContent ?? '',
 		visible: Array.from(document.querySelectorAll<HTMLElement>('#dl-rec [data-rec]')).filter((el) => !el.hidden).map((el) => el.dataset.rec)
 	}), undefined);
 	const missing = release.files.filter((f) => !seen.links.includes(f.url)).map((f) => f.name);
 	report(!missing.length && seen.links.length === release.files.length, `${address} without scripts links all ${release.files.length} files`, `missing ${missing.join(', ')}; ${seen.links.length} links`);
+	const companionMissing = companion.files.filter((f) => !seen.companion.includes(f.url)).map((f) => f.name);
+	report(!companionMissing.length && seen.companion.length === companion.files.length, `${address} without scripts links all ${companion.files.length} files of the Companion ${companion.version}`, `missing ${companionMissing.join(', ')}; ${seen.companion.length} links`);
+	report(seen.companionTitle === 'NeoDesk Companion', `${address} names the Companion's section NeoDesk Companion`, `the heading is "${seen.companionTitle}"`);
 	report(JSON.stringify(seen.visible) === '["other"]', `${address} without scripts shows "Pick your system"`, JSON.stringify(seen.visible));
 	await context.close();
 }

@@ -73,7 +73,7 @@ function en(c: SitePageContext): SitePage[] {
 				rows([
 					['menu_book', to(c.docs('/docs/'), 'Documentation'), 'Installing, the console page by page, running the server and the command line.'],
 					['troubleshoot', to(c.docs('/docs/operations/troubleshooting'), 'Troubleshooting'), 'What to check when something does not work.'],
-					['download', to(c.page('download'), 'Download'), 'The desktop client for Windows, macOS and Linux.']
+					['download', to(c.page('download'), 'Download'), 'NeoDesk Desktop and NeoDesk Companion for Windows, macOS and Linux.']
 				]),
 				h2('ask', 'Ask'),
 				p('Help with questions is free.'),
@@ -98,11 +98,11 @@ function en(c: SitePageContext): SitePage[] {
 		{
 			slug: 'releases',
 			title: 'Releases',
-			pageTitle: 'NeoDesk releases: current server and client versions',
-			description: 'The current versions of the NeoDesk server and the desktop client, with their release notes, the changelog and how to update.',
+			pageTitle: 'NeoDesk releases: current server and app versions',
+			description: 'The current versions of the NeoDesk server, NeoDesk Desktop and NeoDesk Companion, with their release notes, the changelog and how to update.',
 			previewTitle: 'Releases',
 			main: [
-				head('Releases', 'The current versions of the NeoDesk server and the desktop client, and where their release notes are.'),
+				head('Releases', 'The current versions of the NeoDesk server, NeoDesk Desktop and NeoDesk Companion, and where their release notes are.'),
 				h2('server', 'Server'),
 				p(`The current version is <b>${esc(c.version)}</b>.${candidate(c.version)}`),
 				rows([
@@ -111,7 +111,7 @@ function en(c: SitePageContext): SitePage[] {
 					['update', to(c.docs('/docs/operations/updating'), 'Updating'), 'How to update a server, for each way of installing it.'],
 					['package_2', out(`${c.repo}/releases`, 'All server releases'), 'Every release with its files, on GitHub.']
 				]),
-				h2('client', 'Desktop client'),
+				h2('client', 'NeoDesk Desktop'),
 				...(c.client.main
 					? [
 							p(clientLine(c.client.main)),
@@ -122,7 +122,18 @@ function en(c: SitePageContext): SitePage[] {
 								['package_2', out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']
 							])
 						]
-					: [p(`There is no published release of the client yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
+					: [p(`There is no published release of NeoDesk Desktop yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
+				h2('companion', 'NeoDesk Companion'),
+				...(c.client.companion?.main
+					? [
+							p(clientLine(c.client.companion.main)),
+							rows([
+								['download', to(`${c.page('download')}#companion`, 'Download'), 'Every file of the Companion with its checksum.'],
+								['receipt_long', out(c.client.companion.main.page, `Release notes of ${c.client.companion.main.version}`), 'What this version changes, on GitHub.'],
+								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Preview: ${c.client.companion.preview.version}`), `The next version, published ${dateOf(c.client.companion.preview.published, c.dateLocale)}, for testing.`] as Row] : [])
+							])
+						]
+					: [p(`There is no published release of NeoDesk Companion yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
 				h2('how', 'How releases are made'),
 				p(`${to(c.docs('/docs/development/releasing'), 'Branches, versions and releases')} in the docs describes how a release is built, signed and published.`)
 			].join('\n')
@@ -136,7 +147,7 @@ function en(c: SitePageContext): SitePage[] {
 			main: [
 				head('Security', 'How to report a security problem in NeoDesk, what happens after you do, and where the docs say how to run a server safely.'),
 				h2('report', 'Report a problem'),
-				p(`Please don't post a security problem in public, on Discord or in the discussions on GitHub. Report it privately: ${out(advisory, 'through a private report on GitHub')}, or by email to ${mail(SECURITY_MAIL)}. That address is for the desktop client's security problems too.`),
+				p(`Please don't post a security problem in public, on Discord or in the discussions on GitHub. Report it privately: ${out(advisory, 'through a private report on GitHub')}, or by email to ${mail(SECURITY_MAIL)}. That address is for security problems of NeoDesk Desktop and the Companion too.`),
 				p('Please include, where you can:'),
 				list([
 					'what the problem is and what an attacker gains',
@@ -233,7 +244,7 @@ function de(c: SitePageContext): SitePage[] {
 				rows([
 					['menu_book', to(c.docs('/docs/'), 'Dokumentation'), 'Die Installation, die Konsole Seite für Seite, der Betrieb des Servers und die Kommandozeile.'],
 					['troubleshoot', to(c.docs('/docs/operations/troubleshooting'), 'Fehlersuche'), 'Was du prüfst, wenn etwas nicht funktioniert.'],
-					['download', to(c.page('download'), 'Download'), 'Der Desktop-Client für Windows, macOS und Linux.']
+					['download', to(c.page('download'), 'Download'), 'NeoDesk Desktop und NeoDesk Companion für Windows, macOS und Linux.']
 				]),
 				h2('ask', 'Fragen'),
 				p('Hilfe bei Fragen ist kostenlos.'),
@@ -258,11 +269,11 @@ function de(c: SitePageContext): SitePage[] {
 		{
 			slug: 'releases',
 			title: 'Releases',
-			pageTitle: 'NeoDesk-Releases: aktuelle Versionen von Server und Client',
-			description: 'Die aktuellen Versionen des NeoDesk-Servers und des Desktop-Clients, mit Release Notes, Changelog und dem Weg zum Update.',
+			pageTitle: 'NeoDesk-Releases: aktuelle Versionen von Server und Apps',
+			description: 'Die aktuellen Versionen des NeoDesk-Servers, von NeoDesk Desktop und NeoDesk Companion, mit Release Notes, Changelog und dem Weg zum Update.',
 			previewTitle: 'Releases',
 			main: [
-				head('Releases', 'Die aktuellen Versionen des NeoDesk-Servers und des Desktop-Clients, und wo ihre Release Notes stehen.'),
+				head('Releases', 'Die aktuellen Versionen des NeoDesk-Servers, von NeoDesk Desktop und NeoDesk Companion, und wo ihre Release Notes stehen.'),
 				h2('server', 'Server'),
 				p(`Die aktuelle Version ist <b>${esc(c.version)}</b>.${candidate(c.version)}`),
 				rows([
@@ -271,7 +282,7 @@ function de(c: SitePageContext): SitePage[] {
 					['update', to(c.docs('/docs/operations/updating'), 'Aktualisieren'), 'Wie du einen Server aktualisierst, für jede Art der Installation.'],
 					['package_2', out(`${c.repo}/releases`, 'Alle Server-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 				]),
-				h2('client', 'Desktop-Client'),
+				h2('client', 'NeoDesk Desktop'),
 				...(c.client.main
 					? [
 							p(clientLine(c.client.main)),
@@ -282,7 +293,18 @@ function de(c: SitePageContext): SitePage[] {
 								['package_2', out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 							])
 						]
-					: [p(`Vom Client gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
+					: [p(`Von NeoDesk Desktop gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
+				h2('companion', 'NeoDesk Companion'),
+				...(c.client.companion?.main
+					? [
+							p(clientLine(c.client.companion.main)),
+							rows([
+								['download', to(`${c.page('download')}#companion`, 'Download'), 'Jede Datei des Companions mit Prüfsumme.'],
+								['receipt_long', out(c.client.companion.main.page, `Release Notes von ${c.client.companion.main.version}`), 'Was diese Version ändert, auf GitHub.'],
+								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Vorschau: ${c.client.companion.preview.version}`), `Die nächste Version, veröffentlicht am ${dateOf(c.client.companion.preview.published, c.dateLocale)}, zum Testen.`] as Row] : [])
+							])
+						]
+					: [p(`Von NeoDesk Companion gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
 				h2('how', 'Wie Releases entstehen'),
 				p(`${to(c.docs('/docs/development/releasing'), 'Branches, Versionen und Releases')} in der Doku beschreibt, wie ein Release gebaut, signiert und veröffentlicht wird.`)
 			].join('\n')
@@ -296,7 +318,7 @@ function de(c: SitePageContext): SitePage[] {
 			main: [
 				head('Sicherheit', 'Wie du ein Sicherheitsproblem in NeoDesk meldest, was danach passiert, und wo die Doku erklärt, wie ein Server sicher läuft.'),
 				h2('report', 'Ein Problem melden'),
-				p(`Bitte schreib ein Sicherheitsproblem nicht öffentlich, auch nicht auf Discord oder in den Diskussionen auf GitHub. Melde es vertraulich: ${out(advisory, 'über eine private Meldung auf GitHub')} oder per E-Mail an ${mail(SECURITY_MAIL)}. Die Adresse gilt auch für Sicherheitsprobleme des Desktop-Clients.`),
+				p(`Bitte schreib ein Sicherheitsproblem nicht öffentlich, auch nicht auf Discord oder in den Diskussionen auf GitHub. Melde es vertraulich: ${out(advisory, 'über eine private Meldung auf GitHub')} oder per E-Mail an ${mail(SECURITY_MAIL)}. Die Adresse gilt auch für Sicherheitsprobleme von NeoDesk Desktop und dem Companion.`),
 				p('Schreib dazu, soweit du kannst:'),
 				list([
 					'was das Problem ist und was ein Angreifer damit erreicht',

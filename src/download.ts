@@ -1,7 +1,8 @@
-// The download page, /download/ and /de/download/: the desktop client's file for the
+// The download page, /download/ and /de/download/: NeoDesk Desktop's file for the
 // visitor's computer beside the mark, a one-line warning about phone scams that opens
-// into its details, every file of the release with its checksum, and what the client needs. The release comes from src/client-release.ts at
-// build time; the recommendation from src/detect.ts, in the visitor's browser.
+// into its details, every file of Desktop's release with its checksum, the files of
+// NeoDesk Companion, and what the apps need. The releases come from src/client-release.ts
+// at build time; the recommendation from src/detect.ts, in the visitor's browser.
 //
 // The page is static. Every recommendation the script can make is in the HTML as a hidden
 // block, and the script only shows one of them; without scripts the page shows "Pick
@@ -9,6 +10,8 @@
 // download opens a window with the steps that follow; where the browser has no
 // <dialog>, the steps stay under the button.
 import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, FileKind } from './client-release.ts';
+
+type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -68,8 +71,17 @@ export interface DownloadStrings {
 	jump: string;
 	os: Record<ClientOs, string>;
 	osNote: Partial<Record<ClientOs, string>>;
-	kinds: Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
+	kinds: Kinds;
 	sha: string;
+	/** The Companion's section: its heading, what it is, how people usually get it (HTML; {quick} and {silent} are docs addresses) */
+	companionTitle: string;
+	companionLead: string;
+	companionHow: string;
+	/** What each of the Companion's files is; a kind it doesn't name takes Desktop's text */
+	companionKinds: Partial<Kinds>;
+	companionNone: string;
+	/** HTML; {sums} is the address of the Companion's SHA256SUMS */
+	companionCheck: string;
 
 	repoTitle: string;
 	repoText: string;
@@ -100,9 +112,9 @@ export interface DownloadStrings {
 export const DOWNLOAD: Record<string, DownloadStrings> = {
 	en: {
 		title: 'Download NeoDesk',
-		pageTitle: 'Download the NeoDesk client for Windows, macOS and Linux',
-		description: 'The NeoDesk desktop client for Windows, macOS and Linux. The page picks the file for your computer and lists every file with its checksum.',
-		lead: 'The desktop client for Windows, macOS and Linux.',
+		pageTitle: 'Download NeoDesk Desktop for Windows, macOS and Linux',
+		description: 'NeoDesk Desktop and NeoDesk Companion for Windows, macOS and Linux. The page picks the file for your computer and lists every file with its checksum.',
+		lead: 'NeoDesk Desktop for Windows, macOS and Linux, and NeoDesk Companion for the computers you support.',
 		pick: 'Pick your system',
 		pickNote: 'Every file is listed below, for x64 (Intel and AMD) and ARM64 processors.',
 		forThis: 'For this computer',
@@ -128,7 +140,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		candidate: 'Release candidate, for testing',
 		releaseLine: 'Version {version}, published {date}.',
 		releaseNotes: 'Release notes',
-		noRelease: 'There is no published release of the client yet.',
+		noRelease: 'There is no published release of NeoDesk Desktop yet.',
 		scamTitle: 'Only install NeoDesk if you, or someone you know and trust, asked for it.',
 		scamMore: 'How phone scams work, and what to do if it happened',
 		scam: [
@@ -145,7 +157,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			'Report it to the police: in Germany at the <a href="https://portal.onlinewache.polizei.de/de/" rel="noopener">police online station</a>. Elsewhere, at your local police or <a href="https://econsumer.gov/" rel="noopener">econsumer.gov</a>.'
 		],
 		allTitle: 'All downloads',
-		allLead: 'Every file of version {version}, from GitHub. x64 is for Intel and AMD processors, ARM64 for ARM processors.',
+		allLead: 'Every file of NeoDesk Desktop {version}, from GitHub. x64 is for Intel and AMD processors, ARM64 for ARM processors.',
 		jump: 'Systems',
 		os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
 		osNote: { linux: 'The packages install next to a stock RustDesk and leave it in place. NeoDesk runs as its own service, neodesk.service.' },
@@ -161,6 +173,18 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			linuxPortable: { title: 'Portable', text: 'NeoDesk without installing: unpack the archive and run it.' }
 		},
 		sha: 'SHA-256',
+		companionTitle: 'NeoDesk Companion',
+		companionLead: 'The app for the computers you support. The person there asks for help, writes to your team and opens tickets. Started without installing, it runs a quick support session.',
+		companionHow: 'You rarely need these files. A <a href="{quick}">quick support</a> link hands out the Companion for your server, and <a href="{silent}">Silent install</a> in the console gives you its MSI with your server\'s values. The files here are the generic builds, without a server.',
+		companionKinds: {
+			exe: { title: 'Program', text: 'The Companion in one file. Started without installing, it runs a quick support session.' },
+			msi: { title: 'MSI package', text: 'Installs the Companion silently, with the server\'s values as properties. For deployment tools such as Intune.' },
+			portable: { title: 'Portable', text: 'The Companion without installing: unpack the zip and run it.' },
+			macPortable: { title: 'Archive', text: 'The app for macOS: unpack the archive and open it.' },
+			linuxPortable: { title: 'Archive', text: 'The app\'s files for Linux, to unpack.' }
+		},
+		companionNone: 'There is no published release of NeoDesk Companion yet.',
+		companionCheck: 'Each file\'s SHA-256 is under its row and in the Companion\'s <a href="{sums}" rel="noopener">SHA256SUMS</a>.',
 		repoTitle: 'Package repository',
 		repoText: 'On Linux, the signed repository at pkg.neode.sk keeps NeoDesk up to date with your system\'s updates, for x64 and ARM64.',
 		repoTesting: 'Its stable suite stays empty until the client\'s first final release. Until then the commands below use the testing suite, which has the release candidates.',
@@ -174,7 +198,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		previewFiles: 'Files of the preview',
 		needsTitle: 'Before you install',
 		needs: [
-			{ title: 'It needs a NeoDesk server', text: 'The client has no server built in and never falls back to a public one. It connects to your IT team\'s NeoDesk server, or to one you <a href="{server}">install yourself</a>.' },
+			{ title: 'It needs a NeoDesk server', text: 'NeoDesk Desktop has no server built in and never falls back to a public one. It connects to your IT team\'s NeoDesk server, or to one you <a href="{server}">install yourself</a>.' },
 			{ title: 'An invite does it for you', text: 'An invite link from <a href="{invite}">Add a computer</a> offers the right file and joins the computer to the server by itself.' },
 			{ title: 'RustDesk clients work too', text: 'A NeoDesk server also works with the stock RustDesk client. See <a href="{rustdesk}">Connect a RustDesk client</a>.' }
 		],
@@ -192,9 +216,9 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 	},
 	de: {
 		title: 'NeoDesk herunterladen',
-		pageTitle: 'NeoDesk-Client für Windows, macOS und Linux herunterladen',
-		description: 'Der Desktop-Client von NeoDesk für Windows, macOS und Linux. Die Seite wählt die Datei für deinen Computer und nennt jede Datei mit Prüfsumme.',
-		lead: 'Der Desktop-Client für Windows, macOS und Linux.',
+		pageTitle: 'NeoDesk Desktop für Windows, macOS und Linux herunterladen',
+		description: 'NeoDesk Desktop und NeoDesk Companion für Windows, macOS und Linux. Die Seite wählt die Datei für deinen Computer und nennt jede Datei mit Prüfsumme.',
+		lead: 'NeoDesk Desktop für Windows, macOS und Linux, und NeoDesk Companion für die Computer, die du betreust.',
 		pick: 'Wähle dein System',
 		pickNote: 'Alle Dateien stehen weiter unten, für x64-Prozessoren (Intel und AMD) und ARM64.',
 		forThis: 'Für diesen Computer',
@@ -220,7 +244,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		candidate: 'Release Candidate, zum Testen',
 		releaseLine: 'Version {version}, veröffentlicht am {date}.',
 		releaseNotes: 'Release Notes',
-		noRelease: 'Vom Client gibt es noch kein veröffentlichtes Release.',
+		noRelease: 'Von NeoDesk Desktop gibt es noch kein veröffentlichtes Release.',
 		scamTitle: 'Installiere NeoDesk nur, wenn du oder jemand, den du kennst und dem du vertraust, darum gebeten hat.',
 		scamMore: 'Wie Telefonbetrug abläuft, und was du tust, wenn es passiert ist',
 		scam: [
@@ -237,7 +261,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			'Zeig es bei der Polizei an, in Deutschland über die <a href="https://portal.onlinewache.polizei.de/de/" rel="noopener">Onlinewache</a>. Anderswo bei der Polizei vor Ort oder auf <a href="https://econsumer.gov/" rel="noopener">econsumer.gov</a>.'
 		],
 		allTitle: 'Alle Downloads',
-		allLead: 'Jede Datei der Version {version}, von GitHub. x64 ist für Prozessoren von Intel und AMD, ARM64 für ARM-Prozessoren.',
+		allLead: 'Jede Datei von NeoDesk Desktop {version}, von GitHub. x64 ist für Prozessoren von Intel und AMD, ARM64 für ARM-Prozessoren.',
 		jump: 'Systeme',
 		os: { windows: 'Windows', macos: 'macOS', linux: 'Linux' },
 		osNote: { linux: 'Die Pakete installieren sich neben einem normalen RustDesk und lassen es, wie es ist. NeoDesk läuft als eigener Dienst, neodesk.service.' },
@@ -253,6 +277,18 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			linuxPortable: { title: 'Portabel', text: 'NeoDesk ohne Installation: Archiv entpacken und starten.' }
 		},
 		sha: 'SHA-256',
+		companionTitle: 'NeoDesk Companion',
+		companionLead: 'Die App für die Computer, die du betreust. Wer dort sitzt, holt sich Hilfe, schreibt deinem Team und eröffnet Tickets. Ohne Installation gestartet, führt der Companion eine Schnellhilfe-Sitzung aus.',
+		companionHow: 'Diese Dateien brauchst du selten. Ein <a href="{quick}">Schnellhilfe</a>-Link gibt den Companion für deinen Server aus, und die <a href="{silent}">stille Installation</a> in der Konsole gibt dir sein MSI mit den Werten deines Servers. Hier stehen die allgemeinen Builds, ohne Server.',
+		companionKinds: {
+			exe: { title: 'Programm', text: 'Der Companion in einer Datei. Ohne Installation gestartet, führt er eine Schnellhilfe-Sitzung aus.' },
+			msi: { title: 'MSI-Paket', text: 'Installiert den Companion still, mit den Werten des Servers als Eigenschaften. Für Verteilwerkzeuge wie Intune.' },
+			portable: { title: 'Portabel', text: 'Der Companion ohne Installation: ZIP entpacken und starten.' },
+			macPortable: { title: 'Archiv', text: 'Die App für macOS: Archiv entpacken und öffnen.' },
+			linuxPortable: { title: 'Archiv', text: 'Die Dateien der App für Linux, zum Entpacken.' }
+		},
+		companionNone: 'Von NeoDesk Companion gibt es noch kein veröffentlichtes Release.',
+		companionCheck: 'Die SHA-256 jeder Datei steht unter ihrer Zeile und in den <a href="{sums}" rel="noopener">SHA256SUMS</a> des Companions.',
 		repoTitle: 'Paket-Repository',
 		repoText: 'Unter Linux hält das signierte Repository auf pkg.neode.sk NeoDesk mit den normalen Updates deines Systems aktuell, für x64 und ARM64.',
 		repoTesting: 'Seine Suite stable bleibt bis zum ersten finalen Release des Clients leer. Bis dahin nehmen die Befehle unten die Suite testing, die die Release Candidates hat.',
@@ -266,7 +302,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		previewFiles: 'Dateien der Vorschau',
 		needsTitle: 'Vor der Installation',
 		needs: [
-			{ title: 'Er braucht einen NeoDesk-Server', text: 'Der Client hat keinen eingebauten Server und weicht nie auf einen öffentlichen aus. Er verbindet sich mit dem NeoDesk-Server deiner IT oder mit einem, den du <a href="{server}">selbst installierst</a>.' },
+			{ title: 'Er braucht einen NeoDesk-Server', text: 'NeoDesk Desktop hat keinen eingebauten Server und weicht nie auf einen öffentlichen aus. Er verbindet sich mit dem NeoDesk-Server deiner IT oder mit einem, den du <a href="{server}">selbst installierst</a>.' },
 			{ title: 'Eine Einladung erledigt das', text: 'Ein Einladungslink aus <a href="{invite}">Computer hinzufügen</a> bietet die passende Datei an und lässt den Computer von selbst dem Server beitreten.' },
 			{ title: 'RustDesk-Clients gehen auch', text: 'Ein NeoDesk-Server funktioniert auch mit dem normalen RustDesk-Client. Siehe <a href="{rustdesk}">Einen RustDesk-Client verbinden</a>.' }
 		],
@@ -491,14 +527,14 @@ ${d.scamAfter.map((s) => `          <li>${s}</li>`).join('\n')}
 
 	/* ---- every file, by system, a row per kind with a link per processor ---- */
 	const KINDS: Record<ClientOs, FileKind[]> = { windows: ['exe', 'msi', 'portable'], macos: ['dmg', 'portable'], linux: ['deb', 'rpm', 'suse', 'portable'] };
-	const fileList = (rel: ClientRelease, idPrefix: string) =>
+	const fileList = (rel: ClientRelease, idPrefix: string, kinds: Kinds = d.kinds, notes: Partial<Record<ClientOs, string>> = d.osNote) =>
 		(['windows', 'macos', 'linux'] as const)
 			.map((os) => {
 				const rows = KINDS[os]
 					.map((kind) => {
 						const files = (os === 'macos' ? (['arm64', 'x64'] as const) : (['x64', 'arm64'] as const)).map((a) => find(rel, os, kind, a)).filter((f): f is ClientFile => !!f);
 						if (!files.length) return '';
-						const k = kind === 'portable' ? (os === 'macos' ? d.kinds.macPortable : os === 'linux' ? d.kinds.linuxPortable : d.kinds.portable) : d.kinds[kind];
+						const k = kind === 'portable' ? (os === 'macos' ? kinds.macPortable : os === 'linux' ? kinds.linuxPortable : kinds.portable) : kinds[kind];
 						const sums = files.filter((f) => f.sha256);
 						return `          <li class="dl-row">
             <div class="dl-row-text"><h4>${esc(k.title)} <span class="dl-ext">${esc(extOf(files[0]))}</span></h4><p>${esc(k.text)}</p></div>
@@ -507,13 +543,15 @@ ${sums.length ? `            <details class="dl-sha"><summary>${esc(d.sha)}</sum
 					})
 					.filter(Boolean)
 					.join('\n');
+				if (!rows) return '';
 				return `      <section class="dl-os" id="${idPrefix}${os}" aria-labelledby="${idPrefix}${os}-title">
         <h3 id="${idPrefix}${os}-title">${esc(d.os[os])}</h3>
-${d.osNote[os] ? `        <p class="dl-os-note">${esc(d.osNote[os])}</p>\n` : ''}        <ul class="dl-rows">
+${notes[os] ? `        <p class="dl-os-note">${esc(notes[os])}</p>\n` : ''}        <ul class="dl-rows">
 ${rows}
         </ul>
       </section>`;
 			})
+			.filter(Boolean)
 			.join('\n');
 
 	const codeBlock = (lines: string[], label: string) =>
@@ -539,7 +577,7 @@ ${(['deb', 'rpm', 'suse'] as const).map((fam) => `        <details class="dl-cmd
         <div>
           <h2 id="all-title">${esc(d.allTitle)}</h2>
           <p class="dl-lead">${esc(fill(d.allLead, { version: r.version }))}</p>
-          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}</nav>
+          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}<a href="#companion">${esc(d.companionTitle)}</a></nav>
         </div>
       </div>
 ${fileList(r, '')}
@@ -558,7 +596,34 @@ ${fileList(p, 'preview-')}
     </section>`
 		: '';
 
-	/* ---- what the client needs, for administrators, help ---- */
+	/* ---- NeoDesk Companion: what it is, its release and its files ---- */
+	const c = offer.companion?.main ?? null;
+	const cp = offer.companion?.preview ?? null;
+	const companionKinds: Kinds = { ...d.kinds, ...d.companionKinds };
+	const companionLine = (rel: ClientRelease, line: string) =>
+		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: dateOf(rel.published, dateLocale) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
+	const companion = `  <section class="dl-all dl-companion" id="companion" aria-labelledby="companion-title">
+      <div class="dl-all-head">
+        <div>
+          <h2 id="companion-title">${esc(d.companionTitle)}</h2>
+          <p class="dl-lead">${esc(d.companionLead)}</p>
+          <p>${fill(d.companionHow, { quick: links.docs('/docs/console/quick-support'), silent: links.docs('/docs/console/companion#install-it-silently') })}</p>
+${c ? companionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
+        </div>
+      </div>
+${c ? fileList(c, 'companion-', companionKinds, {}) : ''}
+${c?.sums ? `      <p class="dl-companion-check">${fill(d.companionCheck, { sums: esc(c.sums) })}</p>` : ''}
+${
+	cp
+		? `      <details class="dl-preview-files"><summary>${esc(d.previewFiles)}: ${esc(cp.version)}</summary>
+${companionLine(cp, d.previewText)}
+${fileList(cp, 'companion-preview-', companionKinds, {})}
+      </details>`
+		: ''
+}
+    </section>`;
+
+	/* ---- what the apps need, for administrators, help ---- */
 	const vars = {
 		server: links.server,
 		invite: links.docs('/docs/console/add-a-computer'),
@@ -599,6 +664,7 @@ ${r ? recommendScript() : ''}
 ${scam}
 ${all}
 ${preview}
+${companion}
 ${info}
     </div>`;
 }
@@ -610,7 +676,7 @@ export function clientSoftware(code: string, offer: ClientOffer, pageUrl: string
 	return {
 		'@context': 'https://schema.org',
 		'@type': 'SoftwareApplication',
-		name: 'NeoDesk client',
+		name: 'NeoDesk Desktop',
 		description: d.lead,
 		url: pageUrl,
 		applicationCategory: 'UtilitiesApplication',
