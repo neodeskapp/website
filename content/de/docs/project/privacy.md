@@ -50,7 +50,7 @@ Die Anfragen tragen den User-Agent `NeoDesk-Console/<version>` und keine Kennung
 
 ### Client-Downloads für Einladungen {#client-downloads-for-invites}
 
-Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der der Client zum Download bereitsteht. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neodeskapp/neodesk-client auf GitHub, oder das neueste Pre-Release, solange es kein stabiles gibt. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
+Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der der Client zum Download bereitsteht. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neodeskapp/neodesk-client auf GitHub. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
 
 ### Support-Agenten {#support-agents}
 

@@ -52,8 +52,9 @@ takes over their key, so your clients keep working.
   script, .deb packages, Windows services and Synology NAS, and publishes
   builds for Linux on x86 and ARM, 32 and 64 bit.
 - **A longer history.** Its first release on GitHub, 1.1.5, came out in March
-  2022, and the latest, 1.1.16, in July 2026. NeoDesk has only pre-releases so
-  far, the first from November 2026.
+  2022, and the latest, 1.1.16, in July 2026. NeoDesk's first release came out
+  in November 2026, and its first stable release, 3.6.0, at the end of that
+  month.
 
 ## What NeoDesk does differently
 

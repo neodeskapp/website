@@ -218,7 +218,7 @@ docker compose up -d
 | Setting | What it does |
 |---------|--------------|
 | `RELAY_SERVERS` | The address clients reach this server at. Empty, the container looks it up at every start; see [The relay address](#the-relay-address). |
-| `NEODESK_IMAGE_TAG` | The image tag. `latest`, the default, is the newest release, or the newest pre-release while there is no stable release; a version number pins one. |
+| `NEODESK_IMAGE_TAG` | The image tag. `latest`, the default, is the newest stable release; a version number pins one. |
 | `NEODESK_CONSOLE_PORT` | The host port of the console, 3375 by default. Up to 3.6.0-rc.4 it was 5000. |
 | `NEODESK_CONSOLE_HTTPS_PORT` | The host port of the console's HTTPS, 5443 by default. The install checks that it is free, also while HTTPS is off. |
 | `NEODESK_CONSOLE_BIND` | The host address the console is published on, for example `127.0.0.1` (or `[::1]` for IPv6) behind a reverse proxy on the same machine. Without it, the console answers on every IPv4 and IPv6 address. |

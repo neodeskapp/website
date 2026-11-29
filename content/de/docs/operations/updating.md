@@ -8,7 +8,7 @@ Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Inst
 
 ## Die Releases bisher {#releases-so-far}
 
-NeoDesk hat noch kein stabiles Release. Das neueste Release, {{VERSION}}, ist ein Release Candidate, und ein fertiges 3.6.0 gibt es noch nicht. Bis es das gibt, installiert der Kanal Stabil den neuesten Release Candidate, und das Image `latest` unter Docker ebenso.
+Das erste stabile Release von NeoDesk ist 3.6.0 vom 29. November 2026. Die Release Candidates davor, 3.6.0-rc.1 bis 3.6.0-rc.7, waren Pre-Releases. Das neueste Release ist {{VERSION}}. Der Kanal Stabil installiert das neueste stabile Release, und das Image `latest` unter Docker ebenso.
 
 ## Eine Installation von 3.6.0-rc.4 aktualisieren {#update-a-360-rc4-install}
 
@@ -66,7 +66,7 @@ Mach ein Backup, siehe [Backup und Wiederherstellung](/docs/operations/backup), 
 
 | Kanal | Was er installiert |
 |---------|------------------|
-| Stabil | Das neueste Release. Solange das Repository kein stabiles Release hat, das neueste Pre-Release, etwa einen Release Candidate. |
+| Stabil | Das neueste stabile Release. |
 | Entwicklung | Den Entwicklungs-Build: das Pre-Release mit dem Tag `dev`, das neu aus `main` gebaut wird, wenn sich dort der Server oder die Web-App ändert. Dabei kann etwas kaputtgehen. |
 
 Stabil ist der Standard. Eine Installation unter Linux oder Windows speichert ihren Kanal als `UPDATE_GITHUB_BRANCH` in der env-Datei: `main` für Stabil, `dev` für Entwicklung. Die Werte benennen den Kanal, keinen Git-Branch. Ändern kannst du ihn mit `--channel` (`-Channel` unter Windows), im Menü des Installers mit **Update**, dann **Switch update channel**, oder mit **Update-Kanal** auf der Seite **Updates** der Konsole.
@@ -77,7 +77,7 @@ Hat das Repository noch gar kein Release, nimmt eine neue Installation unter Lin
 sudo neodesk-setup --update --channel stable
 ```
 
-Unter Docker ist der Image-Tag der Kanal: `latest` ist das neueste Release (das neueste Pre-Release, solange es kein stabiles Release gibt, wie bei Stabil oben), `dev` der Entwicklungs-Build, und die Versionsnummer eines Releases legt dich auf genau dieses Release fest.
+Unter Docker ist der Image-Tag der Kanal: `latest` ist das neueste stabile Release, wie bei Stabil oben, `dev` der Entwicklungs-Build, und die Versionsnummer eines Releases legt dich auf genau dieses Release fest.
 
 ## Docker {#docker}
 
@@ -168,7 +168,7 @@ Eine Installation von einem älteren Skript hat den Server über NSSM oder als g
 
 Was die Seite tut:
 
-- **Jetzt prüfen** sucht das neueste Release des Update-Kanals in neodeskapp/neodesk oder in dem Repository, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Solange es kein stabiles Release gibt, nimmt Stabil das neueste Pre-Release, wie die Installer. Die Seitenspalte zeigt den Kanal und das Repository, das die Seite fragt.
+- **Jetzt prüfen** sucht das neueste Release des Update-Kanals in neodeskapp/neodesk oder in dem Repository, das `UPDATE_GITHUB_OWNER` und `UPDATE_GITHUB_REPO` nennen. Die Seitenspalte zeigt den Kanal und das Repository, das die Seite fragt.
 - **Install Update** lädt bei einer Installation unter Linux oder Windows das Binary dieses Releases für diesen Rechner in den Datenordner und prüft seine Größe, seinen SHA-256-Hash und die Release-Signatur. Dann startet es das Binary, um seine Version und seinen Commit mit dem Release zu vergleichen. Ist **Vor dem Update eine Sicherung erstellen** angehakt, speichert es das laufende Binary und ein vollständiges Backup der Daten. Danach setzt es das neue Binary ein und behält das alte als `neodesk-server.prev`, und der Dienst startet das neue. Wird das neue Binary innerhalb von drei Starts nicht bereit, legt der vierte Start das alte zurück, und die Seite zeigt das gescheiterte Update.
 - **Update-Kanal** wählt **Stabil** oder **Entwicklung**. Die Wahl wird als `UPDATE_GITHUB_BRANCH` in der env-Datei gespeichert.
 - **Vor Updates** unter **Server**, **Sicherungen** listet die Backups auf, die jede Installation angelegt hat, mit **Diese Dateien wiederherstellen**, um das jeweilige Binary zurückzulegen (siehe [Sicherungen vor Updates](/docs/operations/backup#backups-before-updates)). **Update-Sicherungen behalten** auf derselben Seite legt fest, wie viele es behält.

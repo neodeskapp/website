@@ -55,8 +55,8 @@ arbeiten weiter.
   Installationsskript für Linux, .deb-Pakete, Windows-Dienste und Synology-NAS
   und veröffentlicht Builds für Linux auf x86 und ARM, mit 32 und 64 Bit.
 - **Längere Geschichte.** Sein erstes Release auf GitHub, 1.1.5, erschien im
-  März 2022, das neueste, 1.1.16, im Juli 2026. NeoDesk hat bisher nur
-  Vorabversionen, die erste vom November 2026.
+  März 2022, das neueste, 1.1.16, im Juli 2026. Das erste Release von NeoDesk
+  erschien im November 2026, das erste stabile, 3.6.0, Ende desselben Monats.
 
 ## Was NeoDesk anders macht {#what-neodesk-does-differently}
 

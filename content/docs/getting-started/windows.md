@@ -82,10 +82,7 @@ The script opens its menu. Move with the arrow keys and choose
 ### Where the server comes from
 
 By default the script installs the newest stable release of
-neodeskapp/neodesk. While there is no stable release, it takes the newest
-pre-release, such as a release candidate. When there is none either and you gave
-no channel, it installs the development build, and later updates follow the
-development channel until you switch with `-Update -Channel stable`.
+neodeskapp/neodesk.
 
 The script checks the download's SHA-256 against the release's `SHA256SUMS`.
 Windows has no tool to check the release signature before `neodesk-server` is

@@ -51,15 +51,7 @@ Das Skript öffnet sein Menü. Bewege dich mit den Pfeiltasten und wähle
 ### Woher der Server kommt {#where-the-server-comes-from}
 
 Standardmäßig installiert das Skript das neueste stabile Release von
-neodeskapp/neodesk für diesen Prozessor. Solange es kein stabiles Release
-gibt, nimmt es das neueste Pre-Release, etwa einen Release Candidate. Gibt es
-auch das nicht und hast du keinen Kanal angegeben, installiert es den
-Entwicklungs-Build. Spätere Updates folgen dann dem Entwicklungskanal, bis du
-auf den stabilen Kanal umstellst:
-
-```bash
-sudo neodesk-setup --update --channel stable
-```
+neodeskapp/neodesk für diesen Prozessor.
 
 Bevor es einen Download installiert, prüft das Skript dessen SHA-256 gegen die
 `SHA256SUMS` des Releases und das signierte Manifest des Releases gegen den
