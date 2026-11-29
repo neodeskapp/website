@@ -43,7 +43,7 @@ Click **Create rule** and fill in:
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 
 The usage, inventory and activity reports come from an agent that sends them
-to the console. The NeoDesk desktop app sends its usage with its heartbeat
+to the console. NeoDesk Desktop sends its usage with its heartbeat
 instead, which fills the device's
 [Metrics](/docs/console/device-details#metrics) charts but isn't checked
 against these rules. **Time offline** works for every device.
@@ -88,7 +88,7 @@ it and reports back. The table shows **Pending** until then, then
 reported.
 
 ::: note
-The NeoDesk desktop app doesn't fetch these commands, so on a computer with
-the app they stay **Pending**. To run a script on computers with the app, use
+NeoDesk Desktop doesn't fetch these commands, so on a computer with
+Desktop they stay **Pending**. To run a script on computers with Desktop, use
 a task under [Fleet tasks](/docs/console/fleet-tasks#tasks).
 :::

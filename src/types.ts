@@ -30,6 +30,8 @@ export interface SiteConfig {
 	aiCrawlers: string[];
 	summary: string;
 	sections: SectionConfig[];
+	/** Renamed docs pages: the old address of a page, as its slug, to its new one */
+	redirects?: Record<string, string>;
 }
 
 export interface Heading {

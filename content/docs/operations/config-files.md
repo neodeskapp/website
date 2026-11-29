@@ -28,7 +28,7 @@ The list shows the files in three groups:
 | **Server blocklist (blocklist.txt)** | Addresses and device IDs the server refuses, see [Hardening](/docs/operations/security#block-addresses-and-devices) | After a restart |
 | **Server audit log (audit.jsonl)** | The server's own audit entries, read only | |
 | **Console service (systemd)**, **Server service (systemd)** | The systemd units of a Linux install | After `systemctl daemon-reload` and a restart of the service |
-| **Agent build environment (/etc/neodesk/build.env)** | Settings for the console's own client builds, on Linux | At once |
+| **NeoDesk Companion build environment (/etc/neodesk/build.env)** | Settings for the console's own Companion builds, on Linux | At once |
 
 ## Edit a file
 

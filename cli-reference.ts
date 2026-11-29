@@ -35,8 +35,6 @@ interface Description {
 const GERMAN: Record<string, string> = {
 	account: 'Du selbst: das Konto und die Berechtigungen, mit denen das Token handelt',
 	activity: 'Was Personen auf Geräten getan haben: die Aktivität, die Agenten melden',
-	companion: 'NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation',
-	agents: 'Releases, Vorlagen und Installationsdateien der NeoDesk-Agenten',
 	'api-tokens': 'API-Tokens für Skripte, diese Kommandozeile und KI-Agenten',
 	attestation: 'Der Leistungstest des Servers und sein Abzeichen',
 	audit: 'Das Audit-Protokoll und die Sicherheitsübersicht',
@@ -47,7 +45,8 @@ const GERMAN: Record<string, string> = {
 	cdap: 'CDAP-Geräte, ihre Widgets und Befehle',
 	'cdap-studio': 'Abläufe in CDAP Studio',
 	chat: 'Chat-Suche und Dateien',
-	'client-branding': 'Name, Logo und Links, die die Desktop-Clients zeigen',
+	'client-branding': 'Name, Logo und Links, die NeoDesk Desktop und der Companion zeigen',
+	companion: 'NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation',
 	'cross-platform': 'Was jede Geräteplattform unterstützt',
 	dashboard: 'Die Zahlen auf dem Dashboard und der Status des Servers',
 	dataguard: 'Data-Guard-Richtlinien und die Ereignisse, die Geräte melden',
@@ -59,9 +58,10 @@ const GERMAN: Record<string, string> = {
 	enrollment: 'Wer beitreten darf, und Geräte, die auf ihre Genehmigung warten',
 	fleet: 'Flottenaufgaben, Workflows, Compliance und Ressourcen',
 	folders: 'Ordner, die Geräte sortieren',
-	generator: 'Der Generator für den Support-Client: Pakete und Builds',
+	generator: 'Der Generator für NeoDesk Companion: Pakete und Builds',
 	'guest-links': 'Gastlinks, mit denen sich jemand ohne Konto verbindet',
 	'help-requests': 'Hilfeanfragen, die von Geräten kommen',
+	integrations: 'Webhooks und Benachrichtigungskanäle: wohin Ereignisse gehen, das Zustellprotokoll',
 	inventory: 'Hardware- und Software-Inventar der Geräte',
 	invites: 'Einladungen, die einen Computer zu diesem Server hinzufügen',
 	keys: 'Der Schlüssel des Servers, die Client-Einstellungen und der QR-Code',
@@ -69,7 +69,7 @@ const GERMAN: Record<string, string> = {
 	mesh: 'MeshCentral-Geräte, ihre Gruppen und Aufzeichnungen',
 	network: 'Netzwerkprüfungen: Ziele, Überwachung, Ping und Port-Tests',
 	organizations: 'Organisationen mit ihren Benutzern, Geräten und Einstellungen',
-	pairing: 'Kopplungscodes für Agenten',
+	pairing: 'Kopplungscodes für NeoDesk Desktop und NeoDesk Companion',
 	'panel-access': 'Welche Bereiche der Konsole und Funktionen der Clients jedes Konto nutzen darf',
 	policies: 'Richtlinien von Organisationen und die Attestierung von Geräten',
 	registrations: 'Geräte, die sich registrieren wollen',
@@ -86,7 +86,8 @@ const GERMAN: Record<string, string> = {
 	sessions: 'Anmeldungen an der Konsole: die Browser und Geräte, auf denen ein Konto angemeldet ist',
 	settings: 'Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen',
 	'setup-guide': 'Die Einrichtungsanleitung, die eine neue Installation ihrem ersten Admin auf der Übersicht zeigt',
-	strategies: 'Strategien: Einstellungen, die an Desktop-Clients gehen',
+	sites: 'Standorte mit ihren Netzen und Relay-Knoten, und Geräte und Ordner, die fest zu einem Standort gehören',
+	strategies: 'Strategien: Einstellungen, die an Clients gehen',
 	support: 'Schnellhilfe-Sitzungen',
 	tags: 'Tags von Geräten',
 	tenants: 'Mandanten mit ihren Geräten und Benutzern',
@@ -105,7 +106,6 @@ const ICONS: Record<string, string> = {
 	account: 'person',
 	activity: 'history',
 	companion: 'package_2',
-	agents: 'package_2',
 	'api-tokens': 'token',
 	attestation: 'speed',
 	audit: 'receipt_long',
@@ -132,6 +132,7 @@ const ICONS: Record<string, string> = {
 	'guest-links': 'add_link',
 	'help-requests': 'help',
 	inventory: 'inventory_2',
+	integrations: 'cable',
 	invites: 'add_to_queue',
 	keys: 'qr_code_2',
 	languages: 'translate',
@@ -155,6 +156,7 @@ const ICONS: Record<string, string> = {
 	sessions: 'login',
 	settings: 'settings',
 	'setup-guide': 'checklist',
+	sites: 'lan',
 	strategies: 'strategy',
 	support: 'support_agent',
 	tags: 'sell',
@@ -250,7 +252,7 @@ const groupCount = d.counts.groups;
 			quoted: true,
 			icon: 'menu_book'
 		}) +
-			`${summary}\n\nThis reference is made from the command table of the release ${d.version}: ${commands} commands in ${groupCount} groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.\n\n${rest.join('\n\n')}`
+			`${summary}\n\nThis reference is made from the server's command table: ${commands} commands in ${groupCount} groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.\n\n${rest.join('\n\n')}`
 	);
 	put(
 		`de/docs/${REF}.md`,
@@ -261,7 +263,7 @@ const groupCount = d.counts.groups;
 			fold: true,
 			quoted: true
 		}) +
-			`Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Releases ${d.version}: ${commands} Befehle in ${groupCount} Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.\n\nDer Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit \`--help\` zeigt.\n\n${body}`
+			`Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: ${commands} Befehle in ${groupCount} Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.\n\nDer Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit \`--help\` zeigt.\n\n${body}`
 	);
 }
 

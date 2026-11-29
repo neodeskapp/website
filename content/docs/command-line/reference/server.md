@@ -1,7 +1,7 @@
 ---
 title: neodesk server
 description: 15 commands. The server: health, versions, resources, services and logs.
-order: 48
+order: 49
 quoted: true
 icon: dns
 ---

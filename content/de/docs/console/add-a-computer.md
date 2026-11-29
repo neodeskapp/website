@@ -4,7 +4,7 @@ description: Ein Einladungslink installiert NeoDesk auf einem Computer und verbi
 order: 3
 ---
 
-Ein Einladungslink richtet den NeoDesk-Client auf einem Computer ein und
+Ein Einladungslink richtet NeoDesk Desktop auf einem Computer ein und
 verbindet ihn mit deinem Server. Die Person am Computer öffnet den Link und
 installiert den Client. Danach erscheint der Computer unter **Geräte**, schon
 genehmigt, mit dem Namen und dem Ordner, die du gewählt hast. Niemand tippt eine
@@ -36,9 +36,10 @@ RustDesk-Client nimmst du stattdessen die Werte unter **Geräte**,
 **Computer hinzufügen** sammelt alle Wege, auf denen ein Computer auf den Server
 kommt, jeden als Tab für die Konten, die ihn nutzen dürfen:
 **Einladungen und Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
-**Support-Agenten**, **Empfänger-App** und **Manuelle Einrichtung**.
-**Empfänger-App** installiert die App für die Person am Computer still auf
-vielen Windows-Computern; siehe [Die Empfänger-App](/docs/console/receiver-app).
+**NeoDesk Companion**, **Stille Installation** und **Manuelle Einrichtung**.
+**Stille Installation** installiert NeoDesk Companion, die App für die Person
+am Computer, still auf vielen Windows-Computern; siehe
+[NeoDesk Companion](/docs/console/companion).
 
 Jedes Feld der Einladung ist optional:
 
@@ -113,19 +114,19 @@ System, die anderen Systeme und den Code.
 Unter Windows sagt die Seite, was Windows fragt, bevor sich die Einrichtung
 installiert. Beim Installationsprogramm (`.exe`) nennt die Abfrage den
 Windows-Befehlsprozessor von Microsoft Windows, und die Seite sagt, dass das die
-Einrichtung von NeoDesk ist. Beim MSI nennt die Abfrage NeoDesk, und die Seite
+Einrichtung von NeoDesk Desktop ist. Beim MSI nennt die Abfrage NeoDesk Desktop, und die Seite
 bittet die Person, den genannten Herausgeber zu prüfen. Auf dem Mac ergänzt die
-Seite die Schritte für den Mac: NeoDesk in Programme ziehen, öffnen,
-zurückkommen und **NeoDesk öffnen** klicken, und Bildschirmaufnahme und
+Seite die Schritte für den Mac: NeoDesk Desktop in Programme ziehen, öffnen,
+zurückkommen und **NeoDesk Desktop öffnen** klicken, und Bildschirmaufnahme und
 Bedienungshilfen erlauben.
 
-Die Downloads sind die offiziellen Releases des NeoDesk-Clients. Dein Server
+Die Downloads sind die offiziellen Releases von NeoDesk Desktop. Dein Server
 holt sie von GitHub, prüft ihre Signatur und liefert sie selbst aus. Hat er
 noch kein Release, sagt die Seite, dass es gerade keinen Download gibt.
 
-Unter Linux installiert der Befehl das Paket des Clients mit der Paketverwaltung
+Unter Linux installiert der Befehl das Paket von NeoDesk Desktop mit der Paketverwaltung
 des Systems (apt-get, dnf, zypper oder yum) und lässt den Computer dann deinem
-Server beitreten. Der NeoDesk-Client installiert sich neben einem normalen
+Server beitreten. NeoDesk Desktop installiert sich neben einem normalen
 RustDesk und lässt es, wo es ist: Er läuft als eigener Dienst,
 `neodesk.service`, und sein Programm ist `/usr/bin/neodesk`. Der Befehl
 installiert den Build, den dein Server anbietet, auch dann, wenn die
@@ -133,7 +134,7 @@ Paketverwaltung das als Downgrade sieht, etwa nach einem Release Candidate, und
 installiert ihn erneut, wenn dieselbe Version schon da ist.
 
 Ist der Computer nach der Installation nicht aufgetaucht, lass die Person in
-NeoDesk **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
+NeoDesk Desktop **Einstellungen**, **Server**, **Server beitreten** öffnen und den Code
 eingeben.
 
 ## Den Computer beim Beitritt einrichten {#set-up-the-computer-as-it-joins}
@@ -142,7 +143,7 @@ Solange der Seitenbereich der Einladung offen ist, prüft er alle paar Sekunden,
 ob ein Computer beigetreten ist. Tritt einer bei, wird daraus „Annas Laptop ist
 beigetreten“ mit vier kurzen Schritten:
 
-1. **Name**: der Name, den er unter Geräte und im Viewer zeigt.
+1. **Name**: der Name, den er unter Geräte und in NeoDesk Viewer zeigt, dem Remote Desktop im Browser.
 2. **Ordner**: Wer den Computer sehen und erreichen kann, richtet sich nach
    seinem Ordner.
 3. **So erreichst du ihn**: die zwei Wege, sich zu verbinden. Ohne Passwort
@@ -181,7 +182,7 @@ Einladung schon verbraucht ist. Siehe
 ## Ein Computer tritt erneut bei {#a-computer-that-joins-again}
 
 Die ID eines Computers ist kein Geheimnis, deshalb prüft der Server, wer unter
-einer ID beitritt, die er schon kennt. Ein NeoDesk-Client ab 1.5.0 weist mit
+einer ID beitritt, die er schon kennt. NeoDesk Desktop ab 1.5.0 weist mit
 dem Schlüssel des Computers nach, dass er dieser Computer ist, und tritt wie
 gewohnt erneut bei. Ein neuer Computer, den der Server noch nicht kennt, tritt
 mit jeder Client-Version bei.

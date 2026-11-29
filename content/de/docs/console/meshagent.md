@@ -4,7 +4,7 @@ description: Computer mit dem Agenten von MeshCentral an den Server anbinden, ge
 order: 12
 ---
 
-NeoDesk spricht das Protokoll von MeshAgent, dem Agenten von MeshCentral. Ein Computer mit dem unveränderten MeshAgent verbindet sich mit dem Server und erscheint in [der Geräteliste](/docs/console/devices) als Mesh-Agent, neben den RustDesk-Clients. Du öffnest seinen Bildschirm im [Web-Viewer](/docs/console/remote-in-browser) und bekommst ein Terminal, einen Dateibrowser, Port-Relays und Energiebefehle. Der Filter **Mesh-Agenten** in der Geräteliste zeigt nur diese Geräte.
+NeoDesk spricht das Protokoll von MeshAgent, dem Agenten von MeshCentral. Ein Computer mit dem unveränderten MeshAgent verbindet sich mit dem Server und erscheint in [der Geräteliste](/docs/console/devices) als Mesh-Agent, neben den RustDesk-Clients. Du öffnest seinen Bildschirm in [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, und bekommst ein Terminal, einen Dateibrowser, Port-Relays und Energiebefehle. Der Filter **Mesh-Agenten** in der Geräteliste zeigt nur diese Geräte.
 
 ## Die MeshCentral-Schicht {#the-meshcentral-layer}
 
@@ -53,9 +53,9 @@ Solange der Agent online ist, bieten das Zeilenmenü und der Tab **Aktionen** im
 
 | Werkzeug | Was es tut |
 |---|---|
-| **Web-Remote** | Öffnet den Bildschirm des Geräts im Web-Viewer |
+| **Web-Remote** | Öffnet den Bildschirm des Geräts im Viewer |
 | **Terminal** | Eine Shell auf dem Gerät in einem Seitenbereich. Escape geht an die Shell, Shift+Escape schließt das Terminal, und das Schließen beendet die Verbindung |
-| **Dateibrowser** | Öffnet die Dateien des Geräts in der Dateiübertragung des Web-Viewers, in einem neuen Tab |
+| **Dateibrowser** | Öffnet die Dateien des Geräts in der Dateiübertragung des Viewers, in einem neuen Tab |
 | **Befehl ausführen** | Schickt einen Befehl an den Agenten, mit **In Shell ausführen**, um ihn in einer Shell laufen zu lassen. Die Konsole meldet, wann der Agent ihn angenommen hat; die Ausgabe zeigt sie nicht |
 | **Link to RustDesk/CDAP peer on same host** | Verknüpft den Agenten mit dem RustDesk- oder CDAP-Gerät auf demselben Computer, über dessen ID. Lass die ID leer, um die Verknüpfung zu lösen |
 | **Gast-Desktop-Link** | Ein Link nur zum Ansehen des Bildschirms, für jemanden ohne Konto in der Konsole, gültig für 15 bis 1440 Minuten, standardmäßig 120 |
@@ -64,6 +64,6 @@ Solange der Agent online ist, bieten das Zeilenmenü und der Tab **Aktionen** im
 
 Ist der Agent offline, bleibt nur **Wake**. Der Server sendet dann ein Wake-on-LAN-Paket als Broadcast in sein eigenes Netzwerk, an den Netzwerkadapter, den der Agent früher gemeldet hat, oder, falls es keinen gibt, an den des verknüpften Geräts. Das Paket erreicht das Gerät nur, wenn Server und Gerät im selben lokalen Netzwerk sind.
 
-Im Web-Viewer schaltet **Sitzung aufzeichnen** unter **Einstellungen** in einer MeshAgent-Sitzung die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu. Die Aufnahmen stehen unter **Aufgezeichnete Sitzungen** in **MeshCentral-Kompatibilität**, mit **Herunterladen** für Konten, die sich mit Geräten verbinden dürfen. Der Server legt sie als `.mcrec`-Dateien in einem Ordner `mesh-recordings` neben seiner Datenbankdatei ab.
+Im Viewer schaltet **Sitzung aufzeichnen** unter **Einstellungen** in einer MeshAgent-Sitzung die Aufzeichnung auf dem Server ein oder aus, und die Sitzung verbindet sich neu. Die Aufnahmen stehen unter **Aufgezeichnete Sitzungen** in **MeshCentral-Kompatibilität**, mit **Herunterladen** für Konten, die sich mit Geräten verbinden dürfen. Der Server legt sie als `.mcrec`-Dateien in einem Ordner `mesh-recordings` neben seiner Datenbankdatei ab.
 
 Welche Rolle das Terminal, die Dateien und die Energiebefehle bekommt, steht in [Was jede Rolle darf](/docs/people/users-and-roles#what-each-role-can-do).

@@ -49,7 +49,7 @@ session for the whole visit: see [Use X11 instead](#x11-fallback).
 
 ## Tested setups {#tested}
 
-Tested with NeoDesk client 1.5.0 on virtual machines with a virtual graphics
+Tested with NeoDesk Desktop 1.5.0 on virtual machines with a virtual graphics
 card (virtio-gpu, no 3D acceleration). Real graphics cards haven't been
 tested yet.
 

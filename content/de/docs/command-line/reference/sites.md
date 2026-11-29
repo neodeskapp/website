@@ -1,11 +1,11 @@
 ---
 title: neodesk sites
-description: 11 Befehle. Standorte mit ihren Netzwerken und Relay-Knoten, und Geräte und Ordner an einen Standort binden.
-order: 52
+description: 11 Befehle. Standorte mit ihren Netzen und Relay-Knoten, und Geräte und Ordner, die fest zu einem Standort gehören.
+order: 53
 quoted: true
 ---
 
-Standorte mit ihren Netzwerken und Relay-Knoten, und Geräte und Ordner an einen Standort binden.
+Standorte mit ihren Netzen und Relay-Knoten, und Geräte und Ordner, die fest zu einem Standort gehören.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk sites --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

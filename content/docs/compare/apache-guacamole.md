@@ -34,7 +34,7 @@ those devices, MeshAgent devices and RDP or VNC hosts in one device list.
 Guacamole has two server parts: guacd, a daemon that speaks RDP, VNC, SSH,
 Telnet and Kubernetes, and a Java web application that runs in a servlet
 container such as Tomcat. NeoDesk uses only guacd, and only for
-[RDP and VNC targets](/docs/console/remote-targets). Its own web viewer and
+[RDP and VNC targets](/docs/console/remote-targets). NeoDesk Viewer, which runs in the browser, and the
 console take the place of Guacamole's web application.
 
 - guacd is not part of NeoDesk's binary or Docker image. The Docker install
@@ -45,7 +45,7 @@ console take the place of Guacamole's web application.
   another machine, such as one an existing Guacamole uses, won't do.
 - The browser talks only to the console. The server opens the connection to
   the computer and fills in a saved password itself.
-- RustDesk devices, MeshAgent devices and NeoDesk's own client don't go
+- RustDesk devices, MeshAgent devices and NeoDesk's own apps don't go
   through guacd.
 
 ## The facts side by side
@@ -56,15 +56,15 @@ console take the place of Guacamole's web application.
 | Price | Free | Free. The project lists companies that sell support; the ASF neither endorses nor vets them |
 | Server runs on | Docker, Linux with systemd (x86-64, arm64, armv7), 64-bit Windows | Docker images `guacamole/guacd` and `guacamole/guacamole`, or a native install that builds guacd from source and runs the web app in a servlet container such as Tomcat |
 | Database | SQLite or PostgreSQL | MariaDB or MySQL, PostgreSQL or SQL Server, set up by hand: Guacamole doesn't create its tables |
-| What connects | The stock RustDesk client, NeoDesk's client, the unmodified MeshAgent, and RDP and VNC hosts without an agent | Hosts that run RDP, VNC, SSH or Telnet, and Kubernetes pods. No agent |
+| What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, and RDP and VNC hosts without an agent | Hosts that run RDP, VNC, SSH or Telnet, and Kubernetes pods. No agent |
 | Reaching the device | RustDesk devices connect out to the server, so they work behind routers. RDP and VNC hosts must be reachable from the server | Every host must be reachable from guacd |
-| Controlling side | A desktop or tablet browser, or a phone held sideways; the RustDesk app; NeoDesk's client | Any HTML5 browser, mobile ones included, with touch modes and an on-screen keyboard |
+| Controlling side | A desktop or tablet browser, or a phone held sideways; the RustDesk app; NeoDesk Desktop | Any HTML5 browser, mobile ones included, with touch modes and an on-screen keyboard |
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC | Database or LDAP and Active Directory accounts, TOTP, Duo, CAS, OpenID Connect, SAML, smart cards, RADIUS, HTTP header, encrypted JSON |
 | In an RDP or VNC session | Screen, mouse, keyboard and clipboard. No sound, no file transfer, no choice of screens | Clipboard, file transfer over SFTP or an RDP virtual drive, sound, Wake-on-LAN |
-| Recording | In the browser viewer as a WebM file; on the server for MeshAgent sessions | On the server for each connection where an admin turns it on, played back in the browser, or turned into video with guacenc |
+| Recording | In the Viewer as a WebM file; on the server for MeshAgent sessions | On the server for each connection where an admin turns it on, played back in the browser, or turned into video with guacenc |
 | Audit | An audit log of the console and the server's events, kept 90 days | A history of connections, and a list of active sessions an admin can end |
 | Sharing a session | Guest access links, from 15 minutes to 24 hours | Share links that last until the person sharing disconnects |
-| Asking for help | A quick support link, and help requests from NeoDesk's client | No support tool: the computer must already run RDP, VNC or SSH |
+| Asking for help | A quick support link, and messages and tickets from NeoDesk Companion | No support tool: the computer must already run RDP, VNC or SSH |
 
 ## What Guacamole does better
 
@@ -79,7 +79,7 @@ console take the place of Guacamole's web application.
 - **Recording on the server** for any connection, with a player in the
   browser. NeoDesk records in the browser, or on the server for MeshAgent
   sessions, and its RDP and VNC docs list no recording.
-- **Phones.** Guacamole works in mobile browsers. NeoDesk's web viewer needs a
+- **Phones.** Guacamole works in mobile browsers. The Viewer needs a
   desktop, a tablet or a phone held sideways; for anything else you use the
   RustDesk app.
 - **A mature project under the ASF.** Guacamole is an Apache Software
@@ -110,7 +110,7 @@ console take the place of Guacamole's web application.
   [Join requests](/docs/console/enrollment).
 - **Remote desktop tools on RustDesk devices.** File transfer, several
   displays, chat and session settings in the
-  [web viewer](/docs/console/remote-in-browser).
+  [Viewer](/docs/console/remote-in-browser).
 - **SQLite out of the box.** NeoDesk runs on SQLite with no database to set
   up, or on [PostgreSQL](/docs/operations/postgresql).
 

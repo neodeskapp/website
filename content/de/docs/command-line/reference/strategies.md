@@ -1,11 +1,11 @@
 ---
 title: neodesk strategies
-description: 7 Befehle. Strategien: Einstellungen, die an Desktop-Clients gehen.
-order: 53
+description: 7 Befehle. Strategien: Einstellungen, die an Clients gehen.
+order: 54
 quoted: true
 ---
 
-Strategien: Einstellungen, die an Desktop-Clients gehen.
+Strategien: Einstellungen, die an Clients gehen.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk strategies --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 
@@ -31,7 +31,7 @@ Needs device.edit; changes something: needs a token with read and write access. 
 
 ## neodesk strategies create
 
-Make a strategy: settings pushed to desktop clients.
+Make a strategy: settings pushed to clients.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 

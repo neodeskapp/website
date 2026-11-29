@@ -30,8 +30,8 @@ the admin password and set the address clients use.
 Under **People**, **Organizations**, create one organization for each
 customer. On its **Devices** tab you assign the customer's computers, and on
 its **Users** tab you add the people who work with them: your technicians'
-accounts, or a client sign-in for someone at the customer who uses NeoDesk's
-client.
+accounts, or a client sign-in for someone at the customer who uses NeoDesk
+Desktop.
 
 ![The Organizations page with three organizations and their user and device counts](shot:organizations)
 
@@ -47,7 +47,7 @@ covers that.
 ## Bring a customer's computers in
 
 Open **Devices**, choose **Add a computer**, pick the customer's folder and
-send the invite link. The person at the computer installs NeoDesk's client from
+send the invite link. The person at the computer installs NeoDesk Desktop from
 the link, and the computer shows up in that folder, already approved. For a
 whole office, let one link be used **25 times** and leave the name empty.
 
@@ -66,7 +66,7 @@ show its QR code, or send it by email once email is set up.
 
 ![The Quick support dialog with the session link and the QR code, waiting for the person](shot:quick-support)
 
-The customer opens the link, downloads NeoDesk Quick Support, checks that it
+The customer opens the link, downloads NeoDesk Companion, checks that it
 names you and clicks **Allow**. **Connect** opens their screen in your
 browser, without an ID or a password. When they close the app, the session
 ends. Nothing gets installed. See [Quick support](/docs/console/quick-support).
@@ -120,7 +120,7 @@ and the **Reports** tab the sessions still waiting for a work report. See
 
 ## Before you start
 
-- Quick support and **Add a computer** hand out NeoDesk's client. Your server
+- Quick support hands out NeoDesk Companion and **Add a computer** NeoDesk Desktop. Your server
   fetches the signed client releases from GitHub, so it needs access there;
   see [Privacy](/docs/project/privacy).
 - Sessions in the browser always go through the relay, so they use your

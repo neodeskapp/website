@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Releases 3.6.0: 653 Befehle in 62 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
+Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 669 Befehle in 63 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
 
 Der Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit `--help` zeigt.
 
@@ -45,12 +45,12 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 4 |
 | [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 13 |
 | [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 10 |
-| [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 27 |
+| [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 30 |
 | [branding](/docs/command-line/reference/branding) | The console's look: logo, colors, profiles and fonts | 17 |
 | [cdap](/docs/command-line/reference/cdap) | CDAP devices, their widgets and commands | 10 |
 | [cdap-studio](/docs/command-line/reference/cdap-studio) | CDAP Studio flows | 10 |
 | [chat](/docs/command-line/reference/chat) | Chat search and files | 27 |
-| [client-branding](/docs/command-line/reference/client-branding) | Name, logo and links the desktop clients show | 2 |
+| [client-branding](/docs/command-line/reference/client-branding) | Name, logo and links NeoDesk Desktop and the Companion show | 2 |
 | [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 9 |
 | [cross-platform](/docs/command-line/reference/cross-platform) | What each device platform supports | 3 |
 | [dashboard](/docs/command-line/reference/dashboard) | The numbers on the dashboard and the server status | 6 |
@@ -66,6 +66,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |
 | [guest-links](/docs/command-line/reference/guest-links) | Guest links that let someone without an account connect | 3 |
 | [help-requests](/docs/command-line/reference/help-requests) | Help requests sent from devices | 3 |
+| [integrations](/docs/command-line/reference/integrations) | Webhooks and notification channels: where events go, the delivery log | 11 |
 | [inventory](/docs/command-line/reference/inventory) | Hardware and software inventory of devices | 2 |
 | [invites](/docs/command-line/reference/invites) | Invites that add a computer to this server | 7 |
 | [keys](/docs/command-line/reference/keys) | The server's key, the client settings and the QR code | 6 |
@@ -87,10 +88,10 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
 | [server](/docs/command-line/reference/server) | The server: health, versions, resources, services and logs | 15 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers and devices an account is signed in on | 4 |
-| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 44 |
+| [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 46 |
 | [setup-guide](/docs/command-line/reference/setup-guide) | The setup guide a new install shows its first admin on the overview | 3 |
 | [sites](/docs/command-line/reference/sites) | Sites with their networks and relay nodes, and pinning devices and folders to a site | 11 |
-| [strategies](/docs/command-line/reference/strategies) | Strategies: settings pushed to desktop clients | 7 |
+| [strategies](/docs/command-line/reference/strategies) | Strategies: settings pushed to clients | 7 |
 | [support](/docs/command-line/reference/support) | Quick support sessions | 12 |
 | [tags](/docs/command-line/reference/tags) | Device tags | 3 |
 | [tenants](/docs/command-line/reference/tenants) | Tenants with their devices and users | 12 |

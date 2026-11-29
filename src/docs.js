@@ -109,7 +109,8 @@
   function markScrollers() { scrollers.forEach(markScroller); }
   var NAMES = ['aria-label', 'aria-labelledby'];
   function markScroller(el) {
-    var scrolls = el.scrollWidth > el.clientWidth + 1;
+    // One pixel is enough: the browser lets it scroll, so a keyboard must reach it
+    var scrolls = el.scrollWidth > el.clientWidth;
     if (scrolls === el.hasAttribute('role')) return;
     if (scrolls) {
       el.setAttribute('tabindex', '0');

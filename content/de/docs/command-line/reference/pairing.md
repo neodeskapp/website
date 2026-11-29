@@ -1,11 +1,11 @@
 ---
 title: neodesk pairing
-description: 5 Befehle. Kopplungscodes für Agenten.
-order: 36
+description: 5 Befehle. Kopplungscodes für NeoDesk Desktop und NeoDesk Companion.
+order: 37
 quoted: true
 ---
 
-Kopplungscodes für Agenten.
+Kopplungscodes für NeoDesk Desktop und NeoDesk Companion.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk pairing --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 

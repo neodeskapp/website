@@ -34,7 +34,7 @@ On Windows, run the same commands in PowerShell, set `$env:CGO_ENABLED = "0"` be
 
 What the steps do:
 
-- `npm run build` writes the web app to `web-ui/build`. It reads the protocol files in `neodesk-server/protos` to generate the remote viewer's message code, so build from a complete checkout. It also writes the license of every bundled npm package into the build and fails on a license the console may not ship.
+- `npm run build` writes the web app to `web-ui/build`. It reads the protocol files in `neodesk-server/protos` to generate the message code of NeoDesk Viewer, the remote desktop in the browser, so build from a complete checkout. It also writes the license of every bundled npm package into the build and fails on a license the console may not ship.
 - `go run ./cmd/embed-webui` copies `web-ui/build` into `console/webui/dist`, where the binary embeds it from, and records the time of every file so the binary answers with the same `Last-Modified` and `ETag` as the files on disk. `-from <dir>` takes a build from another folder.
 - Without the embed step the binary has no web console in it. It then serves the build that `WEB_UI_DIR` names.
 

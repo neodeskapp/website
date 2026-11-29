@@ -383,7 +383,7 @@ Ein Knoten an einem Standort ohne Internet schreibt abgelehnte weitergeleitete V
 
 ### Normale RustDesk-Clients {#stock-rustdesk-clients}
 
-Neuere normale RustDesk-Clients prüfen die Relay-Adresse in einer Relay-Anfrage gegen das Relay, das ihnen genannt wurde, und verwerfen eine Anfrage, die nicht passt; siehe [Die Relay-Adresse, die ein Gerät bekommt](/docs/development/rustdesk-compatibility#the-relay-address-a-device-is-sent). Eine Sitzung über einen Relay-Knoten schickt dem Computer, mit dem sich jemand verbindet, die Adresse des Knotens. Läuft auf diesem Computer ein solcher normaler RustDesk-Client, kann er die Anfrage verwerfen, und die Verbindung läuft in eine Zeitüberschreitung. Der NeoDesk-Client verbindet sich mit der Adresse, die er bekommt. Nutze ihn auf Computern an Standorten mit Relay-Knoten.
+Neuere normale RustDesk-Clients prüfen die Relay-Adresse in einer Relay-Anfrage gegen das Relay, das ihnen genannt wurde, und verwerfen eine Anfrage, die nicht passt; siehe [Die Relay-Adresse, die ein Gerät bekommt](/docs/development/rustdesk-compatibility#the-relay-address-a-device-is-sent). Eine Sitzung über einen Relay-Knoten schickt dem Computer, mit dem sich jemand verbindet, die Adresse des Knotens. Läuft auf diesem Computer ein solcher normaler RustDesk-Client, kann er die Anfrage verwerfen, und die Verbindung läuft in eine Zeitüberschreitung. NeoDesk Desktop verbindet sich mit der Adresse, die er bekommt. Nutze ihn auf Computern an Standorten mit Relay-Knoten.
 
 ## Ohne Relay-Knoten: der zentrale Server in deinem VPN {#without-a-relay-node-the-central-server-on-your-vpn}
 

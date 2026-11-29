@@ -55,7 +55,7 @@ const S: Record<string, VoiceStrings> = {
 		readersTitle: 'Who reads it',
 		readers: [
 			'Most readers run their own server, often alone, and come to the docs or the console with a task. They want the next step, not a pitch.',
-			'Some sit at a computer that someone is helping them with. They see a window from the desktop client and need to know what it means and whether to say yes.'
+			'Some sit at a computer that someone is helping them with. They see a window of NeoDesk Desktop or NeoDesk Companion and need to know what it means and whether to say yes.'
 		],
 		principlesTitle: 'Principles',
 		principles: [
@@ -147,7 +147,7 @@ const S: Record<string, VoiceStrings> = {
 		readersTitle: 'Wer es liest',
 		readers: [
 			'Die meisten Leser betreiben ihren eigenen Server, oft allein, und kommen mit einer Aufgabe in die Doku oder die Konsole. Sie wollen den nächsten Schritt, keine Werbung.',
-			'Manche sitzen an einem Computer, bei dem ihnen jemand hilft. Sie sehen ein Fenster des Desktop-Clients und müssen wissen, was es bedeutet und ob sie zustimmen sollen.'
+			'Manche sitzen an einem Computer, bei dem ihnen jemand hilft. Sie sehen ein Fenster von NeoDesk Desktop oder NeoDesk Companion und müssen wissen, was es bedeutet und ob sie zustimmen sollen.'
 		],
 		principlesTitle: 'Grundsätze',
 		principles: [

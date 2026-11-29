@@ -74,7 +74,7 @@ Choose **Delete…** in the row menu and confirm. The deletion cannot be undone.
 | Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees users and billing but cannot change users. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |
 | Guest link issuer | `guest_issuer` | Seeing devices and creating guest links to them. Cannot connect to devices or change anything. |
-| Pro license (client API only) | `pro` | Activating RustDesk Pro features in the desktop client. Cannot sign in to the console. |
+| Pro license (client API only) | `pro` | Activating RustDesk Pro features in the RustDesk client. Cannot sign in to the console. |
 
 The name in role maps is how the group to role maps of [LDAP](/docs/people/ldap#roles-from-directory-groups) and [single sign-on](/docs/people/oidc#roles-from-groups) store a role, and what the API takes. In the console you pick the role by its name.
 
@@ -168,7 +168,7 @@ Someone who should connect to a few devices and see nothing else gets the Remote
 2. On the Users page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
 3. Under **Settings**, **General**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
 
-The person can then connect from the console's [web viewer](/docs/console/remote-in-browser) or the RustDesk app and change their own password under **Your account**. Device access decides only which devices they see: when they connect, the device still asks for its RustDesk password or for approval on its screen. To hide parts of the console from them as well, use [console access](/docs/people/permissions#console-access).
+The person can then connect from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, or from the RustDesk app and change their own password under **Your account**. Device access decides only which devices they see: when they connect, the device still asks for its RustDesk password or for approval on its screen. To hide parts of the console from them as well, use [console access](/docs/people/permissions#console-access).
 
 For someone who needs a device for a short time and no account, a [guest access link](/docs/console/device-details#guest-access-links) is enough.
 

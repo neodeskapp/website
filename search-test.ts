@@ -40,7 +40,11 @@ const CASES: Record<string, [string, string][]> = {
 		['backups', '/docs/operations/backup/'],
 		['users', '/docs/people/users-and-roles/'],
 		['neodesk users', '/docs/command-line/reference/users/'],
-		['relay', '/docs/operations/sites-and-relay-nodes/']
+		['relay', '/docs/operations/sites-and-relay-nodes/'],
+		// The apps by their names
+		['companion', '/docs/console/companion/'],
+		['silent install', '/docs/console/companion/#install-it-silently'],
+		['neodesk viewer', '/docs/console/remote-in-browser/']
 	],
 	'/de/docs/': [
 		['Docker installieren', '/de/docs/getting-started/docker/'],
@@ -49,7 +53,9 @@ const CASES: Record<string, [string, string][]> = {
 		['Ports', '/de/docs/operations/ports/'],
 		['Passwort zurücksetzen', '/de/docs/command-line/reference/users/#neodesk-users-reset-password'],
 		['Gruppen', '/de/docs/console/devices/#groups'],
-		['aktualisieren', '/de/docs/operations/updating/']
+		['aktualisieren', '/de/docs/operations/updating/'],
+		['Companion', '/de/docs/console/companion/'],
+		['Viewer', '/de/docs/console/remote-in-browser/']
 	]
 };
 

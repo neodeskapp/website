@@ -43,8 +43,8 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 
 Die Auslastungs-, Inventar- und Aktivitätsberichte kommen von einem Agenten,
-der sie an die Konsole sendet. Die NeoDesk-Desktop-App sendet ihre Auslastung
-stattdessen mit ihrem Heartbeat. Das füllt die Diagramme unter
+der sie an die Konsole sendet. NeoDesk Desktop sendet seine Auslastung
+stattdessen mit seinem Heartbeat. Das füllt die Diagramme unter
 [Metriken](/docs/console/device-details#metrics) des Geräts, wird aber nicht
 gegen diese Regeln geprüft. **Offline-Dauer** funktioniert für jedes Gerät.
 
@@ -89,8 +89,8 @@ danach **Läuft**, **Abgeschlossen** oder **Fehlgeschlagen**; **Ergebnis
 anzeigen** zeigt, was der Agent gemeldet hat.
 
 ::: note
-Die NeoDesk-Desktop-App holt diese Befehle nicht ab, auf einem Computer mit
-der App bleiben sie also **Ausstehend**. Um ein Skript auf Computern mit der
-App auszuführen, nimm eine Aufgabe unter
+NeoDesk Desktop holt diese Befehle nicht ab, auf einem Computer mit
+Desktop bleiben sie also **Ausstehend**. Um ein Skript auf Computern mit
+Desktop auszuführen, nimm eine Aufgabe unter
 [Flottenaufgaben](/docs/console/fleet-tasks#tasks).
 :::

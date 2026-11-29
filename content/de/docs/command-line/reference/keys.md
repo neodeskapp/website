@@ -1,7 +1,7 @@
 ---
 title: neodesk keys
 description: 6 Befehle. Der Schlüssel des Servers, die Client-Einstellungen und der QR-Code.
-order: 31
+order: 32
 quoted: true
 ---
 

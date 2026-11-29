@@ -6,7 +6,7 @@ related: /docs/development/translations, /docs/development/architecture
 icon: palette
 ---
 
-These pages are for people who work on the web console or the desktop client.
+These pages are for people who work on the web console or on NeoDesk Desktop.
 They describe the console's design system as the code has it, in
 `web-ui/src/lib/styles/tokens.css` and the components in `web-ui/src/lib/ui/`.
 The logo, its colours and the voice are on the

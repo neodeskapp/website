@@ -1,11 +1,11 @@
 ---
-title: Die NeoDesk-App benutzen
+title: NeoDesk Companion benutzen
 description: Für die Person am Computer. Hol dir Hilfe von deinem Support, schreib ihm, melde ein Problem und sieh, wer auf deinem Bildschirm ist.
 order: 1
 ---
 
-Diese Seite ist für dich, wenn der IT-Support deiner Firma die NeoDesk-App
-auf deinen Computer gebracht hat. Mit ihr bittest du deinen Support um Hilfe,
+Diese Seite ist für dich, wenn der IT-Support deiner Firma NeoDesk Companion
+auf deinen Computer gebracht hat. Mit ihm bittest du deinen Support um Hilfe,
 schreibst ihm und sagst Bescheid, wenn etwas nicht funktioniert. Einrichten
 musst du nichts.
 
@@ -24,7 +24,7 @@ Symbol einen roten Punkt, und das Menü zeigt, wie viel neu ist, zum Beispiel
 
 Das Fenster zeigt oben den Namen deines Supports und hat links drei Bereiche.
 
-![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, links Messages und My tickets](shot:receiver-home)
+![Die App mit geöffnetem Get help: ein Feld für den Code oder Link, links Messages und My tickets](shot:companion-home)
 
 ## Hilfe holen {#get-help}
 
@@ -67,7 +67,7 @@ sich jemand darum kümmert.
    **Dateien anhängen**.
 4. Klick auf **Senden**.
 
-![Das Formular Something isn't working mit einer Beschreibung, einem Bild des Bildschirms und einer Datei](shot:receiver-ticket-form)
+![Das Formular Something isn't working mit einer Beschreibung, einem Bild des Bildschirms und einer Datei](shot:companion-ticket-form)
 
 Dein Name und Angaben zu diesem Computer gehen mit dem Ticket mit, damit dein
 Support weiß, wo er suchen muss.
@@ -110,7 +110,7 @@ Deine Firma kann ihrem Support erlauben, sich mit diesem Computer zu
 verbinden, ohne dass du auf **Erlauben** klickst. Wenn sie das tut, sagt die
 App das unter **Hilfe holen**, mit den Tagen und Zeiten, an denen es gilt:
 
-![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
 
 Wenn sich jemand auf diese Art verbindet:
 
@@ -119,7 +119,7 @@ Wenn sich jemand auf diese Art verbindet:
 - Die Leiste oben auf dem Bildschirm zeigt den Namen, wie bei jeder
   Sitzung. Mit **Beenden** beendest du die Sitzung.
 
-![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
 
 In der App gibt es dafür keinen Schalter: Das entscheidet deine Firma. Wenn
 du Fragen dazu hast, frag deinen Support. Steht unter **Hilfe holen** keine

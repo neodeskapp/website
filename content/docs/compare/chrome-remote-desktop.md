@@ -11,7 +11,7 @@ Chrome Remote Desktop is a free service from Google: a host program runs on
 each computer, you connect from Chrome or from Google's apps for Android and
 iOS, and Google's servers set up the connection. NeoDesk is a server you run
 yourself, open source under the AGPL-3.0, that the RustDesk client and
-NeoDesk's own client connect to. Every fact about Chrome Remote Desktop on
+NeoDesk's own apps connect to. Every fact about Chrome Remote Desktop on
 this page comes from Google's own pages, read on 29 November 2026 and listed
 under [Sources](#sources).
 
@@ -31,11 +31,11 @@ accounts, roles and an audit log for every device in one place.
 
 | | NeoDesk | Chrome Remote Desktop |
 |---|---|---|
-| What it is | A server you run, and the RustDesk client or NeoDesk's client on each computer | A Google service: a host program on each computer, and Chrome or Google's apps to connect from |
+| What it is | A server you run, and the RustDesk client or NeoDesk Desktop on each computer | A Google service: a host program on each computer, and Chrome or Google's apps to connect from |
 | Who runs the servers | You | Google. Connections use WebRTC and Google's infrastructure, and Google's relay servers when a direct connection isn't possible. Google's pages describe no way to run the servers yourself |
 | Accounts | Accounts in the console, with two-factor sign-in, LDAP and Active Directory, and OIDC | A Google Account. Each computer set up for remote access is registered to the Google Account that set it up |
-| Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows, Mac and Linux, on Linux as a 64-bit Debian package. ChromeOS devices through remote support, and for admins from the Google Admin console |
-| Where you connect from | The RustDesk client, NeoDesk's client and the console's browser viewer. Phones control through the RustDesk app. NeoDesk's browser viewer runs on tablets | Chrome on a computer, and the apps for Android and iOS, which control computers |
+| Computers it reaches | Devices with the RustDesk client, NeoDesk Desktop on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | Windows, Mac and Linux, on Linux as a 64-bit Debian package. ChromeOS devices through remote support, and for admins from the Google Admin console |
+| Where you connect from | The RustDesk client, NeoDesk Desktop and NeoDesk Viewer, which runs in the browser. Phones control through the RustDesk app. The Viewer runs on tablets | Chrome on a computer, and the apps for Android and iOS, which control computers |
 | Access when nobody is there | A permanent password on the device, which the server can hand to your team without showing it | Remote Access with a PIN, or with a paired client that skips the PIN. By default only the owner of the computer can connect |
 | Help for the person at the screen | A quick support link and a small app that installs nothing | Remote Support: the person installs Chrome Remote Desktop and sends a code that works once. They confirm every 30 minutes that sharing goes on |
 | Teams | A device list, users and roles, and shared address books for everyone on the server | Each person sees the computers set up under their account. Google's pages describe no shared device list for a team |
@@ -50,8 +50,8 @@ accounts, roles and an audit log for every device in one place.
   install the host, pick a PIN and connect. With NeoDesk you install, update
   and back up the server, and relayed sessions use your bandwidth.
 - **Works from any Chrome.** On a computer you connect from the browser at
-  remotedesktop.google.com without installing a client. NeoDesk's browser
-  viewer runs in the console on your server.
+  remotedesktop.google.com without installing a client. NeoDesk Viewer
+  runs in the console on your server.
 - **Google keeps it up to date.** Google runs and updates the service and its
   servers. With NeoDesk, keeping the server up to date falls to whoever runs
   it; see [Updating](/docs/operations/updating).
@@ -82,7 +82,7 @@ accounts, roles and an audit log for every device in one place.
 - **One audit log for every device.** The [audit log](/docs/console/activity)
   covers all computers, with records of connections and file transfers.
 - **RDP and VNC.** [RDP and VNC hosts](/docs/console/remote-targets) open in
-  the browser viewer without an agent on them.
+  the Viewer without an agent on them.
 
 ## License and cost
 
@@ -112,7 +112,7 @@ up again:
    [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows),
    and put the console behind [TLS](/docs/operations/reverse-proxy-tls).
 2. Roll out a client. [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk's client on many computers, and
+   covers an invite link that installs NeoDesk Desktop on many computers, and
    a Windows script that sets up the stock RustDesk client.
 3. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

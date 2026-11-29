@@ -1,7 +1,7 @@
 ---
 title: neodesk users
 description: 41 Befehle. Konten der Konsole: anlegen, ändern, deaktivieren, löschen.
-order: 62
+order: 63
 quoted: true
 ---
 
@@ -470,7 +470,7 @@ Needs user.view; only reads. Calls `GET /api/users/{id}/organizations`.
 
 Make accounts choose a new password at their next sign-in.
 
-The answer says for each ID what happened: changed, unchanged, or refused with the reason. Their sessions go on until then; the desktop client and the API refuse them until they chose the new password in the web console.
+The answer says for each ID what happened: changed, unchanged, or refused with the reason. Their sessions go on until then; NeoDesk Desktop and the API refuse them until they chose the new password in the web console.
 
 ```text quoted
 neodesk users require-password-change --ids A,B [flags]

@@ -13,7 +13,7 @@ and has been an independent project since 23 November 2026. Most of what
 NeoDesk is today began as BetterDesk's work, and UNITRONIX still holds the
 copyright NeoDesk's NOTICE.md names. So the two share a lot: one Go binary in
 place of hbbs and hbbr, the client API for the stock RustDesk client, LDAP and
-OIDC, organizations, the browser viewer, MeshAgent devices, RDP and VNC hosts
+OIDC, organizations, NeoDesk Viewer in the browser, MeshAgent devices, RDP and VNC hosts
 and CDAP. This page lists where they differ. Every fact about BetterDesk comes
 from its own repository, wiki pages, changelog and releases, read on
 29 November 2026 and listed under [Sources](#sources).
@@ -46,9 +46,9 @@ give anyone a shell or write access to files on the server.
 | Release signatures | The server's updater and the Linux installer refuse a release without a valid signature | The console's updater requires a signed manifest only when a key is set or `UPDATE_REQUIRE_SIGNED_MANIFEST=true` |
 | Database | SQLite or PostgreSQL | SQLite by default, or PostgreSQL |
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC. Directory and OIDC accounts also sign in to the stock RustDesk client | Password with authenticator codes, an optional code by e-mail, LDAP or Active Directory, OIDC. LDAP and OIDC also work in the stock RustDesk client |
-| Own desktop client | NeoDesk Client 1.5.0 for Windows, macOS and Linux, a fork of the RustDesk client. It joins your server from an invite link | BetterDesk Client 1.5.0 for Windows, macOS and Linux, a fork of the RustDesk client. Its Tauri management and agent apps are alpha |
-| Help without setup | Quick support: a link that works once for one hour. The person runs a small app and clicks **Allow**; nothing gets installed | The Support Agent, an incoming-only app the person runs, which an operator pairs with a one-time code |
-| What connects | The stock RustDesk client, NeoDesk's client, the unmodified MeshAgent, RDP and VNC hosts, CDAP devices | The stock RustDesk client, BetterDesk's client and Support Agent, MeshAgent, RDP and VNC hosts, CDAP devices |
+| Own desktop client | NeoDesk Desktop for Windows, macOS and Linux, a fork of the RustDesk client. It joins your server from an invite link | BetterDesk Client 1.5.0 for Windows, macOS and Linux, a fork of the RustDesk client. Its Tauri management and agent apps are alpha |
+| Help without setup | Quick support: a link that works once for one hour. The person runs NeoDesk Companion and clicks **Allow**; nothing gets installed | The Support Agent, an incoming-only app the person runs, which an operator pairs with a one-time code |
+| What connects | The stock RustDesk client, NeoDesk Desktop and NeoDesk Companion, the unmodified MeshAgent, RDP and VNC hosts, CDAP devices | The stock RustDesk client, BetterDesk's client and Support Agent, MeshAgent, RDP and VNC hosts, CDAP devices |
 | Remote desktop in the browser | Yes, with file transfer both ways and recording to a WebM file | Yes, with recording to a WebM file. Its changelog lists file transfer in the browser |
 | Shell on the server in the console | No | Yes: a Terminal tab under Server Management, for the super admin and server admin roles |
 | Files on the server in the console | Read only: browse and view | Browse, read, write, create folders, rename and delete |
@@ -91,13 +91,13 @@ give anyone a shell or write access to files on the server.
 - **A smaller attack surface in the console.** There is no shell on the server,
   and the server's files can only be read. A stolen admin session can't open a
   shell or change files on the server through the console.
-- **Its own client and joining by link.** [Add a computer](/docs/console/add-a-computer)
-  makes an invite link that installs NeoDesk's client and joins the computer,
+- **Its own apps and joining by link.** [Add a computer](/docs/console/add-a-computer)
+  makes an invite link that installs NeoDesk Desktop and joins the computer,
   already approved. [Quick support](/docs/console/quick-support) makes a link
-  that works once for one hour: the person downloads a small app, clicks
+  that works once for one hour: the person downloads NeoDesk Companion, clicks
   **Allow**, and nothing gets installed. The stock RustDesk client keeps
-  working as before; [RustDesk compatibility](/docs/development/rustdesk-compatibility#what-needs-neodesks-client)
-  lists what needs NeoDesk's client.
+  working as before; [RustDesk compatibility](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps)
+  lists what needs NeoDesk's apps.
 - **Docs on the website.** NeoDesk's documentation lives at docs.neode.sk, in
   English and German, with screenshots of the console.
 
@@ -148,8 +148,8 @@ Plan for a fresh install and keep these points in mind:
   mode it waits for approval, or you switch to Open while the clients come
   back; see [Let the clients back in](/docs/getting-started/migrate-from-rustdesk#let-the-clients-back-in).
 - **BetterDesk's own apps.** NeoDesk's docs describe the stock RustDesk client
-  and NeoDesk's client, not BetterDesk's client or Support Agent. Give those
-  computers NeoDesk's client with [Add a computer](/docs/console/add-a-computer),
+  and NeoDesk's apps, not BetterDesk's client or Support Agent. Give those
+  computers NeoDesk Desktop with [Add a computer](/docs/console/add-a-computer),
   or the stock RustDesk client.
 
 BetterDesk is a project of UNITRONIX. NeoDesk is a separate project and is not run or
@@ -185,9 +185,9 @@ Every page below was read on 29 November 2026.
 - [BetterDesk wiki source, Web Console](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/wiki/Web-Console.md):
   26 languages and the console's pages.
 - [BetterDesk wiki source, Web Remote](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/wiki/Web-Remote.md):
-  recording to WebM in the browser viewer.
+  recording to WebM in the Viewer.
 - [BetterDesk changelog](https://github.com/UNITRONIX/BetterDesk/blob/main/CHANGELOG.md):
-  file transfer in the browser viewer.
+  file transfer in the Viewer.
 - [BetterDesk wiki source, OIDC SSO](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/wiki/OIDC-SSO.md)
   and [LDAP / Active Directory](https://github.com/UNITRONIX/BetterDesk/blob/main/docs/wiki/LDAP-AD.md):
   sign-in for the console and the stock RustDesk client.

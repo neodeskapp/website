@@ -1,15 +1,15 @@
 ---
 title: Gespeicherte Anmeldung
-description: Namen und Passwort eines Windows-Kontos für ein Gerät speichern und den Browser-Viewer damit am Sperrbildschirm des Computers anmelden lassen.
+description: Namen und Passwort eines Windows-Kontos für ein Gerät speichern und NeoDesk Viewer damit am Sperrbildschirm des Computers anmelden lassen.
 order: 11
 ---
 
 Die gespeicherte Anmeldung hält Namen und Passwort eines Windows-Kontos für ein
-Gerät bereit. Beginnt eine Sitzung im
-[Browser-Viewer](/docs/console/remote-in-browser) am Sperr- oder
+Gerät bereit. Beginnt eine Sitzung in
+[NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, am Sperr- oder
 Anmeldebildschirm des Computers, meldet sich der Viewer damit an, und du musst
 das Passwort nicht kennen. Das geht auf Windows-Computern, auf denen NeoDesk
-als Dienst läuft, im Browser-Viewer und über eine Sitzung, die bis zum Computer
+als Dienst läuft, im Viewer und über eine Sitzung, die bis zum Computer
 verschlüsselt ist.
 
 ## Berechtigungen {#permissions}
@@ -81,12 +81,12 @@ Wiederholen.
 
 ## Was mit welchem Client geht {#what-works-with-which-client}
 
-Wie die Daten an den Sperrbildschirm kommen, hängt vom NeoDesk-Client auf dem
+Wie die Daten an den Sperrbildschirm kommen, hängt von der Version von NeoDesk Desktop auf dem
 Computer ab.
 
 ### Client 1.5.0-rc.7 und älter {#the-client-150-rc7-and-older}
 
-Der Browser-Viewer gibt die Daten ein. Das Passwort kommt im Moment der
+Der Viewer gibt die Daten ein. Das Passwort kommt im Moment der
 Verwendung über HTTPS vom Server und bleibt etwa zwei Sekunden im Browser,
 während der Viewer es eingibt.
 
@@ -99,7 +99,7 @@ offenen Desktop dort landen würde, wo gerade der Fokus liegt.
 
 ### Clients nach 1.5.0-rc.7 {#clients-after-150-rc7}
 
-Ein späterer NeoDesk-Client, der noch nicht veröffentlicht ist, öffnet die
+Ein späteres Release von NeoDesk Desktop öffnet die
 Daten selbst. Der Server versiegelt sie für das NeoDesk dieses Computers, der
 Viewer reicht das versiegelte Paket nur weiter, und der NeoDesk-Dienst des
 Computers gibt sie an seinem eigenen Sperrbildschirm ein. Das Passwort kommt

@@ -12,7 +12,7 @@ Splashtop is a remote access and remote support service: Splashtop runs the
 servers, and you buy a yearly subscription. A separate product, Splashtop
 On-Prem, puts a gateway on your own network. NeoDesk is a server you run
 yourself, open source under the AGPL-3.0, that the RustDesk client and
-NeoDesk's own client connect to. Every fact about Splashtop on this page comes
+NeoDesk's own apps connect to. Every fact about Splashtop on this page comes
 from Splashtop's own pages, read on 29 November 2026 and listed under
 [Sources](#sources).
 
@@ -43,10 +43,10 @@ technician or per computer.
 | Directory and single sign-on | LDAP and Active Directory, and OIDC, on every install | Enterprise only: SAML 2.0 and OpenID Connect, with SCIM or just-in-time provisioning. On-Prem: SAML 2.0 with Entra ID, Okta, Ping or on-premises Active Directory, and SCIM |
 | Audit | The console's audit log and the server's events, kept 90 days | Session and file transfer logs for 90 days, team management history for three years, CSV export of 12 months. SIEM export and an API on Enterprise |
 | Help without setup | A quick support link and a small app that installs nothing | SOS: the person downloads and runs an app, nothing to install first. Screen sharing by web link |
-| Recording sessions | In the browser viewer, as a WebM file | Pro and up, stored on the technician's computer. Enterprise adds cloud recording, kept 90 days |
-| Remote desktop in the browser | The console's web viewer, on desktop and tablet browsers | Not listed. You connect with the Splashtop Business app |
-| Phones and tablets | Phones control through the RustDesk app. NeoDesk's browser viewer runs on tablets | The Business app on iOS and Android, on every plan. Attended sessions to iOS and Android devices on Remote Support. Unattended access to Android on Enterprise |
-| Computers it reaches | Devices with the RustDesk client, NeoDesk's client on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | The Streamer runs on Windows, macOS, Linux, Chromebook and Android. RDP, VNC and SSH without an agent through Splashtop Connector, on Enterprise and On-Prem |
+| Recording sessions | In NeoDesk Viewer, which runs in the browser, as a WebM file | Pro and up, stored on the technician's computer. Enterprise adds cloud recording, kept 90 days |
+| Remote desktop in the browser | The Viewer, on desktop and tablet browsers | Not listed. You connect with the Splashtop Business app |
+| Phones and tablets | Phones control through the RustDesk app. The Viewer runs on tablets | The Business app on iOS and Android, on every plan. Attended sessions to iOS and Android devices on Remote Support. Unattended access to Android on Enterprise |
+| Computers it reaches | Devices with the RustDesk client, NeoDesk Desktop on Windows, macOS and Linux, the MeshAgent, and RDP and VNC hosts | The Streamer runs on Windows, macOS, Linux, Chromebook and Android. RDP, VNC and SSH without an agent through Splashtop Connector, on Enterprise and On-Prem |
 
 ## What Splashtop does better
 
@@ -86,10 +86,10 @@ technician or per computer.
   sign people in to the console and to the RustDesk client. At Splashtop,
   single sign-on needs Enterprise or On-Prem.
 - **Remote desktop in the browser.** The
-  [web viewer](/docs/console/remote-in-browser) opens a session from the
+  [Viewer](/docs/console/remote-in-browser) opens a session from the
   console, with no app on the operator's computer.
 - **RDP and VNC on every install.** [RDP and VNC hosts](/docs/console/remote-targets)
-  open in the browser viewer without an agent on them.
+  open in the Viewer without an agent on them.
 
 ## License and cost
 
@@ -132,7 +132,7 @@ NeoDesk imports nothing from Splashtop, so you set the devices up again:
    [Linux](/docs/getting-started/linux) or on [Windows](/docs/getting-started/windows),
    and put the console behind [TLS](/docs/operations/reverse-proxy-tls).
 2. Roll out a client. [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers)
-   covers an invite link that installs NeoDesk's client on many computers, and
+   covers an invite link that installs NeoDesk Desktop on many computers, and
    a Windows script that sets up the stock RustDesk client.
 3. For access when nobody is at a computer, set a permanent password on it;
    see [Unattended access](/docs/console/unattended-access).

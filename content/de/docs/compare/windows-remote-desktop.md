@@ -11,7 +11,7 @@ logo: windows.svg
 Windows Remote Desktop ist Teil von Windows: Ein Windows-PC oder -Server
 betreibt den Remotedesktop-Host, und die Clients von Microsoft verbinden sich
 per RDP damit. NeoDesk ist ein Server, den du selbst betreibst, Open Source
-unter der AGPL-3.0, mit dem sich der RustDesk-Client und der eigene Client von
+unter der AGPL-3.0, mit dem sich der RustDesk-Client und die eigenen Apps von
 NeoDesk verbinden. NeoDesk öffnet auch RDP-Hosts im Browser, du kannst also
 beides nutzen. Alles, was hier über Windows Remote Desktop steht, stammt von
 den Seiten von Microsoft selbst, gelesen am 25. November 2026 und aufgeführt
@@ -34,10 +34,10 @@ Konsole für alle Geräte willst, mit Konten, Rollen und Audit-Protokoll.
 
 | | NeoDesk | Windows Remote Desktop |
 |---|---|---|
-| Was es ist | Ein Server, den du betreibst, und der RustDesk-Client oder der NeoDesk-Client auf jedem Computer | Teil von Windows: der Remotedesktop-Host auf dem PC und die Clients von Microsoft, die sich damit verbinden |
+| Was es ist | Ein Server, den du betreibst, und der RustDesk-Client oder NeoDesk Desktop auf jedem Computer | Teil von Windows: der Remotedesktop-Host auf dem PC und die Clients von Microsoft, die sich damit verbinden |
 | Wie eine Verbindung zustande kommt | Die Clients verbinden sich nach außen mit dem ID-Server und dem Relay deines Servers | Direkt von Gerät zu Gerät: Der Client braucht direkten Zugang zum PC. Übers Internet heißt das Portweiterleitung, ein VPN oder RD Gateway, eine Rolle von Windows Server |
-| Erreichbare Computer | Geräte mit dem RustDesk-Client, der NeoDesk-Client unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows Pro, Enterprise und Education sowie Windows Server. Home-Editionen können keine Remotedesktop-Hosts sein |
-| Clients | Der RustDesk-Client, der NeoDesk-Client und der Browser-Viewer der Konsole. Handys steuern über die RustDesk-App | Windows App für Windows, macOS, iOS und iPadOS, Android und ChromeOS sowie Meta Quest, dazu Remotedesktopverbindung unter Windows. Windows App im Browser verbindet sich nicht mit einem entfernten PC. Kein Client von Microsoft für Linux |
+| Erreichbare Computer | Geräte mit dem RustDesk-Client, NeoDesk Desktop unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows Pro, Enterprise und Education sowie Windows Server. Home-Editionen können keine Remotedesktop-Hosts sein |
+| Clients | Der RustDesk-Client, NeoDesk Desktop und NeoDesk Viewer, der im Browser läuft. Handys steuern über die RustDesk-App | Windows App für Windows, macOS, iOS und iPadOS, Android und ChromeOS sowie Meta Quest, dazu Remotedesktopverbindung unter Windows. Windows App im Browser verbindet sich nicht mit einem entfernten PC. Kein Client von Microsoft für Linux |
 | Sitzungen gleichzeitig | Keine Grenze durch eine Lizenz | Windows 10 und 11: ein Benutzer zur Zeit. Windows Server: zwei Verbindungen zur Verwaltung; für mehr braucht es die Rolle RD-Sitzungshost und RDS-CALs |
 | Hilfe für die Person am Bildschirm | Du siehst und steuerst den Bildschirm, den sie sieht; ein Schnellhilfe-Link funktioniert ohne Installation | Spiegeln (Shadowing) geht auf RD-Sitzungshost-Servern, und die Konsolensitzung lässt sich nicht spiegeln. Dafür hat Microsoft Quick Assist, bei dem die helfende Person ein Microsoft-Konto braucht |
 | Anmeldung | Konten in der Konsole, mit Zwei-Faktor-Anmeldung, LDAP und Active Directory sowie OIDC | Windows-Konten, mit empfohlener Authentifizierung auf Netzwerkebene (NLA). Anmeldung mit Microsoft Entra ID an PCs, die in Entra oder hybrid eingebunden sind, mit bedingtem Zugriff, wenn deine Organisation ihn nutzt |
@@ -71,7 +71,7 @@ Konsole für alle Geräte willst, mit Konten, Rollen und Audit-Protokoll.
   Heimrouter oder im Mobilfunknetz ohne Portweiterleitung und ohne VPN zu ihm.
   Laut Microsoft ist es nicht empfohlen, den RDP-Port eines PCs ins Internet zu
   öffnen („isn't recommended“).
-- **Mehr als Windows Pro.** Der RustDesk-Client und der NeoDesk-Client laufen
+- **Mehr als Windows Pro.** Der RustDesk-Client und NeoDesk Desktop laufen
   auch unter Windows Home, macOS und Linux.
 - **Derselbe Bildschirm wie bei der Person vor Ort.** Eine NeoDesk-Sitzung
   zeigt den Bildschirm, den die Person am Computer sieht, und genau das
@@ -83,7 +83,7 @@ Konsole für alle Geräte willst, mit Konten, Rollen und Audit-Protokoll.
   [Audit-Protokoll](/docs/console/activity) gelten für alle Computer, statt
   eines Protokolls auf jedem PC.
 - **Auch RDP-Hosts.** [RDP- und VNC-Ziele](/docs/console/remote-targets)
-  öffnen sich im Browser-Viewer über deinen Server, der ein gespeichertes
+  öffnen sich im Viewer über deinen Server, der ein gespeichertes
   Passwort selbst einträgt, sodass es nie den Browser erreicht. Der Server
   braucht dafür guacd, und diese Sitzungen haben keinen Ton, keine
   Dateiübertragung und keine Auswahl des Bildschirms.
@@ -121,7 +121,7 @@ Du kannst RDP behalten und es über NeoDesk erreichen:
 3. Wo du den Bildschirm der Person vor Ort sehen willst oder der PC nicht im
    Netz des Servers steht, rollst du einen Client aus.
    [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers)
-   beschreibt einen Einladungslink, der den NeoDesk-Client auf vielen Computern
+   beschreibt einen Einladungslink, der NeoDesk Desktop auf vielen Computern
    installiert, und ein Windows-Skript, das den normalen RustDesk-Client
    einrichtet.
 4. Für den Zugriff, wenn niemand am Computer sitzt, setzt du dort ein

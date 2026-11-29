@@ -1,12 +1,12 @@
 ---
-title: The receiver app
-description: Put the NeoDesk app on the computers you support, so people can get help, write to you and open tickets, and install it silently with an MSI.
+title: NeoDesk Companion
+description: Put NeoDesk Companion on the computers you support, so people can get help, write to you and open tickets, and install it silently with an MSI.
 order: 6.5
 related: /docs/console/quick-support, /docs/console/chat, /docs/console/add-a-computer
 icon: install_desktop
 ---
 
-The receiver app is the NeoDesk app on the computer you support. It is made
+NeoDesk Companion is the app for the computer you support. It is made
 for the person who sits there, not for the people who help: it has no
 settings, no ID or password and can't connect to other computers. Its window
 has three areas:
@@ -18,26 +18,26 @@ has three areas:
   working** and reads your answers.
 
 The company name, logo and accent colour come from your server's branding.
-[Using the NeoDesk app](/docs/console/receiver-app/using-the-app) describes
-the app for the person at the computer; you can send them that page.
+[Using NeoDesk Companion](/docs/console/companion/using-the-app) describes
+the Companion for the person at the computer; you can send them that page.
 
-The same app runs in two ways:
+The Companion runs in two ways:
 
 - **Without installing**, for [quick support](/docs/console/quick-support):
-  one session from a link, and nothing stays on the computer.
+  the quick support link hands out the Companion, it runs one session, and
+  nothing stays on the computer.
 - **Installed**, as a Windows service with an icon in the notification area.
   It joins your server by itself, shows up under **Devices** and keeps
   Messages and My tickets open between sessions.
 
-This page covers the installed app. It exists for Windows only; macOS and
-Linux don't have it yet.
+This page covers the installed Companion, which is for Windows only.
 
 ## Deploy it
 
-Open **Devices**, then **Add computers**, tab **Receiver app**. The tab needs
+Open **Devices**, then **Add computers**, tab **Silent install**. The tab needs
 the permission **Manage joining**.
 
-![The Receiver app tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:receiver-app)
+![The Silent install tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
 
 ### The token
 
@@ -48,7 +48,7 @@ filled in.
 
 Click **Create rollout token** for a token that many computers join with:
 
-![The Create token dialog with For many computers chosen, a name, Computers allowed and Expires after](shot:receiver-rollout-token)
+![The Create token dialog with For many computers chosen, a name, Computers allowed and Expires after](shot:silent-install-rollout-token)
 
 | Field | What it does |
 |---|---|
@@ -68,14 +68,14 @@ computers that joined alone; you can also raise the limit there.
 A token from **Device tokens** made **For one computer** works too, for just
 that one computer.
 
-**Folder** on the Receiver app tab is used only when the token has no folder
+**Folder** on the Silent install tab is used only when the token has no folder
 of its own.
 
 ### The download
 
-**Download installer** gives a zip with `neodesk-support.msi` and
-`install.cmd`. The MSI is the NeoDesk Support Agent release your server
-imported on the **Support agents** tab; without one, the tab says so and
+**Download installer** gives a zip, `neodesk-companion-<server-address>.zip`,
+with `neodesk-companion.msi` and `install.cmd`. The MSI is the NeoDesk Companion release your server
+imported on the **NeoDesk Companion** tab; without one, the tab says so and
 links there. Under **Processor** you pick x64 or ARM64 when the release has
 both.
 
@@ -86,7 +86,7 @@ administrator rights.
 ## Install it silently
 
 The MSI takes your server's values as properties. **MSI properties** on the
-tab shows each one with a copy button, and **Silent install** shows the whole
+tab shows each one with a copy button, and **Install command** shows the whole
 command.
 
 | Property | What goes in | Needed |
@@ -97,18 +97,18 @@ command.
 | `TOKEN` | A rollout token or a token for one computer | On **Managed** and **Locked** servers |
 | `GROUP` | A folder, by id or name. The token's own folder wins. | No |
 
-Run the command where `neodesk-support.msi` is, for example as the install
+Run the command where `neodesk-companion.msi` is, for example as the install
 command of a Win32 app in Intune, in a script of your RMM tool, or in a
 computer startup script set by group policy:
 
 ```powershell
-msiexec /i neodesk-support.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Put in the values from the tab: `SERVER` for `<id-server>`, `KEY` for
 `<server-key>`, `API` for `<api-address>`, your token for `<rollout-token>`
 and the folder's id for `<folder-id>`. Or copy the whole command from
-**Silent install**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
+**Install command**. Leave out `GROUP` when the token has a folder. Put a value in double quotes
 only when it holds a space or a quote, and double a quote inside it.
 
 When `API` is the console's address and a reverse proxy sits in front of
@@ -116,17 +116,17 @@ the console, set `TRUSTED_PROXIES` to the proxy's address on the server, as
 well as `TRUST_PROXY`. The console hands some of the app's calls, such as
 joining, to the server's API, which takes the app's address from the
 proxy's headers only from a proxy in `TRUSTED_PROXIES`. Without it every
-receiver counts as the proxy's address for the server's limits. See
+Companion counts as the proxy's address for the server's limits. See
 [Trusting the proxy](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 
 `TOKEN` is a hidden property: the MSI keeps it out of its log. A value that a
 signed configuration of the app already fixes wins over a property; the
-NeoDesk Support Agent release has none, so for its MSI the properties are
+NeoDesk Companion release has none, so for its MSI the properties are
 the only server settings.
 
 ## What happens on the computer
 
-The MSI installs the app to `C:\Program Files\NeoDesk Support Agent\` and
+The MSI installs the Companion to `C:\Program Files\NeoDesk Companion\` and
 writes the properties into `neodesk-install.txt` in that folder. The app
 reads the file only when it is in its own folder under Program Files and only
 administrators and the system can change it.
@@ -138,51 +138,53 @@ the file. An icon in the notification area opens the app for each person who
 signs in.
 
 Installing the MSI again without properties keeps the existing settings, so
-an upgrade doesn't need them.
+an upgrade doesn't need them. The Companion's MSI also updates a NeoDesk
+Support Agent installed before the rename in place: the computer keeps its ID,
+its server and its settings.
 
-An installed receiver counts as a device, also for a tenant's device limit.
+An installed Companion counts as a device, also for a tenant's device limit.
 
 ## Unattended access
 
-Your staff can connect to a computer with the installed app without anyone
+Your staff can connect to a computer with the installed Companion without anyone
 there clicking **Allow**, when the policies allow it. There is no password
 for this on the computer. The server confirms who is connecting, and the
-server and the app both check the policies.
+server and the Companion both check the policies.
 
 ### How it works
 
 Staff connect in one of two ways:
 
-- With **Connect** in the console's
-  [browser viewer](/docs/console/remote-in-browser).
-- From the NeoDesk desktop app,
+- With **Connect** in
+  [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser.
+- From NeoDesk Desktop,
   [signed in](/docs/getting-started/connect-a-client#sign-in-from-the-client)
   to your server.
 
-When the connection comes in, the app asks the server who it is. The server
+When the connection comes in, the Companion asks the server who it is. The server
 confirms the staff member when their account is enabled, has the permission
 **Connect to devices**, can see the computer, and the rules below allow
-unattended access for them at this moment. The app then checks the same
+unattended access for them at this moment. The Companion then checks the same
 rules with its own copy of the policies and lets them in. If any of this
 fails, the person at the computer gets the usual **Allow** prompt, and with
 nobody there, nobody gets in.
 
-- It works only over HTTPS: the app's API address has to start with
+- It works only over HTTPS: the Companion's API address has to start with
   `https://`, which it does when the MSI got no `API` property. Over plain
   HTTP everyone gets the **Allow** prompt. With a reverse proxy in front of
   the console, see the note on `TRUSTED_PROXIES` under
   [Install it silently](#install-it-silently).
-- Staff connecting from the desktop app need a current version of it. An
+- Staff connecting from NeoDesk Desktop need a current version of it. An
   older version gets the **Allow** prompt.
-- A desktop app that isn't signed in, or that only has a password saved in
-  the address book, gets the **Allow** prompt. The app has no permanent
+- A Desktop that isn't signed in, or that only has a password saved in
+  the address book, gets the **Allow** prompt. The Companion has no permanent
   password, so a saved password doesn't open it.
-- Connections to the app always go through a relay server. That is how the
+- Connections to the Companion always go through a relay server. That is how the
   server knows which account is on the other end.
 - A session from **Get help** isn't affected: it always starts with the
   person clicking **Allow**.
 
-The full NeoDesk desktop app follows **Session approval** and the lists of
+NeoDesk Desktop follows **Session approval** and the lists of
 staff too, when it is enrolled and the console is on HTTPS. See
 [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
 
@@ -217,7 +219,7 @@ The schedule and the lists narrow it down further:
 
 To open a computer's access policy, go to **Devices** and choose **Access
 policy** in the computer's menu or in its **Actions** tab. When your
-account can read the organization's policies, a computer with the app also
+account can read the organization's policies, a computer with the Companion also
 has an **Unattended access** section on its **Overview**, which sums up all of the above in one sentence, for example "Staff can
 connect without asking, Mon to Fri 8:00 to 18:00.", "Staff can connect
 without asking, only anna and ben." or "Someone at the computer must click
@@ -227,29 +229,29 @@ administrator account with the permission **Edit organizations** can change
 a computer's access policy.
 
 The server checks every connection against the settings as they are now. The
-app reads the policies every five minutes, so a change that lets more staff
+Companion reads the policies every five minutes, so a change that lets more staff
 in can take a few minutes to reach the computer.
 
 ### What the person at the computer sees
 
-Under **Get help**, the app says that your support can connect without
+Under **Get help**, the Companion says that your support can connect without
 asking, for example "Your company's support can connect to this computer
 without asking you, Mon to Fri 8:00 to 18:00." The days and times show only
 when the access policy has a schedule, in the computer's own time zone.
 When the policies always ask, there is no line.
 
-![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
 
 When a session starts, Windows shows a notification with the staff
 member's name and your company's, for example "Sam Keller from Fernhill IT
 connected to this computer." During the session the
-[bar at the top of the screen](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+[bar at the top of the screen](/docs/console/companion/using-the-app#the-bar-at-the-top-of-the-screen)
 shows the name the server confirmed, and the person can end the session
 with **Stop**.
 
-![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
 
-The app has no switch to turn this off. You decide it in the policies.
+The Companion has no switch to turn this off. You decide it in the policies.
 
 ### Nobody signed in
 
@@ -264,7 +266,7 @@ Each unattended session shows under **Activity**, **Audit log**:
 
 | Entry | When | Details |
 |---|---|---|
-| **Unattended session started** | The server confirmed a staff member. | The staff member, how they connected (the web console or the desktop app) and the relay session. |
+| **Unattended session started** | The server confirmed a staff member. | The staff member, how they connected (the web console or NeoDesk Desktop) and the relay session. |
 | **Unattended session ended** | The session ended. | When it started and how long it took, in seconds. |
 | **Unattended session refused** | A staff member connected and the server didn't confirm them. | The reason, for example "outside the allowed times" or "not an allowed operator". |
 
@@ -279,7 +281,7 @@ service and removes the files, including `neodesk-install.txt`. From a
 deployment tool, run as administrator where the MSI is:
 
 ```powershell
-msiexec /x neodesk-support.msi /qn
+msiexec /x neodesk-companion.msi /qn
 ```
 
 To keep people from removing it, turn off **People can remove the app** in
@@ -292,17 +294,17 @@ can still remove the app with `msiexec /x`.
 ## The offer after quick support
 
 At the end of a [quick support](/docs/console/quick-support) session, after
-the [feedback](/docs/console/quick-support/feedback), the app asks "Keep Fernhill IT support on this computer?" with
+the [feedback](/docs/console/quick-support/feedback), the Companion asks "Keep Fernhill IT support on this computer?" with
 your company's name, and **Install** or **No thanks**.
 
-![The quick support window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:receiver-offer "side by side")
+![The NeoDesk Companion window asking Keep Fernhill IT support on this computer? with Install and No thanks, in light and dark](shot:companion-offer "side by side")
 
-**Install** asks Windows for administrator rights, installs the app and
+**Install** asks Windows for administrator rights, installs the Companion and
 joins the computer to your server. It needs no token: the session carries a
 one-time admission that is valid for 24 hours, for this one computer, also
 on a **Managed** or **Locked** server. The computer lands in no folder.
 
-The app doesn't ask on a computer that has NeoDesk already, and asks only on
+The Companion doesn't ask on a computer that has NeoDesk already, and asks only on
 Windows. Turn the offer off under **Settings**, **Quick support**, with
 **Offer to install after quick support**. It is on by default and applies to
 sessions that start after the change.

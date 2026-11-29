@@ -50,11 +50,11 @@ Die Anfragen tragen den User-Agent `NeoDesk-Console/<version>` und keine Kennung
 
 ### Client-Downloads für Einladungen {#client-downloads-for-invites}
 
-Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der der Client zum Download bereitsteht. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neodeskapp/neodesk-client auf GitHub. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
+Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet eine Seite, auf der die App zum Download bereitsteht: NeoDesk Desktop bei einer Einladung, NeoDesk Companion bei der Schnellhilfe. Um sie zu füllen, sucht der Server höchstens alle sechs Stunden das neueste Release von neodeskapp/neodesk-client auf GitHub. Ein Paket lädt er herunter, wenn es zum ersten Mal jemand anfordert, prüft es gegen die signierten Prüfsummen des Releases und legt es in seinem Datenordner ab. `NEODESK_CLIENT_REPO` nennt ein anderes Repository. Mit `NEODESK_CLIENT_RELEASE_DIR` nimmt der Server die Pakete aus diesem Ordner und fragt GitHub nicht.
 
-### Support-Agenten {#support-agents}
+### Releases von NeoDesk Companion {#neodesk-companion-releases alias=support-agents}
 
-**Neueste Version importieren** auf dem Tab **Support-Agenten** unter **Geräte**, **Computer hinzufügen** lädt das neueste signierte Release des Support-Agenten von neodeskapp/neodesk-client auf GitHub herunter, oder aus dem Repository, das `NEODESK_SUPPORT_RELEASE_REPO` nennt. Bis jemand darauf klickt, wird nichts geholt.
+**Neueste Version importieren** auf dem Tab **NeoDesk Companion** unter **Geräte**, **Computer hinzufügen** lädt das neueste signierte Release des Companions von neodeskapp/neodesk-client auf GitHub herunter, oder aus dem Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt. Bis jemand darauf klickt, wird nichts geholt.
 
 ### E-Mail {#mail}
 

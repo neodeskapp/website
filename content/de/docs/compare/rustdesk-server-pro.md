@@ -42,11 +42,11 @@ VNC-Hosts in derselben Geräteliste.
 | LDAP und OIDC | Ja | Ab dem Tarif Basic |
 | Adressbuch | Persönliche Adressbücher und ein gemeinsames pro Organisation | Ja, in jedem Bezahltarif |
 | Protokolle | Aktionen in der Konsole, Ereignisse des Servers und die Verbindungs-, Dateiübertragungs- und Alarmeinträge der Clients. 90 Tage aufbewahrt | Verbindungs-, Dateiübertragungs-, Alarm- und Konsolenprotokolle. Wie viele Tage sie aufbewahrt werden, stellst du ein; 0 heißt unbegrenzt |
-| Remote Desktop im Browser | Der Web-Viewer der Konsole, in jeder Installation | Der selbst gehostete Web-Client, nur in Tarifen mit Benutzer × 10 + Geräte von mindestens 400 |
+| Remote Desktop im Browser | NeoDesk Viewer, der im Browser läuft, in jeder Installation | Der selbst gehostete Web-Client, nur in Tarifen mit Benutzer × 10 + Geräte von mindestens 400 |
 | Relay-Server | Ein Relay, eingebaut in den Server | Verteilte Relay-Server in jedem Bezahltarif. Mit einer GeoLite2-Datenbank wählt der Server selbst das nächstgelegene Relay |
 | Support | Kostenlose Hilfe auf Discord und GitHub; bezahlter Support auf Anfrage über support@neode.sk | Kundensupport von RustDesk in jedem Bezahltarif |
-| Client mit eingetragenem Server | Kein eigener Build. Der NeoDesk-Client tritt deinem Server über einen Einladungslink bei | Custom Client Generator, ab dem Tarif Basic |
-| Was sich verbindet | Der normale RustDesk-Client, der NeoDesk-Client, der unveränderte MeshAgent sowie RDP- und VNC-Hosts | Der RustDesk-Client |
+| Client mit eingetragenem Server | Kein eigener Build. NeoDesk Desktop tritt deinem Server über einen Einladungslink bei | Custom Client Generator, ab dem Tarif Basic |
+| Was sich verbindet | Der normale RustDesk-Client, NeoDesk Desktop und NeoDesk Companion, der unveränderte MeshAgent sowie RDP- und VNC-Hosts | Der RustDesk-Client |
 
 ## Was Server Pro besser kann {#what-server-pro-does-better}
 
@@ -55,7 +55,7 @@ VNC-Hosts in derselben Geräteliste.
 - **Clients mit eingebautem Server.** Der Custom Client Generator baut ab dem
   Tarif Basic einen Client, der schon auf deinen Server zeigt. NeoDesk baut
   keine eigenen Clients: Im normalen Client trägst du vier Werte ein oder
-  importierst sie als eine Zeichenkette, und nur der NeoDesk-Client richtet
+  importierst sie als eine Zeichenkette, und nur NeoDesk Desktop richtet
   sich über einen Einladungslink selbst ein.
 - **Mehrere Relays.** Jeder Bezahltarif hat verteilte Relay-Server, und der
   Server kann jede Verbindung zum nächstgelegenen schicken. NeoDesk gibt
@@ -87,7 +87,7 @@ VNC-Hosts in derselben Geräteliste.
   erstellt einen Link, der einmal für eine Stunde gilt: Die Person lädt eine
   kleine App, klickt auf **Erlauben**, und installiert wird nichts.
   [Computer hinzufügen](/docs/console/add-a-computer) erstellt einen
-  Einladungslink, der den NeoDesk-Client installiert und den Computer gleich
+  Einladungslink, der NeoDesk Desktop installiert und den Computer gleich
   genehmigt aufnimmt.
 - **Andere Gerätearten.** Computer mit dem unveränderten
   [MeshAgent](/docs/console/meshagent) und [RDP- und VNC-Hosts](/docs/console/remote-targets)

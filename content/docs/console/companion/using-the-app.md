@@ -1,11 +1,11 @@
 ---
-title: Using the NeoDesk app
+title: Using NeoDesk Companion
 description: For the person at the computer. Get help from your support team, write to them, report a problem and see who is on your screen.
 order: 1
 icon: help
 ---
 
-This page is for you if your company's IT support put the NeoDesk app on
+This page is for you if your company's IT support put NeoDesk Companion on
 your computer. With it you can ask your support team for help, write to them
 and tell them when something isn't working. You don't have to set anything
 up.
@@ -25,7 +25,7 @@ dot, and the menu shows how many are new, for example "Messages (1 new)".
 The window shows your support team's name at the top and has three areas on
 the left.
 
-![The app with Get help open: a field for the code or link, and Messages and My tickets on the left](shot:receiver-home)
+![The app with Get help open: a field for the code or link, and Messages and My tickets on the left](shot:companion-home)
 
 ## Get help
 
@@ -65,7 +65,7 @@ looks at it.
 3. If it helps, click **Add a picture of my screen** or **Add files**.
 4. Click **Send**.
 
-![The form Something isn't working with a description, a picture of the screen and a file](shot:receiver-ticket-form)
+![The form Something isn't working with a description, a picture of the screen and a file](shot:companion-ticket-form)
 
 Your name and details about this computer go with the ticket, so your support
 team knows where to look.
@@ -106,7 +106,7 @@ Your company can let its support team connect to this computer without you
 clicking **Allow**. If it does, the app says so under **Get help**, with the
 days and times when it applies:
 
-![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+![The Get help page with the line Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
 
 When someone connects this way:
 
@@ -115,7 +115,7 @@ When someone connects this way:
 - The bar at the top of the screen shows their name, as in any session. You
   can end the session with **Stop**.
 
-![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
 
 There is no switch for this in the app: your company decides it. If you
 have questions about it, ask your support team. Without the line under

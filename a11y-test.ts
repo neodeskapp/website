@@ -408,7 +408,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 					const bad: string[] = [];
 					for (const el of blocks) {
 						if (el.offsetParent === null) continue;
-						const scrolls = el.scrollWidth > el.clientWidth + 1;
+						const scrolls = el.scrollWidth > el.clientWidth;
 						const stop = el.tabIndex >= 0 && el.hasAttribute('tabindex');
 						const named = !!(el.getAttribute('aria-label') || (el.getAttribute('aria-labelledby') && document.getElementById(el.getAttribute('aria-labelledby')!)?.textContent?.trim()));
 						const region = el.getAttribute('role') === 'region';

@@ -18,7 +18,7 @@ const config: SiteConfig = {
 	// time (ND_VERSION overrides it). This one is used, with a warning, when it cannot be fetched.
 	versionUrl: 'https://api.github.com/repos/neodeskapp/neodesk/releases?per_page=30',
 	version: '3.6.0-rc.4',
-	// The desktop client's releases, for the download page. Without them the build uses the
+	// The releases of NeoDesk Desktop and NeoDesk Companion, for the download page. Without them the build uses the
 	// release src/client-release.json recorded the last time it could read them.
 	clientRepo: 'https://github.com/neodeskapp/neodesk-client',
 	clientReleasesUrl: 'https://api.github.com/repos/neodeskapp/neodesk-client/releases?per_page=30',
@@ -46,6 +46,14 @@ const config: SiteConfig = {
 	],
 	summary:
 		'NeoDesk is a remote desktop server you run yourself. It speaks the RustDesk protocol, so the normal RustDesk client connects to it, and one Go binary serves the ID server, the relay, the client API and a web console for the devices you look after. It is open source under AGPL-3.0.',
+	// Docs pages that got another address, old slug to new slug. The old address of each, in
+	// every language, gets a page that sends the visitor on to the new one, and
+	// dist/redirects.txt lists them for the web server's 301s (README.md, Renamed pages).
+	redirects: {
+		'console/receiver-app': 'console/companion',
+		'console/receiver-app/using-the-app': 'console/companion/using-the-app',
+		'command-line/reference/agents': 'command-line/reference/companion'
+	},
 	// The docs sections in sidebar order. `intro` is the paragraph on the section's own page.
 	sections: [
 		{

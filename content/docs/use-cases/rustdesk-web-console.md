@@ -37,8 +37,8 @@ These work with the stock RustDesk client, with nothing else installed:
   transfer records the clients send. See [Activity](/docs/console/activity).
 
 Telemetry, hardware inventory, client branding, Add a computer, Quick support
-and Pair with code need NeoDesk's own client. The
-[RustDesk compatibility page](/docs/development/rustdesk-compatibility#what-needs-neodesks-client)
+and Pair with code need NeoDesk's own apps. The
+[RustDesk compatibility page](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps)
 lists what needs it and why.
 
 ## Set it up

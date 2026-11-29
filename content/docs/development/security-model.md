@@ -14,7 +14,7 @@ This page describes the security design as the code implements it, for people wh
 | Internet to the ID server and relay (21115 to 21119) | RustDesk clients | Device identity, the key exchange on TCP, optional TLS, enrollment, the check of who may start a session, rate limits |
 | Internet to the client API (21121, and 21114 for clients without an API server setting), and scripts to the API (21114 on Linux and Windows) | RustDesk clients, scripts | Sign-in tokens, API keys in a header, device tokens, rate limits. On Linux and Windows, 21114 gives other hosts only the client API; the whole API is for this machine and the addresses in `API_ALLOW_FROM` |
 | Browser to the console (3375 or 5443) | People | The session cookie, the CSRF token, roles and permissions, TLS from the console or a reverse proxy |
-| Invite and quick support links on the console | Anyone with a link, NeoDesk's client | A code that works for a limited time and number of uses, a rate limit per address, see [Join and support codes](#join-and-support-codes) |
+| Invite and quick support links on the console | Anyone with a link, NeoDesk Desktop or NeoDesk Companion | A code that works for a limited time and number of uses, a rate limit per address, see [Join and support codes](#join-and-support-codes) |
 | Console to the API server | The console | Nothing crosses a network: the console calls the API server's handler in the same process, as the console's API key |
 | Console to the ID server and relay | The browser's remote desktop | A proof only this process can make, see [The browser's bridge](#the-browsers-bridge) |
 | Client to client | The remote session | Encrypted end to end by the two clients; the relay only copies bytes |
@@ -52,7 +52,7 @@ The ID server's and the relay's WebSockets accept the origins in `WS_ALLOWED_ORI
 - **Who may start one.** For each connection request the ID server works out which registered device is asking, or refuses. See [Who may start a session](/docs/development/rustdesk-compatibility#who-may-start-a-session) for the order of the checks.
 - **The relay.** The ID server records the UUID of each relay session it authorizes, with the two devices, before either reaches the relay. The relay pairs only those UUIDs, once each; a UUID that was used can't be authorized again until it expires. These tickets live only in the process's memory, which is why the ID server and the relay can't run apart. After pairing the relay copies bytes between the two ends without reading them, and closes a pair that is silent for 30 seconds.
 - **The session.** The two clients encrypt the session between themselves; the relay has no key for it.
-- **The browser viewer.** It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
+- **NeoDesk Viewer**, which runs in the browser. It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
 
 ### The browser's bridge
 
@@ -96,7 +96,7 @@ The session secret is `SESSION_SECRET`, or else the file `.session_secret` in th
 - A code is 8 symbols from an alphabet without 0, 1, I, L, O and U, about 39 bits. The server keeps only its SHA-256 hash, in `server_config`, with its kind, expiry and uses left.
 - Every route that takes a code (the page data, the package download, the Linux scripts and the redeem) counts against one limit of 20 requests a minute per address. Wrong, expired, used and revoked codes all get the same answer.
 - A join code works for 7 days unless its maker chose another lifetime (at most 30 days), for the number of uses it was made with. Its redeem approves the device whatever the join mode and gives the client the server's addresses, its key and a device token.
-- A support code works for one hour and once. Its redeem gives the quick support app a session token, kept as a hash, that opens only that session's routes. The person at the computer has to allow the session on their screen. The app then hands its session password to the server, which keeps it in memory only and gives it once to the account that made the session. The session ends when the app closes, the supporter ends it, or the app stops calling in for 3 minutes.
+- A support code works for one hour and once. Its redeem gives NeoDesk Companion a session token, kept as a hash, that opens only that session's routes. The person at the computer has to allow the session on their screen. The app then hands its session password to the server, which keeps it in memory only and gives it once to the account that made the session. The session ends when the app closes, the supporter ends it, or the app stops calling in for 3 minutes.
 - The pages and the client warn when the console runs on plain HTTP.
 
 ## Secrets the server stores

@@ -1,13 +1,13 @@
 ---
-title: Die Empfänger-App
-description: Bring die NeoDesk-App auf die Computer, die du betreust, damit Leute Hilfe holen, dir schreiben und Tickets eröffnen, und installiere sie still per MSI.
+title: NeoDesk Companion
+description: Bring NeoDesk Companion auf die Computer, die du betreust, damit Leute Hilfe holen, dir schreiben und Tickets eröffnen, und installiere ihn still per MSI.
 order: 6.5
 ---
 
-Die Empfänger-App ist die NeoDesk-App auf dem Computer, den du betreust. Sie
-ist für die Person gemacht, die daran sitzt, nicht für die Helfer: Sie hat
-keine Einstellungen, keine ID und kein Passwort und kann sich nicht mit
-anderen Computern verbinden. Ihr Fenster hat drei Bereiche:
+NeoDesk Companion ist die App für den Computer, den du betreust. Er ist für
+die Person gemacht, die daran sitzt, nicht für die Helfer: Er hat keine
+Einstellungen, keine ID und kein Passwort und kann sich nicht mit anderen
+Computern verbinden. Sein Fenster hat drei Bereiche:
 
 - **Hilfe holen**: Die Person gibt den Code oder Link ein, den du ihr gegeben
   hast, und eine Support-Sitzung beginnt.
@@ -16,27 +16,28 @@ anderen Computern verbinden. Ihr Fenster hat drei Bereiche:
   Problem und liest deine Antworten.
 
 Firmenname, Logo und Akzentfarbe kommen aus dem Branding deines Servers.
-[Die NeoDesk-App benutzen](/docs/console/receiver-app/using-the-app)
-beschreibt die App für die Person am Computer; diese Seite kannst du ihr
+[NeoDesk Companion benutzen](/docs/console/companion/using-the-app)
+beschreibt den Companion für die Person am Computer; diese Seite kannst du ihr
 schicken.
 
-Dieselbe App läuft auf zwei Arten:
+Der Companion läuft auf zwei Arten:
 
 - **Ohne Installation**, für die [Schnellhilfe](/docs/console/quick-support):
-  eine Sitzung über einen Link, und auf dem Computer bleibt nichts zurück.
-- **Installiert**, als Windows-Dienst mit einem Symbol im Infobereich. Sie
+  Der Schnellhilfe-Link gibt den Companion aus, er führt eine Sitzung aus,
+  und auf dem Computer bleibt nichts zurück.
+- **Installiert**, als Windows-Dienst mit einem Symbol im Infobereich. Er
   tritt deinem Server von selbst bei, erscheint unter **Geräte** und hält
   Nachrichten und Meine Tickets auch zwischen Sitzungen offen.
 
-Diese Seite beschreibt die installierte App. Es gibt sie nur für Windows;
-für macOS und Linux gibt es sie noch nicht.
+Diese Seite beschreibt den installierten Companion, den es nur für Windows
+gibt.
 
 ## Verteilen {#deploy-it}
 
-Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Empfänger-App**. Der Tab
-braucht die Berechtigung **Beitritt verwalten**.
+Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Stille Installation**.
+Der Tab braucht die Berechtigung **Beitritt verwalten**.
 
-![Der Tab Receiver app mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:receiver-app)
+![Der Tab Silent install mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:silent-install)
 
 ### Der Token {#the-token}
 
@@ -48,7 +49,7 @@ Download zeigt der Tab, sobald ein Token eingetragen ist.
 Klicke auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
 beitreten:
 
-![Der Dialog Create token mit gewähltem For many computers, einem Namen, Computers allowed und Expires after](shot:receiver-rollout-token)
+![Der Dialog Create token mit gewähltem For many computers, einem Namen, Computers allowed und Expires after](shot:silent-install-rollout-token)
 
 | Feld | Was es macht |
 |---|---|
@@ -69,14 +70,15 @@ in Ruhe; dort kannst du auch die Grenze erhöhen.
 Ein Token aus **Gerätetokens**, der **Für einen Computer** erstellt wurde,
 geht auch, für genau diesen einen Computer.
 
-**Ordner** auf dem Tab Empfänger-App gilt nur, wenn der Token keinen eigenen
+**Ordner** auf dem Tab Stille Installation gilt nur, wenn der Token keinen eigenen
 Ordner hat.
 
 ### Der Download {#the-download}
 
-**Installationsprogramm herunterladen** liefert ein Zip mit
-`neodesk-support.msi` und `install.cmd`. Das MSI ist das NeoDesk Support
-Agent Release, das dein Server auf dem Tab **Support-Agenten** importiert hat;
+**Installationsprogramm herunterladen** liefert ein Zip,
+`neodesk-companion-<server-address>.zip`, mit `neodesk-companion.msi` und
+`install.cmd`. Das MSI ist das Release von
+NeoDesk Companion, das dein Server auf dem Tab **NeoDesk Companion** importiert hat;
 ohne eines sagt der Tab das und verlinkt dorthin. Unter **Prozessor** wählst
 du x64 oder ARM64, wenn das Release beides hat.
 
@@ -87,8 +89,8 @@ es keine Administratorrechte hat.
 ## Still installieren {#install-it-silently}
 
 Das MSI nimmt die Werte deines Servers als Eigenschaften. **MSI-Eigenschaften**
-auf dem Tab zeigt jede mit einer Kopieren-Schaltfläche, **Stille
-Installation** den ganzen Befehl.
+auf dem Tab zeigt jede mit einer Kopieren-Schaltfläche, **Installationsbefehl**
+den ganzen Befehl.
 
 | Eigenschaft | Was hinein gehört | Nötig |
 |---|---|---|
@@ -98,18 +100,18 @@ Installation** den ganzen Befehl.
 | `TOKEN` | Ein Rollout-Token oder ein Token für einen Computer | Auf Servern im Modus **Verwaltet** und **Gesperrt** |
 | `GROUP` | Ein Ordner, als ID oder Name. Der eigene Ordner des Tokens hat Vorrang. | Nein |
 
-Führe den Befehl dort aus, wo `neodesk-support.msi` liegt, zum Beispiel als
+Führe den Befehl dort aus, wo `neodesk-companion.msi` liegt, zum Beispiel als
 Installationsbefehl einer Win32-App in Intune, in einem Skript deines
 RMM-Werkzeugs oder in einem Computer-Startskript per Gruppenrichtlinie:
 
 ```powershell
-msiexec /i neodesk-support.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
+msiexec /i neodesk-companion.msi /qn SERVER=<id-server> KEY=<server-key> API=<api-address> TOKEN=<rollout-token> GROUP=<folder-id>
 ```
 
 Setz die Werte vom Tab ein: `SERVER` für `<id-server>`, `KEY` für
 `<server-key>`, `API` für `<api-address>`, deinen Token für
 `<rollout-token>` und die ID des Ordners für `<folder-id>`. Oder kopiere den
-ganzen Befehl aus **Stille Installation**. Lass `GROUP` weg, wenn der Token
+ganzen Befehl aus **Installationsbefehl**. Lass `GROUP` weg, wenn der Token
 einen Ordner hat. Setze einen Wert nur dann
 in doppelte Anführungszeichen, wenn er ein Leerzeichen oder ein
 Anführungszeichen enthält, und verdopple ein Anführungszeichen darin.
@@ -119,19 +121,19 @@ Konsole, setz auf dem Server `TRUSTED_PROXIES` auf die Adresse des Proxys,
 zusätzlich zu `TRUST_PROXY`. Die Konsole gibt einige Aufrufe der App, etwa
 den Beitritt, an die API des Servers weiter, und die nimmt die Adresse der
 App nur von einem Proxy in `TRUSTED_PROXIES` aus dessen Headern. Ohne das
-zählt jede Empfänger-App für die Limits des Servers als die Adresse des
+zählt jeder Companion für die Limits des Servers als die Adresse des
 Proxys. Siehe
 [Dem Proxy vertrauen](/docs/operations/reverse-proxy-tls#trusting-the-proxy).
 
 `TOKEN` ist eine verborgene Eigenschaft: Das MSI hält sie aus seinem Protokoll
 heraus. Ein Wert, den eine signierte Konfiguration der App schon festlegt,
-hat Vorrang vor einer Eigenschaft; das NeoDesk Support Agent Release hat
+hat Vorrang vor einer Eigenschaft; das Release von NeoDesk Companion hat
 keine, für sein MSI sind die Eigenschaften also die einzigen
 Servereinstellungen.
 
 ## Was auf dem Computer passiert {#what-happens-on-the-computer}
 
-Das MSI installiert die App nach `C:\Program Files\NeoDesk Support Agent\`
+Das MSI installiert den Companion nach `C:\Program Files\NeoDesk Companion\`
 und schreibt die Eigenschaften in `neodesk-install.txt` in diesem Ordner. Die
 App liest die Datei nur, wenn sie in ihrem eigenen Ordner unter Program Files
 liegt und nur Administratoren und das System sie ändern können.
@@ -143,56 +145,59 @@ der Datei. Ein Symbol im Infobereich öffnet die App für jede Person, die sich
 anmeldet.
 
 Wird das MSI noch einmal ohne Eigenschaften installiert, bleiben die
-bisherigen Einstellungen; ein Update braucht sie also nicht.
+bisherigen Einstellungen; ein Update braucht sie also nicht. Das MSI des
+Companions aktualisiert auch einen NeoDesk Support Agent, der vor der
+Umbenennung installiert wurde, an Ort und Stelle: Der Computer behält seine
+ID, seinen Server und seine Einstellungen.
 
-Eine installierte Empfänger-App zählt als Gerät, auch für die Gerätegrenze
+Ein installierter Companion zählt als Gerät, auch für die Gerätegrenze
 eines Tenants.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
-Deine Mitarbeiter können sich mit einem Computer mit der installierten App
-verbinden, ohne dass dort jemand auf **Erlauben** klickt, wenn die
+Deine Mitarbeiter können sich mit einem Computer mit dem installierten
+Companion verbinden, ohne dass dort jemand auf **Erlauben** klickt, wenn die
 Richtlinien es erlauben. Auf dem Computer gibt es dafür kein Passwort. Der
-Server bestätigt, wer sich verbindet, und Server und App prüfen beide die
-Richtlinien.
+Server bestätigt, wer sich verbindet, und Server und Companion prüfen beide
+die Richtlinien.
 
 ### So funktioniert es {#how-it-works}
 
 Mitarbeiter verbinden sich auf einem von zwei Wegen:
 
-- Mit **Verbinden** im
-  [Browser-Viewer](/docs/console/remote-in-browser) der Konsole.
-- Aus der NeoDesk-Desktop-App, die bei deinem Server
+- Mit **Verbinden** in
+  [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft.
+- Aus NeoDesk Desktop, das bei deinem Server
   [angemeldet](/docs/getting-started/connect-a-client#sign-in-from-the-client)
   ist.
 
-Wenn die Verbindung ankommt, fragt die App den Server, wer das ist. Der
+Wenn die Verbindung ankommt, fragt der Companion den Server, wer das ist. Der
 Server bestätigt den Mitarbeiter, wenn sein Konto aktiv ist, das Recht
 **Mit Geräten verbinden** hat, den Computer sehen kann und die Regeln unten
-den Zugriff ohne Nachfrage für ihn in diesem Moment erlauben. Die App prüft
-dann dieselben Regeln mit ihrer eigenen Kopie der Richtlinien und lässt ihn
+den Zugriff ohne Nachfrage für ihn in diesem Moment erlauben. Der Companion prüft
+dann dieselben Regeln mit seiner eigenen Kopie der Richtlinien und lässt ihn
 hinein. Klappt davon etwas nicht, bekommt die Person am Computer die übliche
 Frage mit **Erlauben**, und ist niemand da, kommt niemand hinein.
 
-- Es geht nur über HTTPS: Die API-Adresse der App muss mit `https://`
+- Es geht nur über HTTPS: Die API-Adresse des Companions muss mit `https://`
   beginnen. So ist es, wenn das MSI keine Eigenschaft `API` bekommen hat.
   Über einfaches HTTP bekommt jeder die Frage mit **Erlauben**. Steht ein
   Reverse Proxy vor der Konsole, beachte den Hinweis zu `TRUSTED_PROXIES`
   unter [Still installieren](#install-it-silently).
-- Mitarbeiter, die sich aus der Desktop-App verbinden, brauchen eine
+- Mitarbeiter, die sich aus NeoDesk Desktop verbinden, brauchen eine
   aktuelle Version davon. Eine ältere Version bekommt die Frage mit
   **Erlauben**.
-- Eine Desktop-App, die nicht angemeldet ist oder nur ein im Adressbuch
-  gespeichertes Passwort hat, bekommt die Frage mit **Erlauben**. Die App
+- Ein Desktop, der nicht angemeldet ist oder nur ein im Adressbuch
+  gespeichertes Passwort hat, bekommt die Frage mit **Erlauben**. Der Companion
   hat kein dauerhaftes Passwort, also öffnet sie ein gespeichertes Passwort
   nicht.
-- Verbindungen zur App laufen immer über einen Relay-Server. So weiß der
+- Verbindungen zum Companion laufen immer über einen Relay-Server. So weiß der
   Server, welches Konto am anderen Ende ist.
 - Eine Sitzung über **Hilfe holen** ändert sich nicht: Sie beginnt immer
   damit, dass die Person auf **Erlauben** klickt.
 
-Auch die vollständige NeoDesk-Desktop-App folgt **Freigabe von Sitzungen**
-und den Listen der Mitarbeiter, wenn sie beigetreten ist und die Konsole
+Auch NeoDesk Desktop folgt **Freigabe von Sitzungen**
+und den Listen der Mitarbeiter, wenn es beigetreten ist und die Konsole
 über HTTPS läuft. Siehe
 [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 
@@ -231,7 +236,7 @@ Zeitplan und Listen grenzen das weiter ein:
 Die Zugriffsrichtlinie eines Computers öffnest du unter **Geräte** mit
 **Zugriffsrichtlinie** im Menü des Computers oder in seinem Tab
 **Aktionen**. Kann dein Konto die Richtlinien der Organisation lesen, hat
-ein Computer mit der App auf seiner **Übersicht** auch einen Abschnitt
+ein Computer mit dem Companion auf seiner **Übersicht** auch einen Abschnitt
 **Unbeaufsichtigter Zugriff**, der das alles in einem Satz sagt, zum
 Beispiel „Mitarbeiter können sich ohne Nachfrage verbinden, Mo bis Fr 8:00
 bis 18:00.“, „Mitarbeiter können sich ohne Nachfrage verbinden, nur anna
@@ -242,32 +247,32 @@ kann die Zugriffsrichtlinie eines Computers nur ein Administratorkonto mit
 dem Recht **Organisationen bearbeiten**.
 
 Der Server prüft jede Verbindung mit den Einstellungen, wie sie gerade
-sind. Die App liest die Richtlinien alle fünf Minuten, daher kann eine
+sind. Der Companion liest die Richtlinien alle fünf Minuten, daher kann eine
 Änderung, die mehr Mitarbeiter hineinlässt, ein paar Minuten brauchen, bis
 sie auf dem Computer ankommt.
 
 ### Was die Person am Computer sieht {#what-the-person-at-the-computer-sees}
 
-Unter **Hilfe holen** sagt die App, dass sich dein Support ohne Nachfrage
+Unter **Hilfe holen** sagt der Companion, dass sich dein Support ohne Nachfrage
 verbinden kann, zum Beispiel „Der Support deiner Firma kann sich ohne
 Nachfrage mit diesem Computer verbinden, Mo bis Fr 8:00 bis 18:00.“ Tage
 und Zeiten stehen nur da, wenn die Zugriffsrichtlinie einen Zeitplan hat,
 und zwar in der Zeitzone des Computers. Fragen die Richtlinien immer, gibt
 es keine Zeile.
 
-![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:receiver-unattended)
+![Die Seite Get help mit der Zeile Your company's support can connect to this computer without asking you, Mon to Fri 8:00 to 18:00](shot:companion-unattended)
 
 Wenn eine Sitzung beginnt, zeigt Windows eine Benachrichtigung mit dem
 Namen des Mitarbeiters und deiner Firma, zum Beispiel „Sam Keller von
 Fernhill IT hat sich mit diesem Computer verbunden.“ Während der Sitzung
 zeigt die
-[Leiste oben auf dem Bildschirm](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+[Leiste oben auf dem Bildschirm](/docs/console/companion/using-the-app#the-bar-at-the-top-of-the-screen)
 den Namen, den der Server bestätigt hat, und die Person kann die Sitzung
 mit **Beenden** beenden.
 
-![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:receiver-notification)
+![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
 
-Die App hat keinen Schalter, um das auszuschalten. Das entscheidest du in
+Der Companion hat keinen Schalter, um das auszuschalten. Das entscheidest du in
 den Richtlinien.
 
 ### Niemand angemeldet {#nobody-signed-in}
@@ -284,7 +289,7 @@ Jede Sitzung ohne Nachfrage steht unter **Aktivität**, **Audit-Protokoll**:
 
 | Eintrag | Wann | Details |
 |---|---|---|
-| **Sitzung ohne Nachfrage begonnen** | Der Server hat einen Mitarbeiter bestätigt. | Der Mitarbeiter, worüber er sich verbunden hat (die Webkonsole oder die Desktop-App) und die Relay-Sitzung. |
+| **Sitzung ohne Nachfrage begonnen** | Der Server hat einen Mitarbeiter bestätigt. | Der Mitarbeiter, worüber er sich verbunden hat (die Webkonsole oder NeoDesk Desktop) und die Relay-Sitzung. |
 | **Sitzung ohne Nachfrage beendet** | Die Sitzung ist zu Ende. | Wann sie begonnen hat und wie lange sie gedauert hat, in Sekunden. |
 | **Sitzung ohne Nachfrage abgelehnt** | Ein Mitarbeiter hat sich verbunden, und der Server hat ihn nicht bestätigt. | Der Grund, zum Beispiel „außerhalb der erlaubten Zeiten“ oder „kein erlaubter Mitarbeiter“. |
 
@@ -299,7 +304,7 @@ Dienst und entfernt die Dateien, auch `neodesk-install.txt`. Aus einem
 Verteilungswerkzeug führst du als Administrator dort, wo das MSI liegt, aus:
 
 ```powershell
-msiexec /x neodesk-support.msi /qn
+msiexec /x neodesk-companion.msi /qn
 ```
 
 Damit Leute die App nicht entfernen, schalte **Personen können die App
@@ -313,20 +318,20 @@ die App mit `msiexec /x` trotzdem entfernen.
 ## Das Angebot nach der Schnellhilfe {#the-offer-after-quick-support}
 
 Am Ende einer [Schnellhilfe](/docs/console/quick-support)-Sitzung, nach der
-[Rückmeldung](/docs/console/quick-support/feedback), fragt die App „Den Support von Fernhill IT auf diesem Computer
+[Rückmeldung](/docs/console/quick-support/feedback), fragt der Companion „Den Support von Fernhill IT auf diesem Computer
 behalten?“ mit dem Namen deiner Firma, dazu **Installieren** oder
 **Nein, danke**.
 
-![Das Schnellhilfe-Fenster mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:receiver-offer "side by side")
+![Das Fenster von NeoDesk Companion mit der Frage Keep Fernhill IT support on this computer?, Install und No thanks, hell und dunkel](shot:companion-offer "side by side")
 
-**Installieren** fragt Windows nach Administratorrechten, installiert die App
-und lässt den Computer deinem Server beitreten. Einen Token braucht es nicht:
+**Installieren** fragt Windows nach Administratorrechten, installiert den
+Companion und lässt den Computer deinem Server beitreten. Einen Token braucht es nicht:
 Die Sitzung bringt eine einmalige Zulassung mit, die 24 Stunden gilt, für
 genau diesen Computer, auch auf einem Server im Modus **Verwaltet** oder
 **Gesperrt**. Der Computer kommt in keinen Ordner.
 
-Auf einem Computer, der schon NeoDesk hat, fragt die App nicht, und sie fragt
-nur unter Windows. Schalte das Angebot unter **Einstellungen**,
+Auf einem Computer, der schon NeoDesk hat, fragt der Companion nicht, und er
+fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**,
 **Schnellhilfe** mit **Nach der Schnellhilfe die Installation anbieten** aus.
 Es ist anfangs an und gilt für Sitzungen, die nach der Änderung beginnen.
 

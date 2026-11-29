@@ -14,7 +14,7 @@ eigenständiges Projekt. Das meiste, was NeoDesk heute ausmacht, hat als Arbeit
 von BetterDesk angefangen, und UNITRONIX hält weiterhin das Urheberrecht, das
 NOTICE.md von NeoDesk nennt. Entsprechend viel haben die beiden gemeinsam: ein
 Go-Programm statt hbbs und hbbr, die Client-API für den normalen
-RustDesk-Client, LDAP und OIDC, Organisationen, den Viewer im Browser,
+RustDesk-Client, LDAP und OIDC, Organisationen, NeoDesk Viewer im Browser,
 MeshAgent-Geräte, RDP- und VNC-Hosts und CDAP. Diese Seite zeigt, wo sie sich
 unterscheiden. Alles, was hier über BetterDesk steht, stammt aus seinem eigenen
 Repository, den Wiki-Seiten, dem Changelog und den Releases, gelesen am
@@ -49,9 +49,9 @@ Shell oder Schreibzugriff auf Dateien des Servers geben darf.
 | Signierte Releases | Die Update-Funktion des Servers und der Linux-Installer lehnen ein Release ohne gültige Signatur ab | Die Update-Funktion der Konsole verlangt ein signiertes Manifest nur, wenn ein Schlüssel eingetragen ist oder `UPDATE_REQUIRE_SIGNED_MANIFEST=true` gesetzt ist |
 | Datenbank | SQLite oder PostgreSQL | Standardmäßig SQLite, oder PostgreSQL |
 | Anmeldung | Passwort mit Codes aus einer Authenticator-App, LDAP oder Active Directory, OIDC. Verzeichnis- und OIDC-Konten melden sich auch im normalen RustDesk-Client an | Passwort mit Codes aus einer Authenticator-App, wahlweise ein Code per E-Mail, LDAP oder Active Directory, OIDC. LDAP und OIDC gehen auch im normalen RustDesk-Client |
-| Eigener Desktop-Client | NeoDesk Client 1.5.0 für Windows, macOS und Linux, ein Fork des RustDesk-Clients. Er tritt deinem Server über einen Einladungslink bei | BetterDesk Client 1.5.0 für Windows, macOS und Linux, ein Fork des RustDesk-Clients. Die Tauri-Apps für Verwaltung und Agent sind Alpha |
-| Hilfe ohne Einrichtung | Schnellhilfe: ein Link, der einmal für eine Stunde gilt. Die Person startet eine kleine App und klickt auf **Erlauben**; installiert wird nichts | Der Support Agent, eine App nur für eingehende Verbindungen, die die Person startet und die ein Operator mit einem Einmalcode koppelt |
-| Was sich verbindet | Der normale RustDesk-Client, der NeoDesk-Client, der unveränderte MeshAgent, RDP- und VNC-Hosts, CDAP-Geräte | Der normale RustDesk-Client, der BetterDesk-Client und der Support Agent, MeshAgent, RDP- und VNC-Hosts, CDAP-Geräte |
+| Eigener Desktop-Client | NeoDesk Desktop für Windows, macOS und Linux, ein Fork des RustDesk-Clients. Er tritt deinem Server über einen Einladungslink bei | BetterDesk Client 1.5.0 für Windows, macOS und Linux, ein Fork des RustDesk-Clients. Die Tauri-Apps für Verwaltung und Agent sind Alpha |
+| Hilfe ohne Einrichtung | Schnellhilfe: ein Link, der einmal für eine Stunde gilt. Die Person startet NeoDesk Companion und klickt auf **Erlauben**; installiert wird nichts | Der Support Agent, eine App nur für eingehende Verbindungen, die die Person startet und die ein Operator mit einem Einmalcode koppelt |
+| Was sich verbindet | Der normale RustDesk-Client, NeoDesk Desktop und NeoDesk Companion, der unveränderte MeshAgent, RDP- und VNC-Hosts, CDAP-Geräte | Der normale RustDesk-Client, der BetterDesk-Client und der Support Agent, MeshAgent, RDP- und VNC-Hosts, CDAP-Geräte |
 | Remote Desktop im Browser | Ja, mit Dateiübertragung in beide Richtungen und Aufnahme als WebM-Datei | Ja, mit Aufnahme als WebM-Datei. Der Changelog nennt Dateiübertragung im Browser |
 | Shell auf dem Server in der Konsole | Nein | Ja: ein Reiter Terminal unter Server Management, für die Rollen Super Admin und Server Admin |
 | Dateien auf dem Server in der Konsole | Nur lesen: durchsuchen und ansehen | Durchsuchen, lesen, schreiben, Ordner anlegen, umbenennen und löschen |
@@ -99,13 +99,13 @@ Shell oder Schreibzugriff auf Dateien des Servers geben darf.
   Server, und die Dateien des Servers lassen sich nur lesen. Mit einer
   gestohlenen Admin-Sitzung kann niemand über die Konsole eine Shell öffnen
   oder Dateien auf dem Server ändern.
-- **Eigener Client und Beitritt per Link.** [Computer hinzufügen](/docs/console/add-a-computer)
-  erstellt einen Einladungslink, der den NeoDesk-Client installiert und den
+- **Eigene Apps und Beitritt per Link.** [Computer hinzufügen](/docs/console/add-a-computer)
+  erstellt einen Einladungslink, der NeoDesk Desktop installiert und den
   Computer gleich genehmigt aufnimmt. Die [Schnellhilfe](/docs/console/quick-support)
-  erstellt einen Link, der einmal für eine Stunde gilt: Die Person lädt eine
-  kleine App, klickt auf **Erlauben**, und installiert wird nichts. Der normale
-  RustDesk-Client funktioniert weiter wie bisher; was den NeoDesk-Client
-  braucht, steht unter [Kompatibilität mit RustDesk](/docs/development/rustdesk-compatibility#what-needs-neodesks-client).
+  erstellt einen Link, der einmal für eine Stunde gilt: Die Person lädt
+  NeoDesk Companion, klickt auf **Erlauben**, und installiert wird nichts. Der normale
+  RustDesk-Client funktioniert weiter wie bisher; was die Apps von
+  NeoDesk brauchen, steht unter [Kompatibilität mit RustDesk](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps).
 - **Doku auf der Website.** Die Dokumentation von NeoDesk steht unter
   docs.neode.sk, auf Englisch und Deutsch, mit Screenshots der Konsole.
 
@@ -161,8 +161,8 @@ Rechne mit einer frischen Installation und beachte Folgendes:
   **Offen**, solange die Clients zurückkommen; siehe
   [Die Clients wieder hereinlassen](/docs/getting-started/migrate-from-rustdesk#let-the-clients-back-in).
 - **Die eigenen Apps von BetterDesk.** Die Doku von NeoDesk beschreibt den
-  normalen RustDesk-Client und den NeoDesk-Client, nicht den Client oder den
-  Support Agent von BetterDesk. Gib diesen Computern den NeoDesk-Client über
+  normalen RustDesk-Client und NeoDesk Desktop, nicht den Client oder den
+  Support Agent von BetterDesk. Gib diesen Computern NeoDesk Desktop über
   [Computer hinzufügen](/docs/console/add-a-computer) oder den normalen
   RustDesk-Client.
 

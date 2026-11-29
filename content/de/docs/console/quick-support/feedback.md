@@ -44,7 +44,7 @@ Die App fragt nur nach einer Sitzung, die die Person erlaubt hat. Unter
 „Die Sitzung ist beendet“ und der Übersicht über die Sitzung zeigt sie
 „Wie war's?“ mit deinen Fragen, dazu **Feedback senden** oder **Schließen**.
 
-![Die Schnellhilfe-App nach der Sitzung mit der Frage How did it go?, fünf Sternen und einem Textfeld, hell und dunkel](shot:quick-support-feedback-app "side by side")
+![NeoDesk Companion nach der Sitzung mit der Frage How did it go?, fünf Sternen und einem Textfeld, hell und dunkel](shot:quick-support-feedback-app "side by side")
 
 **Feedback senden** geht, sobald alle Pflichtfragen eine Antwort haben. Eine
 Sitzung nimmt eine Antwort an. **Schließen** beendet die App, ohne etwas zu
@@ -52,7 +52,7 @@ senden.
 
 Nach der Rückmeldung kann die App unter Windows anbieten, auf dem Computer zu
 bleiben. Siehe
-[Das Angebot nach der Schnellhilfe](/docs/console/receiver-app#the-offer-after-quick-support).
+[Das Angebot nach der Schnellhilfe](/docs/console/companion#the-offer-after-quick-support).
 Wer die App bei der Rückmeldung schließt, überspringt auch dieses Angebot.
 
 ## Die Antworten lesen {#read-the-answers}

@@ -12,13 +12,13 @@ Das ist ein technischer Prozess zum Herkunftsnachweis und keine Rechtsberatung. 
 
 Status: **Prüfung erforderlich.**
 
-Der NeoDesk Support Agent ist ein NeoDesk-Produkt. Seine Kompatibilitätsschnittstelle zum normalen Desktop-Client darf nicht als Fork, als Klon, als unabhängig lizenzierbare Komponente oder als Clean-Room-Implementierung bezeichnet werden, bis dieses Register und die Nachweise dazu geprüft sind. Für den Server gilt dasselbe: Stelle in Code, Dokumentation und Release Notes keine Behauptung über Clean-Room-Entwicklung oder eine Neulizenzierung auf, bis das Register geprüft ist.
+NeoDesk Companion ist ein NeoDesk-Produkt. Seine Kompatibilitätsschnittstelle zum normalen Desktop-Client darf nicht als Fork, als Klon, als unabhängig lizenzierbare Komponente oder als Clean-Room-Implementierung bezeichnet werden, bis dieses Register und die Nachweise dazu geprüft sind. Für den Server gilt dasselbe: Stelle in Code, Dokumentation und Release Notes keine Behauptung über Clean-Room-Entwicklung oder eine Neulizenzierung auf, bis das Register geprüft ist.
 
 ### Was die Prüfung umfasst {#what-the-review-covers}
 
 - Die Protokollschemas in `neodesk-server/protos/`, die Kopie, die die Konsole ausliefert (`neodesk-server/console/static/files/protos/`), und den daraus erzeugten Code (`neodesk-server/proto/` und `web-ui/src/lib/remote/client/generated/`).
 - Kompatibilitäts-Framing, Kryptografie, erzeugte Client-Konfiguration und Test-Fixtures.
-- Binaries des Support Agent mit eigenem Branding und ihre Hinweise zu Drittkomponenten.
+- Binaries des Companions mit eigenem Branding und ihre Hinweise zu Drittkomponenten.
 
 Ein Protokollname, eine Portnummer oder eine von außen sichtbare Interoperabilität gilt nie als Beweis, dass eine Implementierung unabhängig geschrieben wurde.
 
@@ -45,9 +45,9 @@ Für Mitwirkende heißt das:
 - Kopiere keinen externen Quellcode, keine erzeugten Artefakte, keine Kommentare und keine Test-Fixtures. Implementiere nur anhand der eigenen Spezifikationen von NeoDesk und unabhängig geschriebener Black-Box-Testvektoren.
 - Füge keine direkten Importe von externem Quellcode hinzu, keine Anleitungen, Upstream-Code zu klonen oder zu bauen, und keine kopierten Protokollartefakte. Die einzige Ausnahme ist ein ausdrücklich genehmigtes Test-Fixture für die Kompatibilität, das seine Quellenangabe und seinen Hinweis trägt.
 
-## Die Grenze des Support Agent {#the-support-agent-boundary}
+## Die Grenze des Companions {#the-companion-boundary alias=the-support-agent-boundary}
 
-Jede Kompatibilität des Support Agent mit dem Protokoll des Desktop-Clients muss hinter einem ausdrücklich benannten Kompatibilitätsadapter mit einer schmalen API liegen:
+Jede Kompatibilität des Companions mit dem Protokoll des Desktop-Clients muss hinter einem ausdrücklich benannten Kompatibilitätsadapter mit einer schmalen API liegen:
 
 ```text
 Compatibility adapter -> Session authorizer -> Passive session core -> Platform services

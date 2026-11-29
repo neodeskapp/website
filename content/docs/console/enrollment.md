@@ -19,14 +19,14 @@ The join mode decides whether a new device can join the server by itself or has 
 
 The side column of **Join requests** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode, or uses **Open** when the variable isn't set. The installers and the Docker container set `managed` for a new install.
 
-The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Devices**, **Add computers**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk clients send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
+The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Devices**, **Add computers**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk Desktop and NeoDesk Companion send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
 
 ### One computer or many {#token-kinds}
 
 **Create token** asks what the token is for:
 
 - **For one computer**: it works only for the first computer that joins with it.
-- **For many computers**: a rollout token, for example for the [receiver app's installer](/docs/console/receiver-app). Computers join with it until it expires or **Computers allowed** is reached. Both are required; the dialog starts at 100 computers and 30 days. Each computer gets its own access, so the rollout token never signs in as any of them.
+- **For many computers**: a rollout token, for example for [NeoDesk Companion's silent install](/docs/console/companion#install-it-silently). Computers join with it until it expires or **Computers allowed** is reached. Both are required; the dialog starts at 100 computers and 30 days. Each computer gets its own access, so the rollout token never signs in as any of them.
 
 Both kinds can name a **Folder** and **Policies**: a computer that joins with the token goes into that folder and gets the [policies](/docs/console/policies) of that organization. On **Device tokens**, a rollout token shows how many computers joined and how many places are left, for example "12 joined, 88 left". You can raise its limit later but not its expiry. Revoking it stops new computers from joining; computers that already joined keep working.
 

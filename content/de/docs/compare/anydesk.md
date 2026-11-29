@@ -11,8 +11,8 @@ logo: anydesk.svg
 AnyDesk ist ein Dienst für Fernwartung mit Jahresabos. Der oberste Tarif,
 Ultimate, läuft wahlweise in der Cloud von AnyDesk oder On-Premises, auf einer
 Appliance in deinem Netz. NeoDesk ist ein Server, den du selbst betreibst, Open
-Source unter der AGPL-3.0, mit dem sich der RustDesk-Client und der eigene
-Client von NeoDesk verbinden. Alles, was hier über AnyDesk steht, stammt aus
+Source unter der AGPL-3.0, mit dem sich der RustDesk-Client und die eigenen
+Apps von NeoDesk verbinden. Alles, was hier über AnyDesk steht, stammt aus
 dem Hilfe-Center von AnyDesk, gelesen am 25. November 2026 und aufgeführt
 unter [Quellen](#sources).
 
@@ -41,8 +41,8 @@ schon den RustDesk-Client nutzen.
 | Verzeichnis und Single Sign-on | LDAP und Active Directory sowie OIDC, in jeder Installation | OIDC und LDAP bei Ultimate Cloud |
 | API | Eine HTTP-API mit API-Schlüsseln | Eine REST-API bei Standard, Advanced, Ultimate Cloud und On-Premises |
 | Konsole | Die Web-Konsole auf deinem Server | Das Portal my.anydesk |
-| Handys und Tablets | Handys steuern über die RustDesk-App. Der Browser-Viewer von NeoDesk läuft auf Tablets | Eigene Apps von AnyDesk. Die Android-App startet und empfängt Sitzungen; Android ab 5 und Fire OS ab 4 lassen sich mit einem Steuerungs-Plugin fernsteuern. iOS und iPadOS ab 16 lassen sich nicht fernsteuern, und um dich von dort zu verbinden, brauchst du einen bezahlten ausgehenden Client. ChromeOS-Geräte mit Play Store kannst du ansehen, aber nicht steuern |
-| Erreichbare Computer | Geräte mit dem RustDesk-Client, der NeoDesk-Client unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows ab XP SP2 und Windows Server ab 2003 SP2, macOS ab 11, Linux mit Xorg für eingehende Sitzungen (Wayland nur für ausgehende), Raspberry Pi OS ab 12 (ARM64). tvOS 16 kann nur ausgehende Sitzungen |
+| Handys und Tablets | Handys steuern über die RustDesk-App. NeoDesk Viewer läuft im Browser, auch auf Tablets | Eigene Apps von AnyDesk. Die Android-App startet und empfängt Sitzungen; Android ab 5 und Fire OS ab 4 lassen sich mit einem Steuerungs-Plugin fernsteuern. iOS und iPadOS ab 16 lassen sich nicht fernsteuern, und um dich von dort zu verbinden, brauchst du einen bezahlten ausgehenden Client. ChromeOS-Geräte mit Play Store kannst du ansehen, aber nicht steuern |
+| Erreichbare Computer | Geräte mit dem RustDesk-Client, NeoDesk Desktop unter Windows, macOS und Linux, der MeshAgent sowie RDP- und VNC-Hosts | Windows ab XP SP2 und Windows Server ab 2003 SP2, macOS ab 11, Linux mit Xorg für eingehende Sitzungen (Wayland nur für ausgehende), Raspberry Pi OS ab 12 (ARM64). tvOS 16 kann nur ausgehende Sitzungen |
 
 Die Tarife von AnyDesk laut Lizenzseite:
 
@@ -89,7 +89,7 @@ und einen Namespace als Add-on.
   [Benutzer und Rollen](/docs/people/users-and-roles) legen fest, was jemand
   darf und welche Geräte die Person sieht.
 - **RDP und VNC.** [RDP- und VNC-Hosts](/docs/console/remote-targets) öffnest
-  du im Browser-Viewer, ohne Agent auf dem Host.
+  du im Viewer, ohne Agent auf dem Host.
 - **Keine Analysedaten.** NeoDesk schickt keine Analysedaten, Absturzberichte
   oder Nutzungsdaten.
 
@@ -122,7 +122,7 @@ NeoDesk übernimmt nichts aus AnyDesk, du richtest die Geräte also neu ein:
    [Linux](/docs/getting-started/linux) oder unter [Windows](/docs/getting-started/windows),
    und stelle die Konsole hinter [TLS](/docs/operations/reverse-proxy-tls).
 2. Rolle einen Client aus. [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers)
-   beschreibt einen Einladungslink, der den NeoDesk-Client auf vielen Computern
+   beschreibt einen Einladungslink, der NeoDesk Desktop auf vielen Computern
    installiert, und ein Windows-Skript, das den normalen RustDesk-Client
    einrichtet.
 3. Für den Zugriff, wenn niemand am Computer sitzt, setzt du dort ein

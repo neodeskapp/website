@@ -1,6 +1,6 @@
 ---
 title: Icons
-description: Material Symbols Outlined at the 20 px design, one icon for each meaning, the same in the console and the desktop client.
+description: Material Symbols Outlined at the 20 px design, one icon for each meaning, the same in the console and the apps.
 order: 3
 icon: interests
 ---
@@ -9,7 +9,7 @@ NeoDesk uses one icon set: Material Symbols Outlined, self-hosted, with no
 fill, weight 400, grade 0 and the optical size of the 20 px design. In the
 console that is the `.material-icons` class in `web-ui/src/lib/styles/base.css`,
 18 px by default and 20 px in icon-only buttons (`--icon-btn-glyph`). The same
-action gets the same icon in the console and in the desktop client.
+action gets the same icon in the console and in NeoDesk Desktop.
 
 ## One icon per meaning
 

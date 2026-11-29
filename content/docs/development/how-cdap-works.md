@@ -5,13 +5,13 @@ order: 13
 icon: hub
 ---
 
-CDAP stands for **Connected Device Access Protocol**. It is NeoDesk's protocol for devices that can't run the NeoDesk client: sensors, controllers, cameras, network devices, SCADA systems and agents. Such a device connects to the server, and CDAP gives the console access to it: its values, its controls, and for some devices a terminal, its screen, a video stream or its files.
+CDAP stands for **Connected Device Access Protocol**. It is NeoDesk's protocol for devices that can't run NeoDesk Desktop: sensors, controllers, cameras, network devices, SCADA systems and agents. Such a device connects to the server, and CDAP gives the console access to it: its values, its controls, and for some devices a terminal, its screen, a video stream or its files.
 
 This page explains the parts and how they work together. The messages themselves are on [CDAP protocol](/docs/development/cdap-protocol), the ready-made clients on [CDAP SDKs and bridges](/docs/development/cdap-sdks), and running the gateway and using the devices in the console on [CDAP devices](/docs/console/cdap).
 
 ## What it is for
 
-A computer with the NeoDesk client connects over the RustDesk protocol, and you control it like a desktop. A temperature sensor has no desktop, and a PLC only speaks Modbus. CDAP covers those devices without the console knowing anything about them in advance: the device describes itself, and the console builds its page from that description. Adding a new kind of device means writing a small program for the device, not changing the server.
+A computer with NeoDesk Desktop connects over the RustDesk protocol, and you control it like a desktop. A temperature sensor has no desktop, and a PLC only speaks Modbus. CDAP covers those devices without the console knowing anything about them in advance: the device describes itself, and the console builds its page from that description. Adding a new kind of device means writing a small program for the device, not changing the server.
 
 ## The parts
 
@@ -83,4 +83,4 @@ When the console runs on several instances, a device's WebSocket is held by one 
 - **Sign-in**: a device has to sign in within 30 seconds. A device token works only for the one device it is bound to. Connections and sign-ins per address are limited by `CDAP_RATE_LIMIT`.
 - **IDs**: an ID that another account or API key registered is refused, and so is a banned device. A second connection with the same ID replaces the first.
 - **Permissions in the console**: **View CDAP devices** to see the devices, **Send commands to CDAP devices** for controls, **Terminal on CDAP devices** and **Files on CDAP devices** for sessions. See [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).
-- **Desktop consent**: for a support agent, the desktop start carries a grant signed by the server, which the agent checks before it asks the person at the device for consent.
+- **Desktop consent**: for an OS agent (type `os_agent`, or tagged `support-agent`), the desktop start carries a grant signed by the server, which the agent checks before it asks the person at the device for consent.

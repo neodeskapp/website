@@ -32,11 +32,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'How do I add a computer?',
-			a: 'In the console, open Devices and choose Add a computer. Its invite link installs the NeoDesk client and joins the computer to your server. With the stock RustDesk client, enter the ID server, relay server, API server and key from the console\'s Overview page instead. See [Add a computer](/docs/console/add-a-computer) and [Connect a RustDesk client](/docs/getting-started/connect-a-client).'
+			a: 'In the console, open Devices and choose Add a computer. Its invite link installs NeoDesk Desktop and joins the computer to your server. With the stock RustDesk client, enter the ID server, relay server, API server and key from the console\'s Overview page instead. See [Add a computer](/docs/console/add-a-computer) and [Connect a RustDesk client](/docs/getting-started/connect-a-client).'
 		},
 		{
 			q: 'Can I connect when nobody is at the computer?',
-			a: 'Yes, with a permanent password that is set on the device itself, in the NeoDesk client or in stock RustDesk. The console can\'t set that password. See [Unattended access](/docs/console/unattended-access).'
+			a: 'Yes, with a permanent password that is set on the device itself, in NeoDesk Desktop or in stock RustDesk. The console can\'t set that password. See [Unattended access](/docs/console/unattended-access).'
 		},
 		{
 			q: 'Is NeoDesk free?',
@@ -55,7 +55,7 @@ export const ANSWERS: Record<string, Answer[]> = {
 			a: 'Yes, on request: paid support and help with a setup are available at support@neode.sk. Help with questions and bugs is free on the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the [discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions).'
 		},
 		{
-			q: 'Where do I download the NeoDesk client?',
+			q: 'Where do I download NeoDesk Desktop?',
 			a: 'On [the download page](/download). It recommends the file for your computer and lists every file of the newest release with its SHA-256: `.exe` and `.msi` for Windows, `.dmg` for macOS, and `.deb`, `.rpm` and a portable archive for Linux. The files are also on [the client\'s releases page](https://github.com/neodeskapp/neodesk-client/releases). On Linux it also comes from the package repository at pkg.neode.sk: its `stable` suite has the releases, and its `testing` suite the release candidates as well. An invite from Add a computer downloads and installs it for you. See [Install from the package repository](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
 		},
 		{
@@ -86,11 +86,11 @@ export const ANSWERS: Record<string, Answer[]> = {
 		},
 		{
 			q: 'Wie füge ich einen Computer hinzu?',
-			a: 'Öffne in der Konsole „Geräte“ und dann „Computer hinzufügen“. Der Einladungslink installiert den NeoDesk-Client und verbindet den Computer mit deinem Server. Mit dem normalen RustDesk-Client trägst du stattdessen ID-Server, Relay-Server, API-Server und Schlüssel von der Übersicht der Konsole ein. Mehr unter [Computer hinzufügen](/docs/console/add-a-computer) und [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).'
+			a: 'Öffne in der Konsole „Geräte“ und dann „Computer hinzufügen“. Der Einladungslink installiert NeoDesk Desktop und verbindet den Computer mit deinem Server. Mit dem normalen RustDesk-Client trägst du stattdessen ID-Server, Relay-Server, API-Server und Schlüssel von der Übersicht der Konsole ein. Mehr unter [Computer hinzufügen](/docs/console/add-a-computer) und [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).'
 		},
 		{
 			q: 'Kann ich mich verbinden, wenn niemand am Computer sitzt?',
-			a: 'Ja, mit einem dauerhaften Passwort, das auf dem Gerät selbst gesetzt wird, im NeoDesk-Client oder im normalen RustDesk. Die Konsole kann dieses Passwort nicht setzen. Mehr unter [Unbeaufsichtigter Zugriff](/docs/console/unattended-access).'
+			a: 'Ja, mit einem dauerhaften Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Die Konsole kann dieses Passwort nicht setzen. Mehr unter [Unbeaufsichtigter Zugriff](/docs/console/unattended-access).'
 		},
 		{
 			q: 'Ist NeoDesk kostenlos?',
@@ -109,7 +109,7 @@ export const ANSWERS: Record<string, Answer[]> = {
 			a: 'Ja, auf Anfrage: Bezahlten Support und Hilfe bei der Einrichtung gibt es über support@neode.sk. Hilfe bei Fragen und Fehlern ist kostenlos auf dem [NeoDesk-Discord](https://discord.gg/nwERSawufr) und in den [Diskussionen auf GitHub](https://github.com/neodeskapp/neodesk/discussions).'
 		},
 		{
-			q: 'Wo lade ich den NeoDesk-Client herunter?',
+			q: 'Wo lade ich NeoDesk Desktop herunter?',
 			a: 'Auf [der Download-Seite](/download). Sie empfiehlt die Datei für deinen Computer und nennt jede Datei des neuesten Releases mit ihrer SHA-256: `.exe` und `.msi` für Windows, `.dmg` für macOS sowie `.deb`, `.rpm` und ein portables Archiv für Linux. Die Dateien liegen auch auf [der Release-Seite des Clients](https://github.com/neodeskapp/neodesk-client/releases). Unter Linux gibt es ihn auch im Paket-Repository auf pkg.neode.sk: Die Suite `stable` hat die Releases, die Suite `testing` zusätzlich die Release Candidates. Eine Einladung aus „Computer hinzufügen“ lädt ihn herunter und installiert ihn. Mehr unter [Aus dem Paket-Repository installieren](/docs/getting-started/connect-a-client#install-from-the-package-repository).'
 		},
 		{

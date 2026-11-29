@@ -12,15 +12,15 @@ while you are connected and ends with it. It carries text only.
 
 ## Open the chat
 
-In [the browser](/docs/console/remote-in-browser), click **Chat** in the
-viewer's controls. When the viewer is narrower than 760 pixels, **Chat** is
+In [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the
+browser, click **Chat** in the Viewer's controls. When the Viewer is narrower than 760 pixels, **Chat** is
 under **More**. The chat opens beside the screen. Type in **Type a message**
 and press Enter or click **Send**. The person's replies show in the same
 place.
 
-![The viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
+![The Viewer with Chat open beside the screen and your message in it](shot:quick-support-chat-viewer)
 
-In the NeoDesk desktop app, click **Chat** in the session's toolbar. In
+In NeoDesk Desktop, click **Chat** in the session's toolbar. In
 RustDesk it is **Text chat** under the chat button.
 
 You can write first, and so can the person.
@@ -39,14 +39,14 @@ Enter. **Chat** or the close button folds it away again.
 ![The bar with the chat open below it: Chat with Mara Jensen, your message and Write a message](shot:quick-support-chat-app)
 
 See
-[The bar at the top of the screen](/docs/console/receiver-app/using-the-app#the-bar-at-the-top-of-the-screen)
+[The bar at the top of the screen](/docs/console/companion/using-the-app#the-bar-at-the-top-of-the-screen)
 for the rest of the bar.
 
 ## Files
 
 Neither side can send a file through the chat. To copy files, the person has
 to tick **Send and receive files** when they allow the session; you then use
-**Files** in the viewer. See
+**Files** in the Viewer. See
 [What a session gives you](/docs/console/quick-support#what-a-session-gives-you).
 
 ## What the console keeps
@@ -61,7 +61,7 @@ panel goes into the session too, as plain text. See
 [In a remote session](/docs/console/chat#in-a-remote-session) for what does
 and doesn't reach the session.
 
-Nothing of the chat is stored when you connect with the desktop app, or
+Nothing of the chat is stored when you connect with NeoDesk Desktop or RustDesk, or
 when your account doesn't have **Answer support chat**. The session is
 encrypted end to end, so the server can't read it.
 
@@ -76,7 +76,7 @@ The chat ends with the session, and the bar goes away. The person's app shows
 the messages both of you wrote. The app shows only the number, not the
 messages.
 
-![The quick support app after the session: Helped by Mara Jensen, Duration 14 min, Files 2 and Chat messages 3](shot:quick-support-ended-app "side by side")
+![NeoDesk Companion after the session: Helped by Mara Jensen, Duration 14 min, Files 2 and Chat messages 3](shot:quick-support-ended-app "side by side")
 
 When the computer wasn't on your server before, the server removes it ten
 minutes after the session ended. Its conversation then no longer shows in the

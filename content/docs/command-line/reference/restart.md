@@ -1,7 +1,7 @@
 ---
 title: neodesk restart
 description: 6 commands. Pending server restarts after a change.
-order: 45
+order: 46
 quoted: true
 icon: restart_alt
 ---

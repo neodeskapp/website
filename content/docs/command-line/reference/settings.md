@@ -1,7 +1,7 @@
 ---
 title: neodesk settings
-description: 44 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
-order: 50
+description: 46 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
+order: 51
 quoted: true
 icon: settings
 ---
@@ -79,7 +79,7 @@ Needs server.config; only reads. Calls `GET /api/settings/management/capabilitie
 
 ## neodesk settings client-sessions
 
-Show how long desktop client sign-ins last.
+Show how long client sign-ins last.
 
 ```text quoted
 neodesk settings client-sessions [flags]
@@ -89,7 +89,7 @@ Needs server.config; only reads. Calls `GET /api/settings/client-sessions`.
 
 ## neodesk settings client-sessions-set
 
-Set how long desktop client sign-ins last.
+Set how long client sign-ins last.
 
 ```text quoted
 neodesk settings client-sessions-set [flags]
@@ -533,6 +533,36 @@ neodesk settings server-config-set --changes JSON [flags]
 | `--dry-run` | only check, change nothing |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/management/config`.
+
+## neodesk settings server-key-check
+
+Show whether devices need the server's key to connect.
+
+While enforced is false, devices_without_key counts the devices that connected without the key since counting_since.
+
+```text quoted
+neodesk settings server-key-check [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/server-key-check`.
+
+## neodesk settings server-key-check-set
+
+Require the server's key from connecting devices, or stop requiring it.
+
+```text quoted
+neodesk settings server-key-check-set --enforced  [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--enforced` | refuse devices that connect without the server's key (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/server-key-check`.
+
+```bash quoted
+neodesk settings server-key-check-set --enforced true
+```
 
 ## neodesk settings smtp
 

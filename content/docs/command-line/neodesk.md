@@ -51,9 +51,9 @@ options still work on the command line and go to `neodesk-setup`:
 as in cron or a script over ssh, a bare `neodesk` prints the command line's
 help.
 
-On a computer that also has the NeoDesk desktop client, `neodesk` hands the
-client's own options, such as `--join`, `--service`, `--password` and
-`--connect`, to the client at `/usr/bin/neodesk`, and so does a join or
+On a computer that also has NeoDesk Desktop, `neodesk` hands the
+app's own options, such as `--join`, `--service`, `--password` and
+`--connect`, to the app at `/usr/bin/neodesk`, and so does a join or
 support link given on its own. `--config` and `--version` stay the command
 line's, and `--update`, `--uninstall` and `--relay` the installer's.
 

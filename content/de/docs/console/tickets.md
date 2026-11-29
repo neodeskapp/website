@@ -8,11 +8,11 @@ Ein Ticket verfolgt ein Problem, bis es gelöst ist: Titel und Beschreibung,
 ein Status, eine Priorität mit Fälligkeit, eine Kategorie, wer sich kümmert,
 das Gerät, um das es geht, Kommentare und Dateien. Du findest sie in der
 Seitenleiste unter **Support**, **Tickets**. Dein Team eröffnet Tickets in der
-Konsole, und die Personen an Computern mit der
-[Empfänger-App](/docs/console/receiver-app) eröffnen sie unter **Meine
+Konsole, und die Personen an Computern mit
+[NeoDesk Companion](/docs/console/companion) eröffnen sie unter **Meine
 Tickets**.
 
-![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen From computers und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
+![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen für Quelle und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
 
 ## Wer sie nutzen kann {#who-can-use-them}
 
@@ -87,7 +87,7 @@ Ein Ticket öffnet sich in einem Blatt. Oben stehen Status, Priorität,
 Kategorie, Zuständigkeit, Gerät, wer es erstellt hat, wann und wann es fällig
 ist. Die ID des Geräts öffnet den Seitenbereich des Geräts.
 
-![Ein geöffnetes Ticket mit seinen Angaben, den Knöpfen Mark resolved, Close ticket, Assign to me und Unassign, der Beschreibung und dem Feld für einen neuen Kommentar](shot:ticket)
+![Ein geöffnetes Ticket mit seinen Angaben, den Knöpfen Mark in progress, Mark resolved, Close ticket und Assign to me, der Beschreibung und dem Feld für einen neuen Kommentar](shot:ticket)
 
 ### Status und Zuständigkeit {#status-and-assignee}
 
@@ -154,9 +154,9 @@ Kategorie und Priorität.
 
 ## Tickets von Computern {#tickets-from-computers}
 
-Die Person an einem Computer mit der Empfänger-App eröffnet ein Ticket unter
+Die Person an einem Computer mit dem Companion eröffnet ein Ticket unter
 **Meine Tickets** mit **Etwas funktioniert nicht**; siehe
-[Die NeoDesk-App benutzen](/docs/console/receiver-app/using-the-app#my-tickets).
+[NeoDesk Companion benutzen](/docs/console/companion/using-the-app#my-tickets).
 So ein Ticket:
 
 - sagt unter seinem Titel, wer es eröffnet hat, zum Beispiel „Von Anna Weber

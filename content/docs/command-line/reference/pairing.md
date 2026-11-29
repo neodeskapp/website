@@ -1,7 +1,7 @@
 ---
 title: neodesk pairing
 description: 5 commands. Pairing codes for NeoDesk Desktop and NeoDesk Companion.
-order: 36
+order: 37
 quoted: true
 icon: password
 ---

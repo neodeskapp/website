@@ -92,7 +92,7 @@ Konten, die Geräte bearbeiten, löschen oder teilen dürfen, bekommen ein Kontr
 
 - **Tags**: Angehakte Tags kommen auf jedes ausgewählte Gerät, abgewählte werden entfernt, halb angehakte bleiben, wie sie sind.
 - **In Ordner verschieben**: legt alle in einen Ordner.
-- **Gastzugriff-Link**: ein zeitlich begrenzter Link zum Web-Viewer für diese Geräte, für jemanden ohne Konto in der Konsole. Siehe [Gerätedetails und Verbinden](/docs/console/device-details#guest-access-links).
+- **Gastzugriff-Link**: ein zeitlich begrenzter Link zu NeoDesk Viewer, der im Browser läuft, für diese Geräte, für jemanden ohne Konto in der Konsole. Siehe [Gerätedetails und Verbinden](/docs/console/device-details#guest-access-links).
 - **Löschen**: löscht sie nach einer Bestätigung. Sie lassen sich wiederherstellen, siehe [Gelöschte Geräte](#deleted-devices).
 - **Auswahl aufheben**.
 
@@ -102,11 +102,11 @@ Die Sammelaktionen überspringen gelöschte Geräte und RDP/VNC-Ziele in der Aus
 
 Jede Zeile hat an ihrem Ende ein Menü (die drei Punkte); ein Rechtsklick auf die Zeile öffnet es ebenfalls. Es enthält nur, was dein Konto mit diesem Gerät tun darf:
 
-- **Web-Remote**, **Gastzugriff-Link**, **CDAP Snapshot Viewer**, **In NeoDesk öffnen** und **In RustDesk öffnen**. Was jeder Eintrag tut und braucht, steht in [Gerätedetails und Verbinden](/docs/console/device-details#connecting).
+- **Web-Remote**, **Gastzugriff-Link**, **CDAP Snapshot Viewer**, **In NeoDesk Desktop öffnen** und **In RustDesk öffnen**. Was jeder Eintrag tut und braucht, steht in [Gerätedetails und Verbinden](/docs/console/device-details#connecting).
 - **Gerätedetails** öffnet den Seitenbereich, **Bearbeiten** öffnet ihn gleich zum Bearbeiten.
 - **Tags verwalten**, **Gruppen verwalten** und **In Ordner verschieben**.
 - **Gespeicherte Anmeldung** hält Namen und Passwort eines Windows-Kontos für das Gerät bereit, siehe [Gespeicherte Anmeldung](/docs/console/saved-sign-in).
-- **ID ändern** gibt dem Gerät auf dem Server eine neue ID aus 6 bis 16 Buchstaben, Ziffern, Bindestrichen und Unterstrichen. Der Server schickt die neue ID an das Gerät, wenn es in diesem Moment online ist, und der NeoDesk-Client übernimmt sie. Ein NeoDesk-Client, der dann offline ist, und ein normaler RustDesk-Client behalten ihre alte ID, bis du die neue von Hand im Client einträgst. Ändere die ID deshalb, wo es geht, im Client auf dem Gerät. Bei einem Gerät, das online ist, warnt die Konsole vorher.
+- **ID ändern** gibt dem Gerät auf dem Server eine neue ID aus 6 bis 16 Buchstaben, Ziffern, Bindestrichen und Unterstrichen. Der Server schickt die neue ID an das Gerät, wenn es in diesem Moment online ist, und NeoDesk Desktop übernimmt sie. NeoDesk Desktop, der dann offline ist, und ein normaler RustDesk-Client behalten ihre alte ID, bis du die neue von Hand im Client einträgst. Ändere die ID deshalb, wo es geht, im Client auf dem Gerät. Bei einem Gerät, das online ist, warnt die Konsole vorher.
 - **Issue a new token** beendet den aktuellen Gerätetoken des Geräts. Das Gerät bekommt einen neuen, wenn es sich das nächste Mal meldet: Es weist dazu seinen Schlüssel mit einer Signatur nach, die die Uhrzeit enthält. Ein Gerät, dessen Uhr mehr als 5 Minuten von der des Servers abweicht, bekommt keinen neuen Token. Normale RustDesk-Clients nutzen keine Gerätetokens.
 - **Sperren** oder **Entsperren** und **Löschen**, beschrieben weiter unten.
 
@@ -127,7 +127,7 @@ Hake **Gelöschte anzeigen** an, um ausgeblendete Geräte zu sehen. Sie erschein
 
 ## RDP/VNC-Ziel hinzufügen {#add-rdpvnc-target}
 
-**RDP/VNC-Ziel hinzufügen** fügt einen Computer hinzu, der keinen RustDesk- oder NeoDesk-Client hat, etwa einen Windows-PC mit eingeschaltetem Remotedesktop oder einen Linux-Rechner mit VNC-Server. Verbunden wird dann im Browser, über diesen Server. Das Ziel erscheint in der Liste wie jedes andere Gerät, und **Verbinden** öffnet es im Browser.
+**RDP/VNC-Ziel hinzufügen** fügt einen Computer hinzu, der weder RustDesk noch eine NeoDesk-App hat, etwa einen Windows-PC mit eingeschaltetem Remotedesktop oder einen Linux-Rechner mit VNC-Server. Verbunden wird dann im Browser, über diesen Server. Das Ziel erscheint in der Liste wie jedes andere Gerät, und **Verbinden** öffnet es im Browser.
 
 Der Server erreicht diese Computer über guacd, den Daemon von Apache Guacamole. guacd gehört nicht zum Server und muss zuerst eingerichtet werden. Das Formular, die Einrichtung und was eine Sitzung kann, beschreibt [RDP- und VNC-Ziele](/docs/console/remote-targets).
 

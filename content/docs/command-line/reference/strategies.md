@@ -1,12 +1,12 @@
 ---
 title: neodesk strategies
-description: 7 commands. Strategies: settings pushed to desktop clients.
-order: 53
+description: 7 commands. Strategies: settings pushed to clients.
+order: 54
 quoted: true
 icon: strategy
 ---
 
-Strategies: settings pushed to desktop clients.
+Strategies: settings pushed to clients.
 
 `neodesk strategies --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
 
@@ -32,7 +32,7 @@ Needs device.edit; changes something: needs a token with read and write access. 
 
 ## neodesk strategies create
 
-Make a strategy: settings pushed to desktop clients.
+Make a strategy: settings pushed to clients.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 

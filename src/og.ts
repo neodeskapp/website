@@ -362,7 +362,7 @@ export interface ReleaseCard {
 	/** v3.6.0-rc.2 */
 	version: string;
 	title: string;
-	/** "Pre-release", "Desktop client pre-release" */
+	/** "Pre-release", "NeoDesk Desktop pre-release" */
 	kicker: string;
 	/** The kicker's colour: blue for the server, lime for the client */
 	accent: 'blue' | 'lime';

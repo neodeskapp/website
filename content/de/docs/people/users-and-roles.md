@@ -73,7 +73,7 @@ Wähle **Löschen…** im Menü der Zeile und bestätige. Das Löschen lässt si
 | Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht Benutzer und Abrechnung, kann aber keine Benutzer ändern. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
 | Betrachter | `viewer` | Geräte, Aktivitätsprotokolle und Metriken sehen, Chat. Kann sich nicht verbinden und nichts ändern. |
 | Gastlink-Aussteller | `guest_issuer` | Geräte sehen und Gastlinks zu ihnen erstellen. Kann sich nicht mit Geräten verbinden und nichts ändern. |
-| Pro-Lizenz (nur Client-API) | `pro` | RustDesk-Pro-Funktionen im Desktop-Client freischalten. Kann sich nicht an der Konsole anmelden. |
+| Pro-Lizenz (nur Client-API) | `pro` | RustDesk-Pro-Funktionen im RustDesk-Client freischalten. Kann sich nicht an der Konsole anmelden. |
 
 Unter dem Namen in Rollenzuordnungen speichern die Zuordnungen von Gruppen zu Rollen bei [LDAP](/docs/people/ldap#roles-from-directory-groups) und [Single Sign-on](/docs/people/oidc#roles-from-groups) eine Rolle, und so nimmt die API sie an. In der Konsole wählst du die Rolle mit ihrem Namen.
 
@@ -167,7 +167,7 @@ Wer sich mit ein paar Geräten verbinden und sonst nichts sehen soll, bekommt di
 2. Füge die Person auf der Seite Benutzer mit der Rolle **Remote-Operator** hinzu. Wähle unter **Gerätezugriff** den Ordner in **Ordnerzugriff**. Für ein Team legst du stattdessen eine Benutzergruppe an, wählst sie im Ordner unter **Zugelassene Benutzergruppen** aus und nimmst die Personen in die Gruppe auf.
 3. Setze unter **Einstellungen**, **Allgemein** die **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**. Unter **Offen** würde die Person auch jedes Gerät sehen, das in keinem Ordner und keiner Gruppe mit Zugriffsliste liegt.
 
-Danach kann sich die Person über den [Web-Viewer](/docs/console/remote-in-browser) der Konsole oder die RustDesk-App verbinden und ihr eigenes Passwort unter **Dein Konto** ändern. Der Gerätezugriff entscheidet nur, welche Geräte sie sieht: Beim Verbinden fragt das Gerät weiterhin nach seinem RustDesk-Passwort oder nach einer Bestätigung auf seinem Bildschirm. Willst du auch Teile der Konsole vor ihr verbergen, nutze den [Konsolenzugriff](/docs/people/permissions#console-access).
+Danach kann sich die Person über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, oder die RustDesk-App verbinden und ihr eigenes Passwort unter **Dein Konto** ändern. Der Gerätezugriff entscheidet nur, welche Geräte sie sieht: Beim Verbinden fragt das Gerät weiterhin nach seinem RustDesk-Passwort oder nach einer Bestätigung auf seinem Bildschirm. Willst du auch Teile der Konsole vor ihr verbergen, nutze den [Konsolenzugriff](/docs/people/permissions#console-access).
 
 Für jemanden, der kurz ein Gerät braucht und kein Konto, reicht ein [Gastzugangslink](/docs/console/device-details#guest-access-links).
 

@@ -23,7 +23,7 @@ On TCP the ID server first offers newer clients a key exchange and then encrypts
 
 ### The messages
 
-The messages are protobuf, defined in `neodesk-server/protos/rendezvous.proto` (the ID server's messages) and `message.proto` (what two clients send each other), in the package `hbb`. The Go code generated from them is committed in `neodesk-server/proto/`. The browser viewer generates its own from the same files at every build. The relay reads only the first message of each connection, to pair the two ends by their UUID, and copies everything after it without reading it.
+The messages are protobuf, defined in `neodesk-server/protos/rendezvous.proto` (the ID server's messages) and `message.proto` (what two clients send each other), in the package `hbb`. The Go code generated from them is committed in `neodesk-server/proto/`. NeoDesk Viewer, which runs in the browser, generates its own from the same files at every build. The relay reads only the first message of each connection, to pair the two ends by their UUID, and copies everything after it without reading it.
 
 ### The client API
 
@@ -43,9 +43,9 @@ The RustDesk client signs in, syncs its address book and reports itself over HTT
 
 A client needs four values: ID server, relay server, API server and key. It gets them from its own settings, from the config string or from the QR code (`rustdesk://config/...` with the same string); see [Connect a RustDesk client](/docs/getting-started/connect-a-client). The relay address the console gives always carries a port, because RustDesk 1.4.8 and 1.4.9 clients that get a bare relay host ask the API port for the relay, and the session ends with "Pair timeout".
 
-The NeoDesk client has no public fallback ID server: its list of built-in ID servers is empty, and it has no built-in key. With no ID server in its settings it registers nowhere. A stock client in that case uses RustDesk's public server, `rs-ny.rustdesk.com`, with RustDesk's key.
+NeoDesk Desktop has no public fallback ID server: its list of built-in ID servers is empty, and it has no built-in key. With no ID server in its settings it registers nowhere. A stock client in that case uses RustDesk's public server, `rs-ny.rustdesk.com`, with RustDesk's key.
 
-**API server** can be `http://<server-address>:21121`, the client API port on every install type, or the HTTPS address of a reverse proxy in front of it. A stock client that leaves it empty sends its API calls to the ID server's host at the ID server's port minus 2, 21114. When the API listens on another port, as in Docker (21121), the server answers on that derived port too. On Linux and Windows the server's own API is on 21114, and callers from other hosts get only the client API there. The installers of every install type open 21114, so the field can stay empty. With an empty field, RustDesk 1.5.3 did not fall back to `HttpProxyRequest` through the ID server when 21114 didn't answer; the server still answers that request when a client sends one. A NeoDesk client that leaves it empty uses `http://` with the ID server's host and port 21121. It sends its enrollment calls only over HTTP, never through the ID server, so fill the field in when the API is at another address, such as behind a reverse proxy.
+**API server** can be `http://<server-address>:21121`, the client API port on every install type, or the HTTPS address of a reverse proxy in front of it. A stock client that leaves it empty sends its API calls to the ID server's host at the ID server's port minus 2, 21114. When the API listens on another port, as in Docker (21121), the server answers on that derived port too. On Linux and Windows the server's own API is on 21114, and callers from other hosts get only the client API there. The installers of every install type open 21114, so the field can stay empty. With an empty field, RustDesk 1.5.3 did not fall back to `HttpProxyRequest` through the ID server when 21114 didn't answer; the server still answers that request when a client sends one. NeoDesk Desktop or the Companion, with the field empty, uses `http://` with the ID server's host and port 21121. It sends its enrollment calls only over HTTP, never through the ID server, so fill the field in when the API is at another address, such as behind a reverse proxy.
 
 The server can also send ID servers in `ConfigUpdate`, in its answer to the NAT test, but only when `RENDEZVOUS_SERVERS` is set, and never relay addresses. Don't use it to move clients to another server: set the servers in the client.
 
@@ -61,7 +61,7 @@ RustDesk 1.5.3 and later ignore heartbeat changes to `api-server`, `custom-rende
 
 Branding adds one option, `display-name`, when the company name is set and is not "NeoDesk". A branding value always wins over a strategy's value for the same key.
 
-A stock client applies these options from the plain heartbeat answer. NeoDesk's own clients take them only from inside a sealed answer; see [The envelope](/docs/development/architecture#the-envelope).
+A stock client applies these options from the plain heartbeat answer. NeoDesk's own apps take them only from inside a sealed answer; see [The envelope](/docs/development/architecture#the-envelope).
 
 ### Messages the server doesn't serve
 
@@ -89,28 +89,28 @@ A refused `PunchHoleRequest` gets a `PunchHoleResponse` with the failure `ID_NOT
 
 ### Link schemes
 
-`rustdesk://` belongs to stock RustDesk, with its connect links and the `rustdesk://config/...` of the QR code. The NeoDesk client has its own scheme, `neodesk://`, on Windows, macOS and Linux. It takes `rustdesk://` only on Windows, and only on a computer where stock RustDesk is not installed and no other program has the scheme. It never overwrites or removes a handler that points at another program, and when it is removed it deletes its `rustdesk://` entry while that still starts NeoDesk. On Linux and macOS it never registers `rustdesk://`. So a computer with both keeps opening RustDesk's links in RustDesk.
+`rustdesk://` belongs to stock RustDesk, with its connect links and the `rustdesk://config/...` of the QR code. NeoDesk Desktop has its own scheme, `neodesk://`, on Windows, macOS and Linux. It takes `rustdesk://` only on Windows, and only on a computer where stock RustDesk is not installed and no other program has the scheme. It never overwrites or removes a handler that points at another program, and when it is removed it deletes its `rustdesk://` entry while that still starts NeoDesk. On Linux and macOS it never registers `rustdesk://`. So a computer with both keeps opening RustDesk's links in RustDesk.
 
 The console's own links that open a device in an app use `rustdesk://`; see [Links that open the app](/docs/getting-started/connect-a-client#links-that-open-the-app).
 
-## What needs NeoDesk's client
+## What needs NeoDesk's apps {alias=what-needs-neodesks-client}
 
-A stock client registers, connects in both directions, runs the remote session itself (screen, input, file transfer, clipboard, chat in the session, audio, terminal, TCP tunnels), signs in with a console account and gets the address book. These need NeoDesk's own client, because a stock client doesn't send what they are built on:
+A stock client registers, connects in both directions, runs the remote session itself (screen, input, file transfer, clipboard, chat in the session, audio, terminal, TCP tunnels), signs in with a console account and gets the address book. These need NeoDesk Desktop or NeoDesk Companion, because a stock client doesn't send what they are built on:
 
-- **Telemetry and hardware inventory**: NeoDesk's client seals them into its heartbeat; the server ignores them in a plain one.
-- **Logo and colours** from **Client app** under **Settings**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's client fetches them. A stock client gets only the `display-name` option.
-- **Add a computer, Quick support and Pair with code**: they install or configure NeoDesk's client. A stock client is set up by hand; see [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support).
+- **Telemetry and hardware inventory**: NeoDesk's apps seal them into its heartbeat; the server ignores them in a plain one.
+- **Logo and colours** from **Client app** under **Settings**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's apps fetch them. A stock client gets only the `display-name` option.
+- **Add a computer, Quick support and Pair with code**: they install or configure NeoDesk Desktop or the Companion. A stock client is set up by hand; see [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support).
 - **Connection mode**: switching a device to incoming-only.
 - **A device token**: the server issues one only when a device joins through one of NeoDesk's own steps, and an account's sign-in proves no device. Without it the device routes stay closed: help requests from the device, chat with an operator outside a session, remote commands, files sent from the console and data loss prevention policies.
 
-## The browser viewer
+## NeoDesk Viewer {alias=the-browser-viewer}
 
-Remote desktop in the browser speaks the same protocol from `web-ui/src/lib/remote/client`:
+The Viewer speaks the same protocol from `web-ui/src/lib/remote/client`:
 
 - Its message classes are generated from `neodesk-server/protos` by `web-ui/vite-plugins/protos.ts` at every build, dev server start and test run, into `src/lib/remote/client/generated`, which git ignores.
-- It encodes a message with `fromObject()`, not `create()`. `create()` keeps an enum name such as `Backspace` as a string, which goes on the wire as 0, and the device drops the key. `fromObject()` turns names into numbers and keeps byte fields as they are. `web-ui/tests/unit/remote/wire-bytes.test.ts` pins the bytes of every message the viewer sends.
+- It encodes a message with `fromObject()`, not `create()`. `create()` keeps an enum name such as `Backspace` as a string, which goes on the wire as 0, and the device drops the key. `fromObject()` turns names into numbers and keeps byte fields as they are. `web-ui/tests/unit/remote/wire-bytes.test.ts` pins the bytes of every message the Viewer sends.
 - A mouse event's mask is the event type in the low three bits and the button shifted left by three.
-- Over HTTPS it decodes with WebCodecs. A WebCodecs decoder must start from a keyframe, so after it is set up or after an error the viewer drops frames until a keyframe arrives, and asks the device for one with `refresh_video`; it does the same when no frames arrive for 3 seconds, or frames arrive and none decodes for 2. Where the browser has no WebCodecs, as on a console opened over plain HTTP from another computer, it falls back to JMuxer, which decodes H.264 only. A device without a hardware H.264 encoder sends VP9 whatever the viewer offers, and takes a VP9 preference without looking at the viewer's abilities. Without WebCodecs the viewer therefore prefers only Auto or H.264, and ends the session with a message about HTTPS when the device's `PeerInfo` says it has no H.264 encoder, or when the first frame comes in another codec.
+- Over HTTPS it decodes with WebCodecs. A WebCodecs decoder must start from a keyframe, so after it is set up or after an error the Viewer drops frames until a keyframe arrives, and asks the device for one with `refresh_video`; it does the same when no frames arrive for 3 seconds, or frames arrive and none decodes for 2. Where the browser has no WebCodecs, as on a console opened over plain HTTP from another computer, it falls back to JMuxer, which decodes H.264 only. A device without a hardware H.264 encoder sends VP9 whatever the Viewer offers, and takes a VP9 preference without looking at the Viewer's abilities. Without WebCodecs the Viewer therefore prefers only Auto or H.264, and ends the session with a message about HTTPS when the device's `PeerInfo` says it has no H.264 encoder, or when the first frame comes in another codec.
 - It introduces itself to the device as `NeoDesk-Web/1.4.9`.
 
 ## The checklist for a new RustDesk release

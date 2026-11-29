@@ -11,13 +11,13 @@ Servers. Die Konsole zeigt alle vier auf der Seite **Übersicht**. Diese Seite
 erklärt, wo die Werte im Client hingehören und was passiert, wenn der Client
 verbunden ist.
 
-Beim NeoDesk-Client musst du nichts davon eintippen: Ein Einladungslink aus
+Bei NeoDesk Desktop musst du nichts davon eintippen: Ein Einladungslink aus
 **Computer hinzufügen** installiert ihn und verbindet den Computer mit deinem
 Server, siehe [Computer hinzufügen](/docs/console/add-a-computer). Ohne
 Einladung nimmst du die Datei für dein System von der
 [Download-Seite](/de/download/).
 
-Der NeoDesk-Client hat keinen eingebauten ID-Server. Bis eine Einladung, ein
+NeoDesk Desktop hat keinen eingebauten ID-Server. Bis eine Einladung, ein
 Kopplungscode oder seine Einstellungen ihm deinen Server nennen, verbindet er
 sich mit keinem Server, und er weicht nie auf einen öffentlichen aus. Ein
 normaler RustDesk-Client ohne eingetragenen ID-Server nutzt dagegen den
@@ -79,8 +79,8 @@ oder du legst die Regel selbst an, siehe [Ports](/docs/operations/ports).
 genauso. Kommen die Aufrufe
 nicht an, verbindet sich das Gerät trotzdem, aber die Konsole bekommt nie
 seinen Namen, sein Betriebssystem oder seine Version, und die Anmeldung im
-Client und sein Adressbuch funktionieren nicht. Ein NeoDesk-Client, den du von
-Hand einrichtest und bei dem **API-Server** leer bleibt, nutzt Port 21121 auf
+Client und sein Adressbuch funktionieren nicht. Richtest du NeoDesk Desktop von
+Hand ein und lässt **API-Server** leer, nutzt es Port 21121 auf
 dem Host des ID-Servers, hier also `http://desk.example.com:21121`. Trage das
 Feld auch dort ein, wenn die API unter einer anderen Adresse liegt, etwa der
 eines Reverse Proxys.
@@ -118,7 +118,7 @@ erklärt beides.
 
 ## Mit Code koppeln {#pair-with-code}
 
-**Mit Code koppeln** ist für die eigenen Client-Apps von NeoDesk gedacht. Der
+**Mit Code koppeln** ist für die eigenen Apps von NeoDesk gedacht. Der
 normale RustDesk-Client hat kein Feld für einen Code, nutze für ihn also die
 vier Werte von oben.
 
@@ -140,7 +140,7 @@ neue Geräte genehmigen dürfen.
 
 ## Aus dem Paket-Repository installieren {#install-from-the-package-repository}
 
-Den NeoDesk-Client für Linux gibt es auch aus einem signierten
+NeoDesk Desktop für Linux gibt es auch aus einem signierten
 Paket-Repository unter pkg.neode.sk, für amd64 (x86_64) und arm64 (aarch64).
 Dein System aktualisiert NeoDesk dann mit seinen normalen Updates. Dieselben
 Pakete gibt es als Dateien auf der [Download-Seite](/de/download/). Der
@@ -281,29 +281,58 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+## Die Apps aktualisieren {#update-the-apps}
+
+NeoDesk Desktop und NeoDesk Companion installieren sich über eine vorhandene
+Installation, auch über eine aus der Zeit vor ihren jetzigen Namen, NeoDesk
+Client und NeoDesk Support Agent. Der Computer behält seine ID, seinen Server
+und seine Einstellungen.
+
+- **Windows:** Starte die neue exe oder das neue MSI über der installierten
+  App. Sie ersetzen den alten Ordner, den Dienst und die Einträge im
+  Startmenü. Desktop liegt in `C:\Program Files\NeoDesk Desktop\` und läuft
+  als Dienst NeoDesk Desktop, der Companion in
+  `C:\Program Files\NeoDesk Companion\` als Dienst NeoDesk Companion.
+- **Linux:** Das Paket von Desktop heißt weiter `neodesk`, deshalb
+  aktualisiert die Paketverwaltung es wie jedes andere Paket, aus dem
+  Paket-Repository oder aus einer heruntergeladenen Datei.
+- **macOS:** Die Apps heißen `NeoDesk Desktop.app` und
+  `NeoDesk Companion.app`. Das erste Update von NeoDesk Client 1.5.0 machst
+  du von Hand: das neue Disk-Image herunterladen, NeoDesk Desktop in
+  Programme ziehen und öffnen. Es bietet an, seinen Dienst neu zu
+  installieren, und entfernt die alte `NeoDesk Client.app`.
+
+::: note
+Die Builds für macOS sind nicht notarisiert. Beim ersten Start meldet macOS,
+dass es die App nicht prüfen kann: Öffne **Systemeinstellungen**,
+**Datenschutz & Sicherheit** und klicke auf **Dennoch öffnen**. Nach jedem
+Update fragt macOS erneut nach Bildschirmaufnahme und Bedienungshilfen.
+:::
+
 ## Links, die die App öffnen {#links-that-open-the-app}
 
 Ein Link kann auf dem Computer, auf dem jemand ihn anklickt, eine Client-App
 starten:
 
-- `neodesk://`-Links öffnen den NeoDesk-Client. Er übernimmt dieses Schema
+- `neodesk://`-Links öffnen NeoDesk Desktop. Es übernimmt dieses Schema
   unter Windows, macOS und Linux.
 - `rustdesk://`-Links gehören dem normalen RustDesk. Unter Windows übernimmt
-  der NeoDesk-Client sie nur auf einem Computer ohne normales RustDesk, wenn
-  kein anderes Programm sie hat, und gibt sie zurück, wenn er entfernt wird.
-  Unter Linux und macOS übernimmt er sie nie.
+  NeoDesk Desktop sie nur auf einem Computer ohne normales RustDesk, wenn
+  kein anderes Programm sie hat, und gibt sie zurück, wenn es entfernt wird.
+  Unter Linux und macOS übernimmt es sie nie.
 
-Die Konsole öffnet ein Gerät im NeoDesk-Client mit einem `neodesk://`-Link:
-**In NeoDesk öffnen** in der Geräteliste, die Aktion **NeoDesk-App** auf der
-Seite des Geräts und **NeoDesk** unter **In der Desktop-App öffnen** in der
+Die Konsole öffnet ein Gerät in NeoDesk Desktop mit einem `neodesk://`-Link:
+**In NeoDesk Desktop öffnen** in der Geräteliste und auf der Seite des Geräts
+und **NeoDesk Desktop** unter **In NeoDesk Desktop öffnen** in der
 [Schnellhilfe](/docs/console/quick-support). **In RustDesk öffnen** und die
 anderen RustDesk-Auswahlen daneben nutzen `rustdesk://` für das normale
 RustDesk. Für Handys gibt es keine NeoDesk-App, dort bietet die Konsole die
 RustDesk-App an.
 
 Diese Links öffnen die Sitzung auf deiner Seite. Die Schnellhilfe braucht
-NeoDesk nur auf dem Computer, dem du hilfst: Dort startet die Person die NeoDesk
-Schnellhilfe, und du verbindest dich im Browser oder in deiner Desktop-App.
+NeoDesk nur auf dem Computer, dem du hilfst: Dort startet die Person NeoDesk
+Companion, und du verbindest dich mit NeoDesk Viewer im Browser oder mit
+NeoDesk Desktop oder RustDesk.
 
 ## Wenn der Client verbunden ist {#after-the-client-connects}
 
@@ -346,7 +375,7 @@ bekommen auch die Kontakte, die sie teilt, siehe
 
 ### Über den Browser anmelden {#sign-in-through-the-browser}
 
-Der Anmeldedialog des NeoDesk-Clients beginnt mit **Mit NeoDesk anmelden**.
+Der Anmeldedialog von NeoDesk Desktop beginnt mit **Mit NeoDesk anmelden**.
 Der normale RustDesk-Client zeigt dieselbe Möglichkeit als NeoDesk unter dem
 Passwortformular.
 
@@ -357,7 +386,7 @@ Passwortformular.
    zuerst an, wie sonst auch: mit Passwort, Zwei-Faktor-Code oder
    [Single Sign-on](/docs/people/oidc). Die Konsole kehrt danach zur Anfrage
    zurück.
-3. Die Seite **Bei der NeoDesk-App anmelden** zeigt den Computer, der fragt:
+3. Die Seite **Bei NeoDesk Desktop anmelden** zeigt den Computer, der fragt:
    Name, System, NeoDesk-ID, IP-Adresse und wann er gefragt hat. Prüfe, dass es
    der Computer vor dir ist, und klicke auf **Erlauben**.
 4. Die Seite sagt „Die App ist angemeldet“, und der Client ist mit deinem Konto

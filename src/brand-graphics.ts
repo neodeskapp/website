@@ -55,7 +55,7 @@ const S: Record<string, GraphicStrings> = {
 		shotRules: [
 			'Take each screenshot in the dark and the light theme, and show the one that matches the reader\'s theme.',
 			'A screenshot gets a 1 px border in the rule colour and 4 px corners, nothing else.',
-			'A shadow only when one window floats above another, such as the desktop client in front of the console.',
+			'A shadow only when one window floats above another, such as NeoDesk Desktop in front of the console.',
 			'No device frames, browser chrome or blurred parts. Crop to what the text talks about.'
 		],
 		previewsTitle: 'Link previews',
@@ -104,7 +104,7 @@ const S: Record<string, GraphicStrings> = {
 		shotRules: [
 			'Nimm jeden Screenshot im dunklen und im hellen Theme auf und zeig den, der zum Theme der Leser passt.',
 			'Ein Screenshot bekommt einen 1 px Rand in der Linienfarbe und 4 px Ecken, sonst nichts.',
-			'Ein Schatten nur, wenn ein Fenster über einem anderen schwebt, etwa der Desktop-Client vor der Konsole.',
+			'Ein Schatten nur, wenn ein Fenster über einem anderen schwebt, etwa NeoDesk Desktop vor der Konsole.',
 			'Keine Geräterahmen, keine Browserleisten und keine unscharfen Stellen. Schneide auf das zu, worüber der Text spricht.'
 		],
 		previewsTitle: 'Linkvorschauen',

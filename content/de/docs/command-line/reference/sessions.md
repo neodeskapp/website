@@ -1,7 +1,7 @@
 ---
 title: neodesk sessions
 description: 4 Befehle. Anmeldungen an der Konsole: die Browser und Geräte, auf denen ein Konto angemeldet ist.
-order: 49
+order: 50
 quoted: true
 ---
 

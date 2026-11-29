@@ -93,7 +93,7 @@ Accounts that may edit, delete or share devices get a checkbox on each row and o
 
 - **Tags**: ticked tags go on every selected device, cleared ones come off, half-ticked ones stay as they are.
 - **Move to folder**: puts all of them into one folder.
-- **Guest access link**: a time-limited link to the web viewer for these devices, for someone without a console account. See [Device details and connecting](/docs/console/device-details#guest-access-links).
+- **Guest access link**: a time-limited link to NeoDesk Viewer, which runs in the browser, for these devices, for someone without a console account. See [Device details and connecting](/docs/console/device-details#guest-access-links).
 - **Delete**: deletes them after one confirmation. They can be restored, see [Deleted devices](#deleted-devices).
 - **Clear selection**.
 
@@ -103,11 +103,11 @@ The bulk actions skip deleted devices and RDP/VNC targets in the selection.
 
 Each row has a menu at its end (the three dots); a right-click on the row opens it too. It holds only what your account may do with that device:
 
-- **Web remote**, **Guest access link**, **CDAP snapshot viewer**, **Open in NeoDesk** and **Open in RustDesk**. What each one does and needs is in [Device details and connecting](/docs/console/device-details#connecting).
+- **Web remote**, **Guest access link**, **CDAP snapshot viewer**, **Open in NeoDesk Desktop** and **Open in RustDesk**. What each one does and needs is in [Device details and connecting](/docs/console/device-details#connecting).
 - **Details** opens the panel, **Edit** opens it ready to edit.
 - **Manage tags**, **Manage groups** and **Move to folder**.
 - **Saved sign-in** keeps a Windows account's name and password for the device, see [Saved sign-in](/docs/console/saved-sign-in).
-- **Change ID** gives the device a new ID of 6 to 16 letters, digits, dashes and underscores on the server. The server sends the new ID to the device when it is online at that moment, and the NeoDesk client takes it on. A NeoDesk client that is offline then, and a stock RustDesk client, keep their old ID until you set the new one in the client by hand. Where you can, change the ID in the client on the device instead. For a device that is online the console warns first.
+- **Change ID** gives the device a new ID of 6 to 16 letters, digits, dashes and underscores on the server. The server sends the new ID to the device when it is online at that moment, and NeoDesk Desktop takes it on. A Desktop that is offline then, and a stock RustDesk client, keep their old ID until you set the new one in the client by hand. Where you can, change the ID in the client on the device instead. For a device that is online the console warns first.
 - **Issue a new token** ends the device's current device token. The device gets a new one the next time it checks in, by proving its key with a signature that carries the time. A device whose clock is more than 5 minutes off the server's gets no new token. Stock RustDesk clients don't use device tokens.
 - **Ban** or **Unban**, and **Delete**, described below.
 
@@ -128,7 +128,7 @@ Tick **Show deleted** to see hidden devices. They show greyed out with **Deleted
 
 ## Add RDP/VNC target
 
-**Add RDP/VNC target** adds a computer that has no RustDesk or NeoDesk client, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. People then connect to it in the browser, through this server. The target shows in the list like any other device, and **Connect** opens it in the browser.
+**Add RDP/VNC target** adds a computer that has neither RustDesk nor a NeoDesk app, such as a Windows PC with Remote Desktop turned on or a Linux machine with a VNC server. People then connect to it in the browser, through this server. The target shows in the list like any other device, and **Connect** opens it in the browser.
 
 The server reaches these computers through guacd, the Apache Guacamole daemon, which is not part of the server and has to be set up first. The form, the setup and what a session can do are described in [RDP and VNC targets](/docs/console/remote-targets).
 

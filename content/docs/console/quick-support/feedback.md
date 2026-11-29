@@ -2,7 +2,7 @@
 title: Feedback after quick support
 description: Ask the person a few questions when a quick support session ends, and read their stars and answers in the console.
 order: 1
-related: /docs/console/quick-support, /docs/console/receiver-app
+related: /docs/console/quick-support, /docs/console/companion
 icon: edit_note
 ---
 
@@ -44,13 +44,13 @@ The app asks only after a session the person allowed. Under "The session has
 ended" and the summary of the session, it shows "How did it go?" with your
 questions, and **Send feedback** or **Close**.
 
-![The quick support app after the session, asking How did it go? with five stars and a text field, in light and dark](shot:quick-support-feedback-app "side by side")
+![NeoDesk Companion after the session, asking How did it go? with five stars and a text field, in light and dark](shot:quick-support-feedback-app "side by side")
 
 **Send feedback** works once all required questions have an answer. A session
 takes one answer. **Close** ends the app without sending anything.
 
 After the feedback, the app on Windows can offer to stay on the computer. See
-[The offer after quick support](/docs/console/receiver-app#the-offer-after-quick-support).
+[The offer after quick support](/docs/console/companion#the-offer-after-quick-support).
 Closing the app at the feedback skips that offer too.
 
 ## Read the answers

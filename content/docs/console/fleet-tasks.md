@@ -16,10 +16,10 @@ operator have by default, besides Super admin and Administrator.
 ## How the work reaches a computer
 
 The server hands each job to the computer with the answer to its next
-heartbeat, and the NeoDesk app runs it there. A computer that is offline gets
+heartbeat, and NeoDesk Desktop runs it there. A computer that is offline gets
 its job when it comes back: a task waits up to seven days, a resource list or
-a scan one day. The [receiver app](/docs/console/receiver-app) takes fleet
-work like the full app. The quick support app takes none, and the server
+a scan one day. The installed [NeoDesk Companion](/docs/console/companion)
+takes fleet work like Desktop. The Companion in a quick support session takes none, and the server
 leaves it out when a group or organization brings it in.
 
 When the server has no fleet functions, a notice at the top says so. The

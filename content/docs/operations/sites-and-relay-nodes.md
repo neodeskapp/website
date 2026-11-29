@@ -385,7 +385,7 @@ A node at a site without internet logs refused forwarded connections as "Central
 
 ### Stock RustDesk clients
 
-Newer stock RustDesk clients check the relay address in a relay request against the relay they were told about, and drop a request that doesn't match; see [The relay address a device is sent](/docs/development/rustdesk-compatibility#the-relay-address-a-device-is-sent). A session through a relay node sends the computer that is connected to the node's address. When that computer runs such a stock RustDesk client, it can drop the request, and the connection times out. The NeoDesk client connects to the address it gets. Use it on computers at sites with a relay node.
+Newer stock RustDesk clients check the relay address in a relay request against the relay they were told about, and drop a request that doesn't match; see [The relay address a device is sent](/docs/development/rustdesk-compatibility#the-relay-address-a-device-is-sent). A session through a relay node sends the computer that is connected to the node's address. When that computer runs such a stock RustDesk client, it can drop the request, and the connection times out. NeoDesk Desktop connects to the address it gets. Use it on computers at sites with a relay node.
 
 ## Without a relay node: the central server on your VPN
 

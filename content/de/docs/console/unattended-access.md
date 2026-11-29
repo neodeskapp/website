@@ -5,27 +5,27 @@ order: 10
 seoTitle: Unbeaufsichtigter Zugriff mit RustDesk und NeoDesk
 ---
 
-Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, im NeoDesk-Client oder im normalen RustDesk. Computer mit der [Empfänger-App](/docs/console/receiver-app#unattended-access) brauchen kein Passwort, weil der Server bestätigt, wer sich verbindet. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
+Unbeaufsichtigter Zugriff heißt, sich mit einem Gerät zu verbinden, wenn niemand da ist, der die Verbindung annimmt. Das geht über ein permanentes Passwort, das auf dem Gerät selbst gesetzt wird, in NeoDesk Desktop oder im normalen RustDesk. Computer mit [NeoDesk Companion](/docs/console/companion#unattended-access) brauchen kein Passwort, weil der Server bestätigt, wer sich verbindet. Diese Seite zeigt, wo du dieses Passwort setzt, wie die Konsole dir hilft, es zu teilen, und wie du einen schlafenden Computer aufweckst.
 
 ## Das permanente Passwort setzen {#set-the-permanent-password}
 
-Die Konsole kann das Passwort nicht setzen. Wie das Gerät eine Sitzung annimmt, legst du ebenfalls auf dem Gerät fest, außer die Richtlinie der Organisation entscheidet es für einen beigetretenen NeoDesk-Client, siehe [Freigabe von Sitzungen aus der Richtlinie](#session-approval-from-the-policy). Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt im NeoDesk-Client den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Desktop-Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
+Die Konsole kann das Passwort nicht setzen. Wie das Gerät eine Sitzung annimmt, legst du ebenfalls auf dem Gerät fest, außer die Richtlinie der Organisation entscheidet es für einen beigetretenen NeoDesk Desktop, siehe [Freigabe von Sitzungen aus der Richtlinie](#session-approval-from-the-policy). Eine Einladung aus [Computer hinzufügen](/docs/console/add-a-computer) setzt in NeoDesk Desktop den Server, den Schlüssel und das Geräte-Token, aber kein Passwort. Strategien, die Einstellungen, die der Server an Clients schickt, enthalten nur Berechtigungen für Sitzungen, etwa Dateiübertragung und Zwischenablage. Setze das Passwort deshalb auf dem Gerät, auf einem der Wege unten.
 
-### Im NeoDesk-Client {#in-the-neodesk-client}
+### In NeoDesk Desktop {#in-neodesk-desktop alias=in-the-neodesk-client}
 
-Der Client muss installiert sein: Ein nicht installiertes NeoDesk nimmt Verbindungen nur an, solange sein Fenster offen ist. Der Download einer Einladung installiert ihn unter Windows und Linux.
+Desktop muss installiert sein: Ein nicht installiertes NeoDesk Desktop nimmt Verbindungen nur an, solange sein Fenster offen ist. Der Download einer Einladung installiert es unter Windows und Linux.
 
-1. Öffne in NeoDesk **Einstellungen**, dann **Sicherheit**. In einem installierten Client ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
+1. Öffne in NeoDesk Desktop **Einstellungen**, dann **Sicherheit**. In einem installierten Desktop ist die Seite zuerst gesperrt: Klicke auf **Entsperren** und bestätige mit Administratorrechten oder, wenn eine gesetzt ist, mit deiner PIN.
 2. Wähle im Abschnitt **Passwort**, wie eine Sitzung angenommen wird. **Sitzung mit Klick und Passwort bestätigen**, der Standard, nimmt das Passwort oder einen Klick auf **Erlauben** am Computer. **Sitzung mit Passwort bestätigen** nimmt nur das Passwort. **Sitzung mit einem Klick bestätigen** nimmt gar kein Passwort, dann muss jemand am Computer sein.
 3. Wähle, welches Passwort gilt: **Permanentes Passwort verwenden** oder **Beide Passwörter verwenden**, der Standard, bei dem das Einmalpasswort weiter gilt.
 4. Klicke auf **Permanentes Passwort festlegen** und gib das Passwort zweimal ein. Es braucht mindestens 8 Zeichen, mit einer Ziffer, einem Groß- und einem Kleinbuchstaben.
 
-Der Client zeigt das permanente Passwort danach nicht mehr an.
+Desktop zeigt das permanente Passwort danach nicht mehr an.
 
-Ein Administrator kann das Passwort in einem installierten Client auch auf der Kommandozeile setzen, zum Beispiel aus einem Werkzeug zur Softwareverteilung. Unter Windows, in PowerShell als Administrator, mit dem Client in seinem Standardordner und dem Passwort anstelle von `<permanent-password>`:
+Ein Administrator kann das Passwort in einem installierten Desktop auch auf der Kommandozeile setzen, zum Beispiel aus einem Werkzeug zur Softwareverteilung. Unter Windows, in PowerShell als Administrator, mit dem Client in seinem Standardordner und dem Passwort anstelle von `<permanent-password>`:
 
 ```powershell
-Start-Process -FilePath "$env:ProgramFiles\NeoDesk Client\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
 ```
 
 Unter Linux, wieder mit dem Passwort anstelle von `<permanent-password>`:
@@ -36,7 +36,7 @@ sudo neodesk --password '<permanent-password>'
 
 Dasselbe Programm setzt die beiden anderen Wahlen mit `--option`: `--option approve-mode password` ist **Sitzung mit Passwort bestätigen**, und `--option verification-method use-permanent-password` ist **Permanentes Passwort verwenden**.
 
-Das **Windows-Installationsskript (Intune)** der Konsole erreicht den NeoDesk-Client nicht: Es startet `rustdesk.exe` aus dem RustDesk-Ordner, für das normale RustDesk.
+Das **Windows-Installationsskript (Intune)** der Konsole erreicht NeoDesk Desktop nicht: Es startet `rustdesk.exe` aus dem RustDesk-Ordner, für das normale RustDesk.
 
 ### Im normalen RustDesk {#in-stock-rustdesk}
 
@@ -51,12 +51,12 @@ Entferne das `#` am Anfang der zweiten Zeile und setze für `YourPermanentPasswo
 
 ## Freigabe von Sitzungen aus der Richtlinie {#session-approval-from-the-policy}
 
-Die NeoDesk-Desktop-App folgt **Freigabe von Sitzungen** und **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den [Richtlinien](/docs/console/policies) ihrer Organisation, wenn sie beigetreten ist und die Konsole über HTTPS läuft. Sie liest sie alle fünf Minuten. Das normale RustDesk tut das nicht.
+NeoDesk Desktop folgt **Freigabe von Sitzungen** und **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den [Richtlinien](/docs/console/policies) seiner Organisation, wenn es beigetreten ist und die Konsole über HTTPS läuft. Es liest sie alle fünf Minuten. Das normale RustDesk tut das nicht.
 
-| Freigabe von Sitzungen | Was die Desktop-App tut |
+| Freigabe von Sitzungen | Was NeoDesk Desktop tut |
 |---|---|
 | **Immer fragen** | Jede Sitzung braucht jemanden am Computer, der auf **Erlauben** klickt. Die App lehnt eine Anmeldung mit Passwort ab, auch mit dem permanenten Passwort, und sagt dem Anrufer, er soll sich ohne Passwort verbinden und warten. |
-| **Unbetreut: ohne Rückfrage verbinden** oder **Betreut** mit **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie des Geräts | Mitarbeiter, die der Server bestätigt, kommen ohne Nachfrage und ohne Passwort hinein, im Zeitplan der Zugriffsrichtlinie und nach den Listen der Mitarbeiter, wie bei der [Empfänger-App](/docs/console/receiver-app#what-you-set) beschrieben. Alle anderen gehen über die eigenen Einstellungen der App. |
+| **Unbetreut: ohne Rückfrage verbinden** oder **Betreut** mit **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie des Geräts | Mitarbeiter, die der Server bestätigt, kommen ohne Nachfrage und ohne Passwort hinein, im Zeitplan der Zugriffsrichtlinie und nach den Listen der Mitarbeiter, wie bei [NeoDesk Companion](/docs/console/companion#what-you-set) beschrieben. Alle anderen gehen über die eigenen Einstellungen der App. |
 | **Betreut: die Person am Gerät muss zustimmen** ohne unbeaufsichtigten Zugriff oder nicht festgelegt | Die eigenen Einstellungen der App entscheiden, wie bisher. |
 
 Solange **Immer fragen** oder der bestätigte Weg gilt, steht auf der Seite **Einstellungen**, **Sicherheit** der App oben im Abschnitt **Passwort**: „Die Richtlinie deiner Organisation legt fest, wie Sitzungen auf diesem Computer angenommen werden.“ Die eigenen Einstellungen der Person bleiben, wie sie sind, und gelten wieder, sobald die Richtlinie nicht mehr entscheidet.
@@ -65,13 +65,13 @@ Solange **Immer fragen** oder der bestätigte Weg gilt, steht auf der Seite **Ei
 
 Wer sich im RustDesk-Client mit seinem Konto anmeldet, kann das Passwort eines Geräts vom Server bekommen und muss es nicht eintippen. Füge das Gerät als Kontakt zum gemeinsamen Adressbuch einer Organisation hinzu und wähle beim Kontakt **Passwort setzen**. Das Passwort muss mit dem übereinstimmen, das auf dem Gerät gesetzt ist. [Das gemeinsame Adressbuch](/docs/people/organizations#the-shared-address-book) erklärt, wer es bekommt.
 
-**Verbinden** im Browser-Viewer der Konsole nutzt dieses Passwort ebenfalls, für Mitglieder der Organisation, auch wenn das Gerät ihr nicht zugewiesen ist. Der Server beantwortet die Passwortfrage des Geräts selbst, sodass der Browser das Passwort nie bekommt. Lehnt das Gerät es ab, sagt der Viewer das und fragt einmal nach dem Passwort. Die Konsole, die Kommandozeile und MCP zeigen das gespeicherte Passwort nicht: ihr Befehl `devices connect-password` sagt nur, ob eines gespeichert ist. Der Server hält diese Passwörter verschlüsselt mit der Schlüsseldatei, die [Gespeicherte Anmeldung](/docs/console/saved-sign-in#where-the-details-are-kept) beschreibt.
+**Verbinden** in NeoDesk Viewer, der im Browser läuft, nutzt dieses Passwort ebenfalls, für Mitglieder der Organisation, auch wenn das Gerät ihr nicht zugewiesen ist. Der Server beantwortet die Passwortfrage des Geräts selbst, sodass der Browser das Passwort nie bekommt. Lehnt das Gerät es ab, sagt der Viewer das und fragt einmal nach dem Passwort. Die Konsole, die Kommandozeile und MCP zeigen das gespeicherte Passwort nicht: ihr Befehl `devices connect-password` sagt nur, ob eines gespeichert ist. Der Server hält diese Passwörter verschlüsselt mit der Schlüsseldatei, die [Gespeicherte Anmeldung](/docs/console/saved-sign-in#where-the-details-are-kept) beschreibt.
 
 ## Am Sperrbildschirm anmelden {#sign-in-at-the-lock-screen}
 
-Das Gerätepasswort bringt dich zum Bildschirm des Computers, und der kann ein gesperrter Windows-Desktop sein. Die [gespeicherte Anmeldung](/docs/console/saved-sign-in) hält Namen und Passwort eines Windows-Kontos für ein Gerät bereit, und der Browser-Viewer meldet sich damit am Sperrbildschirm an.
+Das Gerätepasswort bringt dich zum Bildschirm des Computers, und der kann ein gesperrter Windows-Desktop sein. Die [gespeicherte Anmeldung](/docs/console/saved-sign-in) hält Namen und Passwort eines Windows-Kontos für ein Gerät bereit, und der Viewer meldet sich damit am Sperrbildschirm an.
 
-Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Gerät, NeoDesk oder RustDesk, ob eine Verbindung das Passwort braucht oder jemanden am Gerät, der sie annimmt. Das normale RustDesk prüft die Zugriffsrichtlinie eines Geräts, also Zeitplan und erlaubte Operatoren, nicht. Die NeoDesk-Desktop-App und die [Empfänger-App](/docs/console/receiver-app#unattended-access) prüfen sie für Mitarbeiter, die der Server bestätigt.
+Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Gerät, NeoDesk oder RustDesk, ob eine Verbindung das Passwort braucht oder jemanden am Gerät, der sie annimmt. Das normale RustDesk prüft die Zugriffsrichtlinie eines Geräts, also Zeitplan und erlaubte Operatoren, nicht. NeoDesk Desktop und [NeoDesk Companion](/docs/console/companion#unattended-access) prüfen sie für Mitarbeiter, die der Server bestätigt.
 
 ## Wake-on-LAN {#wake-on-lan}
 

@@ -5,16 +5,16 @@ order: 1
 ---
 
 Es gibt zwei Wege, viele Computer einzurichten. Eine Einladung aus
-**Computer hinzufügen**, die mehrmals gilt, installiert den NeoDesk-Client und
+**Computer hinzufügen**, die mehrmals gilt, installiert NeoDesk Desktop und
 nimmt jeden Computer genehmigt auf. Für den normalen RustDesk-Client gibt dir
 die Konsole die vier Werte als eine Konfigurationszeichenfolge, dazu ein
 PowerShell-Skript, das sie unter Windows anwendet. Diese Seite beschreibt
 beides und was passiert, wenn viele neue Geräte auf einmal beitreten.
 
-Um die Empfänger-App, die App für die Person am Computer, mit Intune,
+Um NeoDesk Companion, die App für die Person am Computer, mit Intune,
 Gruppenrichtlinie oder einem RMM-Werkzeug auf viele Windows-Computer zu
-bringen, nimm ihr MSI mit einem Rollout-Token; siehe
-[Die Empfänger-App](/docs/console/receiver-app#install-it-silently).
+bringen, nimm sein MSI mit einem Rollout-Token; siehe
+[Still installieren](/docs/console/companion#install-it-silently).
 
 ## Mit einer Einladung {#with-one-invite}
 
@@ -27,7 +27,7 @@ bringen, nimm ihr MSI mit einem Rollout-Token; siehe
 4. Wähle **Einladung erstellen** und schick den Link an die Leute an den
    Computern.
 
-Jeder Computer, der den Link öffnet, bekommt den NeoDesk-Client: unter Windows
+Jeder Computer, der den Link öffnet, bekommt NeoDesk Desktop: unter Windows
 und macOS als Download, unter Linux als ein Befehl zum Einfügen. Er wird
 genehmigt aufgenommen, in dem Ordner, den du gewählt hast, ohne Zwischenstopp
 unter **Beitrittsanfragen**. **Offene Einladungen** im selben Seitenbereich

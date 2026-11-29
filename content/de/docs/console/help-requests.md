@@ -25,11 +25,11 @@ Server:
   `POST /api/nd/help-request` an der Konsole. Der Weg über die Konsole behält
   die ersten 500 Zeichen.
 
-Die NeoDesk-App und die [Empfänger-App](/docs/console/receiver-app) schicken
+NeoDesk Desktop und [NeoDesk Companion](/docs/console/companion) schicken
 keine Hilfeanfragen. Die Person an so einem Computer schreibt dir unter
 **Nachrichten**, was im [Chat](/docs/console/chat) ankommt, oder meldet ein
 Problem unter **Meine Tickets**, was unter [Tickets](/docs/console/tickets)
-ankommt. **Hilfe holen** in der App und ein
+ankommt. **Hilfe holen** im Companion und ein
 [Schnellhilfe](/docs/console/quick-support)-Link starten eine Fernsitzung;
 auch sie legen keine Hilfeanfrage an.
 
@@ -72,10 +72,10 @@ schickt es eine neue Anfrage. Die Konsole kann keine Anfrage löschen.
 Jede Zeile hat die Knöpfe für die nächsten Schritte:
 
 - **Annehmen** markiert eine wartende Anfrage als deine. Es verbindet nicht.
-- **Verbinden** öffnet ein Menü: **Im Browser** öffnet die
-  [Web-Viewer](/docs/console/remote-in-browser) in einem neuen Tab,
-  **In NeoDesk** und **In RustDesk** öffnen die Desktop-App auf deinem
-  Computer, die dort installiert sein muss.
+- **Verbinden** öffnet ein Menü: **Im Browser** öffnet
+  [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, in einem neuen Tab,
+  **In NeoDesk Desktop** und **In RustDesk** öffnen NeoDesk Desktop oder RustDesk auf
+  deinem Computer, das dort installiert sein muss.
 - **Chat** öffnet die Unterhaltung des Geräts im Chat-Bereich, wo du der
   Person dort schreiben kannst.
 - **Als erledigt markieren** schließt die Anfrage, aus **Wartend** oder

@@ -25,7 +25,7 @@
 					"waitFor": "h2:text-is(\"Client setup\")"
 				},
 				{
-					"wait": 800
+					"wait": 3000
 				}
 			]
 		},
@@ -49,7 +49,7 @@
 					"waitFor": "h2:text-is(\"Client setup\")"
 				},
 				{
-					"wait": 800
+					"wait": 3000
 				}
 			],
 			"annotations": [
@@ -171,6 +171,9 @@
 					"click": "role=button[name=\"Quick support\"]"
 				},
 				{
+					"click": "role=button[name=\"Make a new link\"]"
+				},
+				{
 					"waitFor": "text=Waiting for the person to open the link"
 				},
 				{
@@ -234,7 +237,10 @@
 			"path": "/users",
 			"steps": [
 				{
-					"waitFor": "tbody tr"
+					"waitFor": "text=mara.jensen"
+				},
+				{
+					"wait": 1500
 				}
 			]
 		},
@@ -263,11 +269,11 @@
 			]
 		},
 		{
-			"name": "receiver-app",
+			"name": "silent-install",
 			"path": "/devices/add",
 			"steps": [
 				{
-					"click": "role=tab[name=\"Receiver app\"]"
+					"click": "role=tab[name=\"Silent install\"]"
 				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
@@ -302,11 +308,11 @@
 			]
 		},
 		{
-			"name": "receiver-rollout-token",
+			"name": "silent-install-rollout-token",
 			"path": "/devices/add",
 			"steps": [
 				{
-					"click": "role=tab[name=\"Receiver app\"]"
+					"click": "role=tab[name=\"Silent install\"]"
 				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
@@ -379,6 +385,24 @@
 			]
 		},
 		{
+			"name": "chat",
+			"path": "/chat",
+			"steps": [
+				{
+					"waitFor": "text=sales-laptop-01"
+				},
+				{
+					"click": "text=sales-laptop-01"
+				},
+				{
+					"waitFor": "role=textbox"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
 			"name": "help-requests",
 			"path": "/help-requests",
 			"viewport": {
@@ -421,7 +445,7 @@
 			"path": "/tickets",
 			"steps": [
 				{
-					"waitFor": "text=Opened by Anna Weber"
+					"waitFor": "text=Lobby kiosk shows a certificate warning"
 				},
 				{
 					"wait": 800
@@ -433,13 +457,13 @@
 			"path": "/tickets",
 			"steps": [
 				{
-					"waitFor": "text=Opened by Anna Weber"
+					"waitFor": "text=Lobby kiosk shows a certificate warning"
 				},
 				{
-					"click": "text=Scanner at the front desk stops after one page"
+					"click": "text=Lobby kiosk shows a certificate warning"
 				},
 				{
-					"waitFor": "text=Anna Weber, at the computer"
+					"waitFor": "role=button[name=\"Add comment\"]"
 				},
 				{
 					"wait": 800

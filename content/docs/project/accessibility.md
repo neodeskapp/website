@@ -1,6 +1,6 @@
 ---
 title: Accessibility statement
-description: How accessible the NeoDesk console, desktop client, website and mails are today, how we tested, what doesn't work yet, and how to report a problem.
+description: How accessible the NeoDesk console, NeoDesk Desktop, the website and the mails are, how we tested, what doesn't work yet, and how to report a problem.
 order: 3
 icon: fact_check
 ---
@@ -8,7 +8,7 @@ icon: fact_check
 NeoDesk wants everyone to be able to use it: with a screen reader, with a
 keyboard alone, with a screen magnifier, in a high contrast theme, by voice
 or with a switch. This statement says how far we are. It covers the web
-console of NeoDesk {{VERSION}}, the desktop client 1.5, this website with
+console of NeoDesk {{VERSION}}, NeoDesk Desktop 1.5, this website with
 its documentation, and the mails the server sends.
 
 ## Standard and status
@@ -20,7 +20,7 @@ checked yet.
 
 - **Web console:** partially conforms, not fully reviewed. The parts that
   don't yet are listed below.
-- **Desktop client:** does not conform yet. On Windows, screen readers get
+- **NeoDesk Desktop:** does not conform yet. On Windows, screen readers get
   nothing from it. We are fixing this first.
 - **Website and documentation:** partially conforms, not fully reviewed. One
   colour pair is below the limit.
@@ -32,8 +32,8 @@ tests with screen readers are still open.
 
 ## How we tested
 
-Last check: 26 November 2026. The checks of the console and the desktop
-client belong to the changes for their next releases, which are in review.
+Last check: 26 November 2026. The checks of the console and NeoDesk
+Desktop belong to the changes for their next releases, which are in review.
 
 - **Automated:** axe-core 4.14 on every page of the console, signed in and
   signed out, in light and dark, at 320 and 1280 pixels wide, and on all 24
@@ -50,7 +50,7 @@ client belong to the changes for their next releases, which are in review.
   computer with an invite, answer a help request, send a chat message,
   change a setting and learn it was saved, create a user, read and act on a
   sign-in error, sign in with a pasted two-factor code.
-- **Desktop client:** Flutter's accessibility checks (tap targets, labels,
+- **NeoDesk Desktop:** Flutter's accessibility checks (tap targets, labels,
   text contrast) on the screens that can be tested without a server.
 - **Screen readers: not yet.** We have not yet tested with NVDA, JAWS,
   Narrator, VoiceOver, TalkBack or Orca. These tests are planned in our lab.
@@ -62,9 +62,9 @@ client belong to the changes for their next releases, which are in review.
 
 | What | Who it affects | Status |
 |---|---|---|
-| The desktop client on Windows gives screen readers no information at all. | Screen reader users | Open |
-| In the desktop client 1.5, several controls (title bar, tabs, settings pages, file lists, the connection request) can't be reached with the keyboard, and a remote session keeps the keyboard. | Keyboard and switch users | A fix for the next client release is in review; it ships once checked in our lab |
-| The desktop client 1.5 ignores the system's text size and high contrast setting. | People with low vision | A fix for the next client release is in review; it ships once checked in our lab |
+| NeoDesk Desktop on Windows gives screen readers no information at all. | Screen reader users | Open |
+| In NeoDesk Desktop 1.5, several controls (title bar, tabs, settings pages, file lists, the connection request) can't be reached with the keyboard, and a remote session keeps the keyboard. | Keyboard and switch users | A fix for the next client release is in review; it ships once checked in our lab |
+| NeoDesk Desktop 1.5 ignores the system's text size and high contrast setting. | People with low vision | A fix for the next client release is in review; it ships once checked in our lab |
 | On the website, code examples show keywords and the copy button in a blue that reaches 4.27:1 in light mode instead of 4.5:1. | People with low vision | Open |
 | Mails were checked in a browser, not in real mail programs such as Outlook and Gmail, and not in their dark modes. | People who read mail with a screen reader or in dark mode | Open |
 
@@ -74,7 +74,7 @@ state, who is connected, recording and privacy, chat, file transfer and the
 clipboard. A screen reader user who needs the content of the remote screen
 can run a screen reader on the remote computer and turn on the session's
 sound. In the browser the remote screen never traps the keyboard: F8 or
-Ctrl+Alt+Shift+G gives it back. The desktop client 1.5 still keeps it (see
+Ctrl+Alt+Shift+G gives it back. NeoDesk Desktop 1.5 still keeps it (see
 the table); the fix for the next client release gives it back with
 Ctrl+Alt+Shift+G (Command+Option+Shift+G on a Mac).
 
@@ -85,5 +85,5 @@ Write to [support@neode.sk](mailto:support@neode.sk). Please tell us:
 - where it happened: the page or window, and what you wanted to do
 - what went wrong: what you expected and what you got
 - what you use: your assistive technology and its version (for example NVDA
-  2025.3), the browser or the NeoDesk client and its version, and the
-  operating system
+  2025.3), the browser, NeoDesk Desktop or NeoDesk Companion and its
+  version, and the operating system

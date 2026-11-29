@@ -13,12 +13,12 @@ server, the relay server, the API server and the server's key. The console shows
 all four on the Overview page. This page explains where they go in the client
 and what happens after the client connects.
 
-The NeoDesk client needs none of this typed in: an invite link from
+NeoDesk Desktop needs none of this typed in: an invite link from
 **Add a computer** installs it and joins the computer, see
 [Add a computer](/docs/console/add-a-computer). To install it without an
 invite, take the file for your system from the [download page](/download/).
 
-The NeoDesk client has no ID server built in. Until an invite, a pairing code
+NeoDesk Desktop has no ID server built in. Until an invite, a pairing code
 or its settings give it your server, it connects to no server, and it never
 falls back to a public one. A stock RustDesk client with no ID server set uses
 RustDesk's public server instead.
@@ -76,7 +76,7 @@ installer again, or you add the rule yourself, see
 the device still connects, but the console never gets its name, operating
 system or version, and signing in to the client and its address book don't
 work. A
-NeoDesk client set up by hand with **API server** left empty uses port 21121
+NeoDesk Desktop set up by hand with **API server** left empty uses port 21121
 on the ID server's host, `http://desk.example.com:21121` here. Fill the field
 in there too when the API is at another address, such as a reverse proxy's.
 
@@ -111,7 +111,7 @@ explains these.
 
 ## Pair with code
 
-**Pair with code** is for NeoDesk's own client apps. The stock RustDesk client
+**Pair with code** is for NeoDesk's own apps. The stock RustDesk client
 has no field for a code, so use the four values above for it.
 
 1. Choose **Pair with code**. **Server address** is filled in with the client
@@ -130,7 +130,7 @@ are still active and lets you revoke one. The
 
 ## Install from the package repository
 
-The NeoDesk client for Linux also comes from a signed package repository at
+NeoDesk Desktop for Linux also comes from a signed package repository at
 pkg.neode.sk, for amd64 (x86_64) and arm64 (aarch64). Your system then updates
 NeoDesk with its normal updates. The same packages are on the
 [download page](/download/) as files. The repository key has the fingerprint
@@ -268,27 +268,54 @@ sudo zypper remove neodesk
 sudo zypper removerepo neodesk neodesk-testing
 ```
 
+## Update the apps
+
+NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
+over one from before they had these names, NeoDesk Client and NeoDesk Support
+Agent. The computer keeps its ID, its server and its settings.
+
+- **Windows:** run the new exe or MSI over the installed app. It replaces the
+  old folder, service and Start menu entries. Desktop lives in
+  `C:\Program Files\NeoDesk Desktop\` and runs as the service NeoDesk
+  Desktop, the Companion in `C:\Program Files\NeoDesk Companion\` as the
+  service NeoDesk Companion.
+- **Linux:** Desktop's package is still called `neodesk`, so the package
+  manager updates it like any other package, from the package repository or
+  from a downloaded file.
+- **macOS:** the apps are `NeoDesk Desktop.app` and `NeoDesk Companion.app`.
+  The first update from NeoDesk Client 1.5.0 is done by hand: download the new
+  disk image, drag NeoDesk Desktop into Applications and open it. It offers
+  to install its service again and removes the old `NeoDesk Client.app`.
+
+::: note
+The macOS builds are not notarised. On the first start macOS says it can't
+check the app: open **System Settings**, **Privacy & Security** and click
+**Open Anyway**. After each update macOS asks again for Screen Recording and
+Accessibility.
+:::
+
 ## Links that open the app
 
 A link can start a client app on the computer it is clicked on:
 
-- `neodesk://` links open the NeoDesk client. It takes this scheme on Windows,
+- `neodesk://` links open NeoDesk Desktop. It takes this scheme on Windows,
   macOS and Linux.
-- `rustdesk://` links belong to stock RustDesk. On Windows the NeoDesk client
+- `rustdesk://` links belong to stock RustDesk. On Windows NeoDesk Desktop
   takes them only on a computer without stock RustDesk, where no other program
   has them, and gives them back when it is removed. On Linux and macOS it never
   takes them.
 
-The console opens a device in the NeoDesk client with a `neodesk://` link:
-**Open in NeoDesk** in the device list, the **NeoDesk app** action on the
-device's page, and **NeoDesk** under **Open in the desktop app** in
+The console opens a device in NeoDesk Desktop with a `neodesk://` link:
+**Open in NeoDesk Desktop** in the device list and on the device's page,
+and **NeoDesk Desktop** under **Open in NeoDesk Desktop** in
 [Quick support](/docs/console/quick-support). **Open in RustDesk** and the
 other RustDesk choices next to them use `rustdesk://` for stock RustDesk.
 Phones have no NeoDesk app, so there the console offers the RustDesk app.
 
 These links open the session on your side. Quick support needs NeoDesk only on
-the computer you help, where the person runs NeoDesk Quick Support; you
-connect from the browser or your desktop app.
+the computer you help, where the person runs NeoDesk Companion; you
+connect from NeoDesk Viewer in the browser, or from NeoDesk Desktop or
+RustDesk.
 
 ## After the client connects
 
@@ -328,21 +355,21 @@ get the contacts it shares, see
 
 ### Sign in through the browser
 
-The sign-in dialog of the NeoDesk client starts with **Sign in with NeoDesk**.
+The sign-in dialog of NeoDesk Desktop starts with **Sign in with NeoDesk**.
 The stock RustDesk client shows the same option as **Continue with NeoDesk**
 under the password form.
 
-1. Click **Sign in with NeoDesk**. The client opens the web console in the
+1. Click **Sign in with NeoDesk**. Desktop opens the web console in the
    computer's browser and shows "Waiting for you to allow the sign-in in the
    browser".
 2. If the browser isn't signed in to the console, sign in there first, the
    way you always do: password, two-factor code or
    [single sign-on](/docs/people/oidc). The console then comes back to the
    request.
-3. The page **Sign in to the NeoDesk app** shows the computer that asks: its
+3. The page **Sign in to NeoDesk Desktop** shows the computer that asks: its
    name, system, NeoDesk ID, IP address and when it asked. Check that it is
    the computer in front of you, then click **Allow**.
-4. The page says "The app is signed in" and the client is signed in as you.
+4. The page says "The app is signed in" and Desktop is signed in as you.
    You can close the tab.
 
 Click **Allow** only for a sign-in you just started yourself. Someone who

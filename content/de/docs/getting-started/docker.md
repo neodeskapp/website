@@ -521,7 +521,7 @@ docker compose up -d
 | Volume | Eingehängt unter | Inhalt |
 |--------|------------------|--------|
 | `neodesk-data` | `/opt/neodesk/data` | Die Datenbank `db_v2.sqlite3`, das Schlüsselpaar `id_ed25519` und `id_ed25519.pub`, der API-Schlüssel `.api_key`, `.admin_credentials`, der Schlüssel für gespeicherte Passwörter von Remote-Zielen `.remote_target_vault_key`, der Schlüssel der gespeicherten Anmeldung und der Gerätepasswörter im Adressbuch `.device_vault_key` und das Agenten-Zertifikat `mesh_agent_server.pem` |
-| `neodesk-console-data` | `/app/data` | Die eigenen Dateien der Konsole, etwa hochgeladene Bilder, Schriften, Builds des Support-Agenten und die in der Konsole gespeicherten öffentlichen Client-Endpunkte |
+| `neodesk-console-data` | `/app/data` | Die eigenen Dateien der Konsole, etwa hochgeladene Bilder, Schriften, Builds des Companions und die in der Konsole gespeicherten öffentlichen Client-Endpunkte |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | Nur mit PostgreSQL |
 | `neodesk-traefik-letsencrypt` | `/letsencrypt` im Traefik-Container | Nur mit [HTTPS mit Let's Encrypt](#https-with-lets-encrypt): das Zertifikat und das Konto bei Let's Encrypt |
 

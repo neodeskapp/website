@@ -1,6 +1,6 @@
 ---
 title: neodesk billing
-description: 27 Befehle. Abrechnung: Pakete, Verträge, Sitzungen, Berichte und die Uhr.
+description: 30 Befehle. Abrechnung: Pakete, Verträge, Sitzungen, Berichte und die Uhr.
 order: 8
 quoted: true
 ---
@@ -247,6 +247,51 @@ neodesk billing reports-export [flags]
 ```
 
 Needs billing.export; only reads. Calls `GET /api/panel/billing/reports/export`.
+
+## neodesk billing rules
+
+Show the billing rules of the server: idle time, free short sessions, minimum charge, cap, work report and the rounding of new packages.
+
+```text quoted
+neodesk billing rules [flags]
+```
+
+Needs billing.view; only reads. Calls `GET /api/panel/billing/rules`.
+
+## neodesk billing rules-set
+
+Change the billing rules of the server (sessions that end after the change follow them).
+
+```text quoted
+neodesk billing rules-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--idle-exclude` | leave stretches without input on the device out of the billed time (left out: unchanged) |
+| `--idle-threshold-minutes N` | how long a stretch without input has to be to count as idle, 1 to 120 minutes |
+| `--idle-bill-threshold` | still bill the first threshold minutes of an idle stretch; off leaves out the whole stretch |
+| `--free-seconds N` | sessions shorter than this are not billed, 0 to 3600 seconds (0: off) |
+| `--minimum-minutes N` | every billed session counts at least this long, 0 to 1440 minutes (0: off) |
+| `--cap-minutes N` | a session never bills more than this, 0 to 10080 minutes (0: off) |
+| `--require-work-report` | a finished session waits for the technician's work report |
+| `--default-rounding-minutes N` | the rounding step a new package starts with, 1 to 240 minutes |
+
+Needs billing.manage; changes something: needs a token with read and write access. Calls `PUT /api/panel/billing/rules`.
+
+## neodesk billing session
+
+Show one billed session with its pauses, the idle time left out and the rules that changed its minutes.
+
+```text quoted
+neodesk billing session <sessionId> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<sessionId>` | The session's id |
+
+Needs billing.view; only reads. Calls `GET /api/panel/billing/sessions/{sessionId}`.
 
 ## neodesk billing session-report
 

@@ -127,6 +127,12 @@ Making API tokens needs a browser session: a token never makes another token.
 
 - `POST /api/panel/api-tokens`
 
+NeoDesk Desktop's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
+
+- `GET /api/device-login/{id}`
+- `POST /api/device-login/{id}/approve`
+- `POST /api/device-login/{id}/deny`
+
 Part of the remote viewer, which runs in the browser.
 
 - `GET /api/remote/desk`
@@ -231,11 +237,9 @@ The browser viewer's answer to a device's password question; it needs the device
 
 - `POST /api/devices/{id}/connect-password/answer`
 
-The desktop app's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
+The controlled device reports its stretches without input for billing; only the NeoDesk client sends it, checked by the device id and uuid.
 
-- `GET /api/device-login/{id}`
-- `POST /api/device-login/{id}/approve`
-- `POST /api/device-login/{id}/deny`
+- `POST /api/billing/activity`
 
 The invite page the person who got a link opens in a browser, not an admin's command.
 

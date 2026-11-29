@@ -93,12 +93,12 @@ das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis.
   zeigt die Zeile die Verbindungsstrategie des Servers unter
   **Einstellungen**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
   **Wert des Servers** statt **Nicht festgelegt**.
-- Die [Empfänger-App](/docs/console/receiver-app#unattended-access) wendet
+- [NeoDesk Companion](/docs/console/companion#unattended-access) wendet
   drei Einstellungen an: **Freigabe von Sitzungen**, **Mitarbeiter, die sich
   ohne Nachfrage verbinden dürfen** und **Personen können die App
-  entfernen**. Sie fragt alle fünf Minuten nach ihrer Richtlinie.
-- Die NeoDesk-Desktop-App wendet **Freigabe von Sitzungen** und
-  **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, nur wenn sie
+  entfernen**. Er fragt alle fünf Minuten nach seiner Richtlinie.
+- NeoDesk Desktop wendet **Freigabe von Sitzungen** und
+  **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, nur wenn es
   beigetreten ist und die Konsole über HTTPS läuft; siehe
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 - Die übrigen Einstellungen wendet noch keine App an. Funktionen, der Rest

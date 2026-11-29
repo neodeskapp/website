@@ -52,7 +52,7 @@ Besuch einen X11-Anmeldebildschirm und eine X11-Sitzung, siehe
 
 ## Getestete Systeme {#tested}
 
-Getestet mit NeoDesk-Client 1.5.0 auf virtuellen Maschinen mit virtueller
+Getestet mit NeoDesk Desktop 1.5.0 auf virtuellen Maschinen mit virtueller
 Grafikkarte (virtio-gpu, ohne 3D-Beschleunigung). Echte Grafikkarten sind
 noch nicht getestet.
 

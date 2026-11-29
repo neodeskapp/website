@@ -51,11 +51,11 @@ The requests carry the user agent `NeoDesk-Console/<version>` and no ID of your 
 
 ### Client downloads for invites
 
-An invite link from **Add a computer** or **Quick support** opens a page with the client to download. To fill it, the server looks up the newest release of neodeskapp/neodesk-client on GitHub at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
+An invite link from **Add a computer** or **Quick support** opens a page with the app to download: NeoDesk Desktop for an invite, NeoDesk Companion for quick support. To fill it, the server looks up the newest release of neodeskapp/neodesk-client on GitHub at most every six hours. It downloads a package the first time someone asks for it, checks it against the release's signed checksums and keeps it in its data folder. `NEODESK_CLIENT_REPO` names another repository. With `NEODESK_CLIENT_RELEASE_DIR` the server takes the packages from that folder and doesn't ask GitHub.
 
-### Support agents
+### NeoDesk Companion releases {alias=support-agents}
 
-**Import latest release** on the **Support agents** tab of **Devices**, **Add computers** downloads the newest signed release of the support agent from neodeskapp/neodesk-client on GitHub, or from the repository `NEODESK_SUPPORT_RELEASE_REPO` names. Nothing is fetched until someone clicks it.
+**Import latest release** on the **NeoDesk Companion** tab of **Devices**, **Add computers** downloads the newest signed release of the Companion from neodeskapp/neodesk-client on GitHub, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. Nothing is fetched until someone clicks it.
 
 ### Mail
 

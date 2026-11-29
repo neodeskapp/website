@@ -114,6 +114,9 @@
 		"neodesk-billing-packages",
 		"neodesk-billing-reports",
 		"neodesk-billing-reports-export",
+		"neodesk-billing-rules",
+		"neodesk-billing-rules-set",
+		"neodesk-billing-session",
 		"neodesk-billing-session-report",
 		"neodesk-billing-sessions",
 		"neodesk-billing-sessions-export",
@@ -368,6 +371,19 @@
 		"neodesk-help-requests-accept",
 		"neodesk-help-requests-list",
 		"neodesk-help-requests-resolve"
+	],
+	"command-line/reference/integrations": [
+		"neodesk-integrations-create",
+		"neodesk-integrations-delete",
+		"neodesk-integrations-deliveries",
+		"neodesk-integrations-delivery",
+		"neodesk-integrations-events",
+		"neodesk-integrations-list",
+		"neodesk-integrations-redeliver",
+		"neodesk-integrations-rotate-secret",
+		"neodesk-integrations-show",
+		"neodesk-integrations-test",
+		"neodesk-integrations-update"
 	],
 	"command-line/reference/inventory": [
 		"neodesk-inventory-get",
@@ -652,6 +668,8 @@
 		"neodesk-settings-security-notices-set",
 		"neodesk-settings-server-config",
 		"neodesk-settings-server-config-set",
+		"neodesk-settings-server-key-check",
+		"neodesk-settings-server-key-check-set",
 		"neodesk-settings-smtp",
 		"neodesk-settings-smtp-set",
 		"neodesk-settings-smtp-test",
@@ -972,6 +990,30 @@
 		"mail-when-someone-waits",
 		"chat-settings-for-this-server"
 	],
+	"console/companion": [
+		"deploy-it",
+		"the-token",
+		"the-download",
+		"install-it-silently",
+		"what-happens-on-the-computer",
+		"unattended-access",
+		"removing-the-app",
+		"the-offer-after-quick-support",
+		"where-you-answer",
+		"how-it-works",
+		"what-you-set",
+		"what-the-person-at-the-computer-sees",
+		"nobody-signed-in",
+		"in-the-audit-log"
+	],
+	"console/companion/using-the-app": [
+		"open-the-app",
+		"get-help",
+		"messages",
+		"my-tickets",
+		"the-bar-at-the-top-of-the-screen",
+		"when-support-connects-without-asking"
+	],
 	"console/device-details": [
 		"tabs",
 		"overview",
@@ -1086,30 +1128,6 @@
 		"what-the-person-sees",
 		"read-the-answers"
 	],
-	"console/receiver-app": [
-		"deploy-it",
-		"the-token",
-		"the-download",
-		"install-it-silently",
-		"what-happens-on-the-computer",
-		"unattended-access",
-		"removing-the-app",
-		"the-offer-after-quick-support",
-		"where-you-answer",
-		"how-it-works",
-		"what-you-set",
-		"what-the-person-at-the-computer-sees",
-		"nobody-signed-in",
-		"in-the-audit-log"
-	],
-	"console/receiver-app/using-the-app": [
-		"open-the-app",
-		"get-help",
-		"messages",
-		"my-tickets",
-		"the-bar-at-the-top-of-the-screen",
-		"when-support-connects-without-asking"
-	],
 	"console/recordings": [
 		"what-is-recorded",
 		"who-is-recorded",
@@ -1186,7 +1204,8 @@
 		"sign-in-page",
 		"download-page",
 		"web-remote-client",
-		"client-app"
+		"client-app",
+		"neodesk-viewer"
 	],
 	"console/settings/email": [
 		"mail-server",
@@ -1224,6 +1243,7 @@
 		"in-the-neodesk-client",
 		"in-stock-rustdesk",
 		"sign-in-at-the-lock-screen",
+		"in-neodesk-desktop",
 		"session-approval-from-the-policy"
 	],
 	"development/api": [
@@ -1255,7 +1275,8 @@
 		"heartbeat-fields",
 		"telemetry-snapshots-and-commands",
 		"the-envelope",
-		"connection-mode"
+		"connection-mode",
+		"the-companion-generator"
 	],
 	"development/building": [
 		"what-you-need",
@@ -1373,7 +1394,8 @@
 		"clean-room-workflow",
 		"the-support-agent-boundary",
 		"schema-rules",
-		"safeguards-in-the-repository"
+		"safeguards-in-the-repository",
+		"the-companion-boundary"
 	],
 	"development/releasing": [
 		"branches",
@@ -1409,7 +1431,9 @@
 		"6-a-release-of-rustdesks-server",
 		"7-close-out",
 		"the-upstream-watch",
-		"link-schemes"
+		"link-schemes",
+		"what-needs-neodesks-apps",
+		"neodesk-viewer"
 	],
 	"development/security-model": [
 		"trust-boundaries",
@@ -1469,7 +1493,8 @@
 		"release-candidates",
 		"remove",
 		"sign-in-through-the-browser",
-		"sign-in-with-a-password"
+		"sign-in-with-a-password",
+		"update-the-apps"
 	],
 	"getting-started/connect-a-client/linux-login-screen": [
 		"how-it-works",
@@ -1883,7 +1908,8 @@
 		"what-the-browser-loads",
 		"installers-and-docker",
 		"report-a-connection-this-page-misses",
-		"this-website"
+		"this-website",
+		"neodesk-companion-releases"
 	],
 	"use-cases/company-it": [
 		"sign-in-with-the-companys-accounts",

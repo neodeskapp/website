@@ -95,6 +95,18 @@ host with a 301; the web server's rule is the same mapping:
 `/docs/<path>` to `https://docs.neode.sk/<path>` and `/de/docs/<path>` to
 `https://docs.neode.sk/de/<path>`.
 
+### Renamed pages
+
+When a docs page gets another address, put its old slug and the new one in
+`redirects` in `site.config.ts`. After its checks pass, the build writes a
+page at the old address in every language that sends the visitor on to the
+new one at once, with the hash, and lists every old address with its new one
+in `dist/redirects.txt`, one pair per line. The web server should answer
+each old address there with a 301 to the new one; until it does, the pages
+do the job. Move the page's ids in `content/anchors.json` to the new slug,
+so links to a heading of the old page still land on it. The build stops when
+an old address is a page again or leads to no page.
+
 A new section needs a folder under `content/docs` and an entry in
 `site.config.ts`. Docs pages get an "Edit on GitHub" link and an "Updated"
 date once `content/docs` is in a git repository and `editBase` in
@@ -119,16 +131,20 @@ the browser's menu. The script for it is part of the header in `src/chrome.ts`.
 
 ## The download page
 
-`/download/` and `/de/download/` on the www host offer the desktop client. The
-first screen has the file for the visitor's computer next to a notice about
-phone scams; below it every file of the release by system, with its size and
-SHA-256, the package repository's commands, and what the client needs.
+`/download/` and `/de/download/` on the www host offer NeoDesk Desktop and
+NeoDesk Companion. The first screen has Desktop's file for the visitor's
+computer next to a notice about phone scams; below it every file of Desktop's
+release by system, with its size and SHA-256, the package repository's
+commands, the Companion's files, and what the apps need.
 
-The build reads the client's releases from the GitHub API
+The build reads the releases of neodeskapp/neodesk-client from the GitHub API
 (`clientReleasesUrl` in `site.config.ts`) and each release's `SHA256SUMS`, and
-stops when a hash there differs from the one GitHub computed. `pickRelease` in
-`src/client-release.ts` chooses: a final release wins over a newer release
-candidate, which the page then shows under "Preview"; while there is no final
+stops when a hash there differs from the one GitHub computed. Desktop's tags
+are `desktop-v<version>`; the Companion's are `companion-v<version>`, and its
+`support-v<version>` releases from before the rename count as the Companion's
+too, in one line of versions. `fileOf` knows both apps' file names, old and
+new. `pickRelease` in `src/client-release.ts` chooses, for each app: a final
+release wins over a newer release candidate, which the page then shows under "Preview"; while there is no final
 release, the newest candidate is offered and marked "Release candidate, for
 testing". A build that read GitHub records the result in
 `src/client-release.json` (not in CI), and a build that can't reach GitHub uses
@@ -168,7 +184,7 @@ so there is none. Converted files are kept in `.cache/`, so a build converts
 only new or changed images.
 
 The home page's first screen shows `public/img/hero-console-*.png` and
-`hero-client-*.png`, the console's device list and the desktop client's window
+`hero-client-*.png`, the console's device list and NeoDesk Desktop's window
 over the mark, at least twice their largest shown size. Their WebP is lossy at quality 88,
 plus a copy at half the width (`-half.webp`) for narrow screens, and the page
 preloads the console's on wide screens, where it is the largest thing on the
@@ -240,7 +256,7 @@ next to the release's screenshots:
 
 ```sh
 node release-card.ts ../neodesk v3.6.0-rc.2 "The first release as NeoDesk" --note "The numbers include the rename of the project."
-node release-card.ts ../neodesk-client desktop-v1.5.0-rc.4 "The desktop client as NeoDesk" --previous desktop-v1.5.0-rc.2 --product "Desktop client" --accent lime
+node release-card.ts ../neodesk-client desktop-v1.6.0-rc.1 "The apps have new names" --previous desktop-v1.5.0 --product "NeoDesk Desktop" --accent lime
 ```
 
 It compares with the tag before by default; name the release with

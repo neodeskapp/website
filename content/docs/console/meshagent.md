@@ -5,7 +5,7 @@ order: 12
 icon: hub
 ---
 
-NeoDesk speaks the protocol of MeshAgent, the agent of MeshCentral. A computer with the unmodified MeshAgent connects to the server and shows in [the device list](/docs/console/devices) as a mesh agent, next to the RustDesk clients. You open its screen in the [web viewer](/docs/console/remote-in-browser) and get a terminal, a file browser, port relays and power commands. The **Mesh agents** filter in the device list shows only these devices.
+NeoDesk speaks the protocol of MeshAgent, the agent of MeshCentral. A computer with the unmodified MeshAgent connects to the server and shows in [the device list](/docs/console/devices) as a mesh agent, next to the RustDesk clients. You open its screen in [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, and get a terminal, a file browser, port relays and power commands. The **Mesh agents** filter in the device list shows only these devices.
 
 ## The MeshCentral layer
 
@@ -54,9 +54,9 @@ While the agent is online, the row menu and the **Actions** tab of the [device p
 
 | Tool | What it does |
 |---|---|
-| **Web remote** | Opens the device's screen in the web viewer |
+| **Web remote** | Opens the device's screen in the Viewer |
 | **Terminal** | A shell on the device in a side panel. Escape goes to the shell, Shift+Escape closes the terminal, and closing it ends the connection |
-| **File browser** | Opens the device's files in the web viewer's file transfer, in a new tab |
+| **File browser** | Opens the device's files in the Viewer's file transfer, in a new tab |
 | **Run command** | Sends one command to the agent, with **Run in shell** to run it in a shell. The console says when the agent took it; it doesn't show the output |
 | **Link to RustDesk/CDAP peer on same host** | Links the agent to the RustDesk or CDAP device on the same computer, by its ID. Leave the ID empty to unlink |
 | **Guest desktop link** | A view-only link to the device's screen for someone without a console account, valid for 15 to 1440 minutes, 120 by default |
@@ -65,6 +65,6 @@ While the agent is online, the row menu and the **Actions** tab of the [device p
 
 When the agent is offline, only **Wake** is left. The server then sends a Wake-on-LAN packet as a broadcast on its own network, to the network adapter the agent reported earlier or, failing that, to the one of the linked device. It reaches the device only when the server and the device share a local network.
 
-In the web viewer, **Record the session** under **Settings** in a MeshAgent session turns recording on the server on or off, and the session reconnects. The recordings are listed under **Recorded sessions** in **MeshCentral compatibility**, with **Download** for accounts that may connect to devices. The server keeps them as `.mcrec` files in a `mesh-recordings` folder beside its database file.
+In the Viewer, **Record the session** under **Settings** in a MeshAgent session turns recording on the server on or off, and the session reconnects. The recordings are listed under **Recorded sessions** in **MeshCentral compatibility**, with **Download** for accounts that may connect to devices. The server keeps them as `.mcrec` files in a `mesh-recordings` folder beside its database file.
 
 Which role gets the terminal, the files and the power commands is in [What each role can do](/docs/people/users-and-roles#what-each-role-can-do).

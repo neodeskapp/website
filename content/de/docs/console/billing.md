@@ -41,7 +41,7 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
   API. Einem Ordner lässt sich kein Paket zuweisen.
 - **Wann eine Sitzung zählt.** Der Server beginnt zu zählen, sobald das Relay
   beide Seiten verbunden hat, und hört auf, wenn die Relay-Verbindung endet.
-  Sitzungen im Browser laufen immer über das Relay. Eine Desktop-App, die sich
+  Sitzungen im Browser laufen immer über das Relay. NeoDesk Desktop oder ein RustDesk-Client, der sich
   direkt mit dem anderen Computer verbindet, ohne Relay, wird nicht gezählt.
 - **Rundung.** Jede Sitzung wird auf den Schritt des Pakets aufgerundet, zum
   Beispiel auf volle 15 Minuten. Ein Paket ohne Schritt nimmt
@@ -184,7 +184,7 @@ nach:
 **Bericht speichern** legt den Bericht ab und schließt die Sitzung ab. Eine
 Sitzung hat einen Arbeitsbericht; danach lässt er sich nicht mehr ändern.
 
-Im [Browser-Viewer](/docs/console/remote-in-browser) bekommen Konten mit
+In [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, bekommen Konten mit
 **Arbeitsberichte schreiben** das Formular in der Sitzungsleiste, wenn eine
 abgerechnete Sitzung endet; **Vorerst überspringen** schiebt es auf. Mit
 **Arbeitsbericht** im Menü des Viewers während der Sitzung öffnet sich das

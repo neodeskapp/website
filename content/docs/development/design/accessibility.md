@@ -5,7 +5,7 @@ order: 6
 icon: checklist
 ---
 
-NeoDesk aims at WCAG 2.2 level AA in the console, the desktop client, the
+NeoDesk aims at WCAG 2.2 level AA in the console, NeoDesk Desktop, the
 website and the mails. EN 301 549 and the German BITV 2.0 build on these
 criteria and add requirements of their own, which we have not checked yet.
 Where AAA costs little (7:1 for body text, 44 px targets, no time limits) we
@@ -68,7 +68,7 @@ only an icon without `aria-label`. Svelte's own checks reject positive
 `tabindex` and click handlers on elements that aren't controls; don't
 silence them without a comment that says why.
 
-In the desktop client, use the shared widgets in `flutter/lib/common/widgets/`
+In NeoDesk Desktop and the Companion, use the shared widgets in `flutter/lib/common/widgets/`
 (the `Nd*` widgets). They carry focus, `Semantics` with role, name and
 state, and keyboard handling. A `GestureDetector` or `InkWell` alone is not
 a control.

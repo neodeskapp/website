@@ -4,7 +4,7 @@ description: Wie die Oberflächen von NeoDesk aussehen und klingen: Design-Token
 order: 16
 ---
 
-Diese Seiten sind für alle, die an der Web-Konsole oder am Desktop-Client
+Diese Seiten sind für alle, die an der Web-Konsole oder an NeoDesk Desktop
 arbeiten. Sie beschreiben das Design-System der Konsole so, wie es im Code
 steht: in `web-ui/src/lib/styles/tokens.css` und den Komponenten in
 `web-ui/src/lib/ui/`. Das Logo, seine Farben und der Ton stehen auf der Seite

@@ -41,8 +41,8 @@ You change the permissions of a role on the
   to a folder.
 - **When a session counts.** The server starts counting once the relay has
   connected both sides, and stops when the relay connection ends. Sessions in
-  the browser always go through the relay. A desktop app that connects
-  directly to the other computer, without the relay, isn't counted.
+  the browser always go through the relay. NeoDesk Desktop or a RustDesk client
+  that connects directly to the other computer, without the relay, isn't counted.
 - **Rounding.** Each session is rounded up to the package's step, for example
   to whole 15 minutes. A package without a step uses `BILLING_ROUNDING_MINUTES`
   from the server's configuration, 1 minute by default.
@@ -176,9 +176,9 @@ Click **Write report** in a session's row. The form asks for:
 **Save report** stores the report and closes the session. A session has one
 work report; it can't be changed afterwards.
 
-In [the browser viewer](/docs/console/remote-in-browser), accounts with
+In [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, accounts with
 **Write work reports** get the form in the session panel when a billed session
-ends; **Skip for now** leaves it for later. **Work report** in the viewer's
+ends; **Skip for now** leaves it for later. **Work report** in the Viewer's
 menu during the session makes the form open when the session ends.
 
 ## From the command line

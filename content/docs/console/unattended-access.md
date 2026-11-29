@@ -1,33 +1,33 @@
 ---
 title: Unattended access and Wake-on-LAN
-description: Reach a device when nobody is at it, with a permanent password in the NeoDesk client or in RustDesk, and wake a sleeping computer from the server.
+description: Reach a device when nobody is at it, with a permanent password in NeoDesk Desktop or in RustDesk, and wake a sleeping computer from the server.
 order: 10
 seoTitle: Unattended access with RustDesk and NeoDesk - NeoDesk docs
 related: /docs/console/add-a-computer, /docs/console/device-details
 icon: power_settings_new
 ---
 
-Unattended access means connecting to a device when nobody is there to accept the connection. It works with a permanent password that is set on the device itself, in the NeoDesk client or in stock RustDesk. Computers with the [receiver app](/docs/console/receiver-app#unattended-access) need no password, because the server confirms who connects. This page covers where to set that password, how the console helps you share it, and how to wake a computer that is asleep.
+Unattended access means connecting to a device when nobody is there to accept the connection. It works with a permanent password that is set on the device itself, in NeoDesk Desktop or in stock RustDesk. Computers with [NeoDesk Companion](/docs/console/companion#unattended-access) need no password, because the server confirms who connects. This page covers where to set that password, how the console helps you share it, and how to wake a computer that is asleep.
 
 ## Set the permanent password
 
-The console can't set the password. How the device accepts a session is set on the device too, except where the organization's policy decides it for an enrolled NeoDesk client, see [Session approval from the policy](#session-approval-from-the-policy). An invite from [Add a computer](/docs/console/add-a-computer) sets the NeoDesk client's server, key and device token, not its password. Strategies, the settings the server pushes to desktop clients, carry only session permissions such as file transfer and the clipboard. Set the password on the device, in one of the ways below.
+The console can't set the password. How the device accepts a session is set on the device too, except where the organization's policy decides it for an enrolled NeoDesk Desktop, see [Session approval from the policy](#session-approval-from-the-policy). An invite from [Add a computer](/docs/console/add-a-computer) sets the server, key and device token of NeoDesk Desktop, not its password. Strategies, the settings the server pushes to clients, carry only session permissions such as file transfer and the clipboard. Set the password on the device, in one of the ways below.
 
-### In the NeoDesk client
+### In NeoDesk Desktop {alias=in-the-neodesk-client}
 
-The client has to be installed: NeoDesk that isn't installed takes connections only while its window is open. The download of an invite installs it on Windows and Linux.
+Desktop has to be installed: a Desktop that isn't installed takes connections only while its window is open. The download of an invite installs it on Windows and Linux.
 
-1. In NeoDesk, open **Settings**, then **Security**. On an installed client the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
+1. In NeoDesk Desktop, open **Settings**, then **Security**. On an installed Desktop the page is locked at first: click **Unlock** and confirm with administrator rights, or with your PIN when one is set.
 2. In the **Password** section, pick how a session gets accepted. **Accept sessions via both**, the default, takes the password or a click on **Allow** at the computer. **Accept sessions via password** takes only the password. **Accept sessions via click** takes no password at all, so someone has to be at the computer.
 3. Pick which password works: **Use permanent password**, or **Use both passwords**, the default, which keeps the one-time password as well.
 4. Click **Set permanent password** and type the password twice. It needs at least 8 characters, with a digit, an upper-case and a lower-case letter.
 
-The client doesn't show the permanent password again.
+Desktop doesn't show the permanent password again.
 
-An administrator can also set the password on the command line of an installed client, for example from a deployment tool. On Windows, in PowerShell as Administrator, with the client in its default folder and the password in place of `<permanent-password>`:
+An administrator can also set the password on the command line of an installed Desktop, for example from a deployment tool. On Windows, in PowerShell as Administrator, with Desktop in its default folder and the password in place of `<permanent-password>`:
 
 ```powershell
-Start-Process -FilePath "$env:ProgramFiles\NeoDesk Client\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--password', '<permanent-password>') -Wait -NoNewWindow
 ```
 
 On Linux, again with the password in place of `<permanent-password>`:
@@ -38,7 +38,7 @@ sudo neodesk --password '<permanent-password>'
 
 The same program sets the other two choices with `--option`: `--option approve-mode password` is **Accept sessions via password**, and `--option verification-method use-permanent-password` is **Use permanent password**.
 
-The console's **Windows install script (Intune)** doesn't reach the NeoDesk client: it runs `rustdesk.exe` from the RustDesk folder, for stock RustDesk.
+The console's **Windows install script (Intune)** doesn't reach NeoDesk Desktop: it runs `rustdesk.exe` from the RustDesk folder, for stock RustDesk.
 
 ### In stock RustDesk
 
@@ -53,12 +53,12 @@ Remove the `#` at the start of the second line and put the password in place of 
 
 ## Session approval from the policy
 
-The NeoDesk desktop app follows **Session approval** and **Staff who may connect without asking** in the [policies](/docs/console/policies) of its organization, when it is enrolled and the console is on HTTPS. It reads them every five minutes. Stock RustDesk doesn't.
+NeoDesk Desktop follows **Session approval** and **Staff who may connect without asking** in the [policies](/docs/console/policies) of its organization, when it is enrolled and the console is on HTTPS. It reads them every five minutes. Stock RustDesk doesn't.
 
-| Session approval | What the desktop app does |
+| Session approval | What NeoDesk Desktop does |
 |---|---|
 | **Always ask** | Every session needs someone at the computer to click **Allow**. The app refuses a login with a password, the permanent password included, and tells the caller to connect without one and wait. |
-| **Unattended: connect without asking**, or **Attended** with **Enable unattended access** in the device's access policy | Staff the server confirms get in without asking and without a password, within the access policy's schedule and the lists of staff, as described for the [receiver app](/docs/console/receiver-app#what-you-set). Everyone else goes through the app's own settings. |
+| **Unattended: connect without asking**, or **Attended** with **Enable unattended access** in the device's access policy | Staff the server confirms get in without asking and without a password, within the access policy's schedule and the lists of staff, as described for [NeoDesk Companion](/docs/console/companion#what-you-set). Everyone else goes through the app's own settings. |
 | **Attended: the person at the device must accept** without unattended access, or not set | The app's own settings decide, as before. |
 
 While **Always ask** or the confirmed path applies, the app's **Settings**, **Security** page says at the top of the **Password** section: "Your organization's policy decides how sessions to this computer are accepted." The person's own settings stay as they are and count again once the policy no longer decides.
@@ -67,13 +67,13 @@ While **Always ask** or the confirmed path applies, the app's **Settings**, **Se
 
 People who sign in to the RustDesk client with their account can get a device's password from the server, so they don't have to type it. Add the device as a contact to an organization's shared address book and choose **Set password** on the contact. The password must match the one set on the device. [The shared address book](/docs/people/organizations#the-shared-address-book) explains who receives it.
 
-**Connect** in the console's browser viewer uses that password too, for members of the organization, also when the device isn't assigned to it. The server answers the device's password question itself, so the browser never gets the password. If the device refuses it, the viewer says so and asks for the password, once. The console, the command line and MCP don't show the stored password: its `devices connect-password` command says only whether one is stored. The server keeps these passwords encrypted with the key file described in [Saved sign-in](/docs/console/saved-sign-in#where-the-details-are-kept).
+**Connect** in NeoDesk Viewer, which runs in the browser, uses that password too, for members of the organization, also when the device isn't assigned to it. The server answers the device's password question itself, so the browser never gets the password. If the device refuses it, the Viewer says so and asks for the password, once. The console, the command line and MCP don't show the stored password: its `devices connect-password` command says only whether one is stored. The server keeps these passwords encrypted with the key file described in [Saved sign-in](/docs/console/saved-sign-in#where-the-details-are-kept).
 
 ## Sign in at the lock screen
 
-The device password gets you to the computer's screen, which may be a locked Windows desktop. [Saved sign-in](/docs/console/saved-sign-in) keeps a Windows account's name and password for a device, and the browser viewer signs in with them at the lock screen.
+The device password gets you to the computer's screen, which may be a locked Windows desktop. [Saved sign-in](/docs/console/saved-sign-in) keeps a Windows account's name and password for a device, and the Viewer signs in with them at the lock screen.
 
-Apart from the organization's policy, whether a connection needs the password or someone at the device to accept it is decided by the client on the device, NeoDesk or RustDesk. Stock RustDesk doesn't check a device's access policy, its schedule and allowed operators. The NeoDesk desktop app and the [receiver app](/docs/console/receiver-app#unattended-access) check it for staff the server confirms.
+Apart from the organization's policy, whether a connection needs the password or someone at the device to accept it is decided by the client on the device, NeoDesk or RustDesk. Stock RustDesk doesn't check a device's access policy, its schedule and allowed operators. NeoDesk Desktop and [NeoDesk Companion](/docs/console/companion#unattended-access) check it for staff the server confirms.
 
 ## Wake-on-LAN
 

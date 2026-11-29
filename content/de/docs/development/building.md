@@ -33,7 +33,7 @@ Führe unter Windows dieselben Befehle in PowerShell aus, setze vor dem Build `$
 
 Was die Schritte tun:
 
-- `npm run build` schreibt die Web-App nach `web-ui/build`. Dabei liest es die Protokolldateien in `neodesk-server/protos`, um den Nachrichtencode des Remote-Viewers zu erzeugen; baue also aus einem vollständigen Checkout. Außerdem schreibt es die Lizenz jedes gebündelten npm-Pakets in den Build und bricht bei einer Lizenz ab, die die Konsole nicht ausliefern darf.
+- `npm run build` schreibt die Web-App nach `web-ui/build`. Dabei liest es die Protokolldateien in `neodesk-server/protos`, um den Nachrichtencode von NeoDesk Viewer zu erzeugen, dem Remote Desktop im Browser; baue also aus einem vollständigen Checkout. Außerdem schreibt es die Lizenz jedes gebündelten npm-Pakets in den Build und bricht bei einer Lizenz ab, die die Konsole nicht ausliefern darf.
 - `go run ./cmd/embed-webui` kopiert `web-ui/build` nach `console/webui/dist`, von wo das Binary es einbettet. Es hält die Zeit jeder Datei fest, damit das Binary mit demselben `Last-Modified` und `ETag` antwortet wie die Dateien auf der Festplatte. `-from <dir>` nimmt einen Build aus einem anderen Ordner.
 - Ohne den Einbettungsschritt enthält das Binary keine Web-Konsole. Es liefert dann den Build aus, den `WEB_UI_DIR` nennt.
 

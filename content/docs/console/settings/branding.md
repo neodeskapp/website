@@ -1,6 +1,6 @@
 ---
 title: Branding settings
-description: Your name and logo on the console, the sign-in and download pages and the browser viewer, and the name, contacts, colour and logo of the NeoDesk app.
+description: Your name and logo on the console, the sign-in and download pages and NeoDesk Viewer, and the name, contacts, colour and logo of Desktop and the Companion.
 order: 2
 icon: brush
 related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/development/rustdesk-compatibility
@@ -8,7 +8,7 @@ related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/
 
 **Settings**, **Branding** puts your name on what other people see: the
 console's sidebar and browser tab, the sign-in page, the download page, the
-background of the browser viewer, and the NeoDesk app on the computers you look
+background of NeoDesk Viewer, which runs in the browser, and NeoDesk Desktop and NeoDesk Companion on the computers you look
 after. Every account can open the tab. Changing it needs **Change appearance
 and branding**, which Super admin and Global admin accounts have by default.
 Without it, the **Client app** section is left out.
@@ -60,12 +60,12 @@ on at first.
 
 ## Download page
 
-The download page is the public page people open to download the NeoDesk app.
+The download page is the public page people open to download NeoDesk Desktop.
 **Background** sets what shows behind it: **None**, a **Colour**, a
 **Gradient** or an **Image**. **Show "Powered by NeoDesk"** shows the NeoDesk
 attribution in its footer; it is on at first.
 
-## Web remote client
+## NeoDesk Viewer {alias=web-remote-client}
 
 **Background** here is what shows behind the device list of the
 [remote desktop in the browser](/docs/console/remote-in-browser), at `/remote`.
@@ -73,7 +73,7 @@ attribution in its footer; it is on at first.
 
 ## Client app
 
-**Client app** sets what the NeoDesk app and the support app show to the people
+**Client app** sets what NeoDesk Desktop and NeoDesk Companion show to the people
 using them. The section first says "Nothing saved here yet" while the server
 still sends the defaults.
 
@@ -93,10 +93,10 @@ computer's ID and password, with your phone, email and website as links. The
 title bar of the main window shows your name and logo, and buttons and links
 take the accent colour.
 
-![The NeoDesk app's start screen with the Fernhill IT name and logo in the title bar and Help from Fernhill IT with phone, email and website at the bottom left](shot:client-home-branded "side by side")
+![NeoDesk Desktop's start screen with the Fernhill IT name and logo in the title bar and Help from Fernhill IT with phone, email and website at the bottom left](shot:client-home-branded "side by side")
 
 A stock RustDesk client gets only the company name, and only when it isn't
-NeoDesk; see [What needs NeoDesk's client](/docs/development/rustdesk-compatibility#what-needs-neodesks-client).
+NeoDesk; see [What needs NeoDesk's apps](/docs/development/rustdesk-compatibility#what-needs-neodesks-apps).
 
 `neodesk client-branding show` and `neodesk client-branding set` read and change
 the client app's branding from the command line; see

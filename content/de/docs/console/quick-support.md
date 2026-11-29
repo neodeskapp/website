@@ -5,8 +5,8 @@ order: 6
 ---
 
 Mit der Schnellhilfe hilfst du einer Person, deren Computer nicht auf deinem
-Server ist. Du schickst ihr einen Link; sie lädt eine kleine Hilfe-App herunter,
-öffnet sie und klickt auf **Erlauben**. Du verbindest dich ohne ID und ohne
+Server ist. Du schickst ihr einen Link; sie lädt NeoDesk Companion herunter,
+öffnet ihn und klickt auf **Erlauben**. Du verbindest dich ohne ID und ohne
 Passwort, und die Sitzung endet, wenn die Person die App schließt. Installiert
 wird nichts.
 
@@ -20,7 +20,9 @@ Klicke in der oberen Leiste oder auf der Seite
 
 ![Die obere Leiste mit markierter Schaltfläche Schnellhilfe](shot:quick-support-start)
 
-Die Konsole erstellt den Link sofort. Er gilt einmal, für eine Stunde.
+Der Dialog bietet zwei Wege. **Geräte-ID** mit **Verbinden** öffnet ein Gerät, dessen ID du kennst, in
+[NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Für einen Sitzungslink klickst du
+auf **Neuen Link erstellen**. Der Link gilt einmal, für eine Stunde.
 
 ![Der Dialog Schnellhilfe mit Sitzungslink und QR-Code, der auf die Person wartet](shot:quick-support)
 
@@ -40,8 +42,8 @@ Der Dialog zeigt den aktuellen Stand:
 - Die App ist auf ihrem Computer geöffnet und wartet darauf, dass sie auf
   **Erlauben** klickt.
 - Der Computer hat den Zugriff erlaubt. **Verbinden** öffnet die Sitzung
-  [im Browser](/docs/console/remote-in-browser); **In der Desktop-App öffnen**
-  bietet NeoDesk und RustDesk an und öffnet sie in dem, das du wählst (siehe
+  [im Browser](/docs/console/remote-in-browser); **In NeoDesk Desktop öffnen**
+  bietet NeoDesk Desktop und RustDesk an und öffnet sie in dem, das du wählst (siehe
   [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app)).
   Du brauchst kein Passwort: Die App übergibt es für dich an den Server.
 - Die Person hat abgelehnt, die Sitzung ist beendet oder der Link ist
@@ -78,12 +80,12 @@ Der Chat geht in jeder Sitzung; siehe
 ## Was die Person sieht {#what-the-person-sees}
 
 Der Link öffnet eine Seite, die sagt, wer helfen will, und
-**NeoDesk Schnellhilfe herunterladen** für das System der Person anbietet, mit
+**NeoDesk Companion herunterladen** für das System der Person anbietet, mit
 den Schritten: die Datei öffnen, prüfen, dass dort dein Name steht, und auf
-**Erlauben** klicken. Die App stammt aus denselben signierten Client-Releases
-wie bei [Computer hinzufügen](/docs/console/add-a-computer#what-the-person-sees).
+**Erlauben** klicken. Die Datei ist NeoDesk Companion aus seinen signierten
+Releases. Ohne Installation gestartet, führt er nur diese Sitzung aus.
 
-![Die Schnellhilfe-App fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, mit den beiden Auswahlen für Text und Dateien, Allow und Decline](shot:quick-support-consent-app "side by side")
+![NeoDesk Companion fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, mit den beiden Auswahlen für Text und Dateien, Allow und Decline](shot:quick-support-consent-app "side by side")
 
 Die App nennt dich und deine Firma, zählt auf, was du tun kannst, und bietet
 die beiden Auswahlen von oben an. **Ablehnen** beendet die Sitzung. Nach
@@ -94,6 +96,6 @@ die Person fertig, klickt sie auf **Beenden** oder schließt die App.
 Wenn die Sitzung endet, kann die App der Person deine Fragen zur Rückmeldung
 stellen. Siehe [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback).
 
-Nach der Sitzung kann die App unter Windows anbieten, als Empfänger-App auf
-dem Computer zu bleiben, die dann deinem Server beitritt. Siehe
-[Das Angebot nach der Schnellhilfe](/docs/console/receiver-app#the-offer-after-quick-support).
+Nach der Sitzung kann die App unter Windows anbieten, den Companion auf dem
+Computer zu installieren, der dann deinem Server beitritt. Siehe
+[Das Angebot nach der Schnellhilfe](/docs/console/companion#the-offer-after-quick-support).

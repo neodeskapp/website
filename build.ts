@@ -74,6 +74,27 @@ function write(rel: string, data: string | Buffer) {
 	fs.mkdirSync(path.dirname(file), { recursive: true });
 	fs.writeFileSync(file, data);
 }
+/** The page at a renamed page's old address: it sends the visitor to the new address at once, with the hash */
+function redirectPage(lang: string, to: string, title: string, note: string) {
+	const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+	const link = `<a href="${esc(to)}">${esc(title)}</a>`;
+	return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${esc(to)}">
+<meta http-equiv="refresh" content="0; url=${esc(to)}">
+<script>location.replace(${JSON.stringify(to)} + location.hash);</script>
+</head>
+<body>
+<main><p>${note.replace('{page}', link)}</p></main>
+</body>
+</html>
+`;
+}
 function copyDir(from: string, to: string) {
 	if (!fs.existsSync(from)) return;
 	fs.mkdirSync(to, { recursive: true });
@@ -205,8 +226,9 @@ async function repoStars(): Promise<number | undefined> {
 }
 
 /**
- * The desktop client's release for the download page, and a newer release candidate as a
- * preview (src/client-release.ts), read from GitHub with each release's SHA256SUMS.
+ * The releases of NeoDesk Desktop and NeoDesk Companion for the download page, each with a
+ * newer release candidate as a preview (src/client-release.ts), read from GitHub with each
+ * release's SHA256SUMS.
  * ND_CLIENT_RELEASES=<file> reads the list from a file in the API's shape instead, to try
  * the page with other releases. When GitHub can't be reached, the build uses the release
  * that src/client-release.json recorded; a build that read GitHub records what it read
@@ -226,7 +248,9 @@ async function clientOffer(): Promise<ClientOffer> {
 			if (!res.ok) throw new Error(`${res.status}`);
 			list = (await res.json()) as GitHubRelease[];
 		}
-		const picked = pickRelease(list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at })));
+		const releases = list.map((r) => ({ ...r, tag: r.tag_name, published: r.published_at }));
+		const picked = pickRelease(releases, 'desktop');
+		const companion = pickRelease(releases, 'companion');
 		const withSums = async (r: GitHubRelease | null) => {
 			if (!r) return null;
 			const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
@@ -242,11 +266,15 @@ async function clientOffer(): Promise<ClientOffer> {
 			}
 			return toClientRelease(r, sums, problems);
 		};
-		const offer: ClientOffer = { main: await withSums(picked.main), preview: await withSums(picked.preview) };
+		const offer: ClientOffer = {
+			main: await withSums(picked.main),
+			preview: await withSums(picked.preview),
+			companion: { main: await withSums(companion.main), preview: await withSums(companion.preview) }
+		};
 		const text = `${JSON.stringify(offer, null, '\t')}\n`;
 		if (!fromFile && !process.env.CI && (!fs.existsSync(file) || read(file) !== text)) {
 			fs.writeFileSync(file, text);
-			console.log('Recorded the client release in src/client-release.json; commit it.');
+			console.log('Recorded the client releases in src/client-release.json; commit it.');
 		}
 		return offer;
 	} catch (e) {
@@ -886,6 +914,14 @@ async function build() {
 		}
 	}
 
+	// Renamed pages: each old address leads to a page that exists, and is no page itself
+	const redirects = Object.entries(config.redirects ?? {});
+	for (const [from, to] of redirects) {
+		if (main.pages.some((p) => p.slug === from)) problems.push(`site.config.ts: redirects: ${from} is a page; remove the page or the redirect`);
+		if (!main.pages.some((p) => p.slug === to)) problems.push(`site.config.ts: redirects: ${from} leads to ${to}, which is not a page`);
+		if (config.redirects?.[to]) problems.push(`site.config.ts: redirects: ${from} leads to ${to}, which redirects again; let it lead to ${config.redirects[to]}`);
+	}
+
 	// Link preview images: one per page, named after the page's address, from the template
 	// its type asks for. They show the logo and the title. They are drawn after the pages,
 	// from the same list.
@@ -1198,7 +1234,7 @@ async function build() {
 	write(
 		'llms.txt',
 		llmsTxt({ bundles, fullBytes: Buffer.byteLength(full), titleOf: (docs) => main.pages.find((p) => `/docs/${p.slug}` === docs)?.title ?? docs, answers: llmsAnswers }) +
-			`## Start here\n\n- [Source code](${config.repo}): the repository, with the installers and the changelog\n- [Download the desktop client](${url('/download/')}): the NeoDesk client for Windows, macOS and Linux${client.main ? `, version ${client.main.version}${client.main.prerelease ? ', a release candidate for testing' : ''}` : ''}. The page recommends the file for the visitor's computer and lists every file with its SHA-256.\n\n` +
+			`## Start here\n\n- [Source code](${config.repo}): the repository, with the installers and the changelog\n- [Download NeoDesk Desktop](${url('/download/')}): NeoDesk Desktop for Windows, macOS and Linux${client.main ? `, version ${client.main.version}${client.main.prerelease ? ', a release candidate for testing' : ''}` : ''}. The page recommends the file for the visitor's computer and lists every file with its SHA-256.\n\n` +
 			sections.map((s) => `## ${s.label}\n\n${s.intro}\n\n${pageList(s.items)}`).join('\n\n') +
 			'\n'
 	);
@@ -1267,6 +1303,25 @@ async function build() {
 		...checkPreviews(checked),
 		...checkLlms(checked, AGENT_TOOLS.filter((t) => !t.available).map((t) => t.name.replace(/`/g, '')))
 	);
+
+	// The old addresses of renamed pages, written after the checks because they are no pages
+	// of their own: a page that sends the visitor on, hash included, and a list for the web
+	// server, which should answer each old address with a 301 to the new one
+	if (!problems.length && redirects.length) {
+		const lines: string[] = [];
+		for (const site of sites) {
+			const { locale, t } = site;
+			for (const [from, to] of redirects) {
+				const target = site.pages.find((p) => p.slug === to);
+				if (!target) continue;
+				const oldAddress = `${locale.prefix}/docs/${from}/`;
+				const newUrl = url(`${locale.prefix}/docs/${to}/`);
+				lines.push(`${url(oldAddress)} ${newUrl}`);
+				write(`${oldAddress.slice(1)}index.html`, redirectPage(locale.code, newUrl, target.title, t.redirectNote));
+			}
+		}
+		write('redirects.txt', `${lines.join('\n')}\n`);
+	}
 
 	// Record the heading ids of this build, so a later build notices one that goes away.
 	// CI only reads the file.

@@ -22,7 +22,7 @@ Der ID-Server lauscht auf 21116 über UDP und TCP, der NAT-Test einen Port darun
 
 ### Die Nachrichten {#the-messages}
 
-Die Nachrichten sind Protobuf, definiert in `neodesk-server/protos/rendezvous.proto` (die Nachrichten des ID-Servers) und `message.proto` (was zwei Clients einander schicken), im Paket `hbb`. Der daraus erzeugte Go-Code ist in `neodesk-server/proto/` eingecheckt. Der Viewer im Browser erzeugt bei jedem Build seinen eigenen aus denselben Dateien. Das Relay liest nur die erste Nachricht jeder Verbindung, um die beiden Enden über ihre UUID zusammenzuführen, und kopiert alles danach, ohne es zu lesen.
+Die Nachrichten sind Protobuf, definiert in `neodesk-server/protos/rendezvous.proto` (die Nachrichten des ID-Servers) und `message.proto` (was zwei Clients einander schicken), im Paket `hbb`. Der daraus erzeugte Go-Code ist in `neodesk-server/proto/` eingecheckt. NeoDesk Viewer, der im Browser läuft, erzeugt bei jedem Build seinen eigenen aus denselben Dateien. Das Relay liest nur die erste Nachricht jeder Verbindung, um die beiden Enden über ihre UUID zusammenzuführen, und kopiert alles danach, ohne es zu lesen.
 
 ### Die Client-API {#the-client-api}
 
@@ -42,9 +42,9 @@ Der RustDesk-Client meldet sich über HTTP an, gleicht sein Adressbuch ab und me
 
 Ein Client braucht vier Werte: ID-Server, Relay-Server, API-Server und Schlüssel. Er bekommt sie aus seinen eigenen Einstellungen, aus dem Konfigurations-String oder aus dem QR-Code (`rustdesk://config/...` mit demselben String); siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client). Die Relay-Adresse, die die Konsole angibt, enthält immer einen Port. RustDesk-Clients 1.4.8 und 1.4.9, die nur einen Relay-Host ohne Port bekommen, fragen nämlich den API-Port nach dem Relay, und die Sitzung endet mit „Pair timeout“.
 
-Der NeoDesk-Client hat keinen öffentlichen ID-Server als Rückfall: Seine Liste eingebauter ID-Server ist leer, und er hat keinen eingebauten Schlüssel. Steht in seinen Einstellungen kein ID-Server, registriert er sich nirgends. Ein normaler Client nutzt in diesem Fall den öffentlichen Server von RustDesk, `rs-ny.rustdesk.com`, mit dem Schlüssel von RustDesk.
+NeoDesk Desktop hat keinen öffentlichen ID-Server als Rückfall: Seine Liste eingebauter ID-Server ist leer, und er hat keinen eingebauten Schlüssel. Steht in seinen Einstellungen kein ID-Server, registriert er sich nirgends. Ein normaler Client nutzt in diesem Fall den öffentlichen Server von RustDesk, `rs-ny.rustdesk.com`, mit dem Schlüssel von RustDesk.
 
-**API-Server** kann `http://<server-address>:21121` sein, der Client-API-Port bei jeder Installationsart, oder die HTTPS-Adresse eines Reverse Proxys davor. Ein normaler Client, bei dem das Feld leer ist, schickt seine API-Aufrufe an den Host des ID-Servers auf dem Port des ID-Servers minus 2, also 21114. Lauscht die API auf einem anderen Port, wie bei Docker (21121), antwortet der Server auch auf diesem abgeleiteten Port. Unter Linux und Windows liegt die eigene API des Servers auf 21114, und Aufrufer von anderen Hosts bekommen dort nur die Client-API. Die Installer aller Installationsarten öffnen 21114, das Feld kann also leer bleiben. Mit leerem Feld ist RustDesk 1.5.3 nicht auf `HttpProxyRequest` über den ID-Server ausgewichen, als 21114 nicht antwortete; der Server beantwortet diese Anfrage trotzdem, wenn ein Client sie schickt. Ein NeoDesk-Client, bei dem das Feld leer ist, nutzt `http://` mit dem Host des ID-Servers und Port 21121. Seine Aufrufe zur Registrierung schickt er nur über HTTP, nie über den ID-Server. Fülle das Feld deshalb aus, wenn die API unter einer anderen Adresse liegt, etwa hinter einem Reverse Proxy.
+**API-Server** kann `http://<server-address>:21121` sein, der Client-API-Port bei jeder Installationsart, oder die HTTPS-Adresse eines Reverse Proxys davor. Ein normaler Client, bei dem das Feld leer ist, schickt seine API-Aufrufe an den Host des ID-Servers auf dem Port des ID-Servers minus 2, also 21114. Lauscht die API auf einem anderen Port, wie bei Docker (21121), antwortet der Server auch auf diesem abgeleiteten Port. Unter Linux und Windows liegt die eigene API des Servers auf 21114, und Aufrufer von anderen Hosts bekommen dort nur die Client-API. Die Installer aller Installationsarten öffnen 21114, das Feld kann also leer bleiben. Mit leerem Feld ist RustDesk 1.5.3 nicht auf `HttpProxyRequest` über den ID-Server ausgewichen, als 21114 nicht antwortete; der Server beantwortet diese Anfrage trotzdem, wenn ein Client sie schickt. NeoDesk Desktop oder der Companion nutzt bei leerem Feld `http://` mit dem Host des ID-Servers und Port 21121. Seine Aufrufe zur Registrierung schickt er nur über HTTP, nie über den ID-Server. Fülle das Feld deshalb aus, wenn die API unter einer anderen Adresse liegt, etwa hinter einem Reverse Proxy.
 
 Der Server kann in seiner Antwort auf den NAT-Test auch ID-Server in `ConfigUpdate` schicken, aber nur, wenn `RENDEZVOUS_SERVERS` gesetzt ist, und nie Relay-Adressen. Nutze das nicht, um Clients auf einen anderen Server umzuziehen: Trage die Server im Client ein.
 
@@ -60,7 +60,7 @@ RustDesk 1.5.3 und neuer ignorieren Änderungen per Heartbeat an `api-server`, `
 
 Das Branding fügt eine Option hinzu, `display-name`, wenn der Firmenname gesetzt ist und nicht „NeoDesk“ lautet. Ein Wert aus dem Branding gewinnt immer gegen den Wert einer Strategie für denselben Schlüssel.
 
-Ein normaler Client übernimmt diese Optionen aus der einfachen Antwort auf den Heartbeat. Die eigenen Clients von NeoDesk übernehmen sie nur aus einer versiegelten Antwort; siehe [Das Envelope](/docs/development/architecture#the-envelope).
+Ein normaler Client übernimmt diese Optionen aus der einfachen Antwort auf den Heartbeat. Die eigenen Apps von NeoDesk übernehmen sie nur aus einer versiegelten Antwort; siehe [Das Envelope](/docs/development/architecture#the-envelope).
 
 ### Nachrichten, die der Server nicht bedient {#messages-the-server-doesnt-serve}
 
@@ -88,23 +88,23 @@ Ein abgelehnter `PunchHoleRequest` bekommt eine `PunchHoleResponse` mit dem Fehl
 
 ### Link-Schemata {#link-schemes}
 
-`rustdesk://` gehört dem normalen RustDesk, mit seinen Verbindungslinks und dem `rustdesk://config/...` des QR-Codes. Der NeoDesk-Client hat sein eigenes Schema, `neodesk://`, unter Windows, macOS und Linux. `rustdesk://` übernimmt er nur unter Windows, und nur auf einem Computer, auf dem kein normales RustDesk installiert ist und kein anderes Programm das Schema hat. Einen Handler, der auf ein anderes Programm zeigt, überschreibt oder entfernt er nie, und wenn er entfernt wird, löscht er seinen `rustdesk://`-Eintrag, solange dieser noch NeoDesk startet. Unter Linux und macOS registriert er `rustdesk://` nie. Ein Computer mit beiden öffnet die Links von RustDesk also weiter in RustDesk.
+`rustdesk://` gehört dem normalen RustDesk, mit seinen Verbindungslinks und dem `rustdesk://config/...` des QR-Codes. NeoDesk Desktop hat sein eigenes Schema, `neodesk://`, unter Windows, macOS und Linux. `rustdesk://` übernimmt er nur unter Windows, und nur auf einem Computer, auf dem kein normales RustDesk installiert ist und kein anderes Programm das Schema hat. Einen Handler, der auf ein anderes Programm zeigt, überschreibt oder entfernt er nie, und wenn er entfernt wird, löscht er seinen `rustdesk://`-Eintrag, solange dieser noch NeoDesk startet. Unter Linux und macOS registriert er `rustdesk://` nie. Ein Computer mit beiden öffnet die Links von RustDesk also weiter in RustDesk.
 
 Die eigenen Links der Konsole, die ein Gerät in einer App öffnen, nutzen `rustdesk://`; siehe [Links, die die App öffnen](/docs/getting-started/connect-a-client#links-that-open-the-app).
 
-## Was den NeoDesk-Client braucht {#what-needs-neodesks-client}
+## Was die Apps von NeoDesk brauchen {#what-needs-neodesks-apps alias=what-needs-neodesks-client}
 
-Ein normaler Client registriert sich, verbindet sich in beide Richtungen, führt die Remote-Sitzung selbst (Bildschirm, Eingabe, Dateiübertragung, Zwischenablage, Chat in der Sitzung, Audio, Terminal, TCP-Tunnel), meldet sich mit einem Konto der Konsole an und bekommt das Adressbuch. Die folgenden Funktionen brauchen den eigenen Client von NeoDesk, weil ein normaler Client nicht schickt, worauf sie aufbauen:
+Ein normaler Client registriert sich, verbindet sich in beide Richtungen, führt die Remote-Sitzung selbst (Bildschirm, Eingabe, Dateiübertragung, Zwischenablage, Chat in der Sitzung, Audio, Terminal, TCP-Tunnel), meldet sich mit einem Konto der Konsole an und bekommt das Adressbuch. Die folgenden Funktionen brauchen NeoDesk Desktop oder NeoDesk Companion, weil ein normaler Client nicht schickt, worauf sie aufbauen:
 
-- **Telemetrie und Hardware-Inventar**: Der NeoDesk-Client versiegelt sie in seinem Heartbeat; in einem einfachen Heartbeat ignoriert der Server sie.
-- **Logo und Farben** aus **Client-App** unter **Einstellungen**, **Branding** (siehe [Branding-Einstellungen](/docs/console/settings/branding#client-app)): Nur der NeoDesk-Client holt sie ab. Ein normaler Client bekommt nur die Option `display-name`.
-- **Computer hinzufügen, Schnellhilfe und Mit Code koppeln**: Sie installieren oder konfigurieren den NeoDesk-Client. Ein normaler Client wird von Hand eingerichtet; siehe [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support).
+- **Telemetrie und Hardware-Inventar**: Die Apps von NeoDesk versiegeln sie in ihrem Heartbeat; in einem einfachen Heartbeat ignoriert der Server sie.
+- **Logo und Farben** aus **Client-App** unter **Einstellungen**, **Branding** (siehe [Branding-Einstellungen](/docs/console/settings/branding#client-app)): Nur die Apps von NeoDesk holen sie ab. Ein normaler Client bekommt nur die Option `display-name`.
+- **Computer hinzufügen, Schnellhilfe und Mit Code koppeln**: Sie installieren oder konfigurieren NeoDesk Desktop oder den Companion. Ein normaler Client wird von Hand eingerichtet; siehe [Computer hinzufügen](/docs/console/add-a-computer) und [Schnellhilfe](/docs/console/quick-support).
 - **Verbindungsmodus**: ein Gerät auf nur eingehende Verbindungen umstellen.
 - **Ein Geräte-Token**: Der Server gibt nur dann einen aus, wenn ein Gerät über einen der eigenen Wege von NeoDesk beitritt, und die Anmeldung eines Kontos beweist kein Gerät. Ohne ihn bleiben die Geräte-Routen geschlossen: Hilfeanfragen vom Gerät, Chat mit einem Operator außerhalb einer Sitzung, Remote-Befehle, Dateien aus der Konsole und Richtlinien zum Schutz vor Datenabfluss.
 
-## Der Viewer im Browser {#the-browser-viewer}
+## NeoDesk Viewer {#neodesk-viewer alias=the-browser-viewer}
 
-Der Viewer für Remote Desktop im Browser spricht dasselbe Protokoll. Sein Code liegt in `web-ui/src/lib/remote/client`:
+Der Viewer spricht dasselbe Protokoll. Sein Code liegt in `web-ui/src/lib/remote/client`:
 
 - Seine Nachrichtenklassen erzeugt `web-ui/vite-plugins/protos.ts` bei jedem Build, jedem Start des Dev-Servers und jedem Testlauf aus `neodesk-server/protos`, und zwar in `src/lib/remote/client/generated`, das git ignoriert.
 - Er kodiert eine Nachricht mit `fromObject()`, nicht mit `create()`. `create()` behält einen Enum-Namen wie `Backspace` als String, der auf der Leitung als 0 ankommt, und das Gerät verwirft die Taste. `fromObject()` macht aus Namen Zahlen und lässt Byte-Felder, wie sie sind. `web-ui/tests/unit/remote/wire-bytes.test.ts` legt die Bytes jeder Nachricht fest, die der Viewer schickt.
