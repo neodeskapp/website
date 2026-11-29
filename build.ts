@@ -454,14 +454,31 @@ function makeMarkdown(page: Page, usedShots: Set<string>, t: Strings, linkTo: (h
 	};
 
 	// ![alt](shot:name) is a console screenshot in the reader's theme;
+	// ![alt](https://img.rath.li/...) is another picture, hosted there;
 	// ![alt](shot:name "side by side") shows the light and the dark one next to each other
 	const defaultImage = md.renderer.rules.image!;
 	md.renderer.rules.image = (tokens, i, opts, env, self) => {
 		const token = tokens[i];
 		const src = token.attrGet('src') ?? '';
 		const alt = self.renderInlineAsText(token.children ?? [], opts, env);
+		// A picture of something other than the console (a Grafana dashboard)
+		// is hosted on img.rath.li and shown in both themes as it is:
+		// ![alt](https://img.rath.li/x.png "1520x1867"), its size as the
+		// title and a WebP copy next to it (x.webp)
+		if (src.startsWith('https://img.rath.li/')) {
+			if (!alt.trim()) problems.push(`${page.rel}: image "${src}" has no alt text`);
+			const size = /^(\d+)x(\d+)$/.exec(token.attrGet('title') ?? '');
+			if (!size) problems.push(`${page.rel}: image "${src}" needs its size as the title, as "1520x1867"`);
+			if (!/\.png$/.test(src)) problems.push(`${page.rel}: image "${src}" is no PNG`);
+			const [w, h] = size ? [size[1], size[2]] : ['', ''];
+			const webp = src.replace(/\.png$/, '.webp');
+			return (
+				`<a class="shot" href="${esc(src)}"><picture><source type="image/webp" srcset="${esc(webp)}">` +
+				`<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"></picture><span class="vh">${esc(t.fullSize)}</span></a>`
+			);
+		}
 		if (!src.startsWith('shot:')) {
-			problems.push(`${page.rel}: image "${src}" is not a shot: screenshot`);
+			problems.push(`${page.rel}: image "${src}" is not a shot: screenshot or an image on img.rath.li`);
 			return defaultImage(tokens, i, opts, env, self);
 		}
 		const name = src.slice(5);
