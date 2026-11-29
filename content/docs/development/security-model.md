@@ -93,6 +93,20 @@ SAML answers are checked with the [crewjam/saml](https://github.com/crewjam/saml
 - **Metadata.** The console fetches metadata only from the address an administrator saved, never from the server itself or a cloud metadata address, without redirects, at most 1 MB. It does not refresh it on its own, so a provider's new certificate takes effect only when an administrator saves again.
 - **Password sign-in off.** Only a super admin can turn password sign-in off, and only after single sign-on worked in their own session, so a typo can't lock everyone out. The way back is the server's command, which needs a shell on the server; it writes an audit entry and mails the super admins, so a quiet change by someone with server access still shows. There is no account that keeps a password while it is off.
 
+### SCIM tokens {#scim}
+
+A SCIM token is an API token of the scope SCIM. It reaches `/scim/v2` and nothing else, no other token reaches `/scim/v2`, and it acts as the account that made it, with the Users page's rule for which accounts that account may change.
+
+What someone who stole a SCIM token can do, until it is revoked or expires:
+
+- Make single sign-on accounts. They have no password, so nobody signs in to them without the identity provider vouching for the same user name. Their role is the SAML default role, or Viewer.
+- Change the address, name and external ID of single sign-on accounts, deactivate them (which ends their sessions and revokes their API tokens) and delete them, within the token's account's say. A Super admin's SCIM token reaches every single sign-on account but the last Super admin that can sign in.
+- Make, rename and delete user groups SCIM made, and put single sign-on accounts into them. A group that an administrator gave panel access rules or device group access then gives that access to whoever the token puts in. This is the way a stolen token can raise someone's access, so it needs an account at the identity provider as well.
+
+What it can't do: sign in, set or change a role, touch password or directory accounts or groups an administrator made, read or change anything outside `/scim/v2`, or make tokens. Every change is in the audit log under the token's account, with the address it came from.
+
+To limit the damage: make the token from the account with the lowest role that covers the accounts it should manage, list the identity provider's addresses under **Allowed addresses** when it has fixed ones, keep the expiry short, and give access rules to groups an administrator made rather than to groups SCIM made when the access matters.
+
 ### Tokens
 
 - **API tokens.** The API server signs its tokens with HMAC-SHA256 (JWT). The secret is `JWT_SECRET`, or one the server made at its first start (32 random bytes) and keeps in the database. A token lasts `JWT_EXPIRY_HOURS`, 24 hours by default.
