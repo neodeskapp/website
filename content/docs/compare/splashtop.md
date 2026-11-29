@@ -5,6 +5,7 @@ order: 8
 seoTitle: Free self-hosted Splashtop alternative: NeoDesk compared
 og: comparison
 product: Splashtop
+icon: desktop_windows
 ---
 
 Splashtop is a remote access and remote support service: Splashtop runs the

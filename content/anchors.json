@@ -730,6 +730,25 @@
 		"move-from-anydesk-to-neodesk",
 		"sources"
 	],
+	"compare/apache-guacamole": [
+		"who-each-one-suits",
+		"how-neodesk-uses-guacd",
+		"the-facts-side-by-side",
+		"what-guacamole-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"use-both-or-move-over",
+		"sources"
+	],
+	"compare/chrome-remote-desktop": [
+		"who-each-one-suits",
+		"the-facts-side-by-side",
+		"what-chrome-remote-desktop-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"move-from-chrome-remote-desktop-to-neodesk",
+		"sources"
+	],
 	"compare/meshcentral": [
 		"who-each-one-suits",
 		"the-facts-side-by-side",
@@ -755,6 +774,15 @@
 		"what-neodesk-does-differently",
 		"license-and-cost",
 		"move-from-server-pro-to-neodesk",
+		"sources"
+	],
+	"compare/splashtop": [
+		"who-each-one-suits",
+		"the-facts-side-by-side",
+		"what-splashtop-does-better",
+		"what-neodesk-does-differently",
+		"license-and-cost",
+		"move-from-splashtop-to-neodesk",
 		"sources"
 	],
 	"compare/teamviewer": [
