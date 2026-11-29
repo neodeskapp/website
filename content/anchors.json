@@ -1501,7 +1501,8 @@
 		"releases",
 		"gaps-that-remain",
 		"passkeys",
-		"saml"
+		"saml",
+		"scim"
 	],
 	"development/tests-and-checks": [
 		"go-tests",
@@ -1916,6 +1917,12 @@
 		"turn-off-password-sign-in",
 		"way-back-in",
 		"command-line",
+		"audit-log"
+	],
+	"people/scim": [
+		"make-a-scim-token",
+		"set-up-the-provider",
+		"what-scim-sees-and-does",
 		"audit-log"
 	],
 	"people/two-factor": [

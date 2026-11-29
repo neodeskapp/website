@@ -92,6 +92,20 @@ SAML-Antworten prüft die Bibliothek [crewjam/saml](https://github.com/crewjam/s
 - **Metadaten.** Die Konsole lädt Metadaten nur von der Adresse, die ein Admin gespeichert hat, nie vom Server selbst oder von einer Cloud-Metadatenadresse, ohne Weiterleitungen, höchstens 1 MB. Sie aktualisiert sie nicht von selbst; ein neues Zertifikat des Anbieters gilt erst, wenn ein Admin erneut speichert.
 - **Anmeldung mit Passwort aus.** Nur ein Super-Admin kann die Anmeldung mit Passwort ausschalten, und erst nachdem Single Sign-on in seiner eigenen Sitzung funktioniert hat, damit ein Tippfehler nicht alle aussperrt. Der Weg zurück ist der Befehl des Servers, der eine Shell auf dem Server braucht; er schreibt einen Audit-Eintrag und schickt den Super-Admins eine Mail, sodass auch eine stille Änderung durch jemanden mit Serverzugang auffällt. Kein Konto behält ein Passwort, solange sie aus ist.
 
+### SCIM-Tokens {#scim}
+
+Ein SCIM-Token ist ein API-Token mit dem Bereich SCIM. Es erreicht `/scim/v2` und sonst nichts, kein anderes Token erreicht `/scim/v2`, und es handelt als das Konto, das es erstellt hat, mit der Regel der Benutzerseite, welche Konten dieses Konto ändern darf.
+
+Was jemand mit einem gestohlenen SCIM-Token tun kann, bis es widerrufen ist oder abläuft:
+
+- Single-Sign-on-Konten anlegen. Sie haben kein Passwort, also meldet sich niemand an ihnen an, ohne dass der Identitätsanbieter für denselben Benutzernamen bürgt. Ihre Rolle ist die SAML-Standardrolle oder Betrachter.
+- Adresse, Name und externe ID von Single-Sign-on-Konten ändern, sie deaktivieren (das beendet ihre Sitzungen und widerruft ihre API-Tokens) und löschen, im Rahmen dessen, was das Konto des Tokens darf. Das SCIM-Token eines Super-Admins erreicht jedes Single-Sign-on-Konto außer dem letzten Super-Admin, der sich anmelden kann.
+- Benutzergruppen, die SCIM angelegt hat, anlegen, umbenennen und löschen und Single-Sign-on-Konten hineinlegen. Hat ein Admin einer solchen Gruppe Regeln für den Konsolenzugriff oder Zugriff auf Gerätegruppen gegeben, bekommt diesen Zugriff, wen das Token hineinlegt. Auf diesem Weg kann ein gestohlenes Token den Zugriff von jemandem erhöhen; dafür braucht es zusätzlich ein Konto beim Identitätsanbieter.
+
+Was es nicht kann: sich anmelden, eine Rolle setzen oder ändern, Passwort- oder Verzeichniskonten oder von Admins angelegte Gruppen anfassen, außerhalb von `/scim/v2` etwas lesen oder ändern oder Tokens erstellen. Jede Änderung steht im Audit-Log unter dem Konto des Tokens, mit der Adresse, von der sie kam.
+
+Um den Schaden zu begrenzen: Erstelle das Token mit dem Konto mit der niedrigsten Rolle, die die zu verwaltenden Konten abdeckt, trag die Adressen des Identitätsanbieters unter **Erlaubte Adressen** ein, wenn er feste hat, halte die Laufzeit kurz, und gib Zugriffsregeln, auf die es ankommt, lieber Gruppen, die ein Admin angelegt hat, als Gruppen von SCIM.
+
 ### Tokens {#tokens}
 
 - **API-Tokens.** Der API-Server signiert seine Tokens mit HMAC-SHA256 (JWT). Das Geheimnis ist `JWT_SECRET` oder eins, das der Server beim ersten Start erzeugt hat (32 zufällige Bytes) und in der Datenbank hält. Ein Token gilt `JWT_EXPIRY_HOURS` Stunden lang, standardmäßig 24.
