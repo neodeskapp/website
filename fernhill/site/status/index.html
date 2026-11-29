@@ -10,110 +10,110 @@
 <script src="/assets/fernhill.js"></script>
 </head>
 <body>
-<header class="top">
-  <div class="wrap narrow">
-    <a class="brand" href="https://fernhill-it.de/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT <span class="muted" style="font-weight:400">Status</span></a>
+<header class="top plain">
+  <div class="wrap">
+    <a class="brand" href="https://fernhill-it.de/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT <small>Status</small></a>
     <button class="lang" type="button"><span lang="en">Deutsch</span><span lang="de">English</span></button>
   </div>
 </header>
 
 <main>
-  <section>
-    <div class="wrap narrow">
-      <div class="banner">
-        <span lang="en">Most systems are running. The printer isn't one of them.</span>
-        <span lang="de">Die meisten Systeme laufen. Der Drucker gehört nicht dazu.</span>
+  <div class="status-head">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="en">System status</span><span lang="de">Systemstatus</span></p>
+      <h1>
+        <span lang="en">Most systems are running. <em>The printer isn't one of them.</em></span>
+        <span lang="de">Die meisten Systeme laufen. <em>Der Drucker gehört nicht dazu.</em></span>
+      </h1>
+    </div>
+  </div>
+
+  <section class="tight">
+    <div class="wrap" id="components">
+      <div class="row" data-bars="">
+        <h3>Service desk <small>desk.fernhill-it.de</small></h3>
+        <span class="state ok"><span lang="en">Online in every screenshot</span><span lang="de">In jedem Screenshot online</span></span>
+      </div>
+      <div class="row" data-bars="all-b">
+        <h3><span lang="en">Printer, room 2</span><span lang="de">Drucker, Raum 2</span> <small><span lang="en">90 days shown, more available</span><span lang="de">90 Tage gezeigt, mehr vorhanden</span></small></h3>
+        <span class="state bad"><span lang="en">Offline since 2026</span><span lang="de">Offline seit 2026</span></span>
+      </div>
+      <div class="row" data-bars="17w,18w,44w,45b,46w,71w">
+        <h3><span lang="en">Coffee machine</span><span lang="de">Kaffeemaschine</span></h3>
+        <span class="state warn"><span lang="en">Wants descaling</span><span lang="de">Möchte entkalkt werden</span></span>
+      </div>
+      <div class="row" data-bars="62b">
+        <h3><span lang="en">Network cabinet</span><span lang="de">Netzwerkschrank</span></h3>
+        <span class="state ok"><span lang="en">Running, door now locked</span><span lang="de">Läuft, Tür jetzt abgeschlossen</span></span>
+      </div>
+      <div class="row" data-bars="">
+        <h3><span lang="en">Tom's permissions</span><span lang="de">Toms Berechtigungen</span></h3>
+        <span class="state ok"><span lang="en">View only, as intended</span><span lang="de">Nur ansehen, wie vorgesehen</span></span>
       </div>
     </div>
   </section>
 
-  <section style="padding-top:0">
-    <div class="wrap narrow">
-      <div class="rows" id="components">
-        <div class="row" data-bars="">
-          <div class="head"><span>Service desk <span class="muted">desk.fernhill-it.de</span></span>
-            <span class="state ok"><span lang="en">Online in every screenshot</span><span lang="de">In jedem Screenshot online</span></span></div>
-        </div>
-        <div class="row" data-bars="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb">
-          <div class="head"><span><span lang="en">Printer, room 2</span><span lang="de">Drucker, Raum 2</span></span>
-            <span class="state bad"><span lang="en">Offline since 2026</span><span lang="de">Offline seit 2026</span></span></div>
-        </div>
-        <div class="row" data-bars="17w,18w,44w,45b,46w,71w">
-          <div class="head"><span><span lang="en">Coffee machine</span><span lang="de">Kaffeemaschine</span></span>
-            <span class="state warn"><span lang="en">Wants descaling</span><span lang="de">Möchte entkalkt werden</span></span></div>
-        </div>
-        <div class="row" data-bars="62b">
-          <div class="head"><span><span lang="en">Network cabinet</span><span lang="de">Netzwerkschrank</span></span>
-            <span class="state ok"><span lang="en">Running, door now locked</span><span lang="de">Läuft, Tür jetzt abgeschlossen</span></span></div>
-        </div>
-        <div class="row" data-bars="">
-          <div class="head"><span><span lang="en">Tom's permissions</span><span lang="de">Toms Berechtigungen</span></span>
-            <span class="state ok"><span lang="en">View only, as intended</span><span lang="de">Nur ansehen, wie vorgesehen</span></span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap narrow">
-      <h2><span lang="en">Incidents</span><span lang="de">Vorfälle</span></h2>
+  <section class="tight">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="en">Incidents</span><span lang="de">Vorfälle</span></p>
+      <h2 class="heading"><span lang="en">What happened.</span><span lang="de">Was passiert ist.</span></h2>
 
       <div class="incident">
-        <h3><span lang="en">Lena is on holiday</span><span lang="de">Lena ist im Urlaub</span> <span class="tag warn"><span lang="en">Planned</span><span lang="de">Geplant</span></span></h3>
-        <div class="when"><span lang="en">Since <time data-days-ago="3"></time></span><span lang="de">Seit <time data-days-ago="3"></time></span></div>
+        <div class="when"><span class="state warn"><span lang="en">Planned</span><span lang="de">Geplant</span></span><span lang="en">Since <time data-days-ago="3"></time></span><span lang="de">Seit <time data-days-ago="3"></time></span></div>
+        <h3><span lang="en">Lena is on holiday</span><span lang="de">Lena ist im Urlaub</span></h3>
         <p lang="en">Lena is the only one who may change settings. Until she is back, the settings stay as they are and tickets wait. They are used to it.</p>
         <p lang="de">Nur Lena darf Einstellungen ändern. Bis sie zurück ist, bleiben die Einstellungen, wie sie sind, und Tickets warten. Sie kennen das.</p>
       </div>
 
       <div class="incident">
-        <h3><span lang="en">Mara is still waiting for an answer</span><span lang="de">Mara wartet weiter auf eine Antwort</span> <span class="tag warn"><span lang="en">Watching</span><span lang="de">Beobachtung</span></span></h3>
-        <div class="when"><span lang="en">Since the docs were written</span><span lang="de">Seit die Doku geschrieben wurde</span></div>
+        <div class="when"><span class="state warn"><span lang="en">Watching</span><span lang="de">Beobachtung</span></span><span lang="en">Since the docs were written</span><span lang="de">Seit die Doku geschrieben wurde</span></div>
+        <h3><span lang="en">Mara is still waiting for an answer</span><span lang="de">Mara wartet weiter auf eine Antwort</span></h3>
         <p lang="en">The dialog asking whether Mara Jensen from Fernhill IT may see the screen is still open. Nobody has clicked Allow or Decline. Mara says she has time.</p>
         <p lang="de">Der Dialog, der fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, ist noch offen. Niemand hat Erlauben oder Ablehnen geklickt. Mara sagt, sie habe Zeit.</p>
       </div>
 
       <div class="incident">
-        <h3><span lang="en">Tom unplugged the wrong cable</span><span lang="de">Tom hat das falsche Kabel gezogen</span> <span class="tag ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span></h3>
-        <div class="when"><time lang="en" data-days-ago="28"></time><time lang="de" data-days-ago="28"></time></div>
+        <div class="when"><span class="state ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span><span><time lang="en" data-days-ago="28"></time><time lang="de" data-days-ago="28"></time></span></div>
+        <h3><span lang="en">Tom unplugged the wrong cable</span><span lang="de">Tom hat das falsche Kabel gezogen</span></h3>
         <p lang="en">Tom has view-only access to the console. We had not thought of applying that to cables. The network cabinet has a lock now.</p>
         <p lang="de">Tom darf in der Konsole nur zusehen. An Kabel hatten wir dabei nicht gedacht. Der Netzwerkschrank hat jetzt ein Schloss.</p>
       </div>
 
       <div class="incident">
-        <h3><span lang="en">Printer in room 2 is offline</span><span lang="de">Drucker in Raum 2 ist offline</span> <span class="tag bad"><span lang="en">Open</span><span lang="de">Offen</span></span></h3>
-        <div class="when"><span lang="en">Since 2026</span><span lang="de">Seit 2026</span></div>
+        <div class="when"><span class="state bad"><span lang="en">Open</span><span lang="de">Offen</span></span><span lang="en">Since 2026</span><span lang="de">Seit 2026</span></div>
+        <h3><span lang="en">Printer in room 2 is offline</span><span lang="de">Drucker in Raum 2 ist offline</span></h3>
         <p lang="en">We turned it off and on again. Update: we turned it off.</p>
         <p lang="de">Wir haben ihn aus- und wieder eingeschaltet. Nachtrag: Wir haben ihn ausgeschaltet.</p>
       </div>
 
       <div class="incident">
-        <h3><span lang="en">Everyone was renamed overnight</span><span lang="de">Über Nacht wurden alle umbenannt</span> <span class="tag ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span></h3>
-        <div class="when"><span lang="en">Before the first screenshot</span><span lang="de">Vor dem ersten Screenshot</span></div>
-        <p lang="en">A script gave every employee and customer a new name. Until then Jonas was demo_helpdesk and our biggest customer was called Demo Northwind Clinic. We count this as an improvement and closed it.</p>
+        <div class="when"><span class="state ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span><span lang="en">Before the first screenshot</span><span lang="de">Vor dem ersten Screenshot</span></div>
+        <h3><span lang="en">Everyone was renamed overnight</span><span lang="de">Über Nacht wurden alle umbenannt</span></h3>
+        <p lang="en">A script gave every employee and client a new name. Until then Jonas was demo_helpdesk and our biggest client was called Demo Northwind Clinic. We count this as an improvement and closed it.</p>
         <p lang="de">Ein Skript hat allen Mitarbeitern und Kunden neue Namen gegeben. Bis dahin hieß Jonas demo_helpdesk und unser größter Kunde Demo Northwind Clinic. Wir werten das als Verbesserung und haben den Vorfall geschlossen.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap narrow">
-    <p lang="en">Fernhill IT doesn't exist. It is the sample company in the screenshots of the <a href="https://neode.sk/">NeoDesk</a> documentation. NeoDesk's own status is at <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
-    <p lang="de">Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation. Den Status von NeoDesk selbst zeigt <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
-    <p><a href="https://neode.sk/imprint/"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+<footer class="plain">
+  <div class="wrap">
+    <div>
+      <p lang="en">Fernhill IT doesn't exist. It is the sample company in the screenshots of the <a href="https://neode.sk/">NeoDesk</a> documentation. NeoDesk's own status is at <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
+      <p lang="de">Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation. Den Status von NeoDesk selbst zeigt <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
+      <p class="legal"><a href="https://neode.sk/imprint/"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+    </div>
   </div>
 </footer>
 <script>
-// 90 day bars. data-bars is either one letter per day or a list like "17w,45b"
-// (day index plus w = trouble, b = down); everything else is a good day.
+// 90 day bars per component. data-bars: "all-b" for 90 bad days, or a list
+// like "17w,45b" (day index plus w = trouble, b = down); the rest are good days.
 (function () {
   var rows = document.querySelectorAll('#components .row');
   for (var r = 0; r < rows.length; r++) {
     var spec = rows[r].getAttribute('data-bars');
     var marks = {};
-    if (spec.indexOf(',') < 0 && spec.length > 3) {
-      for (var d = 0; d < spec.length; d++) marks[d] = spec[d];
-    } else if (spec) {
+    if (spec && spec !== 'all-b') {
       spec.split(',').forEach(function (part) { marks[parseInt(part, 10)] = part.slice(-1); });
     }
     var bars = document.createElement('div');
@@ -121,15 +121,11 @@
     bars.setAttribute('aria-hidden', 'true');
     for (var i = 0; i < 90; i++) {
       var bar = document.createElement('i');
-      if (marks[i]) bar.className = marks[i];
+      if (spec === 'all-b') bar.className = 'b';
+      else if (marks[i]) bar.className = marks[i];
       bars.appendChild(bar);
     }
-    rows[r].appendChild(bars);
-    var foot = document.createElement('div');
-    foot.className = 'foot';
-    foot.innerHTML = '<span><span lang="en">90 days ago</span><span lang="de">vor 90 Tagen</span></span>' +
-      '<span><span lang="en">today</span><span lang="de">heute</span></span>';
-    rows[r].appendChild(foot);
+    rows[r].insertBefore(bars, rows[r].querySelector('.state'));
   }
 })();
 </script>
