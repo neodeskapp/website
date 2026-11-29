@@ -88,11 +88,11 @@ Die Anmeldung muss innerhalb von 10 Minuten nach dem Klick fertig sein, im selbe
 | Dieser Name gehört zu einem Konto, das sich mit einem Passwort oder über das Verzeichnis anmeldet, daher kann Single Sign-On dich nicht anmelden. Wende dich an einen Administrator. | Es gibt schon ein Passwort-, Verzeichnis- oder OIDC-Konto mit demselben Namen. SAML übernimmt so ein Konto nie. |
 | Dieses Konto ist deaktiviert. Wende dich an einen Administrator. | Das Konto ist auf der Benutzerseite deaktiviert. |
 
-In der Desktop-App nutzen SAML-Konten **Mit NeoDesk anmelden**: Das öffnet die Konsole im Browser, die Person meldet sich dort über den Anbieter an und klickt auf **Erlauben**. Siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser). Das eigene Passwortformular der Desktop-App lehnt SAML-Konten ab.
+In NeoDesk Desktop nutzen SAML-Konten **Mit NeoDesk anmelden**: Das öffnet die Konsole im Browser, die Person meldet sich dort über den Anbieter an und klickt auf **Erlauben**. Siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser). Das eigene Passwortformular von NeoDesk Desktop lehnt SAML-Konten ab.
 
 ## Anmeldung mit Passwort ausschalten {#turn-off-password-sign-in}
 
-Sobald Single Sign-on funktioniert, kann ein Super-Admin die Anmeldung mit Passwort für alle ausschalten, unter **Einstellungen**, **Single Sign-on**, **Anmeldung mit Passwort**. Dann meldet sich niemand mehr mit Passwort an, weder in der Konsole noch in der Desktop-App noch über die Anmeldung der API. Verzeichniskonten (LDAP) gehören dazu, weil sie sich auch mit Passwort anmelden. Angemeldet wird über den Identitätsanbieter, mit SAML oder OIDC, oder mit einem [Passkey](/docs/people/passkeys), der weiter funktioniert, solange du Passkeys nicht eigens ausschaltest. Wer schon angemeldet ist, bleibt angemeldet, und API-Tokens funktionieren weiter.
+Sobald Single Sign-on funktioniert, kann ein Super-Admin die Anmeldung mit Passwort für alle ausschalten, unter **Einstellungen**, **Single Sign-on**, **Anmeldung mit Passwort**. Dann meldet sich niemand mehr mit Passwort an, weder in der Konsole noch in NeoDesk Desktop noch über die Anmeldung der API. Verzeichniskonten (LDAP) gehören dazu, weil sie sich auch mit Passwort anmelden. Angemeldet wird über den Identitätsanbieter, mit SAML oder OIDC, oder mit einem [Passkey](/docs/people/passkeys), der weiter funktioniert, solange du Passkeys nicht eigens ausschaltest. Wer schon angemeldet ist, bleibt angemeldet, und API-Tokens funktionieren weiter.
 
 Der Knopf ist nur offen, wenn alles davon zutrifft:
 

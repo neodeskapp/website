@@ -1486,7 +1486,8 @@
 		"audit-trail",
 		"releases",
 		"gaps-that-remain",
-		"passkeys"
+		"passkeys",
+		"saml"
 	],
 	"development/tests-and-checks": [
 		"go-tests",
@@ -1890,6 +1891,18 @@
 		"which-setting-wins",
 		"client-features",
 		"console-access"
+	],
+	"people/saml": [
+		"what-the-console-needs",
+		"where-it-is-set",
+		"register-the-console-at-the-provider",
+		"settings",
+		"test-it",
+		"what-people-see",
+		"turn-off-password-sign-in",
+		"way-back-in",
+		"command-line",
+		"audit-log"
 	],
 	"people/two-factor": [
 		"turn-it-on",

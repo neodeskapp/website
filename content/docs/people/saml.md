@@ -88,11 +88,11 @@ The sign-in must finish within 10 minutes of the click, in the same browser.
 | This name belongs to an account that signs in with a password or through the directory, so single sign-on cannot sign you in. Ask an administrator. | A password, directory or OIDC account with the same name exists. SAML never takes over such an account. |
 | This account is disabled. Ask an administrator. | The account is disabled on the Users page. |
 
-In the desktop app, SAML accounts use **Sign in with NeoDesk**: it opens the console in the browser, the person signs in there through the provider and clicks **Allow**. See [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser). The desktop app's own password form refuses SAML accounts.
+In NeoDesk Desktop, SAML accounts use **Sign in with NeoDesk**: it opens the console in the browser, the person signs in there through the provider and clicks **Allow**. See [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser). NeoDesk Desktop's own password form refuses SAML accounts.
 
 ## Turn off password sign-in
 
-Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in the desktop app or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
+Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
 
 The button is open only when all of these are true:
 
