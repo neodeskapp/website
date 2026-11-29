@@ -266,9 +266,9 @@ prüfen:
 - `neodesk completion` gibt ein Skript zur Vervollständigung für bash, zsh,
   fish oder PowerShell aus.
 - `neodesk local` führt die eigenen Befehle des Server-Binarys auf diesem
-  Rechner aus, etwa `backup`, `check` und `reset-password`. Sie lesen die
-  Dateien des Servers und brauchen kein Token, sind also nur dort sinnvoll, wo
-  der Server läuft.
+  Rechner aus, etwa `backup`, `check`, `reset-password` und
+  `console-allow-from clear`. Sie lesen die Dateien des Servers und brauchen
+  kein Token, sind also nur dort sinnvoll, wo der Server läuft.
 
 Die [Befehlsreferenz](/docs/command-line/reference) hat jeden Befehl mit
 seinen Flags, und die Flags, die jeder Befehl kennt.

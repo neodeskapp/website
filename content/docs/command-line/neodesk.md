@@ -252,8 +252,9 @@ The exit codes stay the same between releases, so scripts can test for them:
 - `neodesk completion` prints a completion script for bash, zsh, fish or
   PowerShell.
 - `neodesk local` runs the server binary's own commands on this machine, such
-  as `backup`, `check` and `reset-password`. They read the server's files and
-  need no token, so they only make sense where the server runs.
+  as `backup`, `check`, `reset-password` and `console-allow-from clear`. They
+  read the server's files and need no token, so they only make sense where the
+  server runs.
 
 The [command reference](/docs/command-line/reference) has every command with
 its flags, and the flags every command takes.
