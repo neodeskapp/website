@@ -45,7 +45,7 @@ SCIM sieht nur Single-Sign-on-Konten: Konten, die SAML, OIDC oder SCIM selbst an
 | --- | --- |
 | legt einen Benutzer an | legt ein Konto mit diesem Benutzernamen in Kleinbuchstaben, der Adresse und dem Namen an, mit dem Kennzeichen **SSO** und ohne Passwort. Seine Rolle ist die SAML-**Standardrolle**, wenn SAML eingerichtet ist, sonst Betrachter; eine Gruppenzuordnung der Anmeldung setzt sie ab dann. |
 | ändert einen Benutzer | speichert die neue Adresse, den Namen und die externe ID. Der Benutzername kann sich nicht ändern: Der Name des Kontos ist sein Schlüssel bei der Anmeldung und im Verlauf, eine Umbenennung wird also abgelehnt. |
-| deaktiviert einen Benutzer | deaktiviert das Konto wie **Konto deaktivieren…** auf der Benutzerseite: Seine Konsolensitzungen und Anmeldungen der Desktop-App enden sofort, und seine API-Tokens werden widerrufen. |
+| deaktiviert einen Benutzer | deaktiviert das Konto wie **Konto deaktivieren…** auf der Benutzerseite: Seine Konsolensitzungen und Anmeldungen in NeoDesk Desktop enden sofort, und seine API-Tokens werden widerrufen. |
 | aktiviert einen Benutzer wieder | aktiviert das Konto wieder. Widerrufene Tokens bleiben widerrufen. |
 | löscht einen Benutzer | löscht das Konto wie **Löschen…** auf der Benutzerseite, ohne etwas zu übergeben. |
 | legt eine Gruppe an | legt eine Benutzergruppe mit diesem Namen und der Notiz „Provisioned by SCIM“ an. |

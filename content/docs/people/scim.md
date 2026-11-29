@@ -45,7 +45,7 @@ SCIM sees single sign-on accounts only: accounts made by SAML, by OIDC or by SCI
 | --- | --- |
 | makes a user | makes an account with that user name in lower case, the address and the name, the **SSO** tag and no password. Its role is the SAML **Default role** when SAML is set up, else Viewer; a group map of the sign-in sets it from then on. |
 | changes a user | stores the new address, name and external ID. The user name can't change: the account's name is its key at sign-in and in the history, so a rename is refused. |
-| deactivates a user | disables the account as **Disable account…** on the Users page does: its console sessions and desktop app sign-ins end at once, and its API tokens are revoked. |
+| deactivates a user | disables the account as **Disable account…** on the Users page does: its console sessions and NeoDesk Desktop sign-ins end at once, and its API tokens are revoked. |
 | reactivates a user | enables the account again. Revoked tokens stay revoked. |
 | deletes a user | deletes the account as **Delete…** on the Users page does, without handing anything over. |
 | makes a group | makes a user group with that name and the note "Provisioned by SCIM". |
