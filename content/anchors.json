@@ -306,7 +306,9 @@
 		"neodesk-devices-telemetry-refresh",
 		"neodesk-devices-unban",
 		"neodesk-devices-unblock",
-		"neodesk-devices-update"
+		"neodesk-devices-update",
+		"neodesk-devices-shell",
+		"neodesk-devices-shell-user"
 	],
 	"command-line/reference/enrollment": [
 		"neodesk-enrollment-approve",
@@ -962,7 +964,8 @@
 		"a-reinstalled-or-reset-computer",
 		"the-welcome-mail",
 		"set-up-the-computer-as-it-joins",
-		"a-computer-that-joins-again"
+		"a-computer-that-joins-again",
+		"a-server-without-a-desktop"
 	],
 	"console/alerts-and-automation": [
 		"alert-rules",
@@ -1214,6 +1217,18 @@
 		"where-the-details-are-kept",
 		"the-audit-log",
 		"on-the-command-line"
+	],
+	"console/servers-without-a-desktop": [
+		"install-it",
+		"join-it-to-your-server",
+		"one-server-an-invite-link",
+		"many-servers-a-rollout-token",
+		"open-a-terminal-and-the-files",
+		"change-who-the-shell-runs-as",
+		"permission",
+		"policy",
+		"in-the-audit-log",
+		"older-and-newer-versions"
 	],
 	"console/settings": [
 		"the-tabs",

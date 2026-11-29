@@ -68,6 +68,8 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Sicherheit | **Passwörter laufen ab nach (Tage)** | 0 bis 365, 0 heißt nie |
 | Sicherheit | **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** | Eine Liste von Benutzernamen von Konten, einer pro Zeile |
 | Sicherheit | **Personen können die App entfernen** | An oder aus |
+| Sicherheit | **Shell auf Geräten ohne Desktop** | An oder aus, siehe [Server ohne Desktop](/docs/console/servers-without-a-desktop#policy) |
+| Sicherheit | **Anmeldung für Shell und Dateien** | **Konsolenkonto** oder **Gerätepasswort** |
 | Netzwerk | **Immer über einen Relay-Server verbinden** | An oder aus |
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
 | Netzwerk | **Erlaubte IP-Bereiche** | Eine Liste von Adressen oder Bereichen wie `192.168.1.0/24` |

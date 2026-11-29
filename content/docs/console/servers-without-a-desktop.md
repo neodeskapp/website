@@ -1,0 +1,170 @@
+---
+title: Servers without a desktop
+description: Install NeoDesk Headless on a Linux server, join it from the command line and open a terminal and its files in the web console.
+order: 6.7
+related: /docs/console/add-a-computer, /docs/people/users-and-roles, /docs/console/policies
+icon: terminal
+---
+
+NeoDesk Headless is NeoDesk for servers that have no desktop. It runs as a
+service, has no window, and takes two kinds of session from the web console:
+a terminal and the files. There is no screen to share, so the console shows
+**Terminal** and **Files** where other devices show **Connect**.
+
+Nobody sits at a server to click **Allow**. A session gets in because the
+server confirms the account that opened it: the account needs **Open a shell
+on devices**, it must see the device, and the organization's policy must
+allow it. No device password is typed, unless the policy asks for one.
+
+Both kinds of session run with the rights of one account on the server, the
+**shell user**. A terminal is that account's login shell. File transfer runs
+in a helper process that starts as that account, with its groups, so the
+files show exactly what the account may read and write. The shell user is
+never root unless you set it to root yourself.
+
+## Install it
+
+Download the package for your system from the
+[NeoDesk release page](https://github.com/neodeskapp/neodesk-client/releases)
+and install it. The service starts at once and at every boot.
+
+```sh
+# Debian, Ubuntu
+sudo apt install ./neodesk-headless_*_amd64.deb
+
+# RHEL, Fedora, Rocky Linux, AlmaLinux
+sudo dnf install ./neodesk-headless-*.x86_64.rpm
+
+# Any other Linux with systemd: the portable package
+tar xzf neodesk-headless-*-linux-x86_64.tar.gz
+sudo ./neodesk-headless-*/install.sh
+```
+
+The packages for ARM servers end in `arm64.deb`, `aarch64.rpm` and
+`linux-aarch64.tar.gz`. NeoDesk Headless and the NeoDesk Desktop package
+can't be installed on the same computer.
+
+## Join it to your server
+
+**Devices**, **Add computers**, **Server** shows the commands for this
+server. You need **Approve join requests** to see the tab.
+
+### One server: an invite link
+
+Click **Make an invite link** and run the command it shows on the server.
+It looks like this, with your console's address for `<server-address>` and
+the link's code for `<invite-code>`:
+
+```sh
+sudo neodesk --join "https://<server-address>/join/<invite-code>" --shell-user ops
+```
+
+| Flag | What it does |
+|---|---|
+| `--shell-user <account>` | The account terminal and file sessions run as. Left out: the account that ran `sudo`. Without either, the shell stays closed until you set one in the console. |
+| `--allow-root-shell` | Lets the console set the shell user to root later. `--shell-user root` allows it too. |
+
+The link works once, for 24 hours.
+
+### Many servers: a rollout token
+
+Make a token for many computers under **Devices**, **Add computers**,
+**Device tokens**, then run on each server. The **Server** tab shows the
+command with your server's address for `<server-address>` and its public key
+for `<key>`; put the token in for `<token>`:
+
+```sh
+sudo neodesk --enroll --server <server-address>:21116 --key <key> \
+  --api https://<server-address> --token <token> --shell-user ops
+```
+
+`--group <folder>` puts the server into a folder; the token's own folder
+wins. The command writes the server's settings and the token into
+`/etc/neodesk/neodesk-install.txt`, which only root can read, and restarts
+the service, which registers with the token. The token leaves the file once
+the server answered.
+
+## Open a terminal and the files
+
+Open the device in **Devices** and click **Terminal**, or **Files**. The row
+menu and the device panel's **Actions** tab have both. The terminal opens in
+the console's viewer, as a tab next to screen sessions, and shows which
+account the shell runs as before it connects. It keeps 5000 lines of
+scrollback, resizes with the window, copies with the mouse and pastes with
+the keyboard. **Reconnect** opens it again after the shell ended or the
+connection broke.
+
+**Files** in the terminal's tab opens the file sheet. It works without a
+screen session, with the shell user's rights.
+
+When the organization's policy asks for the device password (see below),
+the terminal asks for it. Set it on the server, with the password for
+`<password>`:
+
+```sh
+sudo neodesk --password '<password>'
+```
+
+## Change who the shell runs as
+
+In the device panel, **Actions**, **Shell user** shows the account the server
+was joined with and lets you set another one. Leave it empty to go back to
+the one it was joined with. You need **Edit devices** and **Open a shell on
+devices**. Root works only on a server that was joined with `--shell-user
+root` or `--allow-root-shell`: the server refuses it otherwise, and so does
+the device.
+
+The same from the command line, with the device's NeoDesk ID for `<id>`:
+
+```sh
+neodesk devices shell <id>
+neodesk devices shell-user <id> --shell-user deploy
+```
+
+## Permission
+
+| Permission | Name in the API | What it does |
+|---|---|---|
+| **Open a shell on devices** | `device.shell` | Open a terminal and the files on devices without a desktop. |
+
+Admins and global admins have it; operators and viewers don't, until an
+admin ticks it under **People**, **Roles and permissions**. It is separate from
+**Connect to devices**: an account can have one without the other. An
+account with only **Open a shell on devices** opens terminals in the viewer
+and no screen sessions.
+
+The account's [client features](/docs/people/permissions#client-features)
+apply: **Terminal** off closes the terminal, **File transfer** off the files.
+
+## Policy
+
+Two settings of the **Security** group on the
+[Policies](/docs/console/policies) page apply to servers without a desktop:
+
+| Setting | Values | What it does |
+|---|---|---|
+| **Shell on devices without a desktop** | On or off | Off: nobody opens a terminal on the organization's servers. Not set allows it. |
+| **Sign-in for shell and files** | **Console account** or **Device password** | How a session gets in: with the permission of the console account, or with the device password. Not set is the console account. |
+
+**Allow file transfer** of the **Features** group turns the files off as
+well. **Staff who may connect without asking** applies too: when it names
+accounts, only those open a terminal. Session approval and the access
+schedule don't apply, they are about a person at the computer.
+
+## In the audit log
+
+| Entry | When | Details |
+|---|---|---|
+| **Shell session started** | The server confirmed the account for a terminal. | The staff member, how they connected, the account the shell runs as and the relay session. |
+| **Shell session ended** | The terminal session ended. | When it started and how long it took, in seconds. |
+| **File session started**, **File session ended** | The same for the files. | The same. |
+| **Shell or file session refused** | The server didn't confirm the account. | The reason, for example "account may not connect" or "the shell is off by policy". |
+| **Shell user changed** | Someone changed the shell user in the console. | The device and the new account. |
+
+## Older and newer versions
+
+A server without this feature answers the device's question with "not
+found". NeoDesk Headless then asks for the device password, and the terminal
+asks you for it. NeoDesk Desktop and older clients never report themselves
+as servers without a desktop, so the console keeps showing **Connect** for
+them.

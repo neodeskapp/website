@@ -63,6 +63,8 @@ The filter field above the groups finds a setting by its name.
 | Security | **Passwords expire after (days)** | 0 to 365, 0 is never |
 | Security | **Staff who may connect without asking** | A list of account usernames, one per row |
 | Security | **People can remove the app** | On or off |
+| Security | **Shell on devices without a desktop** | On or off, see [Servers without a desktop](/docs/console/servers-without-a-desktop#policy) |
+| Security | **Sign-in for shell and files** | **Console account** or **Device password** |
 | Network | **Always connect through a relay server** | On or off |
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
 | Network | **Allowed IP ranges** | A list of addresses or ranges such as `192.168.1.0/24` |

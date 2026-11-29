@@ -129,6 +129,7 @@ These are the default permissions. Super admin and Administrator have all of the
 | Power actions on MeshCentral agents | No | Yes | Yes | No |
 | Terminal on MeshCentral agents, Files on MeshCentral agents | No | Yes | No | No |
 | Terminal on NeoDesk agents, Files on NeoDesk agents | No | Yes | No | No |
+| Open a shell on devices ([servers without a desktop](/docs/console/servers-without-a-desktop)) | No | Yes | No | No |
 
 **Write work reports** lets an account file the work report of a session it opened itself. Filing one for another account's session also needs **Edit users**.
 

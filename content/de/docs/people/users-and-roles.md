@@ -128,6 +128,7 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Ein- und Ausschalten auf MeshCentral-Agenten | Nein | Ja | Ja | Nein |
 | Terminal auf MeshCentral-Agenten, Dateien auf MeshCentral-Agenten | Nein | Ja | Nein | Nein |
 | Terminal auf NeoDesk-Agenten, Dateien auf NeoDesk-Agenten | Nein | Ja | Nein | Nein |
+| Shell auf Geräten öffnen ([Server ohne Desktop](/docs/console/servers-without-a-desktop)) | Nein | Ja | Nein | Nein |
 
 Mit **Arbeitsberichte schreiben** kann ein Konto den Arbeitsbericht einer Sitzung abgeben, die es selbst geöffnet hat. Für die Sitzung eines anderen Kontos braucht es zusätzlich **Benutzer bearbeiten**.
 

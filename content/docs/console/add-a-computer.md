@@ -150,6 +150,13 @@ computer as it joined. Changing the name and the folder needs the
 role can't change them. An invite for several computers keeps its link in the
 sheet after the first one, and walks through each computer that joins.
 
+## A server without a desktop
+
+A Linux server without a desktop gets NeoDesk Headless instead of the app.
+The **Server** tab shows its install commands, makes an invite link for one
+server and the `--enroll` command for a rollout token. See
+[Servers without a desktop](/docs/console/servers-without-a-desktop).
+
 ## Open invites
 
 **Open invites** at the bottom of the sheet lists the invites that still work,

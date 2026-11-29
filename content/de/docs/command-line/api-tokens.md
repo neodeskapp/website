@@ -111,6 +111,7 @@ device.ban“.
 | Ein- und Ausschalten auf MeshCentral-Agenten | `mesh.power` |
 | Terminal auf NeoDesk-Agenten | `agent.terminal` |
 | Dateien auf NeoDesk-Agenten | `agent.files` |
+| Shell auf Geräten öffnen | `device.shell` |
 
 **Servereinstellungen ändern** reicht an die Dateien und Geheimnisse des Servers,
 deshalb bekommt ein Token diese Berechtigung nur zusammen mit allen anderen
