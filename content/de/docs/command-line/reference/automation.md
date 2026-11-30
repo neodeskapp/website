@@ -91,7 +91,7 @@ Needs server.config; only reads. Calls `GET /api/automation/rules/{id}`.
 
 ## neodesk automation rule-create
 
-Create an alert rule. Give it as --data JSON, shaped like the rules automation rules lists.
+Create an alert rule. Give it as --data JSON, shaped like the rules automation rules lists. notify_emails takes the mail addresses its alerts go to, separated by commas.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 

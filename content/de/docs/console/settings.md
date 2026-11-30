@@ -7,7 +7,8 @@ order: 30
 **Einstellungen** in der Seitenleiste enthält die serverweiten Einstellungen
 der Konsole. Jeder Tab ist eine eigene Seite, unter `/settings?tab=` und dem
 Namen des Tabs. Diese Seite listet die Tabs und sagt, wo jeder beschrieben ist;
-die Seiten darunter behandeln Darstellung, Branding, E-Mail und Zeit.
+die Seiten darunter behandeln Darstellung, Branding, E-Mail, Zeit,
+Aufzeichnungen, Benachrichtigungskanäle und Webhooks.
 
 ## Die Tabs {#the-tabs}
 
@@ -24,6 +25,8 @@ die Seiten darunter behandeln Darstellung, Branding, E-Mail und Zeit.
 | **Zeit** | Die Zeitzone für die Abrechnung und der Uhrzeitabgleich | [Zeiteinstellungen](/docs/console/settings/time) |
 | **MeshCentral** | MeshAgent-Geräte: der Zustand, die Mesh-Gruppen und die .msh-Datei | [MeshAgent-Geräte](/docs/console/meshagent) |
 | **Schnellhilfe** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
+| **Aufzeichnungen** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
+| **Integrationen** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels) |
 
 Sicherungen, Updates und die Konfigurationsdateien sind Seiten des Bereichs
 **Server**; siehe [Backup und Wiederherstellung](/docs/operations/backup) und

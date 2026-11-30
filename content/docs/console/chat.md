@@ -208,6 +208,13 @@ one mail per wait; an answer from the console ends the wait.
 
 The console sends it through the mail server under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
 
+The [notification channels](/docs/console/settings/notification-channels)
+ticked under **Notification channels** in the
+[chat settings](#chat-settings-for-this-server) get a message at the same
+time, also without a mail server. They follow the mail's minutes: while
+**Mail when a person waits this many minutes for an answer** is 0, they get
+nothing either.
+
 ## Chat settings for this server
 
 Accounts with **Change server settings** find **Chat settings for this server** in
@@ -219,6 +226,7 @@ example by "chat with computers".
 | **Mail when a person waits this many minutes for an answer** | 15 | 0 sends no mail. At most 10080 (one week). |
 | **Quote the start of the waiting message in the mail** | On | Off leaves the quote out of the mail. |
 | **Chat with computers** | On | Off: computers can't open the chat, and the console can't reach the people at them by chat. |
+| **Notification channels** | None | The channels that get a message when a person has waited the minutes above. Ticking one here ticks **Person waiting in chat** in the channel itself. |
 
 When you turn **Chat with computers** off, the server refuses the chat of every
 computer and closes the chats that are open. Desktop and the Companion show no chat then.

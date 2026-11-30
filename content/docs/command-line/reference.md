@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 685 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 698 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -41,7 +41,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [activity](/docs/command-line/reference/activity) | What people did on devices: the activity agents report | 3 |
 | [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents | 4 |
 | [attestation](/docs/command-line/reference/attestation) | The server's performance test and its badge | 6 |
-| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 4 |
+| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 7 |
 | [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 13 |
 | [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 10 |
 | [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 30 |
@@ -65,7 +65,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |
 | [guest-links](/docs/command-line/reference/guest-links) | Guest links that let someone without an account connect | 3 |
 | [help-requests](/docs/command-line/reference/help-requests) | Help requests sent from devices | 3 |
-| [integrations](/docs/command-line/reference/integrations) | Webhooks and notification channels: where events go, the delivery log | 11 |
+| [integrations](/docs/command-line/reference/integrations) | Webhooks and notification channels: where events go, the delivery log | 15 |
 | [inventory](/docs/command-line/reference/inventory) | Hardware and software inventory of devices | 2 |
 | [invites](/docs/command-line/reference/invites) | Invites that add a computer to this server | 7 |
 | [keys](/docs/command-line/reference/keys) | The server's key, the client settings and the QR code | 6 |
@@ -80,7 +80,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [registrations](/docs/command-line/reference/registrations) | Devices that asked to register | 7 |
 | [remote](/docs/command-line/reference/remote) | Remote sessions in progress | 1 |
 | [remote-targets](/docs/command-line/reference/remote-targets) | RDP and VNC targets | 11 |
-| [reports](/docs/command-line/reference/reports) | Reports and trends | 8 |
+| [reports](/docs/command-line/reference/reports) | Reports and trends | 14 |
 | [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 10 |
 | [restart](/docs/command-line/reference/restart) | Pending server restarts after a change | 6 |
 | [roles](/docs/command-line/reference/roles) | Roles and their permissions | 6 |

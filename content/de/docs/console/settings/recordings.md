@@ -95,7 +95,7 @@ Datenbank des neuen Servers, bevor du ihn startest. Die kurze ID des
 Schlüssels steht unter **Aufzeichnungen verschlüsseln**, so kannst du die
 Schlüssel zweier Server unterscheiden.
 
-## Sicherungen
+## Aufzeichnungen in Sicherungen {#recordings-in-backups}
 
 Vollständige Sicherungen lassen die Aufzeichnungen und den Schlüssel für
 Aufzeichnungen weg: Aufzeichnungen können groß sein, und der Schlüssel

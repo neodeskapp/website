@@ -8,7 +8,8 @@ icon: settings
 **Settings** in the sidebar holds the server-wide settings of the console.
 Each tab is a page of its own, at `/settings?tab=` and the tab's name. This
 page lists the tabs and says where each one is described; the pages below it
-cover Appearance, Branding, Email and Time.
+cover Appearance, Branding, Email, Time, Recordings, notification channels
+and webhooks.
 
 ## The tabs
 
@@ -25,6 +26,8 @@ cover Appearance, Branding, Email and Time.
 | **Time** | The billing time zone and the clock synchronisation | [Time settings](/docs/console/settings/time) |
 | **MeshCentral** | MeshAgent devices: the state, the mesh groups and the .msh file | [MeshAgent devices](/docs/console/meshagent) |
 | **Quick support** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
+| **Recordings** | Who is recorded, the session watermark, and how long and where recordings are kept | [Recording settings](/docs/console/settings/recordings) |
+| **Integrations** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels) |
 
 Backups, updates and the configuration files are pages of the **Server**
 section; see [Backup and restore](/docs/operations/backup) and

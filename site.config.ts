@@ -52,7 +52,9 @@ const config: SiteConfig = {
 	redirects: {
 		'console/receiver-app': 'console/companion',
 		'console/receiver-app/using-the-app': 'console/companion/using-the-app',
-		'command-line/reference/agents': 'command-line/reference/companion'
+		'command-line/reference/agents': 'command-line/reference/companion',
+		// the console's link under a new webhook's signing secret
+		'console/webhooks': 'console/settings/webhooks'
 	},
 	// The docs sections in sidebar order. `intro` is the paragraph on the section's own page.
 	sections: [
