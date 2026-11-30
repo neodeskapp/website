@@ -540,7 +540,9 @@
 	"command-line/reference/recordings": [
 		"neodesk-recordings-delete",
 		"neodesk-recordings-download",
+		"neodesk-recordings-hold",
 		"neodesk-recordings-list",
+		"neodesk-recordings-release",
 		"neodesk-recordings-rule",
 		"neodesk-recordings-rule-delete",
 		"neodesk-recordings-rule-set",
@@ -1209,7 +1211,8 @@
 		"retention",
 		"permissions",
 		"audit-entries",
-		"command-line"
+		"command-line",
+		"legal-hold"
 	],
 	"console/remote-in-browser": [
 		"opening-the-viewer",

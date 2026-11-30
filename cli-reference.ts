@@ -76,7 +76,7 @@ const GERMAN: Record<string, string> = {
 	registrations: 'Geräte, die sich registrieren wollen',
 	remote: 'Laufende Fernsitzungen',
 	'remote-targets': 'RDP-, VNC- und SSH-Ziele',
-	recordings: 'Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Regeln und Speicher',
+	recordings: 'Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Sperren (Legal Hold), Regeln und Speicher',
 	reports: 'Berichte und Trends',
 	'resource-control': 'USB, Laufwerke, Monitore und Kontingente auf Geräten',
 	restart: 'Neustarts des Servers, die nach einer Änderung anstehen',

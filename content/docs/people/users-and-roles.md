@@ -125,6 +125,7 @@ These are the default permissions. Super admin and Administrator have all of the
 | View billing, Write work reports | No | Yes | Yes | No |
 | Manage billing packages and contracts, Export billing data | No | Yes | No | No |
 | Watch recordings, Download recordings, Delete recordings, Set recording rules | No | Yes | No | No |
+| Put recordings on legal hold | No | No | No | No |
 | View CDAP devices | No | Yes | Yes | Yes |
 | Send commands to CDAP devices | No | Yes | Yes | No |
 | Terminal on CDAP devices, Files on CDAP devices | No | Yes | No | No |

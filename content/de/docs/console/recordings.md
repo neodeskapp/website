@@ -1,6 +1,6 @@
 ---
 title: Sitzungsaufzeichnungen
-description: Aufzeichnungen von Fernsitzungen auf dem Server aufbewahren, festlegen, wer aufgezeichnet wird, und Aufzeichnungen finden, abspielen und löschen.
+description: Aufzeichnungen von Fernsitzungen auf dem Server aufbewahren, festlegen, wer aufgezeichnet wird, und Aufzeichnungen finden, abspielen, löschen und sperren.
 order: 8.2
 ---
 
@@ -89,9 +89,12 @@ startet. RDP- und VNC-Ziele und MeshAgents haben kein solches Fenster.
 
 Die Liste zeigt die neuesten zuerst, 50 pro Seite: das Gerät, die Person,
 die sich verbunden hat, den Start, die Länge, die Art der Sitzung, die
-Größe und den Status. **Gerät** sucht in ID und Name des Geräts, **Person**
-im Namen des Kontos, **Von** und **Bis** im Startdatum. Konten, die nicht
-alle Geräte sehen, sehen nur die Aufzeichnungen der Geräte, die sie sehen.
+Größe und den Status, und in der Spalte **Sperre** **Gesperrt** für eine
+Aufzeichnung mit [Sperre](#legal-hold). **Gerät** sucht in ID und
+Name des Geräts, **Person** im Namen des Kontos, **Von** und **Bis** im
+Startdatum, und **Sperre** filtert nach **Alle**, **Gesperrt** oder
+**Nicht gesperrt**. Konten, die nicht alle Geräte sehen, sehen nur die
+Aufzeichnungen der Geräte, die sie sehen.
 
 Zwei weitere Wege:
 
@@ -112,13 +115,39 @@ Terminal genau so neu, wie es in diesem Moment war.
 Datei: `neodesk-<gerät>-<zeit>.webm`, `.mp4` oder `.cast`. Eine
 `.cast`-Datei spielt mit asciinema. **Löschen** (braucht **Aufzeichnungen
 löschen**) entfernt die Aufzeichnung und ihre Datei endgültig vom Server.
+Eine gesperrte Aufzeichnung hat kein **Löschen**.
+
+## Sperre (Legal Hold) {#legal-hold}
+
+Eine Sperre behält eine Aufzeichnung, zum Beispiel für ein Gerichtsverfahren
+oder eine Beschwerde: Eine gesperrte Aufzeichnung bleibt über ihre
+Aufbewahrung hinaus erhalten, und niemand kann sie löschen, bis die Sperre
+aufgehoben wird.
+
+- **Sperren** im Bereich der Aufzeichnung (braucht **Aufzeichnungen sperren
+  (Legal Hold)**) fragt nach der Begründung, höchstens 500 Zeichen. Der
+  Bereich zeigt dann **Gesperrt** mit wann, von wem und warum, und die
+  Spalte **Sperre** der Liste zeigt **Gesperrt** mit demselben beim
+  Darüberfahren. Alle mit **Aufzeichnungen ansehen** sehen die Sperre.
+- **Begründung ändern** gibt einer gesperrten Aufzeichnung eine neue
+  Begründung.
+- **Sperre aufheben** beendet die Sperre. Für die Aufzeichnung gilt wieder
+  ihre Aufbewahrung; ist die abgelaufen, wird sie bei der nächsten Prüfung
+  gelöscht, innerhalb einer Minute.
+
+Solange die Sperre gilt, können weder die Konsole noch die API
+(`DELETE /api/recordings/<id>` antwortet 409 mit dem Code `recording_held`),
+die Kommandozeile oder die NeoDesk-App die Aufzeichnung löschen, und das
+Wiederherstellen einer vollständigen Sicherung lässt sie und ihre Sperre,
+wie sie sind.
 
 ## Aufbewahrung
 
 Aufzeichnungen werden nach der Aufbewahrungszeit ihrer Organisation
 gelöscht, standardmäßig 90 Tage; 0 bewahrt sie auf, bis jemand sie löscht.
 Ein Gerät ohne Organisation folgt der Aufbewahrung des Servers. Der Server
-prüft jede Minute.
+prüft jede Minute. Gesperrte Aufzeichnungen bleiben und halten das Löschen
+der anderen nicht auf.
 
 ## Berechtigungen
 
@@ -128,6 +157,15 @@ prüft jede Minute.
 | **Aufzeichnungen herunterladen** (`recording.download`) | Herunterladen (braucht Aufzeichnungen ansehen) | Super-Admin, Globaler Administrator |
 | **Aufzeichnungen löschen** (`recording.delete`) | Löschen (braucht Aufzeichnungen ansehen) | Super-Admin, Globaler Administrator |
 | **Aufzeichnungsregeln festlegen** (`recording.manage`) | Die Regeln unter Einstellungen, Aufzeichnungen | Super-Admin, Globaler Administrator |
+| **Aufzeichnungen sperren (Legal Hold)** (`recording.hold`) | Sperren, Begründung ändern und Sperre aufheben (braucht Aufzeichnungen ansehen) | Super-Admin |
+
+**Aufzeichnungen sperren (Legal Hold)** haben standardmäßig nur Super-Admin
+und Administrator. Ein Super-Admin kann sie unter **Rollen und
+Berechtigungen** einer anderen Rolle oder einer
+[eigenen Rolle](/docs/people/permissions#custom-roles) geben. Solange
+Globaler Administrator sie nicht hat, kann ein Globaler Administrator keine
+Rolle vergeben, die sie hat (siehe
+[wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)).
 
 Die Speichereinstellungen brauchen **Servereinstellungen ändern**.
 
@@ -145,9 +183,14 @@ Die Speichereinstellungen brauchen **Servereinstellungen ändern**.
 | Aufzeichnung abgebrochen (`recording_interrupted`) | Der Server beendet eine Aufzeichnung, die keine Stücke mehr bekam |
 | Sitzung nicht aufgezeichnet: Der Computer erlaubt keine Aufzeichnung (`recording_refused_by_device`) | Eine Sitzung, die die Regel aufzeichnet, lief ohne Aufzeichnung, weil **Aufzeichnung der Sitzung erlauben** am Computer aus ist |
 | Aufzeichnung nach Ablauf der Aufbewahrung gelöscht (`recording_expired`) | Die Aufbewahrung entfernt eine Aufzeichnung |
+| Aufzeichnung gesperrt (Legal Hold) (`recording_hold_set`) | Jemand sperrt eine Aufzeichnung; der Eintrag nennt die Aufzeichnung, das Gerät und die Begründung |
+| Begründung der Sperre geändert (`recording_hold_changed`) | Jemand gibt einer gesperrten Aufzeichnung eine neue Begründung |
+| Sperre aufgehoben (`recording_hold_lifted`) | Jemand hebt eine Sperre auf; der Eintrag nennt die Begründung, die die Sperre hatte |
 
 ## Kommandozeile
 
-`neodesk recordings` listet, zeigt, lädt herunter und löscht Aufzeichnungen
-und setzt die Regeln und den Speicher; siehe die
+`neodesk recordings` listet, zeigt, lädt herunter und löscht Aufzeichnungen,
+sperrt sie und hebt die Sperre auf (`recordings hold <id> --reason ...`,
+`recordings release <id>`, `recordings list --held true`) und setzt die
+Regeln und den Speicher; siehe die
 [Befehlsreferenz](/docs/command-line/reference/recordings).
