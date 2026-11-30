@@ -69,7 +69,7 @@ Browser läuft, und die Konsole treten an die Stelle der Webanwendung von Guacam
 | Aufzeichnung | Im Viewer als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | Auf dem Server für jede Verbindung, bei der ein Admin sie einschaltet, abspielbar im Browser oder mit guacenc in ein Video umgewandelt |
 | Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Ein Verlauf der Verbindungen und eine Liste aktiver Sitzungen, die ein Admin beenden kann |
 | Sitzung teilen | Gastzugriff-Links, von 15 Minuten bis 24 Stunden | Freigabe-Links, die gelten, bis die teilende Person die Verbindung trennt |
-| Um Hilfe bitten | Ein Schnellhilfe-Link, und Nachrichten und Tickets aus NeoDesk Companion | Kein Werkzeug dafür: Auf dem Computer muss schon RDP, VNC oder SSH laufen |
+| Um Hilfe bitten | Ein Schnellhilfe-Link, Nachrichten und Tickets aus NeoDesk Companion und Tickets per Mail | Kein Werkzeug dafür: Auf dem Computer muss schon RDP, VNC oder SSH laufen |
 
 ## Was Guacamole besser kann {#what-guacamole-does-better}
 

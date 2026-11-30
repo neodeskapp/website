@@ -1,6 +1,6 @@
 ---
 title: Tickets
-description: Probleme bis zur Lösung verfolgen, mit Status, Priorität, Fälligkeit, Kommentaren und Dateien, auch die Tickets, die Personen am Computer eröffnen.
+description: Probleme bis zur Lösung verfolgen, mit Status, Priorität, Fälligkeit, Kommentaren und Dateien, auch Tickets vom Computer oder per Mail.
 order: 7.7
 ---
 
@@ -10,7 +10,8 @@ das Gerät, um das es geht, Kommentare und Dateien. Du findest sie in der
 Seitenleiste unter **Support**, **Tickets**. Dein Team eröffnet Tickets in der
 Konsole, und die Personen an Computern mit
 [NeoDesk Companion](/docs/console/companion) eröffnen sie unter **Meine
-Tickets**.
+Tickets**. Ist [Tickets per E-Mail](/docs/console/tickets-by-email)
+eingerichtet, eröffnet auch eine Mail an deine Support-Adresse eines.
 
 ![Die Seite Tickets mit der Suche, dem Statusfilter, den Auswahlen für Quelle und Priorität, der Liste der Tickets und rechts den Zahlen nach Status und Priorität und den überfälligen Tickets](shot:tickets)
 
@@ -50,8 +51,9 @@ So grenzt du die Liste ein:
   „#47“ findet auch Ticket 47.
 - Der Statusfilter: **Alle**, **Offen**, **In Bearbeitung**, **Gelöst**,
   **Geschlossen**.
-- **Alle Tickets** oder **Von Computern**: Das zweite zeigt nur die Tickets,
-  die Personen in der App an ihrem Computer eröffnet haben.
+- **Alle Tickets**, **Von Computern** oder **Per Mail**: Das zweite zeigt nur
+  die Tickets, die Personen in der App an ihrem Computer eröffnet haben, das
+  dritte nur die Tickets, die eine Mail eröffnet hat.
 - **Alle Prioritäten** oder eine Priorität.
 
 Neben der Liste zählt **Nach Status** die Tickets jedes Status; ein Klick auf
@@ -96,23 +98,24 @@ nur, wo er passt:
 
 | Knopf | Erscheint bei | Ergebnis |
 |---|---|---|
+| **Ticket wieder öffnen** | Gelösten und geschlossenen Tickets | **Offen** |
 | **Als in Bearbeitung markieren** | Offenen Tickets | **In Bearbeitung** |
 | **Als gelöst markieren** | Offenen Tickets und solchen in Bearbeitung | **Gelöst** |
 | **Ticket schließen** | Jedem Ticket, das nicht geschlossen ist | **Geschlossen** |
 | **Mir zuweisen** | Tickets, die jemand anderem oder niemandem zugewiesen sind | Du kümmerst dich |
 | **Zuweisung aufheben** | Zugewiesenen Tickets | Niemand kümmert sich |
 
-Die Konsole hat keinen Knopf, um ein gelöstes oder geschlossenes Ticket wieder
-zu öffnen, und keinen, um ein Ticket einem Kollegen zuzuweisen. Die
-[Kommandozeile](/docs/command-line/reference/tickets) kann beides. Ein Ticket
-wieder öffnen:
+![Ein gelöstes Ticket mit den Knöpfen Reopen ticket, Close ticket, Assign to me und Unassign unter seinen Angaben](shot:ticket-reopen)
 
-```bash
-neodesk tickets update <ticket-number> --status open
-```
+**Ticket wieder öffnen** öffnet ein gelöstes oder geschlossenes Ticket
+wieder: Sein Status ist **Offen**, und die Zeitpunkte, zu denen es gelöst und
+geschlossen wurde, werden gelöscht. Das
+[Audit-Protokoll](/docs/console/activity) hält fest, wer es wieder geöffnet
+hat und welchen Status es vorher hatte. Auf der Kommandozeile heißt das
+`neodesk tickets reopen <ticket-number>`.
 
-Setz die Nummer des Tickets für `<ticket-number>` ein. Einem Kollegen
-zuweisen:
+Die Konsole hat keinen Knopf, um ein Ticket einem Kollegen zuzuweisen. Die
+[Kommandozeile](/docs/command-line/reference/tickets) kann das:
 
 ```bash
 neodesk tickets update <ticket-number> --assigned-to <user-name>
@@ -131,8 +134,29 @@ das weder gelöst noch geschlossen ist.
 Schreib unten im Blatt in **Neuer Kommentar** und klick auf **Kommentar
 hinzufügen**. Ein Kommentar hat bis zu 2000 Zeichen. Hak **Interne Notiz** an,
 damit ihn nur die Konten mit **Geräte bearbeiten** sehen; er erscheint im
-Ticket als „interne Notiz“. Kommentare lassen sich weder bearbeiten noch
-löschen.
+Ticket als „interne Notiz“.
+
+![Die Kommentare eines Tickets: eine Antwort des Teams mit der Markierung edited und ihrem geöffneten Menü mit Edit und Delete, eine interne Notiz und die Antwort der Absenderin per Mail](shot:ticket-comment-menu)
+
+Deine eigenen Kommentare haben ein Menü **⋮** mit **Bearbeiten** und
+**Löschen…**. Nur wer einen Kommentar geschrieben hat, kann ihn ändern; das
+gilt auch für Admins. Kommentare von einem Computer oder aus einer Mail
+lassen sich nicht ändern.
+
+- **Bearbeiten** öffnet den Text an Ort und Stelle; **Speichern** übernimmt
+  den neuen Text, **Abbrechen** behält den alten. Der Kommentar zeigt dann
+  „bearbeitet“ neben seiner Zeit, und wenn du auf das Wort zeigst, siehst du,
+  wann. Ob er eine interne Notiz ist, bleibt, wie es war.
+- **Löschen…** fragt erst nach und entfernt den Kommentar dann für alle, die
+  das Ticket sehen.
+
+Der alte Text eines bearbeiteten oder gelöschten Kommentars wird nirgends
+aufbewahrt. Das [Audit-Protokoll](/docs/console/activity) hält fest, wer
+welchen Kommentar welches Tickets bearbeitet oder gelöscht hat, ohne seinen
+Text. Eine Änderung geht nicht noch einmal per Mail an die Person, die per
+Mail geschrieben hat; die App eines Computers zeigt den neuen Text. Auf der
+Kommandozeile heißen sie `neodesk tickets comment-edit` und
+`neodesk tickets comment-delete`.
 
 ### Dateien {#files}
 
@@ -177,7 +201,36 @@ hat, nicht die, die dein Team zu ihm eröffnet hat.
 
 Die Glocke in der oberen Leiste meldet dir jedes neue Ticket und jede Antwort
 von einem Computer, bei den Tickets, die du sehen kannst. Ein Klick öffnet das
-Ticket. Die Konsole schickt keine E-Mails zu Tickets.
+Ticket.
+
+## Tickets per E-Mail {#tickets-by-email}
+
+Ist unter [Tickets per E-Mail](/docs/console/tickets-by-email) ein
+Support-Postfach eingerichtet, eröffnet eine Mail an deine Support-Adresse
+ein Ticket, und eine Antwort wird zum Kommentar. So ein Ticket:
+
+- sagt in der Liste unter seinem Titel, wer geschrieben hat, zum Beispiel
+  „Per Mail eröffnet von Sofia Brandt (sofia.brandt@example.org)“, und bei
+  **Erstellt von** steht „Sofia Brandt, per Mail“ und ihre Adresse.
+- nimmt den Betreff der Mail als Titel und ihren Text als Beschreibung, mit
+  der Priorität und Kategorie, die das Postfach seinen Tickets gibt, und ist
+  niemandem zugewiesen und keinem Gerät zugeordnet.
+- bringt die Dateien der Mail mit, markiert mit „per Mail“, und die Antworten
+  stehen als „Sofia Brandt, per Mail“ im Ticket.
+
+![Ein per Mail eröffnetes Ticket mit Sofia Brandt als Erstellerin, der Beschreibung aus der Mail und über dem Kommentarfeld dem Hinweis, dass öffentliche Kommentare und Statusänderungen per Mail an ihre Adresse gehen](shot:ticket-by-mail)
+
+**Per Mail** in der Auswahl der Herkunft zeigt nur diese Tickets. Über dem
+Kommentarfeld sagt so ein Ticket „Öffentliche Kommentare und Statusänderungen
+gehen per Mail an“ und die Adresse: Die Person bekommt eine Mail für jeden
+deiner öffentlichen Kommentare und jede Statusänderung, nie deine internen
+Notizen. Ihre Antwort auf so eine Mail landet im Ticket, und eine Antwort auf
+ein gelöstes oder geschlossenes Ticket öffnet es wieder.
+
+Die Glocke meldet dir jedes Ticket, das eine Mail eröffnet, und jede Antwort
+per Mail, als „Sofia Brandt hat per Mail geschrieben“ und „Sofia Brandt hat
+per Mail geantwortet“. Außer diesen Mails an die Personen, die geschrieben
+haben, schickt die Konsole keine E-Mails zu Tickets.
 
 ## Tickets und Chat {#tickets-and-chat}
 
