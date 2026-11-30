@@ -98,14 +98,38 @@ ihn als JSON-Datei zu speichern, **Probelauf**, **Ausführen…** und
 |---|---|---|
 | Start | **Manueller Start**, **Zeitplan**, **Start bei Ereignis** | Jeder nennt die **Geräte**, auf denen er läuft. **Zeitplan** startet den Workflow nach einem Cron-Ausdruck. Ereignisse werden noch nicht beobachtet, ein Start bei Ereignis startet seinen Zweig also, wenn du den Workflow ausführst. |
 | Bedingungen | **Betriebssystem prüfen**, **Schwellenwert**, **Zeitfenster** | Behalten nur die Computer mit diesem System oder mit einer CPU-, Speicher- oder Festplattenauslastung über einem Wert beim letzten Bericht, oder machen nur innerhalb der Stunden und Tage weiter, die du festlegst, in der Zeit des Servers. |
-| Aktionen | **Skript ausführen**, **Software installieren**, **Dienst neu starten**, **Datei kopieren** | Jede wird zu einer Aufgabe auf den Computern, die bis hierher gekommen sind. |
-| Ergebnisse | **Ausgabe protokollieren**, **Warnung senden**, **Anderen Workflow starten** | Die Ausgabe bleibt bei jeder Aufgabe. Warnungen werden noch nicht gesendet. Bis zu drei Workflows können sich in einer Kette gegenseitig starten. |
+| Aktionen | **Skript ausführen**, **Software installieren**, **Dienst neu starten**, **Datei kopieren**, **Nachricht senden** | Jede außer **Nachricht senden** wird zu einer Aufgabe auf den Computern, die bis hierher gekommen sind. **Nachricht senden** schickt ihre **Nachricht** an Benachrichtigungskanäle. |
+| Ergebnisse | **Ausgabe protokollieren**, **Warnung senden**, **Anderen Workflow starten** | Die Ausgabe bleibt bei jeder Aufgabe. **Warnung senden** schickt eine Warnung mit ihrem **Schweregrad** an Benachrichtigungskanäle. Bis zu drei Workflows können sich in einer Kette gegenseitig starten. |
 | Daten ändern | **JSON auslesen**, **Filter**, **Verzögerung** | **Verzögerung** startet die Schritte danach bis zu einen Tag später. **JSON auslesen** und **Filter** laufen noch nicht. |
 
-Auch **Nachricht senden** bei den Aktionen wird noch nicht gesendet.
 **Probelauf** geht den Workflow durch und zeigt, was jeder Schritt tun würde,
 ohne etwas auf den Computern zu ändern. Nimm ihn vor **Ausführen…**, das erst
 fragt und dann die Aufgaben anlegt.
+
+### Warnung senden und Nachricht senden {#send-alert-and-send-message}
+
+Diese beiden Schritte schreiben an die
+[Benachrichtigungskanäle](/docs/console/settings/notification-channels), wenn
+ein Lauf startet, einmal pro Schritt und Lauf, nicht einmal pro Computer.
+
+![Der Workflow-Editor mit einem manuellen Start, verbunden mit Alert on-call und Tell technicians, und rechts den Einstellungen des Schritts Warnung senden: Nachricht, Schweregrad und die angehakten Kanäle](shot:fleet-workflow-alert)
+
+- **Nachricht**: der Text, höchstens 2000 Zeichen. **Nachricht senden**
+  braucht einen; eine Warnung ohne Text nennt den Namen des Schritts.
+- **Schweregrad** (nur **Warnung senden**): **Info**, **Warnung** oder
+  **Kritisch**, anfangs **Warnung**.
+- **Kanäle**: die Kanäle, an die der Schritt schreibt. Ohne Auswahl geht eine
+  Warnung an jeden Kanal, der **Workflow-Alarm** abonniert, und eine Nachricht
+  an jeden Kanal, der **Workflow-Nachricht** abonniert. Ein Kanal, der
+  ausgewählt ist und abonniert, bekommt sie einmal.
+
+Die Nachricht nennt den Workflow und die Computer, die den Schritt erreicht
+haben, und verlinkt auf den Workflow-Editor. Ein Schritt, den kein Computer
+erreicht, etwa hinter einem **Schwellenwert**, den keiner überschreitet,
+sendet nichts. Eine **Verzögerung** vor dem Schritt verzögert die Aufgaben,
+aber nicht die Nachricht. Webhooks, die **Workflow-Alarm** oder
+**Workflow-Nachricht** abonnieren, bekommen dieselben Ereignisse; siehe
+[Webhooks](/docs/console/settings/webhooks#events).
 
 ## Compliance {#compliance}
 

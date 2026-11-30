@@ -33,6 +33,9 @@ Klicke auf **Regel erstellen** und fülle aus:
   Markierung, damit dringende Warnungen auffallen, und ändert sonst nichts.
 - **Aktiviert**: Eine deaktivierte Regel bleibt in der Liste, löst aber keine
   Warnungen aus.
+- **Empfänger**: die **E-Mail-Adressen** und **Kanäle**, an die die
+  Warnungen der Regel gehen; siehe
+  [Warnungen per E-Mail und an Kanäle](#alert-mail).
 
 | Bedingung | Geprüft |
 |---|---|
@@ -56,16 +59,31 @@ weg bleibt.
 der Zeile hat **Aktivieren** oder **Deaktivieren** und **Löschen**, das auch
 die Warnungen der Regel entfernt.
 
-### Warnungen per E-Mail {#alert-mail}
+### Warnungen per E-Mail und an Kanäle {#alert-mail}
 
-Eine Regel schickt ihre Warnung nur per E-Mail, wenn sie Empfänger hat. Das
-Formular in der Konsole hat dafür kein Feld, eine dort erstellte Regel schickt
-also keine E-Mail. Eine Regel, die mit `neodesk automation rule-create`
-erstellt wird, nimmt die Adressen in `notify_emails`, durch Kommas getrennt;
-siehe die [Befehlsreferenz](/docs/command-line/reference/automation). Die
-E-Mail geht über den Mailserver unter **Einstellungen**, **E-Mail** (siehe
-[E-Mail-Einstellungen](/docs/console/settings/email)) hinaus, in
-der Sprache und Zeitzone des Kontos jedes Empfängers.
+Die Warnungen einer Regel gehen an die Empfänger unter **Empfänger** im
+Formular der Regel.
+
+![Das Formular der Regel, gescrollt zu Empfänger, mit zwei E-Mail-Adressen und den angehakten Kanälen Office Gotify und Server room on Discord](shot:automation-recipients)
+
+- **E-Mail-Adressen**: eine oder mehrere Adressen, getrennt durch Kommas oder
+  Zeilenumbrüche. Jede Warnung der Regel geht per E-Mail an jede davon, über
+  den Mailserver unter **Einstellungen**, **E-Mail** (siehe
+  [E-Mail-Einstellungen](/docs/console/settings/email)), in der Sprache und
+  Zeitzone des Kontos jedes Empfängers. Ohne Mailserver geht keine E-Mail
+  hinaus; **E-Mail-Einstellungen öffnen** unter dem Feld führt dorthin.
+- **Kanäle**: die [Benachrichtigungskanäle](/docs/console/settings/notification-channels),
+  die zu jeder Warnung der Regel eine Nachricht bekommen. Ein Kanal, der
+  **Alarm ausgelöst** abonniert, bekommt ohnehin jede Warnung und braucht hier
+  keinen Haken; ein Kanal, der angehakt ist und abonniert, bekommt die Warnung
+  einmal.
+
+Eine Regel ohne Empfänger löst trotzdem Warnungen im **Alarmverlauf** aus und
+schickt sie an die Kanäle und [Webhooks](/docs/console/settings/webhooks), die
+**Alarm ausgelöst** bekommen. Kanäle auswählen braucht **Servereinstellungen
+ändern**. Auf der Kommandozeile setzt `neodesk automation rule-update` die
+`notify_emails` und `neodesk integrations rule-channels-set` die Kanäle; siehe
+die [Befehlsreferenz](/docs/command-line/reference/integrations).
 
 ### Sicherheitswarnungen {#security-alerts}
 

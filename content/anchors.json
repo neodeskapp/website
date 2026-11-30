@@ -65,7 +65,10 @@
 		"neodesk-audit-events",
 		"neodesk-audit-hardening",
 		"neodesk-audit-list",
-		"neodesk-audit-overview"
+		"neodesk-audit-overview",
+		"neodesk-audit-retention",
+		"neodesk-audit-retention-set",
+		"neodesk-audit-verify"
 	],
 	"command-line/reference/automation": [
 		"neodesk-automation-alert-ack",
@@ -381,6 +384,7 @@
 		"neodesk-help-requests-resolve"
 	],
 	"command-line/reference/integrations": [
+		"neodesk-integrations-channels",
 		"neodesk-integrations-create",
 		"neodesk-integrations-delete",
 		"neodesk-integrations-deliveries",
@@ -389,6 +393,9 @@
 		"neodesk-integrations-list",
 		"neodesk-integrations-redeliver",
 		"neodesk-integrations-rotate-secret",
+		"neodesk-integrations-rule-channels",
+		"neodesk-integrations-rule-channels-get",
+		"neodesk-integrations-rule-channels-set",
 		"neodesk-integrations-show",
 		"neodesk-integrations-test",
 		"neodesk-integrations-update"
@@ -566,6 +573,12 @@
 		"neodesk-reports-saved",
 		"neodesk-reports-saved-delete",
 		"neodesk-reports-saved-get",
+		"neodesk-reports-schedule",
+		"neodesk-reports-schedule-delete",
+		"neodesk-reports-schedule-recipients",
+		"neodesk-reports-schedule-send",
+		"neodesk-reports-schedule-set",
+		"neodesk-reports-schedules",
 		"neodesk-reports-trends",
 		"neodesk-reports-types"
 	],
@@ -1092,7 +1105,8 @@
 		"resources",
 		"tasks",
 		"workflows",
-		"compliance"
+		"compliance",
+		"send-alert-and-send-message"
 	],
 	"console/help-requests": [
 		"where-help-requests-come-from",
@@ -1260,17 +1274,49 @@
 		"mails",
 		"turned-off-by-the-reader"
 	],
+	"console/settings/notification-channels": [
+		"add-a-channel",
+		"the-services",
+		"slack",
+		"microsoft-teams",
+		"discord",
+		"ntfy",
+		"gotify",
+		"pushover",
+		"events-and-quick-picks",
+		"language-and-time-zone",
+		"channels-as-recipients",
+		"send-a-test",
+		"delivery-log",
+		"when-deliveries-fail",
+		"addresses-the-server-refuses",
+		"from-the-command-line"
+	],
 	"console/settings/recordings": [
 		"who-is-recorded",
 		"storage",
 		"the-recordings-key",
 		"backups",
 		"command-line",
-		"watermark"
+		"watermark",
+		"recordings-in-backups"
 	],
 	"console/settings/time": [
 		"billing-time-zone",
 		"clock-synchronisation"
+	],
+	"console/settings/webhooks": [
+		"add-a-webhook",
+		"what-a-delivery-looks-like",
+		"check-the-signature",
+		"a-new-secret",
+		"events",
+		"scope",
+		"custom-headers",
+		"test-and-delivery-log",
+		"retries-and-switching-off",
+		"addresses-the-server-refuses",
+		"from-the-command-line"
 	],
 	"console/tickets": [
 		"who-can-use-them",

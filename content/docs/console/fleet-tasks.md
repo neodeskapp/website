@@ -92,13 +92,36 @@ workflow**, **Export** to save it as a JSON file, **Dry run**, **Run…** and
 |---|---|---|
 | Start | **Manual trigger**, **Schedule**, **Event trigger** | Each names the **Devices** it runs on. **Schedule** starts the workflow on a cron expression. Events aren't watched yet, so an event trigger starts its branch when you run the workflow. |
 | Conditions | **Operating system check**, **Threshold**, **Time window** | Keep only the computers with that system, or with CPU, memory or disk use past a value at their last report, or go on only inside the hours and days you set, in the server's time. |
-| Actions | **Run script**, **Install software**, **Restart service**, **Copy file** | Each becomes a task on the computers that got this far. |
-| Results | **Log output**, **Send alert**, **Start another workflow** | The output stays with each task. Alerts aren't sent yet. Up to three workflows can start each other in a chain. |
+| Actions | **Run script**, **Install software**, **Restart service**, **Copy file**, **Send message** | Each but **Send message** becomes a task on the computers that got this far. **Send message** posts its **Message** to notification channels. |
+| Results | **Log output**, **Send alert**, **Start another workflow** | The output stays with each task. **Send alert** posts an alert with its **Severity** to notification channels. Up to three workflows can start each other in a chain. |
 | Change data | **Read JSON**, **Filter**, **Delay** | **Delay** starts the steps after it up to a day later. **Read JSON** and **Filter** don't run yet. |
 
-**Send message** in the actions isn't sent yet either. **Dry run** walks the
-workflow and shows what each step would do, with nothing changed on the
-computers. Use it before **Run…**, which asks first and then makes the tasks.
+**Dry run** walks the workflow and shows what each step would do, with
+nothing changed on the computers. Use it before **Run…**, which asks first and
+then makes the tasks.
+
+### Send alert and Send message
+
+These two steps post to the
+[notification channels](/docs/console/settings/notification-channels) when a
+run starts, once per step and run, not once per computer.
+
+![The workflow builder with a manual trigger connected to Alert on-call and Tell technicians, and the settings of the Send alert step on the right: Message, Severity and the ticked channels](shot:fleet-workflow-alert)
+
+- **Message**: the text, at most 2000 characters. **Send message** needs one;
+  an alert without one says the step's name.
+- **Severity** (only **Send alert**): **Info**, **Warning** or **Critical**,
+  **Warning** at first.
+- **Channels**: the channels the step posts to. Without a pick, an alert goes
+  to every channel that subscribes to **Workflow alert**, and a message to
+  every channel that subscribes to **Workflow message**. A channel that is
+  picked and subscribes gets it once.
+
+The post names the workflow and the computers that reached the step, and
+links to the workflow builder. A step that no computer reaches, for example behind a **Threshold** that
+none passes, sends nothing. A **Delay** before the step delays the tasks but
+not the message. Webhooks that subscribe to **Workflow alert** or **Workflow
+message** get the same events; see [Webhooks](/docs/console/settings/webhooks#events).
 
 ## Compliance
 

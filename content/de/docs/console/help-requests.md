@@ -136,6 +136,14 @@ Den Abschnitt sehen braucht **Abrechnung ansehen**, ihn ändern
 unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
 [E-Mail-Einstellungen](/docs/console/settings/email).
 
+Derselbe Abschnitt hat **Benachrichtigungskanäle**, für Konten mit
+**Servereinstellungen ändern**. Jeder angehakte Kanal bekommt zu jeder neuen
+Hilfeanfrage eine Nachricht in Slack, Teams oder einem anderen Dienst, ob die
+E-Mails zu Hilfeanfragen an oder aus sind und auch ohne Mailserver. Einen
+Kanal hier anzuhaken ist dasselbe, wie **Hilfeanfrage geöffnet** im Kanal
+selbst anzuhaken; siehe
+[Benachrichtigungskanäle](/docs/console/settings/notification-channels).
+
 ## Wer sie nutzen kann {#who-can-use-it}
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |

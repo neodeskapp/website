@@ -44,7 +44,11 @@ const CASES: Record<string, [string, string][]> = {
 		// The apps by their names
 		['companion', '/docs/console/companion/'],
 		['silent install', '/docs/console/companion/#install-it-silently'],
-		['neodesk viewer', '/docs/console/remote-in-browser/']
+		['neodesk viewer', '/docs/console/remote-in-browser/'],
+		// The services by their names, and webhooks before the command reference
+		['slack', '/docs/console/settings/notification-channels/#slack'],
+		['ntfy', '/docs/console/settings/notification-channels/#ntfy'],
+		['webhooks', '/docs/console/settings/webhooks/']
 	],
 	'/de/docs/': [
 		['Docker installieren', '/de/docs/getting-started/docker/'],
@@ -55,7 +59,9 @@ const CASES: Record<string, [string, string][]> = {
 		['Gruppen', '/de/docs/console/devices/#groups'],
 		['aktualisieren', '/de/docs/operations/updating/'],
 		['Companion', '/de/docs/console/companion/'],
-		['Viewer', '/de/docs/console/remote-in-browser/']
+		['Viewer', '/de/docs/console/remote-in-browser/'],
+		['Benachrichtigungskanäle', '/de/docs/console/settings/notification-channels/'],
+		['Signatur prüfen', '/de/docs/console/settings/webhooks/#check-the-signature']
 	]
 };
 

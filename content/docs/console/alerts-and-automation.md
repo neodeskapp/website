@@ -33,6 +33,8 @@ Click **Create rule** and fill in:
 - **Severity**: **Info**, **Warning** or **Critical**. It is a label that
   makes urgent alerts stand out and changes nothing else.
 - **Enabled**: a disabled rule stays in the list but raises no alerts.
+- **Recipients**: the **Mail addresses** and **Channels** the rule's alerts
+  go to; see [Alert mail and channels](#alert-mail).
 
 | Condition | Checked |
 |---|---|
@@ -56,16 +58,29 @@ it stays away.
 **Enable** or **Disable**, and **Delete**, which also removes the alerts the
 rule raised.
 
-### Alert mail
+### Alert mail and channels {#alert-mail}
 
-A rule mails its alert only when it has recipients. The rule form in the
-console has no field for them, so a rule made there sends no mail. A rule made
-with `neodesk automation rule-create` takes the addresses in `notify_emails`,
-separated by commas; see the
-[command reference](/docs/command-line/reference/automation). The mail goes
-out through the mail server under **Settings**, **Email** (see
-[Email settings](/docs/console/settings/email)), in the language
-and time zone of each recipient's account.
+A rule's alerts go to the recipients under **Recipients** in the rule form.
+
+![The rule form scrolled to Recipients, with two mail addresses and the channels Office Gotify and Server room on Discord ticked](shot:automation-recipients)
+
+- **Mail addresses**: one or more addresses, separated by commas or line
+  breaks. Each alert of the rule goes to each of them by mail, through the
+  mail server under **Settings**, **Email** (see
+  [Email settings](/docs/console/settings/email)), in the language and time
+  zone of the recipient's account. Without a mail server, no mail goes out;
+  **Open email settings** under the field leads there.
+- **Channels**: the [notification channels](/docs/console/settings/notification-channels)
+  that get a message for each alert of the rule. A channel that subscribes to
+  **Alert raised** gets every alert anyway, so it needs no tick here; a
+  channel that is ticked and subscribes gets the alert once.
+
+A rule without recipients still raises alerts in **Alert history** and sends
+them to the channels and [webhooks](/docs/console/settings/webhooks) that take
+**Alert raised**. Picking channels needs **Change server settings**. From the
+command line, `neodesk automation rule-update` sets `notify_emails` and
+`neodesk integrations rule-channels-set` the channels; see the
+[command reference](/docs/command-line/reference/integrations).
 
 ### Security alerts {#security-alerts}
 

@@ -129,6 +129,13 @@ Seeing the section needs **View billing**, changing it **Manage billing
 packages and contracts**. No mail goes out until a mail server is set up
 under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
 
+The same section has **Notification channels**, for accounts with **Change
+server settings**. Each ticked channel gets a message in Slack, Teams or
+another service for every new help request, whether the help request mails
+are on or off and without a mail server. Ticking a channel here is the same as
+ticking **Help request opened** in the channel itself; see
+[Notification channels](/docs/console/settings/notification-channels).
+
 ## Who can use it
 
 | Permission | What it allows | Roles that have it by default |

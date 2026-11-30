@@ -1231,6 +1231,155 @@
 					"wait": 1200
 				}
 			]
+		},
+		{
+			"name": "settings-integrations",
+			"path": "/settings?tab=integrations",
+			"viewport": {
+				"width": 1280,
+				"height": 1180
+			},
+			"steps": [
+				{
+					"waitFor": "text=Ops dashboard"
+				},
+				{
+					"waitFor": "text=On-call phone"
+				},
+				{
+					"wait": 1200
+				}
+			]
+		},
+		{
+			"name": "settings-integrations-slack",
+			"path": "/settings?tab=integrations",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "text=On-call phone"
+				},
+				{
+					"click": "#channels-add"
+				},
+				{
+					"click": "[data-testid=channel-kind-slack]"
+				},
+				{
+					"fill": [
+						"#channel-name",
+						"Helpdesk channel"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "settings-integrations-ntfy",
+			"path": "/settings?tab=integrations",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "text=On-call phone"
+				},
+				{
+					"click": "role=button[name=\"Actions for On-call phone\"]"
+				},
+				{
+					"click": "role=menuitem[name=\"Change\"]"
+				},
+				{
+					"waitFor": "#channel-topic"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "settings-integrations-log",
+			"path": "/settings?tab=integrations",
+			"steps": [
+				{
+					"waitFor": "text=Old ticket bridge"
+				},
+				{
+					"click": "role=button[name=\"Actions for Old ticket bridge\"]"
+				},
+				{
+					"click": "role=menuitem[name=\"Delivery log\"]"
+				},
+				{
+					"waitFor": "text=Delivery log of Old ticket bridge"
+				},
+				{
+					"waitFor": "role=dialog >> text=Failed"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "automation-recipients",
+			"path": "/automation",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "text=Disk almost full"
+				},
+				{
+					"click": "text=Disk almost full"
+				},
+				{
+					"waitFor": "role=heading[name=\"Recipients\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Recipients\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "fleet-workflow-alert",
+			"path": "/fleet?tab=builder",
+			"viewport": {
+				"width": 1280,
+				"height": 1150
+			},
+			"steps": [
+				{
+					"select": [
+						"role=combobox[name=\"Workflow\"]",
+						"Warehouse disk check"
+					]
+				},
+				{
+					"waitFor": "[data-node-id=n3]"
+				},
+				{
+					"click": "[data-node-id=n3]"
+				},
+				{
+					"waitFor": "[data-testid=step-channels]"
+				},
+				{
+					"wait": 800
+				}
+			]
 		}
 	]
 }
