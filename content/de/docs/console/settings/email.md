@@ -5,8 +5,8 @@ order: 3
 ---
 
 **Einstellungen**, **E-Mail** richtet den Mailserver ein, über den die Konsole
-ihre Mails verschickt: Einladungen, Passwort-Links, Sicherheitshinweise, Alarme
-und Hilfeanfragen. Ohne Mailserver verschickt die Konsole keine Mails, und die
+ihre Mails verschickt: Einladungen, Passwort-Links, Sicherheitshinweise, Alarme,
+Hilfeanfragen und die Antworten zu Tickets per E-Mail. Ohne Mailserver verschickt die Konsole keine Mails, und die
 Optionen, die eine Mail brauchen, etwa **Per E-Mail senden** bei Einladungen,
 erscheinen nicht. Der Tab braucht **Servereinstellungen ändern**, das Konten mit
 den Rollen Super-Admin und Serveradministrator standardmäßig haben.
@@ -38,6 +38,16 @@ ankommen zu sehen, nimm **Schick mir diese Mail** unter [Mails](#mails).
 **Was E-Mails verschickt** verlinkt die zwei Stellen, die selbst über Mails
 entscheiden: Alarmregeln unter [Warnungen und Automatisierung](/docs/console/alerts-and-automation) und die Mails
 zu Hilfeanfragen in den [Abrechnungseinstellungen](/docs/console/billing#billing-settings).
+
+## Tickets per E-Mail {#tickets-by-email}
+
+**Tickets per E-Mail** unter dem Mailserver listet die Support-Postfächer, die
+der Server per IMAP liest: Eine Mail an so ein Postfach eröffnet ein Ticket,
+und eine Antwort wird zum Kommentar. Die Absender bekommen ihre Bestätigung
+und die Antworten über den Mailserver oben, mit Absender und Fußzeile von
+unten. Diese Mails stehen nicht unter [Mails](#mails). Wie du ein Postfach
+hinzufügst und was mit seinen Mails passiert, steht unter
+[Tickets per E-Mail](/docs/console/tickets-by-email).
 
 ## Absender und Fußzeile {#sender-and-footer}
 

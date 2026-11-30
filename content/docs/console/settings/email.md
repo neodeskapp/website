@@ -3,11 +3,12 @@ title: Email settings
 description: Set up the mail server the console sends through, test it, set the sender and footer of the mails, and see every mail the console sends and when.
 order: 3
 icon: mail
-related: /docs/operations/configuration, /docs/console/settings/branding, /docs/console/billing
+related: /docs/operations/configuration, /docs/console/settings/branding, /docs/console/billing, /docs/console/tickets-by-email
 ---
 
 **Settings**, **Email** sets up the mail server the console sends its mail
-through: invites, password links, security notices, alerts and help requests.
+through: invites, password links, security notices, alerts, help requests and
+the answers to tickets by email.
 Without one the console sends no mail, and the options that need mail, such as
 **Send by email** for invites, don't show. The tab needs **Change server
 settings**, which Super admin and Server admin accounts have by default.
@@ -37,6 +38,15 @@ mail arrive, use **Send me this mail** under [Mails](#mails).
 **What sends email** links to the two places that decide about mail on their
 own: alert rules under [Alerts and automation](/docs/console/alerts-and-automation), and the help request mails in
 the [billing settings](/docs/console/billing#billing-settings).
+
+## Tickets by email
+
+**Tickets by email**, below the mail server, lists the support mailboxes the
+server reads over IMAP: a mail to such a mailbox opens a ticket, and a reply
+becomes a comment. The people who write in get their confirmation and the
+answers through the mail server above, with the sender and footer below.
+These mails don't show under [Mails](#mails). How to add a mailbox and what
+happens to its mails is on [Tickets by email](/docs/console/tickets-by-email).
 
 ## Sender and footer
 

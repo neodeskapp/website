@@ -1,7 +1,7 @@
 ---
 title: neodesk sites
 description: 11 commands. Sites with their networks and relay nodes, and pinning devices and folders to a site.
-order: 53
+order: 54
 quoted: true
 icon: lan
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk registrations
 description: 7 commands. Devices that asked to register.
-order: 41
+order: 42
 quoted: true
 icon: app_registration
 ---

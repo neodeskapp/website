@@ -41,7 +41,7 @@ MeshAgent-Geräte sowie RDP- und VNC-Hosts in einer Geräteliste haben willst.
 | Werkzeuge am Gerät | Remote Desktop mit Dateiübertragung. Bei MeshAgent-Geräten zusätzlich Terminal, Dateien, Port-Weiterleitungen und Energiebefehle | Die Tabs Desktop, Terminal und Files, dazu die Tabs General, Events, Details, Intel AMT und Console |
 | Aufzeichnung | In NeoDesk Viewer, der im Browser läuft, als WebM-Datei; bei MeshAgent-Sitzungen auf dem Server | „Record Session to file“ im Tab Desktop |
 | Protokoll | Ein Audit-Protokoll der Konsole und die Ereignisse des Servers, 90 Tage aufbewahrt | Der Tab Events jedes Agenten, „your audit log“ |
-| Um Hilfe bitten | Ein Schnellhilfe-Link, und Nachrichten und Tickets aus NeoDesk Companion | MeshCentral Assistant, ein Werkzeug im Infobereich, das den Zustand des Agenten zeigt und eine Hilfeanfrage senden kann |
+| Um Hilfe bitten | Ein Schnellhilfe-Link, Nachrichten und Tickets aus NeoDesk Companion und Tickets per Mail | MeshCentral Assistant, ein Werkzeug im Infobereich, das den Zustand des Agenten zeigt und eine Hilfeanfrage senden kann |
 
 ## Was MeshCentral besser kann {#what-meshcentral-does-better}
 

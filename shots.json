@@ -576,6 +576,151 @@
 			]
 		},
 		{
+			"name": "settings-email-tickets",
+			"path": "/settings?tab=email",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Add mailbox\"]"
+				},
+				{
+					"waitFor": "text=support@fernhill.example.org"
+				},
+				{
+					"click": "#email-mail-intake >> text=How it works"
+				},
+				{
+					"scroll": "#email-mail-intake"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "mailbox",
+			"path": "/settings?tab=email",
+			"steps": [
+				{
+					"waitFor": "text=support@fernhill.example.org"
+				},
+				{
+					"click": "#email-mail-intake >> text=\"Support\""
+				},
+				{
+					"waitFor": "role=button[name=\"Read now\"]"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "mailbox-log",
+			"path": "/settings?tab=email",
+			"steps": [
+				{
+					"waitFor": "text=support@fernhill.example.org"
+				},
+				{
+					"click": "#email-mail-intake >> text=\"Support\""
+				},
+				{
+					"waitFor": "text=Out of office: back on Monday"
+				},
+				{
+					"scroll": ".mi-log"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "ticket-by-mail",
+			"path": "/tickets",
+			"viewport": {
+				"width": 1280,
+				"height": 1040
+			},
+			"steps": [
+				{
+					"waitFor": "text=X-ray viewer in treatment room 3 shows a black screen"
+				},
+				{
+					"click": "text=X-ray viewer in treatment room 3 shows a black screen"
+				},
+				{
+					"waitFor": "text=The images show again"
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
+			"name": "ticket-reopen",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "text=Label software crashes on start"
+				},
+				{
+					"click": "text=Label software crashes on start"
+				},
+				{
+					"waitFor": "role=button[name=\"Reopen ticket\"]"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"annotations": [
+				{
+					"type": "box",
+					"target": "role=button[name=\"Reopen ticket\"]",
+					"label": "Reopen ticket",
+					"side": "above"
+				}
+			]
+		},
+		{
+			"name": "ticket-comment-menu",
+			"path": "/tickets",
+			"steps": [
+				{
+					"waitFor": "text=X-ray viewer in treatment room 3 shows a black screen"
+				},
+				{
+					"click": "text=X-ray viewer in treatment room 3 shows a black screen"
+				},
+				{
+					"waitFor": "text=The images show again"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"scroll": "h3:text-is(\"Attachments\")"
+				},
+				{
+					"wait": 300
+				},
+				{
+					"click": "role=button[name=\"Actions for your comment\"] >> nth=0"
+				},
+				{
+					"waitFor": "role=menuitem[name=\"Delete…\"]"
+				},
+				{
+					"wait": 600
+				}
+			],
+			"viewport": {
+				"width": 1280,
+				"height": 1040
+			}
+		},
+		{
 			"name": "server-status",
 			"path": "/server-management",
 			"steps": [

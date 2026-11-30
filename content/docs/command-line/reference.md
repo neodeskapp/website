@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 702 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 713 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -70,6 +70,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [invites](/docs/command-line/reference/invites) | Invites that add a computer to this server | 7 |
 | [keys](/docs/command-line/reference/keys) | The server's key, the client settings and the QR code | 6 |
 | [languages](/docs/command-line/reference/languages) | The console's languages and translations | 9 |
+| [mail-intake](/docs/command-line/reference/mail-intake) | Tickets by mail: the mailboxes the server reads, their test and their log | 8 |
 | [mesh](/docs/command-line/reference/mesh) | MeshCentral devices, groups and recordings | 16 |
 | [network](/docs/command-line/reference/network) | Network checks: targets, monitoring, ping and port tests | 15 |
 | [organizations](/docs/command-line/reference/organizations) | Organizations with their users, devices and settings | 26 |
@@ -94,7 +95,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [support](/docs/command-line/reference/support) | Quick support sessions | 12 |
 | [tags](/docs/command-line/reference/tags) | Device tags | 3 |
 | [tenants](/docs/command-line/reference/tenants) | Tenants with their devices and users | 12 |
-| [tickets](/docs/command-line/reference/tickets) | Tickets with comments and attachments | 11 |
+| [tickets](/docs/command-line/reference/tickets) | Tickets with comments and attachments | 14 |
 | [toolkit](/docs/command-line/reference/toolkit) | Small network and text tools | 8 |
 | [transfers](/docs/command-line/reference/transfers) | File transfers between the console and devices | 5 |
 | [updates](/docs/command-line/reference/updates) | Server updates and the backups taken before them | 16 |

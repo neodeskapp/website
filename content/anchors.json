@@ -432,6 +432,16 @@
 		"neodesk-languages-upload",
 		"neodesk-languages-validate"
 	],
+	"command-line/reference/mail-intake": [
+		"neodesk-mail-intake-create",
+		"neodesk-mail-intake-delete",
+		"neodesk-mail-intake-list",
+		"neodesk-mail-intake-log",
+		"neodesk-mail-intake-run",
+		"neodesk-mail-intake-show",
+		"neodesk-mail-intake-test",
+		"neodesk-mail-intake-update"
+	],
 	"command-line/reference/mesh": [
 		"neodesk-mesh-agent-config",
 		"neodesk-mesh-exec",
@@ -772,11 +782,14 @@
 		"neodesk-tickets-attachment",
 		"neodesk-tickets-attachments",
 		"neodesk-tickets-comment",
+		"neodesk-tickets-comment-delete",
+		"neodesk-tickets-comment-edit",
 		"neodesk-tickets-comments",
 		"neodesk-tickets-create",
 		"neodesk-tickets-delete",
 		"neodesk-tickets-get",
 		"neodesk-tickets-list",
+		"neodesk-tickets-reopen",
 		"neodesk-tickets-stats",
 		"neodesk-tickets-update"
 	],
@@ -1277,7 +1290,8 @@
 		"mail-server",
 		"sender-and-footer",
 		"mails",
-		"turned-off-by-the-reader"
+		"turned-off-by-the-reader",
+		"tickets-by-email"
 	],
 	"console/settings/notification-channels": [
 		"add-a-channel",
@@ -1333,7 +1347,20 @@
 		"files",
 		"edit-and-delete",
 		"tickets-from-computers",
-		"tickets-and-chat"
+		"tickets-and-chat",
+		"tickets-by-email"
+	],
+	"console/tickets-by-email": [
+		"what-you-need",
+		"add-a-mailbox",
+		"test-connection-and-read-now",
+		"what-happens-to-a-mail",
+		"which-ticket-a-reply-lands-on",
+		"the-mails-the-person-gets",
+		"what-is-left-alone",
+		"the-log",
+		"on-the-command-line",
+		"who-can-use-it"
 	],
 	"console/unattended-access": [
 		"set-the-permanent-password",

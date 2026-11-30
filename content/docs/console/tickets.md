@@ -1,8 +1,8 @@
 ---
 title: Tickets
-description: Track issues until they are solved, with status, priority, due time, assignee, comments and files, also the tickets people open at their computers.
+description: Track issues until they are solved, with status, priority, due time, assignee, comments and files, also tickets opened at a computer or by mail.
 order: 7.7
-related: /docs/console/help-requests, /docs/console/chat, /docs/console/companion
+related: /docs/console/tickets-by-email, /docs/console/help-requests, /docs/console/chat, /docs/console/companion
 icon: confirmation_number
 ---
 
@@ -11,7 +11,8 @@ status, a priority with a due time, a category, who handles it, the device it
 is about, comments and files. You find them under **Support**, **Tickets** in
 the sidebar. Your team opens tickets in the console, and the people at
 computers with [NeoDesk Companion](/docs/console/companion) open them under
-**My tickets**.
+**My tickets**. With [Tickets by email](/docs/console/tickets-by-email) set
+up, a mail to your support address opens one too.
 
 ![The Tickets page with the search, the status filter, the source and priority pickers, the list of tickets, and the counts by status and priority and the overdue tickets on the right](shot:tickets)
 
@@ -49,8 +50,9 @@ To narrow the list:
   also finds ticket 47.
 - The status filter: **All**, **Open**, **In progress**, **Resolved**,
   **Closed**.
-- **All tickets** or **From computers**: the second shows only the tickets
-  people opened in the app at their computer.
+- **All tickets**, **From computers** or **By mail**: the second shows only
+  the tickets people opened in the app at their computer, the third only the
+  tickets a mail opened.
 - **All priorities** or one priority.
 
 Beside the list, **By status** counts the tickets of each status; click a
@@ -94,22 +96,23 @@ only where it fits:
 
 | Button | Shows on | Result |
 |---|---|---|
+| **Reopen ticket** | Resolved and closed tickets | **Open** |
 | **Mark in progress** | Open tickets | **In progress** |
 | **Mark resolved** | Open and in-progress tickets | **Resolved** |
 | **Close ticket** | Every ticket that isn't closed | **Closed** |
 | **Assign to me** | Tickets assigned to someone else or to nobody | You handle it |
 | **Unassign** | Assigned tickets | Nobody handles it |
 
-The console has no button to open a resolved or closed ticket again, and none
-to assign a ticket to a colleague. The [command line](/docs/command-line/reference/tickets)
-does both. To open a ticket again:
+![A resolved ticket with the buttons Reopen ticket, Close ticket, Assign to me and Unassign under its details](shot:ticket-reopen)
 
-```bash
-neodesk tickets update <ticket-number> --status open
-```
+**Reopen ticket** opens a resolved or closed ticket again: its status is
+**Open**, and the times it was resolved and closed are cleared. The
+[audit log](/docs/console/activity) records who reopened it and what its
+status was. On the command line it is
+`neodesk tickets reopen <ticket-number>`.
 
-Put the ticket's number in place of `<ticket-number>`. To assign it to a
-colleague:
+The console has no button to assign a ticket to a colleague. The
+[command line](/docs/command-line/reference/tickets) does it:
 
 ```bash
 neodesk tickets update <ticket-number> --assigned-to <user-name>
@@ -128,7 +131,26 @@ nor closed.
 Write in **New comment** at the bottom of the sheet and click **Add
 comment**. A comment can have up to 2000 characters. Tick **Internal note**
 to keep it among the accounts with **Edit devices**; it shows as "internal
-note" in the ticket. Comments can't be edited or deleted.
+note" in the ticket.
+
+![The comments of a ticket: a staff answer marked edited with its menu open on Edit and Delete, an internal note and the sender's reply by mail](shot:ticket-comment-menu)
+
+Your own comments have a **⋮** menu with **Edit** and **Delete…**. Only the
+author can change a comment, admins included; comments from a computer or a
+mail can't be changed.
+
+- **Edit** opens the text in place; **Save** keeps the new text, **Cancel**
+  the old one. The comment then shows "edited" next to its time, and pointing
+  at the word shows when. Whether it is an internal note stays as it is.
+- **Delete…** asks first, then removes the comment for everyone who can see
+  the ticket.
+
+The old text of an edited or deleted comment is not kept anywhere. The
+[audit log](/docs/console/activity) records who edited or deleted which
+comment of which ticket, without its text. An edit isn't mailed to the person
+who wrote in by mail; the app of a computer shows the new text. On the
+command line these are `neodesk tickets comment-edit` and
+`neodesk tickets comment-delete`.
 
 ### Files
 
@@ -171,8 +193,36 @@ ticket as "Anna Weber, at the computer". The app shows only the tickets the
 computer opened itself, not the ones your team opened about it.
 
 The bell in the top bar tells you about each new ticket and each reply from
-a computer, for the tickets you can see. A click opens the ticket. The
-console sends no mail about tickets.
+a computer, for the tickets you can see. A click opens the ticket.
+
+## Tickets by email
+
+With a support mailbox set up under [Tickets by email](/docs/console/tickets-by-email),
+a mail to your support address opens a ticket and a reply becomes a comment.
+Such a ticket:
+
+- says under its title in the list who wrote in, for example "Opened by mail
+  from Sofia Brandt (sofia.brandt@example.org)", and **Created by** reads
+  "Sofia Brandt, by mail" and their address.
+- takes the mail's subject as its title and its text as the description,
+  with the priority and category the mailbox gives its tickets, and is
+  assigned to nobody and about no device.
+- carries the files of the mail, marked "by mail", and the replies show as
+  "Sofia Brandt, by mail".
+
+![A ticket opened by mail, with Sofia Brandt as its creator, the description from the mail and the hint above the comment field that public comments and status changes are mailed to her address](shot:ticket-by-mail)
+
+**By mail** in the source picker shows only these tickets. Above the comment
+field such a ticket says "Public comments and changes of status are mailed
+to" and the address: the person gets a mail for each of your public comments
+and each change of status, never your internal notes. Their reply to such a
+mail lands on the ticket, and a reply to a resolved or closed ticket opens it
+again.
+
+The bell tells you about each ticket a mail opens and each reply by mail, as
+"Sofia Brandt wrote in by mail" and "Sofia Brandt replied by mail". Apart from
+these mails to the people who wrote in, the console sends no mail about
+tickets.
 
 ## Tickets and chat
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk policies
 description: 16 Befehle. Richtlinien von Organisationen und die Attestierung von Geräten.
-order: 39
+order: 40
 quoted: true
 ---
 

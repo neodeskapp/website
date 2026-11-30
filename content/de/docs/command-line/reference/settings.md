@@ -1,7 +1,7 @@
 ---
 title: neodesk settings
 description: 53 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
-order: 51
+order: 52
 quoted: true
 ---
 

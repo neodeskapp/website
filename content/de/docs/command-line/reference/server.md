@@ -1,7 +1,7 @@
 ---
 title: neodesk server
 description: 15 Befehle. Der Server: Zustand, Versionen, Ressourcen, Dienste und Logs.
-order: 49
+order: 50
 quoted: true
 ---
 

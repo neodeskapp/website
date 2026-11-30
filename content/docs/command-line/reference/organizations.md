@@ -1,7 +1,7 @@
 ---
 title: neodesk organizations
 description: 26 commands. Organizations with their users, devices and settings.
-order: 36
+order: 37
 quoted: true
 icon: corporate_fare
 ---

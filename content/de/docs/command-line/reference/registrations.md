@@ -1,7 +1,7 @@
 ---
 title: neodesk registrations
 description: 7 Befehle. Geräte, die sich registrieren wollen.
-order: 41
+order: 42
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk pairing
 description: 5 Befehle. Kopplungscodes für NeoDesk Desktop und NeoDesk Companion.
-order: 37
+order: 38
 quoted: true
 ---
 
