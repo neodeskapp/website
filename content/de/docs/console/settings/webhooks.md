@@ -80,6 +80,7 @@ Jedes Ereignis ist ein POST mit diesem JSON als Body:
 | `event.type` | Einer der [Ereignistypen](#events). |
 | `event.occurred_at` | Wann es passiert ist, in UTC. |
 | `event.organization_id`, `event.device` | Die Organisation und das Gerät, zu denen es gehört, wenn es eines gibt. |
+| `event.device.fields` | Die Werte der [Gerätefelder](/docs/console/device-fields) des Geräts, nach Schlüssel, wenn es welche hat. Eingeschränkte Felder fehlen, und ein Webhook einer Organisation bekommt nur die Felder des Servers und seiner eigenen Organisation. Die Werte werden gelesen, wenn die Zustellung rausgeht. Syslog-Ziele mit **Format** JSON bekommen sie auch, Chat-Nachrichten und CEF-Zeilen nicht. |
 | `event.subject` | Worum es geht, in wenigen Worten: der Name der Regel, der Titel des Tickets. |
 | `event.link` | Der Alarm, das Gerät, das Ticket oder die Seite in der Konsole. Er ist nur dabei, wenn der Server die öffentliche Adresse der Konsole kennt, dieselbe, auf die ihre Mails verlinken (`PANEL_PUBLIC_URL`, siehe [Adressen und Ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | Die Einzelheiten dieser Art von Ereignis. |

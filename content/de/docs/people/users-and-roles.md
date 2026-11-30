@@ -82,6 +82,7 @@ Der Export ist eine ZIP-Datei mit einer JSON-Datei pro Teil und einer README.txt
 | `recordings.json` | Die Aufzeichnungen der Sitzungen der Person: Gerät, Zeiten, Länge, Größe und Legal Hold. Nicht die Aufnahmen selbst. |
 | `tickets.json` | Tickets, die die Person angelegt hat, die ihr zugewiesen waren oder die sie kommentiert hat, mit ihren Kommentaren und angehängten Dateien. |
 | `chat.json` | Chat-Unterhaltungen, an denen die Person teilnimmt, mit ihren Nachrichten, die Nachrichten, die sie anderswo geschrieben hat, Reaktionen und Textbausteine. |
+| `device-fields.json` | Werte, die das Konto in [Gerätefeldern](/docs/console/device-fields) eingetragen hat, die als personenbezogene Daten markiert sind: das Feld, das Gerät, der Wert und wann er gesetzt wurde. |
 | `other-records.json` | Wie viele andere Einträge die Person als diejenige nennen, die sie angelegt oder geändert hat, etwa gespeicherte Berichte und Alarmregeln. |
 
 Der Export enthält nie Passwörter, Passwort- oder Token-Hashes, das Geheimnis der Authenticator-App, Wiederherstellungscodes, Passkey-Schlüssel oder Sitzungs-IDs. Ein Profilbild liegt als Bilddatei in der ZIP-Datei. Auch deine eigenen Daten kannst du exportieren.
@@ -94,6 +95,7 @@ Der Dialog zeigt mit Anzahlen, was gelöscht wird und was ohne den Namen bleibt.
 - Einträge im Audit-Log bleiben mit Ereignis, Zeit und Ziel, verlieren aber die Person: Das Konto steht nicht mehr als Handelnder oder als Betroffener darin, Einträge der Person verlieren ihre IP-Adresse, und Benutzername, Name und E-Mail-Adresse der Person in den Details werden zu "Erased account".
 - Tickets, Kommentare zu Tickets und Chat-Nachrichten behalten ihren Text. Als Verfasser steht "Gelöschtes Konto" in der Sprache der jeweiligen Leser. Die eigenen Direktnachrichten der Person im Team-Chat werden mit ihren Nachrichten und Dateien gelöscht. Support-Unterhaltungen bleiben.
 - Konsolensitzungen und Fernverbindungen bleiben ohne Namen, Benutzer-ID und Adresse.
+- Werte, die die Person in [Gerätefeldern](/docs/console/device-fields) gesetzt hat, bleiben auf den Geräten, ohne zu nennen, wer sie gesetzt hat.
 - Andere Einträge, die die Person als diejenige nennen, die sie angelegt oder geändert hat, etwa gespeicherte Berichte, Alarmregeln und Gerätepasswörter, nennen stattdessen "Erased account".
 - Der Audit-Eintrag der Löschung nennt, wer gelöscht hat, und die ID des Kontos, nicht seinen Namen.
 
@@ -132,6 +134,8 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Geräte sperren und entsperren | Nein | Ja | Nein | Nein |
 | Geräte-ID ändern | Nein | Ja | Nein | Nein |
 | Verbindungsmodus des Geräts ändern | Nein | Ja | Ja | Nein |
+| Gerätefelder bearbeiten | Nein | Ja | Ja | Nein |
+| Eingeschränkte Gerätefelder sehen | Nein | Ja | Nein | Nein |
 | Gespeicherte Anmeldung verwenden | Nein | Nein | Nein | Nein |
 | Gespeicherte Anmeldung verwalten | Nein | Nein | Nein | Nein |
 | Gerätepasswörter festlegen | Nein | Nein | Nein | Nein |

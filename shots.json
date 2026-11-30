@@ -1,5 +1,5 @@
 {
-	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
+	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
 	"base": "http://127.0.0.1:25080",
 	"viewport": {
 		"width": 1280,
@@ -1562,6 +1562,335 @@
 				},
 				{
 					"waitFor": "[data-testid=step-channels]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "device-fields",
+			"path": "/settings?tab=device-fields",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Change: Customer\"]"
+				},
+				{
+					"wait": 500
+				}
+			]
+		},
+		{
+			"name": "device-fields-editor",
+			"path": "/settings?tab=device-fields",
+			"steps": [
+				{
+					"click": "role=button[name=\"Change: Customer\"]"
+				},
+				{
+					"waitFor": "role=dialog >> role=textbox[name=\"Value 1\"]"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "device-fields-panel",
+			"path": "/devices?open=900100001",
+			"steps": [
+				{
+					"click": "role=tab[name=\"Fields\"]"
+				},
+				{
+					"waitFor": "role=button[name=\"Change values\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "devices-fields",
+			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31&sortBy=field.contract_end&sortOrder=asc",
+			"viewport": {
+				"width": 1440,
+				"height": 800
+			},
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+				},
+				{
+					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "devices-fields-filter",
+			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31",
+			"viewport": {
+				"width": 1440,
+				"height": 800
+			},
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+				},
+				{
+					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
+					"click": "role=button[name=\"Fields: 1\"]"
+				},
+				{
+					"select": [
+						"role=group[name=\"Filter by device fields\"] >> role=combobox[name=\"Field\"]",
+						"Customer"
+					]
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "devices-set-field",
+			"path": "/devices",
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=checkbox[name=\"Select sales-laptop-01\"]"
+				},
+				{
+					"click": "role=checkbox[name=\"Select sales-laptop-02\"]"
+				},
+				{
+					"click": "role=checkbox[name=\"Select sales-laptop-03\"]"
+				},
+				{
+					"click": "role=button[name=\"Set field\"]"
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Field\"]",
+						"Location"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Value\"]",
+						"Kestrel Freight, sales office"
+					]
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "device-fields-import",
+			"path": "/devices",
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=button[name=\"More actions\"]"
+				},
+				{
+					"click": "text=Import or export field values"
+				},
+				{
+					"waitFor": "role=dialog >> text=CSV file"
+				},
+				{
+					"upload": [
+						"role=dialog >> input[type=file]",
+						"shot-files/device-fields-import.csv"
+					]
+				},
+				{
+					"waitFor": "role=dialog >> role=table[name=\"Import\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "enrollment-token-presets",
+			"path": "/devices/add",
+			"viewport": {
+				"width": 1280,
+				"height": 900
+			},
+			"steps": [
+				{
+					"click": "role=tab[name=\"Device tokens\"]"
+				},
+				{
+					"click": "role=button[name=\"Create token\"]"
+				},
+				{
+					"click": "role=radio[name=\"For many computers\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Pineapple Dental Clinic, new PCs"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Folder\"]",
+						"Office"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Policies\"]",
+						"Pineapple Dental Clinic"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Customer\"]",
+						"Pineapple Dental Clinic"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Managed backup\"]",
+						"Yes"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Location\"]",
+						"Main building"
+					]
+				},
+				{
+					"scroll": "role=group[name=\"Device fields\"]"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "devices-field-group",
+			"path": "/devices",
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "role=button[name=\"New group\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Group name\"]",
+						"Pineapple Dental Clinic with backup"
+					]
+				},
+				{
+					"click": "role=radio[name=\"Devices whose fields match\"]"
+				},
+				{
+					"click": "role=button[name=\"Add condition\"]"
+				},
+				{
+					"click": "role=button[name=\"Add condition\"]"
+				},
+				{
+					"select": [
+						"role=group[name=\"Conditions\"] >> role=listitem >> nth=1 >> role=combobox[name=\"Field\"]",
+						"Managed backup"
+					]
+				},
+				{
+					"wait": 300
+				},
+				{
+					"select": [
+						"role=group[name=\"Conditions\"] >> role=listitem >> nth=1 >> role=combobox[name=\"Value\"]",
+						"Yes"
+					]
+				},
+				{
+					"scroll": "role=dialog >> text=Group name"
+				},
+				{
+					"wait": 600
+				}
+			]
+		},
+		{
+			"name": "reports-fields",
+			"path": "/reports",
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"steps": [
+				{
+					"waitFor": "text=Create a report"
+				},
+				{
+					"click": "role=checkbox[name=\"Contract end\"]"
+				},
+				{
+					"click": "role=checkbox[name=\"Location\"]"
+				},
+				{
+					"select": [
+						"role=combobox[name=\"Group devices by\"]",
+						"Customer"
+					]
+				},
+				{
+					"click": "role=button[name=\"Generate\"] >> nth=0"
+				},
+				{
+					"waitFor": "role=heading[name=\"Devices by Customer\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Devices by Customer\"]"
 				},
 				{
 					"wait": 800

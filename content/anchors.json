@@ -1011,7 +1011,8 @@
 		"alert-mail",
 		"alert-history",
 		"remote-commands",
-		"security-alerts"
+		"security-alerts",
+		"date-fields"
 	],
 	"console/billing": [
 		"who-can-use-it",
@@ -1086,7 +1087,23 @@
 		"connecting",
 		"on-a-phone",
 		"guest-access-links",
-		"usage-data"
+		"usage-data",
+		"fields"
+	],
+	"console/device-fields": [
+		"who-can-use-them",
+		"server-fields-and-organization-fields",
+		"adding-a-field",
+		"restricted-fields",
+		"personal-data",
+		"changing-and-deleting-a-field",
+		"values-on-the-device-page",
+		"turning-tags-into-fields",
+		"import-and-export-as-csv",
+		"values-for-new-computers",
+		"using-fields-elsewhere",
+		"limits",
+		"from-the-command-line"
 	],
 	"console/device-passwords": [
 		"what-the-computer-needs",
@@ -1114,7 +1131,9 @@
 		"deleted-devices",
 		"add-rdpvnc-target",
 		"access-rules",
-		"what-your-role-allows"
+		"what-your-role-allows",
+		"device-fields-in-the-list",
+		"field-groups"
 	],
 	"console/enrollment": [
 		"enrollment-modes",
@@ -1126,7 +1145,8 @@
 		"who-can-approve",
 		"join-by-script-with-a-device-token",
 		"token-kinds",
-		"server-key"
+		"server-key",
+		"token-field-presets"
 	],
 	"console/fleet-tasks": [
 		"how-the-work-reaches-a-computer",
@@ -1247,7 +1267,8 @@
 		"download-and-save",
 		"mail-a-report-on-a-schedule",
 		"trends",
-		"from-the-command-line"
+		"from-the-command-line",
+		"device-fields-in-reports"
 	],
 	"console/saved-sign-in": [
 		"permissions",

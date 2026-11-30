@@ -16,7 +16,7 @@ Auf einem Server ohne Geräte sagt die Liste „Noch keine Geräte.“ Konten, d
 
 ## Suchen {#searching}
 
-Tippe in **ID, Name, Benutzer oder Tag suchen**. Die Suche durchsucht die ID, den Anzeigenamen, den Hostnamen, den Benutzer, die Plattform, den Typ, die Tags, die Notiz und die IP-Adresse. Jedes Wort, das du eingibst, muss irgendwo vorkommen, in beliebiger Reihenfolge. Groß- und Kleinschreibung spielt keine Rolle.
+Tippe in **ID, Name, Benutzer oder Tag suchen**. Die Suche durchsucht die ID, den Anzeigenamen, den Hostnamen, den Benutzer, die Plattform, den Typ, die Tags, die Notiz, die IP-Adresse und die Werte der [Gerätefelder](/docs/console/device-fields) vom Typ Text, Langer Text und Link, die du sehen kannst. Jedes Wort, das du eingibst, muss irgendwo vorkommen, in beliebiger Reihenfolge. Groß- und Kleinschreibung spielt keine Rolle.
 
 Du kannst ein Gerät auch über die obere Leiste finden. **Seiten, Einstellungen, Geräte und Personen durchsuchen** (Strg+K) listet passende Geräte auf. Wählst du eines, öffnet sich die Geräteliste, gefiltert auf dieses Gerät und mit geöffnetem Seitenbereich.
 
@@ -32,7 +32,7 @@ Die Schaltflächen neben der Suche grenzen die Liste nach Status ein:
 | **Mesh-Agenten** | Geräte, die sich über einen MeshAgent verbinden |
 | **Gesperrt** | Gesperrte Geräte |
 
-Das Menü **Tags** grenzt die Liste weiter ein: Hake einen oder mehrere Tags an, um nur die Geräte zu zeigen, die alle davon haben. Auf der Schaltfläche steht dann, welche Tags aktiv sind.
+Das Menü **Tags** grenzt die Liste weiter ein: Hake einen oder mehrere Tags an, um nur die Geräte zu zeigen, die alle davon haben. Auf der Schaltfläche steht dann, welche Tags aktiv sind. **Felder** filtert nach [Gerätefeldern](#device-fields-in-the-list).
 
 Ist ein Filter aktiv, sagt eine Zeile über der Tabelle, wie viele Geräte er zeigt, zum Beispiel „4 von 30 angezeigt“.
 
@@ -50,9 +50,23 @@ Ist ein Filter aktiv, sagt eine Zeile über der Tabelle, wie viele Geräte er ze
 
 **Kein Signal** heißt, dass der Client vor Kurzem die API des Servers erreicht hat, aber nicht beim Signalserver registriert ist. Der Hinweis am Status rät, den Client nach dem Umzug auf einen neuen Server neu zu starten.
 
-**Spalten** blendet **Gerätetyp**, **Plattform**, **Zuletzt gesehen**, **Status** und **Tags** aus oder ein. **ID** und **Hostname** bleiben immer. Dieser Browser merkt sich deine Wahl. Auf schmalen Bildschirmen klappen manche Spalten von selbst weg.
+**Spalten** blendet **Gerätetyp**, **Plattform**, **Zuletzt gesehen**, **Status** und **Tags** aus oder ein und listet die Gerätefelder, die du sehen kannst, als weitere Spalten. **ID** und **Hostname** bleiben immer. Dieser Browser merkt sich deine Wahl. Auf schmalen Bildschirmen klappen manche Spalten von selbst weg.
 
-Zum Sortieren klicke auf eine Spaltenüberschrift; ein zweiter Klick kehrt die Reihenfolge um. Sortieren kannst du nach **ID**, **Hostname**, **Gerätetyp**, **Plattform** und **Zuletzt gesehen**. Am Anfang ist die Liste nach **Zuletzt gesehen** sortiert, die neuesten zuerst.
+Zum Sortieren klicke auf eine Spaltenüberschrift; ein zweiter Klick kehrt die Reihenfolge um. Sortieren kannst du nach **ID**, **Hostname**, **Gerätetyp**, **Plattform**, **Zuletzt gesehen** und den Feldspalten. Am Anfang ist die Liste nach **Zuletzt gesehen** sortiert, die neuesten zuerst.
+
+## Gerätefelder in der Liste {#device-fields-in-the-list}
+
+[Gerätefelder](/docs/console/device-fields) wie der Kunde oder das Vertragsende erscheinen als Spalten, sobald du sie unter **Spalten** anhakst.
+
+![Die Geräteliste mit den Spalten Customer, Contract end und Location, gefiltert auf Verträge, die bis 31. März 2027 enden, und nach Contract end sortiert](shot:devices-fields)
+
+- **Sortieren** nach einer Feldspalte ordnet Zahlen und Datumsangaben nach ihrem Wert, Ja/Nein-Felder mit Nein vor Ja und Auswahlfelder in der Reihenfolge ihrer Liste. Geräte ohne Wert stehen in beiden Richtungen am Ende.
+- **Felder** neben **Tags** fügt Filter hinzu. Wähle ein **Feld**, eine **Bedingung** und einen **Wert**, dann **Filter hinzufügen**. Textfelder kennen **enthält** und **ist**, Zahlen und Datumsangaben **zwischen**, mit **Von** und **Bis**, und **ist**, Ja/Nein- und Auswahlfelder **ist**, und jedes Feld **ist leer** und **ist nicht leer**. Ein Gerät ohne eigenen Wert wird nach dem Standardwert des Felds beurteilt; **ist leer** heißt kein Wert und kein Standardwert.
+- Jeder Filter steht im Menü mit einer Schaltfläche zum Entfernen, und **Alle entfernen** entfernt alle. Die Schaltfläche zeigt, wie viele aktiv sind, zum Beispiel **Felder: 1**. Ein Gerät erscheint nur, wenn es zu jedem Filter passt.
+
+![Das Menü Felder offen: der Filter Contract end höchstens 2027-03-31 und darunter Customer ist Pineapple Dental Clinic, bereit zum Hinzufügen](shot:devices-fields-filter)
+
+Die Adresszeile enthält die Feldspalten, Filter und die Sortierung, sodass ein Lesezeichen oder ein geteilter Link die Liste so öffnet, wie sie war. Ohne Feldspalten im Link merkt sich dieser Browser die, die du gewählt hast.
 
 ## Ordner {#folders}
 
@@ -73,10 +87,18 @@ Jeder Ordner hat ein Menü (die drei Punkte oder ein Rechtsklick) mit **Bearbeit
 Gruppen sind ein zweiter Weg, Geräte zu ordnen. Sie stehen unter den Ordnern. Eine Gruppe ist eine Menge von Geräten: Du kannst die Liste nach ihr filtern, Zugriffsregeln auf sie anwenden und sie auf bestimmte Personen beschränken. **Neue Gruppe** fragt nach:
 
 - **Gruppenname**.
-- **Dynamische Gruppe aus Tag**: Ist das Feld angehakt, kommt jedes Gerät mit dem Tag aus **Tag-Filter** von selbst in die Gruppe. Ist es nicht angehakt, fügst du die Geräte selbst hinzu.
+- **Wie Geräte beitreten**: **Von Hand hinzugefügt**, dann fügst du die Geräte selbst hinzu, **Geräte mit einem Tag**, dann kommt jedes Gerät mit dem Tag von selbst in die Gruppe, oder **Geräte, deren Felder passen**, siehe unten.
 - **Wer sie sieht**: **Zugelassene Benutzer** und **Zugelassene Benutzergruppen**, wie bei Ordnern, für Konten, die Benutzer ändern dürfen.
 
-Um ein Gerät von Hand in eine Gruppe zu legen, ziehe seine Zeile auf die Gruppe oder nutze **Gruppen verwalten** im Zeilenmenü. Ein Gerät kann nur in einer Gruppe sein, die du von Hand füllst. Legst du es auf einer anderen Gruppe ab, wechselt es dorthin, und hakst du in **Gruppen verwalten** zwei Gruppen an, schlägt das mit „A device can belong to only one group“ fehl. Dynamische Gruppen nehmen keine abgelegten Geräte an: Ändere stattdessen die Tags des Geräts.
+### Feldgruppen {#field-groups}
+
+Eine Gruppe mit **Geräte, deren Felder passen** nimmt die Geräte auf, deren [Gerätefelder](/docs/console/device-fields) jede ihrer **Bedingungen** erfüllen, zum Beispiel jeden Computer eines Kunden, dessen Vertrag dieses Jahr endet. **Bedingung hinzufügen** fügt eine Zeile mit **Feld**, **Operator** und **Wert** hinzu; die Operatoren sind die der [Feldfilter](#device-fields-in-the-list), mit **mindestens** und **höchstens** für Zahlen und Datumsangaben. Geräte kommen und gehen von selbst, wenn sich ihre Werte ändern.
+
+![Das Formular Neue Gruppe mit Geräte, deren Felder passen und zwei Bedingungen: Customer ist Pineapple Dental Clinic und Managed backup ist Ja](shot:devices-field-group)
+
+Eine Feldgruppe anlegen oder ändern braucht einen Gerätezugriff ohne Einschränkung, wie bei einer Tag-Gruppe. Nur ein Konto, das jedes Feld sieht, das eine Gruppe nennt, kann ihre Bedingungen ändern. Andere dürfen die Gruppe umbenennen und ändern, wer sie sieht, und erfahren, wie viele Bedingungen sie nicht sehen. Alle auf den Listen der Gruppe sehen die Geräte, die sie aufnimmt. Eine Bedingung auf einem gelöschten Feld nimmt kein Gerät auf. Flottenaufgaben können eine Feldgruppe nennen wie jede andere Gruppe.
+
+Um ein Gerät von Hand in eine Gruppe zu legen, ziehe seine Zeile auf die Gruppe oder nutze **Gruppen verwalten** im Zeilenmenü. Ein Gerät kann nur in einer Gruppe sein, die du von Hand füllst. Legst du es auf einer anderen Gruppe ab, wechselt es dorthin, und hakst du in **Gruppen verwalten** zwei Gruppen an, schlägt das mit „A device can belong to only one group“ fehl. Tag- und Feldgruppen nehmen keine abgelegten Geräte an: Ändere stattdessen die Tags oder Feldwerte des Geräts.
 
 Das Gruppenmenü hat **Bearbeiten** und **Löschen**, und für Konten, die die Abrechnung verwalten, **Abrechnung**, um der Gruppe ein Supportpaket zuzuweisen (siehe [Abrechnung](/docs/console/billing#assign-a-package)).
 
@@ -92,9 +114,12 @@ Konten, die Geräte bearbeiten, löschen oder teilen dürfen, bekommen ein Kontr
 
 - **Tags**: Angehakte Tags kommen auf jedes ausgewählte Gerät, abgewählte werden entfernt, halb angehakte bleiben, wie sie sind.
 - **In Ordner verschieben**: legt alle in einen Ordner.
+- **Feld setzen**: setzt ein [Gerätefeld](/docs/console/device-fields) auf allen auf denselben Wert oder leert es mit **Wert löschen**. Ein Pflichtfeld lässt sich nicht leeren. Eine Meldung sagt danach, wie viele Geräte sich geändert haben, wie viele den Wert schon hatten und wie viele übersprungen wurden, weil das Feld zu einer Organisation gehört, in der sie nicht sind. Es braucht **Gerätefelder bearbeiten** und umfasst bis zu 10.000 Geräte auf einmal.
 - **Gastzugriff-Link**: ein zeitlich begrenzter Link zu NeoDesk Viewer, der im Browser läuft, für diese Geräte, für jemanden ohne Konto in der Konsole. Siehe [Gerätedetails und Verbinden](/docs/console/device-details#guest-access-links).
 - **Löschen**: löscht sie nach einer Bestätigung. Sie lassen sich wiederherstellen, siehe [Gelöschte Geräte](#deleted-devices).
 - **Auswahl aufheben**.
+
+![Feld für 3 Geräte setzen: das Feld Location und der Wert Kestrel Freight, sales office](shot:devices-set-field)
 
 Die Sammelaktionen überspringen gelöschte Geräte und RDP/VNC-Ziele in der Auswahl.
 
@@ -143,6 +168,7 @@ Alle, die Geräte sehen dürfen, können die Liste durchsuchen, filtern und öff
 |---|---|
 | Bearbeiten, Tags, Ordner, Gruppen, **In Ordner verschieben**, **Issue a new token** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Gastzugriff-Link** | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Feld setzen** und Feldwerte | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Sperren**, **Löschen**, **ID ändern** | Super-Admin, Administrator, Globaler Administrator |
 | **Computer hinzufügen** | Super-Admin, Administrator, Globaler Administrator |
 | **RDP/VNC-Ziel hinzufügen** | Super-Admin, Administrator, Globaler Administrator |

@@ -80,6 +80,7 @@ Each event is one POST with this JSON body:
 | `event.type` | One of the [event types](#events). |
 | `event.occurred_at` | When it happened, in UTC. |
 | `event.organization_id`, `event.device` | The organization and device it belongs to, when there is one. |
+| `event.device.fields` | The device's values of its [device fields](/docs/console/device-fields), by key, when it has any. Restricted fields are left out, and a webhook of an organization gets only the server's fields and its own organization's. The values are read when the delivery goes out. Syslog targets with **Format** JSON get them too; chat messages and CEF lines don't. |
 | `event.subject` | What it is about in a few words: the rule's name, the ticket's title. |
 | `event.link` | The alert, device, ticket or page in the console. It is there only when the server knows the console's public address, the one its mails link to (`PANEL_PUBLIC_URL`, see [Addresses and ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | The details of that type of event. |

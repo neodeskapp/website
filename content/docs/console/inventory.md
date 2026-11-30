@@ -16,8 +16,10 @@ related: /docs/console/device-details, /docs/console/fleet-tasks
 
 Each row is a device that sent an inventory report: its name and ID, the
 **Operating system**, the **CPU** with its cores and load, the **Memory** in
-use, the number of **Disks** and the **Last update**. The search finds devices
-by name, ID, system or processor. **Refresh** loads the list again.
+use, the number of **Disks** and the **Last update**. Under the device's name
+are the first three [device fields](/docs/console/device-fields) you can see,
+and how many more the device page has. The search finds devices by name, ID,
+system or processor. **Refresh** loads the list again.
 
 Click a row to open the device panel on its **Hardware** tab, with the full
 report: disks, network adapters and the installed programs, which you can

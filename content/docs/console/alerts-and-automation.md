@@ -42,6 +42,7 @@ Click **Create rule** and fill in:
 | **CPU use (%)**, **Memory use (%)** | With each usage report a device's agent sends to the console |
 | **Disk use (%)** | When a device's agent sends its inventory; the fullest disk counts |
 | **Time idle (seconds)** | With each activity report a device's agent sends |
+| **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
 
 The usage, inventory and activity reports come from an agent that sends them
@@ -53,6 +54,17 @@ against these rules. **Time offline** works for every device.
 A rule raises an alert at most once every five minutes per device. An offline
 device raises one alert per rule for each time it goes offline, however long
 it stays away.
+
+### Date fields {#date-fields}
+
+**Date field** warns before a date in a [device field](/docs/console/device-fields) comes, such as a contract end or a warranty date. Instead of **Comparison** and **Threshold**, the form asks for:
+
+- **Date field**: the field, picked from the date fields you can see.
+- **Days ahead**: how many days before the date the alert comes, from 0, which alerts on the day itself, to 3650.
+
+Each device alerts once per date: when its date is that many days away or less. A date that has already passed alerts once at the first check. When someone sets a new date, the device alerts again once the new date comes within the days. A device without a value of its own counts with the field's default; deleted devices are left out. The server checks once a day, in its own time zone, and right after you save the rule. The rule list shows the field's key under the condition.
+
+Only an account that sees the field may create or change a rule about it. The alerts of a restricted field say that the date is near and leave the date out, in the alert history, the mail and what integrations get. A field of an organization counts only on that organization's devices.
 
 **Edit** and a click on the row open the rule again. The row menu has
 **Enable** or **Disable**, and **Delete**, which also removes the alerts the

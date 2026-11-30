@@ -83,6 +83,7 @@ The export is one ZIP file with a JSON file per part and a README.txt that says 
 | `recordings.json` | The recordings of sessions the person ran: device, times, length, size and legal hold. Not the recordings themselves. |
 | `tickets.json` | Tickets the person opened, was assigned or commented on, with their comments and attached files. |
 | `chat.json` | Chat conversations the person is part of with their messages, the messages they wrote elsewhere, reactions and canned replies. |
+| `device-fields.json` | Values the account entered in [device fields](/docs/console/device-fields) marked as personal data: the field, the device, the value and when it was set. |
 | `other-records.json` | How many other records name the person as the one who made or changed them, such as saved reports and alert rules. |
 
 The export never holds passwords, password or token hashes, the authenticator app's secret, recovery codes, passkey credentials or session IDs. The profile picture, if there is one, is in the ZIP as a picture file. You can also export your own data.
@@ -95,6 +96,7 @@ The dialog lists what will be deleted and what stays without the name, with coun
 - Audit log entries stay with their event, time and target, but lose the person: the account no longer shows as who acted or as who the entry is about, entries the person made lose their IP address, and the person's username, name and email address in the details become "Erased account".
 - Tickets, ticket comments and chat messages keep their text. Their author shows as "Erased account" in each viewer's language. The person's own direct conversations in Team chat are deleted with their messages and files. Support conversations stay.
 - Console sessions and remote connection sessions stay without the name, user ID and address.
+- Values the person set in [device fields](/docs/console/device-fields) stay on the devices without naming who set them.
 - Other records that name the person as the one who made or changed them, such as saved reports, alert rules and device passwords, name "Erased account" instead.
 - The audit entry of the erasure names who erased and the account's ID, not its name.
 
@@ -133,6 +135,8 @@ These are the default permissions. Super admin and Administrator have all of the
 | Ban and unban devices | No | Yes | No | No |
 | Change device ID | No | Yes | No | No |
 | Change device connection mode | No | Yes | Yes | No |
+| Edit device fields | No | Yes | Yes | No |
+| See restricted device fields | No | Yes | No | No |
 | Use saved sign-in | No | No | No | No |
 | Manage saved sign-in | No | No | No | No |
 | Set device passwords | No | No | No | No |

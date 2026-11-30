@@ -43,6 +43,7 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **CPU-Auslastung (%)**, **Speicherauslastung (%)** | Mit jedem Auslastungsbericht, den der Agent eines Geräts an die Konsole sendet |
 | **Festplattenauslastung (%)** | Wenn der Agent eines Geräts sein Inventar sendet; es zählt das vollste Laufwerk |
 | **Leerlaufdauer (Sekunden)** | Mit jedem Aktivitätsbericht, den der Agent eines Geräts sendet |
+| **Datumsfeld** | Einmal am Tag und direkt nachdem die Regel gespeichert wurde. Siehe [Datumsfelder](#date-fields). |
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
 
 Die Auslastungs-, Inventar- und Aktivitätsberichte kommen von einem Agenten,
@@ -54,6 +55,17 @@ gegen diese Regeln geprüft. **Offline-Dauer** funktioniert für jedes Gerät.
 Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus. Ein
 Gerät, das offline geht, löst pro Regel eine Warnung aus, egal wie lange es
 weg bleibt.
+
+### Datumsfelder {#date-fields}
+
+**Datumsfeld** warnt, bevor ein Datum in einem [Gerätefeld](/docs/console/device-fields) kommt, etwa ein Vertragsende oder ein Garantiedatum. Statt **Vergleich** und **Schwellenwert** fragt das Formular nach:
+
+- **Datumsfeld**: das Feld, gewählt aus den Datumsfeldern, die du sehen kannst.
+- **Tage vorher**: wie viele Tage vor dem Datum die Warnung kommt, von 0, das am Tag selbst warnt, bis 3650.
+
+Jedes Gerät warnt einmal pro Datum: wenn sein Datum so viele Tage oder weniger entfernt ist. Ein Datum, das schon vorbei ist, warnt einmal bei der ersten Prüfung. Setzt jemand ein neues Datum, warnt das Gerät wieder, sobald das neue Datum in die Tage rückt. Ein Gerät ohne eigenen Wert zählt mit dem Standardwert des Felds; gelöschte Geräte bleiben außen vor. Der Server prüft einmal am Tag, in seiner eigenen Zeitzone, und direkt nachdem du die Regel speicherst. Die Regelliste zeigt den Schlüssel des Felds unter der Bedingung.
+
+Nur ein Konto, das das Feld sieht, darf eine Regel dazu anlegen oder ändern. Die Warnungen eines eingeschränkten Felds sagen, dass das Datum naht, und lassen das Datum weg, im Alarmverlauf, in der Mail und in dem, was Integrationen bekommen. Das Feld einer Organisation zählt nur auf den Geräten dieser Organisation.
 
 **Bearbeiten** und ein Klick auf die Zeile öffnen die Regel wieder. Das Menü
 der Zeile hat **Aktivieren** oder **Deaktivieren** und **Löschen**, das auch

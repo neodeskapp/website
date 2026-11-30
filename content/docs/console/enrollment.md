@@ -38,6 +38,19 @@ Both kinds can name a **Folder** and **Policies**: a computer that joins with th
 
 In **Open** mode an expired, revoked or used-up token doesn't turn the computer away: it joins as any computer would there, without the token's folder and policies.
 
+### Device fields on a token {#token-field-presets}
+
+The token form has a **Device fields** section with an input for each [device field](/docs/console/device-fields) you can see. Every computer that joins with the token gets these values, for example the customer and the location of a rollout. **No preset** leaves a field alone.
+
+![The Create token form scrolled to Device fields: Customer Pineapple Dental Clinic, Location Main building and Managed backup Yes, the other fields empty](shot:enrollment-token-presets)
+
+- A preset fills only fields that have no value on the computer yet. A computer that joins again keeps what someone set by hand since.
+- A field of an organization can only be preset on a token of that organization, the one chosen under **Policies**. A token that moves to another organization loses the presets of the old organization's fields.
+- Setting presets needs **Edit device fields**. Presets of fields you can't see, such as restricted ones, stay as they are when you change the token.
+- When a field's type or list changes, presets that fit are converted and the others are dropped.
+
+The audit log records each change of a token's presets, and each value a computer gets from them.
+
 The mode applies to RustDesk clients. New mesh agents wait for approval in the same list, whatever the mode; see [MeshAgent devices](/docs/console/meshagent#install-the-agent-on-a-device).
 
 ### Changing the mode

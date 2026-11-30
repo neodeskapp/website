@@ -28,6 +28,7 @@ and webhooks.
 | **Quick support** | The feedback form after a quick support session | [Feedback after quick support](/docs/console/quick-support/feedback) |
 | **Recordings** | Who is recorded, the session watermark, and how long and where recordings are kept | [Recording settings](/docs/console/settings/recordings) |
 | **Integrations** | Webhooks, and notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover | [Webhooks](/docs/console/settings/webhooks), [Notification channels](/docs/console/settings/notification-channels) |
+| **Device fields** | The fields every device has, such as the customer or the contract end | [Device fields](/docs/console/device-fields) |
 
 Backups, updates and the configuration files are pages of the **Server**
 section; see [Backup and restore](/docs/operations/backup) and
@@ -37,7 +38,8 @@ section; see [Backup and restore](/docs/operations/backup) and
 
 **General**, **Appearance** and **Branding** open for every account. Every
 other tab needs **Change server settings**, which Super admin and Server admin
-accounts have by default. On **General**, people without it see less.
+accounts have by default, except **Device fields**, which needs **Edit device
+fields**. On **General**, people without it see less.
 
 Changing **Appearance** and **Branding** needs **Change appearance and
 branding**, which Super admin and Global admin accounts have by default.

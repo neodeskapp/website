@@ -17,7 +17,7 @@ On a server without devices the list says "No devices yet." Accounts that may ap
 
 ## Searching
 
-Type into **Search by ID, name, user or tag**. The search looks through the ID, the display name, the hostname, the user, the platform, the type, the tags, the note and the IP address. Every word you type has to appear somewhere, in any order. Case doesn't matter.
+Type into **Search by ID, name, user or tag**. The search looks through the ID, the display name, the hostname, the user, the platform, the type, the tags, the note, the IP address and the values of the text, long text and link [device fields](/docs/console/device-fields) you can see. Every word you type has to appear somewhere, in any order. Case doesn't matter.
 
 You can also find a device from the top bar. **Search pages, settings, devices and people** (Ctrl K) lists matching devices, and choosing one opens the device list filtered to that device, with its panel open.
 
@@ -33,7 +33,7 @@ The buttons next to the search narrow the list by status:
 | **Mesh agents** | Devices that connect through a MeshAgent |
 | **Banned** | Banned devices |
 
-The **Tags** menu narrows the list further: tick one or more tags to show only the devices that have all of them. The button then shows which tags are on.
+The **Tags** menu narrows the list further: tick one or more tags to show only the devices that have all of them. The button then shows which tags are on. **Fields** filters by [device fields](#device-fields-in-the-list).
 
 When a filter is on, a line above the table says how many devices it shows, for example "Showing 4 of 30".
 
@@ -51,9 +51,23 @@ When a filter is on, a line above the table says how many devices it shows, for 
 
 **No signal** means the client contacted the server's API recently but is not registered on the signal server. The hint on the status says to restart the client after moving to a new server.
 
-**Columns** hides or shows **Type**, **Platform**, **Last seen**, **Status** and **Tags**. **ID** and **Hostname** always stay. This browser remembers your choice. On narrow screens some columns fold away by themselves.
+**Columns** hides or shows **Type**, **Platform**, **Last seen**, **Status** and **Tags**, and lists the device fields you can see as further columns. **ID** and **Hostname** always stay. This browser remembers your choice. On narrow screens some columns fold away by themselves.
 
-To sort, click a column heading; click it again to reverse the order. **ID**, **Hostname**, **Type**, **Platform** and **Last seen** can be sorted. The list starts sorted by **Last seen**, newest first.
+To sort, click a column heading; click it again to reverse the order. **ID**, **Hostname**, **Type**, **Platform**, **Last seen** and the field columns can be sorted. The list starts sorted by **Last seen**, newest first.
+
+## Device fields in the list
+
+[Device fields](/docs/console/device-fields) such as the customer or the contract end show as columns once you tick them under **Columns**.
+
+![The device list with the columns Customer, Contract end and Location, filtered to contracts that end by 31 March 2027 and sorted by Contract end](shot:devices-fields)
+
+- **Sorting** by a field column orders numbers and dates by their value, yes/no fields with no before yes, and choices in the order of their list. Devices without a value come last in both directions.
+- **Fields**, next to **Tags**, adds filters. Pick a **Field**, a **Condition** and a **Value**, then **Add filter**. Text fields take **contains** and **is**, numbers and dates **between**, with **From** and **To**, and **is**, yes/no and choice fields **is**, and every field **is empty** and **is not empty**. A device that has no value of its own is judged by the field's default; **is empty** means no value and no default.
+- Each filter is listed in the menu with a button to remove it, and **Clear all** removes them all. The button shows how many are on, for example **Fields: 1**. A device shows only when it matches every filter.
+
+![The Fields menu open: the filter Contract end at most 2027-03-31, and below it Customer is Pineapple Dental Clinic ready to add](shot:devices-fields-filter)
+
+The address bar holds the field columns, filters and sort, so a bookmark or a shared link opens the list as it was. Without field columns in the link, this browser remembers the ones you picked.
 
 ## Folders
 
@@ -74,10 +88,18 @@ Each folder has a menu (the three dots, or a right-click) with **Edit** and **De
 Groups are a second way to organize devices, listed below the folders. A group is a set of devices you can filter the list by, apply access rules to, and limit to some people. **New group** asks for:
 
 - **Group name**.
-- **Dynamic group from tag**: when ticked, every device with the tag in **Tag filter** joins the group by itself. When not ticked, you add devices yourself.
+- **How devices join**: **Added by hand**, where you add devices yourself, **Devices with a tag**, where every device with the tag joins by itself, or **Devices whose fields match**, see below.
 - **Who can see it**: **Allowed users** and **Allowed user groups**, as for folders, for accounts that may change users.
 
-To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and ticking two groups in **Manage groups** fails with "A device can belong to only one group". Dynamic groups don't take dropped devices: change the device's tags instead.
+### Field groups
+
+A group with **Devices whose fields match** takes in the devices whose [device fields](/docs/console/device-fields) meet every one of its **Conditions**, for example every computer of one customer whose contract ends this year. **Add condition** adds a line with a **Field**, an **Operator** and a **Value**; the operators are those of the [field filters](#device-fields-in-the-list), with **at least** and **at most** for numbers and dates. Devices join and leave by themselves as their values change.
+
+![The New group sheet with Devices whose fields match and two conditions: Customer is Pineapple Dental Clinic, and Managed backup is Yes](shot:devices-field-group)
+
+Making or changing a field group needs a device access without limits, as for a tag group. Only an account that sees every field a group names can change its conditions. Someone else may rename the group and change who can see it, and is told how many conditions they can't see. Everyone on the group's lists sees the devices it takes in. A condition on a field that was deleted takes in no device. Fleet tasks can name a field group like any other group.
+
+To put a device into a group by hand, drag its row onto the group, or use **Manage groups** in the row menu. A device can be in only one group you fill by hand. Dropping it on another group moves it there, and ticking two groups in **Manage groups** fails with "A device can belong to only one group". Tag and field groups don't take dropped devices: change the device's tags or field values instead.
 
 The group menu has **Edit** and **Delete**, and **Billing** for accounts that manage billing, to give the group a support package (see [Billing](/docs/console/billing#assign-a-package)).
 
@@ -93,9 +115,12 @@ Accounts that may edit, delete or share devices get a checkbox on each row and o
 
 - **Tags**: ticked tags go on every selected device, cleared ones come off, half-ticked ones stay as they are.
 - **Move to folder**: puts all of them into one folder.
+- **Set field**: sets one [device field](/docs/console/device-fields) to the same value on all of them, or clears it with **Clear the value**. A required field can't be cleared. A message then says how many devices changed, how many had the value already and how many were skipped because the field belongs to an organization they aren't in. It needs **Edit device fields** and takes up to 10,000 devices at once.
 - **Guest access link**: a time-limited link to NeoDesk Viewer, which runs in the browser, for these devices, for someone without a console account. See [Device details and connecting](/docs/console/device-details#guest-access-links).
 - **Delete**: deletes them after one confirmation. They can be restored, see [Deleted devices](#deleted-devices).
 - **Clear selection**.
+
+![Set a field on 3 devices: the field Location and the value Kestrel Freight, sales office](shot:devices-set-field)
 
 The bulk actions skip deleted devices and RDP/VNC targets in the selection.
 
@@ -144,6 +169,7 @@ Everyone who may see devices can search, filter and open the list. The rest depe
 |---|---|
 | Edit, tags, folders, groups, **Move to folder**, **Issue a new token** | Super admin, Administrator, Global admin, Remote operator |
 | **Guest access link** | Super admin, Administrator, Global admin, Remote operator |
+| **Set field** and field values | Super admin, Administrator, Global admin, Remote operator |
 | **Ban**, **Delete**, **Change ID** | Super admin, Administrator, Global admin |
 | **Add a computer** | Super admin, Administrator, Global admin |
 | **Add RDP/VNC target** | Super admin, Administrator, Global admin |

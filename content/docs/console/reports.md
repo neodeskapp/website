@@ -53,6 +53,17 @@ and for which period. It is not kept until you save it.
 
 **Raw data (JSON)** under the report opens the data as the server sent it.
 
+### Device fields in reports
+
+When the server has [device fields](/docs/console/device-fields), **Create a report** has a **Device fields** section for the **Devices** and **Security** reports:
+
+- **Columns**: the fields that become columns of the report's device list, which is the list of devices in **Devices** and of banned devices in **Security**. Up to 20.
+- **Group devices by**: one field for the **Devices** report. The report then starts with a table of the groups, for example **Devices by Customer**, with how many devices each group has and how many of them are online, offline and banned. Devices without a value are counted under **No value**. The device list below it, **Devices with their fields**, is sorted by the group.
+
+![A Devices report grouped by Customer: four customers and No value with their device counts, and below it the devices with their Customer, Contract end and Location](shot:reports-fields)
+
+The report shows only fields you can see. The CSV download and the JSON have the field columns too.
+
 ## Download and save
 
 - **Download** offers the report **As JSON**, with every part of it, or **As
@@ -82,6 +93,10 @@ section is there for Super admin, Administrator and Global admin accounts.
   takes any other address; those mails are in the console's default language.
 - **Format**: the report's main table as a CSV file, attached to the mail.
   Reports have no PDF.
+- **Device fields**: the columns and grouping of a **Devices** or **Security**
+  report, as under [Device fields in reports](#device-fields-in-reports). A
+  field the schedule's owner can no longer see is left out, and the report
+  still goes out.
 
 The period follows the schedule. A daily mail covers the day before, a weekly
 one the seven days before the day it is sent, and a monthly one the last full
@@ -117,5 +132,7 @@ values as a table. These are the same charts as the **Trends** widget on
 ## From the command line
 
 `neodesk reports` generates the same reports, writes the main table as CSV and
-manages saved copies and their schedules: `schedule-set` sets one,
+manages saved copies and their schedules. `--fields` and `--group-by` add
+device fields, and `reports device-fields` lists the fields you can pick.
+For schedules: `schedule-set` sets one,
 `schedule-send` mails the report now. See [neodesk reports](/docs/command-line/reference/reports).

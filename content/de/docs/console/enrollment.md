@@ -37,6 +37,19 @@ Beide Arten können einen **Ordner** und **Richtlinien** nennen: Ein Computer, d
 
 Im Modus **Offen** weist ein abgelaufenes, widerrufenes oder aufgebrauchtes Token den Computer nicht ab: Er tritt bei wie jeder Computer dort, ohne Ordner und Richtlinien des Tokens.
 
+### Gerätefelder auf einem Token {#token-field-presets}
+
+Das Token-Formular hat einen Abschnitt **Gerätefelder** mit einer Eingabe für jedes [Gerätefeld](/docs/console/device-fields), das du sehen kannst. Jeder Computer, der mit dem Token beitritt, bekommt diese Werte, zum Beispiel den Kunden und den Standort eines Rollouts. **Keine Vorgabe** lässt ein Feld in Ruhe.
+
+![Das Formular Token erstellen, gescrollt zu Gerätefelder: Customer Pineapple Dental Clinic, Location Main building und Managed backup Ja, die übrigen Felder leer](shot:enrollment-token-presets)
+
+- Eine Vorgabe füllt nur Felder, die auf dem Computer noch keinen Wert haben. Ein Computer, der erneut beitritt, behält, was jemand seitdem von Hand gesetzt hat.
+- Das Feld einer Organisation lässt sich nur auf einem Token dieser Organisation vorgeben, der unter **Richtlinien** gewählten. Ein Token, das in eine andere Organisation wechselt, verliert die Vorgaben für Felder der alten Organisation.
+- Vorgaben setzen braucht **Gerätefelder bearbeiten**. Vorgaben für Felder, die du nicht sehen kannst, etwa eingeschränkte, bleiben, wie sie sind, wenn du das Token änderst.
+- Ändern sich Typ oder Liste eines Felds, werden passende Vorgaben umgewandelt und die anderen verworfen.
+
+Das Audit-Log hält jede Änderung der Vorgaben eines Tokens fest und jeden Wert, den ein Computer aus ihnen bekommt.
+
 Der Modus gilt für RustDesk-Clients. Neue Mesh-Agenten warten unabhängig vom Modus in derselben Liste auf eine Genehmigung; siehe [MeshAgent-Geräte](/docs/console/meshagent#install-the-agent-on-a-device).
 
 ### Den Modus ändern {#changing-the-mode}

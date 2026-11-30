@@ -58,7 +58,15 @@ Klicke auf **Aufgabe erstellen**:
 - Name der **Aufgabe** und **Typ**.
 - **Geräte**: Geräte-IDs oder Gruppennamen, durch Kommas getrennt. `org:` mit
   der ID einer Organisation, `group:` und `tag:` mit einem Namen wählen alle
-  ihre Geräte. Eine Aufgabe kann bis zu 500 Einträge nennen.
+  ihre Geräte. `field:` mit einem Schlüssel, einem Operator und einem Wert
+  wählt die Geräte, deren [Gerätefeld](/docs/console/device-fields) diesen
+  Wert hat, zum Beispiel `field:customer:eq:Kestrel Freight` oder
+  `field:contract_end:max:2027-03-31`. Die Operatoren sind `eq`,
+  `contains`, `min` und `max`, und `field:<key>:empty` und
+  `field:<key>:notempty` brauchen keinen Wert. Wie alle anderen Einträge
+  zählen mehrere `field:`-Einträge zusammen. Eine
+  [Feldgruppe](/docs/console/devices#field-groups) nennst du wie jede Gruppe.
+  Eine Aufgabe kann bis zu 500 Einträge nennen.
 - Wann sie läuft: **Sofort**, **Einmal, zu einer festen Zeit** oder
   **Wiederholt (Cron)** mit einem Cron-Ausdruck wie `*/5 * * * *`. Der Server
   liest die Zeiten in seiner eigenen Zeitzone.
@@ -75,6 +83,12 @@ Klicke auf **Aufgabe erstellen**:
 | **Neustart** | Ein Neustart des Computers eine Minute später, mit einem Hinweis | Nichts |
 | **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, mit `"sha256"`, um die Datei zu prüfen |
 | **Registry ändern** | Ein Import des Texts als .reg-Datei, nur unter Windows | Die Registry-Einträge |
+
+Ein `field:`-Eintrag kann nur ein Feld nennen, das du sehen kannst. Konten,
+die das Feld nicht sehen, etwa ein eingeschränktes, zeigt die Aufgabe den
+Eintrag als `field:(hidden)`, und nur ein Konto, das das Feld sieht, darf die
+Aufgabe ändern. Ein geplanter Lauf wählt die Geräte nach ihren Werten in dem
+Moment.
 
 Klicke auf eine Aufgabe, um ihren letzten Lauf Computer für Computer zu sehen:
 Zustand, Exit-Code, Versuch und wann er fertig war, darunter, was die Computer
