@@ -92,7 +92,7 @@ to another server, copy both the recordings (the folder, or the bucket) and
 key's short ID is under **Encrypt recordings**, so you can tell two servers'
 keys apart.
 
-## Backups
+## Recordings in backups {alias=backups}
 
 Full backups leave the recordings and the recordings key out: recordings
 can be large, and the key opens all of them. To keep them with a backup,
