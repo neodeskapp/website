@@ -103,6 +103,8 @@ async function runStep(page: PwPage, step: Step) {
 		case 'fill': return at(arg[0]).fill(fromEnv(arg[1]));
 		case 'select': return at(arg[0]).selectOption({ label: arg[1] });
 		case 'press': return at(arg[0]).press(arg[1]);
+		// A file from the website folder, such as a CSV to import
+		case 'upload': return at(arg[0]).setInputFiles(path.join(root, arg[1]));
 		case 'hover': return at(arg).hover();
 		case 'scroll': return at(arg).evaluate((el: Element) => el.scrollIntoView({ block: 'start' }));
 		case 'waitFor': return at(arg).waitFor({ state: 'visible', timeout: 15000 });
