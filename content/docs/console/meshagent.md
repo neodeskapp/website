@@ -63,7 +63,7 @@ While the agent is online, the row menu and the **Actions** tab of the [device p
 | **TCP port relay**, **UDP port relay** | Opens a connection from the agent to a host and port as seen from the device (`127.0.0.1` is the device itself), shows what comes back and sends text you type. Closing the panel ends the connection |
 | **Wake**, **Sleep**, **Reset**, **Power off** | Power commands, each after a confirmation |
 
-When the agent is offline, only **Wake** is left. The server then sends a Wake-on-LAN packet as a broadcast on its own network, to the network adapter the agent reported earlier or, failing that, to the one of the linked device. It reaches the device only when the server and the device share a local network.
+When the agent is offline, only **Wake** is left. A Wake-on-LAN packet then goes out as a broadcast, to the network adapter the agent reported earlier or, failing that, to the one of the linked device. When the device is at a [site](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site) with a relay node online, the node sends it into the site's network. Otherwise the server sends it on its own network, which reaches the device only when the server and the device share a local network. The console says which of the two sent it.
 
 In the Viewer, **Record the session** under **Settings** in a MeshAgent session turns recording on the server on or off, and the session reconnects. The recordings are listed under **Recorded sessions** in **MeshCentral compatibility**, with **Download** for accounts that may connect to devices. The server keeps them as `.mcrec` files in a `mesh-recordings` folder beside its database file.
 

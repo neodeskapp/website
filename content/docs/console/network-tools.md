@@ -31,7 +31,7 @@ addresses in your private network, but refuse loopback addresses such as
 | Network | **DNS lookup** | The IP address a name resolves to on the server | Connect to devices |
 | Network | **DNS records** | The A, AAAA, MX, TXT and NS records of a domain | |
 | Network | **Speed test** | How fast your browser downloads 1 MB from the server | View metrics |
-| Network | **Wake-on-LAN** | Sends a wake-up packet from the server to a sleeping computer | Connect to devices |
+| Network | **Wake-on-LAN** | Sends a wake-up packet to a sleeping computer, from the relay node at its site or from the server | Connect to devices |
 | Passwords and hashes | **Hash** | The MD5, SHA-1, SHA-256 or SHA-512 hash of a text | |
 | Passwords and hashes | **Password generator** | A random password made on the server, not stored | |
 | Passwords and hashes | **JWT decoder** | The header and payload of a JSON Web Token, without checking its signature | |
@@ -51,6 +51,9 @@ just read stay: **Speed test** and the **Server** tab.
 ## Wake-on-LAN
 
 Enter the computer's **MAC address**. **Broadcast address** can stay empty
-for 255.255.255.255. The packet goes out from the server, so it reaches only
-computers in the server's own network. See
+for 255.255.255.255. When the address belongs to a device at a
+[site](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site) with a
+relay node online, the node sends the packet into the site's network.
+Otherwise the server sends it, and it reaches only computers in the server's
+own network. The result says which of the two happened and why. See
 [Unattended access and Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).

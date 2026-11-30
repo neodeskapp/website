@@ -1,6 +1,6 @@
 ---
 title: Unbeaufsichtigter Zugriff und Wake-on-LAN
-description: Ein Gerät ohne jemanden davor erreichen, mit einem permanenten Passwort in NeoDesk oder RustDesk, und einen schlafenden Computer vom Server aus wecken.
+description: Ein Gerät ohne jemanden davor erreichen, mit einem permanenten Passwort in NeoDesk oder RustDesk, und einen schlafenden Computer wecken.
 order: 10
 seoTitle: Unbeaufsichtigter Zugriff mit RustDesk und NeoDesk
 ---
@@ -75,7 +75,7 @@ Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Ger
 
 ## Wake-on-LAN {#wake-on-lan}
 
-Der Server kann ein Wake-on-LAN-Paket an einen Computer in seinem eigenen Netzwerk senden. Das Paket geht vom Server aus, deshalb erreicht es nur Computer im Netzwerk des Servers.
+Die Konsole kann einen schlafenden Computer mit einem Wake-on-LAN-Paket wecken. Das Paket ist ein Broadcast und erreicht deshalb nur Computer in dem Netzwerk, in das es gesendet wird. Steht der Computer an einem [Standort](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site), dessen Relay-Knoten online ist, sendet der Knoten es in das Netzwerk des Standorts. Für jeden anderen Computer sendet es der Server, in sein eigenes Netzwerk.
 
 1. Öffne **Support**, dann [Netzwerk-Tools](/docs/console/network-tools).
 2. Öffne im Tab **Netzwerk** den Punkt **Wake-on-LAN**.
@@ -85,6 +85,11 @@ Der Server kann ein Wake-on-LAN-Paket an einen Computer in seinem eigenen Netzwe
 
 ![Die Netzwerk-Tools mit geöffnetem Wake-on-LAN und eingetragener MAC-Adresse](shot:wake-on-lan)
 
-Der Server sendet das Paket an UDP-Port 9 der Broadcast-Adresse, und die Konsole zeigt, wohin es ging. Das Werkzeug braucht die Berechtigung **Mit Geräten verbinden**, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben.
+Die Konsole zeigt danach, von wo das Paket ausging:
 
-Ein Gerät, das sich über einen MeshAgent verbindet, hat **Wake** in seinem Tab **Aktionen**. Solange der Agent offline ist, sendet der Server das Paket selbst, wenn er die MAC-Adresse des Geräts kennt. **Wake** braucht die Berechtigung **Ein-/Ausschalten von MeshCentral-Agenten**.
+- Der Relay-Knoten am Standort des Computers hat es gesendet. Das passiert, wenn ein Gerät, das du sehen darfst, die MAC-Adresse in seinem Inventar gemeldet hat und an einem Standort steht, dessen Relay-Knoten online ist. Die **Broadcast-Adresse** wird dann nicht benutzt: Der Knoten sendet in jedes Netzwerk, in dem er ist.
+- Der Server hat es an UDP-Port 9 der Broadcast-Adresse gesendet. Die Konsole nennt den Grund: Kein Computer an einem Standort hat diese Adresse, der Computer gehört zu keinem Standort, der Standort hat keinen Relay-Knoten, oder sein Knoten ist offline oder braucht ein Update.
+
+Das Werkzeug braucht die Berechtigung **Mit Geräten verbinden**, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben. Jedes Paket steht unter **Aktivität**, **Audit-Protokoll**, mit der Adresse, dem Gerät, deinem Konto und dem Knoten, der es gesendet hat.
+
+Ein Gerät, das sich über einen MeshAgent verbindet, hat **Wake** in seinem Tab **Aktionen**. Solange der Agent offline ist, geht ein Wake-on-LAN-Paket hinaus, wenn der Server die MAC-Adresse des Geräts kennt: vom Relay-Knoten am Standort des Geräts, oder vom Server, wenn das Gerät keinen Standort hat oder der Knoten es nicht senden kann. Die Konsole zeigt, wer es gesendet hat. **Wake** braucht die Berechtigung **Ein-/Ausschalten von MeshCentral-Agenten**, und jedes steht unter **Server-Ereignisse**, mit dem Gerät, deinem Konto und dem Knoten.

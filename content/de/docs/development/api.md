@@ -133,7 +133,7 @@ curl -H "X-API-Key: $NEODESK_API_KEY" "http://127.0.0.1:21114/api/peers?limit=10
 - `revoke=true`, um außerdem seine ID zu sperren und seine Verbindung zu trennen, auch bei einem CDAP-Gerät,
 - `cascade=true`, um dasselbe mit den Geräten zu tun, die mit ihm verknüpft sind.
 
-`POST /api/peers/<id>/wol` nimmt `{"mac": "AA:BB:CC:DD:EE:FF"}` und sendet das Magic Packet als Broadcast vom Server aus. Es weckt deshalb nur Rechner im eigenen Netz des Servers.
+`POST /api/peers/<id>/wol` nimmt `{"mac": "AA:BB:CC:DD:EE:FF"}` und sendet das Magic Packet als Broadcast. Steht das Gerät an einem [Standort](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site), dessen Relay-Knoten online ist, sendet der Knoten es in das Netz des Standorts, und die Antwort hat `"via": "node"` mit `node` und `site` (jeweils mit `id` und `name`). Sonst sendet es der Server, was nur Rechner im eigenen Netz des Servers weckt, und die Antwort hat `"via": "server"` und einen `reason`: `no_site`, `no_node`, `node_offline`, `node_outdated` (der Knoten braucht ein Update) oder `node_failed`.
 
 `POST /api/peers/<id>/exec` nimmt `{"command": "...", "shell": true}` und schickt den Befehl über den MeshCentral-Agenten oder über CDAP an das Gerät, je nachdem, worüber es verbunden ist. Dafür gilt die Terminal-Berechtigung dieses Transportwegs. Die Antwort `{"transport": "mesh", "status": "sent"}` sagt nur, dass der Befehl abgeschickt ist; die Ausgabe kommt nicht zurück. Ist das Gerät über keins von beiden verbunden, gibt es 400.
 
@@ -197,7 +197,7 @@ Diese Routen wirken auf Geräte, auf denen der MeshCentral-Agent läuft; siehe [
 | `GET /api/mesh/recordings` | Geräte anzeigen | Die Desktop-Sitzungen, die der Server aufgezeichnet hat |
 | `GET /api/mesh/recordings/<id>` | Mit Geräten verbinden | Lädt eine Aufzeichnung herunter |
 
-`wake` schickt für einen Agenten, der nicht verbunden ist, stattdessen Wake-on-LAN. Die MAC-Adresse kommt aus `{"mac": "..."}` im Body, sonst aus der letzten Meldung des Agenten, sonst vom Gerät, das mit ihm verknüpft ist.
+`wake` schickt für einen Agenten, der nicht verbunden ist, stattdessen Wake-on-LAN. Die MAC-Adresse kommt aus `{"mac": "..."}` im Body, sonst aus der letzten Meldung des Agenten, sonst vom Gerät, das mit ihm verknüpft ist. Die Antwort nennt den Weg wie bei `POST /api/peers/<id>/wol`: `via`, dann `node` und `site` oder einen `reason`.
 
 `share` nimmt `{"ttl_minutes": 60, "view_only": true}` und antwortet mit einem `token` und einem `path` auf der Konsole, `/remote/<id>?transport=mesh&mesh_share=<token>`, der die Sitzung öffnet.
 

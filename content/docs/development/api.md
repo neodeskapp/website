@@ -134,7 +134,7 @@ curl -H "X-API-Key: $NEODESK_API_KEY" "http://127.0.0.1:21114/api/peers?limit=10
 - `revoke=true` to also block its ID and disconnect it, a CDAP device included,
 - `cascade=true` to do the same to the devices linked to it.
 
-`POST /api/peers/<id>/wol` takes `{"mac": "AA:BB:CC:DD:EE:FF"}` and sends the magic packet as a broadcast from the server, so it only wakes machines in the server's own network.
+`POST /api/peers/<id>/wol` takes `{"mac": "AA:BB:CC:DD:EE:FF"}` and sends the magic packet as a broadcast. When the device is at a [site](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site) with a relay node online, the node sends it into the site's network, and the answer has `"via": "node"` with `node` and `site` (each with `id` and `name`). Otherwise the server sends it, which only wakes machines in the server's own network, and the answer has `"via": "server"` and a `reason`: `no_site`, `no_node`, `node_offline`, `node_outdated` (the node needs an update) or `node_failed`.
 
 `POST /api/peers/<id>/exec` takes `{"command": "...", "shell": true}` and sends the command to the device over the MeshCentral agent or CDAP, whichever it is connected over, with that transport's terminal permission. The answer `{"transport": "mesh", "status": "sent"}` only says the command left; the output does not come back. A device connected over neither gets 400.
 
@@ -198,7 +198,7 @@ These routes act on devices that run the MeshCentral agent; see [MeshAgent devic
 | `GET /api/mesh/recordings` | View devices | The desktop sessions the server recorded |
 | `GET /api/mesh/recordings/<id>` | Connect to devices | Downloads one recording |
 
-`wake` for an agent that is not connected sends Wake-on-LAN instead, with the MAC from `{"mac": "..."}` in the body, else the one the agent last reported, else the one of the device linked to it.
+`wake` for an agent that is not connected sends Wake-on-LAN instead, with the MAC from `{"mac": "..."}` in the body, else the one the agent last reported, else the one of the device linked to it. The answer names the route as `POST /api/peers/<id>/wol` does: `via`, then `node` and `site` or a `reason`.
 
 `share` takes `{"ttl_minutes": 60, "view_only": true}` and answers a `token` and a `path` on the console, `/remote/<id>?transport=mesh&mesh_share=<token>`, that opens the session.
 
