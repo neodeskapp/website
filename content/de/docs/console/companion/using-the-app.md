@@ -105,9 +105,8 @@ Bildschirm eine Leiste:
 ![Die Leiste oben auf dem Bildschirm: Sam Keller is viewing and controlling your computer, mit Chat, Stop und einer Schaltfläche für die Details](shot:client-bar)
 
 - Sie sagt, wer verbunden ist, zum Beispiel „Sam Keller sieht und steuert
-  deinen Computer“. Während die Person Maus oder Tastatur benutzt, steht dort
-  „benutzt deinen Computer“. Sind zwei oder mehr Personen verbunden, steht
-  dort, wie viele.
+  deinen Computer“. Sind zwei oder mehr Personen verbunden, steht dort, wie
+  viele.
 - **Chat** öffnet unter der Leiste einen Chat mit ihnen. Wenn sie dir
   schreiben, öffnet er sich von selbst. Schreib deine Antwort und drück Enter.
   **Dateien** erscheint, sobald Dateien zwischen den beiden Computern
