@@ -49,7 +49,7 @@ curl -X POST http://127.0.0.1:21114/api/keys \
 
 The answer is the only place the whole key appears, so store it right away.
 
-- `role` is `viewer` when left out. A key gets only a role the caller could give an account: super admins any role, global admins `operator`, `viewer`, `pro` or `guest_issuer`, and only while their own role has every permission of that role (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). Global admins don't have **Manage API keys** by default, so they create keys only after a super admin gives the role that permission on the [Permissions](/docs/people/permissions) page. Server admins can list and delete keys but create none.
+- `role` is `viewer` when left out. A key gets only a role the caller could give an account: super admins any role, global admins `operator`, `viewer`, `pro`, `guest_issuer` or a [custom role](/docs/people/permissions#custom-roles) by its name in role maps (`custom_...`), and only while their own role has every permission of that role (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). Global admins don't have **Manage API keys** by default, so they create keys only after a super admin gives the role that permission on the [Permissions](/docs/people/permissions) page. Server admins can list and delete keys but create none.
 - `expires_in_days` is optional. After that day the server refuses the key like a wrong one.
 - `GET /api/keys` lists the keys with their first 8 characters, name, role, dates and last use, and `DELETE /api/keys/<id>` removes one. All three routes need **Manage API keys**; creating and deleting also need a sign-in token.
 
@@ -96,7 +96,7 @@ These routes change who may do what. They take only a sign-in token and answer a
 | Method and path | Permission |
 |---|---|
 | `POST /api/users`, `PUT /api/users/<id>`, `DELETE /api/users/<id>` | Create users, Edit users, Delete users |
-| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server configuration, and Super admin or Administrator |
+| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server configuration, and Super admin or Administrator. Custom roles are refused here: change them in the console or with `neodesk roles update`. |
 | `POST /api/keys`, `DELETE /api/keys/<id>` | Manage API keys |
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super admin or Administrator |
 
