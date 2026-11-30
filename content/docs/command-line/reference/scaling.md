@@ -1,7 +1,7 @@
 ---
 title: neodesk scaling
 description: 12 commands. Relay servers and scaling rules.
-order: 48
+order: 49
 quoted: true
 icon: cell_tower
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk tickets
-description: 11 commands. Tickets with comments and attachments.
-order: 58
+description: 14 commands. Tickets with comments and attachments.
+order: 59
 quoted: true
 icon: confirmation_number
 ---
@@ -77,6 +77,40 @@ neodesk tickets comment <id> --text TEXT [flags]
 
 Needs device.edit; changes something: needs a token with read and write access. Calls `POST /api/tickets/{id}/comments`.
 
+## neodesk tickets comment-delete
+
+Delete a comment you wrote. Its text is not kept.
+
+```text quoted
+neodesk tickets comment-delete <id> <cid> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The ticket number (see tickets list) |
+| `<cid>` | The comment ID (see tickets comments) |
+
+Needs device.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/tickets/{id}/comments/{cid}`.
+
+## neodesk tickets comment-edit
+
+Change the text of a comment you wrote.
+
+```text quoted
+neodesk tickets comment-edit <id> <cid> --text TEXT [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The ticket number (see tickets list) |
+| `<cid>` | The comment ID (see tickets comments) |
+
+| Flag | What it is |
+|---|---|
+| `--text TEXT` | the new text (required) |
+
+Needs device.edit; changes something: needs a token with read and write access. Calls `PATCH /api/tickets/{id}/comments/{cid}`.
+
 ## neodesk tickets comments
 
 List a ticket's comments.
@@ -147,6 +181,20 @@ neodesk tickets list [flags]
 ```
 
 Needs device.view; only reads. Calls `GET /api/tickets`.
+
+## neodesk tickets reopen
+
+Open a resolved or closed ticket again.
+
+```text quoted
+neodesk tickets reopen <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The ticket number (see tickets list) |
+
+Needs device.edit; changes something: needs a token with read and write access. Calls `POST /api/tickets/{id}/reopen`.
 
 ## neodesk tickets stats
 

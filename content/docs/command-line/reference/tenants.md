@@ -1,7 +1,7 @@
 ---
 title: neodesk tenants
 description: 12 commands. Tenants with their devices and users.
-order: 57
+order: 58
 quoted: true
 icon: apartment
 ---

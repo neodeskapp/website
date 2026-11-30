@@ -1,7 +1,7 @@
 ---
 title: neodesk network
 description: 15 Befehle. Netzwerkprüfungen: Ziele, Überwachung, Ping und Port-Tests.
-order: 35
+order: 36
 quoted: true
 ---
 

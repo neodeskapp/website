@@ -1,7 +1,7 @@
 ---
 title: neodesk remote
 description: 1 command. Remote sessions in progress.
-order: 42
+order: 43
 quoted: true
 icon: desktop_windows
 ---

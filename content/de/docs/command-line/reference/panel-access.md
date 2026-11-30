@@ -1,7 +1,7 @@
 ---
 title: neodesk panel-access
 description: 5 Befehle. Welche Bereiche der Konsole und Funktionen der Clients jedes Konto nutzen darf.
-order: 38
+order: 39
 quoted: true
 ---
 

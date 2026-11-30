@@ -1,7 +1,7 @@
 ---
 title: neodesk tags
 description: 3 commands. Device tags.
-order: 56
+order: 57
 quoted: true
 icon: sell
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk resource-control
 description: 10 Befehle. USB, Laufwerke, Monitore und Kontingente auf Geräten.
-order: 45
+order: 46
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk updates
 description: 16 commands. Server updates and the backups taken before them.
-order: 61
+order: 62
 quoted: true
 icon: update
 ---
