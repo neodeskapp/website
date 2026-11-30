@@ -4,8 +4,9 @@ description: Eine Warnung bekommen, wenn ein Gerät eine Grenze überschreitet, 
 order: 15
 ---
 
-**Warnungen und Automatisierung** unter **Regeln** in der Seitenleiste hat drei
-Tabs: **Alarmregeln**, **Alarmverlauf** und **Remote-Befehle**. Eine Regel
+**Warnungen und Automatisierung** unter **Regeln** in der Seitenleiste hat vier
+Tabs: **Alarmregeln**, **Alarmverlauf**, **Remote-Befehle** und **Wartung**
+(siehe [Wartungsfenster](/docs/console/maintenance-windows)). Eine Regel
 beobachtet einen Wert, den Geräte melden, und löst eine Warnung aus, wenn er
 die Grenze überschreitet, die du festlegst.
 
@@ -52,7 +53,9 @@ stattdessen mit seinem Heartbeat. Das füllt die Diagramme unter
 [Metriken](/docs/console/device-details#metrics) des Geräts, wird aber nicht
 gegen diese Regeln geprüft. **Offline-Dauer** funktioniert für jedes Gerät.
 
-Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus. Ein
+Eine Regel löst pro Gerät höchstens alle fünf Minuten eine Warnung aus.
+Solange ein [Wartungsfenster](/docs/console/maintenance-windows) ein Gerät
+zurückhält, werden seine Alarme geschrieben, aber nicht gesendet. Ein
 Gerät, das offline geht, löst pro Regel eine Warnung aus, egal wie lange es
 weg bleibt.
 
@@ -68,8 +71,70 @@ Jedes Gerät warnt einmal pro Datum: wenn sein Datum so viele Tage oder weniger 
 Nur ein Konto, das das Feld sieht, darf eine Regel dazu anlegen oder ändern. Die Warnungen eines eingeschränkten Felds sagen, dass das Datum naht, und lassen das Datum weg, im Alarmverlauf, in der Mail und in dem, was Integrationen bekommen. Das Feld einer Organisation zählt nur auf den Geräten dieser Organisation.
 
 **Bearbeiten** und ein Klick auf die Zeile öffnen die Regel wieder. Das Menü
-der Zeile hat **Aktivieren** oder **Deaktivieren** und **Löschen**, das auch
-die Warnungen der Regel entfernt.
+der Zeile hat **Aktivieren** oder **Deaktivieren**, **Pausieren** und
+**Löschen**, das auch die Warnungen der Regel entfernt.
+
+### Eine Regel pausieren {#pause}
+
+Statt eine Regel auszuschalten, während du an etwas arbeitest, pausiere sie.
+**Pausieren** im Menü der Zeile bietet **Für 1 Stunde**, **Für 4 Stunden**,
+**Bis morgen 08:00** und **Bis zu einem Zeitpunkt deiner Wahl**. Eine
+pausierte Regel löst keine Alarme aus, zeigt **Pausiert bis** mit der Zeit und
+wer sie pausiert hat, und schaltet sich zu dieser Zeit selbst wieder ein, auch
+wenn der Server zwischendurch neu gestartet wurde. **Jetzt fortsetzen** beendet
+die Pause früher.
+
+**Deaktivieren** und das Abwählen von **Aktiviert** im Regelformular fragen
+zuerst **Stattdessen eine Weile pausieren?** mit denselben Möglichkeiten.
+**Pausieren** pausiert die Regel für die gewählte Zeit; **Dauerhaft
+ausschalten** schaltet sie weiterhin aus.
+
+![Die Frage Stattdessen eine Weile pausieren? nach Deaktivieren bei der Regel Memory nearly full, mit gewähltem Für 1 Stunde und den Schaltflächen Dauerhaft ausschalten, Abbrechen und Pausieren](shot:automation-pause-question)
+
+Um nur ein Gerät stumm zu schalten, öffne im **Alarmverlauf** das Menü des
+Alarms und wähle **Diese Regel für dieses Gerät stummschalten**, mit denselben
+Möglichkeiten. Für alle anderen Geräte meldet die Regel weiter; die
+Regelliste sagt, für wie viele Geräte sie stummgeschaltet ist.
+**Stummschaltung aufheben** im Abschnitt **Für ein Gerät stummgeschaltet**
+unter der Liste beendet eine Stummschaltung früher.
+
+![Der Tab Alarmregeln mit Disk almost full, pausiert bis morgen 08:00, CPU running hot mit Ruhezeiten montags bis freitags von 22:00 bis 07:00, Computer offline für ein Gerät stummgeschaltet und diesem Gerät unter Für ein Gerät stummgeschaltet](shot:automation-snooze)
+
+Regeln, die seit mehr als 30 Tagen aus sind, stehen in einem Hinweis über den
+Regeln, damit eine Regel, die jemand während eines Updates ausgeschaltet hat,
+nicht unbemerkt aus bleibt.
+
+Jede Pause, Stummschaltung, jedes Fortsetzen und das automatische Fortsetzen
+am Ende stehen im Audit-Log. Auf der Kommandozeile:
+
+```sh
+neodesk automation rule-pause 7 --minutes 240
+neodesk automation rule-resume 7
+neodesk automation rule-mute 7 --device 123456789 --minutes 60
+neodesk automation snoozes
+```
+
+### Ruhezeiten {#quiet-hours}
+
+In den Ruhezeiten einer Regel werden ihre Alarme im **Alarmverlauf** erfasst,
+aber nicht gesendet. Kreuze im Regelformular **Ruhezeiten verwenden** an und
+lege fest:
+
+- **Tage**, **Von** und **Bis**: Ein Ende vor oder gleich dem Beginn liegt am
+  nächsten Tag, 22:00 bis 07:00 ist also eine Nacht.
+- **Zeitzone**: die des Servers, wenn du keine andere wählst.
+- **Wenn die Ruhezeiten enden**: **Eine Zusammenfassung senden** schickt den
+  Empfängern der Regel eine Mail mit allem, was passiert ist, und eine
+  Nachricht an ihre Kanäle; **Verwerfen** sendet nichts.
+- **Trotzdem sofort senden bei**: **Kritisch**, **Warnung und höher** oder
+  **Nie**. Alarme dieses Schweregrads gehen sofort raus, Ruhezeit oder nicht.
+
+![Der Abschnitt Ruhezeiten der Regel CPU running hot: montags bis freitags von 22:00 bis 07:00 in der Zeitzone des Servers, Eine Zusammenfassung senden gewählt und kritische Alarme sofort gesendet](shot:automation-quiet-hours)
+
+Die Regelliste zeigt die Ruhezeiten im Status der Regel, zum Beispiel
+**Ruhezeit Mo–Fr 22:00–07:00**, und Alarme aus den Ruhezeiten tragen im
+**Alarmverlauf** die Markierung **Ruhezeit**. Webhooks und Kanäle können
+**Zusammenfassung der Ruhezeiten** abonnieren.
 
 ### Warnungen per E-Mail und an Kanäle {#alert-mail}
 
@@ -114,6 +179,11 @@ Gerät, gemessenem Wert und Schweregrad. Die Schaltflächen über der Tabelle
 filtern nach Schweregrad, und ein Balken zeigt, wie viele Warnungen noch nicht
 bestätigt sind. Klicke auf **Bestätigen**, sobald sich jemand eine Warnung
 angesehen hat; die Zeile sagt dann, wer sie bestätigt hat.
+
+Alarme, die ein [Wartungsfenster](/docs/console/maintenance-windows)
+zurückgehalten hat, fehlen in der Liste. Kreuze **Zurückgehaltene Alarme
+zeigen** an, um sie zu sehen, jeweils mit der Markierung **Zurückgehalten
+von** und ihrem Fenster.
 
 ## Remote-Befehle {#remote-commands}
 

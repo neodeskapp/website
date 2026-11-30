@@ -70,6 +70,13 @@ Klicke auf **Aufgabe erstellen**:
 - Wann sie läuft: **Sofort**, **Einmal, zu einer festen Zeit** oder
   **Wiederholt (Cron)** mit einem Cron-Ausdruck wie `*/5 * * * *`. Der Server
   liest die Zeiten in seiner eigenen Zeitzone.
+- **Alarme dieser Geräte zurückhalten, solange die Aufgabe läuft**, für
+  Aufgaben vom Typ **Skript**, **Installation**, **Aktualisierung** und
+  **Neustart**, die sofort oder einmal laufen: ein
+  [Wartungsfenster](/docs/console/maintenance-windows) für die Geräte der
+  Aufgabe von ihrem Start, bis sich ihr letztes Gerät meldet, plus 15 Minuten.
+  Ein Gerät, das bis dahin nicht zurück ist, meldet seinen Alarm trotzdem. Bei
+  Aktualisierungen und Neustarts ist es schon angekreuzt.
 - **Skript oder Befehl**: was der Typ braucht, siehe die Tabelle.
 - **Wiederholungen**, 0 bis 3, und **Zeitlimit in Sekunden**, 30 bis 3600.
   Ein Lauf, der länger dauert, wird abgebrochen und zählt als
@@ -89,6 +96,8 @@ die das Feld nicht sehen, etwa ein eingeschränktes, zeigt die Aufgabe den
 Eintrag als `field:(hidden)`, und nur ein Konto, das das Feld sieht, darf die
 Aufgabe ändern. Ein geplanter Lauf wählt die Geräte nach ihren Werten in dem
 Moment.
+
+![Das Formular Aufgabe erstellen für eine Aktualisierung von tag:server sofort, mit angekreuztem Alarme dieser Geräte zurückhalten, solange die Aufgabe läuft](shot:fleet-tasks-hold-alerts)
 
 Klicke auf eine Aufgabe, um ihren letzten Lauf Computer für Computer zu sehen:
 Zustand, Exit-Code, Versuch und wann er fertig war, darunter, was die Computer

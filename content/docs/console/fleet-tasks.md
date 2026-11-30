@@ -66,6 +66,12 @@ Click **Create task**:
 - When it runs: **Right away**, **Once, at a set time**, or **Repeating
   (cron)** with a cron expression such as `*/5 * * * *`. The server reads the
   times in its own time zone.
+- **Hold alerts for these devices while the task runs**, for update, install,
+  restart and script tasks that run right away or once: a
+  [maintenance window](/docs/console/maintenance-windows) for the task's
+  devices from its start until its last device reports, plus 15 minutes. A
+  device that hasn't come back by then still raises its alert. It's ticked by
+  default for update and restart tasks.
 - **Script or command**: what the type needs, see the table.
 - **Retries**, 0 to 3, and **Time limit in seconds**, 30 to 3600. A run that
   takes longer is stopped and counts as timed out.
@@ -83,6 +89,8 @@ A `field:` entry can only name a field you can see. To accounts that don't see
 the field, such as a restricted one, the task shows the entry as
 `field:(hidden)`, and only an account that sees the field may change the
 task. A scheduled run picks the devices by their values at that moment.
+
+![The Create task sheet for an update of tag:server right away, with Hold alerts for these devices while the task runs ticked](shot:fleet-tasks-hold-alerts)
 
 Click a task to see its last run computer by computer: the state, the exit
 code, the attempt and when it finished, and below that what the computers

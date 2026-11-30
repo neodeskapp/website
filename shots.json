@@ -1896,6 +1896,202 @@
 					"wait": 800
 				}
 			]
+		},
+		{
+			"name": "maintenance-windows",
+			"path": "/automation?tab=maintenance",
+			"steps": [
+				{
+					"waitFor": "text=Scanner firmware update"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "maintenance-windows-sheet",
+			"path": "/automation?tab=maintenance",
+			"viewport": {
+				"width": 1280,
+				"height": 1240
+			},
+			"steps": [
+				{
+					"waitFor": "text=Scanner firmware update"
+				},
+				{
+					"click": "role=button[name=\"New window\"]"
+				},
+				{
+					"waitFor": "role=dialog[name=\"New window\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Weekend updates"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Devices\"]",
+						"tag:server"
+					]
+				},
+				{
+					"click": "role=dialog >> role=radio[name=\"Every week\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=spinbutton[name=\"Length\"]",
+						"480"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Note\"]",
+						"Updates and restarts of the Linux servers."
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "maintenance-windows-start",
+			"path": "/devices",
+			"steps": [
+				{
+					"waitFor": "role=checkbox[name=\"Select file-server\"]"
+				},
+				{
+					"click": "role=checkbox[name=\"Select file-server\"]"
+				},
+				{
+					"click": "role=checkbox[name=\"Select db-primary\"]"
+				},
+				{
+					"click": "role=button[name=\"Start maintenance\"]"
+				},
+				{
+					"waitFor": "role=dialog[name=\"Start maintenance on 2 devices\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Database server updates"
+					]
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "automation-snooze",
+			"path": "/automation",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "text=Paused until"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "automation-pause-question",
+			"path": "/automation",
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"More actions for Memory nearly full\"]"
+				},
+				{
+					"click": "role=button[name=\"More actions for Memory nearly full\"]"
+				},
+				{
+					"click": "role=menuitem[name=\"Disable\"]"
+				},
+				{
+					"waitFor": "role=dialog[name=\"Pause it for a while instead?\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "automation-quiet-hours",
+			"path": "/automation",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"CPU running hot\"]"
+				},
+				{
+					"click": "role=button[name=\"CPU running hot\"]"
+				},
+				{
+					"waitFor": "role=heading[name=\"Quiet hours\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Quiet hours\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "fleet-tasks-hold-alerts",
+			"path": "/fleet?tab=tasks",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Create task\"]"
+				},
+				{
+					"click": "role=button[name=\"Create task\"]"
+				},
+				{
+					"waitFor": "role=dialog[name=\"Create task\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Task\"]",
+						"Server updates"
+					]
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Type\"]",
+						"Update"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Devices\"]",
+						"tag:server"
+					]
+				},
+				{
+					"waitFor": "role=checkbox[name=\"Hold alerts for these devices while the task runs\"]"
+				},
+				{
+					"wait": 800
+				}
+			]
 		}
 	]
 }
