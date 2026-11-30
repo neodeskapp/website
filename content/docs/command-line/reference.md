@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 698 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 702 commands in 63 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -83,7 +83,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [reports](/docs/command-line/reference/reports) | Reports and trends | 14 |
 | [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 10 |
 | [restart](/docs/command-line/reference/restart) | Pending server restarts after a change | 6 |
-| [roles](/docs/command-line/reference/roles) | Roles and their permissions | 6 |
+| [roles](/docs/command-line/reference/roles) | Roles and their permissions | 10 |
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
 | [server](/docs/command-line/reference/server) | The server: health, versions, resources, services and logs | 15 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers and devices an account is signed in on | 4 |

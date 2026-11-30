@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 698 Befehle in 63 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
+Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 702 Befehle in 63 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
 
 Der Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit `--help` zeigt.
 
@@ -84,7 +84,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [reports](/docs/command-line/reference/reports) | Reports and trends | 14 |
 | [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 10 |
 | [restart](/docs/command-line/reference/restart) | Pending server restarts after a change | 6 |
-| [roles](/docs/command-line/reference/roles) | Roles and their permissions | 6 |
+| [roles](/docs/command-line/reference/roles) | Roles and their permissions | 10 |
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
 | [server](/docs/command-line/reference/server) | The server: health, versions, resources, services and logs | 15 |
 | [sessions](/docs/command-line/reference/sessions) | Console sign-ins: the browsers and devices an account is signed in on | 4 |

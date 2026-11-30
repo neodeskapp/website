@@ -78,6 +78,8 @@ Choose **Delete…** in the row menu and confirm. The deletion cannot be undone.
 
 The name in role maps is how the group to role maps of [LDAP](/docs/people/ldap#roles-from-directory-groups) and [single sign-on](/docs/people/oidc#roles-from-groups) store a role, and what the API takes. In the console you pick the role by its name.
 
+A Super admin can add [custom roles](/docs/people/permissions#custom-roles) with their own set of permissions, such as a Helpdesk role. They show in every role list after the built-in roles, by the name you gave them: on this page, for API keys, in the role maps and default roles of LDAP, single sign-on, SAML and SCIM, and in the passkey settings. Each one also has a name in role maps that starts with `custom_`, such as `custom_helpdesk`, which the Permissions page shows. It stays the same when the role is renamed.
+
 ### What each role can do
 
 These are the default permissions. Super admin and Administrator have all of them. Guest link issuer has only **View devices** and **Create guest access links**. Pro license has none and can never get a device, RDP and VNC target or organization device permission. A super admin can change the defaults on the [Permissions](/docs/people/permissions) page.
@@ -146,9 +148,9 @@ The person's [client features](/docs/people/permissions#client-features) apply t
 ### Who can give which role
 
 - Super admin and Administrator may give every role and change every account.
-- Global admin may give Viewer, Guest link issuer, Remote operator and Pro license, and change accounts that have one of those roles.
-- Every other role gives no roles. Changing a role's permissions does not change this.
-- Nobody gives more than they have. A role can be given only when every permission it has, with the changes on the [Permissions](/docs/people/permissions) page, is one the giver's role has too. When a super admin gives Remote operator a permission that Global admin lacks, a Global admin can no longer give Remote operator or change Remote operator accounts. The rule holds in the console, on the API port and for the role of a new API key.
+- Global admin may give Viewer, Guest link issuer, Remote operator, Pro license and the custom roles, and change accounts that have one of those roles.
+- Every other role gives no roles, custom roles included. Changing a role's permissions does not change this.
+- Nobody gives more than they have. A role can be given only when every permission it has, with the changes on the [Permissions](/docs/people/permissions) page, is one the giver's role has too. When a super admin gives Remote operator a permission that Global admin lacks, a Global admin can no longer give Remote operator or change Remote operator accounts. The same goes for a custom role with a permission Global admin lacks, such as **Change server settings**. The rule holds in the console, on the API port and for the role of a new API key.
 - Everyone with a password account may change their own password under [Your account](/docs/people/your-account). A super admin cannot take the super admin role away from their own account.
 - An account with **Edit users** may change its own password and email on the Users page. Only an account that may give its own role, in practice Super admin and Administrator, can change its own **Direct devices**, **Folder access** and **User groups**. Anyone else gets "You cannot change your own device access".
 

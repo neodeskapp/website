@@ -1,6 +1,6 @@
 ---
 title: Berechtigungen
-description: Ändern, was eine Rolle darf, Konsolenbereiche für eine Person oder Benutzergruppe mit dem Konsolenzugriff einschränken und Remote-Sitzungen begrenzen.
+description: Ändern, was eine Rolle darf, eigene Rollen anlegen, Konsolenbereiche mit dem Konsolenzugriff einschränken und Remote-Sitzungen begrenzen.
 order: 2
 ---
 
@@ -12,17 +12,17 @@ Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffn
 
 ![Die Seite Rollen und Berechtigungen mit der ausgewählten Rolle Serveradministrator](shot:permissions)
 
-Wähle rechts unter **Rolle** eine Rolle aus. Darunter siehst du die Beschreibung der Rolle und eine Zeile wie „Erlaubt: 10 von 45 Berechtigungen. Vom Standard geändert: 0.“ Die Berechtigungen sind in Gruppen eingeteilt: Geräte, RDP- und VNC-Ziele, Benutzer, Organisationen, Registrierung, Chat, Protokoll und Überwachung, Serververwaltung, Erscheinungsbild, Abrechnung, IoT-Geräte (CDAP), MeshCentral-Agenten und NeoDesk-Agenten. Jede Zeile zeigt den Namen der Berechtigung und darunter ihren Codenamen, etwa `device.view`.
+Wähle unter **Rolle, die du änderst** eine Rolle aus. Daneben siehst du, was die Rolle darf, und eine Zeile wie „Erlaubt: 10 von 61 Berechtigungen. Vom Standard geändert: 0.“ Die Berechtigungen sind in Gruppen eingeteilt: Geräte, RDP- und VNC-Ziele, Benutzer, Organisationen, Registrierung, Chat, Protokoll und Überwachung, Serververwaltung, Erscheinungsbild, Abrechnung, IoT-Geräte (CDAP), MeshCentral-Agenten und NeoDesk-Agenten. Jede Zeile zeigt den Namen der Berechtigung und darunter ihren Codenamen, etwa `device.view`.
 
 ### Berechtigung ändern {#change-a-permission}
 
 1. Wähle die Rolle aus.
-2. Setze oder entferne den Haken bei der Berechtigung. Die Änderung wird sofort gespeichert: Die Zeile zeigt **Wird gespeichert…**, dann **Gespeichert** oder den Grund, warum es nicht geklappt hat.
-3. Eine geänderte Zeile zeigt **Geändert (Standard: erlaubt)** oder **Geändert (Standard: nicht erlaubt)** und hat eine Schaltfläche **Zurücksetzen**, die den Standard wiederherstellt.
+2. Setze oder entferne die Haken bei den Berechtigungen. Die Leiste unten auf der Seite listet deine Änderungen.
+3. Klicke auf **Änderungen speichern**. Eine geänderte Zeile zeigt **Geändert (Standard: erlaubt)** oder **Geändert (Standard: nicht erlaubt)** und hat eine Schaltfläche **Zurücksetzen**, die den Standard wiederherstellt.
 
 Um jede Berechtigung der Rolle auf ihren Standard zurückzusetzen, klicke unter **Zurücksetzen** auf **Alle Änderungen zurücksetzen…** und bestätige. Die Tabelle der Standardwerte steht unter [Benutzer und Rollen](/docs/people/users-and-roles#what-each-role-can-do).
 
-Änderungen gelten ab der nächsten Seite, die Personen mit dieser Rolle öffnen. Niemand wird dadurch abgemeldet.
+Änderungen an einer eingebauten Rolle gelten ab der nächsten Seite, die Personen mit dieser Rolle öffnen. Niemand wird dadurch abgemeldet. Änderungen an einer [eigenen Rolle](#custom-roles) melden ihre Konten ab.
 
 ### Was du nicht ändern kannst {#what-you-cannot-change}
 
@@ -31,6 +31,42 @@ Um jede Berechtigung der Rolle auf ihren Standard zurückzusetzen, klicke unter 
 - Wer welche Rolle vergeben darf, legt die Rolle selbst fest (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Eine Berechtigung, die du einer Rolle gibst, zählt dabei mit: Eine Rolle, die mehr hat als die Rolle Globaler Administrator, kann ein Globaler Administrator nicht mehr vergeben. Eine Rolle, die keine Rolle vergeben darf, kann keine Konten anlegen oder löschen. Deshalb sind bei Serveradministrator, Remote-Operator, Betrachter, Gastlink-Aussteller und Pro-Lizenz **Benutzer erstellen** und **Benutzer löschen** aus und gesperrt, mit dem Hinweis „Ohne Wirkung: Diese Rolle kann keine Rolle vergeben und daher keine Konten anlegen oder löschen.“
 
 Wurde für eine Zeile eine Änderung gespeichert, bevor sie gesperrt war, wird sie weiter als geändert angezeigt und lässt sich mit **Zurücksetzen** zurücknehmen.
+
+## Eigene Rollen {#custom-roles}
+
+Neben den acht eingebauten Rollen kannst du eigene anlegen, etwa eine Rolle Helpdesk, die sich mit Geräten verbindet und im Chat antwortet, aber nichts ändert. Nur Konten mit der Rolle Super-Admin oder Administrator können Rollen anlegen, ändern und löschen. Ein Server hat höchstens 50 eigene Rollen.
+
+### Rolle anlegen {#make-a-role}
+
+1. Klicke auf **Rollen und Berechtigungen** unter der Liste der Rollen auf **Neue Rolle…**.
+2. Gib einen **Namen** und bei Bedarf eine **Beschreibung** ein. Die Beschreibung steht hier und auf der Seite Benutzer neben der Rolle.
+3. Wähle unter **Ausgangspunkt** entweder **Keine Berechtigungen** oder **Kopie einer Rolle** und unter **Zu kopierende Rolle** die Rolle. Die neue Rolle bekommt die Berechtigungen, die diese Rolle jetzt hat. Spätere Änderungen an einer der beiden lassen die andere, wie sie ist.
+4. Klicke auf **Rolle erstellen**. Die Seite wählt die neue Rolle aus, und du setzt ihre Haken wie bei jeder Rolle.
+
+![Das Fenster Neue Rolle: der Name Helpdesk, eine Beschreibung und eine Kopie von Remote-Operator als Ausgangspunkt](shot:permissions-new-role)
+
+Eine Rolle darf nur Berechtigungen enthalten, die dein eigenes Konto hat. Ein Super-Admin hat alle. In der Praxis zählt das, wenn ein Globaler Administrator die Rolle vergibt (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)).
+
+### Rolle ändern, kopieren und löschen {#change-copy-and-delete-a-role}
+
+Wähle die eigene Rolle unter **Rolle, die du änderst** aus. Daneben siehst du ihre Beschreibung, ihren Namen in Rollenzuordnungen und der API (etwa `custom_helpdesk`) sowie **Umbenennen…** und **Kopieren…**.
+
+![Die Seite Rollen und Berechtigungen mit der ausgewählten eigenen Rolle Helpdesk](shot:permissions-custom-role)
+
+- **Umbenennen…** ändert den Namen und die Beschreibung. Der Name in Rollenzuordnungen und der API bleibt, damit Rollenzuordnungen, API-Schlüssel und Skripte weiter funktionieren.
+- Haken setzt und entfernst du wie bei den eingebauten Rollen. Eine eigene Rolle hat aber keinen Standard, daher gibt es kein **Zurücksetzen**. Beim Speichern werden alle Konten mit dieser Rolle abgemeldet, so wie wenn ein Konto eine neue Rolle bekommt. Bei der nächsten Anmeldung haben sie die neuen Berechtigungen.
+- **Kopieren…** legt eine neue Rolle mit denselben Berechtigungen an. Das geht auch bei den eingebauten Rollen, als Ausgangspunkt für eine eigene.
+- **Rolle löschen…** am Ende der Seite löscht die Rolle. Eine Rolle, die noch Konten, API-Schlüssel oder die Einstellungen für LDAP, Single Sign-on, SAML und SCIM oder Passkeys verwenden, lässt sich nicht löschen. Die Konsole nennt, was sie noch verwendet, etwa „2 Konten, 1 API-Schlüssel und den LDAP-Einstellungen“. Gib diesen Konten zuerst eine andere Rolle und ändere die Einstellungen.
+
+Die eingebauten Rollen lassen sich weder umbenennen noch löschen.
+
+### Was eine eigene Rolle nicht kann {#what-a-custom-role-cant-do}
+
+- Eine eigene Rolle vergibt keine Rolle. Konten mit ihr können keine Konten anlegen oder löschen, daher sind **Benutzer erstellen** und **Benutzer löschen** bei ihr aus und gesperrt.
+- Konten mit einer eigenen Rolle sehen die Geräte, die man ihnen gibt, wie Remote-Operator und Betrachter (siehe [welche Geräte ein Benutzer sieht](/docs/people/users-and-roles#which-devices-a-user-sees)). Nur die Administratorrollen sehen jedes Gerät.
+- In einer Zuordnung von Gruppen zu Rollen zählt eine eigene Rolle wie Betrachter: Führen die Gruppen einer Person zu einer eigenen Rolle und zu Remote-Operator, bekommt sie Remote-Operator. Zwischen einer eigenen Rolle und Betrachter gewinnt die Zeile, die in der Zuordnung zuerst steht.
+
+Anlegen, Ändern und Löschen einer Rolle schreiben je einen Eintrag ins [Protokoll](/docs/console/activity). Auf der Kommandozeile tun `neodesk roles create`, `update`, `delete` und `uses` dasselbe (siehe [neodesk roles](/docs/command-line/reference/roles)).
 
 ## Konsolenzugriff {#console-access alias=panel-access}
 

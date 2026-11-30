@@ -48,7 +48,7 @@ curl -X POST http://127.0.0.1:21114/api/keys \
 
 Nur in dieser Antwort steht der ganze Schlüssel, speichere ihn also sofort.
 
-- `role` ist `viewer`, wenn das Feld fehlt. Ein Schlüssel bekommt nur eine Rolle, die der Aufrufer auch einem Konto geben könnte: Super-Admins jede Rolle, globale Administratoren `operator`, `viewer`, `pro` oder `guest_issuer`, und nur, solange ihre eigene Rolle jede Berechtigung dieser Rolle hat (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Globale Administratoren haben **API-Schlüssel verwalten** standardmäßig nicht. Sie legen deshalb erst Schlüssel an, wenn ein Super-Admin der Rolle diese Berechtigung auf der Seite [Berechtigungen](/docs/people/permissions) gibt. Serveradministratoren können Schlüssel auflisten und löschen, aber keine anlegen.
+- `role` ist `viewer`, wenn das Feld fehlt. Ein Schlüssel bekommt nur eine Rolle, die der Aufrufer auch einem Konto geben könnte: Super-Admins jede Rolle, globale Administratoren `operator`, `viewer`, `pro`, `guest_issuer` oder eine [eigene Rolle](/docs/people/permissions#custom-roles) mit ihrem Namen in Rollenzuordnungen (`custom_...`), und nur, solange ihre eigene Rolle jede Berechtigung dieser Rolle hat (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Globale Administratoren haben **API-Schlüssel verwalten** standardmäßig nicht. Sie legen deshalb erst Schlüssel an, wenn ein Super-Admin der Rolle diese Berechtigung auf der Seite [Berechtigungen](/docs/people/permissions) gibt. Serveradministratoren können Schlüssel auflisten und löschen, aber keine anlegen.
 - `expires_in_days` ist optional. Nach diesem Tag lehnt der Server den Schlüssel ab wie einen falschen.
 - `GET /api/keys` listet die Schlüssel mit ihren ersten 8 Zeichen, Name, Rolle, Datumsangaben und letzter Nutzung auf, und `DELETE /api/keys/<id>` entfernt einen. Alle drei Routen brauchen **API-Schlüssel verwalten**; Anlegen und Löschen brauchen außerdem einen Anmelde-Token.
 
@@ -95,7 +95,7 @@ Diese Routen ändern, wer was darf. Sie nehmen nur einen Anmelde-Token an und be
 | Methode und Pfad | Berechtigung |
 |---|---|
 | `POST /api/users`, `PUT /api/users/<id>`, `DELETE /api/users/<id>` | Benutzer erstellen, Benutzer bearbeiten, Benutzer löschen |
-| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server konfigurieren, und Super-Admin oder Administrator |
+| `POST /api/role-permissions`, `DELETE /api/role-permissions/<role>/<permission>` | Server konfigurieren, und Super-Admin oder Administrator. Eigene Rollen werden hier abgelehnt: Ändere sie in der Konsole oder mit `neodesk roles update`. |
 | `POST /api/keys`, `DELETE /api/keys/<id>` | API-Schlüssel verwalten |
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super-Admin oder Administrator |
 

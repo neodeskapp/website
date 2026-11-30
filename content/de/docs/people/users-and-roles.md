@@ -77,6 +77,8 @@ Wähle **Löschen…** im Menü der Zeile und bestätige. Das Löschen lässt si
 
 Unter dem Namen in Rollenzuordnungen speichern die Zuordnungen von Gruppen zu Rollen bei [LDAP](/docs/people/ldap#roles-from-directory-groups) und [Single Sign-on](/docs/people/oidc#roles-from-groups) eine Rolle, und so nimmt die API sie an. In der Konsole wählst du die Rolle mit ihrem Namen.
 
+Ein Super-Admin kann [eigene Rollen](/docs/people/permissions#custom-roles) mit eigenen Berechtigungen anlegen, etwa eine Rolle Helpdesk. Sie stehen in jeder Rollenliste nach den eingebauten Rollen, mit dem Namen, den du ihnen gibst: auf dieser Seite, bei API-Schlüsseln, in den Rollenzuordnungen und Standardrollen von LDAP, Single Sign-on, SAML und SCIM und in den Passkey-Einstellungen. Jede hat außerdem einen Namen in Rollenzuordnungen, der mit `custom_` beginnt, etwa `custom_helpdesk`. Die Seite Berechtigungen zeigt ihn. Er bleibt gleich, wenn die Rolle umbenannt wird.
+
 ### Was jede Rolle darf {#what-each-role-can-do}
 
 Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. Die Rolle Gastlink-Aussteller hat nur **Geräte anzeigen** und **Gastzugangslinks erstellen**. Die Rolle Pro-Lizenz hat keine und kann nie eine Berechtigung für Geräte, für RDP- und VNC-Ziele oder für Organisationsgeräte bekommen. Ein Super-Admin kann die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) ändern.
@@ -145,9 +147,9 @@ Die [Client-Funktionen](/docs/people/permissions#client-features) der Person gel
 ### Wer welche Rolle vergeben darf {#who-can-give-which-role}
 
 - Super-Admin und Administrator dürfen jede Rolle vergeben und jedes Konto ändern.
-- Die Rolle Globaler Administrator darf Betrachter, Gastlink-Aussteller, Remote-Operator und Pro-Lizenz vergeben und Konten mit einer dieser Rollen ändern.
-- Alle anderen Rollen vergeben keine Rollen. Daran ändert sich nichts, wenn du die Berechtigungen einer Rolle änderst.
-- Niemand vergibt mehr, als er selbst hat. Eine Rolle lässt sich nur vergeben, wenn jede ihrer Berechtigungen, mit den Änderungen auf der Seite [Berechtigungen](/docs/people/permissions), auch die Rolle dessen hat, der sie vergibt. Gibt ein Super-Admin der Rolle Remote-Operator eine Berechtigung, die der Globale Administrator nicht hat, kann ein Globaler Administrator Remote-Operator nicht mehr vergeben und Remote-Operator-Konten nicht mehr ändern. Die Regel gilt in der Konsole, am API-Port und für die Rolle eines neuen API-Schlüssels.
+- Die Rolle Globaler Administrator darf Betrachter, Gastlink-Aussteller, Remote-Operator, Pro-Lizenz und die eigenen Rollen vergeben und Konten mit einer dieser Rollen ändern.
+- Alle anderen Rollen vergeben keine Rollen, auch die eigenen Rollen nicht. Daran ändert sich nichts, wenn du die Berechtigungen einer Rolle änderst.
+- Niemand vergibt mehr, als er selbst hat. Eine Rolle lässt sich nur vergeben, wenn jede ihrer Berechtigungen, mit den Änderungen auf der Seite [Berechtigungen](/docs/people/permissions), auch die Rolle dessen hat, der sie vergibt. Gibt ein Super-Admin der Rolle Remote-Operator eine Berechtigung, die der Globale Administrator nicht hat, kann ein Globaler Administrator Remote-Operator nicht mehr vergeben und Remote-Operator-Konten nicht mehr ändern. Dasselbe gilt für eine eigene Rolle mit einer Berechtigung, die der Globale Administrator nicht hat, etwa **Servereinstellungen ändern**. Die Regel gilt in der Konsole, am API-Port und für die Rolle eines neuen API-Schlüssels.
 - Jede Person mit einem Passwortkonto darf ihr eigenes Passwort unter [Dein Konto](/docs/people/your-account) ändern. Ein Super-Admin kann seinem eigenen Konto die Rolle Super-Admin nicht wegnehmen.
 - Ein Konto mit **Benutzer bearbeiten** darf auf der Seite Benutzer sein eigenes Passwort und seine E-Mail-Adresse ändern. Seine eigenen **Einzelne Geräte**, seinen **Ordnerzugriff** und seine **Benutzergruppen** kann nur ein Konto ändern, das seine eigene Rolle vergeben darf, also in der Praxis Super-Admin und Administrator. Alle anderen bekommen „You cannot change your own device access“.
 

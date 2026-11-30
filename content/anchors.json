@@ -603,12 +603,16 @@
 		"neodesk-restart-status"
 	],
 	"command-line/reference/roles": [
+		"neodesk-roles-create",
+		"neodesk-roles-delete",
 		"neodesk-roles-list",
 		"neodesk-roles-override-batch",
 		"neodesk-roles-override-delete",
 		"neodesk-roles-override-set",
 		"neodesk-roles-overrides",
-		"neodesk-roles-permissions"
+		"neodesk-roles-permissions",
+		"neodesk-roles-update",
+		"neodesk-roles-uses"
 	],
 	"command-line/reference/routes-left-out": [],
 	"command-line/reference/scaling": [
@@ -1961,7 +1965,11 @@
 		"panel-access",
 		"which-setting-wins",
 		"client-features",
-		"console-access"
+		"console-access",
+		"custom-roles",
+		"make-a-role",
+		"change-copy-and-delete-a-role",
+		"what-a-custom-role-cant-do"
 	],
 	"people/saml": [
 		"what-the-console-needs",

@@ -258,13 +258,55 @@
 			"path": "/permissions",
 			"steps": [
 				{
-					"select": [
-						"role=combobox[name=\"Role\"]",
-						"Server admin"
-					]
+					"click": "role=radio[name=\"Server admin\"]"
 				},
 				{
 					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "permissions-custom-role",
+			"path": "/permissions?role=custom_helpdesk",
+			"steps": [
+				{
+					"waitFor": "text=Name in role maps and the API"
+				},
+				{
+					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "permissions-new-role",
+			"path": "/permissions",
+			"steps": [
+				{
+					"click": "role=button[name=\"New role…\"]"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Helpdesk"
+					]
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Description\"]",
+						"First-line support: connects to devices and answers chat, no changes to devices or users."
+					]
+				},
+				{
+					"click": "role=dialog >> text=A copy of a role"
+				},
+				{
+					"select": [
+						"role=dialog >> role=combobox[name=\"Role to copy\"]",
+						"Remote operator"
+					]
+				},
+				{
+					"wait": 600
 				}
 			]
 		},
