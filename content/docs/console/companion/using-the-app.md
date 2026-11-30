@@ -99,9 +99,8 @@ your screen:
 ![The bar at the top of the screen: Sam Keller is viewing and controlling your computer, with Chat, Stop and a button to show details](shot:client-bar)
 
 - It says who is connected, for example "Sam Keller is viewing and
-  controlling your computer". While they use the mouse or keyboard, it says
-  "is using your computer". When two or more people are connected, it says how
-  many.
+  controlling your computer". When two or more people are connected, it says
+  how many.
 - **Chat** opens a chat with them under the bar. When they write to you, it
   opens by itself. Type your answer and press Enter. **Files** shows up when
   files are sent between the two computers.
