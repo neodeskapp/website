@@ -116,6 +116,8 @@ Needs device.connect; changes something: needs a token with read and write acces
 
 Send a wake-on-LAN packet.
 
+When the address belongs to a device at a site whose relay node is online, the node sends the packet into the site's network. Otherwise the server sends it to the broadcast address, which only reaches computers in the server's own network. The answer says which: via is node or server, with the node and the site, or with the reason no node sent it.
+
 ```text quoted
 neodesk toolkit wake --mac MAC [flags]
 ```
@@ -123,6 +125,6 @@ neodesk toolkit wake --mac MAC [flags]
 | Flag | What it is |
 |---|---|
 | `--mac MAC` | the network card, like aa:bb:cc:dd:ee:ff (required) |
-| `--broadcast BROADCAST` | the broadcast address, like 192.168.1.255 |
+| `--broadcast BROADCAST` | the broadcast address when the server sends the packet, like 192.168.1.255 |
 
 Needs device.connect; changes something: needs a token with read and write access. Calls `POST /api/toolkit/wol`.
