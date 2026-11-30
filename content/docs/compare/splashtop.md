@@ -41,7 +41,7 @@ technician or per computer.
 | Users and computers | No limit set by a license | Per license. Solo: 1 user and 2 computers. Pro and Performance: 10 computers per user license. Remote Support SOS: 10 users per license, one of them in a session at a time |
 | Two-factor sign-in | Yes | Yes, with an authenticator app. The team owner can require it for everyone |
 | Directory and single sign-on | LDAP and Active Directory, and OIDC, on every install | Enterprise only: SAML 2.0 and OpenID Connect, with SCIM or just-in-time provisioning. On-Prem: SAML 2.0 with Entra ID, Okta, Ping or on-premises Active Directory, and SCIM |
-| Audit | The console's audit log and the server's events, kept 90 days | Session and file transfer logs for 90 days, team management history for three years, CSV export of 12 months. SIEM export and an API on Enterprise |
+| Audit | The console's audit log and the server's events, kept 90 days or as long as you set, and sent to a SIEM over syslog | Session and file transfer logs for 90 days, team management history for three years, CSV export of 12 months. SIEM export and an API on Enterprise |
 | Help without setup | A quick support link and a small app that installs nothing | SOS: the person downloads and runs an app, nothing to install first. Screen sharing by web link |
 | Recording sessions | In NeoDesk Viewer, which runs in the browser, as a WebM file | Pro and up, stored on the technician's computer. Enterprise adds cloud recording, kept 90 days |
 | Remote desktop in the browser | The Viewer, on desktop and tablet browsers | Not listed. You connect with the Splashtop Business app |
@@ -61,11 +61,6 @@ technician or per computer.
   Windows, macOS, Linux, Chromebook, iOS and Android. NeoDesk has no app for
   phones; phones use the RustDesk app, and RustDesk's docs say an iPhone or
   iPad can't be controlled remotely.
-- **Longer history and SIEM.** Splashtop keeps team management history for
-  three years, and Enterprise sends logs to a SIEM. NeoDesk deletes its
-  records after 90 days. Only the server's own events can also go to a file
-  you keep, with `AUDIT_LOG_FILE`; see
-  [Monitoring](/docs/operations/monitoring#audit-entries).
 - **User provisioning.** Enterprise and On-Prem provision users through SCIM.
   NeoDesk signs people in through OIDC or LDAP and makes their account at the
   first sign-in, but has no SCIM.
@@ -90,6 +85,11 @@ technician or per computer.
   console, with no app on the operator's computer.
 - **RDP and VNC on every install.** [RDP and VNC hosts](/docs/console/remote-targets)
   open in the Viewer without an agent on them.
+- **The audit log in your SIEM on every install.** Every audit entry and
+  sign-in goes to a SIEM over syslog, as JSON or CEF, and the audit log is
+  kept as long as you set, up to ten years; see
+  [Forwarding to a SIEM](/docs/operations/siem-forwarding). Splashtop sends
+  logs to a SIEM on Enterprise.
 
 ## License and cost
 

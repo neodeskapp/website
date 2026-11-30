@@ -62,7 +62,7 @@ console take the place of Guacamole's web application.
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC | Database or LDAP and Active Directory accounts, TOTP, Duo, CAS, OpenID Connect, SAML, smart cards, RADIUS, HTTP header, encrypted JSON |
 | In an RDP or VNC session | Screen, mouse, keyboard and clipboard. No sound, no file transfer, no choice of screens | Clipboard, file transfer over SFTP or an RDP virtual drive, sound, Wake-on-LAN |
 | Recording | In the Viewer as a WebM file; on the server for MeshAgent sessions | On the server for each connection where an admin turns it on, played back in the browser, or turned into video with guacenc |
-| Audit | An audit log of the console and the server's events, kept 90 days | A history of connections, and a list of active sessions an admin can end |
+| Audit | An audit log of the console and the server's events, kept 90 days or as long as you set, sealed in a hash chain and sent to a SIEM over syslog | A history of connections, and a list of active sessions an admin can end |
 | Sharing a session | Guest access links, from 15 minutes to 24 hours | Share links that last until the person sharing disconnects |
 | Asking for help | A quick support link, messages and tickets from NeoDesk Companion, and tickets by mail | No support tool: the computer must already run RDP, VNC or SSH |
 

@@ -422,7 +422,7 @@ Konsole und Server führen getrennte Audit-Aufzeichnungen, beide in der Datenban
 - Das Audit-Protokoll der Konsole: was Menschen in der Konsole getan haben, etwa Anmeldungen, Freigaben und Änderungen an Geräten, Personen und Einstellungen.
 - Die Ereignisse des Servers: Anmeldungen an der API, fehlgeschlagene Anmeldungen, Sperren, blockierte Adressen, Konfigurationsänderungen und abgewiesene Verbindungen. Jedes davon geht außerdem als Zeile mit `[audit]` ins Log, wobei Passwörter, Geheimnisse, Token und Schlüssel in den Details verborgen sind.
 
-Beide erscheinen unter **Aktivität**, **Audit-Protokoll**; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#audit-log). Skripte lesen die Ereignisse des Servers von `/api/audit/events` auf dem API-Port, mit `limit`, `offset` und `action` in der Query. Das Konto oder der API-Schlüssel, mit dem sie das tun, braucht die Berechtigung, Audit-Protokolle zu sehen.
+Beide erscheinen unter **Aktivität**, **Audit-Protokoll**; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#audit-log). Skripte lesen die Ereignisse des Servers von `/api/audit/events` auf dem API-Port, mit `limit`, `offset` und `action` in der Query. Das Konto oder der API-Schlüssel, mit dem sie das tun, braucht die Berechtigung, Audit-Protokolle zu sehen. Wie das Audit-Protokoll und jede Anmeldung gleich beim Schreiben an ein SIEM gehen, steht in [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
 Mit `AUDIT_LOG_FILE` hängt der Server außerdem jedes seiner Ereignisse an diese Datei an, ein JSON-Objekt pro Zeile mit `timestamp`, `action`, `actor`, `target` und `details`. Nur das Konto, unter dem der Server läuft, darf die Datei lesen. Der Server hält die Datei offen und kürzt sie nie. Rotiere sie deshalb mit einem Werkzeug, das die Datei an Ort und Stelle kürzt, etwa mit `copytruncate` von logrotate.
 
@@ -432,8 +432,8 @@ Einmal pro Stunde löscht der Server, was älter ist als diese Grenzen:
 
 | Einträge | Aufbewahrt für |
 |---|---|
-| Das Audit-Protokoll der Konsole | 90 Tage |
-| Die Ereignisse des Servers | 90 Tage |
+| Das Audit-Protokoll der Konsole | 90 Tage, oder was **Audit-Protokoll und Server-Ereignisse aufbewahren für** auf dem Tab **Weiterleitung** des Audit-Protokolls sagt |
+| Die Ereignisse des Servers | So lange wie das Audit-Protokoll |
 | Verbindungs-, Dateiübertragungs- und Alarmeinträge, die Clients senden | 90 Tage |
 | Verbindungssitzungen | 90 Tage |
 | Warnungsverlauf, Fernbefehle, App-Nutzung, Ereignisse der Data Loss Prevention und Netzwerkprüfungen | 90 Tage |
@@ -441,4 +441,4 @@ Einmal pro Stunde löscht der Server, was älter ist als diese Grenzen:
 | Beitrittsanfragen, die niemand beantwortet hat | 30 Tage |
 | Verfügbarkeitsverlauf, wenn er eingeschaltet ist | 30 Tage, oder was **Verlauf aufbewahren (Tage)** unter **Einstellungen**, **Beitritt**, **Verfügbarkeitsverlauf** sagt |
 
-Nur die Aufbewahrung des Verfügbarkeitsverlaufs lässt sich ändern. Das Log und die Datei aus `AUDIT_LOG_FILE` räumt der Server nicht auf.
+Nur die Aufbewahrung des Audit-Protokolls samt den Ereignissen des Servers und die des Verfügbarkeitsverlaufs lassen sich ändern; siehe [Aufbewahrung](/docs/console/activity#retention). Das Log und die Datei aus `AUDIT_LOG_FILE` räumt der Server nicht auf.

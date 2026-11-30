@@ -12,7 +12,7 @@ Der Bereich **Aktivität** in der Seitenleiste enthält, was die Konsole und der
 
 ## Audit-Protokoll {#audit-log alias=security-and-audit,your-sessions}
 
-Die Seite hat zwei Tabs: **Audit-Protokoll** und **Server-Ereignisse**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf beiden Tabs lädt es sofort.
+Die Seite hat drei Tabs: **Audit-Protokoll**, **Server-Ereignisse** und **Weiterleitung**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
 
 ![Das Audit-Protokoll mit Anmeldungen und Änderungen an Gerätegruppen](shot:security-audit)
 
@@ -41,7 +41,7 @@ Tippe in **Nach Person, Aktion, Gerät oder Details suchen**, um Einträge zu fi
 
 Der Tab lädt die neuesten 2.000 Einträge und zeigt 50 pro Seite. Suche und Filter landen in der Adressleiste, sodass du eine gefilterte Ansicht teilen oder als Lesezeichen speichern kannst.
 
-Die Konsole ersetzt Passwörter, Secrets, Tokens und Schlüssel in den Details durch drei Sternchen, bevor sie die Einträge speichert. Einträge, die älter als 90 Tage sind, löscht sie.
+Die Konsole ersetzt Passwörter, Secrets, Tokens und Schlüssel in den Details durch drei Sternchen, bevor sie die Einträge speichert. Jeder Eintrag wird beim Schreiben in eine [Hash-Kette](#hash-chain) versiegelt, und Einträge, die älter als die [Aufbewahrung](#retention) sind, werden gelöscht, nach 90 Tagen, wenn du nichts änderst.
 
 ### Server-Ereignisse {#server-events}
 
@@ -49,9 +49,73 @@ Ereignisse, die der Server selbst aufzeichnet, 25 pro Seite. **Anzeigen** grenzt
 
 **Auslöser** nennt, wer gehandelt hat: bei einer Aktion in der Konsole das Konto, sonst das Konto oder den API-Schlüssel, mit dem der Server aufgerufen wurde, sonst die Adresse, von der die Anfrage kam, etwa bei einer Anmeldung oder einem Gerät.
 
-Der Server speichert diese Ereignisse in seiner Datenbank und löscht sie nach 90 Tagen, sie bleiben also über Neustarts erhalten. Über der Tabelle zeigt ein Diagramm die Ereignisse pro Tag für die letzten 14 Tage, sobald die Ereignisse so weit zurückreichen; bis dahin sagt ein Satz, welchen Zeitraum sie abdecken.
+Der Server speichert diese Ereignisse in seiner Datenbank, sie bleiben also über Neustarts erhalten, und löscht sie nach derselben [Aufbewahrung](#retention) wie das Audit-Protokoll. Über der Tabelle zeigt ein Diagramm die Ereignisse pro Tag für die letzten 14 Tage, sobald die Ereignisse so weit zurückreichen; bis dahin sagt ein Satz, welchen Zeitraum sie abdecken.
 
 Deine eigenen Anmeldungen an der Konsole stehen auf [Ihr Konto](/docs/people/your-account) unter **Angemeldete Geräte**.
+
+### Weiterleitung {#forwarding}
+
+Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf; die Aufbewahrung ändern und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
+
+![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+
+#### Aufbewahrung {#retention}
+
+**Audit-Protokoll und Server-Ereignisse aufbewahren für** stellt eine Aufbewahrung für beide ein: 0 bis 3650 Tage, standardmäßig 90. Bei 0 bleiben sie, bis jemand sie löscht. Einmal pro Stunde löscht der Server, was älter ist. Er löscht nur die ältesten Einträge und behält Nummer und Hash des letzten gelöschten, sodass die Hash-Kette prüfbar bleibt. Eine Änderung schreibt den Audit-Eintrag „Aufbewahrung des Audit-Protokolls geändert“.
+
+Die Aufbewahrung gilt nur für das Audit-Protokoll und die Server-Ereignisse. Verbindungseinträge, App-Nutzung und die übrigen Aufzeichnungen behalten ihre eigenen Fristen; siehe [Wie lange Einträge aufbewahrt werden](/docs/operations/monitoring#how-long-records-are-kept).
+
+Mit der Kommandozeile:
+
+```bash
+neodesk audit retention
+neodesk audit retention-set --days 365
+```
+
+`neodesk audit retention-set --days 0` behält alles.
+
+#### Hash-Kette {#hash-chain}
+
+Jeder Audit-Eintrag wird beim Schreiben versiegelt: Er bekommt die nächste Kettennummer, den Hash des Eintrags davor und seinen eigenen SHA-256-Hash über seinen Inhalt und diesen Hash. Ändert oder entfernt jemand einen Eintrag in der Datenbank, passen die Einträge nicht mehr zusammen, und die Prüfung findet den ersten, der nicht passt. Einträge, die auf anderem Weg in die Datenbank kamen, etwa aus einer älteren Sicherung, versiegelt der Server in der Reihenfolge ihrer ID, sobald er den nächsten Eintrag schreibt.
+
+**Audit-Protokoll prüfen** geht die Kette vom ältesten Eintrag, den die Aufbewahrung übrig gelassen hat, bis zum neuesten durch. Passt jeder Eintrag, sagt die Prüfung, wie viele sie geprüft hat, und zeigt **Nummer des letzten Eintrags** und **Hash des letzten Eintrags**. Notiere beides außerhalb von NeoDesk: Kommt eine spätere Prüfung mit demselben Hash an derselben Nummer vorbei, ist belegt, dass die Einträge bis dahin nicht umgeschrieben wurden.
+
+Passt ein Eintrag nicht, nennt **Die Hash-Kette ist unterbrochen** ihn mit seiner ID und Kettennummer und dem Grund:
+
+| Grund | Bedeutung |
+|---|---|
+| Nach dem Versiegeln geändert | Der Inhalt des Eintrags passt nicht mehr zu seinem Hash |
+| Der Eintrag davor fehlt oder wurde ersetzt | Ein Eintrag davor wurde entfernt, oder die Kettennummer überspringt eine |
+| Nennt ein anderes Konto | Der Eintrag nennt ein anderes Konto als beim Schreiben. Ein inzwischen gelöschtes Konto zählt nicht |
+| Die Kettennummer wiederholt sich oder springt zurück | Die Kettennummer des Eintrags liegt nicht hinter der davor |
+
+Die Hashes nutzen keinen geheimen Schlüssel. Wer in die Datenbank schreiben kann, könnte also einen Eintrag und jeden Hash danach neu berechnen. Das fällt nur gegen eine Kopie außerhalb der Datenbank auf: die Nummer und den Hash, die du notiert hast, oder die Hashes, die ein SIEM mit jedem Eintrag bekommen hat. Siehe [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
+
+Jede Prüfung schreibt den Audit-Eintrag „Audit-Protokoll geprüft“ mit ihrem Ergebnis. Mit der Kommandozeile:
+
+```bash
+neodesk audit verify
+```
+
+Eine vollständige Kette:
+
+```text quoted
+anchor.hash:
+anchor.seq: 0
+checked: 102
+first_seq: 1
+head.hash: 335fac18e814b69a534e151f850712df2be729d9180b82b63084e50b33a057bf
+head.seq: 102
+last_seq: 102
+ok: true
+sealed: 0
+```
+
+`head` ist der neueste Eintrag und `anchor` der letzte, den die Aufbewahrung gelöscht hat, 0, solange sie keinen gelöscht hat. Bei einer unterbrochenen Kette endet der Befehl mit dem Exit-Code 6 und dem Satz, der den Eintrag nennt, sodass eine geplante Prüfung Alarm schlagen kann.
+
+#### SIEM-Ziele {#siem-targets}
+
+Syslog-Empfänger, die jeden Audit-Eintrag und jede Anmeldung bekommen, sobald sie passieren, über TLS, TCP oder UDP, als JSON oder CEF. Siehe [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
 ## Sicherheitsprüfungen {#security-checks}
 

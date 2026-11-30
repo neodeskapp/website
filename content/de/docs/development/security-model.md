@@ -159,7 +159,7 @@ Die Datenbank selbst ist nicht verschlüsselt. Behandle sie, die env-Datei und j
 
 ## Audit-Trail {#audit-trail}
 
-Die Ereignisse des Servers (Anmeldungen, abgelehnte Registrierungen, erlaubte und verweigerte Sitzungen, Änderungen an Geräten, Konten und Einstellungen) und das eigene Audit-Protokoll der Konsole bleiben 90 Tage in der Datenbank. Jedes Ereignis des Servers nennt das Konto oder den API-Schlüssel, der gehandelt hat. Wo kein Konto gehandelt hat, etwa bei einer Anmeldung oder bei einem Gerät, nennt es die Adresse des Clients. `AUDIT_LOG_FILE` hängt die Ereignisse des Servers außerdem an eine Datei an.
+Die Ereignisse des Servers (Anmeldungen, abgelehnte Registrierungen, erlaubte und verweigerte Sitzungen, Änderungen an Geräten, Konten und Einstellungen) und das eigene Audit-Protokoll der Konsole bleiben 90 Tage in der Datenbank, oder so lange, wie die Aufbewahrung auf dem Tab **Weiterleitung** des Audit-Protokolls sagt. Jeder Eintrag des Audit-Protokolls ist in eine Hash-Kette versiegelt, die `neodesk audit verify` prüft, und kann beim Schreiben an ein SIEM gehen; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#hash-chain) und [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding). Jedes Ereignis des Servers nennt das Konto oder den API-Schlüssel, der gehandelt hat. Wo kein Konto gehandelt hat, etwa bei einer Anmeldung oder bei einem Gerät, nennt es die Adresse des Clients. `AUDIT_LOG_FILE` hängt die Ereignisse des Servers außerdem an eine Datei an.
 
 ## Releases {#releases}
 

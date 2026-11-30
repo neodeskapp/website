@@ -91,10 +91,10 @@ for one hour, and nothing gets installed.
 **Activity**, **Audit log** has the audit log: every sign-in, ban,
 approval and change to devices, people and settings, with the account, the
 time and the address. Filter it by kind, or search it for a person or a
-device. The server keeps these entries for 90 days; to keep the server's own
-events longer, write them to a file with `AUDIT_LOG_FILE`. See
-[Activity and audit log](/docs/console/activity) and
-[Monitoring](/docs/operations/monitoring#audit-entries).
+device. The server keeps these entries for 90 days unless you set another
+[retention](/docs/console/activity#retention), up to ten years, and can send
+each one to your SIEM as it is written; see
+[Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
 ![The audit log with sign-ins and device group changes](shot:security-audit)
 

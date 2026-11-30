@@ -41,7 +41,7 @@ VNC-Hosts in derselben Geräteliste.
 | Zwei-Faktor-Anmeldung | Ja | Ja, in jedem Bezahltarif |
 | LDAP und OIDC | Ja | Ab dem Tarif Basic |
 | Adressbuch | Persönliche Adressbücher und ein gemeinsames pro Organisation | Ja, in jedem Bezahltarif |
-| Protokolle | Aktionen in der Konsole, Ereignisse des Servers und die Verbindungs-, Dateiübertragungs- und Alarmeinträge der Clients. 90 Tage aufbewahrt | Verbindungs-, Dateiübertragungs-, Alarm- und Konsolenprotokolle. Wie viele Tage sie aufbewahrt werden, stellst du ein; 0 heißt unbegrenzt |
+| Protokolle | Aktionen in der Konsole, Ereignisse des Servers und die Verbindungs-, Dateiübertragungs- und Alarmeinträge der Clients. Aktionen in der Konsole und Ereignisse des Servers bleiben so lange, wie du einstellst, mit 0 bis jemand sie löscht, und können über syslog an ein SIEM gehen; die Einträge der Clients bleiben 90 Tage | Verbindungs-, Dateiübertragungs-, Alarm- und Konsolenprotokolle. Wie viele Tage sie aufbewahrt werden, stellst du ein; 0 heißt unbegrenzt |
 | Remote Desktop im Browser | NeoDesk Viewer, der im Browser läuft, in jeder Installation | Der selbst gehostete Web-Client, nur in Tarifen mit Benutzer × 10 + Geräte von mindestens 400 |
 | Relay-Server | Ein Relay, eingebaut in den Server | Verteilte Relay-Server in jedem Bezahltarif. Mit einer GeoLite2-Datenbank wählt der Server selbst das nächstgelegene Relay |
 | Support | Kostenlose Hilfe auf Discord und GitHub; bezahlter Support auf Anfrage über support@neode.sk | Kundensupport von RustDesk in jedem Bezahltarif |
@@ -60,11 +60,13 @@ VNC-Hosts in derselben Geräteliste.
 - **Mehrere Relays.** Jeder Bezahltarif hat verteilte Relay-Server, und der
   Server kann jede Verbindung zum nächstgelegenen schicken. NeoDesk gibt
   jedem Gerät eine Relay-Adresse.
-- **Längere Aufbewahrung.** Pro hält Protokolle so lange, wie du einstellst,
-  auch unbegrenzt. NeoDesk löscht seine Einträge nach 90 Tagen. Nur die
-  Ereignisse des Servers kann es zusätzlich mit `AUDIT_LOG_FILE` in eine Datei
-  schreiben, die du behältst; siehe
-  [Überwachung](/docs/operations/monitoring#audit-entries).
+- **Längere Aufbewahrung der Verbindungsprotokolle.** Pro hält Verbindungs-,
+  Dateiübertragungs- und Alarmprotokolle so lange, wie du einstellst, auch
+  unbegrenzt. NeoDesk hält diese Einträge der Clients 90 Tage. Nur sein
+  Audit-Protokoll und die Ereignisse des Servers folgen einer
+  [Aufbewahrung, die du einstellst](/docs/console/activity#retention), und sie
+  können zusätzlich an ein SIEM gehen; siehe
+  [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 - **Support vom Hersteller.** Jeder Bezahltarif enthält den Kundensupport von
   RustDesk. Bezahlten Support für NeoDesk gibt es auf Anfrage, ohne Tarif dahinter.
 

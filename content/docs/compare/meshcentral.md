@@ -38,7 +38,7 @@ MeshAgent devices and RDP or VNC hosts in one device list.
 | Sign-in | Password with authenticator codes, LDAP or Active Directory, OIDC | SAML, OAuth2 and OpenID Connect, LDAP; two-step sign-in with an authenticator app; YubiKey |
 | Tools on a device | Remote desktop with file transfer. On MeshAgent devices also a terminal, files, port relays and power commands | Desktop, Terminal and Files tabs, plus General, Events, Details, Intel AMT and Console tabs |
 | Recording | In NeoDesk Viewer, which runs in the browser, as a WebM file; on the server for MeshAgent sessions | "Record Session to file" in the Desktop tab |
-| Audit | An audit log of the console and the server's events, kept 90 days | The Events tab of each agent, "your audit log" |
+| Audit | An audit log of the console and the server's events, kept 90 days or as long as you set, sealed in a hash chain and sent to a SIEM over syslog | The Events tab of each agent, "your audit log" |
 | Asking for help | A quick support link, messages and tickets from NeoDesk Companion, and tickets by mail | MeshCentral Assistant, a tray tool that shows the agent's state and can send a help request |
 
 ## What MeshCentral does better

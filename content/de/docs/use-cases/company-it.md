@@ -96,11 +96,11 @@ Stunde, und installiert wird nichts.
 Unter **Aktivität**, **Audit-Protokoll** liegt das Audit-Protokoll:
 jede Anmeldung, Sperre, Genehmigung und Änderung an Geräten, Personen und
 Einstellungen, mit Konto, Zeit und Adresse. Filtere es nach Art, oder such
-nach einer Person oder einem Gerät. Der Server hält diese Einträge 90 Tage;
-willst du die Ereignisse des Servers länger behalten, schreib sie mit
-`AUDIT_LOG_FILE` zusätzlich in eine Datei. Siehe
-[Aktivität und Audit-Protokoll](/docs/console/activity) und
-[Überwachung](/docs/operations/monitoring#audit-entries).
+nach einer Person oder einem Gerät. Der Server hält diese Einträge 90 Tage,
+wenn du keine andere [Aufbewahrung](/docs/console/activity#retention)
+einstellst, bis zu zehn Jahre, und kann jeden Eintrag gleich beim Schreiben an
+dein SIEM senden; siehe
+[Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
 ![Das Audit-Protokoll mit Anmeldungen und Änderungen an Gerätegruppen](shot:security-audit)
 

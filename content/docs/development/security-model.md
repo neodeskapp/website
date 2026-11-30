@@ -160,7 +160,7 @@ The database itself is not encrypted. Treat it, the env file and every backup as
 
 ## Audit trail
 
-The server's events (sign-ins, refused registrations, sessions allowed and denied, changes to devices, accounts and settings) and the console's own audit log are kept in the database for 90 days. Each server event names the account or API key that acted, or the client's address where no account acted, as for a sign-in or a device. `AUDIT_LOG_FILE` also appends the server's events to a file.
+The server's events (sign-ins, refused registrations, sessions allowed and denied, changes to devices, accounts and settings) and the console's own audit log are kept in the database for 90 days, or as long as the retention on the audit log's **Forwarding** tab says. Each audit log entry is sealed into a hash chain that `neodesk audit verify` checks, and can go to a SIEM as it is written; see [Activity and audit log](/docs/console/activity#hash-chain) and [Forwarding to a SIEM](/docs/operations/siem-forwarding). Each server event names the account or API key that acted, or the client's address where no account acted, as for a sign-in or a device. `AUDIT_LOG_FILE` also appends the server's events to a file.
 
 ## Releases
 
