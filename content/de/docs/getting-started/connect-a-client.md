@@ -290,8 +290,12 @@ während es läuft, ersetzt es sich nie. Ist **Updates automatisch installieren*
 in den Einstellungen aus, zeigt Desktop neue Versionen auf seiner Startseite,
 und du installierst sie mit einem Klick auf **Update**. Ein Server kann die
 Einstellung für seine Geräte mit der Richtlinie **Updates automatisch
-installieren** ein- oder ausschalten. Der Companion aktualisiert sich noch
-nicht selbst.
+installieren** ein- oder ausschalten.
+
+Ein installierter NeoDesk Companion unter Windows aktualisiert sich genauso,
+aber über deinen Server statt über GitHub: Dein Server importiert jedes neue
+Companion-Release, und die Companions holen es dort ab. Siehe
+[Updates](/docs/console/companion#updates) auf der Seite zum Companion.
 
 NeoDesk Desktop und NeoDesk Companion installieren sich über eine vorhandene
 Installation, auch über eine aus der Zeit vor ihren jetzigen Namen, NeoDesk

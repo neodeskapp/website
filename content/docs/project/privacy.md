@@ -55,7 +55,7 @@ An invite link from **Add a computer** or **Quick support** opens a page with th
 
 ### NeoDesk Companion releases {alias=support-agents}
 
-**Import latest release** on the **NeoDesk Companion** tab of **Devices**, **Add computers** downloads the newest signed release of the Companion from neodeskapp/neodesk-client on GitHub, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. Nothing is fetched until someone clicks it.
+The server looks for a new signed release of the Companion on neodeskapp/neodesk-client on GitHub every six hours and imports it, or from the repository `NEODESK_COMPANION_RELEASE_REPO` names. An admin can pause this on the **NeoDesk Companion** tab of **Devices**, **Add computers**; **Import latest release** there imports right away, also while it is paused. Installed Companions download their updates from your server only, never from GitHub, and tell it which version they run.
 
 ### Mail
 

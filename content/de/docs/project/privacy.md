@@ -54,7 +54,7 @@ Ein Einladungslink aus **Computer hinzufügen** oder **Schnellhilfe** öffnet ei
 
 ### Releases von NeoDesk Companion {#neodesk-companion-releases alias=support-agents}
 
-**Neueste Version importieren** auf dem Tab **NeoDesk Companion** unter **Geräte**, **Computer hinzufügen** lädt das neueste signierte Release des Companions von neodeskapp/neodesk-client auf GitHub herunter, oder aus dem Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt. Bis jemand darauf klickt, wird nichts geholt.
+Der Server sucht alle sechs Stunden auf GitHub nach einem neuen signierten Release des Companions bei neodeskapp/neodesk-client, oder im Repository, das `NEODESK_COMPANION_RELEASE_REPO` nennt, und importiert es. Ein Admin kann das auf dem Tab **NeoDesk Companion** unter **Geräte**, **Computer hinzufügen** pausieren; **Neueste Version importieren** dort importiert sofort, auch während der Pause. Installierte Companions laden ihre Updates nur von deinem Server, nie von GitHub, und teilen ihm mit, welche Version sie haben.
 
 ### E-Mail {#mail}
 

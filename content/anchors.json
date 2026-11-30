@@ -1066,7 +1066,8 @@
 		"what-you-set",
 		"what-the-person-at-the-computer-sees",
 		"nobody-signed-in",
-		"in-the-audit-log"
+		"in-the-audit-log",
+		"updates"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",

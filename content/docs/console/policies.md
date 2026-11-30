@@ -96,9 +96,13 @@ Each group on the page says so in a note.
   connect without asking**, only when it is enrolled and the console is on
   HTTPS; see
   [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
-- No app applies the other settings yet. Features, the rest of Security, the
-  rest of Connection and Updates are saved and wait for a client release
-  that reads them.
+- NeoDesk Desktop and installed NeoDesk Companions apply **Install updates
+  automatically**. Desktop also applies **Update channel** when it is
+  **Stable** or **Beta**; **Development builds** reaches no app, which keeps
+  its own channel then. The apps get both with their next heartbeat.
+- No app applies the other settings yet. Features, the rest of Security and
+  the rest of Connection are saved and wait for a client release that reads
+  them.
 
 To turn sound off in sessions today, use an
 [access rule](/docs/console/devices#access-rules) with sound off, or switch off
