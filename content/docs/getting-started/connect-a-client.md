@@ -270,6 +270,14 @@ sudo zypper removerepo neodesk neodesk-testing
 
 ## Update the apps
 
+Installed NeoDesk Desktop on Windows and macOS updates itself. It installs a
+new version only right after the computer starts or someone signs in, and
+waits while a session is open. It never replaces itself later while it runs.
+With **Install updates automatically** turned off in Settings, Desktop shows
+new versions on its start page and you install them by clicking **Update**.
+A server can turn the setting on or off for its devices with the policy
+**Install updates automatically**. The Companion doesn't update itself yet.
+
 NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
 over one from before they had these names, NeoDesk Client and NeoDesk Support
 Agent. The computer keeps its ID, its server and its settings.
