@@ -84,7 +84,7 @@ receiver on the NeoDesk server itself needs the machine's network address, not
 | **Format** | `format` | `json` | `json` or `cef`, see below |
 | **Facility** | `facility` | `13` (log audit) | The syslog facility, 0 to 23 |
 | **App name** | `app_name` | `neodesk` | The APP-NAME field, at most 48 characters without spaces |
-| **Host name** | `hostname` | `NeoDesk` | The HOSTNAME field, at most 255 characters without spaces |
+| **Host name** | `hostname` | the console's name (Branding) | The HOSTNAME field, at most 255 characters; spaces become `_` |
 | **CA certificates** | `ca_pem` | The system's certificates | PEM certificates the receiver's certificate must chain to. TLS only |
 | **Certificate name** | `tls_server_name` | The address's host | The name the receiver's certificate must carry. TLS only |
 

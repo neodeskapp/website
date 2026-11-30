@@ -89,7 +89,7 @@ Netzwerkadresse der Maschine, nicht `127.0.0.1` oder `localhost`.
 | **Format** | `format` | `json` | `json` oder `cef`, siehe unten |
 | **Facility** | `facility` | `13` (log audit) | Die syslog-Facility, 0 bis 23 |
 | **App-Name** | `app_name` | `neodesk` | Das Feld APP-NAME, höchstens 48 Zeichen ohne Leerzeichen |
-| **Hostname** | `hostname` | `NeoDesk` | Das Feld HOSTNAME, höchstens 255 Zeichen ohne Leerzeichen |
+| **Hostname** | `hostname` | der Name der Konsole (Branding) | Das Feld HOSTNAME, höchstens 255 Zeichen; Leerzeichen werden zu `_` |
 | **CA-Zertifikate** | `ca_pem` | Die Zertifikate des Systems | PEM-Zertifikate, auf die das Zertifikat des Empfängers zurückgehen muss. Nur TLS |
 | **Zertifikatsname** | `tls_server_name` | Der Host der Adresse | Der Name, den das Zertifikat des Empfängers tragen muss. Nur TLS |
 
