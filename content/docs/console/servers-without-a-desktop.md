@@ -92,7 +92,8 @@ sudo neodesk --join "https://<server-address>/join/<invite-code>" --shell-user o
 ```
 
 On Windows Server the tab shows the same command for the installed
-`neodesk.exe`, to run in an elevated PowerShell:
+`neodesk.exe`, to run in an elevated PowerShell, again with your console's
+address for `<server-address>` and the link's code for `<invite-code>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --join https://<server-address>/join/<invite-code> --shell-user ops
@@ -101,7 +102,7 @@ On Windows Server the tab shows the same command for the installed
 | Flag | What it does |
 |---|---|
 | `--shell-user <account>` | The account terminal and file sessions run as. Left out: the account that ran `sudo`, on Windows the account of the elevated PowerShell. Without either, the shell stays closed until you set one in the console. On Windows a local account (`admin`) or a domain account (`CORP\admin`). |
-| `--allow-root-shell` | Lets the console set the shell user to root later, on Windows to SYSTEM. `--shell-user root` (`--shell-user SYSTEM`) allows it too. |
+| `--allow-root-shell` | Lets the console set the shell user to root later, on Windows to SYSTEM. `--shell-user root` allows it too, on Windows `--shell-user system`. |
 
 The link works once, for 24 hours.
 
@@ -124,7 +125,8 @@ the service, which registers with the token. The token leaves the file once
 the server answered.
 
 On Windows Server the same flags go to `neodesk.exe`, in an elevated
-PowerShell:
+PowerShell, with the same values for `<server-address>`, `<key>` and
+`<token>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --enroll --server <server-address>:21116 --key '<key>' --api https://<server-address> --token '<token>' --shell-user ops
@@ -154,7 +156,8 @@ the terminal asks for it. Set it on the server, with the password for
 sudo neodesk --password '<password>'
 ```
 
-On Windows, in an elevated PowerShell:
+On Windows, in an elevated PowerShell, with the password for
+`<password>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --password '<password>'

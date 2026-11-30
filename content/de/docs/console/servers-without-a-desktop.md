@@ -95,7 +95,9 @@ sudo neodesk --join "https://<server-address>/join/<invite-code>" --shell-user o
 ```
 
 Unter Windows Server zeigt der Tab denselben Befehl für das installierte
-`neodesk.exe`, auszuführen in einer PowerShell mit Administratorrechten:
+`neodesk.exe`, auszuführen in einer PowerShell mit Administratorrechten,
+wieder mit der Adresse deiner Konsole für `<server-address>` und dem Code
+des Links für `<invite-code>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --join https://<server-address>/join/<invite-code> --shell-user ops
@@ -104,7 +106,7 @@ Unter Windows Server zeigt der Tab denselben Befehl für das installierte
 | Option | Was sie tut |
 |---|---|
 | `--shell-user <account>` | Das Konto, unter dem Terminal- und Dateisitzungen laufen. Ohne Angabe: das Konto, das `sudo` ausgeführt hat, unter Windows das Konto der PowerShell mit Administratorrechten. Ohne beides bleibt die Shell zu, bis du in der Konsole eines setzt. Unter Windows ein lokales Konto (`admin`) oder ein Konto der Domäne (`CORP\admin`). |
-| `--allow-root-shell` | Erlaubt der Konsole, den Shell-Benutzer später auf root zu stellen, unter Windows auf SYSTEM. `--shell-user root` (`--shell-user SYSTEM`) erlaubt das ebenfalls. |
+| `--allow-root-shell` | Erlaubt der Konsole, den Shell-Benutzer später auf root zu stellen, unter Windows auf SYSTEM. `--shell-user root` erlaubt das ebenfalls, unter Windows `--shell-user system`. |
 
 Der Link funktioniert einmal, 24 Stunden lang.
 
@@ -127,7 +129,8 @@ Dienst neu, der sich mit dem Token registriert. Das Token verlässt die Datei,
 sobald der Server geantwortet hat.
 
 Unter Windows Server gehen dieselben Optionen an `neodesk.exe`, in einer
-PowerShell mit Administratorrechten:
+PowerShell mit Administratorrechten, mit denselben Werten für
+`<server-address>`, `<key>` und `<token>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --enroll --server <server-address>:21116 --key '<key>' --api https://<server-address> --token '<token>' --shell-user ops
@@ -158,7 +161,8 @@ fragt das Terminal danach. Setze es auf dem Server, mit dem Passwort für
 sudo neodesk --password '<password>'
 ```
 
-Unter Windows, in einer PowerShell mit Administratorrechten:
+Unter Windows, in einer PowerShell mit Administratorrechten, mit dem
+Passwort für `<password>`:
 
 ```powershell
 & "$env:ProgramFiles\NeoDesk Headless\neodesk.exe" --password '<password>'
