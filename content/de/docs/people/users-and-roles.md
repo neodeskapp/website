@@ -124,6 +124,7 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | Abrechnung ansehen, Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
 | Abrechnungspakete und Verträge verwalten, Abrechnungsdaten exportieren | Nein | Ja | Nein | Nein |
 | Aufzeichnungen ansehen, Aufzeichnungen herunterladen, Aufzeichnungen löschen, Aufzeichnungsregeln festlegen | Nein | Ja | Nein | Nein |
+| Aufzeichnungen sperren (Legal Hold) | Nein | Nein | Nein | Nein |
 | CDAP-Geräte ansehen | Nein | Ja | Ja | Ja |
 | Befehle an CDAP-Geräte senden | Nein | Ja | Ja | Nein |
 | Terminal auf CDAP-Geräten, Dateien auf CDAP-Geräten | Nein | Ja | Nein | Nein |

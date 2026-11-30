@@ -6,7 +6,7 @@ fold: true
 quoted: true
 ---
 
-Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 715 Befehle in 64 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
+Die Referenz aller Befehle der Kommandozeile neodesk, erzeugt aus der Befehlstabelle des Servers: 717 Befehle in 64 Gruppen. Jede Gruppe hat eine Seite mit ihren Befehlen, deren Argumenten und Flags, der Berechtigung, die jeder braucht, und der Route der Konsole, die er aufruft.
 
 Der Text unten und auf den Seiten der Gruppen steht auf Englisch, so wie die Kommandozeile selbst ihn mit `--help` zeigt.
 
@@ -78,7 +78,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [pairing](/docs/command-line/reference/pairing) | Pairing codes for NeoDesk Desktop and NeoDesk Companion | 5 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections and client features each account may use | 5 |
 | [policies](/docs/command-line/reference/policies) | Organization policies and device attestation | 16 |
-| [recordings](/docs/command-line/reference/recordings) | Session recordings kept on the server: list, download, delete, rules and storage | 12 |
+| [recordings](/docs/command-line/reference/recordings) | Session recordings kept on the server: list, download, delete, legal holds, rules and storage | 14 |
 | [registrations](/docs/command-line/reference/registrations) | Devices that asked to register | 7 |
 | [remote](/docs/command-line/reference/remote) | Remote sessions in progress | 1 |
 | [remote-targets](/docs/command-line/reference/remote-targets) | RDP and VNC targets | 11 |

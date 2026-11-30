@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 715 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 717 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -77,7 +77,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [pairing](/docs/command-line/reference/pairing) | Pairing codes for NeoDesk Desktop and NeoDesk Companion | 5 |
 | [panel-access](/docs/command-line/reference/panel-access) | Which console sections and client features each account may use | 5 |
 | [policies](/docs/command-line/reference/policies) | Organization policies and device attestation | 16 |
-| [recordings](/docs/command-line/reference/recordings) | Session recordings kept on the server: list, download, delete, rules and storage | 12 |
+| [recordings](/docs/command-line/reference/recordings) | Session recordings kept on the server: list, download, delete, legal holds, rules and storage | 14 |
 | [registrations](/docs/command-line/reference/registrations) | Devices that asked to register | 7 |
 | [remote](/docs/command-line/reference/remote) | Remote sessions in progress | 1 |
 | [remote-targets](/docs/command-line/reference/remote-targets) | RDP and VNC targets | 11 |

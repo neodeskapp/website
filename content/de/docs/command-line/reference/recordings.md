@@ -1,17 +1,19 @@
 ---
 title: neodesk recordings
-description: 12 Befehle. Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Regeln und Speicher.
+description: 14 Befehle. Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Sperren (Legal Hold), Regeln und Speicher.
 order: 41
 quoted: true
 ---
 
-Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Regeln und Speicher.
+Sitzungsaufzeichnungen auf dem Server: auflisten, herunterladen, löschen, Sperren (Legal Hold), Regeln und Speicher.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk recordings --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
 
 ## neodesk recordings delete
 
 Delete a recording and its file.
+
+A recording under a legal hold is refused until the hold is lifted (recordings release).
 
 ```text quoted
 neodesk recordings delete <id> [flags]
@@ -43,6 +45,30 @@ Needs recording.download; only reads. Calls `GET /api/recordings/{id}/download`.
 neodesk recordings download 3f2a... --output session.webm
 ```
 
+## neodesk recordings hold
+
+Put a recording on legal hold, with a reason, or change the reason of a hold.
+
+A held recording is kept past its retention and can't be deleted until the hold is lifted. Setting and changing a hold are in the audit log with the reason.
+
+```text quoted
+neodesk recordings hold <id> --reason REASON [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The recording ID |
+
+| Flag | What it is |
+|---|---|
+| `--reason REASON` | why the recording is held, at most 500 characters (required) |
+
+Needs recording.hold; changes something: needs a token with read and write access. Calls `PUT /api/recordings/{id}/hold`.
+
+```bash quoted
+neodesk recordings hold 3f2a... --reason "Case 2026-17, keep until the court decides"
+```
+
 ## neodesk recordings list
 
 List recordings, newest first: device, person, kind, length and size.
@@ -61,6 +87,7 @@ neodesk recordings list [flags]
 | `--to TO` | started on or before this date or time |
 | `--device-id DEVICE_ID` | only this device |
 | `--session-id N` | only this connection session |
+| `--held true\|false` | true: only recordings under a legal hold, false: only those without one |
 | `--limit N` | how many, 1 to 500 (default 100) |
 | `--offset N` | skip this many |
 
@@ -69,7 +96,24 @@ Needs recording.view; only reads. Calls `GET /api/recordings`.
 ```bash quoted
 neodesk recordings list --device reception --from 2026-11-01
 neodesk recordings list --person anna --json
+neodesk recordings list --held true
 ```
+
+## neodesk recordings release
+
+Lift the legal hold of a recording: its retention applies again and it can be deleted.
+
+Lifting a hold is in the audit log with the reason the hold had.
+
+```text quoted
+neodesk recordings release <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The recording ID |
+
+Needs recording.hold; changes something: needs a token with read and write access. Calls `DELETE /api/recordings/{id}/hold`.
 
 ## neodesk recordings rule
 

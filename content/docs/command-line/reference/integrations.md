@@ -40,6 +40,7 @@ neodesk integrations create -f kind=discord -f name=Alerts -F 'events=["alert.ra
 neodesk integrations create -f kind=ntfy -f name=Phone -F 'events=["alert.raised"]' -F 'settings={"topic":"neodesk-alerts","priority":4}'
 neodesk integrations create -f kind=gotify -f name=Gotify -F 'events=["alert.raised"]' -F 'settings={"server":"https://gotify.example.com"}' -F 'secrets={"token":"<application token>"}'
 neodesk integrations create -f kind=pushover -f name=On-call -F 'events=["alert.raised"]' -F 'secrets={"user_key":"<user or group key>","app_token":"<API token>"}'
+neodesk integrations create -f kind=syslog -f name=SIEM -f url=tls://siem.example.com:6514 -F 'events=["audit.entry","signin.succeeded","signin.failed","signin.locked_out"]' -F 'settings={"format":"cef"}'
 ```
 
 ## neodesk integrations delete

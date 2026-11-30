@@ -1,6 +1,6 @@
 ---
 title: Session recordings
-description: Keep recordings of remote sessions on the server, decide who is recorded, and find, play, download and delete recordings.
+description: Keep recordings of remote sessions on the server, decide who is recorded, find, play, download and delete recordings, and put them on legal hold.
 order: 8.2
 icon: video_library
 related: /docs/console/settings/recordings, /docs/console/remote-in-browser, /docs/people/users-and-roles
@@ -84,9 +84,11 @@ targets and MeshAgents have no such window.
 
 The list shows the newest first, 50 to a page: the device, the person who
 connected, when it started, its length, the kind of session, its size and
-its state. **Device** searches the device's ID and name, **Person** the
-account's name, **From** and **To** the start date. Accounts that don't see
-every device see only the recordings of the devices they see.
+its state, and **Legal hold** in the **Hold** column for a recording under
+a [legal hold](#legal-hold). **Device** searches the device's ID and name,
+**Person** the account's name, **From** and **To** the start date, and
+**Legal hold** filters by **All**, **Held** or **Not held**. Accounts that
+don't see every device see only the recordings of the devices they see.
 
 Two other ways in:
 
@@ -104,14 +106,36 @@ the terminal exactly as it was at that moment.
 **Download** (needs **Download recordings**) saves the file:
 `neodesk-<device>-<time>.webm`, `.mp4` or `.cast`. A `.cast` file plays with
 asciinema. **Delete** (needs **Delete recordings**) removes the recording
-and its file from the server for good.
+and its file from the server for good. A recording under a legal hold has
+no **Delete**.
+
+## Legal hold
+
+A legal hold keeps a recording, for example for a court case or a
+complaint: a held recording stays past its retention, and nobody can delete
+it until the hold is lifted.
+
+- **Put on hold** in the recording's panel (needs **Put recordings on legal
+  hold**) asks for the reason, at most 500 characters. The panel then shows
+  **Legal hold** with when, by whom and why, and the list's **Hold** column
+  shows **Legal hold** with the same on hover. Everyone with **Watch
+  recordings** sees the hold.
+- **Change reason** gives a held recording a new reason.
+- **Lift hold** ends the hold. The recording follows its retention again;
+  one past it goes at the next check, within a minute.
+
+While the hold lasts, the console, the API (`DELETE /api/recordings/<id>`
+answers 409 with the code `recording_held`), the command line and the
+NeoDesk app can't delete the recording, and a restore of a full backup
+leaves it and its hold as they are.
 
 ## Retention
 
 Recordings are deleted after their organization's retention, 90 days by
 default; 0 keeps them until someone deletes them. A device without an
 organization follows the server's retention. The server checks every
-minute.
+minute. Recordings under a legal hold stay, and they don't hold up the
+deletion of the others.
 
 ## Permissions
 
@@ -121,6 +145,14 @@ minute.
 | **Download recordings** (`recording.download`) | Download (needs Watch recordings) | Super admin, Global admin |
 | **Delete recordings** (`recording.delete`) | Delete (needs Watch recordings) | Super admin, Global admin |
 | **Set recording rules** (`recording.manage`) | The rules in Settings, Recordings | Super admin, Global admin |
+| **Put recordings on legal hold** (`recording.hold`) | Put on hold, Change reason and Lift hold (needs Watch recordings) | Super admin |
+
+Only Super admin and Administrator have **Put recordings on legal hold** by
+default. A Super admin can tick it for another role, or for a
+[custom role](/docs/people/permissions#custom-roles), on **Roles and
+permissions**. While Global admin doesn't have it, a Global admin can't
+give a role that does (see
+[who can give which role](/docs/people/users-and-roles#who-can-give-which-role)).
 
 The storage settings need **Change server settings**.
 
@@ -138,9 +170,14 @@ The storage settings need **Change server settings**.
 | Recording broken off (`recording_interrupted`) | The server ends a recording that got no more pieces |
 | Session not recorded: the computer doesn't allow recording (`recording_refused_by_device`) | A session that the rule records ran unrecorded because **Allow recording session** is off on the computer |
 | Recording deleted after its retention (`recording_expired`) | The retention removes a recording |
+| Recording put on legal hold (`recording_hold_set`) | Someone puts a recording on hold; the entry has the recording, the device and the reason |
+| Legal hold reason changed (`recording_hold_changed`) | Someone gives a held recording a new reason |
+| Legal hold lifted (`recording_hold_lifted`) | Someone lifts a hold; the entry has the reason the hold had |
 
 ## Command line
 
-`neodesk recordings` lists, shows, downloads and deletes recordings and
-sets the rules and the storage; see the
+`neodesk recordings` lists, shows, downloads and deletes recordings, puts
+them on legal hold and lifts the hold (`recordings hold <id> --reason ...`,
+`recordings release <id>`, `recordings list --held true`), and sets the
+rules and the storage; see the
 [command reference](/docs/command-line/reference/recordings).
