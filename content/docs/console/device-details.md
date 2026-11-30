@@ -23,6 +23,7 @@ The panel shows only the tabs that apply to the device:
 | **Hardware** and **Metrics** | Every device except RDP/VNC targets |
 | **Live data** | Every device except RDP/VNC targets, NeoDesk Companion and deleted devices |
 | **Tags & notes** | Every device |
+| **Fields** | When the device has a [device field](/docs/console/device-fields) you can see |
 | **Actions** | When your account may do at least one thing with the device |
 
 ### Overview
@@ -70,6 +71,14 @@ Starting and stopping services and ending processes need permission to connect t
 ### Tags & notes
 
 Tags change as soon as you add or remove one. Type a tag and press Enter or **Add**, or pick one that other devices use. Removing a tag here takes it off this device only. The note has its own **Save** button. Without permission to edit devices, both are read-only.
+
+### Fields
+
+The values of the [device fields](/docs/console/device-fields) the device has, in the order of **Settings**, **Device fields**, each with its help text. Dates and numbers show as your console language writes them, links open in a new tab, and a choice field with several values lists them all. A value the device takes from the field's default is marked **Default**, a field without a value says **Not set**, and a restricted field carries the mark **Restricted**.
+
+![The Fields tab of reception-01: Customer, Contract end, Location, Asset number, Warranty until, Managed backup, a restricted Contract price and the clinic's Treatment room](shot:device-fields-panel)
+
+**Change values** turns the list into a form with an input for each type: a calendar for dates, a check box for yes/no, a list or check boxes for choices. **Save** sends only what changed. A value that doesn't fit its field shows the reason under its input, and nothing is saved until it fits. Changing values needs **Edit device fields**; a deleted device's values can't be changed. Every change goes into the audit log with the old and the new value, for a restricted field only that it changed.
 
 ### Actions
 

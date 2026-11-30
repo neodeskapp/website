@@ -27,6 +27,7 @@ Aufzeichnungen, Benachrichtigungskanäle und Webhooks.
 | **Schnellhilfe** | Das Rückmeldeformular nach einer Schnellhilfe-Sitzung | [Rückmeldung nach der Schnellhilfe](/docs/console/quick-support/feedback) |
 | **Aufzeichnungen** | Wer aufgezeichnet wird, das Wasserzeichen, und wie lange und wo Aufzeichnungen bleiben | [Aufzeichnungseinstellungen](/docs/console/settings/recordings) |
 | **Integrationen** | Webhooks und Benachrichtigungskanäle für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover | [Webhooks](/docs/console/settings/webhooks), [Benachrichtigungskanäle](/docs/console/settings/notification-channels) |
+| **Gerätefelder** | Die Felder, die jedes Gerät hat, etwa der Kunde oder das Vertragsende | [Gerätefelder](/docs/console/device-fields) |
 
 Sicherungen, Updates und die Konfigurationsdateien sind Seiten des Bereichs
 **Server**; siehe [Backup und Wiederherstellung](/docs/operations/backup) und
@@ -36,7 +37,8 @@ Sicherungen, Updates und die Konfigurationsdateien sind Seiten des Bereichs
 
 **Allgemein**, **Darstellung** und **Branding** öffnen sich für jedes Konto.
 Jeder andere Tab braucht **Servereinstellungen ändern**, das Konten mit den
-Rollen Super-Admin und Serveradministrator standardmäßig haben. Auf
+Rollen Super-Admin und Serveradministrator standardmäßig haben, außer
+**Gerätefelder**, der **Gerätefelder bearbeiten** braucht. Auf
 **Allgemein** sehen Personen ohne diese Berechtigung weniger.
 
 **Darstellung** und **Branding** ändern braucht **Darstellung und Branding

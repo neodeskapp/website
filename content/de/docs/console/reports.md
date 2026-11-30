@@ -54,6 +54,17 @@ und für welchen Zeitraum. Er wird erst aufbewahrt, wenn du ihn speicherst.
 **Rohdaten (JSON)** unter dem Bericht zeigt die Daten so, wie der Server sie
 geschickt hat.
 
+### Gerätefelder in Berichten {#device-fields-in-reports}
+
+Hat der Server [Gerätefelder](/docs/console/device-fields), hat **Bericht erstellen** einen Abschnitt **Gerätefelder** für die Berichte **Geräte** und **Sicherheit**:
+
+- **Spalten**: die Felder, die Spalten der Geräteliste des Berichts werden, also der Liste der Geräte in **Geräte** und der gesperrten Geräte in **Sicherheit**. Bis zu 20.
+- **Geräte gruppieren nach**: ein Feld für den Bericht **Geräte**. Der Bericht beginnt dann mit einer Tabelle der Gruppen, zum Beispiel **Geräte nach Customer**, mit der Zahl der Geräte jeder Gruppe und wie viele davon online, offline und gesperrt sind. Geräte ohne Wert zählen unter **Kein Wert**. Die Geräteliste darunter, **Geräte mit ihren Feldern**, ist nach der Gruppe sortiert.
+
+![Ein Bericht Geräte, gruppiert nach Customer: vier Kunden und Kein Wert mit ihren Gerätezahlen und darunter die Geräte mit Customer, Contract end und Location](shot:reports-fields)
+
+Der Bericht zeigt nur Felder, die du sehen kannst. Der CSV-Download und das JSON enthalten die Feldspalten auch.
+
 ## Herunterladen und speichern {#download-and-save}
 
 - **Herunterladen** bietet den Bericht **Als JSON** an, mit allen Teilen, oder
@@ -85,6 +96,11 @@ Super-Admin, Administrator und Globaler Administrator.
   jede andere Adresse; diese Mails sind in der Standardsprache der Konsole.
 - **Format**: die Haupttabelle des Berichts als CSV-Datei im Anhang der Mail.
   Berichte haben kein PDF.
+- **Gerätefelder**: die Spalten und die Gruppierung eines Berichts **Geräte**
+  oder **Sicherheit**, wie unter
+  [Gerätefelder in Berichten](#device-fields-in-reports). Ein Feld, das der
+  Besitzer des Zeitplans nicht mehr sehen darf, fehlt, und der Bericht geht
+  trotzdem raus.
 
 Der Zeitraum folgt dem Zeitplan. Eine tägliche Mail deckt den Vortag ab, eine
 wöchentliche die sieben Tage vor dem Tag, an dem sie rausgeht, und eine
@@ -125,6 +141,8 @@ dieselben Diagramme wie im Widget **Verlauf** auf
 ## Über die Kommandozeile {#from-the-command-line}
 
 `neodesk reports` erstellt dieselben Berichte, schreibt die Haupttabelle als CSV
-und verwaltet gespeicherte Kopien und ihre Zeitpläne: `schedule-set` legt einen
+und verwaltet gespeicherte Kopien und ihre Zeitpläne. `--fields` und
+`--group-by` nehmen Gerätefelder auf, und `reports device-fields` listet die
+Felder, die du wählen kannst. Für Zeitpläne: `schedule-set` legt einen
 fest, `schedule-send` mailt den Bericht sofort. Siehe
 [neodesk reports](/docs/command-line/reference/reports).

@@ -15,8 +15,11 @@ Gerätezugriff erlaubt.
 
 Jede Zeile ist ein Gerät, das einen Inventarbericht gesendet hat: Name und ID,
 **Betriebssystem**, die **CPU** mit Kernen und Last, der belegte
-**Arbeitsspeicher**, die Zahl der **Laufwerke** und die **Letzte Meldung**. Die
-Suche findet Geräte nach Name, ID, System oder Prozessor. **Aktualisieren**
+**Arbeitsspeicher**, die Zahl der **Laufwerke** und die **Letzte Meldung**. Unter
+dem Namen des Geräts stehen die ersten drei
+[Gerätefelder](/docs/console/device-fields), die du sehen kannst, und wie viele
+weitere die Geräteseite hat. Die Suche findet Geräte nach Name, ID, System oder
+Prozessor. **Aktualisieren**
 lädt die Liste neu.
 
 Ein Klick auf eine Zeile öffnet den Seitenbereich des Geräts auf dem Tab

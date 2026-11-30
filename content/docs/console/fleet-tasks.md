@@ -55,6 +55,13 @@ Click **Create task**:
 - **Task** name and **Type**.
 - **Devices**: device IDs or group names, separated by commas. `org:` with an
   organization's ID, `group:` and `tag:` with a name pick all their devices.
+  `field:` with a key, an operator and a value picks the devices whose
+  [device field](/docs/console/device-fields) has that value, for example
+  `field:customer:eq:Kestrel Freight` or `field:contract_end:max:2027-03-31`.
+  The operators are `eq`, `contains`, `min` and `max`, and
+  `field:<key>:empty` and `field:<key>:notempty` need no value. Like every
+  other entry, several `field:` entries add up. A
+  [field group](/docs/console/devices#field-groups) is named like any group.
   A task can name up to 500 entries.
 - When it runs: **Right away**, **Once, at a set time**, or **Repeating
   (cron)** with a cron expression such as `*/5 * * * *`. The server reads the
@@ -71,6 +78,11 @@ Click **Create task**:
 | **Restart** | A restart of the computer one minute later, with a notice | Nothing |
 | **Copy file** | A download to a path on the computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, with `"sha256"` to check the file |
 | **Change registry** | An import of the text as a .reg file, on Windows only | The registry entries |
+
+A `field:` entry can only name a field you can see. To accounts that don't see
+the field, such as a restricted one, the task shows the entry as
+`field:(hidden)`, and only an account that sees the field may change the
+task. A scheduled run picks the devices by their values at that moment.
 
 Click a task to see its last run computer by computer: the state, the exit
 code, the attempt and when it finished, and below that what the computers

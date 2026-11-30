@@ -1,0 +1,6 @@
+id;customer;location;asset_number;contract_end
+900100008;Kestrel Freight;Warehouse, office;FH-02210;2027-06-30
+900100009;;Warehouse, gate 1;-;
+900100012;Fernhill IT;Server room, rack C;;2027-04-31
+900100099;Mossgate Labs;Lab 3;;
+900100025;Mossgate Labs;Lab 2;FH-02214;2028-01-31

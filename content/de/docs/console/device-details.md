@@ -22,6 +22,7 @@ Der Bereich zeigt nur die Tabs, die zum Gerät passen:
 | **Hardware** und **Metriken** | Jedem Gerät außer RDP/VNC-Zielen |
 | **Live-Daten** | Jedem Gerät außer RDP/VNC-Zielen, NeoDesk Companion und gelöschten Geräten |
 | **Tags und Notizen** | Jedem Gerät |
+| **Felder** | Wenn das Gerät ein [Gerätefeld](/docs/console/device-fields) hat, das du sehen kannst |
 | **Aktionen** | Wenn dein Konto mindestens eine Sache mit dem Gerät tun darf |
 
 ### Übersicht {#overview}
@@ -69,6 +70,14 @@ Dienste starten und beenden und Prozesse beenden brauchen die Berechtigung, sich
 ### Tags und Notizen {#tags--notes}
 
 Tags ändern sich sofort, wenn du einen hinzufügst oder entfernst. Tippe einen Tag ein und drücke Enter oder **Hinzufügen**, oder wähle einen, den andere Geräte nutzen. Entfernst du hier einen Tag, verschwindet er nur von diesem Gerät. Die Notiz hat eine eigene Schaltfläche **Speichern**. Ohne die Berechtigung, Geräte zu bearbeiten, kannst du beides nur lesen.
+
+### Felder {#fields}
+
+Die Werte der [Gerätefelder](/docs/console/device-fields), die das Gerät hat, in der Reihenfolge unter **Einstellungen**, **Gerätefelder**, jeder mit seinem Hilfetext. Datumsangaben und Zahlen stehen so da, wie deine Konsolensprache sie schreibt, Links öffnen sich in einem neuen Tab, und ein Auswahlfeld mit mehreren Werten listet sie alle. Ein Wert, den das Gerät vom Standardwert des Felds hat, ist mit **Standard** markiert, ein Feld ohne Wert sagt **Nicht gesetzt**, und ein eingeschränktes Feld trägt die Markierung **Eingeschränkt**.
+
+![Der Tab Felder von reception-01: Customer, Contract end, Location, Asset number, Warranty until, Managed backup, ein eingeschränktes Contract price und der Treatment room der Praxis](shot:device-fields-panel)
+
+**Werte ändern** macht aus der Liste ein Formular mit einer Eingabe je Typ: einem Kalender für Datumsangaben, einem Kontrollkästchen für Ja/Nein, einer Liste oder Kontrollkästchen für Auswahlfelder. **Speichern** schickt nur, was sich geändert hat. Ein Wert, der nicht zu seinem Feld passt, zeigt den Grund unter seiner Eingabe, und nichts wird gespeichert, bis er passt. Werte ändern braucht **Gerätefelder bearbeiten**; die Werte eines gelöschten Geräts lassen sich nicht ändern. Jede Änderung kommt mit altem und neuem Wert ins Audit-Log, bei einem eingeschränkten Feld nur, dass es sich geändert hat.
 
 ### Aktionen {#actions}
 
