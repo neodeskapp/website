@@ -53,6 +53,58 @@ For CDAP device agents, `CDAP_TLS_REQUIRED=Y` with `TLS_CERT` and `TLS_KEY` turn
 - An account can be signed in on up to 10 browsers at once; a sign-in beyond that signs out the one used longest ago. To allow one session per account, turn on **One session per account** under **Settings**, **Sign-in**. Everyone checks their own browsers under **Signed-in devices** and signs out the ones they don't know; see [Your account](/docs/people/your-account). A session ends after 30 minutes without activity and 24 hours after sign-in. `SESSION_MAX_PER_USER`, `SESSION_IDLE_TIMEOUT` and `SESSION_MAX_AGE` change that; see [Configuration](/docs/operations/configuration#console-sessions-and-logs). The **Hardening** tab under **Activity**, **Security checks** shows the values the server runs with.
 - The sign-in limits and lockouts are in [Sign-in and rate limits](/docs/operations/configuration#sign-in-and-rate-limits). Behind a proxy they need `TRUST_PROXY`.
 
+## Allowed networks
+
+**Settings**, **Sign-in**, **Allowed networks** keeps the console to the networks you name: IPv4 and IPv6 addresses and CIDR ranges, one per line, such as `192.0.2.10` or `198.51.100.0/24`. Leave it empty and every network may sign in, which is the default.
+
+![Settings, Sign-in, Allowed networks: the list of addresses and ranges, with the address the console sees you at under the field](https://img.rath.li/neodeskapp/website/docs-allow-from/allow-from-en-light-27daa3e1.png "1000x180")
+
+- A sign-in from any other address is refused before the password is checked: password, directory (LDAP), the second factor, passkeys, OIDC and SAML. The sign-in page says `You can't sign in to this console from your network.`, the same for every account, and the audit log gets **Sign-in refused: network not allowed**.
+- It applies at once. A browser that is signed in from outside the list is signed out at its next request, and the sign-in page says why.
+- The address is the one the [sign-in limits](/docs/operations/configuration#sign-in-and-rate-limits) count. Behind a reverse proxy, set `TRUST_PROXY`, or every request comes from the proxy's address.
+- API tokens, NeoDesk Desktop and the devices are not affected. For scripts on the API port, `API_ALLOW_FROM` does the same; see [Configuration](/docs/operations/configuration#security).
+- The row shows the address the console sees you at. A list that leaves it out is not saved, so you can't lock yourself out from the console. Saving writes **Allowed networks changed** to the audit log, with the old and the new list.
+- `CONSOLE_ALLOW_FROM` in the env file, with commas between the entries, decides over the list in the console. The field then shows it and can't be changed there. An entry that is not an address or range lets only the server itself sign in, and the field says why.
+
+### When the list locks you out
+
+When nobody can reach the console from inside the list any more, someone with a shell on the server empties the saved list, and every network may sign in again within a few seconds. The command writes an audit entry.
+
+Docker, in the folder with the compose file (`/opt/neodesk/docker` for the script):
+
+```bash
+cd /opt/neodesk/docker
+sudo docker compose exec -u neodesk neodesk neodesk-server console-allow-from clear
+```
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server console-allow-from clear
+```
+
+Windows, in PowerShell as Administrator:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+& C:\NeoDesk\neodesk-server.exe console-allow-from clear
+```
+
+Kubernetes:
+
+```bash
+kubectl -n neodesk exec deploy/neodesk -- neodesk-server console-allow-from clear
+```
+
+On a machine with the `neodesk` command line, `neodesk local console-allow-from clear` runs the same command. `console-allow-from status` prints the list in force. When `CONSOLE_ALLOW_FROM` sets the list, the command changes nothing and says so: edit the env file and restart the server instead.
+
+With the command line and a full API token, where `<networks>` is the list with commas between the entries, including the address you work from:
+
+```bash
+neodesk settings console-allow-from
+neodesk settings console-allow-from-set --allow-from <networks>
+```
+
 ## Close what you don't use
 
 - Open only the ports in [Ports and firewall](/docs/operations/ports), and 21118 and 21119 only for clients that use WebSocket.

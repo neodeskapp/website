@@ -673,6 +673,8 @@
 		"neodesk-settings-connection-mode",
 		"neodesk-settings-connection-mode-restart",
 		"neodesk-settings-connection-mode-set",
+		"neodesk-settings-console-allow-from",
+		"neodesk-settings-console-allow-from-set",
 		"neodesk-settings-console-sessions",
 		"neodesk-settings-console-sessions-set",
 		"neodesk-settings-device-scope",
@@ -1881,7 +1883,9 @@
 		"sign-in",
 		"close-what-you-dont-use",
 		"block-addresses-and-devices",
-		"protect-the-secrets"
+		"protect-the-secrets",
+		"allowed-networks",
+		"when-the-list-locks-you-out"
 	],
 	"operations/server-status": [
 		"overview",

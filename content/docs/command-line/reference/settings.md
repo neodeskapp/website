@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 53 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
+description: 55 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
 order: 52
 quoted: true
 icon: settings
@@ -136,6 +136,38 @@ neodesk settings connection-mode-set [flags]
 ```
 
 Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/connection-mode`.
+
+## neodesk settings console-allow-from
+
+Show the networks that may sign in to the console.
+
+allow_from is the list in force, empty for every network; source says what decides it: setting (Settings, Sign-in), env (CONSOLE_ALLOW_FROM in the server's environment, env_value) or none. saved is the list saved in the settings, your_address the address the server sees you at.
+
+```text quoted
+neodesk settings console-allow-from [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/console-allow-from`.
+
+## neodesk settings console-allow-from-set
+
+Set the networks that may sign in to the console.
+
+IPv4 and IPv6 addresses and CIDR ranges, separated by commas; an empty list lets every network sign in again. It applies at once: console sessions from outside the list end. A list without your own address is refused, and so is a save while CONSOLE_ALLOW_FROM sets the list. API tokens are not affected. Needs a full token. Locked out: run neodesk local console-allow-from clear on the server.
+
+```text quoted
+neodesk settings console-allow-from-set --allow-from ALLOW_FROM [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--allow-from ALLOW_FROM` | addresses and ranges, comma-separated; empty for every network (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/console-allow-from`.
+
+```bash quoted
+neodesk settings console-allow-from-set --allow-from 192.0.2.0/24,2001:db8::/32
+```
 
 ## neodesk settings console-sessions
 

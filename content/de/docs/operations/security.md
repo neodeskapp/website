@@ -52,6 +52,58 @@ Für CDAP-Geräte-Agents schaltet `CDAP_TLS_REQUIRED=Y` mit `TLS_CERT` und `TLS_
 - Ein Konto kann auf bis zu 10 Browsern gleichzeitig angemeldet sein; eine Anmeldung darüber hinaus meldet den am längsten nicht verwendeten ab. Für eine Sitzung pro Konto schalte **Eine Sitzung pro Konto** unter **Einstellungen**, **Anmeldung** ein. Jede Person prüft ihre eigenen Browser unter **Angemeldete Geräte** und meldet die ab, die sie nicht kennt; siehe [Dein Konto](/docs/people/your-account). Eine Sitzung endet nach 30 Minuten ohne Aktivität und 24 Stunden nach der Anmeldung. `SESSION_MAX_PER_USER`, `SESSION_IDLE_TIMEOUT` und `SESSION_MAX_AGE` ändern das; siehe [Konfiguration](/docs/operations/configuration#console-sessions-and-logs). Der Tab **Härtung** unter **Aktivität**, **Sicherheitsprüfungen** zeigt die Werte, mit denen der Server läuft.
 - Die Anmeldelimits und Sperren stehen unter [Anmeldung und Ratenlimits](/docs/operations/configuration#sign-in-and-rate-limits). Hinter einem Proxy brauchen sie `TRUST_PROXY`.
 
+## Erlaubte Netzwerke {#allowed-networks}
+
+**Einstellungen**, **Anmeldung**, **Erlaubte Netzwerke** beschränkt die Konsole auf die Netzwerke, die du nennst: IPv4- und IPv6-Adressen und CIDR-Bereiche, eine pro Zeile, etwa `192.0.2.10` oder `198.51.100.0/24`. Bleibt die Liste leer, kann sich jedes Netzwerk anmelden; so ist es voreingestellt.
+
+![Einstellungen, Anmeldung, Erlaubte Netzwerke: die Liste der Adressen und Bereiche, unter dem Feld die Adresse, unter der die Konsole dich sieht](https://img.rath.li/neodeskapp/website/docs-allow-from/allow-from-de-light-523fc09c.png "1000x181")
+
+- Eine Anmeldung von jeder anderen Adresse wird abgelehnt, bevor das Passwort geprüft wird: Passwort, Verzeichnis (LDAP), zweiter Faktor, Passkeys, OIDC und SAML. Die Anmeldeseite sagt `Von deinem Netzwerk aus kannst du dich nicht an dieser Konsole anmelden.`, für jedes Konto gleich, und das Audit-Log bekommt **Anmeldung abgelehnt: Netzwerk nicht erlaubt**.
+- Die Liste gilt sofort. Ein Browser, der von außerhalb der Liste angemeldet ist, wird bei seiner nächsten Anfrage abgemeldet, und die Anmeldeseite sagt, warum.
+- Es zählt die Adresse, die auch die [Anmeldelimits](/docs/operations/configuration#sign-in-and-rate-limits) zählen. Hinter einem Reverse Proxy setze `TRUST_PROXY`, sonst kommt jede Anfrage von der Adresse des Proxys.
+- API-Tokens, NeoDesk Desktop und die Geräte sind nicht betroffen. Für Skripte am API-Port macht `API_ALLOW_FROM` dasselbe; siehe [Konfiguration](/docs/operations/configuration#security).
+- Die Zeile zeigt die Adresse, unter der die Konsole dich sieht. Eine Liste ohne sie wird nicht gespeichert, du kannst dich also nicht aus der Konsole aussperren. Das Speichern schreibt **Erlaubte Netzwerke geändert** ins Audit-Log, mit der alten und der neuen Liste.
+- `CONSOLE_ALLOW_FROM` in der Umgebungsdatei, mit Kommas zwischen den Einträgen, entscheidet über die Liste in der Konsole. Das Feld zeigt dann diese Liste und lässt sich dort nicht ändern. Ein Eintrag, der keine Adresse und kein Bereich ist, lässt nur den Server selbst anmelden, und das Feld sagt, warum.
+
+### Wenn die Liste dich aussperrt {#when-the-list-locks-you-out}
+
+Wenn niemand die Konsole mehr von innerhalb der Liste erreicht, leert jemand mit einer Shell auf dem Server die gespeicherte Liste, und nach wenigen Sekunden kann sich jedes Netzwerk wieder anmelden. Der Befehl schreibt einen Eintrag ins Audit-Log.
+
+Docker, im Ordner mit der Compose-Datei (`/opt/neodesk/docker` beim Skript):
+
+```bash
+cd /opt/neodesk/docker
+sudo docker compose exec -u neodesk neodesk neodesk-server console-allow-from clear
+```
+
+Linux:
+
+```bash
+sudo -u neodesk env NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env /opt/neodesk/neodesk-server console-allow-from clear
+```
+
+Windows, in PowerShell als Administrator:
+
+```powershell
+$env:NEODESK_ENV_FILE = 'C:\NeoDeskConsole\.env'
+& C:\NeoDesk\neodesk-server.exe console-allow-from clear
+```
+
+Kubernetes:
+
+```bash
+kubectl -n neodesk exec deploy/neodesk -- neodesk-server console-allow-from clear
+```
+
+Auf einem Rechner mit der Kommandozeile `neodesk` führt `neodesk local console-allow-from clear` denselben Befehl aus. `console-allow-from status` zeigt die Liste, die gilt. Wenn `CONSOLE_ALLOW_FROM` die Liste setzt, ändert der Befehl nichts und sagt das: Ändere dann die Umgebungsdatei und starte den Server neu.
+
+Mit der Kommandozeile und einem vollen API-Token, wobei `<networks>` die Liste mit Kommas zwischen den Einträgen ist, samt der Adresse, von der aus du arbeitest:
+
+```bash
+neodesk settings console-allow-from
+neodesk settings console-allow-from-set --allow-from <networks>
+```
+
 ## Schließen, was du nicht nutzt {#close-what-you-dont-use}
 
 - Öffne nur die Ports aus [Ports und Firewall](/docs/operations/ports), und 21118 und 21119 nur für Clients, die WebSocket nutzen.
