@@ -82,6 +82,7 @@ verschickt:
 | **Neue E-Mail-Adresse bestätigen** | Sich die Adresse eines Kontos ändert. Die Mail geht an die neue Adresse, deren Link sie innerhalb von 24 Stunden bestätigt. |
 | **E-Mail-Adresse wird geändert** | Dieselbe Änderung; dieser Hinweis geht an die alte Adresse. |
 | **Konto endet bald** | Ein Konto eine Woche vor seinem Enddatum steht. Die Mail geht an die Admins, die das Konto ändern dürfen. |
+| **Geplanter Bericht** | Der [Zeitplan eines gespeicherten Berichts](/docs/console/reports#mail-a-report-on-a-schedule) fällig ist oder jemand dort **Jetzt senden** klickt. Der Bericht hängt als CSV-Datei an. |
 | **Konto ungenutzt** | Ein Konto deaktiviert wird, weil es sich nicht anmeldet, nach der Regel für inaktive Konten unter **Anmeldung**. Die Mail geht an das Konto. |
 | **Anmeldung mit neuem Browser** | Sich ein Konto mit einem Browser anmeldet, den es noch nicht benutzt hat. |
 | **Passwort geändert** | Sich das Passwort eines Kontos ändert. |

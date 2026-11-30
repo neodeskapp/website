@@ -77,6 +77,7 @@ them:
 | **Confirm a new email address** | An account's address changes. The mail goes to the new address, whose link confirms it within 24 hours. |
 | **Email address is changing** | The same change; this notice goes to the old address. |
 | **Account ends soon** | An account reaches a week before its end date. The mail goes to the admins who may change the account. |
+| **Scheduled report** | The [schedule of a saved report](/docs/console/reports#mail-a-report-on-a-schedule) is due, or someone clicks **Send now** there. The report is attached as a CSV file. |
 | **Account unused** | An account will be disabled for not signing in, under the rule for inactive accounts on **Sign-in**. The mail goes to the account. |
 | **Sign-in from a new browser** | An account signs in from a browser it hasn't used before. |
 | **Password changed** | An account's password changes. |
