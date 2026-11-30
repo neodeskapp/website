@@ -139,6 +139,7 @@ lost or may have leaked.
 |---|---|---|
 | Alerts | **Alert raised** | `alert.raised` |
 | | **Alert acknowledged** | `alert.acknowledged` |
+| | **Quiet hours summary** | `alert.summary` |
 | Devices | **Device online** | `device.online` |
 | | **Device offline** | `device.offline` |
 | | **Device deleted** | `device.deleted` |
@@ -156,8 +157,16 @@ lost or may have leaked.
 | Chat | **Person waiting in chat** | `chat.waiting` |
 | Workflows | **Workflow alert** | `workflow.alert` |
 | | **Workflow message** | `workflow.message` |
+| Maintenance | **Maintenance window started** | `maintenance.started` |
+| | **Maintenance window ended** | `maintenance.ended` |
 
 **Send a test** sends `webhook.test`, which no webhook can subscribe to.
+**Quiet hours summary** comes when a rule's
+[quiet hours](/docs/console/alerts-and-automation#quiet-hours) end and lists
+the alerts they recorded; it also goes to the rule's channels.
+**Maintenance window started** and **ended** come with each run of a
+[maintenance window](/docs/console/maintenance-windows); the end says how
+many alerts it held.
 **Workflow alert** and **Workflow message** come from the steps **Send alert**
 and **Send message** of a [fleet workflow](/docs/console/fleet-tasks#workflows).
 **Person waiting in chat** comes at the same time as the

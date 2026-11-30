@@ -142,6 +142,7 @@ kann.
 |---|---|---|
 | Alarme | **Alarm ausgelöst** | `alert.raised` |
 | | **Alarm bestätigt** | `alert.acknowledged` |
+| | **Zusammenfassung der Ruhezeiten** | `alert.summary` |
 | Geräte | **Gerät online** | `device.online` |
 | | **Gerät offline** | `device.offline` |
 | | **Gerät gelöscht** | `device.deleted` |
@@ -159,8 +160,16 @@ kann.
 | Chat | **Person wartet im Chat** | `chat.waiting` |
 | Workflows | **Workflow-Alarm** | `workflow.alert` |
 | | **Workflow-Nachricht** | `workflow.message` |
+| Wartung | **Wartungsfenster begonnen** | `maintenance.started` |
+| | **Wartungsfenster beendet** | `maintenance.ended` |
 
 **Test senden** schickt `webhook.test`, das kein Webhook abonnieren kann.
+**Zusammenfassung der Ruhezeiten** kommt, wenn die
+[Ruhezeiten](/docs/console/alerts-and-automation#quiet-hours) einer Regel
+enden, und listet die Alarme, die sie erfasst haben; sie geht auch an die
+Kanäle der Regel. **Wartungsfenster begonnen** und **beendet** kommen mit
+jedem Durchgang eines [Wartungsfensters](/docs/console/maintenance-windows);
+das Ende sagt, wie viele Alarme es zurückgehalten hat.
 **Workflow-Alarm** und **Workflow-Nachricht** kommen von den Schritten
 **Warnung senden** und **Nachricht senden** eines
 [Workflows](/docs/console/fleet-tasks#workflows). **Person wartet im Chat**

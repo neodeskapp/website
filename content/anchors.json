@@ -1012,7 +1012,9 @@
 		"alert-history",
 		"remote-commands",
 		"security-alerts",
-		"date-fields"
+		"date-fields",
+		"pause",
+		"quiet-hours"
 	],
 	"console/billing": [
 		"who-can-use-it",
@@ -1168,6 +1170,15 @@
 	"console/inventory": [
 		"the-table",
 		"the-summary"
+	],
+	"console/maintenance-windows": [
+		"who-can-do-what",
+		"make-a-window",
+		"start-maintenance-from-the-device-list",
+		"fleet-tasks",
+		"held-alerts",
+		"what-isnt-held",
+		"integrations-and-the-command-line"
 	],
 	"console/meshagent": [
 		"the-meshcentral-layer",

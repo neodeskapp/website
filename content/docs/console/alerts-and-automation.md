@@ -6,8 +6,9 @@ icon: notifications_active
 related: /docs/console/fleet-tasks, /docs/console/network-monitoring
 ---
 
-**Alerts and automation**, under **Rules** in the sidebar, has three tabs:
-**Alert rules**, **Alert history** and **Remote commands**. A rule watches a
+**Alerts and automation**, under **Rules** in the sidebar, has four tabs:
+**Alert rules**, **Alert history**, **Remote commands** and **Maintenance**
+(see [Maintenance windows](/docs/console/maintenance-windows)). A rule watches a
 value that devices report and raises an alert when it crosses the limit you
 set.
 
@@ -51,7 +52,9 @@ instead, which fills the device's
 [Metrics](/docs/console/device-details#metrics) charts but isn't checked
 against these rules. **Time offline** works for every device.
 
-A rule raises an alert at most once every five minutes per device. An offline
+A rule raises an alert at most once every five minutes per device. While a
+[maintenance window](/docs/console/maintenance-windows) holds a device, its
+alerts are written but not sent. An offline
 device raises one alert per rule for each time it goes offline, however long
 it stays away.
 
@@ -67,8 +70,66 @@ Each device alerts once per date: when its date is that many days away or less. 
 Only an account that sees the field may create or change a rule about it. The alerts of a restricted field say that the date is near and leave the date out, in the alert history, the mail and what integrations get. A field of an organization counts only on that organization's devices.
 
 **Edit** and a click on the row open the rule again. The row menu has
-**Enable** or **Disable**, and **Delete**, which also removes the alerts the
-rule raised.
+**Enable** or **Disable**, **Pause**, and **Delete**, which also removes the
+alerts the rule raised.
+
+### Pause a rule {#pause}
+
+Instead of turning a rule off while you work on something, pause it. **Pause**
+in the row menu offers **For 1 hour**, **For 4 hours**, **Until tomorrow
+08:00** and **Until a date you pick**. A paused rule raises no alerts, shows
+**Paused until** the time and who paused it, and turns itself back on at that
+time, also when the server was restarted in between. **Resume now** ends the
+pause early.
+
+**Disable**, and unticking **Enabled** in the rule form, first ask **Pause it
+for a while instead?** with the same choices. **Pause** pauses the rule for
+the time you picked; **Turn off for good** still turns it off.
+
+![The question Pause it for a while instead? after Disable on the rule Memory nearly full, with For 1 hour picked and the buttons Turn off for good, Cancel and Pause](shot:automation-pause-question)
+
+To silence one device only, open the alert's menu in **Alert history** and
+pick **Mute this rule for this device**, with the same choices. The rule keeps
+alerting for every other device; the rules list says for how many devices it
+is muted, and **Unmute** under **Muted for one device** below the list ends
+a mute early.
+
+![The Alert rules tab with Disk almost full paused until 08:00 tomorrow, CPU running hot with quiet hours from Monday to Friday, 22:00 to 07:00, Computer offline muted for one device, and that device listed under Muted for one device](shot:automation-snooze)
+
+Rules that have been off for more than 30 days are listed in a hint above the
+rules, so a rule someone turned off during an update doesn't stay off
+unnoticed.
+
+Every pause, mute, resume and the automatic resume at the end are in the audit
+log. From the command line:
+
+```sh
+neodesk automation rule-pause 7 --minutes 240
+neodesk automation rule-resume 7
+neodesk automation rule-mute 7 --device 123456789 --minutes 60
+neodesk automation snoozes
+```
+
+### Quiet hours {#quiet-hours}
+
+In a rule's quiet hours its alerts are recorded in **Alert history** but not
+sent. Tick **Use quiet hours** in the rule form and set:
+
+- **Days**, **From** and **To**: an end at or before the start is on the next
+  day, so 22:00 to 07:00 is one night.
+- **Time zone**: the server's unless you pick another.
+- **When quiet hours end**: **Send one summary** mails the rule's recipients
+  one mail listing what happened and posts one message to its channels;
+  **Drop them** sends nothing.
+- **Send at once anyway for**: **Critical**, **Warning and above** or
+  **Never**. Alerts of that severity go out right away, quiet hours or not.
+
+![The Quiet hours section of the rule CPU running hot: Monday to Friday from 22:00 to 07:00 in the server's time zone, Send one summary picked and Critical alerts sent at once](shot:automation-quiet-hours)
+
+The rules list shows the quiet hours in the rule's status, for example
+**Quiet Mon–Fri 22:00–07:00**, and quiet alerts carry a **Quiet hours** tag
+in **Alert history**. Webhooks and channels can subscribe to **Quiet hours
+summary**.
 
 ### Alert mail and channels {#alert-mail}
 
@@ -111,6 +172,10 @@ the device, the measured value and the severity. The buttons above the table
 filter by severity, and a bar shows how many alerts are still not
 acknowledged. Click **Acknowledge** once someone has looked at an alert; the
 row then says who acknowledged it.
+
+Alerts a [maintenance window](/docs/console/maintenance-windows) held are left
+out. Tick **Show held alerts** to see them, each tagged **Held by** its
+window.
 
 ## Remote commands
 
