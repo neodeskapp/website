@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 717 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 720 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -100,7 +100,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [transfers](/docs/command-line/reference/transfers) | File transfers between the console and devices | 5 |
 | [updates](/docs/command-line/reference/updates) | Server updates and the backups taken before them | 16 |
 | [user-groups](/docs/command-line/reference/user-groups) | User groups | 4 |
-| [users](/docs/command-line/reference/users) | Console accounts: create, change, disable, delete | 42 |
+| [users](/docs/command-line/reference/users) | Console accounts: create, change, disable, delete | 45 |
 
 ## Commands of the command line itself
 
