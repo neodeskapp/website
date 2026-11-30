@@ -1246,7 +1246,8 @@
 		"permission",
 		"policy",
 		"in-the-audit-log",
-		"older-and-newer-versions"
+		"older-and-newer-versions",
+		"windows-server"
 	],
 	"console/settings": [
 		"the-tabs",

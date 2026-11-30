@@ -157,8 +157,8 @@ sheet after the first one, and walks through each computer that joins.
 
 ## A server without a desktop
 
-A Linux server without a desktop gets NeoDesk Headless instead of the app.
-The **Server** tab shows its install commands, makes an invite link for one
+A Linux or Windows server without a desktop gets NeoDesk Headless instead
+of the app. The **Server** tab shows its install commands for both, makes an invite link for one
 server and the `--enroll` command for a rollout token. See
 [Servers without a desktop](/docs/console/servers-without-a-desktop).
 
