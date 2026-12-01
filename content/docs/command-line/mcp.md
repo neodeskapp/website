@@ -63,8 +63,8 @@ Without flags the agent can only read. Flags add more:
 | Flags | Tools |
 |---|---|
 | none | 244: the commands that only read, without those whose answer holds secrets |
-| `--allow-writes` | 493: also the commands that change something, but not those that run something or answer with secrets |
-| `--allow-writes --allow-exec` | 517: also the 24 commands that run something on a device or the server |
+| `--allow-writes` | 494: also the commands that change something, but not those that run something or answer with secrets |
+| `--allow-writes --allow-exec` | 517: also the 23 commands that run something on a device or the server |
 | `--allow-secrets` | 253: every command that only reads, the 9 with secrets in their answer included |
 | `--allow-writes --allow-exec --allow-secrets` | 535: every command but one |
 
@@ -104,13 +104,13 @@ with the command line and `--output`.
   so the commands that upload a file have no tool. In 3.6.0-rc.5 that is one
   command, `backups restore`.
 - **Changes, without `--allow-writes`.** Every command that changes something.
-- **Commands that run something, without `--allow-exec`.** These 24 run a
+- **Commands that run something, without `--allow-exec`.** These 23 run a
   command, a terminal, input, files, power or a service on a device or the
   server: `automation command-create`, `cdap command`,
   `device-control clipboard-set`, `device-control key`, `device-control mouse`,
   `device-control run`, `device-control type`, `device-files delete`,
   `device-files mkdir`, `device-files rename`, `device-files write`,
-  `devices telemetry-command`, `fleet workflow-run`, `generator install-local`,
+  `devices telemetry-command`, `fleet workflow-run`,
   `mesh exec`, `mesh files`, `mesh power`, `mesh tcp`, `mesh terminal`,
   `mesh udp`, `server exec`, `server service`, `settings file-set` and
   `transfers start`.

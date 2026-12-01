@@ -150,7 +150,7 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 Install the generator module.
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+In embedded mode it syncs the client source (repo, ref or tag); without embedded mode it answers 409 embedded_builds_required. Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
 neodesk generator install [flags]
@@ -160,15 +160,15 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 ## neodesk generator install-local
 
-Install the generator module from a local file.
+Install the generator module from a local file (removed).
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+Took a template archive of the download mode, which is gone. Answers 409 embedded_builds_required without embedded mode, 400 in it.
 
 ```text quoted
 neodesk generator install-local [flags]
 ```
 
-Needs a signed-in account; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/generator/module/install-local`.
+Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/module/install-local`.
 
 ## neodesk generator platforms
 
