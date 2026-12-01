@@ -1677,6 +1677,11 @@
 		"x11-fallback",
 		"turn-off"
 	],
+	"getting-started/connect-a-client/macos-permissions": [
+		"allow",
+		"card-stays",
+		"service"
+	],
 	"getting-started/connect-a-client/many-computers": [
 		"with-one-invite",
 		"with-the-stock-rustdesk-client",
@@ -1691,6 +1696,10 @@
 		"how-the-page-finds-it",
 		"browsers-that-hide-the-font",
 		"where-the-font-goes"
+	],
+	"getting-started/connect-a-client/selinux": [
+		"check",
+		"allow"
 	],
 	"getting-started/docker": [
 		"requirements",
