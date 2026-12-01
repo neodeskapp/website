@@ -153,6 +153,52 @@ ID, seinen Server und seine Einstellungen.
 Ein installierter Companion zählt als Gerät, auch für die Gerätegrenze
 eines Tenants.
 
+## Updates {#updates}
+
+Ein installierter Companion aktualisiert sich über deinen Server, nie direkt
+über GitHub. Viele Netzwerke der Computer, die du betreust, erreichen nur
+deinen Server, und du entscheidest, welche Version ausgerollt wird. Wie
+NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
+dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
+läuft.
+
+- **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
+  Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
+  und legt es ab, so wie **Neueste Version importieren** auf dem Tab
+  **NeoDesk Companion**. Willst du Updates zurückhalten, schaltest du
+  **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
+  importieren geht dann weiterhin. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
+  Release, auf das die Companions aktualisieren, und wie viele Companions
+  welche Version haben.
+- **Der Companion prüft, was er bekommt.** Er nimmt ein Update nur, wenn die
+  Signatur des Releases zu dem Schlüssel passt, der in die App eingebaut ist,
+  und die Version neuer ist als seine eigene. Ein Server kann ihm keine
+  anderen Dateien und keine ältere Version unterschieben.
+- **Die Richtlinie entscheidet.** Ist **Updates automatisch installieren** in
+  den [Richtlinien](/docs/console/policies) einer Organisation aus,
+  aktualisieren sich ihre Companions nicht.
+
+Companions, die dein Server mit seinen Einstellungen eingebaut kompiliert
+(eingebetteter Modus des
+[Companion-Generators](/docs/development/architecture#the-companion-generator)),
+aktualisieren sich genauso. Importiert der Server ein neues Release, baut er
+jedes Profil, das ein Companion in den letzten 90 Tagen genutzt hat, mit
+diesem Release neu, und die Companions nehmen den neuen Build. Ohne
+`NEODESK_CLIENT_REF` baut der Server sie aus dem neuesten importierten
+Release.
+
+Was sich nicht selbst aktualisiert:
+
+- Ein Companion aus einem Release, das noch keinen Updater hatte. Installiere
+  ihn einmal neu mit dem MSI (siehe
+  [Still installieren](#install-it-silently)); danach aktualisiert er sich
+  selbst.
+- Der offizielle Companion auf einem Server, der in
+  `NEODESK_COMPANION_RELEASE_PUBLIC_KEY` einen eigenen Release-Schlüssel
+  setzt: Die App prüft Releases mit dem offiziellen Schlüssel.
+- Releases, die dein Server importiert hat, bevor er Updates anbot. Die
+  Companions aktualisieren sich ab dem nächsten Release, das er importiert.
+
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
 Deine Mitarbeiter können sich mit einem Computer mit dem installierten

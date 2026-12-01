@@ -276,7 +276,12 @@ waits while a session is open. It never replaces itself later while it runs.
 With **Install updates automatically** turned off in Settings, Desktop shows
 new versions on its start page and you install them by clicking **Update**.
 A server can turn the setting on or off for its devices with the policy
-**Install updates automatically**. The Companion doesn't update itself yet.
+**Install updates automatically**.
+
+An installed NeoDesk Companion on Windows updates itself the same way, but
+from your server instead of GitHub: your server imports each new Companion
+release, and the Companions take it from there. See
+[Updates](/docs/console/companion#updates) on the Companion page.
 
 NeoDesk Desktop and NeoDesk Companion install over an installed copy, also
 over one from before they had these names, NeoDesk Client and NeoDesk Support

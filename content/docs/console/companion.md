@@ -144,6 +144,48 @@ its server and its settings.
 
 An installed Companion counts as a device, also for a tenant's device limit.
 
+## Updates
+
+An installed Companion updates itself from your server, never from GitHub.
+Many networks of the computers you support reach only your server, and you
+decide which version goes out. Like NeoDesk Desktop, the Companion installs
+a new version only right after the computer starts or someone signs in, and
+waits while a session is open.
+
+- **Your server imports new releases by itself.** It looks for a new
+  Companion release on GitHub every six hours, checks its signature and keeps
+  it, as **Import latest release** on the **NeoDesk Companion** tab does. To
+  hold updates back, turn off **Import new releases automatically** on that
+  tab; importing by hand still works then. The tab shows the last check and its
+  result, the release the Companions update to, and how many Companions run
+  each version.
+- **The Companion checks what it gets.** It takes an update only when the
+  release's signature checks out with the key built into the app and the
+  version is newer than its own. A server can't hand it other files or an
+  older version.
+- **The policy decides.** With **Install updates automatically** turned off
+  in an organization's [policies](/docs/console/policies), its Companions
+  don't update.
+
+Companions that your server builds with its settings compiled in (embedded
+mode of the [Companion generator](/docs/development/architecture#the-companion-generator))
+update the same way. When the server imports a new release, it builds each
+profile that a Companion used in the last 90 days again, at that release,
+and the Companions take the new build. Without `NEODESK_CLIENT_REF` the
+server builds them from the newest imported release.
+
+What doesn't update by itself:
+
+- A Companion installed from a release from before the Companion had its
+  updater. Install it once more with the MSI (see
+  [Install it silently](#install-it-silently)); from then on it updates
+  itself.
+- The official Companion on a server that sets its own release key in
+  `NEODESK_COMPANION_RELEASE_PUBLIC_KEY`: the app checks releases with the
+  official key.
+- Releases your server imported before it offered updates. The Companions
+  update from the next release it imports.
+
 ## Unattended access
 
 Your staff can connect to a computer with the installed Companion without anyone

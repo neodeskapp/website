@@ -103,9 +103,14 @@ das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis.
   **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, nur wenn es
   beigetreten ist und die Konsole über HTTPS läuft; siehe
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
-- Die übrigen Einstellungen wendet noch keine App an. Funktionen, der Rest
-  von Sicherheit und Verbindung sowie Updates werden gespeichert und warten
-  auf ein Client-Release, das sie liest.
+- NeoDesk Desktop und installierte NeoDesk Companions wenden **Updates
+  automatisch installieren** an. Desktop wendet außerdem **Update-Kanal** an,
+  wenn er **Stabil** oder **Beta** ist; **Entwicklungsversionen** erreicht
+  keine App, die dann ihren eigenen Kanal behält. Die Apps bekommen beides mit
+  ihrem nächsten Heartbeat.
+- Die übrigen Einstellungen wendet noch keine App an. Funktionen und der Rest
+  von Sicherheit und Verbindung werden gespeichert und warten auf ein
+  Client-Release, das sie liest.
 
 Um den Ton in Sitzungen heute abzuschalten, nimm eine
 [Zugriffsregel](/docs/console/devices#access-rules) mit ausgeschaltetem Ton
