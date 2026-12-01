@@ -165,9 +165,9 @@ läuft.
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
-  **NeoDesk Companion**. Willst du Updates zurückhalten, pausierst du den
-  automatischen Import auf diesem Tab; von Hand importieren geht auch
-  während der Pause. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
+  **NeoDesk Companion**. Willst du Updates zurückhalten, schaltest du
+  **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
+  importieren geht dann weiterhin. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
   Release, auf das die Companions aktualisieren, und wie viele Companions
   welche Version haben.
 - **Der Companion prüft, was er bekommt.** Er nimmt ein Update nur, wenn die

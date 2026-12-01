@@ -155,8 +155,8 @@ waits while a session is open.
 - **Your server imports new releases by itself.** It looks for a new
   Companion release on GitHub every six hours, checks its signature and keeps
   it, as **Import latest release** on the **NeoDesk Companion** tab does. To
-  hold updates back, pause the automatic import on that tab; importing by
-  hand still works while it is paused. The tab shows the last check and its
+  hold updates back, turn off **Import new releases automatically** on that
+  tab; importing by hand still works then. The tab shows the last check and its
   result, the release the Companions update to, and how many Companions run
   each version.
 - **The Companion checks what it gets.** It takes an update only when the
