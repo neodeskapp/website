@@ -30,7 +30,9 @@ The Companion runs in two ways:
   It joins your server by itself, shows up under **Devices** and keeps
   Messages and My tickets open between sessions.
 
-This page covers the installed Companion, which is for Windows only.
+This page covers the installed Companion on Windows. On macOS the
+Companion can be copied to Applications and updates itself once its
+background service runs; see [Updates](#updates).
 
 ## Deploy it
 
@@ -167,6 +169,18 @@ waits while a session is open.
   in an organization's [policies](/docs/console/policies), its Companions
   don't update.
 
+On macOS the Companion updates through its background service, the same
+one NeoDesk Desktop uses there. Its window offers to install the service with
+**Install**, which asks for an administrator's password. With a device
+management tool, run this as root instead, which needs no password:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service
+```
+
+The service then looks for an update on your server with the same checks.
+With the service, staff can also connect when nobody is signed in.
+
 Companions that your server builds with its settings compiled in (embedded
 mode of the [Companion generator](/docs/development/architecture#the-companion-generator))
 update the same way. When the server imports a new release, it builds each
@@ -185,6 +199,7 @@ What doesn't update by itself:
   official key.
 - Releases your server imported before it offered updates. The Companions
   update from the next release it imports.
+- A Companion on macOS without its background service.
 
 ## Unattended access
 
