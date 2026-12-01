@@ -29,8 +29,9 @@ Der Companion läuft auf zwei Arten:
   tritt deinem Server von selbst bei, erscheint unter **Geräte** und hält
   Nachrichten und Meine Tickets auch zwischen Sitzungen offen.
 
-Diese Seite beschreibt den installierten Companion, den es nur für Windows
-gibt.
+Diese Seite beschreibt den installierten Companion unter Windows. Unter
+macOS lässt sich der Companion nach Programme kopieren und aktualisiert sich
+selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates).
 
 ## Verteilen {#deploy-it}
 
@@ -178,6 +179,20 @@ läuft.
   den [Richtlinien](/docs/console/policies) einer Organisation aus,
   aktualisieren sich ihre Companions nicht.
 
+Unter macOS aktualisiert sich der Companion über seinen Hintergrunddienst,
+denselben, den NeoDesk Desktop dort nutzt. Sein Fenster bietet mit
+**Installieren** an, den Dienst zu installieren, und fragt dafür nach dem
+Passwort eines Administrators. Mit einem Werkzeug zur Geräteverwaltung führst
+du stattdessen das hier als root aus, ohne Passwort:
+
+```sh
+"/Applications/NeoDesk Companion.app/Contents/MacOS/NeoDesk Companion" --install-service
+```
+
+Der Dienst sucht dann auf deinem Server nach einem Update, mit denselben
+Prüfungen. Mit dem Dienst können sich deine Mitarbeitenden auch verbinden,
+wenn niemand angemeldet ist.
+
 Companions, die dein Server mit seinen Einstellungen eingebaut kompiliert
 (eingebetteter Modus des
 [Companion-Generators](/docs/development/architecture#the-companion-generator)),
@@ -198,6 +213,7 @@ Was sich nicht selbst aktualisiert:
   setzt: Die App prüft Releases mit dem offiziellen Schlüssel.
 - Releases, die dein Server importiert hat, bevor er Updates anbot. Die
   Companions aktualisieren sich ab dem nächsten Release, das er importiert.
+- Ein Companion unter macOS ohne seinen Hintergrunddienst.
 
 ## Unbeaufsichtigter Zugriff {#unattended-access}
 
