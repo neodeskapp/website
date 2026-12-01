@@ -5,10 +5,18 @@ name: Deploy
 # Secrets: DEPLOY_SSH_KEY (the deploy user's private key), DEPLOY_SSH_HOST
 # and DEPLOY_KNOWN_HOSTS (the web server and its host key). The key can only
 # upload a site; the server refuses any other command.
+#
+# The header shows the repository's stars as they were at the build. Every
+# six hours the schedule reads build.json from both hosts and, where the count
+# on GitHub has changed, rebuilds the commit that host runs and uploads it
+# again. A host whose build.json names no commit (a build with uncommitted
+# changes, or one from before build.json) is left alone.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
     inputs:
       target:
@@ -21,11 +29,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ inputs.target || 'beta' }}
+  group: deploy-${{ github.event_name == 'schedule' && 'stars' || inputs.target || 'beta' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -53,6 +62,73 @@ jobs:
           DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
           DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
         run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          tar -C dist -cf - . | ssh -i ~/.ssh/deploy -o BatchMode=yes -o IdentitiesOnly=yes \
+            "neodesk-deploy@$DEPLOY_SSH_HOST" "$TARGET"
+          rm -f ~/.ssh/deploy
+
+  # The schedule: rebuild a host's commit when its star count is out of date
+  stars:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [beta, production]
+    env:
+      TARGET: ${{ matrix.target }}
+      HOST: ${{ matrix.target == 'production' && 'neode.sk' || 'beta.neode.sk' }}
+    environment:
+      name: ${{ matrix.target }}
+      url: ${{ matrix.target == 'production' && 'https://neode.sk' || 'https://beta.neode.sk' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Compare the stars
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          live=$(curl -fsS --max-time 20 "https://$HOST/build.json" || true)
+          commit=$(printf '%s' "$live" | jq -r '.commit // empty' 2>/dev/null || true)
+          shown=$(printf '%s' "$live" | jq -r '.stars // empty' 2>/dev/null || true)
+          stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
+          echo "$HOST runs ${commit:-an unknown commit} and shows ${shown:-no} stars; GitHub has $stars"
+          if ! printf '%s' "$commit" | grep -Eq '^[0-9a-f]{40}$' || ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
+            echo "No known commit on $HOST, leaving it alone"
+          elif [ "$shown" = "$stars" ]; then
+            echo "Up to date"
+          else
+            echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.live.outputs.commit
+        run: git checkout --detach "${{ steps.live.outputs.commit }}"
+      - if: steps.live.outputs.commit
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.live.outputs.commit
+        run: npm ci
+      - if: steps.live.outputs.commit
+        name: Build
+        run: SITE_URL="https://$HOST" GITHUB_TOKEN="${{ github.token }}" npm run build
+      - if: steps.live.outputs.commit
+        name: Upload
+        env:
+          COMMIT: ${{ steps.live.outputs.commit }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_SSH_HOST: ${{ secrets.DEPLOY_SSH_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          # A deploy of another commit during the build wins
+          now=$(curl -fsS --max-time 20 "https://$HOST/build.json" | jq -r '.commit // empty')
+          if [ "$now" != "$COMMIT" ]; then echo "$HOST now runs ${now:-an unknown commit}, not uploading"; exit 0; fi
           install -d -m 700 ~/.ssh
           printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy
           chmod 600 ~/.ssh/deploy

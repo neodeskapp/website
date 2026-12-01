@@ -206,8 +206,8 @@ async function currentVersion(): Promise<string> {
 
 /**
  * The repository's stars for the header's GitHub button, read from GitHub (ND_STARS
- * overrides it). The count is as old as the build. When GitHub can't be reached, the
- * button shows no count.
+ * overrides it). The count is as old as the build, which the scheduled deploy redoes when
+ * the count changes. When GitHub can't be reached, the button shows no count.
  */
 async function repoStars(): Promise<number | undefined> {
 	const given = process.env.ND_STARS?.trim();
@@ -222,6 +222,22 @@ async function repoStars(): Promise<number | undefined> {
 		return stars;
 	} catch (e) {
 		console.warn(`Could not read the stars of ${config.repo} (${(e as Error).message}); the GitHub button shows no count. Set ND_STARS to choose one.`);
+		return undefined;
+	}
+}
+
+/**
+ * The commit the site is built from, when the checkout has no changes to tracked files.
+ * The scheduled deploy rebuilds this commit to bring the star count up to date, so a
+ * build with changes git doesn't know names none and is never rebuilt.
+ */
+function builtFrom(): string | undefined {
+	try {
+		const git = (...args: string[]) => execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+		if (git('status', '--porcelain', '--untracked-files=no')) return undefined;
+		const commit = git('rev-parse', 'HEAD');
+		return /^[0-9a-f]{40}$/.test(commit) ? commit : undefined;
+	} catch {
 		return undefined;
 	}
 }
@@ -756,6 +772,8 @@ async function build() {
 	const started = Date.now();
 	problems.length = 0;
 	const searchSizes: string[] = [];
+	// Before the build records anything in tracked files (src/client-release.json)
+	const commit = builtFrom();
 	const version = await currentVersion();
 	const client = await clientOffer();
 	config.stars = await repoStars();
@@ -1278,6 +1296,8 @@ async function build() {
 	write('robots.txt', robotsTxt(urls.separate ? [`${SITE_URL}/sitemap.xml`] : [`${SITE_URL}/sitemap.xml`, `${DOCS_URL}/sitemap.xml`]));
 	// The docs host's own robots.txt; under /docs on the beta it is just a file
 	write('docs/robots.txt', robotsTxt([`${DOCS_URL}/sitemap.xml`]));
+	// What the build is made from, for the scheduled deploy (.github/workflows/deploy.yml)
+	write('build.json', JSON.stringify({ commit: commit ?? null, stars: config.stars ?? null }) + '\n');
 
 	// Checks on what was written
 	const checked = { dist: DIST, siteUrl: SITE_URL, urls, version, clientVersion: client.main?.version, production: PRODUCTION, aiCrawlers: config.aiCrawlers };
