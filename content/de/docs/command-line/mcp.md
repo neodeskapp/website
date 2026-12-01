@@ -64,8 +64,8 @@ Ohne Flags kann der Agent nur lesen. Flags geben mehr frei:
 | Flags | Werkzeuge |
 |---|---|
 | keine | 244: die Befehle, die nur lesen, ohne die, deren Antwort Geheimnisse enthält |
-| `--allow-writes` | 493: dazu die Befehle, die etwas ändern, aber nicht die, die etwas ausführen oder mit Geheimnissen antworten |
-| `--allow-writes --allow-exec` | 517: dazu die 24 Befehle, die etwas auf einem Gerät oder dem Server ausführen |
+| `--allow-writes` | 494: dazu die Befehle, die etwas ändern, aber nicht die, die etwas ausführen oder mit Geheimnissen antworten |
+| `--allow-writes --allow-exec` | 517: dazu die 23 Befehle, die etwas auf einem Gerät oder dem Server ausführen |
 | `--allow-secrets` | 253: jeder Befehl, der nur liest, auch die 9 mit Geheimnissen in der Antwort |
 | `--allow-writes --allow-exec --allow-secrets` | 535: jeder Befehl außer einem |
 
@@ -109,14 +109,14 @@ Größe zurück; lade sie mit der Kommandozeile und `--output` herunter.
   Computer des Agenten, deshalb haben die Befehle, die eine Datei hochladen,
   kein Werkzeug. In 3.6.0-rc.5 ist das ein Befehl, `backups restore`.
 - **Änderungen, ohne `--allow-writes`.** Jeder Befehl, der etwas ändert.
-- **Befehle, die etwas ausführen, ohne `--allow-exec`.** Diese 24 führen einen
+- **Befehle, die etwas ausführen, ohne `--allow-exec`.** Diese 23 führen einen
   Befehl, ein Terminal, Eingaben, Dateien, Ein- und Ausschalten oder einen
   Dienst auf einem Gerät oder dem Server aus: `automation command-create`,
   `cdap command`, `device-control clipboard-set`, `device-control key`,
   `device-control mouse`, `device-control run`, `device-control type`,
   `device-files delete`, `device-files mkdir`, `device-files rename`,
   `device-files write`, `devices telemetry-command`, `fleet workflow-run`,
-  `generator install-local`, `mesh exec`, `mesh files`, `mesh power`,
+  `mesh exec`, `mesh files`, `mesh power`,
   `mesh tcp`, `mesh terminal`, `mesh udp`, `server exec`, `server service`,
   `settings file-set` und `transfers start`.
 - **Antworten mit Geheimnissen, ohne `--allow-secrets`.** Diese 18 antworten
