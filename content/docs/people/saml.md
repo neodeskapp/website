@@ -76,7 +76,7 @@ When the test fails, it shows the reason the console refused the answer.
 
 ## What people see
 
-The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
+The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the Users page and cannot sign in with a password. The provider is in charge of their second factor, unless a rule requires two-factor sign-in of their role or organization and the admin does not trust the provider to ask for one: then the console asks for the authenticator app's code or a passkey after the provider, or for its set-up. See [Make it mandatory](/docs/people/two-factor#make-it-mandatory).
 
 The sign-in must finish within 10 minutes of the click, in the same browser.
 

@@ -73,7 +73,7 @@ Ist eine Zuordnung ausgefüllt, wird die Rolle bei jeder Anmeldung neu gesetzt. 
 
 ## Was Personen sehen {#what-people-see}
 
-Die Anmeldeseite zeigt das Passwortformular, dann „oder“ und eine Schaltfläche **Mit … anmelden**, in der statt der Punkte der **Text der Schaltfläche** steht; ohne ihn heißt sie **Mit SSO anmelden**. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. Konten, die so entstehen, haben auf der Seite Benutzer den Tag **SSO** und können sich nicht mit einem Passwort anmelden. Die Konsole fragt sie nicht nach einem [Zwei-Faktor-Code](/docs/people/two-factor).
+Die Anmeldeseite zeigt das Passwortformular, dann „oder“ und eine Schaltfläche **Mit … anmelden**, in der statt der Punkte der **Text der Schaltfläche** steht; ohne ihn heißt sie **Mit SSO anmelden**. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. Konten, die so entstehen, haben auf der Seite Benutzer den Tag **SSO** und können sich nicht mit einem Passwort anmelden. Die Konsole fragt sie nur dann nach einem zweiten Faktor von NeoDesk (dem [Code der Authenticator-App](/docs/people/two-factor) oder einem Passkey), wenn eine Regel die Zwei-Faktor-Anmeldung von ihrer Rolle oder Organisation verlangt und dem Identitätsanbieter nicht vertraut wird, selbst danach zu fragen; siehe [Zur Pflicht machen](/docs/people/two-factor#make-it-mandatory).
 
 Mit **Single Sign-on bevorzugen** zeigt die Anmeldeseite „Single Sign-on wird geöffnet…“ und geht von selbst zum Anbieter, außer:
 
@@ -99,7 +99,7 @@ Der Client nutzt dieselben Einstellungen, dieselbe **Weiterleitungs-URL** und di
 - Die **Weiterleitungs-URL** lässt sich auf dem Computer öffnen, auf dem der Client läuft. Wartet der Client nach der Anmeldung beim Anbieter weiter, prüfe, ob der Browser diese Adresse erreicht hat und „Sign-in successful“ zeigt.
 - Die Anmeldung im Browser ist innerhalb von 10 Minuten abgeschlossen.
 
-Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, etwa „Your account was not found and auto-provisioning is disabled.“ Nach einem Single Sign-on fragt der Client nicht nach einem Zwei-Faktor-Code. Ein Single-Sign-on-Konto kann sich im Client nicht mit einem Passwort anmelden.
+Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, etwa „Your account was not found and auto-provisioning is disabled.“ Nach einem Single Sign-on fragt der Client nicht nach einem Zwei-Faktor-Code. Ein Konto, das einen zweiten Faktor von NeoDesk geben muss (siehe [Zur Pflicht machen](/docs/people/two-factor#make-it-mandatory)), wird dort abgewiesen und meldet sich stattdessen mit **Mit NeoDesk anmelden** an, das über die Konsole läuft. Ein Single-Sign-on-Konto kann sich im Client nicht mit einem Passwort anmelden.
 
 ## Beispiel mit einem allgemeinen Anbieter {#example-with-a-generic-provider}
 

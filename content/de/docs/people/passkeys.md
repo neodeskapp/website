@@ -67,7 +67,7 @@ Ein Konto mit der Berechtigung **Servereinstellungen ändern** legt unter **Eins
 - **Anmeldung nur mit Passkey**: standardmäßig an. Ein Passkey, der die Person prüft (Fingerabdruck, Gesicht oder PIN), meldet ohne Passwort an. Aus: Passkeys sind nur ein zweiter Faktor nach dem Passwort.
 - **Rollen, die einen Passkey nutzen müssen**: Konten dieser Rollen melden sich mit einem Passkey oder Sicherheitsschlüssel an. Haben sie keinen, fügen sie bei der nächsten Anmeldung einen hinzu: Nach dem Passwort (und dem Code der App, wenn sie eine haben) zeigt die Anmeldeseite **Passkey hinzufügen**, und die Anmeldung endet, sobald er hinzugefügt ist. Sobald sie einen haben, zählt der Code der Authenticator-App für sie nicht mehr, weder bei der Anmeldung noch zum Bestätigen einer Aktion. Wiederherstellungscodes funktionieren weiter. Super-Admin umfasst auch die ältere Rolle Administrator.
 
-Single-Sign-on-Konten melden sich über ihren Identitätsanbieter an, und dort gelten dessen Regeln.
+Das gilt auch für Single-Sign-on-Konten: Nach dem Identitätsanbieter fragt die Anmeldeseite nach dem Passkey oder danach, einen hinzuzufügen.
 
 Beides gilt ab der nächsten Anmeldung. Wer gerade angemeldet ist, bleibt angemeldet.
 

@@ -4,7 +4,7 @@ description: Codes einer Authenticator-App einschalten, damit anmelden, Wiederhe
 order: 3
 ---
 
-Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr: Nach dem Passwort tippst du zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy ein, etwa Google Authenticator, Microsoft Authenticator oder Authy. Jede Person schaltet sie für ihr eigenes Konto ein, und ein Admin kann sie für Passwortkonten zur Pflicht machen. Auch ein Passkey oder Sicherheitsschlüssel taugt als zweiter Faktor; siehe [Passkeys und Sicherheitsschlüssel](/docs/people/passkeys).
+Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr: Nach dem Passwort tippst du zusätzlich einen sechsstelligen Code aus einer Authenticator-App auf deinem Handy ein, etwa Google Authenticator, Microsoft Authenticator oder Authy. Jede Person schaltet sie für ihr eigenes Konto ein, und ein Admin kann sie zur Pflicht machen: für jedes lokale Konto oder für die Konten ausgewählter Rollen und die Mitglieder ausgewählter Organisationen, Verzeichnis- und Single-Sign-on-Konten eingeschlossen. Auch ein Passkey oder Sicherheitsschlüssel taugt als zweiter Faktor; siehe [Passkeys und Sicherheitsschlüssel](/docs/people/passkeys).
 
 ## Einschalten {#turn-it-on}
 
@@ -61,7 +61,7 @@ Hat jemand sowohl das Handy als auch die Wiederherstellungscodes verloren, nimmt
 1. Öffne **Personen**, dann **Benutzer**.
 2. Wähle im Menü der Zeile der Person unter **Anmeldesicherheit** den Eintrag, den es zeigt, und bestätige:
    - **Zwei-Faktor-Anmeldung ausschalten…**, wenn nichts die Zwei-Faktor-Anmeldung von der Person verlangt. Sie meldet sich nur mit dem Passwort an, bis sie die Zwei-Faktor-Anmeldung wieder einrichtet.
-   - **Zwei-Faktor-Anmeldung zurücksetzen…**, wenn sie von ihr verlangt wird, für alle (siehe [Zur Pflicht machen](#make-it-mandatory)) oder für diese Person. Sie richtet sie bei ihrer nächsten Anmeldung an der Konsole mit dem neuen Handy wieder ein.
+   - **Zwei-Faktor-Anmeldung zurücksetzen…**, wenn sie von ihr verlangt wird, durch eine Regel (siehe [Zur Pflicht machen](#make-it-mandatory)) oder für diese Person. Sie richtet sie bei ihrer nächsten Anmeldung an der Konsole mit dem neuen Handy wieder ein.
 
 Beides löscht Schlüssel, Wiederherstellungscodes und Passkeys der Person und beendet ihre Konsolensitzungen und Anmeldungen im RustDesk-Client. Die Einträge gibt es bei Konten mit eingeschalteter Zwei-Faktor-Anmeldung, und zwar für Personen mit **Anmeldesicherheit von Benutzern verwalten**, deren Rolle das Konto ändern darf (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Standardmäßig sind das Super-Admin, Administrator und Globaler Administrator. Für dein eigenes Konto gibt es sie nie: Deine eigene Zwei-Faktor-Anmeldung schaltest du unter **Dein Konto** aus.
 
@@ -109,22 +109,53 @@ Setze für `<name>` den Namen des Kontos ein.
 
 ## Zur Pflicht machen {#make-it-mandatory}
 
-Ein Konto mit der Berechtigung **Servereinstellungen ändern** (standardmäßig Super-Admin, Administrator und Serveradministrator) kann die Zwei-Faktor-Anmeldung für jedes Passwortkonto verlangen:
+Ein Konto mit der Berechtigung **Servereinstellungen ändern** (standardmäßig Super-Admin, Administrator und Serveradministrator) legt unter **Einstellungen**, **Anmeldung**, **Anmeldung an der Konsole** zwei Regeln fest:
 
-1. Öffne **Einstellungen**, **Anmeldung** und gehe zu **Anmeldung an der Konsole**.
-2. Schalte **Zwei-Faktor-Anmeldung verlangen** ein und klicke auf **Änderungen speichern**.
+- **Zwei-Faktor-Anmeldung verlangen**: jedes lokale Konto (Passwortkonto).
+- **Rollen, die Zwei-Faktor-Anmeldung nutzen müssen** und **Organisationen, deren Mitglieder Zwei-Faktor-Anmeldung nutzen müssen**: die Konten dieser Rollen, eigene Rollen eingeschlossen, und jedes Mitglied dieser Organisationen, egal ob es sich mit Passwort, über ein [Verzeichnis](/docs/people/ldap) oder mit [Single Sign-on](/docs/people/oidc) (OIDC oder SAML) anmeldet.
+
+Hake an, was du willst, und klicke auf **Änderungen speichern**. Ein Konto, für das eine der beiden Regeln gilt, braucht einen zweiten Faktor von NeoDesk: die Authenticator-App oder einen [Passkey](/docs/people/passkeys).
 
 ![Einstellungen, Anmeldung, oben mit den Sitzungen des RustDesk-Clients und darunter Anmeldung an der Konsole, wo Zwei-Faktor-Anmeldung verlangen steht](shot:settings-auth)
 
-Ab dann richtet ein Passwortkonto ohne Zwei-Faktor-Anmeldung sie direkt nach dem Passwort ein, wenn es sich an der Konsole anmeldet. Die Anmeldeseite zeigt **Zwei-Faktor-Anmeldung einrichten** mit dem QR-Code und dem Feld **Manueller Schlüssel**. Die Person scannt den QR-Code, tippt den Code aus der App ein, klickt auf **Bestätigen**, bewahrt die Wiederherstellungscodes auf, klickt auf **Ich habe die Codes gespeichert** und ist dann angemeldet. Die Einrichtung muss innerhalb von 15 Minuten fertig sein, und fünf falsche Codes brechen sie ab; dann beginnt die Anmeldung wieder mit dem Passwort.
+### Einrichtung bei der nächsten Anmeldung {#setting-it-up-at-the-next-sign-in}
 
-Solange das Konto keine Zwei-Faktor-Anmeldung hat, lehnt der RustDesk-Client es mit „Two-factor sign-in is required for this account. Sign in to the web console once to set it up.“ ab. Personen können die Zwei-Faktor-Anmeldung für ihr eigenes Konto weiterhin ausschalten, und ihre nächste Anmeldung an der Konsole verlangt dann wieder die Einrichtung.
+Ab dann richtet ein Konto, für das die Regeln gelten und das noch keinen zweiten Faktor hat, einen direkt nach der Anmeldung an der Konsole ein: nach dem Passwort oder, bei Single Sign-on, nach dem Identitätsanbieter. Die Anmeldeseite zeigt **Zwei-Faktor-Anmeldung einrichten** mit dem QR-Code und dem Feld **Manueller Schlüssel**. Die Person scannt den QR-Code, tippt den Code aus der App ein, klickt auf **Bestätigen**, bewahrt die Wiederherstellungscodes auf, klickt auf **Ich habe die Codes gespeichert** und ist dann angemeldet. Wo der Browser Passkeys kann, erfüllt **Stattdessen einen Passkey hinzufügen** die Regel mit einem Passkey statt der App. Die Einrichtung muss innerhalb von 15 Minuten fertig sein, und fünf falsche Codes brechen sie ab; dann beginnt die Anmeldung von vorn.
 
-Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Benutzer** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder der Einstellung für alle.
+Ein Konto, das schon einen zweiten Faktor hat, gibt ihn bei jeder Anmeldung an, auch bei Single Sign-on: Nach dem Identitätsanbieter fragt die Anmeldeseite nach dem Code oder dem Passkey.
 
-Die Einstellung gilt nicht für Verzeichnis- und Single-Sign-on-Konten; die bleiben ihrem Verzeichnis oder Identitätsanbieter überlassen. Sie gilt auch nicht für Konten mit Pro-Lizenz: Diese können sich nicht an der Konsole anmelden, wo die Einrichtung stattfindet, und melden sich deshalb weiter mit ihrem Passwort im RustDesk-Client an.
+Solange das Konto keinen zweiten Faktor hat, lehnt die Anmeldung mit Passwort im RustDesk-Client es mit „Two-factor sign-in is required for this account. Sign in to the web console once to set it up.“ ab. Das eigene Single Sign-on des RustDesk-Clients kann gar nicht nach einem zweiten Faktor fragen; es weist die Konten ab, für die die Regeln gelten, und verweist auf **Mit NeoDesk anmelden**, das über die Konsole anmeldet (siehe [Über den Browser anmelden](/docs/getting-started/connect-a-client#sign-in-through-the-browser)). Personen können die Zwei-Faktor-Anmeldung für ihr eigenes Konto weiterhin ausschalten, und ihre nächste Anmeldung an der Konsole verlangt dann wieder die Einrichtung.
+
+### Identitätsanbieter, denen du vertraust {#identity-providers-you-trust}
+
+Manche Identitätsanbieter fragen selbst alle nach einem zweiten Faktor. Hake für sie unter **Identitätsanbieter, denen die Abfrage eines zweiten Faktors anvertraut wird** **OpenID Connect (OIDC)**, **SAML** oder **Verzeichnis (LDAP)** an: Eine Anmeldung über einen angehakten Anbieter erfüllt die Regel nach Rolle und Organisation ohne zweiten Faktor von NeoDesk. Hake einen Anbieter nur an, wenn er wirklich alle nach einem fragt, denn NeoDesk kann das nicht prüfen. Einem lokalen Passwort wird nie vertraut. Konten aus [SCIM](/docs/people/scim) können sich mit OIDC oder SAML anmelden; ihnen wird deshalb nur vertraut, wenn beide angehakt sind.
+
+### Eine Person {#one-person}
+
+Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Benutzer** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder den Regeln für alle.
+
+Die Spalte **Zwei-Faktor-Anmeldung** der Seite **Benutzer** zeigt **Verlangt, nicht eingerichtet** bei einem Konto, für das eine Regel gilt und das noch keinen zweiten Faktor hat.
+
+### Wer ausgenommen ist {#who-is-left-out}
+
+**Zwei-Faktor-Anmeldung verlangen** gilt nur für lokale Konten; Verzeichnis- und Single-Sign-on-Konten folgen der Regel nach Rolle und Organisation. Keine der beiden Regeln gilt für Konten mit Pro-Lizenz: Diese können sich nicht an der Konsole anmelden, wo die Einrichtung stattfindet, und melden sich deshalb weiter mit ihrem Passwort im RustDesk-Client an.
+
+Eine eigene Rolle, die die Regel nennt, lässt sich erst löschen, wenn sie aus der Regel genommen ist.
+
+### Audit-Log und Kommandozeile {#audit-log-and-command-line}
+
+Jede Änderung der Regeln steht im Audit-Log als **Pflicht zur Zwei-Faktor-Anmeldung geändert**, mit dem Schalter, den Rollen, den Organisationen (mit Name und ID) und den vertrauten Identitätsanbietern, die sie gesetzt hat.
+
+```bash
+neodesk settings two-factor
+neodesk settings two-factor-set --roles super_admin,server_admin
+neodesk settings two-factor-set --organizations org-1 --trusted-providers saml
+neodesk settings two-factor-set --required=true
+```
+
+`neodesk settings two-factor` listet die Organisationen mit ihren IDs. Flags, die du weglässt, behalten ihren Wert, und eine leere Liste (`--roles ""`) leert eine. Siehe die [Befehlsreferenz](/docs/command-line/reference/settings).
 
 ## Verzeichnis- und Single-Sign-on-Konten {#directory-and-single-sign-on-accounts}
 
-- Nach einem [Single Sign-on](/docs/people/oidc) fragt die Konsole nicht nach einem Code. Nutze stattdessen die Zwei-Faktor-Anmeldung deines Identitätsanbieters.
+- Nach einem [Single Sign-on](/docs/people/oidc) fragt die Konsole nur dann nach dem Code oder einem Passkey, wenn eine Regel die Zwei-Faktor-Anmeldung von dem Konto verlangt (siehe [Zur Pflicht machen](#make-it-mandatory)) und der Admin dem Identitätsanbieter nicht vertraut, selbst danach zu fragen. Sonst nutze die Zwei-Faktor-Anmeldung deines Identitätsanbieters.
 - Ein [Verzeichniskonto](/docs/people/ldap) kann die Zwei-Faktor-Anmeldung einschalten und wird dann nach Codes gefragt. Es schaltet sie mit einem aktuellen Code aus, wie unter [Ausschalten](#turn-it-off) beschrieben.

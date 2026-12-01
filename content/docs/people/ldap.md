@@ -67,7 +67,7 @@ Things to know about directory accounts:
 
 ## The RustDesk client
 
-Directory accounts sign in to the RustDesk client with the same user name and directory password as in the console. The client needs this server as its API server (see [Connect a RustDesk client](/docs/getting-started/connect-a-client)). The server checks the password against the directory in the same way, and while **Auto-create users** is on, a first sign-in in the client makes the account just like one in the console. If the account has [two-factor sign-in](/docs/people/two-factor) on, the client asks for the code too.
+Directory accounts sign in to the RustDesk client with the same user name and directory password as in the console. The client needs this server as its API server (see [Connect a RustDesk client](/docs/getting-started/connect-a-client)). The server checks the password against the directory in the same way, and while **Auto-create users** is on, a first sign-in in the client makes the account just like one in the console. If the account has [two-factor sign-in](/docs/people/two-factor) on, the client asks for the code too. Where a rule requires two-factor sign-in of the account's role or organization and the directory is not trusted to ask for a second factor, an account without one sets it up at its next console sign-in, and the client refuses it until then (see [Make it mandatory](/docs/people/two-factor#make-it-mandatory)).
 
 ## Roles from directory groups
 

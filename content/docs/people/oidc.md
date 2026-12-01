@@ -74,7 +74,7 @@ With a map filled in, the role is set again at every sign-in. Someone whose grou
 
 ## What people see
 
-The sign-in page shows the password form, then "or" and a button **Sign in with** followed by the **Button text**, or **Sign in with SSO** without one. After the provider, people land on the page they wanted to open, signed in. Accounts made this way carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a [two-factor code](/docs/people/two-factor).
+The sign-in page shows the password form, then "or" and a button **Sign in with** followed by the **Button text**, or **Sign in with SSO** without one. After the provider, people land on the page they wanted to open, signed in. Accounts made this way carry the **SSO** tag on the Users page and cannot sign in with a password. The console asks them for a second factor of NeoDesk (the [authenticator app's code](/docs/people/two-factor) or a passkey) only where a rule requires two-factor sign-in of their role or organization and the identity provider is not trusted to ask for one; see [Make it mandatory](/docs/people/two-factor#make-it-mandatory).
 
 With **Prefer single sign-on**, the sign-in page says "Opening single sign-on…" and goes to the provider by itself, except:
 
@@ -100,7 +100,7 @@ The client uses the same settings, the same **Redirect URL** and the same accoun
 - The **Redirect URL** opens from the computer the client runs on. If the client keeps waiting after the sign-in at the provider, check that the browser reached that address and shows "Sign-in successful".
 - The sign-in in the browser is finished within 10 minutes.
 
-A refused sign-in shows "Sign-in failed" in the browser with the reason, such as "Your account was not found and auto-provisioning is disabled." The client does not ask for a two-factor code after single sign-on. A single sign-on account cannot sign in to the client with a password.
+A refused sign-in shows "Sign-in failed" in the browser with the reason, such as "Your account was not found and auto-provisioning is disabled." The client does not ask for a two-factor code after single sign-on. An account that must give a second factor of NeoDesk (see [Make it mandatory](/docs/people/two-factor#make-it-mandatory)) is refused there and signs in with **Sign in with NeoDesk** instead, which goes through the console. A single sign-on account cannot sign in to the client with a password.
 
 ## Example with a generic provider
 

@@ -76,7 +76,7 @@ Schlägt der Test fehl, zeigt er den Grund, aus dem die Konsole die Antwort abge
 
 ## Was Personen sehen {#what-people-see}
 
-Die Anmeldeseite zeigt unter dem Passwortformular „oder“ und den Knopf **Mit** … **anmelden** mit dem Namen auf dem Knopf. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. SAML-Konten tragen auf der Benutzerseite das Kennzeichen **SSO** und können sich nicht mit Passwort anmelden. Nach einem zweiten Faktor fragt die Konsole sie nicht: Darum kümmert sich der Anbieter.
+Die Anmeldeseite zeigt unter dem Passwortformular „oder“ und den Knopf **Mit** … **anmelden** mit dem Namen auf dem Knopf. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. SAML-Konten tragen auf der Benutzerseite das Kennzeichen **SSO** und können sich nicht mit Passwort anmelden. Um ihren zweiten Faktor kümmert sich der Anbieter, außer eine Regel verlangt die Zwei-Faktor-Anmeldung von ihrer Rolle oder Organisation und der Admin vertraut dem Anbieter nicht, selbst danach zu fragen: Dann fragt die Konsole nach dem Anbieter nach dem Code der Authenticator-App oder einem Passkey oder nach dessen Einrichtung. Siehe [Zur Pflicht machen](/docs/people/two-factor#make-it-mandatory).
 
 Die Anmeldung muss innerhalb von 10 Minuten nach dem Klick fertig sein, im selben Browser.
 

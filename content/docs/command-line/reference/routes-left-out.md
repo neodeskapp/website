@@ -199,9 +199,9 @@ Signing in and out, second factors, passwords and sessions happen in the browser
 - `GET /api/auth/oidc/session`
 - `GET /api/auth/oidc/status`
 - `GET /api/auth/sessions`
+- `GET /api/auth/pending`
 - `GET /api/auth/totp/status`
 - `GET /api/oidc/callback`
-- `GET /api/settings/two-factor`
 - `GET /logout`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
@@ -215,7 +215,6 @@ Signing in and out, second factors, passwords and sessions happen in the browser
 - `POST /api/auth/totp/setup`
 - `POST /api/auth/totp/verify`
 - `POST /logout`
-- `PUT /api/settings/two-factor`
 
 Starts a SAML sign-in in the browser, which the identity provider sends back.
 

@@ -719,7 +719,9 @@
 		"neodesk-settings-smtp",
 		"neodesk-settings-smtp-set",
 		"neodesk-settings-smtp-test",
-		"neodesk-settings-sources"
+		"neodesk-settings-sources",
+		"neodesk-settings-two-factor",
+		"neodesk-settings-two-factor-set"
 	],
 	"command-line/reference/setup-guide": [
 		"neodesk-setup-guide-hide",
@@ -2096,7 +2098,12 @@
 		"when-someone-has-lost-the-phone",
 		"make-it-mandatory",
 		"directory-and-single-sign-on-accounts",
-		"if-the-only-admin-is-locked-out"
+		"if-the-only-admin-is-locked-out",
+		"setting-it-up-at-the-next-sign-in",
+		"identity-providers-you-trust",
+		"one-person",
+		"who-is-left-out",
+		"audit-log-and-command-line"
 	],
 	"people/users-and-roles": [
 		"add-a-user",

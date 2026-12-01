@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 55 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
+description: 57 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
 order: 52
 quoted: true
 icon: settings
@@ -773,3 +773,38 @@ neodesk settings sources [flags]
 ```
 
 Needs server.config; only reads. Calls `GET /api/panel/settings/sources`.
+
+## neodesk settings two-factor
+
+Show who must sign in with a second factor: every local account, roles, organizations, and the identity providers trusted to ask for one.
+
+required is the switch for every local account. roles and organizations (ids) make two-factor sign-in mandatory for those roles' accounts and those organizations' members, local, directory (LDAP) and single sign-on (OIDC, SAML) accounts alike. trusted_providers are the identity providers whose sign-ins count as two-factor without a NeoDesk factor. organization_choices lists the organizations by id and name.
+
+```text quoted
+neodesk settings two-factor [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/two-factor`.
+
+## neodesk settings two-factor-set
+
+Require two-factor sign-in of every local account, of roles or of organizations, and set the identity providers trusted to ask for it.
+
+Flags you leave out keep their value. Accounts the rule covers that have no second factor set one up (the authenticator app or a passkey) at their next sign-in to the web console; until then, the API and the desktop client's password sign-in refuse them. Directory and single sign-on accounts meet the rule with a NeoDesk factor too, unless their provider is in --trusted-providers. The change is noted in the audit log. Needs a full token.
+
+```text quoted
+neodesk settings two-factor-set [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--required` | every local account must use two-factor sign-in |
+| `--roles A,B` | roles that must use two-factor sign-in, comma separated: super_admin, server_admin, global_admin, operator, viewer, guest_issuer or a custom role (empty: none) |
+| `--organizations A,B` | ids of the organizations whose members must use two-factor sign-in, comma separated (empty: none; settings two-factor lists them) |
+| `--trusted-providers A,B` | identity providers trusted to ask for a second factor themselves, comma separated: oidc, saml, ldap (empty: none) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/two-factor`.
+
+```bash quoted
+neodesk settings two-factor-set --roles super_admin,server_admin --trusted-providers saml
+```

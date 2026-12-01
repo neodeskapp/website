@@ -66,7 +66,7 @@ Was du über Verzeichniskonten wissen solltest:
 
 ## Der RustDesk-Client {#the-rustdesk-client}
 
-Verzeichniskonten melden sich im RustDesk-Client mit demselben Benutzernamen und Verzeichnispasswort an wie in der Konsole. Der Client braucht diesen Server als API-Server (siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client)). Der Server prüft das Passwort auf dieselbe Weise gegen das Verzeichnis. Solange **Benutzer automatisch anlegen** eingeschaltet ist, legt eine erste Anmeldung im Client das Konto genauso an wie eine Anmeldung in der Konsole. Hat das Konto die [Zwei-Faktor-Anmeldung](/docs/people/two-factor) eingeschaltet, fragt der Client auch nach dem Code.
+Verzeichniskonten melden sich im RustDesk-Client mit demselben Benutzernamen und Verzeichnispasswort an wie in der Konsole. Der Client braucht diesen Server als API-Server (siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client)). Der Server prüft das Passwort auf dieselbe Weise gegen das Verzeichnis. Solange **Benutzer automatisch anlegen** eingeschaltet ist, legt eine erste Anmeldung im Client das Konto genauso an wie eine Anmeldung in der Konsole. Hat das Konto die [Zwei-Faktor-Anmeldung](/docs/people/two-factor) eingeschaltet, fragt der Client auch nach dem Code. Verlangt eine Regel die Zwei-Faktor-Anmeldung von der Rolle oder Organisation des Kontos und wird dem Verzeichnis nicht vertraut, selbst nach einem zweiten Faktor zu fragen, richtet ein Konto ohne einen ihn bei seiner nächsten Anmeldung an der Konsole ein, und der Client weist es bis dahin ab (siehe [Zur Pflicht machen](/docs/people/two-factor#make-it-mandatory)).
 
 ## Rollen aus Verzeichnisgruppen {#roles-from-directory-groups}
 

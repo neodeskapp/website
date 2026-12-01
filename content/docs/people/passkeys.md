@@ -68,7 +68,7 @@ An account with the **Change server settings** permission sets two things under 
 - **Sign in with a passkey alone**: on by default. A passkey that checks the person (fingerprint, face or PIN) signs in without the password. Off: passkeys are only a second factor after the password.
 - **Roles that must use a passkey**: accounts of these roles sign in with a passkey or security key. Without one, they add one at their next sign-in: after the password (and the app's code when they have it), the sign-in page shows **Add a passkey** and the sign-in ends once it is added. Once they have one, the authenticator app's code no longer counts for them, at sign-in or to confirm an action. Recovery codes keep working. Super admin covers the older role Administrator too.
 
-Single sign-on accounts sign in through their identity provider, and its rules apply there.
+This covers single sign-on accounts too: after the identity provider, the sign-in page asks for the passkey, or for adding one.
 
 Both apply from the next sign-in. People signed in now stay signed in.
 
