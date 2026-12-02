@@ -188,15 +188,18 @@ profile that a Companion used in the last 90 days again, at that release,
 and the Companions take the new build. Without `NEODESK_CLIENT_REF` the
 server builds them from the newest imported release.
 
+A server that sets its own release key in
+`NEODESK_COMPANION_RELEASE_PUBLIC_KEY` imports the official releases as well,
+in a folder of their own, and offers those to installed Companions: the app
+checks every update with the official key. Downloads and quick support still
+hand out the releases signed with your key.
+
 What doesn't update by itself:
 
 - A Companion installed from a release from before the Companion had its
   updater. Install it once more with the MSI (see
   [Install it silently](#install-it-silently)); from then on it updates
   itself.
-- The official Companion on a server that sets its own release key in
-  `NEODESK_COMPANION_RELEASE_PUBLIC_KEY`: the app checks releases with the
-  official key.
 - Releases your server imported before it offered updates. The Companions
   update from the next release it imports.
 - A Companion on macOS without its background service.

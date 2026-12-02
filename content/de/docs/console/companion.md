@@ -202,15 +202,18 @@ diesem Release neu, und die Companions nehmen den neuen Build. Ohne
 `NEODESK_CLIENT_REF` baut der Server sie aus dem neuesten importierten
 Release.
 
+Ein Server, der in `NEODESK_COMPANION_RELEASE_PUBLIC_KEY` einen eigenen
+Release-Schlüssel setzt, importiert zusätzlich die offiziellen Releases in
+einen eigenen Ordner und bietet diese installierten Companions an: Die App
+prüft jedes Update mit dem offiziellen Schlüssel. Downloads und Schnellhilfe
+geben weiter die Releases aus, die mit deinem Schlüssel signiert sind.
+
 Was sich nicht selbst aktualisiert:
 
 - Ein Companion aus einem Release, das noch keinen Updater hatte. Installiere
   ihn einmal neu mit dem MSI (siehe
   [Still installieren](#install-it-silently)); danach aktualisiert er sich
   selbst.
-- Der offizielle Companion auf einem Server, der in
-  `NEODESK_COMPANION_RELEASE_PUBLIC_KEY` einen eigenen Release-Schlüssel
-  setzt: Die App prüft Releases mit dem offiziellen Schlüssel.
 - Releases, die dein Server importiert hat, bevor er Updates anbot. Die
   Companions aktualisieren sich ab dem nächsten Release, das er importiert.
 - Ein Companion unter macOS ohne seinen Hintergrunddienst.
