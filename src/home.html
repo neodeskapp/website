@@ -199,14 +199,15 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 .fig-mark { aspect-ratio: 1; }
 .fig-mark .deco { inset: 0; width: 100%; height: 100%; transform: none; }
 .hero .fig-mark { width: 118%; max-width: 92vh; }
-/* The console's device list and NeoDesk Desktop's window, over the lower part of the mark.
-   They may run off the right edge, like the shapes. */
+/* The console's device list, NeoDesk Desktop's window and NeoDesk Companion's window, over
+   the lower part of the mark. They may run off the right edge, like the shapes. */
 .fig > .hero-shots { position: absolute; z-index: 1; left: 0; top: 27%; width: 112%; }
-.hero-console, .hero-client { display: block; }
-.hero-console img, .hero-client img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
+.hero-console, .hero-client, .hero-companion { display: block; }
+.hero-console img, .hero-client img, .hero-companion img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
 .hero-console { margin-left: 22%; width: 78%; }
 .hero-client { position: absolute; left: 0; top: 50%; width: 50%; }
-.hero-client img { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.2); }
+.hero-companion { position: absolute; left: 58%; top: 34%; width: 22%; }
+.hero-client img, .hero-companion img { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(0, 0, 0, 0.2); }
 
 /* Sponsors: the label and the logos in one row under the hero (src/sponsors.ts) */
 .sponsors { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; padding: clamp(40px, 6vw, 80px) var(--edge) 0; }
@@ -264,6 +265,9 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 /* Client */
 .fig-overview { width: min(100%, 600px); }
 
+/* Companion: its portrait window */
+.fig-companion { width: min(100%, 380px); }
+
 /* Console: the headline on the left, the list across the page under it */
 .wide { display: block; }
 .wide .copy { max-width: 54%; }
@@ -305,6 +309,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   .fig-list .deco { --w: 78% !important; --x: 30% !important; }
   .fig-list .shot { width: 100%; min-width: 640px; max-width: none; }
   .fig-detail { margin: 14vw 0 8vw 6vw; width: min(68%, 420px); }
+  .fig-companion { margin: 14vw 0 8vw 10vw; width: min(62%, 380px); }
 }
 </style>
 <script defer src="https://stats.neode.sk/script.js" data-website-id="dfeff665-7d84-4338-adc7-dbae4e24d1a3" data-domains="neode.sk" data-do-not-track="true" data-exclude-search="true" data-exclude-hash="true"></script>
@@ -355,6 +360,12 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
             <source type="image/webp" srcset="/img/hero-client-dark-half.webp 550w, /img/hero-client-dark.webp 1100w" sizes="(min-width: 900px) 464px, (min-width: 560px) 292px, calc(56vw - 18px)">
             <img src="/img/hero-client-dark.png" width="440" height="288" alt="{{t:heroClientAlt}}" fetchpriority="low" decoding="async">
           </picture>
+          <picture class="hero-companion">
+            <source media="(prefers-color-scheme: light)" type="image/webp" srcset="/img/hero-companion-light-half.webp 440w, /img/hero-companion-light.webp 880w" sizes="(min-width: 900px) 204px, (min-width: 560px) 128px, calc(25vw - 8px)">
+            <source media="(prefers-color-scheme: light)" srcset="/img/hero-companion-light.png">
+            <source type="image/webp" srcset="/img/hero-companion-dark-half.webp 440w, /img/hero-companion-dark.webp 880w" sizes="(min-width: 900px) 204px, (min-width: 560px) 128px, calc(25vw - 8px)">
+            <img src="/img/hero-companion-dark.png" width="440" height="640" alt="{{t:heroCompanionAlt}}" fetchpriority="low" decoding="async">
+          </picture>
         </div>
       </div>
     </section>
@@ -393,6 +404,29 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
         </svg>
         <img class="shot only-dark" src="/img/overview-dark.png" width="894" height="708" alt="{{t:overviewAlt}}">
         <img class="shot only-light" src="/img/overview-light.png" width="894" height="708" alt="{{t:overviewAlt}}">
+      </figure>
+    </section>
+
+    <section class="row" id="companion" aria-labelledby="companion-title">
+      <div class="copy">
+        <h2 class="display" id="companion-title">{{t:companionTitle}}</h2>
+        <p class="lead">{{t:companionLead}}</p>
+        <ul class="facts">
+          <li>{{t:factQuickSupport}}</li>
+          <li>{{t:factInstalled}}</li>
+          <li>{{t:factBranding}}</li>
+        </ul>
+        <a class="link-strong" href="{{PREFIX}}/docs/console/companion">{{t:companionDocs}}</a>
+      </div>
+      <figure class="fig fig-companion" data-key="companion">
+        <svg class="deco" style="--w: 160%; --x: -30%; --dy: 4%;" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><clipPath id="clip-companion"><circle cx="30" cy="70" r="34"></circle></clipPath></defs>
+          <rect class="sq" x="40" y="4" width="66" height="66" rx="20.625"></rect>
+          <circle class="ci" cx="30" cy="70" r="34"></circle>
+          <rect class="ov" x="40" y="4" width="66" height="66" rx="20.625" clip-path="url(#clip-companion)"></rect>
+        </svg>
+        <img class="shot only-dark" src="/img/companion-dark.png" width="440" height="640" alt="{{t:companionAlt}}">
+        <img class="shot only-light" src="/img/companion-light.png" width="440" height="640" alt="{{t:companionAlt}}">
       </figure>
     </section>
 

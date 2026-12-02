@@ -335,8 +335,6 @@ zeigt die
 den Namen, den der Server bestätigt hat, und die Person kann die Sitzung
 mit **Beenden** beenden.
 
-![Eine Windows-Benachrichtigung von NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
-
 Der Companion hat keinen Schalter, um das auszuschalten. Das entscheidest du in
 den Richtlinien.
 

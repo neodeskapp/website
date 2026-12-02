@@ -129,8 +129,6 @@ When someone connects this way:
 - The bar at the top of the screen shows their name, as in any session. You
   can end the session with **Stop**.
 
-![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
-
 There is no switch for this in the app: your company decides it. If you
 have questions about it, ask your support team. Without the line under
 **Get help**, nobody gets in without you clicking **Allow**.

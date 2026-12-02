@@ -84,6 +84,8 @@ export interface DownloadStrings {
 	/** What each of the Companion's files is; a kind it doesn't name takes Desktop's text */
 	companionKinds: Partial<Kinds>;
 	companionNone: string;
+	/** The Companion's screenshot next to its heading */
+	companionAlt: string;
 	/** HTML; {sums} is the address of the Companion's SHA256SUMS */
 	companionCheck: string;
 
@@ -190,6 +192,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			dmg: { title: 'Disk image', text: 'Open it and drag NeoDesk Companion into Applications.' }
 		},
 		companionNone: 'There is no published release of NeoDesk Companion yet.',
+		companionAlt: 'NeoDesk Companion with Get help open: a field for the code or link from the support team, and Messages and My tickets at the top',
 		companionCheck: 'Each file\'s SHA-256 is under its row and in the Companion\'s <a href="{sums}" rel="noopener">SHA256SUMS</a>.',
 		repoTitle: 'Package repository',
 		repoText: 'On Linux, the signed repository at pkg.neode.sk keeps NeoDesk up to date with your system\'s updates, for x64 and ARM64.',
@@ -297,6 +300,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			dmg: { title: 'Disk-Image', text: 'Öffnen und NeoDesk Companion in „Programme“ ziehen.' }
 		},
 		companionNone: 'Von NeoDesk Companion gibt es noch kein veröffentlichtes Release.',
+		companionAlt: 'NeoDesk Companion mit geöffnetem Get help: ein Feld für den Code oder Link vom Support-Team, oben Messages und My tickets',
 		companionCheck: 'Die SHA-256 jeder Datei steht unter ihrer Zeile und in den <a href="{sums}" rel="noopener">SHA256SUMS</a> des Companions.',
 		repoTitle: 'Paket-Repository',
 		repoText: 'Unter Linux hält das signierte Repository auf pkg.neode.sk NeoDesk mit den normalen Updates deines Systems aktuell, für x64 und ARM64.',
@@ -622,6 +626,9 @@ ${fileList(p, 'preview-', d.kinds, d.osNote, `${d.previewTitle} ${p.version}`)}
           <p>${fill(d.companionHow, { quick: links.docs('/docs/console/quick-support'), silent: links.docs('/docs/console/companion#install-it-silently') })}</p>
 ${c ? companionLine(c, d.releaseLine) : `          <p>${esc(d.companionNone)}</p>`}
         </div>
+        <figure class="dl-companion-shot">
+${(['dark', 'light'] as const).map((t) => `          <picture class="only-${t}"><source type="image/webp" srcset="/img/companion-${t}.webp"><img src="/img/companion-${t}.png" width="440" height="640" alt="${esc(d.companionAlt)}" loading="lazy" decoding="async"></picture>`).join('\n')}
+        </figure>
       </div>
 ${c ? fileList(c, 'companion-', companionKinds, {}, d.companionTitle) : ''}
 ${c?.sums ? `      <p class="dl-companion-check">${fill(d.companionCheck, { sums: esc(c.sums) })}</p>` : ''}

@@ -309,8 +309,6 @@ connected to this computer." During the session the
 shows the name the server confirmed, and the person can end the session
 with **Stop**.
 
-![A Windows notification from NeoDesk Support Agent: admin from Lab Support GmbH connected to this computer](shot:companion-notification)
-
 The Companion has no switch to turn this off. You decide it in the policies.
 
 ### Nobody signed in
