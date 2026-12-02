@@ -1,8 +1,8 @@
-// Tests of the site's dates, numbers and sizes (src/format.ts) and of the download
-// page that uses them.   npm test
+// Tests of the site's dates, numbers and sizes (src/format.ts), the download page that
+// uses them, and the build's check of docs prose.   npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatDate, dayKey, formatNumber, formatBytes } from '../src/format.ts';
+import { formatDate, dayKey, formatNumber, formatBytes, formatProblems } from '../src/format.ts';
 import { downloadMain } from '../src/download.ts';
 import { toClientRelease } from '../src/client-release.ts';
 
@@ -81,4 +81,28 @@ test('the download page gives decimal sizes and the release day in UTC', () => {
 	const de = downloadMain('de', { main: release, preview: null }, links);
 	assert.match(de, /42,3 MB/);
 	assert.match(de, /29\. November 2026/);
+});
+
+/* ---------- the check of docs prose ---------- */
+
+test('binary units, KB, 12-hour times and month-first dates in prose are problems', () => {
+	const page = [
+		'The logo may be up to 12 MiB.',
+		'Files up to 512 KB open.',
+		'The link works until Dec 2, 2026, 03:00 PM.',
+		'Backups run at 3am.',
+		'One GiB is too much.'
+	].join('\n');
+	const found = formatProblems(page).map((p) => `${p.line}:${p.text}`);
+	assert.deepEqual(found, ['1:12 MiB', '2:512 KB', '3:Dec 2, 2026', '3:03:00 PM', '4:3am', '5:GiB']);
+});
+
+test('the decimal units, 24-hour times and day-first dates pass', () => {
+	const page = 'Up to 12 MB, 512 kB or 4 GB at 4 Mbit/s. The link works until 2 Dec 2026, 15:00. Released on 2 December 2026, am 2. Dezember 2026 um 15:00. Gib einen Pfad ein, dann gib ihn frei.';
+	assert.deepEqual(formatProblems(page), []);
+});
+
+test('code blocks and inline code are not prose', () => {
+	const page = 'Run this:\n\n```sh\ndocker stats --format "{{.MemUsage}}" # 12MiB / 1GiB\n```\n\nIt prints `12 MiB`.\n\n- A list:\n\n  ```text\n  3:00 PM\n  ```\n\nBut 3 GiB here counts.';
+	assert.deepEqual(formatProblems(page).map((p) => `${p.line}:${p.text}`), ['15:3 GiB']);
 });

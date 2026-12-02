@@ -2,9 +2,10 @@
 // out, how text in the console works, how to describe NeoDesk, the name, and how to
 // mention RustDesk. The interface examples are the console's own strings
 // (console/static/files/lang/en.json and de.json). voiceProblems() checks that the
-// good examples follow the page's own rules.
+// good examples follow the page's own rules and the Formats rules (src/format.ts).
 
 import { esc, brandNav, brandPath, doDont, table } from './brand-shared.ts';
+import { formatProblems } from './format.ts';
 
 interface VoiceStrings {
 	title: string;
@@ -111,7 +112,9 @@ const S: Record<string, VoiceStrings> = {
 			'Monospace only for what people copy or type: commands, IDs, addresses, keys.',
 			'Lists only for things that are a list: steps, options, parameters. Each item is a sentence or a clear phrase, not a row of loose nouns.',
 			'No emojis. Few em dashes; a comma, colon or full stop usually does it.',
-			'Headings in sentence case, without "Overview" or "Conclusion".'
+			'Headings in sentence case, without "Overview" or "Conclusion".',
+			'Sizes in decimal units: 512 kB, 25 MB, 1.5 GB. Network speeds in Mbit/s.',
+			'Dates as 2 December 2026, times on the 24-hour clock: 15:00.'
 		],
 		describeTitle: 'Describing NeoDesk',
 		describeLead: 'For a listing, an article or an introduction, use one of these as they are, or take the facts from them.',
@@ -202,7 +205,9 @@ const S: Record<string, VoiceStrings> = {
 			'Monospace nur für das, was man kopiert oder tippt: Befehle, IDs, Adressen, Schlüssel.',
 			'Listen nur für das, was eine Liste ist: Schritte, Optionen, Parameter. Jeder Eintrag ist ein Satz oder eine klare Wendung, keine Reihe loser Substantive.',
 			'Keine Emojis. Wenige Gedankenstriche; ein Komma, ein Doppelpunkt oder ein Punkt reicht meist.',
-			'Überschriften mit normaler Satzschreibung, ohne "Überblick" oder "Fazit".'
+			'Überschriften mit normaler Satzschreibung, ohne "Überblick" oder "Fazit".',
+			'Größen in Dezimaleinheiten: 512 kB, 25 MB, 1,5 GB. Netzwerkgeschwindigkeiten in Mbit/s.',
+			'Daten als 2. Dezember 2026, Uhrzeiten im 24-Stunden-Format: 15:00.'
 		],
 		describeTitle: 'NeoDesk beschreiben',
 		describeLead: 'Für einen Eintrag, einen Artikel oder eine Vorstellung nimm einen dieser Texte so, wie er ist, oder die Fakten daraus.',
@@ -235,7 +240,7 @@ const S: Record<string, VoiceStrings> = {
 // Words and marks a good example must not contain; the same list in both languages
 const BANNED = /\b(seamless\w*|powerful|robust|comprehensive|cutting-edge|innovative|leverage|utili[sz]e|empower|unlock|nahtlos\w*|leistungsstark\w*|umfassend\w*|hochmodern\w*|innovativ\w*)\b|!|\s·\s/i;
 
-/** Good examples that break the page's own rules: a banned word, an exclamation mark, a middle-dot list. */
+/** Good examples that break the page's own rules: a banned word, an exclamation mark, a middle-dot list, a unit, time or date against the Formats rules. */
 export function voiceProblems() {
 	const problems: string[] = [];
 	for (const [code, v] of Object.entries(S)) {
@@ -243,6 +248,9 @@ export function voiceProblems() {
 		for (const text of good) {
 			const hit = text.match(BANNED);
 			if (hit) problems.push(`src/brand-voice.ts (${code}): the good example "${text}" contains "${hit[0]}", which the page says to leave out`);
+		}
+		for (const text of [...good, ...v.format]) {
+			for (const p of formatProblems(text)) problems.push(`src/brand-voice.ts (${code}): "${p.text}" in "${text}": ${p.message}`);
 		}
 		if (v.principles.length < 1 || v.words.length < 1) problems.push(`src/brand-voice.ts (${code}): no principles or words`);
 	}

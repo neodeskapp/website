@@ -30,7 +30,7 @@ import { render as renderPreview } from './src/og.ts';
 import type { OgData, OgTemplate } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
-import { formatBytes, dayKey } from './src/format.ts';
+import { formatBytes, dayKey, formatProblems } from './src/format.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -354,6 +354,8 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 		if (data.icon && !hasIcon(data.icon)) problems.push(`${rel}: icon ${data.icon} is not in src/icons`);
 		if (data.logo && !fs.existsSync(at('public/img/compare', data.logo))) problems.push(`${rel}: logo ${data.logo} is not in public/img/compare`);
 		if (/^# /m.test(body.replace(/```[\s\S]*?```/g, ''))) problems.push(`${rel}: the body has a "# " heading; the title is the h1`);
+		// Units, clock and dates in prose follow the Formats rules in README.md
+		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		pages.push({
 			file,
 			rel,

@@ -3,6 +3,10 @@
 // section 10). The locale is the page language's Formats locale from src/i18n.ts:
 // en-GB for English, de-DE for German. Dates are in UTC everywhere, so a build on
 // any machine writes the same day.
+//
+// formatProblems() is the build's check of docs prose against the Formats rules in
+// README.md: no binary units (KiB, MiB, GiB), no "KB", no 12-hour clock, no
+// month-first dates.
 
 import { localeOf } from './i18n.ts';
 
@@ -59,4 +63,31 @@ export function formatBytes(bytes: number, code: string) {
 		i++;
 	}
 	return new Intl.NumberFormat(formatsOf(code), { style: 'unit', unit: UNITS[i], unitDisplay: 'short', maximumFractionDigits: digits(i) }).format(value);
+}
+
+/* ---------- the build's check of docs prose ---------- */
+
+const MONTHS = 'Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?';
+
+/** What the Formats rules in README.md forbid in prose, with the reason the build gives. */
+const RULES: [RegExp, string][] = [
+	// Case-sensitive, so the German "gib" is no GiB
+	[/\b\d[\d.,]*\s?(?:KiB|MiB|GiB|TiB|Kibit|Mibit|Gibit)\b|\b(?:KiB|MiB|GiB|TiB|[Kk]ibibytes?|[Mm]ebibytes?|[Gg]ibibytes?)\b/g, 'a binary unit; write kB, MB or GB (1 kB = 1000 bytes)'],
+	[/\b\d[\d.,]*\s?KB\b/g, 'write kB, not KB'],
+	[/\b\d{1,2}(?::\d{2})?\s?(?:AM|PM|[ap]\.m\.)(?!\w)|\b\d{1,2}(?::\d{2})?(?:am|pm)\b/g, 'a 12-hour time; write 24-hour times (15:00)'],
+	[new RegExp(`\\b(?:${MONTHS})\\.? \\d{1,2}(?:st|nd|rd|th)?, \\d{4}\\b`, 'g'), 'a month-first date; write "2 December 2026" (or "2 Dec 2026" where the console shows it)']
+];
+
+/**
+ * The places in a docs page's Markdown that break the Formats rules, as line numbers
+ * of the text given and a message. Code blocks and inline code are not prose and are
+ * left out: they show what the reader types or what a program prints.
+ */
+export function formatProblems(markdown: string) {
+	const blank = (s: string) => s.replace(/[^\n]/g, ' ');
+	const prose = markdown
+		.replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?\n[ \t]*\1[^\n]*$/gm, blank)
+		.replace(/(`+)[^`\n][\s\S]*?\1/g, blank);
+	const found = RULES.flatMap(([re, message]) => [...prose.matchAll(re)].map((m) => ({ at: m.index, text: m[0], message })));
+	return found.sort((a, b) => a.at - b.at).map(({ at, text, message }) => ({ line: prose.slice(0, at).split('\n').length, text, message }));
 }
