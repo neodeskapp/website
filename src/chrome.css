@@ -68,6 +68,7 @@
 .top-github-name, .top-stars { display: flex; align-items: center; }
 .top-github-name { gap: 8px; }
 .top-stars { gap: 5px; font-variant-numeric: tabular-nums; }
+.top-stars[hidden] { display: none; }
 .top-stars svg { color: var(--lime); }
 .top-nav .top-github { gap: 0; height: 36px; margin-left: 6px; padding: 0; border: 1px solid var(--control); }
 .top-nav .top-github:hover { border-color: var(--text); }

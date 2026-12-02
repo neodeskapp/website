@@ -87,11 +87,13 @@ export const currentEntry = (pagePath: string | undefined): Entry | undefined =>
 function entries(o: ChromeOptions) {
 	const current = currentEntry(o.path);
 	const link = (key: Entry, href: string, text: string) => `<a href="${esc(href)}"${key === current ? ' aria-current="page"' : ''}>${esc(text)}</a>`;
+	// The build's count; src/chrome.js puts in the current one, and shows the button's
+	// count when the build had none, from the words and Formats locale on data-*
 	const stars = o.config.stars;
 	const starred =
-		stars === undefined
-			? ''
-			: `<span class="top-stars">${STAR_ICON}${starCount(stars, o.locale.code)}<span class="vh"> ${esc(stars === 1 ? o.t.star : o.t.stars)}</span></span>`;
+		`<span class="top-stars"${stars === undefined ? ' hidden' : ''} data-star="${esc(o.t.star)}" data-stars="${esc(o.t.stars)}" data-format="${esc(o.locale.formats)}">` +
+		`${STAR_ICON}<span class="top-stars-count">${stars === undefined ? '' : starCount(stars, o.locale.code)}</span>` +
+		`<span class="vh">${stars === undefined ? '' : ` ${esc(stars === 1 ? o.t.star : o.t.stars)}`}</span></span>`;
 	return [
 		link('docs', o.docs, o.t.docs),
 		link('download', o.download, o.t.download),

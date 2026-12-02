@@ -55,7 +55,14 @@ test('the GitHub button shows the stars and names them for screen readers', () =
 test('without a count the GitHub button is the name alone', () => {
 	const html = header('en');
 	assert.equal(githubName(html), 'GitHub');
-	assert.ok(!html.includes('top-stars'));
+	assert.match(row(html), /<span class="top-stars" hidden /);
+});
+
+test('the GitHub button carries the words and locale for the current count', () => {
+	const stars = (html: string) => /<span class="top-stars"[^>]*>/.exec(row(html))![0];
+	assert.equal(stars(header('en', { stars: 9 })), '<span class="top-stars" data-star="star" data-stars="stars" data-format="en-GB">');
+	assert.match(stars(header('de', { stars: 9 })), /data-star="Stern" data-stars="Sterne" data-format="de-DE"/);
+	assert.match(row(header('en', { stars: 9 })), /<span class="top-stars-count">9<\/span>/);
 });
 
 test('a page is under the most specific entry', () => {

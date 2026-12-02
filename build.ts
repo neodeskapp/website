@@ -207,8 +207,9 @@ async function currentVersion(): Promise<string> {
 
 /**
  * The repository's stars for the header's GitHub button, read from GitHub (ND_STARS
- * overrides it). The count is as old as the build, which the scheduled deploy redoes when
- * the count changes. When GitHub can't be reached, the button shows no count.
+ * overrides it). The page puts in the current count when it loads (src/chrome.js); this
+ * one is what the button shows until then and without scripts. When GitHub can't be
+ * reached, the button shows no count until the page has the current one.
  */
 async function repoStars(): Promise<number | undefined> {
 	const given = process.env.ND_STARS?.trim();
@@ -223,22 +224,6 @@ async function repoStars(): Promise<number | undefined> {
 		return stars;
 	} catch (e) {
 		console.warn(`Could not read the stars of ${config.repo} (${(e as Error).message}); the GitHub button shows no count. Set ND_STARS to choose one.`);
-		return undefined;
-	}
-}
-
-/**
- * The commit the site is built from, when the checkout has no changes to tracked files.
- * The scheduled deploy rebuilds this commit to bring the star count up to date, so a
- * build with changes git doesn't know names none and is never rebuilt.
- */
-function builtFrom(): string | undefined {
-	try {
-		const git = (...args: string[]) => execFileSync('git', args, { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-		if (git('status', '--porcelain', '--untracked-files=no')) return undefined;
-		const commit = git('rev-parse', 'HEAD');
-		return /^[0-9a-f]{40}$/.test(commit) ? commit : undefined;
-	} catch {
 		return undefined;
 	}
 }
@@ -773,8 +758,6 @@ async function build() {
 	const started = Date.now();
 	problems.length = 0;
 	const searchSizes: string[] = [];
-	// Before the build records anything in tracked files (src/client-release.json)
-	const commit = builtFrom();
 	const version = await currentVersion();
 	const client = await clientOffer();
 	config.stars = await repoStars();
@@ -862,18 +845,20 @@ async function build() {
 	write('brand/neodesk-logo.zip', brandZip);
 
 	// Styles and scripts, with a hash in the address so a new build is never served from cache
-	// The header and footer styles (src/chrome.css) go in front of site.css, and into the home page
+	// The header and footer styles (src/chrome.css) go in front of site.css, and into the home page;
+	// the header's script (src/chrome.js) goes in front of docs.js, and into the home page
 	const chromeCss = read(at('src/chrome.css'));
+	const chromeJs = read(at('src/chrome.js'));
 	const assets: Record<string, string> = {};
 	for (const name of ['site.css', 'docs.css', 'docs.js']) {
 		// site.css gets the header and footer in front; docs.css gets the brand page's styles at the end;
-		// docs.js gets the search's ranking (src/search-rank.js) in front
+		// docs.js gets the header's script and the search's ranking (src/search-rank.js) in front
 		const data =
 			name === 'site.css'
 				? Buffer.from(`${chromeCss}\n${read(at('src', name))}`)
 				: name === 'docs.css'
 					? Buffer.from(`${read(at('src', name))}\n${read(at('src/brand.css'))}\n${read(at('src/download.css'))}`)
-					: Buffer.from(`${read(at('src/search-rank.js'))}\n${read(at('src', name))}`);
+					: Buffer.from(`${chromeJs}\n${read(at('src/search-rank.js'))}\n${read(at('src', name))}`);
 		assets[name] = `/assets/${name}?v=${hashOf(data)}`;
 		write(`assets/${name}`, data);
 	}
@@ -1191,6 +1176,7 @@ async function build() {
 		};
 		const page = homeTemplate
 			.replace('{{CHROME_CSS}}', chromeCss.trim())
+			.replace('{{CHROME_JS}}', chromeJs.trim())
 			.replace('{{HEADER}}', siteHeader(chrome))
 			.replace('{{FOOTER}}', siteFooter(chrome))
 			.replace(/\{\{t:(\w+)\}\}/g, (m, key: keyof HomeStrings) => h[key] ?? m)
@@ -1297,8 +1283,6 @@ async function build() {
 	write('robots.txt', robotsTxt(urls.separate ? [`${SITE_URL}/sitemap.xml`] : [`${SITE_URL}/sitemap.xml`, `${DOCS_URL}/sitemap.xml`]));
 	// The docs host's own robots.txt; under /docs on the beta it is just a file
 	write('docs/robots.txt', robotsTxt([`${DOCS_URL}/sitemap.xml`]));
-	// What the build is made from, for the scheduled deploy (.github/workflows/deploy.yml)
-	write('build.json', JSON.stringify({ commit: commit ?? null, stars: config.stars ?? null }) + '\n');
 
 	// Checks on what was written
 	const checked = { dist: DIST, siteUrl: SITE_URL, urls, version, clientVersion: client.main?.version, production: PRODUCTION, aiCrawlers: config.aiCrawlers };
