@@ -6,35 +6,36 @@ name: Deploy
 # and DEPLOY_KNOWN_HOSTS (the web server and its host key). The key can only
 # upload a site; the server refuses any other command.
 #
-# The header shows the repository's stars as they were at the build. Every
-# six hours the schedule reads build.json from both hosts and, where the count
-# on GitHub has changed, rebuilds the commit that host runs and uploads it
-# again. A host whose build.json names no commit (a build with uncommitted
-# changes, or one from before build.json) is left alone.
+# The header shows the stars of the repository in site.config.ts as they were
+# at the build. Every hour the schedule (or a run by hand with target "stars")
+# reads build.json from both hosts and, where the count on GitHub has changed,
+# rebuilds the commit that host runs and uploads it again. A host whose
+# build.json names no commit (a build with uncommitted changes, or one from
+# before build.json) is left alone.
 
 on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'
+    - cron: '41 * * * *'
   workflow_dispatch:
     inputs:
       target:
         description: Where to deploy
         type: choice
-        options: [beta, production]
+        options: [beta, production, stars]
         default: beta
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.event_name == 'schedule' && 'stars' || inputs.target || 'beta' }}
+  group: deploy-${{ (github.event_name == 'schedule' || inputs.target == 'stars') && 'stars' || inputs.target || 'beta' }}
   cancel-in-progress: false
 
 jobs:
   deploy:
-    if: github.event_name != 'schedule'
+    if: github.event_name != 'schedule' && inputs.target != 'stars'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
@@ -70,9 +71,9 @@ jobs:
             "neodesk-deploy@$DEPLOY_SSH_HOST" "$TARGET"
           rm -f ~/.ssh/deploy
 
-  # The schedule: rebuild a host's commit when its star count is out of date
+  # The schedule, or target "stars": rebuild a host's commit when its star count is out of date
   stars:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || inputs.target == 'stars'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -97,8 +98,11 @@ jobs:
           live=$(curl -fsS --max-time 20 "https://$HOST/build.json" || true)
           commit=$(printf '%s' "$live" | jq -r '.commit // empty' 2>/dev/null || true)
           shown=$(printf '%s' "$live" | jq -r '.stars // empty' 2>/dev/null || true)
-          stars=$(gh api "repos/$GITHUB_REPOSITORY" --jq .stargazers_count)
-          echo "$HOST runs ${commit:-an unknown commit} and shows ${shown:-no} stars; GitHub has $stars"
+          # The repository the header's GitHub button links to, not this one
+          repo=$(sed -n "s|^[[:space:]]*repo: 'https://github.com/\([^/']*/[^/']*\)'.*|\1|p" site.config.ts | head -n 1)
+          if [ -z "$repo" ]; then echo "No repo in site.config.ts"; exit 1; fi
+          stars=$(gh api "repos/$repo" --jq .stargazers_count)
+          echo "$HOST runs ${commit:-an unknown commit} and shows ${shown:-no} stars; $repo has $stars"
           if ! printf '%s' "$commit" | grep -Eq '^[0-9a-f]{40}$' || ! git cat-file -e "$commit^{commit}" 2>/dev/null; then
             echo "No known commit on $HOST, leaving it alone"
           elif [ "$shown" = "$stars" ]; then
