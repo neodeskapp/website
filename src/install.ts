@@ -26,8 +26,8 @@ export const INSTALLS: InstallMethod[] = [
 		lang: 'bash',
 		lines: ['curl -fsSL https://neode.sk/install.sh | sudo bash'],
 		note: {
-			en: 'The script installs Docker when it is missing, pulls the published image and runs the server and the web console in one container. At the end it prints the console\'s address and the admin password. The console speaks plain HTTP on port 3375.',
-			de: 'Das Skript installiert Docker, falls es fehlt, lädt das veröffentlichte Image und startet Server und Web-Konsole in einem Container. Am Ende zeigt es die Adresse der Konsole und das Admin-Passwort. Die Konsole spricht unverschlüsseltes HTTP auf Port 3375.'
+			en: 'The script installs Docker when it is missing and runs the server and the web console in one container. At the end it prints the console\'s address and the admin password.',
+			de: 'Das Skript installiert Docker, falls es fehlt, und startet Server und Web-Konsole in einem Container. Am Ende zeigt es die Adresse der Konsole und das Admin-Passwort.'
 		},
 		oneLine: 'Docker: the server and the web console in one container, from the published image'
 	},
@@ -38,8 +38,8 @@ export const INSTALLS: InstallMethod[] = [
 		lang: 'bash',
 		lines: ['curl -fsSL https://neode.sk/neodesk.sh | sudo bash'],
 		note: {
-			en: 'The script downloads the newest release, checks it and installs it as one systemd service. Piped into bash like this, it asks nothing and installs with the defaults. It shows the admin password once.',
-			de: 'Das Skript lädt das neueste Release herunter, prüft es und installiert es als einen systemd-Dienst. So an bash übergeben, fragt es nichts und nimmt die Standardwerte. Das Admin-Passwort zeigt es nur einmal an.'
+			en: 'The script installs the newest release as one systemd service with the default settings. It shows the admin password once.',
+			de: 'Das Skript installiert das neueste Release mit den Standardwerten als einen systemd-Dienst. Das Admin-Passwort zeigt es nur einmal an.'
 		},
 		oneLine: 'Linux: one systemd service. Piped into bash like this, the script asks nothing and installs with the defaults'
 	},
@@ -53,8 +53,8 @@ export const INSTALLS: InstallMethod[] = [
 			'& $env:TEMP\\neodesk.ps1'
 		],
 		note: {
-			en: 'Run it in PowerShell as Administrator and choose Fresh installation in the menu. The script downloads the newest release and runs it as the Windows service NeoDeskServer, or as a scheduled task when NSSM is missing. Windows support is experimental. It shows the admin password once.',
-			de: 'Führe es in PowerShell als Administrator aus und wähle im Menü Fresh installation. Das Skript lädt das neueste Release herunter und betreibt es als Windows-Dienst NeoDeskServer, oder als geplante Aufgabe, wenn NSSM fehlt. Die Unterstützung für Windows ist experimentell. Das Admin-Passwort zeigt es nur einmal an.'
+			en: 'Run it in PowerShell as Administrator and choose Fresh installation. Windows support is experimental.',
+			de: 'Führe es in PowerShell als Administrator aus und wähle Fresh installation. Die Unterstützung für Windows ist experimentell.'
 		}
 	}
 ];
