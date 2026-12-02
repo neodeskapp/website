@@ -169,7 +169,10 @@ kann.
 enden, und listet die Alarme, die sie erfasst haben; sie geht auch an die
 Kanäle der Regel. **Wartungsfenster begonnen** und **beendet** kommen mit
 jedem Durchgang eines [Wartungsfensters](/docs/console/maintenance-windows);
-das Ende sagt, wie viele Alarme es zurückgehalten hat.
+`held_alerts` im Ende zählt die Alarme, die der Durchgang zurückgehalten hat;
+Alarme, die in der Karenzzeit danach zurückgehalten wurden, sind nicht darin.
+Die Spalte **Zurückgehaltene Alarme** im Tab **Wartung** zählt beide und kann
+deshalb höher sein.
 **Workflow-Alarm** und **Workflow-Nachricht** kommen von den Schritten
 **Warnung senden** und **Nachricht senden** eines
 [Workflows](/docs/console/fleet-tasks#workflows). **Person wartet im Chat**

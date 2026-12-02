@@ -165,8 +165,10 @@ lost or may have leaked.
 [quiet hours](/docs/console/alerts-and-automation#quiet-hours) end and lists
 the alerts they recorded; it also goes to the rule's channels.
 **Maintenance window started** and **ended** come with each run of a
-[maintenance window](/docs/console/maintenance-windows); the end says how
-many alerts it held.
+[maintenance window](/docs/console/maintenance-windows). The end's
+`held_alerts` counts the alerts the run held; alerts held in the grace time
+after it aren't in it. The **Held alerts** column on the **Maintenance** tab
+counts both, so it can be higher.
 **Workflow alert** and **Workflow message** come from the steps **Send alert**
 and **Send message** of a [fleet workflow](/docs/console/fleet-tasks#workflows).
 **Person waiting in chat** comes at the same time as the
