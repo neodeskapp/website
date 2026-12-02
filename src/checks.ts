@@ -5,6 +5,8 @@ import path from 'node:path';
 import { parse, find, findAll, byTag, isHidden, isEl, textOf, decode } from './html.ts';
 import type { El } from './html.ts';
 import { LOCALES } from './i18n.ts';
+import { formatBytes } from './format.ts';
+import { OG_MAX_BYTES } from './og.ts';
 import type { Urls } from './urls.ts';
 
 /** Every file under a folder, as paths relative to it with forward slashes. */
@@ -439,7 +441,7 @@ export function checkPreviews({ dist, urls }: CheckInput) {
 		const png = fs.readFileSync(path.join(dist, file));
 		const isPng = png.subarray(1, 4).toString() === 'PNG';
 		if (!isPng || png.readUInt32BE(16) !== 1200 || png.readUInt32BE(20) !== 630) problems.push(`${rel}: ${file} is not a 1200 x 630 PNG`);
-		if (png.length > 300 * 1024) problems.push(`${rel}: ${file} has ${Math.round(png.length / 1024)} KB, more than 300`);
+		if (png.length > OG_MAX_BYTES) problems.push(`${rel}: ${file} has ${formatBytes(png.length, 'en')}, more than ${formatBytes(OG_MAX_BYTES, 'en')}`);
 	}
 	return problems;
 }
@@ -642,15 +644,15 @@ export function checkLlms({ dist, urls }: CheckInput, unavailable: string[]) {
 	const agents = llms.indexOf('\n## For AI agents\n');
 	if (agents === -1 || llms.indexOf('\n## ') !== agents) problems.push('llms.txt: "## For AI agents" is not the first section');
 	const listed = new Set<string>();
-	for (const m of llms.matchAll(/^- \[[^\]]+\]\((\S+?\.txt)\): (\d+) KB/gm)) {
+	for (const m of llms.matchAll(/^- \[[^\]]+\]\((\S+?\.txt)\): ([\d.,]+ [kMGT]?B)\b/gm)) {
 		const file = urls.fileOfUrl(m[1]);
 		if (!file || !fs.existsSync(path.join(dist, file))) {
 			problems.push(`llms.txt: lists ${m[1]}, which was not built`);
 			continue;
 		}
 		listed.add(file);
-		const size = Math.max(1, Math.round(fs.statSync(path.join(dist, file)).size / 1024));
-		if (size !== Number(m[2])) problems.push(`llms.txt: gives ${file} as ${m[2]} KB, it is ${size} KB`);
+		const size = formatBytes(fs.statSync(path.join(dist, file)).size, 'en');
+		if (size !== m[2]) problems.push(`llms.txt: gives ${file} as ${m[2]}, it is ${size}`);
 	}
 	const bundles = fs.readdirSync(dist).filter((f) => /^llms-.+\.txt$/.test(f));
 	for (const f of bundles) if (!listed.has(f)) problems.push(`llms.txt: does not list ${f}`);

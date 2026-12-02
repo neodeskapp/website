@@ -419,14 +419,14 @@ The build checks the pages as it reads them and the files it wrote to
 - Link previews: every page that may be indexed has og:title, og:description,
   og:url (its canonical address), og:type, og:image with width, height and
   alt, og:site_name, og:locale and `twitter:card` summary_large_image. Its
-  image exists, is a PNG of 1200 by 630 under 300 KB, and is its own; no two
+  image exists, is a PNG of 1200 by 630 under 300 kB, and is its own; no two
   pages share a title. The title on the image fits in three lines and stays
   inside its box, measured as resvg draws it.
 - "Copy as Markdown": every docs page and section page has it next to the
   h1, a plain link to the page's own `.md` copy, which must exist. With
   scripts a click copies the Markdown; without them the link opens it.
 - Files for AI tools: llms.txt starts with "For AI agents", lists every
-  `llms-*.txt` with its size in KB, every page is in exactly one section file,
+  `llms-*.txt` with its size (`src/format.ts`), every page is in exactly one section file,
   and no agent tool that is not available is named anywhere.
 - Commands (`src/commands.ts`): every block has a language, no block has a
   shell prompt (`$ `, `PS C:\>`), a command the text asks the reader to run is

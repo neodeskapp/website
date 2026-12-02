@@ -15,6 +15,7 @@ import { elementsPage } from './brand-elements.ts';
 import { graphicsPage } from './brand-graphics.ts';
 import { voicePage, voiceProblems } from './brand-voice.ts';
 import { colourProblems } from './brand-colours.ts';
+import { formatBytes } from './format.ts';
 
 export { BRAND_SLUGS, brandPath };
 export type { BrandPage, BrandSlug };
@@ -165,7 +166,7 @@ function logoMain(code: string, prefix: string, zipBytes: number) {
           <figcaption>${file(b.appIcon, `${F}/svg/app-icon.svg`, 'SVG')}, ${file(b.appIcon, `${F}/svg/favicon.svg`, 'favicon SVG')}, ${pngs(b.appIcon, 'app-icon', ['16', '32', '64', '128', '256', '512', '1024'])}, ${file(b.appIcon, `${F}/png/favicon.ico`, 'favicon.ico')}, ${file(b.appIcon, `${F}/png/app-icon.ico`, 'ICO')}, ${file(b.appIcon, `${F}/png/app-icon.icns`, 'ICNS')}</figcaption>
         </figure>
     </div>
-    <p class="brand-zip"><a class="btn-link" href="/brand/neodesk-logo.zip" download>${b.zip}</a> <span>(${Math.round(zipBytes / 1024)} KB)</span><br>${b.zipNote}</p>
+    <p class="brand-zip"><a class="btn-link" href="/brand/neodesk-logo.zip" download>${b.zip}</a> <span>(${formatBytes(zipBytes, code)})</span><br>${b.zipNote}</p>
 
     <h2 id="clear-space-and-size">${b.spaceTitle}</h2>
     <p>${b.spaceText}</p>

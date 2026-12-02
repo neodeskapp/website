@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { renderReleaseCard } from './src/og.ts';
 import type { CardFigure } from './src/og.ts';
+import { formatDate, formatNumber } from './src/format.ts';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -70,9 +71,10 @@ const removed = number(/(\d+) deletions?\(-\)/);
 const subjects = git('log', '--format=%s', range).split('\n').filter(Boolean);
 const fixes = subjects.filter((s) => /^fix(\([^)]*\))?!?:/.test(s)).length;
 const people = new Set(git('log', '--format=%aN', range).split('\n').filter((n) => n && !n.endsWith('[bot]')));
-const date = new Date(git('log', '-1', '--format=%cI', tag)).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Berlin' });
+// The card is in English; its date is the day in UTC, as on the site
+const date = formatDate(git('log', '-1', '--format=%cI', tag), 'en');
 
-const n = (v: number) => v.toLocaleString('en-US');
+const n = (v: number) => formatNumber(v, 'en');
 const figures: CardFigure[] = [
 	{ value: n(commits), label: commits === 1 ? 'commit' : 'commits' },
 	{ value: n(files), label: files === 1 ? 'file changed' : 'files changed' },
