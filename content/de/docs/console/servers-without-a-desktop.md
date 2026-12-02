@@ -62,7 +62,10 @@ Das Skript kopiert `neodesk.exe` nach `C:\Program Files\NeoDesk Headless` und
 richtet es als Dienst **NeoDesk Headless** ein, der als SYSTEM läuft und bei
 jedem Hochfahren startet. Führe es aus einem neueren Zip erneut aus, um zu
 aktualisieren: ID und Beitritt bleiben. `install.ps1 -Uninstall` entfernt
-Dienst und Programm. NeoDesk Desktop und NeoDesk Headless lassen sich nicht
+Dienst, Programm und `C:\ProgramData\NeoDesk Headless` mit ID, Beitritt und
+Logs, eine Neuinstallation tritt also als neues Gerät bei.
+`install.ps1 -Uninstall -KeepData` behält den Ordner, und eine
+Neuinstallation kommt mit derselben ID zurück. NeoDesk Desktop und NeoDesk Headless lassen sich nicht
 auf demselben Computer installieren: Das Skript bricht ab, wenn NeoDesk
 Desktop da ist.
 
