@@ -14,7 +14,7 @@ import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, File
 
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
-import { formatBytes, formatDate } from './format.ts';
+import { formatBytes, formatDate, dayKey } from './format.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -695,7 +695,7 @@ export function clientSoftware(code: string, offer: ClientOffer, pageUrl: string
 		applicationCategory: 'UtilitiesApplication',
 		applicationSubCategory: 'Remote desktop client',
 		operatingSystem: 'Windows, macOS, Linux',
-		...(r ? { softwareVersion: r.version, datePublished: r.published.slice(0, 10), downloadUrl: r.files.filter((f) => f.kind === 'exe' || f.kind === 'dmg' || f.kind === 'deb' || f.kind === 'rpm').map((f) => f.url) } : { downloadUrl: pageUrl }),
+		...(r ? { softwareVersion: r.version, datePublished: dayKey(r.published), downloadUrl: r.files.filter((f) => f.kind === 'exe' || f.kind === 'dmg' || f.kind === 'deb' || f.kind === 'rpm').map((f) => f.url) } : { downloadUrl: pageUrl }),
 		license: 'https://www.gnu.org/licenses/agpl-3.0.html',
 		isAccessibleForFree: true,
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

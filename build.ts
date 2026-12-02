@@ -30,7 +30,7 @@ import { render as renderPreview } from './src/og.ts';
 import type { OgData, OgTemplate } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
-import { formatBytes } from './src/format.ts';
+import { formatBytes, dayKey } from './src/format.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -682,7 +682,7 @@ function agentMarkdown(body: string, linkTo: (href: string) => string, t: String
 }
 
 function pageMarkdown(page: Page, locale: Locale, t: Strings, linkTo: (href: string) => string) {
-	const head = [`# ${page.title}`, `${t.source}: ${url(`${locale.prefix}/docs/${page.slug}/`)}${page.updated ? `\n${t.lastUpdated}: ${page.updated.slice(0, 10)}` : ''}`];
+	const head = [`# ${page.title}`, `${t.source}: ${url(`${locale.prefix}/docs/${page.slug}/`)}${page.updated ? `\n${t.lastUpdated}: ${dayKey(page.updated)}` : ''}`];
 	if (page.description) head.push(`> ${page.description}`);
 	return `${head.join('\n\n')}\n\n${agentMarkdown(page.body, linkTo, t)}`;
 }

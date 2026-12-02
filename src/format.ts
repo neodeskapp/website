@@ -24,6 +24,16 @@ export function formatDate(value: string | Date, code: string) {
 	return new Intl.DateTimeFormat(formatsOf(code), { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }
 
+/**
+ * The day of an instant as YYYY-MM-DD in UTC, the same day formatDate names. For machine
+ * text such as the "Last updated" line of a page's Markdown copy and structured data.
+ */
+export function dayKey(value: string | Date) {
+	const date = typeof value === 'string' ? new Date(value.trim()) : value;
+	if ((typeof value === 'string' && !ZONED.test(value.trim())) || Number.isNaN(date.getTime())) throw new Error(`dayKey: "${String(value)}" is no date with a zone`);
+	return date.toISOString().slice(0, 10);
+}
+
 /** A number in the page's locale: "1,234.5" in English, "1.234,5" in German. */
 export function formatNumber(value: number, code: string, options: Intl.NumberFormatOptions = {}) {
 	return new Intl.NumberFormat(formatsOf(code), options).format(value);

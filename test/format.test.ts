@@ -2,7 +2,7 @@
 // page that uses them.   npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { formatDate, formatNumber, formatBytes } from '../src/format.ts';
+import { formatDate, dayKey, formatNumber, formatBytes } from '../src/format.ts';
 import { downloadMain } from '../src/download.ts';
 import { toClientRelease } from '../src/client-release.ts';
 
@@ -25,6 +25,13 @@ test('a time without a zone is refused, so the build machine never picks the day
 	assert.throws(() => formatDate('2026-12-02T14:03:05', 'en'), /no date with a zone/);
 	assert.throws(() => formatDate('2 December 2026', 'en'), /no date with a zone/);
 	assert.throws(() => formatDate('', 'en'));
+});
+
+test('a day key is the UTC day, the same day the page names', () => {
+	assert.equal(dayKey('2026-11-30T00:30:00+01:00'), '2026-11-29');
+	assert.equal(dayKey('2026-11-29T23:30:00Z'), '2026-11-29');
+	assert.equal(dayKey('2026-12-02'), '2026-12-02');
+	assert.throws(() => dayKey('2026-12-02T14:03:05'), /no date with a zone/);
 });
 
 /* ---------- numbers and sizes ---------- */
