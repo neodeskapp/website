@@ -21,7 +21,7 @@ wss://desk.example.com:21122/cdap
 `wss://` works when the server runs with `CDAP_TLS=Y` and a certificate; plain `ws://` keeps working on the same port unless `CDAP_TLS_REQUIRED=Y`. The gateway runs unless **Disable gateway** on the IoT devices page, or `CDAP_ENABLED=N` while nothing is saved there, turned it off for the next start. See [The gateway](/docs/console/cdap#the-gateway).
 
 - The gateway offers the WebSocket subprotocol `cdap-v1`. Ask for it or for none. A client that asks only for another one gets no subprotocol back, and most WebSocket libraries then drop the connection.
-- Messages are JSON in text frames. Binary frames are only for desktop frames (see [Sessions](#sessions)). One message may be up to 8 MiB.
+- Messages are JSON in text frames. Binary frames are only for desktop frames (see [Sessions](#sessions)). One message may be up to 8 MB.
 - Each connection and each sign-in counts against `CDAP_RATE_LIMIT` per address and minute, 30 by default. Above it the gateway answers 429 instead of opening the WebSocket, or refuses the sign-in. An address on the server's blocklist gets 403.
 - A browser page on another host needs its origin in `WS_ALLOWED_ORIGINS`. Agents that send no `Origin` header are not affected.
 - `GET /cdap/health` on the same port answers `{"status": "ok", "connections": 3, "total": 41, "version": "..."}` without signing in.
@@ -172,7 +172,7 @@ Firing alerts show under **Active alerts** on the device's page and in `GET /api
 
 The heartbeat is what keeps the connection: a device that sends none for three heartbeat intervals, and at least 60 seconds, is closed with "heartbeat timeout". Other messages don't count.
 
-The server keeps a value only for a widget of the manifest, and only when it takes at most 64 KiB as JSON; it drops other values without an answer. The console's device page reads the values every 3 seconds.
+The server keeps a value only for a widget of the manifest, and only when it takes at most 64 kB as JSON; it drops other values without an answer. The console's device page reads the values every 3 seconds.
 
 ### Errors
 

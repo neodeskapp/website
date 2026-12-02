@@ -98,7 +98,7 @@ Die Anfrage trägt diese Header:
 | `X-NeoDesk-Signature` | `sha256=` und die Signatur in Hex |
 
 Antworte mit einem beliebigen 2xx-Status, um die Zustellung zu bestätigen. Der
-Server wartet 15 Sekunden auf die Antwort und behält ihr erstes 1 KB für das
+Server wartet 15 Sekunden auf die Antwort und behält ihr erstes 1 kB für das
 Zustellprotokoll.
 
 ## Die Signatur prüfen {#check-the-signature}

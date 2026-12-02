@@ -240,6 +240,6 @@ With two-factor sign-in, the first answer is `{"type": "email_check", "tfa_type"
 
 The token is 64 hex characters and goes in `Authorization: Bearer`. It lasts 7 days, each use extends it, and it ends 30 days after the sign-in at the latest. It also works on the other routes on this page, with the account's permissions.
 
-`GET /api/ab` answers `{"data": "...", "licensed_devices": 0}`, where `data` is the address book as JSON in a string, the format RustDesk clients use. `POST /api/ab` with `{"data": "..."}` replaces it; it may be up to 512 KB.
+`GET /api/ab` answers `{"data": "...", "licensed_devices": 0}`, where `data` is the address book as JSON in a string, the format RustDesk clients use. `POST /api/ab` with `{"data": "..."}` replaces it; it may be up to 512 kB.
 
 The other client paths, such as `/api/heartbeat`, `/api/sysinfo` and `/api/audit/conn`, are reports the client sends about itself and are no use to a script.

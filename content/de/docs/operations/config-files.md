@@ -30,7 +30,7 @@ Die Liste zeigt die Dateien in drei Gruppen:
 
 ## Eine Datei bearbeiten {#edit-a-file}
 
-1. Klicke in der Liste auf die Datei. Der Editor zeigt ihren Inhalt, ihre Größe und wann sie sich geändert hat. Dateien bis 512 KB lassen sich öffnen, Binärdateien nicht.
+1. Klicke in der Liste auf die Datei. Der Editor zeigt ihren Inhalt, ihre Größe und wann sie sich geändert hat. Dateien bis 512 kB lassen sich öffnen, Binärdateien nicht.
 2. Ändere den Text.
 3. Klicke auf **Datei speichern** und bestätige. Die Konsole schreibt die Datei sofort und legt eine Kopie der vorigen Fassung daneben, als `<file>.bak.<time>`. Von jeder Datei behält sie die fünf neuesten Kopien.
 

@@ -244,7 +244,7 @@ Liste neu.
 ![Das Zustellprotokoll eines Webhooks mit einem zugestellten Test und einer fehlgeschlagenen Zustellung von Ticket erstellt, beantwortet mit 410](shot:settings-integrations-log)
 
 Ein Klick auf eine Zeile zeigt diese Zustellung unter der Liste: den Fehler,
-das erste 1 KB der Antwort des Dienstes, den nächsten Versuch und das
+das erste 1 kB der Antwort des Dienstes, den nächsten Versuch und das
 Ereignis, das sie trug. **Erneut zustellen** schickt sie in wenigen Sekunden
 noch einmal.
 

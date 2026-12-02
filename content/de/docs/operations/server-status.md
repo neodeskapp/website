@@ -45,7 +45,7 @@ Die Konsole öffnet nur diese Ordner und die Ordner darin, aufgelistet unter **O
 - den Log-Ordner und die temporären Ordner,
 - die Ordner in `NEODESK_FILE_ALLOWED_ROOTS`, einer kommagetrennten Liste, die du in der [Konfiguration](/docs/operations/configuration) setzen kannst.
 
-Klicke auf einen Ordner, um ihn zu öffnen, oder gib einen Pfad unter **Ordner** ein und klicke auf **Öffnen**. **Eine Ebene höher** und **Aktualisieren** stehen daneben. Die Liste zeigt für jeden Eintrag die Größe, wann er sich geändert hat, und seine Rechte. Klicke auf eine Datei, um sie in einem Seitenblatt zu sehen: Textdateien bis zu ihren ersten 256 KB, Binärdateien als Vorschau.
+Klicke auf einen Ordner, um ihn zu öffnen, oder gib einen Pfad unter **Ordner** ein und klicke auf **Öffnen**. **Eine Ebene höher** und **Aktualisieren** stehen daneben. Die Liste zeigt für jeden Eintrag die Größe, wann er sich geändert hat, und seine Rechte. Klicke auf eine Datei, um sie in einem Seitenblatt zu sehen: Textdateien bis zu ihren ersten 256 kB, Binärdateien als Vorschau.
 
 ## Dienste {#services}
 

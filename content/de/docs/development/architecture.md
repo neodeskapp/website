@@ -184,7 +184,7 @@ Das Objekt `telemetry` enthält `telemetry_schema`, `sample_id`, `collected_at`,
 
 - Ein Snapshot hat `kind`, `sample_id`, `status`, `collected_at` und `data`. `GET /api/peers/<id>/telemetry` gibt den neuesten jeder Art zurück: `identity`, `metrics`, `hardware`, `services`, `processes`, `events`, `activity` und `files`.
 - Ein Status ist `ok`, `unsupported`, `permission_denied`, `unavailable` oder `error`; alles andere wird als `error` gespeichert.
-- Die Telemetrie darf bis zu 512 KiB groß sein, das Ergebnis eines Befehls bis zu 256 KiB.
+- Die Telemetrie darf bis zu 512 kB groß sein, das Ergebnis eines Befehls bis zu 256 kB.
 
 Befehle stehen auf einer Positivliste: `collect.hardware`, `collect.metrics`, `collect.services`, `collect.processes`, `collect.events`, `collect.activity`, `files.browse`, `files.read`, `service.control` und `process.terminate`. Ein Operator stellt einen Befehl mit `POST /api/peers/<id>/telemetry/command` in die Warteschlange (Berechtigung zum Verbinden) oder fordert mit `POST /api/peers/<id>/telemetry/refresh` ein Hardware-Inventar an (Berechtigung zum Bearbeiten). Für NeoDesk Companion stellt der Server nur `collect.metrics` ein. Ein Befehl gilt 10 Minuten. Er geht nur in der versiegelten Antwort auf einen signierten Heartbeat hinaus, als `telemetry_commands` mit `id`, `command`, `args` und `expires_at`, höchstens 10 auf einmal. Der Client gibt jedes Ergebnis in `results` zurück, mit der `id` des Befehls und einem Status `queued`, `ok`, `rejected`, `unsupported`, `permission_denied` oder `error`. Der Server nimmt Ergebnisse nur für Befehle an, die er für dieses Gerät eingereiht hat.
 

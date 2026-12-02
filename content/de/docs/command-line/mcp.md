@@ -99,7 +99,7 @@ Query-Parameter und, bei einem Befehl, der etwas ändert, `body` für weitere
 Felder. Seine Hinweise sagen dem Client, ob er nur liest und ob er etwas
 löscht oder ausführt.
 
-Eine Antwort kommt als Text zurück: JSON eingerückt, nach 200 KB abgeschnitten,
+Eine Antwort kommt als Text zurück: JSON eingerückt, nach 200 kB abgeschnitten,
 mit dem Hinweis, die Anfrage enger zu fassen. Eine Datei kommt nur mit Typ und
 Größe zurück; lade sie mit der Kommandozeile und `--output` herunter.
 

@@ -50,8 +50,8 @@ The central server needs nothing extra installed. Relay nodes are on by default 
 
 A relay node needs little memory. These figures were measured on linux/amd64, in a container limited to 1 GB:
 
-- Idle, the node uses 35 to 38 MiB (RSS). About 11 MiB of that is its own working memory, the rest is the mapped program file.
-- With 10 relayed sessions at 4 Mbit/s each way, it stays below 40 MiB, and the figure stays flat over time. At that load it uses 8 to 12% of one x86 core.
+- Idle, the node uses 37 to 40 MB (RSS). About 12 MB of that is its own working memory, the rest is the mapped program file.
+- With 10 relayed sessions at 4 Mbit/s each way, it stays below 42 MB, and the figure stays flat over time. At that load it uses 8 to 12% of one x86 core.
 
 CPU use on a Raspberry Pi wasn't measured. The arm64 build only ran under emulation (qemu), which gives an upper bound and no exact figure. A Raspberry Pi 4 with 1 GB has plenty of headroom for a node.
 

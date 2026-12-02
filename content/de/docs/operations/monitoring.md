@@ -383,7 +383,7 @@ Um sie aus Dateien bereitzustellen, kopierst du [neodesk.yml](https://github.com
 | NeoDeskAPILatencyHigh | Das 95. Perzentil der Antwortzeiten 10 Minuten lang über 1 Sekunde liegt | warning |
 | NeoDeskClientAPIRateLimited | Die Client-API 10 Minuten lang mehr als 1 Anfrage pro Sekunde an ihren Grenzen ablehnt | warning |
 | NeoDeskRelaySaturated | Das Bandbreitenlimit 10 Minuten lang öfter als 1-mal pro Sekunde greift | warning |
-| NeoDeskMemoryGrowth | Der belegte Arbeitsspeicher 30 Minuten lang über 1 GiB und über 50 % höher als vor 6 Stunden liegt | warning |
+| NeoDeskMemoryGrowth | Der belegte Arbeitsspeicher 30 Minuten lang über 1 GB und über 50 % höher als vor 6 Stunden liegt | warning |
 | NeoDeskJobFailing | Der letzte Lauf eines Hintergrundjobs fehlgeschlagen ist, 30 Minuten lang | warning |
 
 NeoDeskTargetDown und NeoDeskMemoryGrowth erfassen Jobs, deren Namen mit `neodesk` beginnen. Bei anderen Job-Namen änderst du `job=~"neodesk.*"` in diesen beiden Regeln. Die Datei hat außerdem eine auskommentierte Regel NeoDeskRelaySaturated für offene Relay-Sitzungen. Trage dort deine eigene Grenze ein, um sie zu nutzen.

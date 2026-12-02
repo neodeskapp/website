@@ -239,6 +239,6 @@ Mit Zwei-Faktor-Anmeldung ist die erste Antwort `{"type": "email_check", "tfa_ty
 
 Der Token besteht aus 64 Hex-Zeichen und gehört in `Authorization: Bearer`. Er gilt 7 Tage, jede Nutzung verlängert ihn, und spätestens 30 Tage nach der Anmeldung läuft er ab. Er funktioniert auch auf den anderen Routen dieser Seite, mit den Berechtigungen des Kontos.
 
-`GET /api/ab` antwortet mit `{"data": "...", "licensed_devices": 0}`. Dabei ist `data` das Adressbuch als JSON in einem String, im Format der RustDesk-Clients. `POST /api/ab` mit `{"data": "..."}` ersetzt es; es darf bis zu 512 KB groß sein.
+`GET /api/ab` antwortet mit `{"data": "...", "licensed_devices": 0}`. Dabei ist `data` das Adressbuch als JSON in einem String, im Format der RustDesk-Clients. `POST /api/ab` mit `{"data": "..."}` ersetzt es; es darf bis zu 512 kB groß sein.
 
 Die anderen Client-Pfade, etwa `/api/heartbeat`, `/api/sysinfo` und `/api/audit/conn`, sind Berichte, die der Client über sich selbst schickt. Für ein Skript taugen sie nicht.

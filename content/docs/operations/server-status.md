@@ -47,7 +47,7 @@ The console opens only these folders and the folders inside them, listed under *
 - the log folder and the temporary folders,
 - the folders in `NEODESK_FILE_ALLOWED_ROOTS`, a comma-separated list you can set in the [configuration](/docs/operations/configuration).
 
-Click a folder to open it, or type a path in **Folder** and click **Open**. **Up one level** and **Refresh** are next to it. The list shows each entry's size, when it changed and its permissions. Click a file to see it in a sheet: text files show up to their first 256 KB, binary files as a preview.
+Click a folder to open it, or type a path in **Folder** and click **Open**. **Up one level** and **Refresh** are next to it. The list shows each entry's size, when it changed and its permissions. Click a file to see it in a sheet: text files show up to their first 256 kB, binary files as a preview.
 
 ## Services
 

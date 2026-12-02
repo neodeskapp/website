@@ -219,7 +219,7 @@ attempt** and **Duration**. **Refresh** loads the list again.
 
 ![The delivery log of a webhook with a delivered test and a failed delivery of Ticket created, answered with 410](shot:settings-integrations-log)
 
-A click on a row shows that delivery below the list: the error, the first 1 KB
+A click on a row shows that delivery below the list: the error, the first 1 kB
 of the service's answer, the next attempt and the event it carried.
 **Redeliver** sends it again within a few seconds, as a new row of the log.
 
