@@ -15,7 +15,7 @@ Der Server von NeoDesk ist ein eigenes Programm in Go und nicht der Server von R
 Der ID-Server lauscht auf 21116 über UDP und TCP, der NAT-Test einen Port darunter und das Relay auf 21117. Beide haben zwei Ports höher einen WebSocket (21118 und 21119). [Ports](/docs/operations/ports) hat die vollständige Liste.
 
 - **UDP**: Ein Datagramm ist eine Nachricht.
-- **TCP**: Jede Nachricht hat den variablen Header von RustDesk mit 1 bis 4 Byte. Die zwei niedrigsten Bits des ersten Bytes sind die Länge des Headers minus eins; der Rest des Headers, als Little Endian gelesen und um zwei Bits nach rechts verschoben, ist die Länge der Nutzdaten. Der Server nimmt auf dem ID-Server Nachrichten bis 64 KiB an, und bis 16 MiB Sitzungsdaten, wenn er ein TCP-Ende und ein WebSocket-Ende eines Relays verbindet.
+- **TCP**: Jede Nachricht hat den variablen Header von RustDesk mit 1 bis 4 Byte. Die zwei niedrigsten Bits des ersten Bytes sind die Länge des Headers minus eins; der Rest des Headers, als Little Endian gelesen und um zwei Bits nach rechts verschoben, ist die Länge der Nutzdaten. Der Server nimmt auf dem ID-Server Nachrichten bis 64 kB an, und bis 16 MB Sitzungsdaten, wenn er ein TCP-Ende und ein WebSocket-Ende eines Relays verbindet.
 - **WebSocket**: Eine binäre Nachricht ist eine Protobuf-Nachricht.
 
 Über TCP bietet der ID-Server neueren Clients zuerst einen Schlüsselaustausch an und verschlüsselt dann die Verbindung; ein älterer Client, der etwas anderes schickt, wird unverschlüsselt bedient. TLS auf diesen Ports ist optional, und der Server unterscheidet eine TLS-Verbindung an ihrem ersten Byte von einer einfachen. Siehe [Sicherheitsmodell](/docs/development/security-model#the-id-server-connection).
@@ -64,7 +64,7 @@ Ein normaler Client übernimmt diese Optionen aus der einfachen Antwort auf den 
 
 ### Nachrichten, die der Server nicht bedient {#messages-the-server-doesnt-serve}
 
-- `HttpProxyRequest` wird nur für einen Pfad unter `/api/` mit GET, POST, PUT, PATCH oder DELETE beantwortet, und nur von der eigenen API dieses Servers; der ID-Server schickt nichts an einen anderen Host weiter. Jede andere Anfrage bekommt eine `HttpProxyResponse` mit einem Fehler, ebenso eine Antwort, deren Inhalt größer als 60 KiB ist.
+- `HttpProxyRequest` wird nur für einen Pfad unter `/api/` mit GET, POST, PUT, PATCH oder DELETE beantwortet, und nur von der eigenen API dieses Servers; der ID-Server schickt nichts an einen anderen Host weiter. Jede andere Anfrage bekommt eine `HttpProxyResponse` mit einem Fehler, ebenso eine Antwort, deren Inhalt größer als 60 kB ist.
 - `IceCandidate` wird nur zwischen den beiden Enden eines Hole Punchings weitergereicht, das der Server gestartet hat.
 - Ein `FetchLocalAddr`, das von einem Client kommt, wird verworfen: Nur der Server schickt diese Nachricht.
 - Ein neues Gerät, das der Beitrittsmodus abweist, bekommt `RegisterPkResponse` mit `NOT_DEPLOYED`. RustDesk 1.5 und neuer schreibt dann ins Log, dass der Server eine Aufnahme verlangt; `rustdesk --deploy --token <device-token>` schickt eine Anfrage an `/api/devices/deploy` auf dem API-Server, der mit `OK`, `ID_TAKEN`, `INVALID_INPUT` oder `NOT_ENABLED` (Modus Offen) antwortet, oder mit einem Fehler, den der Client so ausgibt. Siehe [Per Skript mit einem Gerätetoken beitreten](/docs/console/enrollment#join-by-script-with-a-device-token).

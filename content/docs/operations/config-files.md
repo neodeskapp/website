@@ -32,7 +32,7 @@ The list shows the files in three groups:
 
 ## Edit a file
 
-1. Click the file in the list. The editor shows its content, its size and when it changed. Files up to 512 KB open; binary files don't.
+1. Click the file in the list. The editor shows its content, its size and when it changed. Files up to 512 kB open; binary files don't.
 2. Change the text.
 3. Click **Save file** and confirm. The console writes the file at once and keeps a copy of the previous version next to it, as `<file>.bak.<time>`. It keeps the five newest copies of each file.
 

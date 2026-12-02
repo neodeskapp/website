@@ -5,6 +5,7 @@
 // client's "Report abuse" entry opens https://neode.sk/abuse, so that address has to stay.
 import type { ClientOffer, ClientRelease } from './client-release.ts';
 import { iconSvg } from './icons.ts';
+import { formatDate } from './format.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -36,7 +37,8 @@ export interface SitePageContext {
 	/** The server's current version */
 	version: string;
 	client: ClientOffer;
-	dateLocale: string;
+	/** The page's language, for its dates (src/format.ts) */
+	code: string;
 }
 
 /** Who runs the site: the imprint and the privacy page name them */
@@ -47,7 +49,6 @@ const ABUSE_MAIL = 'abuse@neode.sk';
 const POLICE_DE = 'https://portal.onlinewache.polizei.de/de/';
 const ECONSUMER = 'https://econsumer.gov/';
 
-const dateOf = (iso: string, dateLocale: string) => new Date(iso).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const mail = (address: string) => `<a href="mailto:${address}">${address}</a>`;
 const out = (href: string, text: string) => `<a href="${esc(href)}" rel="noopener">${esc(text)}</a>`;
 const to = (href: string, text: string) => `<a href="${esc(href)}">${esc(text)}</a>`;
@@ -67,7 +68,7 @@ const address = (country: string) => `    <address class="page-address">${esc(CO
 function en(c: SitePageContext): SitePage[] {
 	const advisory = `${c.repo}/security/advisories/new`;
 	const candidate = (version: string) => (/-rc\./.test(version) ? ' It is a release candidate, for testing.' : '');
-	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, published ${dateOf(r.published, c.dateLocale)}.${r.prerelease ? ' It is a release candidate, for testing.' : ''}`;
+	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, published ${formatDate(r.published, c.code)}.${r.prerelease ? ' It is a release candidate, for testing.' : ''}`;
 	return [
 		{
 			slug: 'support',
@@ -126,7 +127,7 @@ function en(c: SitePageContext): SitePage[] {
 							rows([
 								['download', to(c.page('download'), 'Download'), 'The file for your computer, and every file with its checksum.'],
 								['receipt_long', out(c.client.main.page, `Release notes of ${c.client.main.version}`), 'What this version changes, on GitHub.'],
-								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Preview: ${c.client.preview.version}`), `The next version, published ${dateOf(c.client.preview.published, c.dateLocale)}, for testing.`] as Row] : []),
+								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Preview: ${c.client.preview.version}`), `The next version, published ${formatDate(c.client.preview.published, c.code)}, for testing.`] as Row] : []),
 								['package_2', out(`${c.clientRepo}/releases`, 'All client releases'), 'Every release with its files, on GitHub.']
 							])
 						]
@@ -138,7 +139,7 @@ function en(c: SitePageContext): SitePage[] {
 							rows([
 								['download', to(`${c.page('download')}#companion`, 'Download'), 'Every file of the Companion with its checksum.'],
 								['receipt_long', out(c.client.companion.main.page, `Release notes of ${c.client.companion.main.version}`), 'What this version changes, on GitHub.'],
-								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Preview: ${c.client.companion.preview.version}`), `The next version, published ${dateOf(c.client.companion.preview.published, c.dateLocale)}, for testing.`] as Row] : [])
+								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Preview: ${c.client.companion.preview.version}`), `The next version, published ${formatDate(c.client.companion.preview.published, c.code)}, for testing.`] as Row] : [])
 							])
 						]
 					: [p(`There is no published release of NeoDesk Companion yet. See ${out(`${c.clientRepo}/releases`, 'the client releases on GitHub')}.`)]),
@@ -296,7 +297,7 @@ function en(c: SitePageContext): SitePage[] {
 function de(c: SitePageContext): SitePage[] {
 	const advisory = `${c.repo}/security/advisories/new`;
 	const candidate = (version: string) => (/-rc\./.test(version) ? ' Sie ist ein Release Candidate, zum Testen.' : '');
-	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, veröffentlicht am ${dateOf(r.published, c.dateLocale)}.${r.prerelease ? ' Sie ist ein Release Candidate, zum Testen.' : ''}`;
+	const clientLine = (r: ClientRelease) => `Version ${esc(r.version)}, veröffentlicht am ${formatDate(r.published, c.code)}.${r.prerelease ? ' Sie ist ein Release Candidate, zum Testen.' : ''}`;
 	return [
 		{
 			slug: 'support',
@@ -355,7 +356,7 @@ function de(c: SitePageContext): SitePage[] {
 							rows([
 								['download', to(c.page('download'), 'Download'), 'Die Datei für deinen Computer, und jede Datei mit Prüfsumme.'],
 								['receipt_long', out(c.client.main.page, `Release Notes von ${c.client.main.version}`), 'Was diese Version ändert, auf GitHub.'],
-								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Vorschau: ${c.client.preview.version}`), `Die nächste Version, veröffentlicht am ${dateOf(c.client.preview.published, c.dateLocale)}, zum Testen.`] as Row] : []),
+								...(c.client.preview ? [['rocket_launch', out(c.client.preview.page, `Vorschau: ${c.client.preview.version}`), `Die nächste Version, veröffentlicht am ${formatDate(c.client.preview.published, c.code)}, zum Testen.`] as Row] : []),
 								['package_2', out(`${c.clientRepo}/releases`, 'Alle Client-Releases'), 'Jedes Release mit seinen Dateien, auf GitHub.']
 							])
 						]
@@ -367,7 +368,7 @@ function de(c: SitePageContext): SitePage[] {
 							rows([
 								['download', to(`${c.page('download')}#companion`, 'Download'), 'Jede Datei des Companions mit Prüfsumme.'],
 								['receipt_long', out(c.client.companion.main.page, `Release Notes von ${c.client.companion.main.version}`), 'Was diese Version ändert, auf GitHub.'],
-								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Vorschau: ${c.client.companion.preview.version}`), `Die nächste Version, veröffentlicht am ${dateOf(c.client.companion.preview.published, c.dateLocale)}, zum Testen.`] as Row] : [])
+								...(c.client.companion.preview ? [['rocket_launch', out(c.client.companion.preview.page, `Vorschau: ${c.client.companion.preview.version}`), `Die nächste Version, veröffentlicht am ${formatDate(c.client.companion.preview.published, c.code)}, zum Testen.`] as Row] : [])
 							])
 						]
 					: [p(`Von NeoDesk Companion gibt es noch kein veröffentlichtes Release. Siehe ${out(`${c.clientRepo}/releases`, 'die Client-Releases auf GitHub')}.`)]),
@@ -532,6 +533,6 @@ export const sitePages = (code: string, c: SitePageContext): SitePage[] => (BY_L
 
 /** The pages' names in a language, for the header and the footer, without building them */
 export function sitePageTitles(code: string): Record<SitePageSlug, string> {
-	const blank: SitePageContext = { docs: (x) => x, page: (x) => `/${x}/`, repo: '', clientRepo: '', discord: '', version: '', client: { main: null, preview: null }, dateLocale: 'en-GB' };
+	const blank: SitePageContext = { docs: (x) => x, page: (x) => `/${x}/`, repo: '', clientRepo: '', discord: '', version: '', client: { main: null, preview: null }, code: 'en' };
 	return Object.fromEntries(sitePages(code, blank).map((x) => [x.slug, x.title])) as Record<SitePageSlug, string>;
 }

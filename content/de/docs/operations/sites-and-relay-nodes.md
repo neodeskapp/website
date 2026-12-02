@@ -48,8 +48,8 @@ Auf dem zentralen Server musst du nichts zusätzlich installieren. Relay-Knoten 
 
 Ein Relay-Knoten braucht wenig Arbeitsspeicher. Diese Werte stammen von linux/amd64, in einem Container mit 1 GB Grenze:
 
-- Im Leerlauf belegt der Knoten 35 bis 38 MiB (RSS). Davon sind etwa 11 MiB sein eigener Arbeitsspeicher, der Rest ist die eingeblendete Programmdatei.
-- Mit 10 weitergeleiteten Sitzungen zu je 4 Mbit/s in jede Richtung bleibt er unter 40 MiB, und der Wert bleibt über die Zeit gleich. Bei dieser Last braucht er 8 bis 12 % eines x86-Kerns.
+- Im Leerlauf belegt der Knoten 37 bis 40 MB (RSS). Davon sind etwa 12 MB sein eigener Arbeitsspeicher, der Rest ist die eingeblendete Programmdatei.
+- Mit 10 weitergeleiteten Sitzungen zu je 4 Mbit/s in jede Richtung bleibt er unter 42 MB, und der Wert bleibt über die Zeit gleich. Bei dieser Last braucht er 8 bis 12 % eines x86-Kerns.
 
 Die CPU-Last auf einem Raspberry Pi wurde nicht gemessen. Das arm64-Build lief nur unter Emulation (qemu), und das ergibt nur eine Obergrenze, keinen genauen Wert. Ein Raspberry Pi 4 mit 1 GB hat für einen Knoten reichlich Luft.
 

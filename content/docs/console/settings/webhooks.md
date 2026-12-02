@@ -98,7 +98,7 @@ The request carries these headers:
 | `X-NeoDesk-Signature` | `sha256=` and the signature in hex |
 
 Answer with any 2xx status to confirm the delivery. The server waits 15
-seconds for the answer and keeps its first 1 KB for the delivery log.
+seconds for the answer and keeps its first 1 kB for the delivery log.
 
 ## Check the signature
 

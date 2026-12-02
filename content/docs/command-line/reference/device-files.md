@@ -73,7 +73,7 @@ Needs agent.files; changes something: needs a token with read and write access; 
 
 ## neodesk device-files read
 
-Read a file on a device (up to 1 MiB per call).
+Read a file on a device (up to 1 MB per call).
 
 ```text quoted
 neodesk device-files read <id> --path PATH [flags]
@@ -87,7 +87,7 @@ neodesk device-files read <id> --path PATH [flags]
 |---|---|
 | `--path PATH` | the file (required) |
 | `--offset N` | where to start, in bytes |
-| `--length N` | how many bytes (default 64 KiB) |
+| `--length N` | how many bytes (default 64 kB) |
 
 Needs agent.files; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/devices/{id}/files/read`.
 

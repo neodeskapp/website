@@ -10,7 +10,7 @@ import { Resvg } from '@resvg/resvg-js';
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 /** The largest file an image may be */
-export const OG_MAX_BYTES = 300 * 1024;
+export const OG_MAX_BYTES = 300_000;
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const FONT_FILES = ['fonts/FunnelDisplay-Bold.ttf', 'fonts/IBMPlexSans-Regular.ttf', 'fonts/IBMPlexSans-SemiBold.ttf'].map((f) => path.join(root, f));

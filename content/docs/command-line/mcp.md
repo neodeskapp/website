@@ -94,7 +94,7 @@ flags, plus `query` for more query parameters and, for a command that changes
 something, `body` for more fields. Its hints tell the client whether it only
 reads and whether it deletes or runs something.
 
-An answer comes back as text: JSON indented, cut after 200 KB with a note to
+An answer comes back as text: JSON indented, cut after 200 kB with a note to
 narrow the request. A file comes back as its type and size only; download it
 with the command line and `--output`.
 

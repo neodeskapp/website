@@ -384,7 +384,7 @@ To provision them from files, copy [neodesk.yml](https://github.com/neodeskapp/n
 | NeoDeskAPILatencyHigh | The 95th percentile of request times is above 1 second, for 10 minutes | warning |
 | NeoDeskClientAPIRateLimited | The client API drops more than 1 request per second at its limits, for 10 minutes | warning |
 | NeoDeskRelaySaturated | Bandwidth throttle hits are above 1 per second, for 10 minutes | warning |
-| NeoDeskMemoryGrowth | Resident memory is above 1 GiB and over 50% higher than 6 hours ago, for 30 minutes | warning |
+| NeoDeskMemoryGrowth | Resident memory is above 1 GB and over 50% higher than 6 hours ago, for 30 minutes | warning |
 | NeoDeskJobFailing | A background job's last run failed, for 30 minutes | warning |
 
 NeoDeskTargetDown and NeoDeskMemoryGrowth match jobs whose names start with `neodesk`. With other job names, change `job=~"neodesk.*"` in those two rules. The file also has a commented-out NeoDeskRelaySaturated rule on open relay sessions; set your own limit in it to use it.

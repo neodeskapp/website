@@ -85,7 +85,7 @@ still sends the defaults.
 | **Support contact** | A person or team to ask for help, for example your IT service desk. |
 | **Phone**, **Email**, **Website** | How people reach you. The website is a full address that starts with `https://` or `http://`. |
 | **Accent color** | The colour of buttons and highlights in the app, as a hex value such as `#4f6ef7`. |
-| **Logo** | A PNG, JPEG or WebP of up to 512 KiB. **Remove logo** goes back to the NeoDesk logo. |
+| **Logo** | A PNG, JPEG or WebP of up to 512 kB. **Remove logo** goes back to the NeoDesk logo. |
 
 The app picks up a change the next time it checks in with the server. On its
 start screen it then shows "Help from" and your company name under the

@@ -2,6 +2,8 @@
 // the guide's own navigation, and the frame that shows one example in the dark
 // and the light theme side by side.
 
+import { formatNumber } from './format.ts';
+
 export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 /** The guide's pages, in the order of its navigation. '' is /brand/ itself. */
@@ -73,7 +75,8 @@ export function contrast(a: string, b: string) {
 }
 
 /** A ratio as the page shows it, "7.1:1" or "7,1:1", rounded down so a shown pass is a pass. */
-export const ratio = (a: string, b: string, code: string) => `${(Math.floor(contrast(a, b) * 10) / 10).toFixed(1).replace('.', code === 'de' ? ',' : '.')}:1`;
+export const ratio = (a: string, b: string, code: string) =>
+	`${formatNumber(Math.floor(contrast(a, b) * 10) / 10, code, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}:1`;
 
 /* ---------- examples in both themes ---------- */
 

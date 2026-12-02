@@ -14,6 +14,7 @@ import type { ClientFile, ClientOffer, ClientRelease, ClientOs, ClientArch, File
 
 type Kinds = Record<FileKind | 'linuxPortable' | 'macPortable', { title: string; text: string }>;
 import { detectSystem, recommendationOf, RECOMMENDATIONS } from './detect.ts';
+import { formatBytes, formatDate, dayKey } from './format.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -345,8 +346,6 @@ export interface DownloadLinks {
 
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k: string) => v[k] ?? m);
 
-export const sizeOf = (bytes: number, code: string) => `${(bytes / 1048576).toFixed(1).replace('.', code === 'de' ? ',' : '.')} MB`;
-export const dateOf = (iso: string, dateLocale: string) => new Date(iso).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** The suite of pkg.neode.sk the page's commands use: testing while the client has no final release */
 const suiteOf = (r: ClientRelease) => (r.prerelease ? 'testing' : 'stable');
@@ -443,11 +442,11 @@ win.addEventListener('click', function (e) { if (e.target === win) win.close(); 
 }
 
 /** The main content of the download page in one language. */
-export function downloadMain(code: string, dateLocale: string, offer: ClientOffer, links: DownloadLinks) {
+export function downloadMain(code: string, offer: ClientOffer, links: DownloadLinks) {
 	const d = DOWNLOAD[code] ?? DOWNLOAD.en;
 	const r = offer.main;
 	const archOf = (f: ClientFile) => (f.os === 'macos' ? d.macArch : d.arch)[f.arch];
-	const size = (f: ClientFile) => sizeOf(f.size, code);
+	const size = (f: ClientFile) => formatBytes(f.size, code);
 	const find = (rel: ClientRelease | null, os: ClientOs, kind: FileKind, arch: ClientArch) => rel?.files.find((f) => f.os === os && f.kind === kind && f.arch === arch);
 	const extOf = (f: ClientFile) => (f.name.endsWith('.tar.gz') ? '.tar.gz' : f.name.slice(f.name.lastIndexOf('.')));
 
@@ -517,7 +516,7 @@ ${after(esc(d.phoneHere))}
           <p class="dl-after">${esc(r ? d.pickNote : d.noRelease)}</p>
         </div>`;
 	const releaseLine = r
-		? `        <p class="dl-release">${r.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: r.version, date: dateOf(r.published, dateLocale) }))} <a href="${esc(r.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
+		? `        <p class="dl-release">${r.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(d.releaseLine, { version: r.version, date: formatDate(r.published, code) }))} <a href="${esc(r.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`
 		: '';
 
 	/* ---- the scam notice ---- */
@@ -602,7 +601,7 @@ ${check}
 	const preview = p
 		? `    <section class="dl-preview" id="preview" aria-labelledby="preview-title">
       <h2 id="preview-title">${esc(d.previewTitle)}</h2>
-      <p><span class="dl-badge">${esc(d.candidate)}</span> ${esc(fill(d.previewText, { version: p.version, date: dateOf(p.published, dateLocale) }))} <a href="${esc(p.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>
+      <p><span class="dl-badge">${esc(d.candidate)}</span> ${esc(fill(d.previewText, { version: p.version, date: formatDate(p.published, code) }))} <a href="${esc(p.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>
       <details class="dl-preview-files"><summary>${esc(d.previewFiles)}</summary>
 ${fileList(p, 'preview-', d.kinds, d.osNote, `${d.previewTitle} ${p.version}`)}
       </details>
@@ -614,7 +613,7 @@ ${fileList(p, 'preview-', d.kinds, d.osNote, `${d.previewTitle} ${p.version}`)}
 	const cp = offer.companion?.preview ?? null;
 	const companionKinds: Kinds = { ...d.kinds, ...d.companionKinds };
 	const companionLine = (rel: ClientRelease, line: string) =>
-		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: dateOf(rel.published, dateLocale) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
+		`      <p class="dl-release">${rel.prerelease ? `<span class="dl-badge">${esc(d.candidate)}</span> ` : ''}${esc(fill(line, { version: rel.version, date: formatDate(rel.published, code) }))} <a href="${esc(rel.page)}" rel="noopener">${esc(d.releaseNotes)}</a></p>`;
 	const companion = `  <section class="dl-all dl-companion" id="companion" aria-labelledby="companion-title">
       <div class="dl-all-head">
         <div>
@@ -696,7 +695,7 @@ export function clientSoftware(code: string, offer: ClientOffer, pageUrl: string
 		applicationCategory: 'UtilitiesApplication',
 		applicationSubCategory: 'Remote desktop client',
 		operatingSystem: 'Windows, macOS, Linux',
-		...(r ? { softwareVersion: r.version, datePublished: r.published.slice(0, 10), downloadUrl: r.files.filter((f) => f.kind === 'exe' || f.kind === 'dmg' || f.kind === 'deb' || f.kind === 'rpm').map((f) => f.url) } : { downloadUrl: pageUrl }),
+		...(r ? { softwareVersion: r.version, datePublished: dayKey(r.published), downloadUrl: r.files.filter((f) => f.kind === 'exe' || f.kind === 'dmg' || f.kind === 'deb' || f.kind === 'rpm').map((f) => f.url) } : { downloadUrl: pageUrl }),
 		license: 'https://www.gnu.org/licenses/agpl-3.0.html',
 		isAccessibleForFree: true,
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },

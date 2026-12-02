@@ -30,6 +30,7 @@ import { render as renderPreview } from './src/og.ts';
 import type { OgData, OgTemplate } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
+import { formatBytes, dayKey, formatProblems } from './src/format.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -353,6 +354,8 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 		if (data.icon && !hasIcon(data.icon)) problems.push(`${rel}: icon ${data.icon} is not in src/icons`);
 		if (data.logo && !fs.existsSync(at('public/img/compare', data.logo))) problems.push(`${rel}: logo ${data.logo} is not in public/img/compare`);
 		if (/^# /m.test(body.replace(/```[\s\S]*?```/g, ''))) problems.push(`${rel}: the body has a "# " heading; the title is the h1`);
+		// Units, clock and dates in prose follow the Formats rules in README.md
+		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		pages.push({
 			file,
 			rel,
@@ -681,7 +684,7 @@ function agentMarkdown(body: string, linkTo: (href: string) => string, t: String
 }
 
 function pageMarkdown(page: Page, locale: Locale, t: Strings, linkTo: (href: string) => string) {
-	const head = [`# ${page.title}`, `${t.source}: ${url(`${locale.prefix}/docs/${page.slug}/`)}${page.updated ? `\n${t.lastUpdated}: ${page.updated.slice(0, 10)}` : ''}`];
+	const head = [`# ${page.title}`, `${t.source}: ${url(`${locale.prefix}/docs/${page.slug}/`)}${page.updated ? `\n${t.lastUpdated}: ${dayKey(page.updated)}` : ''}`];
 	if (page.description) head.push(`> ${page.description}`);
 	return `${head.join('\n\n')}\n\n${agentMarkdown(page.body, linkTo, t)}`;
 }
@@ -712,8 +715,6 @@ function installMarkup(locale: Locale, h: HomeStrings) {
 
 /* ---------- llms.txt ---------- */
 
-const kb = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
-
 /**
  * The top of llms.txt: what NeoDesk is, a section for AI agents with the one-line installs
  * and the agent tools that exist (src/agents.ts), and the docs as one file per section.
@@ -742,7 +743,7 @@ function llmsTxt({ bundles, fullBytes, titleOf, answers }: { bundles: { label: s
 		answers.map((x) => `### ${x.q}\n\n${answerMarkdown(x.a, mdHref)}`).join('\n\n'),
 		'## Docs as text',
 		'Every docs page below is Markdown at the address shown. The same page as HTML is at that address without .md. The docs of one section are also in one file:',
-		[...bundles.map((b) => `- [${b.label}](${SITE_URL}/${b.file}): ${kb(b.bytes)}, ${b.pages} page${b.pages === 1 ? '' : 's'}`), `- [All docs](${SITE_URL}/llms-full.txt): ${kb(fullBytes)}`].join('\n'),
+		[...bundles.map((b) => `- [${b.label}](${SITE_URL}/${b.file}): ${formatBytes(b.bytes, 'en')}, ${b.pages} page${b.pages === 1 ? '' : 's'}`), `- [All docs](${SITE_URL}/llms-full.txt): ${formatBytes(fullBytes, 'en')}`].join('\n'),
 		''
 	].join('\n\n');
 }
@@ -846,7 +847,7 @@ async function build() {
 		discord: config.discord,
 		version,
 		client,
-		dateLocale: locale.dateLocale
+		code: locale.code
 	});
 	// A docs link from a page: to the page in the same language when there is one, else to the default language's
 	const linkIn = (locale: Locale) => (href: string) => {
@@ -1003,7 +1004,7 @@ async function build() {
 		const files = indexFiles(index);
 		write(out('docs/search.json'), files.json);
 		write(out('docs/search.json.gz'), files.gz);
-		searchSizes.push(`${locale.label} ${index.p.length} pages, ${index.e.length} entries, ${kb(files.json.length)} (${kb(files.gz.length)} gzipped)`);
+		searchSizes.push(`${locale.label} ${index.p.length} pages, ${index.e.length} entries, ${formatBytes(files.json.length, 'en')} (${formatBytes(files.gz.length, 'en')} gzipped)`);
 		problems.push(...checkIndex(index, site.reading, addressOf, `${out('docs/search.json')}`));
 		// Every page in one list: the search without scripts
 		write(out('docs/all/index.html'), allPagesPage(shared));
@@ -1030,7 +1031,7 @@ async function build() {
 				const [page, hash] = p.split('#');
 				return `${url(linkTo(page))}${hash ? `#${hash}` : ''}`;
 			};
-			const main = downloadMain(locale.code, locale.dateLocale, client, {
+			const main = downloadMain(locale.code, client, {
 				docs: docsLink,
 				server: `${url(`${locale.prefix}/`)}#server`,
 				discord: config.discord,

@@ -20,7 +20,7 @@ wss://desk.example.com:21122/cdap
 `wss://` funktioniert, wenn der Server mit `CDAP_TLS=Y` und einem Zertifikat läuft. Einfaches `ws://` funktioniert auf demselben Port weiter, außer bei `CDAP_TLS_REQUIRED=Y`. Das Gateway läuft, solange es nicht für den nächsten Start ausgeschaltet wurde: mit **Gateway ausschalten** auf der Seite IoT-Geräte oder, solange dort nichts gespeichert ist, mit `CDAP_ENABLED=N`. Siehe [Das Gateway](/docs/console/cdap#the-gateway).
 
 - Das Gateway bietet das WebSocket-Subprotokoll `cdap-v1` an. Fordere dieses an oder gar keins. Ein Client, der nur ein anderes anfordert, bekommt kein Subprotokoll zurück, und die meisten WebSocket-Bibliotheken trennen dann die Verbindung.
-- Nachrichten sind JSON in Text-Frames. Binäre Frames gibt es nur für Desktop-Bilder (siehe [Sitzungen](#sessions)). Eine Nachricht darf bis zu 8 MiB groß sein.
+- Nachrichten sind JSON in Text-Frames. Binäre Frames gibt es nur für Desktop-Bilder (siehe [Sitzungen](#sessions)). Eine Nachricht darf bis zu 8 MB groß sein.
 - Jede Verbindung und jede Anmeldung zählt gegen `CDAP_RATE_LIMIT` pro Adresse und Minute, standardmäßig 30. Darüber antwortet das Gateway mit 429, statt den WebSocket zu öffnen, oder lehnt die Anmeldung ab. Eine Adresse auf der Sperrliste des Servers bekommt 403.
 - Eine Browserseite auf einem anderen Host braucht ihren Origin in `WS_ALLOWED_ORIGINS`. Agenten, die keinen `Origin`-Header schicken, betrifft das nicht.
 - `GET /cdap/health` auf demselben Port antwortet ohne Anmeldung mit `{"status": "ok", "connections": 3, "total": 41, "version": "..."}`.
@@ -171,7 +171,7 @@ Ausgelöste Warnungen erscheinen unter **Aktive Warnungen** auf der Seite des Ge
 
 Der Heartbeat hält die Verbindung am Leben: Schickt ein Gerät drei Heartbeat-Intervalle lang, mindestens aber 60 Sekunden, keinen, schließt der Server die Verbindung mit „heartbeat timeout“. Andere Nachrichten zählen dafür nicht.
 
-Der Server speichert einen Wert nur für ein Widget aus dem Manifest und nur, wenn er als JSON höchstens 64 KiB groß ist; andere Werte verwirft er ohne Antwort. Die Geräteseite der Konsole liest die Werte alle 3 Sekunden.
+Der Server speichert einen Wert nur für ein Widget aus dem Manifest und nur, wenn er als JSON höchstens 64 kB groß ist; andere Werte verwirft er ohne Antwort. Die Geräteseite der Konsole liest die Werte alle 3 Sekunden.
 
 ### Fehler {#errors}
 

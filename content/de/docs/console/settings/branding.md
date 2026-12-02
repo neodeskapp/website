@@ -89,7 +89,7 @@ sagt der Abschnitt "Hier ist noch nichts gespeichert".
 | **Support-Kontakt** | Eine Person oder ein Team, das hilft, zum Beispiel dein IT-Service-Desk. |
 | **Telefon**, **E-Mail**, **Website** | Wie man dich erreicht. Die Website ist eine vollständige Adresse, die mit `https://` oder `http://` beginnt. |
 | **Akzentfarbe** | Die Farbe von Schaltflächen und Hervorhebungen in der App, als Hex-Wert wie `#4f6ef7`. |
-| **Logo** | Ein PNG, JPEG oder WebP mit bis zu 512 KiB. **Logo entfernen** kehrt zum NeoDesk-Logo zurück. |
+| **Logo** | Ein PNG, JPEG oder WebP mit bis zu 512 kB. **Logo entfernen** kehrt zum NeoDesk-Logo zurück. |
 
 Die App übernimmt eine Änderung, wenn sie sich das nächste Mal beim Server
 meldet. Ihr Startbildschirm zeigt dann unter der ID und dem Passwort des

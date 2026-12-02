@@ -71,7 +71,7 @@ link only on a network you trust, or put the console behind
 [a reverse proxy with TLS](/docs/operations/reverse-proxy-tls).
 
 Under the link the sheet says it is waiting, for example "Still waiting for
-Anna's laptop. The link works until Dec 2, 2026, 03:00 PM." Leave the sheet
+Anna's laptop. The link works until 2 Dec 2026, 15:00." Leave the sheet
 open to set the computer up as it joins, or close it with **Done**.
 **Add another computer** makes the next invite.
 

@@ -403,6 +403,7 @@ The build checks the pages as it reads them and the files it wrote to
   of its pages. Without git history (a shallow clone) every date is the same
   commit, so CI needs the full history.
 - Heading ids: see [Heading ids](#heading-ids).
+- Formats: units, times and dates in docs prose; see [Formats](#formats).
 - Install commands: every command in `src/install.ts`, which the landing page
   and llms.txt show, is in a code block of the same language on its docs
   page. The landing page's list of client ports comes from the table on the
@@ -419,14 +420,14 @@ The build checks the pages as it reads them and the files it wrote to
 - Link previews: every page that may be indexed has og:title, og:description,
   og:url (its canonical address), og:type, og:image with width, height and
   alt, og:site_name, og:locale and `twitter:card` summary_large_image. Its
-  image exists, is a PNG of 1200 by 630 under 300 KB, and is its own; no two
+  image exists, is a PNG of 1200 by 630 under 300 kB, and is its own; no two
   pages share a title. The title on the image fits in three lines and stays
   inside its box, measured as resvg draws it.
 - "Copy as Markdown": every docs page and section page has it next to the
   h1, a plain link to the page's own `.md` copy, which must exist. With
   scripts a click copies the Markdown; without them the link opens it.
 - Files for AI tools: llms.txt starts with "For AI agents", lists every
-  `llms-*.txt` with its size in KB, every page is in exactly one section file,
+  `llms-*.txt` with its size (`src/format.ts`), every page is in exactly one section file,
   and no agent tool that is not available is named anywhere.
 - Commands (`src/commands.ts`): every block has a language, no block has a
   shell prompt (`$ `, `PS C:\>`), a command the text asks the reader to run is
@@ -618,3 +619,35 @@ in the first column. Don't use one for prose.
 - Write only what is true of the code in this repository today. No "coming
   soon", no history of how a feature came to be.
 - No marketing tone, no exclamation marks, no em dashes.
+
+### Formats
+
+The same rules as in the console and the server, so a value reads the same in
+the docs and on the screen:
+
+- Sizes are decimal: 1 kB is 1000 bytes. Write B, kB, MB, GB and TB, with a
+  space before the unit: "512 kB", "1.5 GB". Never KiB, MiB, GiB or KB.
+- Network speeds are bits per second: kbit/s, Mbit/s, Gbit/s. A file
+  transfer's speed is bytes per second: kB/s, MB/s.
+- A limit is the server's figure in those units: "up to 25 MB", "at most
+  4 GB". Take it from the code, and when the server's constant is binary
+  (`4 << 30`), write the decimal figure and say so in the pull request.
+- Dates in prose: "2 December 2026" in English, "2. Dezember 2026" in German.
+  Where the text quotes the console, write what the console shows for en-GB:
+  "2 Dec 2026, 15:00". ISO dates (`2026-12-02`) only where the reader types
+  them or reads them in a program's output: commands, API fields, config
+  files, logs.
+- The clock is 24-hour in examples: 15:00, never 3:00 PM. Name the zone when
+  it isn't the reader's own: "03:00 UTC", "03:00 Europe/Berlin".
+- Numbers in English have a comma for thousands and a point for decimals
+  ("10,000 lines", "1.5 GB"); in German a point and a comma ("10.000
+  Zeilen", "1,5 GB"). Percent: "62%" in English, "62 %" in German.
+- Money: the amount with its currency the way the console shows it for the
+  page's language ("€1,234.50", "1.234,50 €"). No VAT or exchange rates in
+  examples.
+
+The build checks prose (not code blocks) for binary units, "KB", 12-hour
+times and month-first dates such as "Dec 2, 2026" (`formatProblems` in
+`src/format.ts`). The site's own dates, numbers and sizes come from the same
+file: `formatDate` (the day in UTC, in the page's language), `formatNumber`
+and `formatBytes`.

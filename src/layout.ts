@@ -7,6 +7,7 @@ import type { Strings } from './i18n.ts';
 import { siteHeader, siteFooter } from './chrome.ts';
 import { plain } from './search.ts';
 import { iconSvg } from './icons.ts';
+import { formatBytes, formatDate } from './format.ts';
 
 export const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -23,9 +24,6 @@ const CONTENTS_ICON =
  */
 const searchButton = (shared: Shared, wide = false) =>
 	`<a class="search-button${wide ? ' search-button-wide' : ''}" href="${inLocale(shared, '/docs/all/')}" aria-haspopup="dialog">${SEARCH_ICON}<span>${esc(shared.t.searchDocs)}</span><kbd aria-hidden="true">${esc(shared.t.searchKey)}</kbd></a>`;
-
-const formatDate =(iso: string, dateLocale: string) =>
-	new Date(iso).toLocaleDateString(dateLocale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 /** A logical address in the page's language: /docs/ becomes /de/docs/ in German. */
 const logical = (shared: Pick<Shared, 'locale'>, p: string) => `${shared.locale.prefix}${p}`;
@@ -380,7 +378,7 @@ ${tocItems.map((h) => `      <li${h.level === 3 ? ' class="sub"' : ''}><a href="
   </aside>`
 			: '';
 	const actions = [
-		`<span>${esc(t.updated)} <time datetime="${page.updated}">${formatDate(page.updated, locale.dateLocale)}</time></span>`,
+		`<span>${esc(t.updated)} <time datetime="${page.updated}">${formatDate(page.updated, locale.code)}</time></span>`,
 		// editBase points at content/docs; another language's files are in content/<code>/docs
 		config.editBase ? `<a href="${esc(locale.default ? config.editBase : config.editBase.replace(/\/docs$/, `/${locale.code}/docs`))}/${page.slug}.md" rel="noopener" class="edit-link">${iconSvg('edit')}${esc(t.editOnGitHub)}</a>` : ''
 	]
@@ -498,10 +496,9 @@ export interface PreviewItem {
 
 /** The page that shows every link preview image with its title. Not in the sitemap, noindex. */
 export function contactSheetPage(shared: Shared & { items: PreviewItem[]; templates: PreviewItem[] }) {
-	const kb = (b: number) => `${Math.round(b / 1024)} KB`;
 	const figure = (p: PreviewItem) => `      <figure class="og-item">
         <img src="${esc(p.image)}" width="600" height="315" alt="${esc(`The link preview of ${p.title}`)}" loading="lazy" decoding="async">
-        <figcaption>${p.page ? `<a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a>` : esc(p.title)}<span>${esc(p.template)}, ${kb(p.bytes)}</span></figcaption>
+        <figcaption>${p.page ? `<a href="${esc(shared.urls.url(p.page))}">${esc(p.title)}</a>` : esc(p.title)}<span>${esc(p.template)}, ${formatBytes(p.bytes, 'en')}</span></figcaption>
       </figure>`;
 	const main = `    <h1>Link preview images</h1>
     <p class="lead">Every page's link preview, 1200 by 630 pixels, with the title the page gives it. ${shared.items.length} images.</p>

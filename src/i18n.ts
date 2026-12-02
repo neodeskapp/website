@@ -13,16 +13,16 @@ export interface Locale {
 	label: string;
 	/** The path in front of every address in this language: '' for the default, '/de' for German */
 	prefix: string;
-	/** The locale dates are written in */
-	dateLocale: string;
+	/** The Formats locale: how dates, numbers and sizes are written (src/format.ts) */
+	formats: string;
 	/** The og:locale value */
 	ogLocale: string;
 	default?: boolean;
 }
 
 export const LOCALES: Locale[] = [
-	{ code: 'en', label: 'English', prefix: '', dateLocale: 'en-GB', ogLocale: 'en_US', default: true },
-	{ code: 'de', label: 'Deutsch', prefix: '/de', dateLocale: 'de-DE', ogLocale: 'de_DE' }
+	{ code: 'en', label: 'English', prefix: '', formats: 'en-GB', ogLocale: 'en_US', default: true },
+	{ code: 'de', label: 'Deutsch', prefix: '/de', formats: 'de-DE', ogLocale: 'de_DE' }
 ];
 export const DEFAULT_LOCALE = LOCALES.find((l) => l.default)!;
 export const localeOf = (code: string) => LOCALES.find((l) => l.code === code) ?? DEFAULT_LOCALE;

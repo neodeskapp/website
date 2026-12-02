@@ -5,6 +5,7 @@
 import type { Strings, Locale } from './i18n.ts';
 import type { SiteConfig } from './types.ts';
 import type { SitePageSlug } from './pages.ts';
+import { formatNumber } from './format.ts';
 
 const esc = (s: unknown) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -63,9 +64,7 @@ const LANGUAGE_ICON = glyph(
 export function starCount(stars: number, code: string) {
 	if (stars < 1000) return String(stars);
 	if (stars >= 10000) return `${Math.floor(stars / 1000)}k`;
-	const tenths = Math.floor(stars / 100);
-	const text = tenths % 10 ? `${Math.floor(tenths / 10)}.${tenths % 10}` : String(tenths / 10);
-	return `${code === 'de' ? text.replace('.', ',') : text}k`;
+	return `${formatNumber(Math.floor(stars / 100) / 10, code, { maximumFractionDigits: 1 })}k`;
 }
 
 type Entry = 'compare' | 'useCases' | 'docs' | 'download' | 'support';
