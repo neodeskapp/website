@@ -33,9 +33,18 @@ export interface HomeStrings {
 	clientLead: string;
 	clientBody: string;
 	overviewAlt: string;
-	/** The hero's two screenshots */
+	/** The hero's three screenshots */
 	heroConsoleAlt: string;
 	heroClientAlt: string;
+	heroCompanionAlt: string;
+	/** NeoDesk Companion: what it is, three facts, the link to its docs page and its screenshot */
+	companionTitle: string;
+	companionLead: string;
+	factQuickSupport: string;
+	factInstalled: string;
+	factBranding: string;
+	companionDocs: string;
+	companionAlt: string;
 	consoleTitle: string;
 	consoleLead: string;
 	devicesAlt: string;
@@ -82,6 +91,14 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		clientBody: 'The console\'s overview page shows all four with a copy button, and Show QR puts them in one code for a phone. Add a computer, Pair with code, hardware inventory and client branding need NeoDesk\'s own apps. Quick support needs one only on the computer you help, where the person runs NeoDesk Companion; you connect from NeoDesk Viewer in the browser, or from NeoDesk Desktop or RustDesk.',
 		heroConsoleAlt: 'The device list of the NeoDesk web console: folders and groups, and a table of devices with ID, hostname, platform, last seen and status',
 		heroClientAlt: 'NeoDesk Desktop: this computer\'s ID and one-time password, and a list of recent computers to connect to',
+		heroCompanionAlt: 'NeoDesk Companion with Get help open: a field for the code or link from the support team, and Messages and My tickets at the top',
+		companionTitle: 'An app for the <span class="lime">people you help</span>',
+		companionLead: 'NeoDesk Companion goes on the computers you support. It has no ID, no password and no settings. The person there gets help, writes to your team and opens tickets.',
+		factQuickSupport: '<b>Quick support:</b> a support link hands out the Companion. It runs one session without installing, and you see the screen only after the person allows it.',
+		factInstalled: '<b>Installed:</b> after a silent install it joins your server by itself, shows up under Devices and takes its updates from your server.',
+		factBranding: '<b>Your branding:</b> the company name, logo and accent colour come from your server.',
+		companionDocs: 'How the Companion works',
+		companionAlt: 'NeoDesk Companion with Get help open: a field for the code or link from the support team, a link to write a message, and Messages with one new message and My tickets at the top',
 		overviewAlt: 'The Client setup section of the console overview: the client server address, then the ID server, relay server, API server and key, each with a copy button, and the Show QR button',
 		consoleTitle: 'Every device in <span class="teal">one list</span>',
 		consoleLead: 'Search by ID, name, user or platform. Put devices in folders and groups, and give them your own tags.',
@@ -125,6 +142,14 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		clientBody: 'Die Übersicht der Konsole zeigt alle vier mit einer Schaltfläche zum Kopieren, und „QR anzeigen“ packt sie für ein Handy in einen Code. „Computer hinzufügen“, „Mit Code koppeln“, das Hardware-Inventar und ein eigenes Branding des Clients brauchen die eigenen Apps von NeoDesk. Die „Schnellhilfe“ braucht eine nur auf dem Computer, dem du hilfst: Dort startet die Person NeoDesk Companion, und du verbindest dich mit NeoDesk Viewer im Browser oder mit NeoDesk Desktop oder RustDesk.',
 		heroConsoleAlt: 'Die Geräteliste der NeoDesk-Web-Konsole: Ordner und Gruppen und eine Tabelle der Geräte mit ID, Hostname, Plattform, zuletzt gesehen und Status',
 		heroClientAlt: 'NeoDesk Desktop: ID und Einmalpasswort dieses Computers und eine Liste der letzten Computer zum Verbinden',
+		heroCompanionAlt: 'NeoDesk Companion mit geöffnetem Get help: ein Feld für den Code oder Link vom Support-Team, oben Messages und My tickets',
+		companionTitle: 'Eine App für die <span class="lime">Menschen, denen du hilfst</span>',
+		companionLead: 'NeoDesk Companion kommt auf die Computer, die du betreust. Er hat keine ID, kein Passwort und keine Einstellungen. Wer dort sitzt, holt sich Hilfe, schreibt deinem Team und eröffnet Tickets.',
+		factQuickSupport: '<b>Schnellhilfe:</b> Ein Support-Link gibt den Companion aus. Er führt eine Sitzung ohne Installation aus, und den Bildschirm siehst du erst, wenn die Person es erlaubt.',
+		factInstalled: '<b>Installiert:</b> Nach einer stillen Installation tritt er deinem Server von selbst bei, erscheint unter „Geräte“ und holt seine Updates von deinem Server.',
+		factBranding: '<b>Dein Branding:</b> Firmenname, Logo und Akzentfarbe kommen von deinem Server.',
+		companionDocs: 'So funktioniert der Companion',
+		companionAlt: 'NeoDesk Companion mit geöffnetem Get help: ein Feld für den Code oder Link vom Support-Team, ein Link zum Schreiben einer Nachricht, oben Messages mit einer neuen Nachricht und My tickets',
 		overviewAlt: 'Der Bereich Client-Einrichtung auf der Übersicht der Konsole: die Serveradresse für die Clients, darunter ID-Server, Relay-Server, API-Server und Schlüssel, jeder mit einer Schaltfläche zum Kopieren, und die Schaltfläche für den QR-Code',
 		consoleTitle: 'Alle Geräte in <span class="teal">einer Liste</span>',
 		consoleLead: 'Suche nach ID, Name, Benutzer oder Plattform. Sortiere Geräte in Ordner und Gruppen und vergib eigene Tags.',
