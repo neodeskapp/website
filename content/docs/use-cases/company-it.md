@@ -96,7 +96,7 @@ device. The server keeps these entries for 90 days unless you set another
 each one to your SIEM as it is written; see
 [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
-![The audit log with sign-ins and device group changes](shot:security-audit)
+![The audit log narrowed to Settings and server: new SIEM targets, the email settings and the longer retention, each with its time](shot:security-audit)
 
 ## When someone leaves
 

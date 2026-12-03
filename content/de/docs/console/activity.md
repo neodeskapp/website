@@ -14,7 +14,7 @@ Der Bereich **Aktivität** in der Seitenleiste enthält, was die Konsole und der
 
 Die Seite hat drei Tabs: **Audit-Protokoll**, **Server-Ereignisse** und **Weiterleitung**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
 
-![Das Audit-Protokoll mit Anmeldungen und Änderungen an Gerätegruppen](shot:security-audit)
+![Das Audit-Protokoll, eingegrenzt auf Einstellungen und Server: neue SIEM-Ziele, die E-Mail-Einstellungen und die längere Aufbewahrung, jeweils mit Zeit](shot:security-audit)
 
 ### Tab Audit-Protokoll {#audit-log-tab}
 

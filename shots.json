@@ -234,6 +234,15 @@
 			"path": "/security-audit",
 			"steps": [
 				{
+					"waitFor": "text=entries"
+				},
+				{
+					"select": [
+						"main select",
+						"Settings and server"
+					]
+				},
+				{
 					"wait": 2000
 				}
 			]

@@ -15,7 +15,7 @@ The **Activity** section in the sidebar holds what the console and the server re
 
 The page has three tabs: **Audit log**, **Server events** and **Forwarding**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
 
-![The audit log with sign-ins and device group changes](shot:security-audit)
+![The audit log narrowed to Settings and server: new SIEM targets, the email settings and the longer retention, each with its time](shot:security-audit)
 
 ### Audit log tab
 

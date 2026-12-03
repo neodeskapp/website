@@ -102,7 +102,7 @@ einstellst, bis zu zehn Jahre, und kann jeden Eintrag gleich beim Schreiben an
 dein SIEM senden; siehe
 [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
-![Das Audit-Protokoll mit Anmeldungen und Änderungen an Gerätegruppen](shot:security-audit)
+![Das Audit-Protokoll, eingegrenzt auf Einstellungen und Server: neue SIEM-Ziele, die E-Mail-Einstellungen und die längere Aufbewahrung, jeweils mit Zeit](shot:security-audit)
 
 ## Wenn jemand die Firma verlässt {#when-someone-leaves}
 
