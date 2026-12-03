@@ -217,7 +217,7 @@ Der Server legt Aufzeichnungen im Ordner `mesh-recordings` neben seiner Datenban
 
 ## Gerätetokens {#device-tokens}
 
-Ein Super-Admin kann Gerätetokens über die API anlegen: `POST /api/tokens` mit `name`, `max_uses` (0 für keine Grenze), `expires_in` in Sekunden (0 für keinen Ablauf) und `note`. Die Antwort enthält den Token ein einziges Mal. `GET /api/tokens` listet sie auf, `DELETE /api/tokens/<id>` widerruft einen, und `POST /api/tokens/<id>/bind` mit `{"peer_id": "..."}` bindet einen noch unbenutzten Token an eine Geräte-ID mit 6 bis 16 Zeichen und macht ihn aktiv. Ein CDAP-Gerät meldet sich mit so einem gebundenen Token an; siehe [Anmelden](/docs/development/cdap-protocol#signing-in).
+Ein Super-Admin kann Gerätetokens über die API anlegen: `POST /api/tokens` mit `name`, `max_uses` (0 für keine Grenze), `expires_in_seconds` (0 für keinen Ablauf) und `note`. Die Antwort enthält den Token ein einziges Mal. `GET /api/tokens` listet sie auf, `DELETE /api/tokens/<id>` widerruft einen, und `POST /api/tokens/<id>/bind` mit `{"peer_id": "..."}` bindet einen noch unbenutzten Token an eine Geräte-ID mit 6 bis 16 Zeichen und macht ihn aktiv. Ein CDAP-Gerät meldet sich mit so einem gebundenen Token an; siehe [Anmelden](/docs/development/cdap-protocol#signing-in).
 
 Die Liste enthält auch die Tokens, die der Server selbst ausstellt, wenn er ein Gerät aufnimmt, etwa bei einer genehmigten Registrierung oder wenn ein Computer über eine Einladung beitritt. Sie gehören keinem Konto, deshalb beendet das Löschen eines Kontos keinen von ihnen. Die Seite **Gerätetokens** der Konsole listet und widerruft dieselben Tokens.
 
