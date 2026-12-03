@@ -34,7 +34,11 @@ Three preferences decide how dates, times and numbers read for you. Each change 
 - **Clock**: **12-hour** or **24-hour**. **Automatic** uses the clock of your formats.
 - **Time zone**: the zone the console and mails to you give times in. **This browser's** takes the zone of the browser you use. A time the server keeps in another zone, such as the start of a backup, shows that zone's name next to it ("03:00 Europe/Berlin").
 
-The work reports PDF follows your formats and clock too, and comes on US Letter when your formats are for the United States or Canada, on A4 otherwise. Mails take the usual formats of your language, in your time zone. An administrator sets the same three for a person on the person's page, with **Edit profile**; see [Change a user](/docs/people/users-and-roles#change-a-user). From the command line: `neodesk users set-profile <id> --formats en-GB --clock 24h`.
+The work reports PDF follows your formats and clock too, and comes on US Letter when your formats are for the United States or Canada, on A4 otherwise. Mails take the usual formats of your language, in your time zone. An administrator sets the same three for a person on the person's page, with **Edit profile**; see [Change a user](/docs/people/users-and-roles#change-a-user). On the command line, with the account's ID in place of `<id>`:
+
+```bash
+neodesk users set-profile <id> --formats en-GB --clock 24h
+```
 
 ## Signed-in devices
 

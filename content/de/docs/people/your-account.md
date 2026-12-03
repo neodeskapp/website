@@ -33,7 +33,11 @@ Drei Einstellungen bestimmen, wie Datum, Uhrzeit und Zahlen für dich aussehen. 
 - **Uhr**: **12 Stunden** oder **24 Stunden**. **Automatisch** nimmt die Uhr deiner Formate.
 - **Zeitzone**: die Zone, in der die Konsole und Mails an dich Zeiten nennen. **Die des Browsers** nimmt die Zone des Browsers, den du gerade nutzt. Eine Zeit, die der Server in einer anderen Zone führt, etwa der Beginn einer Sicherung, zeigt den Namen dieser Zone daneben ("03:00 Europe/Berlin").
 
-Auch das PDF der Arbeitsberichte folgt deinen Formaten und deiner Uhr und kommt im US-Letter-Format, wenn deine Formate für die Vereinigten Staaten oder Kanada sind, sonst in A4. Mails nehmen die üblichen Formate deiner Sprache, in deiner Zeitzone. Eine Administratorin oder ein Administrator setzt dieselben drei für eine Person auf deren Seite, mit **Profil bearbeiten**; siehe [Benutzer ändern](/docs/people/users-and-roles#change-a-user). Auf der Kommandozeile: `neodesk users set-profile <id> --formats de-DE --clock 24h`.
+Auch das PDF der Arbeitsberichte folgt deinen Formaten und deiner Uhr und kommt im US-Letter-Format, wenn deine Formate für die Vereinigten Staaten oder Kanada sind, sonst in A4. Mails nehmen die üblichen Formate deiner Sprache, in deiner Zeitzone. Eine Administratorin oder ein Administrator setzt dieselben drei für eine Person auf deren Seite, mit **Profil bearbeiten**; siehe [Benutzer ändern](/docs/people/users-and-roles#change-a-user). Auf der Kommandozeile, mit der ID des Kontos anstelle von `<id>`:
+
+```bash
+neodesk users set-profile <id> --formats de-DE --clock 24h
+```
 
 ## Angemeldete Geräte {#signed-in-devices}
 

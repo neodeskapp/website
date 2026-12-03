@@ -97,8 +97,9 @@ kubectl -n neodesk scale deployment/neodesk --replicas=0
 kubectl -n neodesk get pods
 ```
 
-Wait until the list shows no `neodesk` pod, then upgrade as above and scale
-back to the number of replicas you run, in place of `<replicas>`:
+Wait until the list shows no `neodesk` pod, then upgrade as above, with the new
+version in place of `<tag>`, and scale back to the number of replicas you run,
+in place of `<replicas>`:
 
 ```bash
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>

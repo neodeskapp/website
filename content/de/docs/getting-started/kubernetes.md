@@ -99,8 +99,8 @@ kubectl -n neodesk get pods
 ```
 
 Warte, bis die Liste keinen `neodesk`-Pod mehr zeigt, dann führe das Update wie
-oben aus und skaliere wieder auf die Zahl deiner Replikate, anstelle von
-`<replicas>`:
+oben aus, mit der neuen Version anstelle von `<tag>`, und skaliere wieder auf
+die Zahl deiner Replikate, anstelle von `<replicas>`:
 
 ```bash
 helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
