@@ -85,6 +85,12 @@ step('server time zone and public address', async () => {
 	});
 });
 
+// The docs are written for an English reader with the formats of the United Kingdom
+// and a 24-hour clock (README, Formats), whatever the browser that takes the shots asks for
+step('formats of the admin account', async () => {
+	await api('PUT', '/api/users/me/profile', { formats: 'en-GB', clock: '24h', time_zone: 'Europe/Berlin' });
+});
+
 step('NeoDesk Companion release', async () => {
 	await api('POST', '/api/companion-releases/sync');
 });
@@ -152,9 +158,9 @@ step('network targets', async () => {
 
 step('fleet tasks', async () => {
 	const list = [
-		{ name: 'Install 7-Zip at reception', type: 'install', targets: '900100001, 900100002, 900100031', schedule_type: 'immediate', schedule_value: '', script: '7zip', retries: 1, timeout: 600 },
-		{ name: 'Weekly system updates', type: 'update', targets: '900100003, 900100004, 900100017', schedule_type: 'cron', schedule_value: '0 3 * * 1', script: '', retries: 2, timeout: 3600 },
-		{ name: 'Clear the print queue', type: 'script', targets: '900100008', schedule_type: 'once', schedule_value: new Date(berlin(1, 8, 30)).toISOString(), script: 'Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name | Remove-PrintJob }', retries: 0, timeout: 300 }
+		{ name: 'Install 7-Zip at reception', type: 'install', targets: '900100001, 900100002, 900100031', schedule_type: 'immediate', schedule_value: '', script: '7zip', retries: 1, timeout_seconds: 600 },
+		{ name: 'Weekly system updates', type: 'update', targets: '900100003, 900100004, 900100017', schedule_type: 'cron', schedule_value: '0 3 * * 1', script: '', retries: 2, timeout_seconds: 3600 },
+		{ name: 'Clear the print queue', type: 'script', targets: '900100008', schedule_type: 'once', schedule_value: new Date(berlin(1, 8, 30)).toISOString(), script: 'Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name | Remove-PrintJob }', retries: 0, timeout_seconds: 300 }
 	];
 	for (const t of list) await api('POST', '/api/panel/fleet/tasks', t);
 });
@@ -176,15 +182,15 @@ step('fleet workflow', async () => {
 
 step('maintenance windows', async () => {
 	await api('POST', '/api/maintenance/windows', {
-		name: 'Scanner firmware update', note: 'Kestrel Freight warehouse scanners get the new firmware.', scope: '900100009, 900100010, 900100011', schedule: 'once', starts_at: iso(now - 30 * MIN), ends_at: iso(berlin(0, 23, 55)), time_zone: 'Europe/Berlin', grace_min: 15
+		name: 'Scanner firmware update', note: 'Kestrel Freight warehouse scanners get the new firmware.', scope: '900100009, 900100010, 900100011', schedule: 'once', starts_at: iso(now - 30 * MIN), ends_at: iso(berlin(0, 23, 55)), time_zone: 'Europe/Berlin', grace_minutes: 15
 	});
 	await api('POST', '/api/maintenance/windows', {
 		name: 'Server move to the new rack', note: 'Every service is down while the servers move.', scope: 'all',
-		schedule: 'once', starts_at: iso(berlin(2, 19)), ends_at: iso(berlin(2, 22)), time_zone: 'Europe/Berlin', grace_min: 30
+		schedule: 'once', starts_at: iso(berlin(2, 19)), ends_at: iso(berlin(2, 22)), time_zone: 'Europe/Berlin', grace_minutes: 30
 	});
 	await api('POST', '/api/maintenance/windows', {
 		name: 'Patch night', note: 'Updates and restarts of the Linux servers.', scope: 'tag:server',
-		schedule: 'weekly', days: ['sat'], start_time: '22:00', duration_min: 480, time_zone: 'Europe/Berlin', grace_min: 15
+		schedule: 'weekly', days: ['sat'], start_time: '22:00', duration_minutes: 480, time_zone: 'Europe/Berlin', grace_minutes: 15
 	});
 });
 
