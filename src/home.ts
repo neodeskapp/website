@@ -18,6 +18,8 @@ export interface HomeStrings {
 	/** The link next to Install, to the download page */
 	downloadClient: string;
 	readDocs: string;
+	/** The link to the public demo console, demo.neode.sk; its sign-in page gives the account */
+	tryDemo: string;
 	/** The label in front of the sponsors' logos (src/sponsors.ts) */
 	sponsoredBy: string;
 	/** The box after the logos, a link to GitHub Sponsors */
@@ -79,6 +81,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		install: 'Install',
 		downloadClient: 'Download the client',
 		readDocs: 'Read the docs',
+		tryDemo: 'Try the demo',
 		sponsoredBy: 'Sponsored by',
 		becomeSponsor: 'Become a sponsor',
 		markLabel: 'The NeoDesk mark: a square for your server and a circle for the RustDesk client, overlapping where they share the console',
@@ -130,6 +133,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		install: 'Installieren',
 		downloadClient: 'Client herunterladen',
 		readDocs: 'Zur Doku',
+		tryDemo: 'Demo ausprobieren',
 		sponsoredBy: 'Gesponsert von',
 		becomeSponsor: 'Sponsor werden',
 		markLabel: 'Das NeoDesk-Zeichen: ein Quadrat für deinen Server und ein Kreis für den RustDesk-Client. Wo sie sich überlappen, teilen sie sich die Konsole.',
