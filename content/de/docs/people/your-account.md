@@ -19,11 +19,21 @@ Die Seite hat diese Teile, und die Links oben springen zu jedem davon:
 - **Angemeldete Geräte**: die Browser und Geräte, auf denen dein Konto angemeldet ist, unten beschrieben.
 - **Letzte Anmeldungen und Sicherheitsereignisse**: die Anmeldungen deines Kontos, Änderungen an Passwort und Zwei-Faktor-Anmeldung und jedes Mal, wenn ein Admin NeoDesk mit deinem Konto angesehen hat, die letzten 50, das Neueste zuerst.
 - **API-Tokens**: deine Tokens für Skripte, die Kommandozeile und KI-Agenten. Diesen Teil haben nur Konten mit der Rolle Super-Admin, Administrator, Globaler Administrator oder Serveradministrator. Siehe [API-Tokens](/docs/command-line/api-tokens).
-- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), **Sprache**, die für dein Konto auf jedem Gerät gilt, **Zeitzone**, in der Sicherheits-Mails an dich Zeiten nennen, und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#theme)).
+- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), dann **Sprache**, **Formate**, **Uhr** und **Zeitzone**, die für dein Konto auf jedem Gerät gelten (siehe [Formate, Uhr und Zeitzone](#formats-clock-and-time-zone)), und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#theme)).
 
 Das Kontomenü bietet kurze Wege zu einigen davon: **Angemeldete Geräte** öffnet die Liste in einem Seitenfenster, **API-Tokens** öffnet diesen Teil der Seite, und **Design**, **Sprache** und **Barrierefreiheit** ändern dieselben Einstellungen.
 
 Die Suche in der oberen Leiste (Strg+K) findet auch die Felder dieser Seite, zum Beispiel „Passwort“ oder „angemeldete Geräte“.
+
+## Formate, Uhr und Zeitzone {#formats-clock-and-time-zone}
+
+Drei Einstellungen bestimmen, wie Datum, Uhrzeit und Zahlen für dich aussehen. Jede Änderung gilt sofort, und **Vorschau** darunter zeigt ein Datum mit Uhrzeit, eine Zahl und eine Größe so, wie die Konsole sie dir jetzt zeigt.
+
+- **Formate**: die Reihenfolge von Tag, Monat und Jahr, die Monatsnamen, die Ziffern und die Trennzeichen von Zahlen und Beträgen. Die Liste nennt jede Auswahl in der Sprache der Konsole mit einem Beispiel, etwa "Deutsch (Deutschland)" oder "Deutsch (Schweiz)". **Automatisch** nimmt die erste Sprache mit Land, die dein Browser anfragt, sonst das übliche Land der Sprache der Konsole; Englisch ohne Land liest sich wie im Vereinigten Königreich. Formate ändern die Sprache der Konsole nicht, aber Monats- und Tagesnamen kommen aus ihnen: Mit deutscher Konsole und englischen Formaten liest sich ein Monat "December 2026".
+- **Uhr**: **12 Stunden** oder **24 Stunden**. **Automatisch** nimmt die Uhr deiner Formate.
+- **Zeitzone**: die Zone, in der die Konsole und Mails an dich Zeiten nennen. **Die des Browsers** nimmt die Zone des Browsers, den du gerade nutzt. Eine Zeit, die der Server in einer anderen Zone führt, etwa der Beginn einer Sicherung, zeigt den Namen dieser Zone daneben ("03:00 Europe/Berlin").
+
+Auch das PDF der Arbeitsberichte folgt deinen Formaten und deiner Uhr und kommt im US-Letter-Format, wenn deine Formate für die Vereinigten Staaten oder Kanada sind, sonst in A4. Mails nehmen die üblichen Formate deiner Sprache, in deiner Zeitzone. Eine Administratorin oder ein Administrator setzt dieselben drei für eine Person auf deren Seite, mit **Profil bearbeiten**; siehe [Benutzer ändern](/docs/people/users-and-roles#change-a-user). Auf der Kommandozeile: `neodesk users set-profile <id> --formats de-DE --clock 24h`.
 
 ## Angemeldete Geräte {#signed-in-devices}
 

@@ -28,7 +28,7 @@ Konten, die du hier anlegst, melden sich mit einem Passwort an. Konten für [LDA
 
 ## Benutzer ändern {#change-a-user}
 
-Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Geräten und Organisationen und Aktivität und denselben Aktionen wie im Menü der Zeile. Um das Konto zu ändern, wähle **Bearbeiten…** im Menü der Zeile. Das Fenster zeigt den Benutzernamen und wie sich das Konto anmeldet. Ändere **E-Mail**, **Rolle** oder **Gerätezugriff** und klicke auf **Speichern**. Ein neues Passwort für ein Passwortkonto tippst du in **Neues Passwort** ein. Lässt du das Feld leer, bleibt das aktuelle Passwort. Deine eigene E-Mail-Adresse und dein eigenes Passwort änderst du nicht hier, sondern unter [Dein Konto](/docs/people/your-account), das nach deinem Passwort fragt. Bei den Konten anderer hat das Fenster außerdem:
+Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Geräten und Organisationen und Aktivität und denselben Aktionen wie im Menü der Zeile. **Profil bearbeiten** setzt dort **Vorname**, **Nachname**, **Zeitzone**, **Formate** und **Uhr** der Person, die Einstellungen, nach denen die Konsole ihr Zeiten und Zahlen zeigt; siehe [Formate, Uhr und Zeitzone](/docs/people/your-account#formats-clock-and-time-zone). Den Namen eines Kontos mit Single Sign-on liefert dessen Anbieter. Um das Konto zu ändern, wähle **Bearbeiten…** im Menü der Zeile. Das Fenster zeigt den Benutzernamen und wie sich das Konto anmeldet. Ändere **E-Mail**, **Rolle** oder **Gerätezugriff** und klicke auf **Speichern**. Ein neues Passwort für ein Passwortkonto tippst du in **Neues Passwort** ein. Lässt du das Feld leer, bleibt das aktuelle Passwort. Deine eigene E-Mail-Adresse und dein eigenes Passwort änderst du nicht hier, sondern unter [Dein Konto](/docs/people/your-account), das nach deinem Passwort fragt. Bei den Konten anderer hat das Fenster außerdem:
 
 - **Enddatum**: An diesem Tag wird das Konto deaktiviert, etwa wenn ein Vertrag endet. Admins, die das Konto ändern dürfen, bekommen eine Woche vorher einen Hinweis. Leer heißt: kein Enddatum.
 - **Dieses Konto behalten, auch wenn es nicht benutzt wird**: für Dienstkonten, damit die Regel, die Konten ohne Anmeldung deaktiviert, dieses Konto in Ruhe lässt.
@@ -76,7 +76,7 @@ Der Export ist eine ZIP-Datei mit einer JSON-Datei pro Teil und einer README.txt
 
 | Datei | Inhalt |
 | --- | --- |
-| `account.json` | Das Konto: Benutzername, Name, E-Mail-Adresse, Rolle, Sprache, Zeitzone, Enddatum, Anmelderegeln, Einstellungen und Dashboards. |
+| `account.json` | Das Konto: Benutzername, Name, E-Mail-Adresse, Rolle, Sprache, Zeitzone, Formate und Uhr, Enddatum, Anmelderegeln, Einstellungen und Dashboards. |
 | `memberships.json` | Organisationen, Benutzergruppen, Gerätegruppen, einzeln zugewiesene Geräte, Konsolenzugriff und die Geräte, die dem Konto gehören. |
 | `sign-in.json` | Ob es ein Passwort hat, seine Zwei-Faktor-Anmeldung, Passkeys mit Namen und Daten, eine verknüpfte Verzeichnis-, Single-Sign-on- oder SCIM-Identität, API-Tokens mit Namen und Daten, Anmeldungen in Clients, bekannte Browser und letzte Anmeldeversuche. |
 | `audit-log.json` | Einträge im Audit-Log, die die Person geschrieben hat, und Einträge über das Konto. |
