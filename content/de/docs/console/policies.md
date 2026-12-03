@@ -61,7 +61,7 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Verbindung | **Längste Sitzung (Minuten)** | 0 bis 1440 |
 | Verbindung | **Sperren nach Inaktivität (Minuten)** | 0 bis 120 |
 | Verbindung | **Desktop-Hintergrund während einer Sitzung** | **Anzeigen**, **Während einer Sitzung ausblenden** oder **Immer ausblenden** |
-| Funktionen | **Dateiübertragung erlauben**, **Kopieren und Einfügen zwischen den Computern erlauben**, **Ton vom Gerät erlauben**, **Sitzungsaufzeichnung erlauben** | An oder aus |
+| Funktionen | **Dateiübertragung erlauben**, **Kopieren und Einfügen zwischen den Computern erlauben**, **Ton vom Gerät erlauben**, **Sitzungsaufzeichnung erlauben**, **Drucken auf dem Drucker des Bedieners erlauben** | An oder aus |
 | Sicherheit | **Zwei-Faktor-Anmeldung für unbetreuten Zugriff verlangen** | An oder aus |
 | Sicherheit | **Mindestlänge für Passwörter** | 6 bis 128 Zeichen |
 | Sicherheit | **Sonderzeichen in Passwörtern verlangen** | An oder aus |
@@ -74,48 +74,89 @@ Das Filterfeld über den Gruppen findet eine Einstellung über ihren Namen.
 | Netzwerk | **Erlaubte Relay-Server** | Eine Liste von Hostnamen oder Adressen, bei Bedarf mit Port |
 | Netzwerk | **Erlaubte IP-Bereiche** | Eine Liste von Adressen oder Bereichen wie `192.168.1.0/24` |
 | Updates | **Updates automatisch installieren** | An oder aus |
-| Updates | **Update-Kanal** | **Stabil**, **Beta** oder **Entwicklungsversionen** |
+| Updates | **Update-Kanal** | **Stabil** oder **Beta** |
 
 ## Was heute wirkt {#what-takes-effect-today}
 
 Eine gespeicherte Richtlinie wird für die Organisation abgelegt und an jeden
 Computer gegeben, der danach fragt. Aber noch nicht jede Einstellung hat etwas,
-das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis.
+das sie anwendet. Jede Gruppe auf der Seite sagt das in einem Hinweis, und
+die Hinweise der Gruppen, die die Apps anwenden, sagen auch, ab welcher
+Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
 
 - **Netzwerk** wendet der Server selbst an, für neue Verbindungen, innerhalb
-  einer Minute nach dem Speichern. Mit **Immer über einen Relay-Server
-  verbinden** geht eine Sitzung, bei der einer der beiden Computer in der
-  Organisation ist, nie direkt zwischen den Computern. **Erlaubte Relay-Server**
-  lässt eine solche Sitzung das Relay des Servers nehmen, wenn es in der Liste
-  steht, und sonst den ersten Eintrag der Liste. Ein
+  einer Minute nach dem Speichern, außer **Erlaubte IP-Bereiche**: Die wenden
+  die Computer an (siehe
+  [Funktionen und erlaubte IP-Bereiche](#features-and-allowed-ip-ranges)).
+  Mit **Immer über einen Relay-Server verbinden** geht eine Sitzung, bei der
+  einer der beiden Computer in der Organisation ist, nie direkt zwischen den
+  Computern. **Erlaubte Relay-Server** lässt eine solche Sitzung das Relay
+  des Servers nehmen, wenn es in der Liste steht, und sonst den ersten
+  Eintrag der Liste. Ein
   [Relay-Knoten](/docs/operations/sites-and-relay-nodes), dessen Adresse nicht
-  in der Liste steht, wird übersprungen. **Erlaubte IP-Bereiche** wird
-  gespeichert, aber der Server prüft Verbindungen nicht dagegen.
+  in der Liste steht, wird übersprungen.
 - Solange **Immer über einen Relay-Server verbinden** nicht festgelegt ist,
   zeigt die Zeile die Verbindungsstrategie des Servers unter
   **Einstellungen**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
   **Wert des Servers** statt **Nicht festgelegt**.
 - [NeoDesk Companion](/docs/console/companion#unattended-access) wendet
-  drei Einstellungen an: **Freigabe von Sitzungen**, **Mitarbeiter, die sich
-  ohne Nachfrage verbinden dürfen** und **Personen können die App
-  entfernen**. Er fragt alle fünf Minuten nach seiner Richtlinie.
+  **Freigabe von Sitzungen**, **Mitarbeiter, die sich ohne Nachfrage
+  verbinden dürfen** und **Personen können die App entfernen** an, ab
+  Version 0.0.15 auch die **Funktionen** und **Erlaubte IP-Bereiche**. Er
+  fragt alle fünf Minuten nach seiner Richtlinie.
 - NeoDesk Desktop wendet **Freigabe von Sitzungen** und
-  **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, nur wenn es
-  beigetreten ist und die Konsole über HTTPS läuft; siehe
+  **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** an, ab Version
+  1.6.0-rc.2 auch die **Funktionen** und **Erlaubte IP-Bereiche**, nur wenn
+  es beigetreten ist und die Konsole über HTTPS läuft; siehe
   [Freigabe von Sitzungen aus der Richtlinie](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop und installierte NeoDesk Companions wenden **Updates
-  automatisch installieren** an. Desktop wendet außerdem **Update-Kanal** an,
-  wenn er **Stabil** oder **Beta** ist; **Entwicklungsversionen** erreicht
-  keine App, die dann ihren eigenen Kanal behält. Die Apps bekommen beides mit
-  ihrem nächsten Heartbeat.
-- Die übrigen Einstellungen wendet noch keine App an. Funktionen und der Rest
-  von Sicherheit und Verbindung werden gespeichert und warten auf ein
-  Client-Release, das sie liest.
+  automatisch installieren** an, Desktop außerdem **Update-Kanal**. Die Apps
+  bekommen beides mit ihrem nächsten Heartbeat.
+- [NeoDesk auf einem Server ohne Desktop](/docs/console/servers-without-a-desktop#policy)
+  wendet **Shell auf Geräten ohne Desktop**, **Anmeldung für Shell und
+  Dateien**, für seine Dateisitzungen **Dateiübertragung erlauben** und
+  **Erlaubte IP-Bereiche** an.
+- Die übrigen Einstellungen wendet noch keine App an. Der Rest von
+  Sicherheit und Verbindung wird gespeichert und wartet auf ein
+  Client-Release, das ihn liest.
 
-Um den Ton in Sitzungen heute abzuschalten, nimm eine
-[Zugriffsregel](/docs/console/devices#access-rules) mit ausgeschaltetem Ton
-oder schalte den Ton in den
-[Client-Funktionen](/docs/people/permissions#client-features) einer Person aus.
+RustDesk-Apps von rustdesk.com und NeoDesk-Apps, die älter sind als die
+Versionen oben, lesen die Richtlinie nicht. Auf einem Computer mit einer
+solchen App gelten die Einstellungen, die die Apps anwenden, also nicht. Um
+eine Funktion für Sitzungen zu so einem Computer abzuschalten, schalte sie in
+den [Client-Funktionen](/docs/people/permissions#client-features) der
+Personen aus, die sich verbinden: Die schickt der Server mit jeder Sitzung
+mit, und RustDesk ab 1.4.5 hält sich daran.
+
+### Funktionen und erlaubte IP-Bereiche {#features-and-allowed-ip-ranges}
+
+Ein Schalter der **Funktionen** auf **Aus** schaltet die Funktion in jeder
+Sitzung zu den Computern der Organisation ab, egal was die eigene Einstellung
+des Computers und die [Client-Funktionen](/docs/people/permissions#client-features)
+des Bedieners sagen. Die Person am Computer kann sie auch im
+Sitzungsfenster nicht wieder einschalten. **An** und **Nicht festgelegt**
+überlassen die Funktion der eigenen Einstellung des Computers: Eine
+Richtlinie schaltet nie ein, was jemand am Computer ausgeschaltet hat.
+
+| Einstellung | Wenn sie aus ist |
+|---|---|
+| **Dateiübertragung erlauben** | Keine Dateiübertragung und kein Kopieren von Dateien über die Zwischenablage. |
+| **Kopieren und Einfügen zwischen den Computern erlauben** | Keine gemeinsame Zwischenablage. |
+| **Ton vom Gerät erlauben** | Der Bediener hört keinen Ton vom Computer. |
+| **Sitzungsaufzeichnung erlauben** | Der Bediener kann die Sitzung in seiner App nicht aufzeichnen, und der Server zeichnet keine Sitzung des Computers auf, egal was die [Aufzeichnungsregeln](/docs/console/recordings) sagen. |
+| **Drucken auf dem Drucker des Bedieners erlauben** | Was auf dem Computer gedruckt wird, kommt nicht aus dem Drucker des Bedieners. Nur Windows-Computer bieten dieses Drucken an. Es hat einen eigenen Schalter: Dateiübertragung aus schaltet es nicht ab. |
+
+Mit **Erlaubte IP-Bereiche** nehmen die Computer eine Sitzung nur von einer
+Adresse in einem der Bereiche an und lehnen jede andere mit „Your ip is
+blocked by the peer" ab. Die Adresse ist bei einer direkten Verbindung die
+des anderen Computers und bei einer Verbindung über den Server die, von der
+der Server die Anfrage der Sitzung bekam. Sitzt der Bediener hinter einem
+Router, ist das die öffentliche Adresse seines Netzes. Eine leere Liste ist
+keine Regel.
+
+Die Computer wenden beides auf Sitzungen an, die beginnen, nachdem sie die
+Richtlinie gelesen haben, spätestens fünf Minuten nach dem Speichern. Eine
+Sitzung, die schon offen ist, behält, was sie hat.
 
 ## Gerätepasswörter {#device-passwords}
 

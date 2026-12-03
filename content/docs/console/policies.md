@@ -56,7 +56,7 @@ The filter field above the groups finds a setting by its name.
 | Connection | **Longest session (minutes)** | 0 to 1440 |
 | Connection | **Lock after inactivity (minutes)** | 0 to 120 |
 | Connection | **Desktop wallpaper during a session** | **Show**, **Hide during a session** or **Always hide** |
-| Features | **Allow file transfer**, **Allow copy and paste between the computers**, **Allow sound from the device**, **Allow session recording** | On or off |
+| Features | **Allow file transfer**, **Allow copy and paste between the computers**, **Allow sound from the device**, **Allow session recording**, **Allow printing to the operator's printer** | On or off |
 | Security | **Require two-factor sign-in for unattended access** | On or off |
 | Security | **Minimum password length** | 6 to 128 characters |
 | Security | **Require special characters in passwords** | On or off |
@@ -69,44 +69,84 @@ The filter field above the groups finds a setting by its name.
 | Network | **Allowed relay servers** | A list of host names or addresses, with a port if needed |
 | Network | **Allowed IP ranges** | A list of addresses or ranges such as `192.168.1.0/24` |
 | Updates | **Install updates automatically** | On or off |
-| Updates | **Update channel** | **Stable**, **Beta** or **Development builds** |
+| Updates | **Update channel** | **Stable** or **Beta** |
 
 ## What takes effect today
 
 A saved policy is stored for the organization and handed to every computer
 that asks for it, but not every setting has something that applies it yet.
-Each group on the page says so in a note.
+Each group on the page says so in a note, and the notes of the groups the
+apps apply also say from which version and that RustDesk apps from
+rustdesk.com don't read the policy.
 
 - **Network** is applied by the server itself, for new connections, within a
-  minute of saving. With **Always connect through a relay server** on, a
-  session where either computer is in the organization never goes directly
-  between the two computers. **Allowed relay servers** makes such a session
-  use the server's relay when it is in the list, and the first entry of the
-  list otherwise. A [relay node](/docs/operations/sites-and-relay-nodes) whose
-  address isn't in the list is skipped. **Allowed IP ranges** is stored, but
-  the server does not check connections against it.
+  minute of saving, except **Allowed IP ranges**, which the computers apply
+  (see [Features and allowed IP ranges](#features-and-allowed-ip-ranges)).
+  With **Always connect through a relay server** on, a session where either
+  computer is in the organization never goes directly between the two
+  computers. **Allowed relay servers** makes such a session use the server's
+  relay when it is in the list, and the first entry of the list otherwise. A
+  [relay node](/docs/operations/sites-and-relay-nodes) whose address isn't in
+  the list is skipped.
 - While **Always connect through a relay server** is not set, the row shows
   the server's own connection strategy under **Settings**, **General**, with
   a link there. Its first choice is **Server value** instead of **Not set**.
 - [NeoDesk Companion](/docs/console/companion#unattended-access) applies
-  three settings: **Session approval**, **Staff who may connect without
-  asking** and **People can remove the app**. It asks for its policy every
-  five minutes.
+  **Session approval**, **Staff who may connect without asking** and
+  **People can remove the app**, and from version 0.0.15 the **Features**
+  and **Allowed IP ranges**. It asks for its policy every five minutes.
 - NeoDesk Desktop applies **Session approval** and **Staff who may
-  connect without asking**, only when it is enrolled and the console is on
+  connect without asking**, and from version 1.6.0-rc.2 the **Features** and
+  **Allowed IP ranges**, only when it is enrolled and the console is on
   HTTPS; see
   [Session approval from the policy](/docs/console/unattended-access#session-approval-from-the-policy).
 - NeoDesk Desktop and installed NeoDesk Companions apply **Install updates
-  automatically**. Desktop also applies **Update channel** when it is
-  **Stable** or **Beta**; **Development builds** reaches no app, which keeps
-  its own channel then. The apps get both with their next heartbeat.
-- No app applies the other settings yet. Features, the rest of Security and
-  the rest of Connection are saved and wait for a client release that reads
+  automatically**, and Desktop also applies **Update channel**. The apps get
+  both with their next heartbeat.
+- [NeoDesk on a server without a desktop](/docs/console/servers-without-a-desktop#policy)
+  applies **Shell on devices without a desktop**, **Sign-in for shell and
+  files**, **Allow file transfer** for its file sessions and **Allowed IP
+  ranges**.
+- No app applies the other settings yet. The rest of Security and the rest of
+  Connection are saved and wait for a client release that reads
   them.
 
-To turn sound off in sessions today, use an
-[access rule](/docs/console/devices#access-rules) with sound off, or switch off
-sound in a person's [client features](/docs/people/permissions#client-features).
+RustDesk apps from rustdesk.com, and NeoDesk apps older than the versions
+above, don't read the policy, so the settings the apps apply don't hold on
+a computer that runs one. To turn a feature off for sessions to such a
+computer, switch it off in the
+[client features](/docs/people/permissions#client-features) of the people
+who connect: the server sends those with each session, and RustDesk 1.4.5
+or later follows them.
+
+### Features and allowed IP ranges
+
+A switch of **Features** set to **Off** turns the feature off in every
+session to the organization's computers, whatever the computer's own
+setting and the operator's [client features](/docs/people/permissions#client-features)
+say. The person at the computer can't switch it back on in the session
+window either. **On** and **Not set** leave the feature to the computer's
+own setting: a policy never turns on what someone switched off on the
+computer.
+
+| Setting | When it is off |
+|---|---|
+| **Allow file transfer** | No file transfer session, and no copying files through the clipboard. |
+| **Allow copy and paste between the computers** | No shared clipboard. |
+| **Allow sound from the device** | The operator hears no sound from the computer. |
+| **Allow session recording** | The operator can't record the session in their app, and the server records none of the computer's sessions, whatever the [recording rules](/docs/console/recordings) say. |
+| **Allow printing to the operator's printer** | Nothing printed on the computer comes out of the operator's printer. Only Windows computers offer this printing. It has its own switch: file transfer off doesn't turn it off. |
+
+With **Allowed IP ranges**, the computers take a session only from an
+address in one of the ranges and refuse every other with "Your ip is
+blocked by the peer". The address is the other computer's for a direct
+connection, and the address the server saw the session's request come from
+for a connection through it, which is the public address of the network
+when the operator sits behind a router. An empty list is no rule.
+
+The computers apply both to sessions that start after they read the
+policy, at the latest five minutes after you save. A session that is
+already open keeps what it has.
 
 ## Device passwords
 

@@ -1276,7 +1276,8 @@
 		"the-settings",
 		"what-takes-effect-today",
 		"recent-changes",
-		"device-passwords"
+		"device-passwords",
+		"features-and-allowed-ip-ranges"
 	],
 	"console/quick-support": [
 		"make-a-session-link",
