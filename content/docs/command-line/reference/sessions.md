@@ -1,7 +1,7 @@
 ---
 title: neodesk sessions
 description: 4 commands. Console sign-ins: the browsers and devices an account is signed in on.
-order: 51
+order: 53
 quoted: true
 icon: login
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk settings
 description: 55 commands. Server settings: mail, sign-in, addresses, enrollment, sessions.
-order: 52
+order: 54
 quoted: true
 icon: settings
 ---

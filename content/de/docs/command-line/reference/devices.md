@@ -1,7 +1,7 @@
 ---
 title: neodesk devices
 description: 41 Befehle. Geräte: Liste, Details, Notizen, Tags, Sperren, Verbindungseinstellungen.
-order: 22
+order: 23
 quoted: true
 ---
 
@@ -274,17 +274,20 @@ Needs device.edit; changes something: needs a token with read and write access. 
 
 List devices with their status, folder and groups.
 
+Each device carries the values of the device fields you see under fields. A filter or sort by a field you don't see is refused or ignored like one by a key that doesn't exist.
+
 ```text quoted
 neodesk devices list [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--search SEARCH` | only devices whose ID, name, user or note contains this |
+| `--search SEARCH` | only devices whose ID, name, user, note or a text field value you see contains this |
 | `--status online\|offline` | only online or offline devices |
-| `--sort-by last_online\|id\|hostname\|created_at\|os\|version\|username\|note` | order by this field |
+| `--sort-by SORT_BY` | order by last_online, id, hostname, created_at, os, version, username or note, or by a device field: field.&lt;key> |
 | `--order asc\|desc` | asc or desc |
 | `--include-deleted` | list deleted devices too |
+| `--filter FILTER` | a device field condition, key:operator:value with eq, contains, min, max, or key:empty and key:notempty; repeat to combine |
 
 Needs device.view; only reads. Calls `GET /api/devices`.
 
@@ -292,6 +295,7 @@ Needs device.view; only reads. Calls `GET /api/devices`.
 neodesk devices list
 neodesk devices list --status online --search office
 neodesk devices list --json
+neodesk devices list --filter customer:eq:Acme --filter warranty:max:2027-01-31 --sort-by field.warranty --json
 ```
 
 ## neodesk devices password
@@ -313,12 +317,12 @@ Needs device.password_set; only reads. Calls `GET /api/devices/{id}/password`.
 Set the device passwords of every device in a group, folder or organization: a generated one for each, or the same for all.
 
 ```text quoted
-neodesk devices password-bulk --target-type group|folder|org --target-id TARGET_ID --mode generate|same [flags]
+neodesk devices password-bulk --target-type device|group|folder|org --target-id TARGET_ID --mode generate|same [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--target-type group\|folder\|org` | what the devices belong to (required) |
+| `--target-type device\|group\|folder\|org` | what the devices belong to, or device for one device (required) |
 | `--target-id TARGET_ID` | the group's guid, the folder's number or the organization's ID (required) |
 | `--mode generate\|same` | generate: each device its own password; same: --password for all (required) |
 | `--password-stdin` | read the password from standard input (its first line), so it stays out of the command line |

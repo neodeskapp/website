@@ -1,7 +1,7 @@
 ---
 title: neodesk mail-intake
 description: 8 commands. Tickets by mail: the mailboxes the server reads, their test and their log.
-order: 34
+order: 35
 quoted: true
 icon: forward_to_inbox
 ---

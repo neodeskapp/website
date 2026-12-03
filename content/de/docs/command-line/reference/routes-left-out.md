@@ -111,8 +111,17 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/telemetry`
 - `POST /api/nd/unattended/caller`
 - `POST /api/nd/shell/caller`
+- `POST /api/nd/resource-policy/report`
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
+- `POST /api/nd/rules/{id}/pause`
+- `DELETE /api/nd/rules/{id}/pause`
+- `POST /api/nd/rules/{id}/mute`
+- `DELETE /api/nd/rules/{id}/mute`
+- `GET /api/nd/snoozes`
+- `GET /api/nd/rules/{id}/quiet-hours`
+- `PUT /api/nd/rules/{id}/quiet-hours`
+- `DELETE /api/nd/rules/{id}/quiet-hours`
 
 Called by the browser viewer of a guest link, which has no console account.
 
@@ -271,10 +280,22 @@ The RustDesk client API: desktop clients call it with their own sign-in.
 - `POST /api/logout`
 - `POST /api/strategies`
 - `POST /api/strategies/assign`
+- `POST /api/devices/{guid}/assign`
 - `POST /api/sysinfo`
 - `POST /api/sysinfo_ver`
 - `POST /api/user-groups`
 - `PUT /api/strategies/{guid}/status`
+- `DELETE /api/ab/peer/{guid}`
+- `DELETE /api/ab/tag/{guid}`
+- `POST /api/ab/peer/add/{guid}`
+- `POST /api/ab/peers`
+- `POST /api/ab/settings`
+- `POST /api/ab/shared/profiles`
+- `POST /api/ab/tag/add/{guid}`
+- `POST /api/ab/tags/{guid}`
+- `PUT /api/ab/peer/update/{guid}`
+- `PUT /api/ab/tag/rename/{guid}`
+- `PUT /api/ab/tag/update/{guid}`
 
 The browser viewer starts its recording here while it records a session; use the console.
 
@@ -332,6 +353,7 @@ The same route at the /api/nd address the old console also served; the command l
 - `DELETE /api/nd/api/panel/policies/{orgId}/network`
 - `DELETE /api/nd/api/panel/policies/{orgId}/security`
 - `DELETE /api/nd/api/panel/policies/{orgId}/update`
+- `DELETE /api/nd/api/panel/resource-control/policies/{deviceId}/{kind}`
 - `DELETE /api/nd/api/panel/scaling/relays/{nodeId}`
 - `DELETE /api/nd/api/panel/scaling/rules/{ruleId}`
 - `DELETE /api/nd/api/registrations/{id}`
@@ -344,6 +366,7 @@ The same route at the /api/nd address the old console also served; the command l
 - `GET /api/nd/api/panel/attestation`
 - `GET /api/nd/api/panel/attestation/{deviceId}`
 - `GET /api/nd/api/panel/fleet/availability`
+- `GET /api/nd/api/panel/fleet/organizations`
 - `GET /api/nd/api/panel/fleet/compliance`
 - `GET /api/nd/api/panel/fleet/compliance/{deviceId}`
 - `GET /api/nd/api/panel/fleet/resources/{orgId}`
@@ -393,6 +416,8 @@ The same route at the /api/nd address the old console also served; the command l
 - `POST /api/nd/api/panel/fleet/resources/{orgId}`
 - `POST /api/nd/api/panel/fleet/tasks`
 - `POST /api/nd/api/panel/fleet/tasks/{taskId}/retry`
+- `POST /api/nd/api/panel/fleet/tasks/{taskId}/run`
+- `POST /api/nd/api/panel/fleet/tasks/{taskId}/cancel`
 - `POST /api/nd/api/panel/fleet/workflows`
 - `POST /api/nd/api/panel/fleet/workflows/{workflowId}/execute`
 - `POST /api/nd/api/panel/resource-control/policies/{deviceId}/disks`
@@ -405,6 +430,7 @@ The same route at the /api/nd address the old console also served; the command l
 - `POST /api/nd/policies`
 - `POST /api/nd/transfer`
 - `POST /api/nd/transfers/{id}/cancel`
+- `POST /api/nd/api/nd/resource-policy/report`
 - `PUT /api/nd/api/panel/fleet/resources/{orgId}/{resourceId}`
 - `PUT /api/nd/api/panel/fleet/tasks/{taskId}`
 - `PUT /api/nd/api/panel/fleet/workflows/{workflowId}`

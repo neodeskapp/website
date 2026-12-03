@@ -1,7 +1,7 @@
 ---
 title: neodesk fleet
-description: 23 Befehle. Flottenaufgaben, Workflows, Compliance und Ressourcen.
-order: 24
+description: 26 Befehle. Flottenaufgaben, Workflows, Compliance und Ressourcen.
+order: 25
 quoted: true
 ---
 
@@ -42,6 +42,16 @@ neodesk fleet compliance-device <deviceId> [flags]
 | `<deviceId>` | The device ID |
 
 Needs org.manage_devices; only reads. Calls `GET /api/panel/fleet/compliance/{deviceId}`.
+
+## neodesk fleet organizations
+
+List the organizations whose fleet resources you manage.
+
+```text quoted
+neodesk fleet organizations [flags]
+```
+
+Needs org.manage_devices; only reads. Calls `GET /api/panel/fleet/organizations`.
 
 ## neodesk fleet remediate
 
@@ -151,6 +161,22 @@ neodesk fleet task <taskId> [flags]
 
 Needs org.manage_devices; only reads. Calls `GET /api/panel/fleet/tasks/{taskId}`.
 
+## neodesk fleet task-cancel
+
+Cancel the run of a fleet task.
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk fleet task-cancel <taskId> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<taskId>` | The task id |
+
+Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks/{taskId}/cancel`.
+
 ## neodesk fleet task-create
 
 Make a fleet task.
@@ -206,6 +232,22 @@ neodesk fleet task-retry <taskId> [flags]
 | `<taskId>` | The task id |
 
 Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks/{taskId}/retry`.
+
+## neodesk fleet task-run
+
+Run a fleet task now, outside its schedule.
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk fleet task-run <taskId> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<taskId>` | The task id |
+
+Needs org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/panel/fleet/tasks/{taskId}/run`.
 
 ## neodesk fleet task-set
 

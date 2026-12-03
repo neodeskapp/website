@@ -1,7 +1,7 @@
 ---
 title: neodesk resource-control
-description: 10 commands. USB, disks, monitors and quotas on devices.
-order: 46
+description: 11 commands. USB, disks, monitors and quotas on devices.
+order: 48
 quoted: true
 icon: usb
 ---
@@ -145,3 +145,18 @@ neodesk resource-control usb-set <deviceId> [flags]
 | `<deviceId>` | The device ID |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/usb`.
+
+## neodesk resource-control use-default
+
+Hand one kind of a device's rules back to the default rules.
+
+```text quoted
+neodesk resource-control use-default <deviceId> <kind> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<deviceId>` | The device ID |
+| `<kind>` | usb, optical, monitors, disks or quotas |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/panel/resource-control/policies/{deviceId}/{kind}`.

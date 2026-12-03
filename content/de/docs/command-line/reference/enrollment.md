@@ -1,7 +1,7 @@
 ---
 title: neodesk enrollment
 description: 7 Befehle. Wer beitreten darf, und Geräte, die auf ihre Genehmigung warten.
-order: 23
+order: 24
 quoted: true
 ---
 
@@ -25,7 +25,7 @@ neodesk enrollment approve <id> [flags]
 |---|---|
 | `--name NAME` | its display name |
 | `--folder-id N` | put it into this folder |
-| `--tags A,B` | its tags |
+| `--tags TAGS` | its tags, separated by commas |
 
 Needs enrollment.approve; changes something: needs a token with read and write access. Calls `POST /api/enrollment/approve/{id}`.
 

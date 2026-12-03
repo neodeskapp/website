@@ -1,7 +1,7 @@
 ---
 title: neodesk roles
 description: 10 Befehle. Rollen und ihre Berechtigungen.
-order: 48
+order: 50
 quoted: true
 ---
 

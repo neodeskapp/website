@@ -1,6 +1,6 @@
 ---
 title: neodesk companion
-description: 9 Befehle. NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
+description: 13 Befehle. NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
 order: 14
 quoted: true
 ---
@@ -8,6 +8,28 @@ quoted: true
 NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk companion --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk companion auto-import
+
+Show whether new NeoDesk Companion releases are imported automatically, and which versions Companions run.
+
+```text quoted
+neodesk companion auto-import [flags]
+```
+
+Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/auto-import`.
+
+## neodesk companion auto-import-set
+
+Pause or resume the automatic import of NeoDesk Companion releases.
+
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+
+```text quoted
+neodesk companion auto-import-set [flags]
+```
+
+Needs enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/companion-releases/auto-import`.
 
 ## neodesk companion installers
 
@@ -50,6 +72,28 @@ neodesk companion releases-sync [flags]
 ```
 
 Needs enrollment.manage; changes something: needs a token with read and write access. Calls `POST /api/companion-releases/sync`.
+
+## neodesk companion rollout
+
+Show Companion update groups, signed release pins, and device results.
+
+```text quoted
+neodesk companion rollout [flags]
+```
+
+Needs enrollment.manage; only reads. Calls `GET /api/companion-releases/rollout`.
+
+## neodesk companion rollout-set
+
+Assign a Companion, pin a signed release, promote Pilot, or authorize a rollback.
+
+Requires an administrator. Supply the action and its parameters as a JSON body.
+
+```text quoted
+neodesk companion rollout-set [flags]
+```
+
+Needs enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/companion-releases/rollout`.
 
 ## neodesk companion silent-installer
 

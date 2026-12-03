@@ -1,7 +1,7 @@
 ---
 title: neodesk strategies
 description: 7 commands. Strategies: settings pushed to clients.
-order: 55
+order: 58
 quoted: true
 icon: strategy
 ---

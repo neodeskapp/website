@@ -1,6 +1,6 @@
 ---
 title: neodesk branding
-description: 17 Befehle. Das Aussehen der Konsole: Logo, Farben, Profile und Schriften.
+description: 18 Befehle. Das Aussehen der Konsole: Logo, Farben, Profile und Schriften.
 order: 9
 quoted: true
 ---
@@ -8,6 +8,20 @@ quoted: true
 Das Aussehen der Konsole: Logo, Farben, Profile und Schriften.
 
 Die Befehle stehen hier auf Englisch, so wie die Kommandozeile sie mit `neodesk branding --help` zeigt. Die Flags, die jeder Befehl kennt, stehen in der [Befehlsreferenz](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk branding background-delete
+
+Delete an uploaded background picture that no setting or saved profile uses.
+
+```text quoted
+neodesk branding background-delete <name> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<name>` | The file name (see branding backgrounds) |
+
+Needs branding.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/settings/branding/backgrounds/{name}`.
 
 ## neodesk branding backgrounds
 

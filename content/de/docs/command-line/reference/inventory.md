@@ -1,7 +1,7 @@
 ---
 title: neodesk inventory
 description: 2 Befehle. Hardware- und Software-Inventar der Geräte.
-order: 30
+order: 31
 quoted: true
 ---
 

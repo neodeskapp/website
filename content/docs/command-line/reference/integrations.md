@@ -1,7 +1,7 @@
 ---
 title: neodesk integrations
 description: 15 commands. Webhooks and notification channels: where events go, the delivery log.
-order: 29
+order: 30
 quoted: true
 icon: cable
 ---

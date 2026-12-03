@@ -1,7 +1,7 @@
 ---
 title: neodesk invites
 description: 7 commands. Invites that add a computer to this server.
-order: 31
+order: 32
 quoted: true
 icon: add_to_queue
 ---

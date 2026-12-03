@@ -47,11 +47,20 @@
 		"neodesk-activity-list",
 		"neodesk-activity-top"
 	],
+	"command-line/reference/address-books": [
+		"neodesk-address-books-accounts",
+		"neodesk-address-books-create",
+		"neodesk-address-books-delete",
+		"neodesk-address-books-list",
+		"neodesk-address-books-members-set",
+		"neodesk-address-books-update"
+	],
 	"command-line/reference/api-tokens": [
 		"neodesk-api-tokens-current",
 		"neodesk-api-tokens-list",
 		"neodesk-api-tokens-permissions",
-		"neodesk-api-tokens-revoke"
+		"neodesk-api-tokens-revoke",
+		"neodesk-api-tokens-spec"
 	],
 	"command-line/reference/attestation": [
 		"neodesk-attestation-abort",
@@ -63,11 +72,13 @@
 	],
 	"command-line/reference/audit": [
 		"neodesk-audit-events",
+		"neodesk-audit-export",
 		"neodesk-audit-hardening",
 		"neodesk-audit-list",
 		"neodesk-audit-overview",
 		"neodesk-audit-retention",
 		"neodesk-audit-retention-set",
+		"neodesk-audit-search",
 		"neodesk-audit-verify"
 	],
 	"command-line/reference/automation": [
@@ -79,11 +90,19 @@
 		"neodesk-automation-rule",
 		"neodesk-automation-rule-create",
 		"neodesk-automation-rule-delete",
+		"neodesk-automation-rule-mute",
+		"neodesk-automation-rule-pause",
+		"neodesk-automation-rule-quiet-hours",
+		"neodesk-automation-rule-quiet-hours-remove",
+		"neodesk-automation-rule-quiet-hours-set",
+		"neodesk-automation-rule-resume",
+		"neodesk-automation-rule-unmute",
 		"neodesk-automation-rule-update",
 		"neodesk-automation-rules",
 		"neodesk-automation-smtp",
 		"neodesk-automation-smtp-set",
-		"neodesk-automation-smtp-test"
+		"neodesk-automation-smtp-test",
+		"neodesk-automation-snoozes"
 	],
 	"command-line/reference/backups": [
 		"neodesk-backups-destination-test",
@@ -105,8 +124,6 @@
 		"neodesk-billing-contract-delete",
 		"neodesk-billing-contract-set",
 		"neodesk-billing-contracts",
-		"neodesk-billing-currencies",
-		"neodesk-billing-currency-set",
 		"neodesk-billing-mail-settings",
 		"neodesk-billing-mail-settings-set",
 		"neodesk-billing-mail-status",
@@ -130,6 +147,7 @@
 		"neodesk-billing-timezone"
 	],
 	"command-line/reference/branding": [
+		"neodesk-branding-background-delete",
 		"neodesk-branding-backgrounds",
 		"neodesk-branding-export",
 		"neodesk-branding-font-delete",
@@ -206,10 +224,14 @@
 		"neodesk-client-branding-show"
 	],
 	"command-line/reference/companion": [
+		"neodesk-companion-auto-import",
+		"neodesk-companion-auto-import-set",
 		"neodesk-companion-installers",
 		"neodesk-companion-release-signing",
 		"neodesk-companion-releases",
 		"neodesk-companion-releases-sync",
+		"neodesk-companion-rollout",
+		"neodesk-companion-rollout-set",
 		"neodesk-companion-silent-installer",
 		"neodesk-companion-silent-setup",
 		"neodesk-companion-template-create",
@@ -247,6 +269,22 @@
 		"neodesk-device-control-screenshot",
 		"neodesk-device-control-type"
 	],
+	"command-line/reference/device-fields": [
+		"neodesk-device-fields-add",
+		"neodesk-device-fields-bulk",
+		"neodesk-device-fields-change",
+		"neodesk-device-fields-delete",
+		"neodesk-device-fields-export",
+		"neodesk-device-fields-from-tags",
+		"neodesk-device-fields-get",
+		"neodesk-device-fields-import",
+		"neodesk-device-fields-list",
+		"neodesk-device-fields-order",
+		"neodesk-device-fields-set",
+		"neodesk-device-fields-show",
+		"neodesk-device-fields-tags",
+		"neodesk-device-fields-values"
+	],
 	"command-line/reference/device-files": [
 		"neodesk-device-files-delete",
 		"neodesk-device-files-list",
@@ -264,6 +302,7 @@
 		"neodesk-device-tokens-bind",
 		"neodesk-device-tokens-create",
 		"neodesk-device-tokens-create-many",
+		"neodesk-device-tokens-field-presets",
 		"neodesk-device-tokens-list",
 		"neodesk-device-tokens-revoke",
 		"neodesk-device-tokens-update"
@@ -324,6 +363,7 @@
 		"neodesk-fleet-availability",
 		"neodesk-fleet-compliance",
 		"neodesk-fleet-compliance-device",
+		"neodesk-fleet-organizations",
 		"neodesk-fleet-remediate",
 		"neodesk-fleet-resource-create",
 		"neodesk-fleet-resource-delete",
@@ -331,10 +371,12 @@
 		"neodesk-fleet-resources",
 		"neodesk-fleet-scan",
 		"neodesk-fleet-task",
+		"neodesk-fleet-task-cancel",
 		"neodesk-fleet-task-create",
 		"neodesk-fleet-task-delete",
 		"neodesk-fleet-task-output",
 		"neodesk-fleet-task-retry",
+		"neodesk-fleet-task-run",
 		"neodesk-fleet-task-set",
 		"neodesk-fleet-tasks",
 		"neodesk-fleet-workflow",
@@ -441,6 +483,16 @@
 		"neodesk-mail-intake-show",
 		"neodesk-mail-intake-test",
 		"neodesk-mail-intake-update"
+	],
+	"command-line/reference/maintenance": [
+		"neodesk-maintenance-devices",
+		"neodesk-maintenance-window",
+		"neodesk-maintenance-window-create",
+		"neodesk-maintenance-window-delete",
+		"neodesk-maintenance-window-end",
+		"neodesk-maintenance-window-extend",
+		"neodesk-maintenance-window-update",
+		"neodesk-maintenance-windows"
 	],
 	"command-line/reference/mesh": [
 		"neodesk-mesh-agent-config",
@@ -580,6 +632,7 @@
 	],
 	"command-line/reference/reports": [
 		"neodesk-reports-csv",
+		"neodesk-reports-device-fields",
 		"neodesk-reports-generate",
 		"neodesk-reports-save",
 		"neodesk-reports-saved",
@@ -604,7 +657,8 @@
 		"neodesk-resource-control-optical-set",
 		"neodesk-resource-control-policy",
 		"neodesk-resource-control-quotas-set",
-		"neodesk-resource-control-usb-set"
+		"neodesk-resource-control-usb-set",
+		"neodesk-resource-control-use-default"
 	],
 	"command-line/reference/restart": [
 		"neodesk-restart-advanced",

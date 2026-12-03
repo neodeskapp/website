@@ -1,7 +1,7 @@
 ---
 title: neodesk device-tokens
-description: 6 Befehle. Tokens, mit denen ein neues Gerät ohne Genehmigung beitritt.
-order: 21
+description: 7 Befehle. Tokens, mit denen ein neues Gerät ohne Genehmigung beitritt.
+order: 22
 quoted: true
 ---
 
@@ -31,6 +31,8 @@ Needs enrollment.manage; changes something: needs a token with read and write ac
 
 Make a device token (shown once).
 
+Field presets fill device fields that have no value on the computer yet; a field of an organization only on a token of that organization.
+
 ```text quoted
 neodesk device-tokens create --name NAME [flags]
 ```
@@ -41,6 +43,7 @@ neodesk device-tokens create --name NAME [flags]
 | `--max-uses N` | how many devices may use it (0: no limit) |
 | `--expires-in N` | seconds it lasts (0: never) |
 | `--note NOTE` | a note |
+| `--field-presets JSON` | device field values every computer that joins with it gets, by key: {"customer":"Acme","tier":"Gold"}; null takes a preset away (needs device.fields_edit) |
 
 Needs enrollment.manage; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/panel/tokens`.
 
@@ -60,6 +63,22 @@ neodesk device-tokens create-many --count N [flags]
 | `--expires-in N` | seconds each lasts |
 
 Needs enrollment.manage; changes something: needs a token with read and write access; the answer holds secrets or private content. Calls `POST /api/panel/tokens/generate-bulk`.
+
+## neodesk device-tokens field-presets
+
+Show the device field values a device token presets.
+
+Only presets of fields you see are shown.
+
+```text quoted
+neodesk device-tokens field-presets <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device token ID (see device-tokens list) |
+
+Needs enrollment.manage; only reads. Calls `GET /api/panel/tokens/{id}/field-presets`.
 
 ## neodesk device-tokens list
 
@@ -93,6 +112,8 @@ Needs enrollment.manage; changes something: needs a token with read and write ac
 
 Change a device token.
 
+Field presets fill device fields that have no value on the computer yet; a field of an organization only on a token of that organization.
+
 ```text quoted
 neodesk device-tokens update <id> [flags]
 ```
@@ -106,5 +127,6 @@ neodesk device-tokens update <id> [flags]
 | `--name NAME` | new name |
 | `--max-uses N` | uses |
 | `--note NOTE` | note |
+| `--field-presets JSON` | device field values every computer that joins with it gets, by key: {"customer":"Acme","tier":"Gold"}; null takes a preset away (needs device.fields_edit) |
 
 Needs enrollment.manage; changes something: needs a token with read and write access. Calls `PUT /api/panel/tokens/{id}`.

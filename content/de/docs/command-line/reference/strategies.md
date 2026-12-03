@@ -1,7 +1,7 @@
 ---
 title: neodesk strategies
 description: 7 Befehle. Strategien: Einstellungen, die an Clients gehen.
-order: 55
+order: 58
 quoted: true
 ---
 

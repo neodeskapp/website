@@ -1,6 +1,6 @@
 ---
 title: neodesk api-tokens
-description: 4 commands. API tokens for scripts, this command line and AI agents.
+description: 5 commands. API tokens for scripts, this command line and AI agents.
 order: 3
 quoted: true
 icon: token
@@ -73,4 +73,20 @@ Needs a signed-in account; changes something: needs a token with read and write 
 
 ```bash quoted
 neodesk api-tokens revoke k3m9x2a7pq4r --yes
+```
+
+## neodesk api-tokens spec
+
+Print the OpenAPI description of the console's routes for API tokens and of the server API.
+
+The OpenAPI 3.1 description of this server's version, as JSON. Save it to a file for a code generator or an API client: neodesk api-tokens spec > openapi.json. The console answers it without a sign-in.
+
+```text quoted
+neodesk api-tokens spec [flags]
+```
+
+Needs a signed-in account; only reads. Calls `GET /api/openapi.json`.
+
+```bash quoted
+neodesk api-tokens spec > openapi.json
 ```

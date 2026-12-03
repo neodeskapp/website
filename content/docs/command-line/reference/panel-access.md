@@ -1,7 +1,7 @@
 ---
 title: neodesk panel-access
 description: 5 commands. Which console sections and client features each account may use.
-order: 39
+order: 41
 quoted: true
 icon: admin_panel_settings
 ---
