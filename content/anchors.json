@@ -1479,6 +1479,16 @@
 		"in-neodesk-desktop",
 		"session-approval-from-the-policy"
 	],
+	"console/usb-and-drive-access": [
+		"default-rules-and-a-devices-own",
+		"what-each-system-follows",
+		"how-the-rules-are-applied",
+		"windows",
+		"linux",
+		"macos",
+		"rules-a-device-refuses",
+		"when-the-rules-go"
+	],
 	"development/api": [
 		"where-it-listens",
 		"signing-in",
