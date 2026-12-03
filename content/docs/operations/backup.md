@@ -28,6 +28,8 @@ Docker keeps everything in named volumes:
 | `neodesk-console-data` | `/app/data` | The session secret, uploaded pictures and fonts, the public client endpoints, chat files and ticket attachments, the console's own backups |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | The database, when you run PostgreSQL |
 
+The volume `neodesk-cli` holds the command line's sign-in, an admin's API token. Leave it out of backups: `neodesk-docker.sh backup` and the console's backups do. After a restore, [sign in](/docs/command-line/neodesk#sign-in) again.
+
 Up to 3.6.0-rc.4 the data volume was mounted at `/opt/rustdesk`. The update to 3.6.0-rc.5 moves the mount; the data stays in the same volume.
 
 Also keep the `.env` file next to the compose file, and `docker-compose.override.yml` if you made one. The compose file names the volumes itself, so the names don't depend on the folder; `docker volume ls` lists them. Only `docker-compose.single.yml`, which builds the image from the repository, puts the name of its folder, `install`, in front, so its data volume is `install_neodesk-data`; see [Install with Docker](/docs/getting-started/docker#build-the-image-from-the-repository).

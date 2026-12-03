@@ -529,6 +529,7 @@ docker compose up -d
 | `neodesk-console-data` | `/app/data` | Die eigenen Dateien der Konsole, etwa hochgeladene Bilder, Schriften, Builds des Companions und die in der Konsole gespeicherten öffentlichen Client-Endpunkte |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | Nur mit PostgreSQL |
 | `neodesk-traefik-letsencrypt` | `/letsencrypt` im Traefik-Container | Nur mit [HTTPS mit Let's Encrypt](#https-with-lets-encrypt): das Zertifikat und das Konto bei Let's Encrypt |
+| `neodesk-cli` | `/root/.config/neodesk` | Die Anmeldung der [Kommandozeile](/docs/command-line/neodesk): die Adresse der Konsole und ein API-Token. Kein Backup nimmt es mit. |
 
 Die Compose-Datei benennt die Volumes selbst, deshalb sind die Namen gleich,
 egal wie der Ordner heißt. `docker volume ls` listet sie. Eine Installation

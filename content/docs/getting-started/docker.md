@@ -506,6 +506,7 @@ docker compose up -d
 | `neodesk-console-data` | `/app/data` | The console's own files, such as uploaded pictures, fonts, Companion builds and the public client endpoints saved in the console |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | Only with PostgreSQL |
 | `neodesk-traefik-letsencrypt` | `/letsencrypt` in the Traefik container | Only with [HTTPS with Let's Encrypt](#https-with-lets-encrypt): the certificate and the Let's Encrypt account |
+| `neodesk-cli` | `/root/.config/neodesk` | The [command line's](/docs/command-line/neodesk) sign-in: the console's address and an API token. No backup takes it. |
 
 The compose file names the volumes itself, so the names are the same whatever the
 folder is called. `docker volume ls` lists them. An install of 3.6.0-rc.4 or

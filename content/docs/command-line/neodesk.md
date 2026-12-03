@@ -133,8 +133,14 @@ docker compose exec neodesk neodesk login --url http://127.0.0.1:3375
 Inside the container the console is on 3375, whichever host port you publish
 it on.
 
-That sign-in is saved inside the container, so it is gone when the container
-is made new, as at an update.
+As root, the user `docker exec` runs commands as, the sign-in is saved in the
+volume `neodesk-cli`, so it is kept when the container is made new, as at an
+update or the move to PostgreSQL. Sign in without `--user` or `-u`: another
+user's sign-in stays inside the container and is gone at the next update, and
+`neodesk login` says so. A compose file of your own needs the volume too:
+copy `neodesk-cli` from the current `docker-compose.quick.single.yml`. Without
+it, `neodesk login` says that the sign-in won't last. The volume is in no
+backup, since it holds an admin's API token. If it is lost, sign in again.
 
 ### In scripts
 
