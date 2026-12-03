@@ -375,6 +375,17 @@ const CHECKS: Record<string, () => Promise<void>> = {
 		for (const width of [320, 768]) {
 			const { context, page } = await open(DOCKER, { width });
 			await page.click('.menu-button');
+			// The panel fills the screen under the header and scrolls, so its last entry can be reached
+			const box = await page.evaluate(() => {
+				const panel = document.getElementById('sidebar')!;
+				const r = panel.getBoundingClientRect();
+				panel.scrollTop = panel.scrollHeight;
+				const all = panel.querySelectorAll('a');
+				const last = all[all.length - 1].getBoundingClientRect();
+				panel.scrollTop = 0;
+				return { top: Math.round(r.top), bottom: Math.round(r.bottom), header: Math.round(document.querySelector('header.top')!.getBoundingClientRect().bottom), screen: window.innerHeight, lastBottom: Math.round(last.bottom) };
+			});
+			report(box.top === box.header && box.bottom === box.screen && box.lastBottom <= box.screen, `sidebar: at ${width} px the open panel ends at the bottom of the screen and scrolls to its last entry`, JSON.stringify(box));
 			const links = await page.evaluate(() => document.querySelectorAll('#sidebar a').length);
 			const outside: string[] = [];
 			for (let i = 0; i < links + 6; i++) {

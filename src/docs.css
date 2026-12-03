@@ -452,6 +452,9 @@
     position: fixed;
     inset: var(--panel-top, var(--top)) 0 0 0;
     z-index: 19;
+    /* Stretched between its edges, so it ends at the bottom of the screen and scrolls;
+       with the sidebar's "start" a browser makes it as tall as the whole list */
+    align-self: auto;
     max-height: none;
     padding: 20px var(--edge) 48px;
     border-right: 0;
