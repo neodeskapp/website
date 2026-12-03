@@ -11,11 +11,12 @@ import type { StateBlock, StateCore, Token, RendererRule } from 'markdown-it';
 import hljs from 'highlight.js';
 import sharp from 'sharp';
 import config from './site.config.ts';
-import { docsIndexPage, allPagesPage, brandPage, downloadPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
+import { docsIndexPage, allPagesPage, brandPage, downloadPage, pricingPage, sitePage, docPage, sectionPage, notFoundPage, contactSheetPage, hreflangLinks, socialTags, esc } from './src/layout.ts';
 import { siteHeader, siteFooter } from './src/chrome.ts';
 import { makeUrls } from './src/urls.ts';
 import { brandPages, hasBrand, brandProblems, BRAND_SLUGS, brandPath } from './src/brand.ts';
 import { DOWNLOAD, downloadMain, clientSoftware, repoCommands } from './src/download.ts';
+import { PRICING, pricingMain } from './src/pricing.ts';
 import { SITE_PAGES, hasSitePages, sitePages, sitePageTitles } from './src/pages.ts';
 import type { SitePageSlug } from './src/pages.ts';
 import { iconSvg } from './src/icons.ts';
@@ -41,7 +42,7 @@ import { apiReference, counts as apiCounts, REFERENCE as API_REFERENCE } from '.
 import type { OpenAPI } from './src/openapi.ts';
 import { INSTALLS, blocksOf, clientPorts, protocolsOf, PORTS_PAGE } from './src/install.ts';
 import { missingHomeStrings, homeStringsOf } from './src/home.ts';
-import { sponsorsMarkup } from './src/sponsors.ts';
+import { sponsorsMarkup, SPONSOR_URL } from './src/sponsors.ts';
 import type { HomeStrings } from './src/home.ts';
 import { hasIcon } from './src/icons.ts';
 import { designPreview, glyph, hasPreview, PREVIEW_GLYPHS } from './src/design-previews.ts';
@@ -875,6 +876,7 @@ async function build() {
 		offer('/docs/all/', site.locale);
 		if (hasBrand(site.locale.code)) for (const slug of BRAND_SLUGS) offer(brandPath(slug), site.locale);
 		if (DOWNLOAD[site.locale.code]) offer('/download/', site.locale);
+		if (PRICING[site.locale.code]) offer('/pricing/', site.locale);
 		if (hasSitePages(site.locale.code)) for (const slug of SITE_PAGES) offer(`/${slug}/`, site.locale);
 		for (const s of site.sections) offer(`/docs/${s.slug}/`, site.locale);
 		for (const p of site.pages) offer(`/docs/${p.slug}/`, site.locale);
@@ -913,13 +915,13 @@ async function build() {
 	const chromeJs = read(at('src/chrome.js'));
 	const assets: Record<string, string> = {};
 	for (const name of ['site.css', 'docs.css', 'docs.js']) {
-		// site.css gets the header and footer in front; docs.css gets the brand page's styles at the end;
+		// site.css gets the header and footer in front; docs.css gets the styles of the brand, download and pricing pages at the end;
 		// docs.js gets the header's script and the search's ranking (src/search-rank.js) in front
 		const data =
 			name === 'site.css'
 				? Buffer.from(`${chromeCss}\n${read(at('src', name))}`)
 				: name === 'docs.css'
-					? Buffer.from(`${read(at('src', name))}\n${read(at('src/brand.css'))}\n${read(at('src/download.css'))}`)
+					? Buffer.from(`${read(at('src', name))}\n${read(at('src/brand.css'))}\n${read(at('src/download.css'))}\n${read(at('src/pricing.css'))}`)
 					: Buffer.from(`${chromeJs}\n${read(at('src/search-rank.js'))}\n${read(at('src', name))}`);
 		assets[name] = `/assets/${name}?v=${hashOf(data)}`;
 		write(`assets/${name}`, data);
@@ -954,7 +956,7 @@ async function build() {
 				}
 				const target = p.replace(/\/$/, '');
 				// Pages of the www host that are not docs, such as the brand page
-				if (new RegExp(`^(/[a-z]{2})?/(brand(/[a-z-]+)?|download|${SITE_PAGES.join('|')})$`).test(target)) continue;
+				if (new RegExp(`^(/[a-z]{2})?/(brand(/[a-z-]+)?|download|pricing|${SITE_PAGES.join('|')})$`).test(target)) continue;
 				if (target === '' || target === '/docs' || main.sections.some((s) => `/docs/${s.slug}` === target)) continue;
 				if (p.endsWith('.md')) problems.push(`${page.rel}: link "${href}" should not end in .md`);
 				const to = own.get(target) ?? known.get(target);
@@ -1003,6 +1005,7 @@ async function build() {
 		preview(`${locale.prefix}/docs/all/`, t.allPages, { template: 'landing', title: t.allPages });
 		if (hasBrand(locale.code)) for (const b of brandPages(locale.code, locale.prefix, 0)) preview(`${locale.prefix}${b.path}`, b.title, { template: 'landing', title: b.title });
 		if (DOWNLOAD[locale.code]) preview(`${locale.prefix}/download/`, DOWNLOAD[locale.code].title, { template: 'landing', title: DOWNLOAD[locale.code].title });
+		if (PRICING[locale.code]) preview(`${locale.prefix}/pricing/`, PRICING[locale.code].pageTitle, { template: 'landing', title: PRICING[locale.code].title });
 		if (hasSitePages(locale.code)) for (const x of sitePages(locale.code, pageContext(locale))) preview(`${locale.prefix}/${x.slug}/`, x.previewTitle, { template: 'landing', title: x.previewTitle });
 		for (const s of site.sections) preview(`${locale.prefix}/docs/${s.slug}/`, s.label, { template: 'landing', title: s.label });
 		for (const page of site.pages) {
@@ -1088,6 +1091,19 @@ async function build() {
 			});
 			const pageUrl = url(`${locale.prefix}/download/`);
 			write(out('download/index.html'), downloadPage({ ...shared, title: dl.title, fullTitle: dl.pageTitle, description: dl.description, main, jsonLd: clientSoftware(locale.code, client, pageUrl, SITE_URL) }));
+		}
+		// The pricing page: three plans that all cost nothing
+		const pr = PRICING[locale.code];
+		if (!pr) problems.push(`src/pricing.ts: no pricing page text for ${locale.label}`);
+		else {
+			const main = pricingMain(locale.code, {
+				install: url(linkTo('/docs/getting-started/')),
+				download: url(`${locale.prefix}/download/`),
+				license: `${url(linkTo('/docs/project/license'))}#price-and-support`,
+				support: `${url(`${locale.prefix}/support/`)}#paid-support`,
+				sponsor: SPONSOR_URL
+			});
+			write(out('pricing/index.html'), pricingPage({ ...shared, title: pr.title, fullTitle: pr.pageTitle, description: pr.description, main }));
 		}
 		// Support, releases, security, abuse reports, the imprint and the website's privacy page
 		if (!hasSitePages(locale.code)) problems.push(`src/pages.ts: no pages for ${locale.label}`);
@@ -1232,6 +1248,7 @@ async function build() {
 			docs: url(`${locale.prefix}/docs/`),
 			brand: `${locale.prefix}/brand/`,
 			download: `${locale.prefix}/download/`,
+			pricing: `${locale.prefix}/pricing/`,
 			pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: `${locale.prefix}/${slug}/`, title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
 			languages: versions('/').filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: `${l.prefix}/` })),
 			path: '/'
@@ -1318,6 +1335,7 @@ async function build() {
 			[`${site.locale.prefix}/docs/all/`, newest(site.pages.map((p) => p.updated))],
 			...brandPages(site.locale.code, site.locale.prefix, 0).map((b): [string, string] => [`${site.locale.prefix}${b.path}`, newest(b.sources.map((f) => updatedOf(at(f))))]),
 			[`${site.locale.prefix}/download/`, newest([updatedOf(at('src/download.ts')), ...(client.main ? [client.main.published] : [])])],
+			[`${site.locale.prefix}/pricing/`, updatedOf(at('src/pricing.ts'))],
 			...SITE_PAGES.map((slug): [string, string] => [`${site.locale.prefix}/${slug}/`, slug === 'releases' ? newest([updatedOf(at('src/pages.ts')), ...(client.main ? [client.main.published] : [])]) : updatedOf(at('src/pages.ts'))]),
 			...site.sections.map((s): [string, string] => [`${site.locale.prefix}/docs/${s.slug}/`, newest(s.items.map((p) => p.updated))]),
 			...site.reading.map((p): [string, string] => [`${site.locale.prefix}/docs/${p.slug}/`, p.updated])

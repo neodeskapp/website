@@ -15,6 +15,7 @@ const header = (code: string, over: { stars?: number; path?: string } = {}) => {
 		docs: '/docs/',
 		brand: '/brand/',
 		download: '/download/',
+		pricing: '/pricing/',
 		pages: Object.fromEntries(['support', 'security', 'releases', 'imprint', 'privacy'].map((slug) => [slug, { href: `/${slug}/`, title: slug }])) as never,
 		languages: [],
 		path: over.path

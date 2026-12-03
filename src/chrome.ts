@@ -21,6 +21,8 @@ export interface ChromeOptions {
 	brand: string;
 	/** The download page in the page's language */
 	download: string;
+	/** The pricing page in the page's language */
+	pricing: string;
 	/** The site's small pages (src/pages.ts) in the page's language: address and name */
 	pages: Record<SitePageSlug, { href: string; title: string }>;
 	/** The same page in the other languages, for the language entry */
@@ -154,6 +156,7 @@ ${links.map(([href, text, outside]) => `          <li><a href="${esc(href)}"${ou
 ${group(t.footProduct, [
 	[o.docs, t.docs],
 	[o.download, t.download],
+	[o.pricing, t.pricing],
 	[o.pages.releases.href, o.pages.releases.title],
 	[`${o.docs}compare/`, t.compare],
 	[`${o.docs}use-cases/`, t.useCases]
