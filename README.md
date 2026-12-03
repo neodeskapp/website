@@ -36,6 +36,8 @@ src/brand.ts         the brand page (/brand/, /de/brand/), its text in each lang
 src/brand.css        its styles; the build adds them to docs.css
 src/download.ts      the download page (/download/, /de/download/), its text in each language
 src/download.css     its styles; the build adds them to docs.css
+src/pricing.ts       the pricing page (/pricing/, /de/pricing/): three plans that cost nothing, its text in each language
+src/pricing.css      its styles; the build adds them to docs.css
 src/client-release.ts  which client release the download page offers, and what each file is
 src/client-release.json  the client release the last build read from GitHub, the fallback
 src/detect.ts        which file the download page recommends for the visitor's system

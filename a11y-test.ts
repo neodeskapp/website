@@ -148,7 +148,7 @@ async function openSearch(page: Page, query: string) {
 const CHECKS: Record<string, () => Promise<void>> = {
 	/* ---- axe on sample pages ---- */
 	async 'axe sample pages'() {
-		const pages = ['/', '/de/', '/docs/', DOCKER, '/de/docs/getting-started/docker/', '/docs/compare/anydesk/', '/docs/console/add-a-computer/', '/download/', '/de/download/', '/brand/', '/brand/elements/', '/brand/fonts/', '/support/'];
+		const pages = ['/', '/de/', '/docs/', DOCKER, '/de/docs/getting-started/docker/', '/docs/compare/anydesk/', '/docs/console/add-a-computer/', '/download/', '/de/download/', '/pricing/', '/de/pricing/', '/brand/', '/brand/elements/', '/brand/fonts/', '/support/'];
 		for (const p of pages)
 			for (const width of [320, 1280])
 				for (const scheme of ['light', 'dark'] as const) {
@@ -436,7 +436,7 @@ const CHECKS: Record<string, () => Promise<void>> = {
 	/* ---- 6.1 display headings reflow ---- */
 	async 'reflow'() {
 		const spacing = '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }';
-		for (const p of ['/', '/de/', '/docs/', '/de/docs/', '/download/', '/de/download/', '/brand/', '/de/brand/', '/support/', '/de/support/', '/404.html', '/de/404.html', DOCKER])
+		for (const p of ['/', '/de/', '/docs/', '/de/docs/', '/download/', '/de/download/', '/pricing/', '/de/pricing/', '/brand/', '/de/brand/', '/support/', '/de/support/', '/404.html', '/de/404.html', DOCKER])
 			for (const spaced of [false, true]) {
 				const { context, page } = await open(p, { width: 320 });
 				if (spaced) await page.addStyleTag({ content: spacing });

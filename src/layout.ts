@@ -200,6 +200,7 @@ function frame(o: FrameOptions) {
 		docs: docsHome,
 		brand: inLocale(o, '/brand/'),
 		download: inLocale(o, '/download/'),
+		pricing: inLocale(o, '/pricing/'),
 		pages: Object.fromEntries(SITE_PAGES.map((slug) => [slug, { href: inLocale(o, `/${slug}/`), title: sitePageTitles(locale.code)[slug] }])) as Record<SitePageSlug, { href: string; title: string }>,
 		languages: noindex ? [] : o.versions(o.path).filter((l) => l.code !== locale.code).map((l) => ({ locale: l, href: o.urls.url(`${l.prefix}${o.path}`) })),
 		tools,
@@ -585,6 +586,11 @@ export function sitePage(shared: Shared & { slug: string; main: string; title: s
 /** The download page: the client's file for this computer, the scam notice and every file (src/download.ts). */
 export function downloadPage(shared: Shared & { main: string; title: string; fullTitle: string; description: string; jsonLd: object }) {
 	return frame({ ...shared, path: '/download/', current: '', plain: true, wide: true, display: true });
+}
+
+/** The pricing page: three plans at zero, their comparison and the calculator (src/pricing.ts). */
+export function pricingPage(shared: Shared & { main: string; title: string; fullTitle: string; description: string }) {
+	return frame({ ...shared, path: '/pricing/', current: '', plain: true, wide: true, display: true });
 }
 
 export { DEFAULT_LOCALE };
