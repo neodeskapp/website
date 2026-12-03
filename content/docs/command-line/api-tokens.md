@@ -7,8 +7,9 @@ icon: token
 ---
 
 An API token lets a script, the `neodesk` command line or an AI agent use the
-console as your account, without a browser. It can do only what you picked for
-it, and never more than your account can.
+console as your account, without a browser. A token with full access can do
+whatever your account can, also what your account may do later. Any other token
+can do only what you picked for it, and never more than your account can.
 
 ## Who can make tokens
 
@@ -29,9 +30,11 @@ another token. An account can have at most 50 active tokens.
    can be 80 characters long.
 4. Under **Access**, choose **Read only** or **Read and write**. A read-only
    token can look at things but not change them.
-5. Under **Permissions**, tick what the token may do. The list holds only the
-   permissions your account has. **Select all** ticks them all, **Clear**
-   none. Pick at least one.
+5. Under **Permissions**, choose **Chosen permissions** or **Full access**
+   (see [Full access](#full-access)). With **Chosen permissions**, tick what
+   the token may do. The list holds only the permissions your account has.
+   **Select all** ticks them all, **Clear** none. Pick at least one. With
+   every permission ticked, the token gets full access, and the form says so.
 6. Under **Expires**, choose **In 7 days**, **In 30 days**, **In 90 days**,
    **In 365 days** or **On a date**. A token lasts at most a year; a date means
    the end of that day in UTC.
@@ -116,17 +119,40 @@ device.ban".
 | Files on NeoDesk agents | `agent.files` |
 | Open a shell on devices | `device.shell` |
 
-**Change server settings** reaches the server's files and secrets, so a token
-gets it only together with every other permission your account has. The form
-refuses it alone: "A token gets server.config only together with all of your
+**Change server settings** reaches the server's files and secrets, so only a
+token with full access gets it. The form refuses it in a token with fewer
+permissions: "A token gets server.config only as a full token, with all of your
 permissions".
+
+## Full access
+
+A token with full access, also called a full token, is one made with every
+permission your account has at that moment, by choosing **Full access** or by
+ticking every permission. It keeps that mark:
+
+- It follows your account. It can do whatever your account can do, and when
+  your account gets a new permission, for example because an admin adds one to
+  your role or an update brings new permissions, the token has it too. When
+  your account loses a permission, the token loses it.
+- A token made with **Chosen permissions** never gets a permission it wasn't
+  made with, also not when your account does.
+- Only a full token passes checks by role, changes accounts and sign-in
+  settings, has **Change server settings** and reaches the server's secrets
+  (see [What a token can do](#what-a-token-can-do)).
+
+Tokens made before the server kept this mark are marked once, when the server
+starts after the update: a token that has every permission its account has,
+apart from the permissions added since 3.6.0, becomes a full token. SCIM tokens
+are never full. Give a script a full token only when it needs to change
+accounts or server settings; for anything else, pick its permissions.
 
 ## What a token can do
 
 A token acts as the account that made it, with less:
 
-- It holds only the permissions picked for it, and each one only while the
-  account still has it. When the account loses a permission, is disabled or is
+- A full token has whatever its account has. Any other token holds only the
+  permissions picked for it. Either way, a permission counts only while the
+  account still has it: when the account loses a permission, is disabled or is
   deleted, its tokens lose it at once.
 - A read-only token only reads. Any request that would change something gets
   "This API token is read-only: it can only read".
@@ -136,11 +162,12 @@ A token acts as the account that made it, with less:
 - No token uses a [saved sign-in](/docs/console/saved-sign-in), even with
   **Use saved sign-in**. With **Manage saved sign-in** it can save, change and
   clear one, but never read the password back.
-- Some things need a full token, one that carries every permission its account
-  has right now: checks that go by the account's role, changes to accounts,
-  roles, user groups, panel access, organization and tenant members, and the
-  sign-in settings (LDAP, OIDC, two-factor sign-in, enrollment). A token that is
-  not full also loses **Change server settings**.
+- Some things need a [full token](#full-access): checks that go by the
+  account's role, changes to accounts, roles, user groups, panel access,
+  organization and tenant members, and the sign-in settings (LDAP, OIDC,
+  two-factor sign-in, enrollment). A token that is not full also loses
+  **Change server settings** and gets "Server settings need a full API token"
+  when it asks for it.
 - The server's secrets need a full token with read and write access, even to
   read them: the full backup and restore, the server's files, the advanced
   settings files and where scheduled backups go.
@@ -183,7 +210,8 @@ curl -H "Authorization: Bearer $NEODESK_TOKEN" https://<console-address>/api/pan
 ```
 
 This answers with the token, the account it acts as, the permissions it has now
-and `full`, which says whether it carries every permission of its account.
+and `full`, which says whether it is a full token. The token list in the API
+has `full` for each token too.
 Every route the command line calls takes the token the same way; each command
 in the [command reference](/docs/command-line/reference) names its route. The
 [API reference](/docs/development/api-reference) lists each of these routes
@@ -213,6 +241,7 @@ When the console refuses a token, the answer is JSON with `error` and `code`:
 | 401 | `token_invalid` | The token is unknown, expired or revoked, its account is disabled, or this address may not use it |
 | 403 | `token_read_only` | A read-only token asked to change something |
 | 403 | `token_not_allowed` | No token may do this, such as signing in or changing its own account |
+| 403 | `token_not_full` | This needs a full token, such as changing accounts, server settings or the server's secrets |
 | 429 | `token_rate_limited` | Too many requests, or too many refused tokens from this address |
 
 ### A self-signed certificate
@@ -239,8 +268,8 @@ browsers trust, use the proxy's address and leave `--cacert` out.
 ## See and revoke tokens
 
 **API tokens** lists **Your tokens**: each token's name with its start,
-`ndt_` and its ID, its access and allowed addresses, how many permissions it
-has, when it expires, when and from where it was last used, and its status:
+`ndt_` and its ID, its access and allowed addresses, **Full access** or how
+many permissions it has, when it expires, when and from where it was last used, and its status:
 **Active**, **Expired** or **Revoked**. The list shows the active tokens; choose
 **All** for the others. Super admins can tick **Every account's tokens** to see
 the tokens of every account.
