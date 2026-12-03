@@ -21,13 +21,15 @@ Setze die Adresse deiner Konsole für `<console-address>` ein. Die Kommandozeile
 neodesk api-tokens spec > openapi.json
 ```
 
-Code-Generatoren und API-Clients wie Postman, Bruno oder Insomnia importieren die Datei. Sie nennt zwei Server: die Konsole unter der Adresse, die du für `{origin}` angibst, und die Server-API auf Port 21114, deren Pfade mit `/api` beginnen.
+Code-Generatoren und API-Clients wie Postman, Bruno oder Insomnia importieren die Datei. Sie nennt zwei Server: die Konsole unter der Adresse, die du für `{origin}` angibst, und die Server-API auf Port 21114 (21121 in Docker), deren Pfade mit `/api` beginnen.
 
 ## So liest du sie {#how-to-read-it}
 
 - **Die Konsole** nimmt ein API-Token als `Authorization: Bearer ndt_...`; siehe [API-Tokens](/docs/command-line/api-tokens). Jede ihrer Routen nennt den Befehl von `neodesk`, der sie aufruft; die [Befehlsreferenz](/docs/command-line/reference) hat dieselbe Route mit ihren Flags.
 - **Die Server-API** nimmt einen API-Schlüssel in `X-API-Key` oder ein Anmelde-Token; wo sie lauscht und wer sie erreicht, steht unter [Die HTTP-API](/docs/development/api#signing-in).
 - "Needs" nennt die Berechtigung, die eine Route verlangt, mit ihrem Kurznamen wie unter [API-Tokens](/docs/command-line/api-tokens#the-permissions). Super-Admins bestehen jede Prüfung.
+- Zeiten sind RFC-3339-Text in UTC mit Millisekunden, etwa `2026-12-02T14:03:05.123Z`, und eine Zeit, die nicht gesetzt ist, ist `null`. Felder, die auf `_at` enden, enthalten eine; eine Zeit, die du schickst, braucht ihre Zeitzone.
+- Geldbeträge sind ganze Zahlen der kleinsten Einheit der Währung, etwa Cent bei EUR, in Feldern, die auf `_minor` enden, neben dem ISO-4217-Code der Währung.
 - Fehler sind auf der Konsole `{"success": false, "error": "...", "code": "..."}`, auf der Server-API `{"error": "..."}`.
 - Eine Antwort kann auch Felder enthalten, die nicht aufgeführt sind: Die Schemas nennen die Felder, die der Server heute schreibt, und Clients sollten unbekannte Felder übergehen.
 

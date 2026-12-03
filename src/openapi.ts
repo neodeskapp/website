@@ -65,6 +65,7 @@ interface Operation {
 	'x-command'?: string;
 	'x-destructive'?: boolean;
 	'x-person-only'?: boolean;
+	deprecated?: boolean;
 }
 
 interface Server {
@@ -250,6 +251,7 @@ function operationMarkdown(spec: OpenAPI, o: Op, linkTo: (name: string) => strin
 	if (op['x-role']) facts.push(`Only for the role ${code(op['x-role'])}.`);
 	if (op['x-command']) facts.push(`${code(op['x-command'])} calls it.`);
 	if (op['x-destructive']) facts.push('It cannot be undone.');
+	if (op.deprecated) facts.push('Deprecated: the route is kept only to answer an error.');
 	if (facts.length) out.push('', facts.join(' '));
 
 	const params = (op.parameters ?? []).filter((p) => !p.$ref);
