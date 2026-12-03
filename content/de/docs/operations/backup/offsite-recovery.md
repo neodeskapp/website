@@ -17,9 +17,11 @@ Die beiden Repositorys halten die Daten getrennt von den Schlüsseln:
 - Das **Daten-Repository** enthält die Datenbank, die Konfiguration und die
   Aufzeichnungen.
 - Das **Schlüssel-Repository** enthält den Schlüssel der Aufzeichnungen
-  (`recordings.key`), den Schlüssel der gespeicherten Gerätepasswörter, das
-  Schlüsselpaar des Servers, die privaten TLS-Schlüssel und die Konfiguration,
-  die Passwörter enthalten kann.
+  (`recordings.key`), den Schlüssel der gespeicherten Gerätepasswörter, den
+  Schlüssel der Secrets von [Webhooks](/docs/console/settings/webhooks) und
+  Benachrichtigungskanälen (`.integrations_key`), das Schlüsselpaar des
+  Servers, die privaten TLS-Schlüssel und die Konfiguration, die Passwörter
+  enthalten kann.
 
 Halte den Zugang zum Schlüssel-Repository getrennt vom Zugang zum
 Daten-Repository. Jeder Daten-Snapshot nennt den Schlüssel-Snapshot, zu dem er
