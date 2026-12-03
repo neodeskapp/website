@@ -1493,6 +1493,14 @@
 		"the-client-api",
 		"routes-that-need-a-person"
 	],
+	"development/api-reference": [
+		"get-the-description",
+		"how-to-read-it",
+		"how-it-is-kept",
+		"console-areas",
+		"server-areas",
+		"more"
+	],
 	"development/architecture": [
 		"the-repository",
 		"one-binary",

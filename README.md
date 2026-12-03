@@ -58,6 +58,9 @@ shots.json           the console screenshots: page, steps to reach the state, an
 shots.ts             takes every screenshot in light and dark from a running console
 release-card.ts      draws the card at the top of a release's notes, from git
 cli-reference.ts     writes the command reference from the server's clidocs output
+content/openapi.json the server's OpenAPI description; the build makes the API reference from it
+src/openapi.ts       the API reference's pages, made from content/openapi.json at build time
+openapi-sync.ts      copies the OpenAPI description from a server checkout into content/openapi.json
 search-test.ts       checks in a headless browser that search finds the expected pages
 src/search.ts        the search index and its check
 public/img/releases/ the images of the release notes, one folder per tag

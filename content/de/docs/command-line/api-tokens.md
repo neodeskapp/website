@@ -193,7 +193,10 @@ Die Antwort nennt das Token, das Konto, als das es handelt, die Berechtigungen,
 die es gerade hat, und `full`, also ob es jede Berechtigung seines Kontos hat.
 Jede Route, die die Kommandozeile aufruft, nimmt das Token auf dieselbe Weise;
 jeder Befehl in der [Befehlsreferenz](/docs/command-line/reference) nennt
-seine Route.
+seine Route. Die [API-Referenz](/docs/development/api-reference) zeigt jede
+dieser Routen mit ihren Parametern, ihrem Request-Body und ihrer Antwort, und
+`neodesk api-tokens spec` gibt sie als OpenAPI-Beschreibung für
+Code-Generatoren und API-Clients aus.
 
 Das hier listet die Geräte, die das Konto des Tokens sehen darf, und braucht
 **Geräte anzeigen**. Wieder mit der Adresse deiner Konsole statt

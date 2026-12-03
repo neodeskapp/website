@@ -185,7 +185,10 @@ curl -H "Authorization: Bearer $NEODESK_TOKEN" https://<console-address>/api/pan
 This answers with the token, the account it acts as, the permissions it has now
 and `full`, which says whether it carries every permission of its account.
 Every route the command line calls takes the token the same way; each command
-in the [command reference](/docs/command-line/reference) names its route.
+in the [command reference](/docs/command-line/reference) names its route. The
+[API reference](/docs/development/api-reference) lists each of these routes
+with its parameters, request body and answer, and `neodesk api-tokens spec`
+prints them as an OpenAPI description for code generators and API clients.
 
 This lists the devices the token's account may see, which needs **View
 devices**. Again with your console's address in place of `<console-address>`:
