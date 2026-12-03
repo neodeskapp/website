@@ -1,7 +1,7 @@
 ---
 title: neodesk registrations
 description: 7 Befehle. Geräte, die sich registrieren wollen.
-order: 42
+order: 44
 quoted: true
 ---
 
@@ -25,7 +25,7 @@ neodesk registrations approve <id> [flags]
 |---|---|
 | `--name NAME` | display name |
 | `--folder-id N` | folder |
-| `--tags A,B` | tags |
+| `--tags TAGS` | tags, separated by commas |
 
 Needs enrollment.approve; changes something: needs a token with read and write access. Calls `PUT /api/registrations/{id}/approve`.
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk mail-intake
 description: 8 Befehle. Tickets per E-Mail: die Postfächer, die der Server liest, ihr Test und ihr Protokoll.
-order: 34
+order: 35
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk device-files
 description: 6 commands. Files on a device with a NeoDesk agent.
-order: 19
+order: 20
 quoted: true
 icon: folder_open
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk generator
 description: 18 commands. The NeoDesk Companion generator: bundles and builds.
-order: 26
+order: 27
 quoted: true
 icon: build
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk keys
 description: 6 commands. The server's key, the client settings and the QR code.
-order: 32
+order: 33
 quoted: true
 icon: qr_code_2
 ---

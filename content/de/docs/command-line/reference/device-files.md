@@ -1,7 +1,7 @@
 ---
 title: neodesk device-files
 description: 6 Befehle. Dateien auf einem Gerät mit NeoDesk-Agent.
-order: 19
+order: 20
 quoted: true
 ---
 

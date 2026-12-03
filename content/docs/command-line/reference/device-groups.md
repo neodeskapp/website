@@ -1,7 +1,7 @@
 ---
 title: neodesk device-groups
 description: 3 commands. Device groups (manual and by tag).
-order: 20
+order: 21
 quoted: true
 icon: workspaces
 ---
@@ -38,6 +38,8 @@ Needs device.view; only reads. Calls `GET /api/device-groups`.
 
 Create a device group, or change one when --guid is given.
 
+A field group's conditions may only name device fields you see. A group whose conditions name fields you don't see keeps them: send them as device-groups list shows them, or leave the source type and filter out.
+
 ```text quoted
 neodesk device-groups save [flags]
 ```
@@ -48,5 +50,11 @@ neodesk device-groups save [flags]
 | `--name NAME` | the name |
 | `--note NOTE` | a note |
 | `--tag-filter TAG_FILTER` | devices with this tag join by themselves |
+| `--source-type manual\|tag\|field` | how devices join: by hand, by the tag of --tag-filter, or by the conditions of --field-filter |
+| `--field-filter A,B` | with --source-type field: conditions key:operator:value (eq, contains, min, max) or key:empty and key:notempty, comma separated; a device joins when it meets every one |
 
 Needs device.edit; changes something: needs a token with read and write access. Calls `POST /api/device-groups`.
+
+```bash quoted
+neodesk device-groups save --name "Acme laptops" --source-type field --field-filter customer:eq:Acme,form_factor:eq:Laptop
+```

@@ -1,7 +1,7 @@
 ---
 title: neodesk sites
 description: 11 Befehle. Standorte mit ihren Netzen und Relay-Knoten, und Geräte und Ordner, die fest zu einem Standort gehören.
-order: 54
+order: 56
 quoted: true
 ---
 

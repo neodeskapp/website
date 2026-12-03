@@ -1,6 +1,6 @@
 ---
 title: neodesk billing
-description: 30 Befehle. Abrechnung: Pakete, Verträge, Sitzungen, Berichte und die Uhr.
+description: 28 Befehle. Abrechnung: Pakete, Verträge, Sitzungen, Berichte und die Uhr.
 order: 8
 quoted: true
 ---
@@ -33,17 +33,19 @@ Needs a signed-in account; only reads. Calls `GET /api/panel/billing/clock/setti
 
 Change the billing clock settings (they apply after a restart).
 
+Changes only the settings you name; the others stay as they are.
+
 ```text quoted
 neodesk billing clock-set [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--ntp-servers NTP_SERVERS` | NTP servers to check the clock against, comma separated (left out: pool.ntp.org, time.google.com and time.cloudflare.com) |
-| `--max-skew-ms N` | largest clock offset that still counts as synced, in milliseconds, 1 to 600000 (left out: 2000) |
-| `--require-synced-clock` | block billable sessions while the clock is not synced (left out: on) |
-| `--trust-os-ntp` | count the clock as synced when no NTP server answers but the system says it is synced (left out: on for Linux, off elsewhere) |
-| `--billing-timezone BILLING_TIMEZONE` | time zone of the billing months, a name like Europe/Berlin (left out: UTC) |
+| `--ntp-servers NTP_SERVERS` | NTP servers to check the clock against, comma separated |
+| `--max-skew-ms N` | largest clock offset that still counts as synced, in milliseconds, 1 to 600000 |
+| `--require-synced-clock` | block billable sessions while the clock is not synced |
+| `--trust-os-ntp` | count the clock as synced when no NTP server answers but the system says it is synced |
+| `--server-timezone SERVER_TIMEZONE` | the server's time zone, a name like Europe/Berlin |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/panel/billing/clock/settings`.
 
@@ -99,32 +101,6 @@ neodesk billing contracts [flags]
 
 Needs billing.view; only reads. Calls `GET /api/panel/billing/contracts`.
 
-## neodesk billing currencies
-
-List currencies and their rates.
-
-```text quoted
-neodesk billing currencies [flags]
-```
-
-Needs billing.view; only reads. Calls `GET /api/panel/billing/currencies`.
-
-## neodesk billing currency-set
-
-Change a currency.
-
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
-
-```text quoted
-neodesk billing currency-set <code> [flags]
-```
-
-| Argument | What it is |
-|---|---|
-| `<code>` | The language code, like de |
-
-Needs billing.manage; changes something: needs a token with read and write access. Calls `PUT /api/panel/billing/currencies/{code}`.
-
 ## neodesk billing mail-settings
 
 Show the mail settings of help requests.
@@ -139,16 +115,18 @@ Needs billing.view; only reads. Calls `GET /api/panel/commercialization/email-co
 
 Change the mail settings of help requests.
 
+Changes only the switches you name; the others stay as they are.
+
 ```text quoted
 neodesk billing mail-settings-set [flags]
 ```
 
 | Flag | What it is |
 |---|---|
-| `--help-requests-enabled` | send a mail for each help request a device raises (left out: on) |
-| `--notify-assigned-operators` | mail the operators on the access lists of the device's folder and groups (left out: on) |
-| `--fallback-alert-email` | mail the alert address of the mail settings when no operator gets the mail (left out: on) |
-| `--include-folder-in-subject` | put the device's folder name in the mail subject (left out: on) |
+| `--help-requests-enabled` | send a mail for each help request a device raises |
+| `--notify-assigned-operators` | mail the operators on the access lists of the device's folder and groups |
+| `--fallback-alert-email` | mail the alert address of the mail settings when no operator gets the mail |
+| `--include-folder-in-subject` | put the device's folder name in the mail subject |
 
 Needs billing.manage; changes something: needs a token with read and write access. Calls `PUT /api/panel/commercialization/email-config`.
 

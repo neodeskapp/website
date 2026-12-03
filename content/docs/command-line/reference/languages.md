@@ -1,7 +1,7 @@
 ---
 title: neodesk languages
 description: 9 commands. The console's languages and translations.
-order: 33
+order: 34
 quoted: true
 icon: translate
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk generator
 description: 18 Befehle. Der Generator für NeoDesk Companion: Pakete und Builds.
-order: 26
+order: 27
 quoted: true
 ---
 

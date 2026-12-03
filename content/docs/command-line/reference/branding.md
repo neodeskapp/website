@@ -1,6 +1,6 @@
 ---
 title: neodesk branding
-description: 17 commands. The console's look: logo, colors, profiles and fonts.
+description: 18 commands. The console's look: logo, colors, profiles and fonts.
 order: 9
 quoted: true
 icon: palette
@@ -9,6 +9,20 @@ icon: palette
 The console's look: logo, colors, profiles and fonts.
 
 `neodesk branding --help` lists the same commands in the terminal. The flags every command takes are in the [command reference](/docs/command-line/reference#flags-for-every-command).
+
+## neodesk branding background-delete
+
+Delete an uploaded background picture that no setting or saved profile uses.
+
+```text quoted
+neodesk branding background-delete <name> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<name>` | The file name (see branding backgrounds) |
+
+Needs branding.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/settings/branding/backgrounds/{name}`.
 
 ## neodesk branding backgrounds
 

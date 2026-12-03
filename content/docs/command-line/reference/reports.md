@@ -1,7 +1,7 @@
 ---
 title: neodesk reports
-description: 14 commands. Reports and trends.
-order: 45
+description: 15 commands. Reports and trends.
+order: 47
 quoted: true
 icon: bar_chart
 ---
@@ -23,8 +23,22 @@ neodesk reports csv --type TYPE [flags]
 | `--type TYPE` | the kind (required) |
 | `--from FROM` | start date |
 | `--to TO` | end date |
+| `--fields A,B` | device fields to add as columns, by key, comma separated (Devices and Security reports) |
+| `--group-by GROUP_BY` | device field to group the devices by, by key (Devices report) |
 
 Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/reports/generate/csv`.
+
+## neodesk reports device-fields
+
+List the device fields a report can show.
+
+Only the fields you see: restricted fields need "See restricted device fields", an organization's fields membership of it or a server-level role.
+
+```text quoted
+neodesk reports device-fields [flags]
+```
+
+Needs audit.view; only reads. Calls `GET /api/reports/device-fields`.
 
 ## neodesk reports generate
 
@@ -39,6 +53,8 @@ neodesk reports generate --type TYPE [flags]
 | `--type TYPE` | the kind (see reports types) (required) |
 | `--from FROM` | start date, like 2026-11-01 |
 | `--to TO` | end date |
+| `--fields A,B` | device fields to add as columns, by key, comma separated (Devices and Security reports) |
+| `--group-by GROUP_BY` | device field to group the devices by, by key (Devices report) |
 
 Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/reports/generate`.
 
@@ -56,6 +72,8 @@ neodesk reports save --type TYPE [flags]
 | `--title TITLE` | its title |
 | `--from FROM` | start date |
 | `--to TO` | end date |
+| `--fields A,B` | device fields to add as columns, by key, comma separated (Devices and Security reports) |
+| `--group-by GROUP_BY` | device field to group the devices by, by key (Devices report) |
 
 Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/reports/save`.
 
@@ -175,6 +193,8 @@ neodesk reports schedule-set <id> --frequency daily|weekly|monthly --time TIME [
 | `--emails A,B` | other addresses to mail, comma separated |
 | `--enabled` | turn the schedule on or off (left out: on) |
 | `--format csv` | the attached file: csv |
+| `--fields A,B` | device fields to add as columns, by key, comma separated (Devices and Security reports) |
+| `--group-by GROUP_BY` | device field to group the devices by, by key (Devices report) |
 
 Needs audit.view, as super_admin, admin or global_admin; changes something: needs a token with read and write access. Calls `PUT /api/reports/saved/{id}/schedule`.
 

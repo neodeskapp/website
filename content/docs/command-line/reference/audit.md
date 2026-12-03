@@ -1,6 +1,6 @@
 ---
 title: neodesk audit
-description: 7 commands. The audit log and the security overview.
+description: 9 commands. The audit log and the security overview.
 order: 5
 quoted: true
 icon: receipt_long
@@ -24,6 +24,30 @@ neodesk audit events [flags]
 | `--offset N` | skip this many |
 
 Needs audit.view; only reads. Calls `GET /api/panel/security-audit/events`.
+
+## neodesk audit export
+
+Export the audit log entries that match a search as CSV (use --output).
+
+Every entry that matches, newest first: id, time (UTC), username, name, action, details and address. A text a spreadsheet would read as a formula gets a single quote in front.
+
+```text quoted
+neodesk audit export [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | text in the username or name, the action, the details or the address, any case |
+| `--type bans\|signins\|failed\|devices\|people\|settings` | only entries of this kind (left out: every kind) |
+| `--from FROM` | the first day (2026-11-29, a UTC day) or time (RFC 3339) to include |
+| `--to TO` | the last day (2026-11-30, a UTC day) or time (RFC 3339) to include |
+
+Needs audit.view; only reads. Calls `GET /api/settings/audit/export`.
+
+```bash quoted
+neodesk audit export --output audit.csv
+neodesk audit export --type signins --from 2026-11-01 --output sign-ins.csv
+```
 
 ## neodesk audit hardening
 
@@ -99,6 +123,32 @@ neodesk audit retention-set --days 365
 neodesk audit retention-set --days 0
 ```
 
+## neodesk audit search
+
+Search the whole audit log by text, kind and date range, newest first.
+
+Searches every entry the log keeps, not only the newest. The answer says how many entries match (total) and how many the log holds (all). Times are UTC.
+
+```text quoted
+neodesk audit search [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--search SEARCH` | text in the username or name, the action, the details or the address, any case |
+| `--type bans\|signins\|failed\|devices\|people\|settings` | only entries of this kind (left out: every kind) |
+| `--from FROM` | the first day (2026-11-29, a UTC day) or time (RFC 3339) to include |
+| `--to TO` | the last day (2026-11-30, a UTC day) or time (RFC 3339) to include |
+| `--limit N` | how many entries, 1 to 500 (default 50) |
+| `--offset N` | skip this many |
+
+Needs audit.view; only reads. Calls `GET /api/settings/audit/search`.
+
+```bash quoted
+neodesk audit search --search anna --from 2026-11-01 --to 2026-11-30
+neodesk audit search --type failed --limit 500 --json
+```
+
 ## neodesk audit verify
 
 Check the audit log's hash chain and name the first entry that doesn't fit.
@@ -109,7 +159,7 @@ Every audit entry stores a hash over its content and the hash of the entry befor
 neodesk audit verify [flags]
 ```
 
-Needs audit.view; changes something: needs a token with read and write access. Calls `POST /api/settings/audit/verify`.
+Needs audit.view and audit.verify; changes something: needs a token with read and write access. Calls `POST /api/settings/audit/verify`.
 
 ```bash quoted
 neodesk audit verify

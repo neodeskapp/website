@@ -1,7 +1,7 @@
 ---
 title: neodesk resource-control
-description: 10 Befehle. USB, Laufwerke, Monitore und Kontingente auf Geräten.
-order: 46
+description: 11 Befehle. USB, Laufwerke, Monitore und Kontingente auf Geräten.
+order: 48
 quoted: true
 ---
 
@@ -144,3 +144,18 @@ neodesk resource-control usb-set <deviceId> [flags]
 | `<deviceId>` | The device ID |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/usb`.
+
+## neodesk resource-control use-default
+
+Hand one kind of a device's rules back to the default rules.
+
+```text quoted
+neodesk resource-control use-default <deviceId> <kind> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<deviceId>` | The device ID |
+| `<kind>` | usb, optical, monitors, disks or quotas |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/panel/resource-control/policies/{deviceId}/{kind}`.

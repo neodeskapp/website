@@ -1,7 +1,7 @@
 ---
 title: neodesk policies
 description: 16 commands. Organization policies and device attestation.
-order: 40
+order: 42
 quoted: true
 icon: policy
 ---

@@ -1,6 +1,6 @@
 ---
 title: neodesk automation
-description: 13 commands. Alert rules, alerts, queued device commands and alert mail.
+description: 21 commands. Alert rules, alerts, queued device commands and alert mail.
 order: 6
 quoted: true
 icon: notifications_active
@@ -28,7 +28,7 @@ Needs server.config; changes something: needs a token with read and write access
 
 ## neodesk automation alerts
 
-List alerts. Filter with -q, like -q severity=critical.
+List alerts. Filter with -q, like -q severity=critical. Alerts a maintenance window held are left out; -q held=include lists them too, -q held=only alone.
 
 ```text quoted
 neodesk automation alerts [flags]
@@ -92,7 +92,7 @@ Needs server.config; only reads. Calls `GET /api/automation/rules/{id}`.
 
 ## neodesk automation rule-create
 
-Create an alert rule. Give it as --data JSON, shaped like the rules automation rules lists. notify_emails takes the mail addresses its alerts go to, separated by commas.
+Create an alert rule. Give it as --data JSON, shaped like the rules automation rules lists. notify_emails takes the mail addresses its alerts go to, separated by commas. A rule with condition_type date_field_within takes the key of a date field as condition_field and the days ahead (0 to 3650) as condition_value.
 
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
@@ -104,6 +104,7 @@ Needs server.config; changes something: needs a token with read and write access
 
 ```bash quoted
 neodesk automation rule-create --data @rule.json
+neodesk automation rule-create -f name=Warranty -f condition_type=date_field_within -f condition_field=warranty_end -F condition_value=30
 ```
 
 ## neodesk automation rule-delete
@@ -119,6 +120,142 @@ neodesk automation rule-delete <id> [flags]
 | `<id>` | The ID |
 
 Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/automation/rules/{id}`.
+
+## neodesk automation rule-mute
+
+Mute an alert rule for one device until a time.
+
+```text quoted
+neodesk automation rule-mute <id> --device DEVICE [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+| Flag | What it is |
+|---|---|
+| `--device DEVICE` | the device ID (required) |
+| `--minutes N` | how long, in minutes from now |
+| `--until N` | until when, in milliseconds since 1970 |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/automation/rules/{id}/mute`.
+
+```bash quoted
+neodesk automation rule-mute 7 --device 123456789 --minutes 60
+```
+
+## neodesk automation rule-pause
+
+Pause an alert rule until a time. It turns itself back on then, with an audit entry.
+
+```text quoted
+neodesk automation rule-pause <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+| Flag | What it is |
+|---|---|
+| `--minutes N` | how long, in minutes from now |
+| `--until N` | until when, in milliseconds since 1970 |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/automation/rules/{id}/pause`.
+
+```bash quoted
+neodesk automation rule-pause 7 --minutes 240
+```
+
+## neodesk automation rule-quiet-hours
+
+Show the quiet hours of an alert rule.
+
+```text quoted
+neodesk automation rule-quiet-hours <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+Needs server.config; only reads. Calls `GET /api/automation/rules/{id}/quiet-hours`.
+
+## neodesk automation rule-quiet-hours-remove
+
+Remove the quiet hours of an alert rule.
+
+```text quoted
+neodesk automation rule-quiet-hours-remove <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/automation/rules/{id}/quiet-hours`.
+
+## neodesk automation rule-quiet-hours-set
+
+Set the quiet hours of an alert rule: its alerts are recorded but not sent, and one summary goes out when they end.
+
+days are the weekdays the quiet hours start on; an end_time at or before start_time is on the next day. summary is send (the default) or drop. Alerts of bypass_severity (info, warning or critical) and above are sent at once all the same. Times are read in the server's time zone unless time_zone is set.
+
+```text quoted
+neodesk automation rule-quiet-hours-set <id> --days A,B --start START --end END [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+| Flag | What it is |
+|---|---|
+| `--days A,B` | weekdays, like mon,tue (required) |
+| `--start START` | start time, HH:MM (required) |
+| `--end END` | end time, HH:MM (required) |
+| `--summary SUMMARY` | send or drop |
+| `--bypass BYPASS` | lowest severity sent at once |
+| `--time-zone TIME_ZONE` | a time zone such as Europe/Berlin |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/automation/rules/{id}/quiet-hours`.
+
+```bash quoted
+neodesk automation rule-quiet-hours-set 7 --days mon,tue,wed,thu,fri --start 20:00 --end 07:00 --bypass critical
+```
+
+## neodesk automation rule-resume
+
+End the pause of an alert rule now.
+
+```text quoted
+neodesk automation rule-resume <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/automation/rules/{id}/pause`.
+
+## neodesk automation rule-unmute
+
+End the mute of an alert rule for one device now.
+
+```text quoted
+neodesk automation rule-unmute <id> --device DEVICE [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The rule ID |
+
+| Flag | What it is |
+|---|---|
+| `--device DEVICE` | the device ID (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/automation/rules/{id}/mute`.
 
 ## neodesk automation rule-update
 
@@ -187,3 +324,13 @@ neodesk automation smtp-test [flags]
 ```
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/automation/smtp/test`.
+
+## neodesk automation snoozes
+
+List the alert rules that are paused or muted for a device, and until when.
+
+```text quoted
+neodesk automation snoozes [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/automation/snoozes`.

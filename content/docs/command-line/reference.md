@@ -9,7 +9,7 @@ icon: menu_book
 
 The command line of NeoDesk: every action of the web console, on top of API tokens.
 
-This reference is made from the server's command table: 720 commands in 64 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
+This reference is made from the server's command table: 768 commands in 67 groups. Each group has a page with its commands, their arguments and flags, the permission each needs and the console route it calls.
 
 ```bash quoted
 neodesk <group> <action> [arguments] [flags]
@@ -39,28 +39,29 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 |---|---|---|
 | [account](/docs/command-line/reference/account) | You: the account and permissions the token acts with | 4 |
 | [activity](/docs/command-line/reference/activity) | What people did on devices: the activity agents report | 3 |
-| [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents | 4 |
+| [api-tokens](/docs/command-line/reference/api-tokens) | API tokens for scripts, this command line and AI agents | 5 |
 | [attestation](/docs/command-line/reference/attestation) | The server's performance test and its badge | 6 |
-| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 7 |
-| [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 13 |
+| [audit](/docs/command-line/reference/audit) | The audit log and the security overview | 9 |
+| [automation](/docs/command-line/reference/automation) | Alert rules, alerts, queued device commands and alert mail | 21 |
 | [backups](/docs/command-line/reference/backups) | Full backups, the backup schedule and restores | 10 |
-| [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 30 |
-| [branding](/docs/command-line/reference/branding) | The console's look: logo, colors, profiles and fonts | 17 |
+| [billing](/docs/command-line/reference/billing) | Billing: packages, contracts, sessions, reports and the clock | 28 |
+| [branding](/docs/command-line/reference/branding) | The console's look: logo, colors, profiles and fonts | 18 |
 | [cdap](/docs/command-line/reference/cdap) | CDAP devices, their widgets and commands | 10 |
 | [cdap-studio](/docs/command-line/reference/cdap-studio) | CDAP Studio flows | 10 |
 | [chat](/docs/command-line/reference/chat) | Chat search and files | 27 |
 | [client-branding](/docs/command-line/reference/client-branding) | Name, logo and links NeoDesk Desktop and the Companion show | 2 |
-| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 9 |
+| [companion](/docs/command-line/reference/companion) | NeoDesk Companion: releases, templates, installer files and the silent install | 13 |
 | [cross-platform](/docs/command-line/reference/cross-platform) | What each device platform supports | 3 |
 | [dashboard](/docs/command-line/reference/dashboard) | The numbers on the dashboard and the server status | 6 |
 | [dataguard](/docs/command-line/reference/dataguard) | Data guard policies and the events devices report | 7 |
 | [device-control](/docs/command-line/reference/device-control) | Screen, keyboard, mouse, clipboard and terminal of a NeoDesk agent | 7 |
+| [device-fields](/docs/command-line/reference/device-fields) | Fields admins define for devices (customer, contract, warranty date) and their values | 14 |
 | [device-files](/docs/command-line/reference/device-files) | Files on a device with a NeoDesk agent | 6 |
 | [device-groups](/docs/command-line/reference/device-groups) | Device groups (manual and by tag) | 3 |
-| [device-tokens](/docs/command-line/reference/device-tokens) | Tokens that let a new device join without approval | 6 |
+| [device-tokens](/docs/command-line/reference/device-tokens) | Tokens that let a new device join without approval | 7 |
 | [devices](/docs/command-line/reference/devices) | Devices: list, details, notes, tags, bans, connection settings | 41 |
 | [enrollment](/docs/command-line/reference/enrollment) | Who may join, and devices waiting for approval | 7 |
-| [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 23 |
+| [fleet](/docs/command-line/reference/fleet) | Fleet tasks, workflows, compliance and resources | 26 |
 | [folders](/docs/command-line/reference/folders) | Folders that sort devices | 6 |
 | [generator](/docs/command-line/reference/generator) | The NeoDesk Companion generator: bundles and builds | 18 |
 | [guest-links](/docs/command-line/reference/guest-links) | Guest links that let someone without an account connect | 3 |
@@ -71,6 +72,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [keys](/docs/command-line/reference/keys) | The server's key, the client settings and the QR code | 6 |
 | [languages](/docs/command-line/reference/languages) | The console's languages and translations | 9 |
 | [mail-intake](/docs/command-line/reference/mail-intake) | Tickets by mail: the mailboxes the server reads, their test and their log | 8 |
+| [maintenance](/docs/command-line/reference/maintenance) | Maintenance windows that hold the alerts of devices while they are worked on | 8 |
 | [mesh](/docs/command-line/reference/mesh) | MeshCentral devices, groups and recordings | 16 |
 | [network](/docs/command-line/reference/network) | Network checks: targets, monitoring, ping and port tests | 15 |
 | [organizations](/docs/command-line/reference/organizations) | Organizations with their users, devices and settings | 26 |
@@ -81,8 +83,8 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [registrations](/docs/command-line/reference/registrations) | Devices that asked to register | 7 |
 | [remote](/docs/command-line/reference/remote) | Remote sessions in progress | 1 |
 | [remote-targets](/docs/command-line/reference/remote-targets) | RDP and VNC targets | 11 |
-| [reports](/docs/command-line/reference/reports) | Reports and trends | 14 |
-| [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 10 |
+| [reports](/docs/command-line/reference/reports) | Reports and trends | 15 |
+| [resource-control](/docs/command-line/reference/resource-control) | USB, disks, monitors and quotas on devices | 11 |
 | [restart](/docs/command-line/reference/restart) | Pending server restarts after a change | 6 |
 | [roles](/docs/command-line/reference/roles) | Roles and their permissions | 10 |
 | [scaling](/docs/command-line/reference/scaling) | Relay servers and scaling rules | 12 |
@@ -91,6 +93,7 @@ For an AI agent, `neodesk mcp` serves the commands as MCP tools: read only, with
 | [settings](/docs/command-line/reference/settings) | Server settings: mail, sign-in, addresses, enrollment, sessions | 55 |
 | [setup-guide](/docs/command-line/reference/setup-guide) | The setup guide a new install shows its first admin on the overview | 3 |
 | [sites](/docs/command-line/reference/sites) | Sites with their networks and relay nodes, and pinning devices and folders to a site | 11 |
+| [address-books](/docs/command-line/reference/address-books) | Shared address books, their members and each member's rule | 6 |
 | [strategies](/docs/command-line/reference/strategies) | Strategies: settings pushed to clients | 7 |
 | [support](/docs/command-line/reference/support) | Quick support sessions | 12 |
 | [tags](/docs/command-line/reference/tags) | Device tags | 3 |

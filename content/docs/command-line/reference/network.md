@@ -1,7 +1,7 @@
 ---
 title: neodesk network
 description: 15 commands. Network checks: targets, monitoring, ping and port tests.
-order: 36
+order: 38
 quoted: true
 icon: network_check
 ---
