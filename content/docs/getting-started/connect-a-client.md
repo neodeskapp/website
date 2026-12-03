@@ -302,10 +302,13 @@ Agent. The computer keeps its ID, its server and its settings.
   to install its service again and removes the old `NeoDesk Client.app`.
 
 ::: note
-The macOS builds are not notarised. On the first start macOS says it can't
-check the app: open **System Settings**, **Privacy & Security** and click
-**Open Anyway**. After each update macOS asks again for Screen Recording and
-Accessibility.
+From NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.16 on, the macOS
+builds are signed with a Developer ID and notarised, so macOS opens them
+without a warning. The first update from an older build asks for Screen
+Recording, Accessibility and Input Monitoring once more; later updates keep
+them. NeoDesk Client 1.5.0 is not notarised: on its first start macOS says it
+can't check the app, and you open **System Settings**, **Privacy & Security**
+and click **Open Anyway**.
 :::
 
 ## Links that open the app

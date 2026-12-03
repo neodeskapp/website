@@ -36,9 +36,11 @@ Back in NeoDesk, the card changes to the next permission or goes away.
 
 ## The card stays although the switch is on {#card-stays}
 
-The macOS builds are not notarised, and after an update macOS treats the new
-app as a different one: the switch in System Settings still shows on, but
-belongs to the old app. Select **NeoDesk Desktop** in the list, remove it
+Builds before NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.16 are not
+notarised. After an update from one of them, also the update to the first
+notarised build, macOS treats the new app as a different one: the switch in
+System Settings still shows on, but belongs to the old app. Updates between
+notarised builds keep the permissions. Select **NeoDesk Desktop** in the list, remove it
 with the minus button, then click **Open System Settings** on the card again
 and turn the new entry on.
 
