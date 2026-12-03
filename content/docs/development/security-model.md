@@ -41,7 +41,7 @@ Because the Curve25519 key belongs to the connection, a leaked `id_ed25519` does
 
 ### TLS
 
-With `TLS_SIGNAL=Y` and `TLS_RELAY=Y`, and a certificate in `TLS_CERT` and `TLS_KEY`, the TCP ports take TLS as well. A TLS connection starts with the byte `0x16`, which no RustDesk message does, so one port serves both kinds; the WebSocket ports then take TLS only. Every TLS listener in the server and the console requires TLS 1.2 or newer.
+With `TLS_SIGNAL=Y` and `TLS_RELAY=Y`, and a certificate in `TLS_CERT` and `TLS_KEY`, the TCP ports take TLS as well. A TLS connection starts with the byte `0x16`, which no RustDesk message does, so one port serves both kinds; the WebSocket ports then take TLS only. Every TLS listener in the server and the console requires TLS 1.2 or newer. Over TLS 1.2 the console's HTTPS and client API listeners offer only the ECDHE suites (AES-GCM, ChaCha20-Poly1305 and AES-CBC with SHA-1), no RSA key exchange and no CBC-SHA256 suites, so very old clients such as old Java or Windows XP can't connect.
 
 ### WebSocket origins
 

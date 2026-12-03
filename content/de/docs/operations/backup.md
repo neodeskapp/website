@@ -4,7 +4,7 @@ description: Was du je Installationsart sicherst, was die Konsole sichert, kalte
 order: 6
 ---
 
-Eine NeoDesk-Installation hält ihren Zustand in einer Datenbank und in einigen Dateien daneben. Diese Seite listet sie für jede Installationsart auf, erklärt, was die Seite **Sicherungen** der Konsole speichert, und zeigt, wie du eine vollständige Kopie anlegst und wiederherstellst.
+Eine NeoDesk-Installation hält ihren Zustand in einer Datenbank und in einigen Dateien daneben. Diese Seite listet sie für jede Installationsart auf, erklärt, was die Seite **Sicherungen** der Konsole speichert, und zeigt, wie du eine vollständige Kopie anlegst und wiederherstellst. Für eine tägliche verschlüsselte Kopie auf Speicher abseits des Servers, mit den Aufzeichnungen, siehe [Wiederherstellung von außerhalb](/docs/operations/backup/offsite-recovery).
 
 ## Warum die Schlüsseldatei zählt {#why-the-key-file-matters}
 

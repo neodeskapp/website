@@ -79,7 +79,7 @@ neodesk audit retention-set --days 365
 
 Every audit entry is sealed as it is written: it gets the next chain number, the hash of the entry before it, and its own SHA-256 hash over its content and that hash. If someone changes or removes an entry in the database, the entries no longer fit together, and the check finds the first one that doesn't. Entries that reached the database another way, such as from an older backup, are sealed in the order of their ID the next time the server writes one.
 
-**Check the audit log** walks the chain from the oldest entry the retention left to the newest. When every entry fits, it says how many it checked and shows **Last entry's number** and **Last entry's hash**. Note both somewhere outside NeoDesk: a later check that passes the same number with the same hash proves the entries up to it weren't rewritten.
+**Check the audit log** needs the permission **Check the audit log's hash chain**, which the admin roles have. It walks the chain from the oldest entry the retention left to the newest. When every entry fits, it says how many it checked and shows **Last entry's number** and **Last entry's hash**. Note both somewhere outside NeoDesk: a later check that passes the same number with the same hash proves the entries up to it weren't rewritten.
 
 When an entry doesn't fit, **The hash chain is broken** names it by its ID and chain number, with the reason:
 
@@ -112,7 +112,7 @@ ok: true
 sealed: 0
 ```
 
-`head` is the newest entry, and `anchor` the last one the retention deleted, 0 while it has deleted none. A broken chain ends the command with exit code 6 and the sentence naming the entry, so a scheduled check can raise an alarm.
+`head` is the newest entry, and `anchor` the last one the retention deleted, 0 while it has deleted none. After an [Erase account](/docs/people/users-and-roles#export-or-erase-a-persons-data), the entries it rewrote keep their place in the chain and are marked: the check counts them as `redacted` and checks their place, not their content, so the chain stays whole. A broken chain ends the command with exit code 6 and the sentence naming the entry, so a scheduled check can raise an alarm.
 
 #### SIEM targets
 

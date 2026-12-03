@@ -116,7 +116,7 @@ Diese gibt es schon mit `METRICS_ENABLED` allein. Alle außer `neodesk_build_inf
 
 Außer `neodesk_build_info` und `neodesk_uptime_seconds` gibt es diese nur auf dem Server, die drei Relay-Metriken auch auf Relay-Knoten.
 
-Die Client-API nimmt von einem Gerät bis zu 40 Heartbeats pro Minute an und von einer Adresse bis zu 6000 pro Minute. So passen auch viele Computer hinter einer Büroadresse. Eine IPv6-Adresse zählt als ihr /64. Ein Aufruf über einer Grenze bekommt 429 mit `Retry-After`, und das Log hat pro Adresse und Grenze eine Zeile pro Minute.
+Die Client-API nimmt von einem Gerät bis zu 40 Heartbeats pro Minute an und von einer Adresse bis zu 6000 pro Minute. So passen auch viele Computer hinter einer Büroadresse. Die übrigen Aufrufe der Apps, die ihr Gerät nennen, zählen genauso, 60 pro Minute für jedes Gerät mit derselben Obergrenze von 6000 für die Adresse; Anmeldung und Beitritt zählen weiter pro Adresse. Eine IPv6-Adresse zählt als ihr /64. Ein Aufruf über einer Grenze bekommt 429 mit `Retry-After`, und das Log hat pro Adresse und Grenze eine Zeile pro Minute.
 
 Relay-Knoten haben außerdem `neodesk_node_connected` (gauge). Der Wert ist 1, solange die Steuerverbindung des Knotens zum zentralen Server steht, und 0, solange sie fehlt.
 

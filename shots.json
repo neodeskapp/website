@@ -2460,6 +2460,74 @@
 					"wait": 1000
 				}
 			]
+		},
+		{
+			"name": "address-books",
+			"path": "/address-books",
+			"steps": [
+				{
+					"waitFor": "text=Pineapple Dental Clinic"
+				},
+				{
+					"click": "text=Pineapple Dental Clinic"
+				},
+				{
+					"waitFor": "text=Members of Pineapple Dental Clinic"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"viewport": {
+				"width": 1280,
+				"height": 1100
+			}
+		},
+		{
+			"name": "companion-pilot",
+			"path": "/devices/add",
+			"viewport": {
+				"width": 1280,
+				"height": 1400
+			},
+			"steps": [
+				{
+					"click": "role=tab[name=\"NeoDesk Companion\"]"
+				},
+				{
+					"waitFor": "text=Companion update groups"
+				},
+				{
+					"click": "text=Companion update groups"
+				},
+				{
+					"waitFor": "text=Promote Pilot to Production"
+				},
+				{
+					"scroll": "text=Companion update groups"
+				},
+				{
+					"wait": 1200
+				}
+			],
+			"clip": "details.rollout",
+			"pad": 16
+		},
+		{
+			"name": "saml-sign-in",
+			"path": "/login",
+			"signedIn": false,
+			"steps": [
+				{
+					"waitFor": "input[type=password]"
+				},
+				{
+					"waitFor": "text=Fernhill IT"
+				},
+				{
+					"wait": 600
+				}
+			]
 		}
 	]
 }

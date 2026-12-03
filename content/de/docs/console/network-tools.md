@@ -13,11 +13,19 @@ Computer nicht verbinden kann oder ein Relay nicht antwortet.
 
 Die Tools stehen in vier Tabs: **Netzwerk**, **Passwörter und Hashes**,
 **Kodierung** und **Server**. Klicke auf ein Tool, um es zu öffnen, fülle sein
-Formular aus und führe es aus; das Ergebnis steht neben dem Formular. Die Tools,
-die sich irgendwohin verbinden, nehmen Adressen in deinem privaten Netz an,
-lehnen aber Loopback-Adressen wie `localhost`, Link-Local-Adressen und die
-Metadatendienste von Clouds ab. Die Adresse merkt sich den Tab, zum Beispiel
-`/toolkit#crypto`.
+Formular aus und führe es aus; das Ergebnis steht neben dem Formular. Die
+Adresse merkt sich den Tab, zum Beispiel `/toolkit#crypto`.
+
+Die Tools, die sich irgendwohin verbinden (Ping, TCP-Portprüfung,
+Zertifikatsprüfung, HTTP-Prüfung, DNS-Abfrage und DNS-Einträge), erreichen nie
+Loopback-Adressen wie `localhost`, Link-Local-Adressen oder die
+Metadatendienste von Clouds. Adressen in deinem privaten Netz, etwa
+`192.168.1.10`, erreichen sie nur für Konten mit **Servereinstellungen
+ändern**, das Konten mit den Rollen Super-Admin, Administrator und
+Serveradministrator haben. Für alle anderen
+Konten, auch Operatoren und globale Admins, lehnen sie eine private Adresse und
+einen Namen ab, der auf eine zeigt, damit niemand über den Server in das Netz
+schaut, in dem er steht. Für Wake-on-LAN gilt diese Grenze nicht.
 
 ## Die Tools {#the-tools}
 

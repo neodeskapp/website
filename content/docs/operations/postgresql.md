@@ -93,6 +93,8 @@ For a database on another machine, create the role and the database there, set `
 
 The move copies every table of the server and the console into PostgreSQL with their ids, after it has created the tables itself. Before it starts, it saves a copy of the SQLite file next to it as `db_v2_backup_<time>.sqlite3`. It refuses a database that holds rows already, unless you allow it to replace everything in it.
 
+Move with 4.0.0-rc.1 or newer: update the install while it still runs on SQLite, then move it. Up to 3.7.0-rc.1 the move stopped with leftovers on any install whose console had started once, because it didn't create the tables of the console's features.
+
 ### Docker with the script
 
 ```bash

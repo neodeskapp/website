@@ -135,7 +135,8 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 | `SESSION_IDLE_WARN_MS` | `60000` | Wie lange vor dem Ende durch Inaktivität die Konsole warnt. |
 | `SESSION_REMEMBER_MAX_AGE` | `2592000000` | Millisekunden, die eine Anmeldung mit **Angemeldet bleiben** hält: Ihr Cookie überdauert den Browser, und die Sitzung endet so lange nach der Anmeldung, ohne Ende durch Inaktivität. Mindestens `SESSION_MAX_AGE`, höchstens 90 Tage; `0` blendet **Angemeldet bleiben** aus. |
 | `SESSION_MAX_PER_USER` | nicht gesetzt | Sitzungen, die ein Konto gleichzeitig haben darf. Solange der Wert nicht gesetzt ist, entscheidet **Eine Sitzung pro Konto** unter **Einstellungen**, **Anmeldung**: 1, wenn es eingeschaltet ist, sonst 10. Ein Wert hier entscheidet stattdessen und sperrt diesen Schalter. Eine weitere Anmeldung über die Grenze hinaus beendet die Sitzung, die am längsten nicht aktiv war; `0` erlaubt beliebig viele. Siehe [Dein Konto](/docs/people/your-account). |
-| `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, an, `30` | Anmeldesitzungen von RustDesk-Clients. Werte, die unter **Einstellungen**, **Anmeldung** gespeichert sind, gewinnen. |
+| `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, an, `30` | Anmeldesitzungen der Apps, auch von Apps, die die Adresse der Konsole als API-Server nutzen. Werte, die unter **Einstellungen**, **Anmeldung** gespeichert sind, gewinnen. |
+| `NEODESK_COMPANION_AUTO_IMPORT` | an | `off` hält die Konsole davon ab, alle 6 Stunden neue Releases von NeoDesk Companion zu importieren; siehe [Companion-Updates](/docs/console/companion#updates). |
 | `DEFAULT_LANGUAGE` | `en` | Sprache für einen Browser, der keine verlangt. |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` oder `debug`, für den ganzen Prozess. Die env-Datei der Installer setzt `info`. |
 | `LOG_FORMAT` | `text` | `text` oder `json`. |
@@ -222,9 +223,9 @@ unter **Einstellungen**, **Zeit** setzen; siehe
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
-| `BILLING_REQUIRE_WORK_REPORT` | aus | An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Aus: Sie wird abgeschlossen, wenn sie endet. |
-| `BILLING_ROUNDING_MINUTES` | `1` | Der Schritt, auf den Sitzungen aufgerundet werden, für Pakete ohne eigenen Schritt. |
-| `BILLING_TIMEZONE` | die Zeitzone des Servers, sonst UTC | Die Zeitzone, in der ein Abrechnungsmonat beginnt und endet, etwa `Europe/Berlin`. |
+| `BILLING_REQUIRE_WORK_REPORT` | aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
+| `BILLING_ROUNDING_MINUTES` | `1` | Der erste Wert von **Rundung neuer Pakete** unter Abrechnung, **Abrechnungseinstellungen**: der Schritt, mit dem ein neues Paket startet. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
+| `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Ersetzt `BILLING_TIMEZONE`, das nicht mehr gelesen wird. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |

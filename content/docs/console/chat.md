@@ -91,9 +91,14 @@ keeps what you write. The warning doesn't show while NeoDesk Desktop or the
 Companion on the computer holds the chat open, or while the computer runs an
 agent that takes chat messages.
 
-The chat window comes with NeoDesk Desktop releases after 1.5.0-rc.7.
-With 1.5.0-rc.7 or older, and with a RustDesk client, the person can only read
-and answer inside a remote session.
+The chat window needs NeoDesk Desktop 1.6.0-rc.2 or NeoDesk Companion 0.0.15
+or newer: the server speaks version 3 of the chat protocol, with times as
+RFC 3339 text and sizes in bytes. Older apps ask for version 2, which the
+server refuses with `update_required`; they show no chat and ask again after
+an hour. With an older app, and with a RustDesk client, the person can only
+read and answer inside a remote session. Apps of your own that use the chat
+socket ask for `?v=3`, as described in the server's
+[PROTOCOL.md](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md).
 
 [NeoDesk Companion](/docs/console/companion) keeps the chat open while it is
 installed: the person reads and answers under **Messages** and gets a

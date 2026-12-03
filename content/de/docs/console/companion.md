@@ -170,16 +170,49 @@ läuft.
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
   **NeoDesk Companion**. Willst du Updates zurückhalten, schaltest du
   **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
-  importieren geht dann weiterhin. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
+  importieren geht dann weiterhin. `NEODESK_COMPANION_AUTO_IMPORT=off` in der
+  Konfiguration des Servers hält den Import aus, und der Tab sagt das. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
   Release, auf das die Companions aktualisieren, und wie viele Companions
   welche Version haben.
 - **Der Companion prüft, was er bekommt.** Er nimmt ein Update nur, wenn die
   Signatur des Releases zu dem Schlüssel passt, der in die App eingebaut ist,
   und die Version neuer ist als seine eigene. Ein Server kann ihm keine
-  anderen Dateien und keine ältere Version unterschieben.
+  anderen Dateien unterschieben, und eine ältere Version nur, wenn du eine
+  Gruppe zurückrollst (siehe [Pilotgruppen](#pilot-groups)).
 - **Die Richtlinie entscheidet.** Ist **Updates automatisch installieren** in
   den [Richtlinien](/docs/console/policies) einer Organisation aus,
   aktualisieren sich ihre Companions nicht.
+
+### Pilotgruppen {#pilot-groups}
+
+**Update-Gruppen für Companion** am Ende des Tabs **NeoDesk Companion** lässt
+einige Computer ein Release testen, bevor die übrigen es bekommen.
+
+![Update-Gruppen für Companion mit companion-v0.0.15 für die Pilotgruppe festgelegt, keiner Version für die Produktion und den Companions ohne Gruppe bei automatischen Updates](shot:companion-pilot) Ein
+Companion ist in einer von drei Gruppen:
+
+- **Ohne Gruppe**, wo jeder Companion anfängt: Er nimmt das neueste Release,
+  das der Server importiert hat, wie oben.
+- **Pilotgruppe** und **Produktion**: Er nimmt das Release, das für seine
+  Gruppe festgelegt ist, und keins, solange die Gruppe keins hat.
+
+Einer Gruppe zuweisen kannst du einen Companion, sobald er sich mit einer
+Version gemeldet hat, die Gruppen kennt, ab 0.0.15. So testest du ein
+Release:
+
+1. Setz unter **Installierte Companions** die **Update-Gruppe** der
+   Testcomputer auf **Pilotgruppe** und die der übrigen auf **Produktion**.
+2. Wähle in der Zeile **Pilotgruppe** ein signiertes Release und klicke auf
+   **Version festlegen**. Die Companions der Pilotgruppe installieren es;
+   **Update-Ergebnis** zeigt, wie viele die festgelegte Version haben, noch
+   warten oder gescheitert sind.
+3. Sobald ein Computer der Pilotgruppe das Release hat, legt **Pilotversion
+   für Produktion übernehmen** denselben Build für die Produktion fest.
+
+Um zurückzugehen, wähle in der Zeile einer Gruppe ein älteres Release und
+klicke auf **Rollback freigeben**. Nachdem du bestätigt hast, dürfen die
+Companions der Gruppe mit dem aktuellen Release das ältere installieren; die
+Zeile sagt, ab welcher Version der Rollback freigegeben ist.
 
 Unter macOS aktualisiert sich der Companion über seinen Hintergrunddienst,
 denselben, den NeoDesk Desktop dort nutzt. Sein Fenster bietet mit
@@ -212,10 +245,9 @@ geben weiter die Releases aus, die mit deinem Schlüssel signiert sind.
 
 Was sich nicht selbst aktualisiert:
 
-- Ein Companion aus einem Release, das noch keinen Updater hatte. Installiere
-  ihn einmal neu mit dem MSI (siehe
-  [Still installieren](#install-it-silently)); danach aktualisiert er sich
-  selbst.
+- Ein Companion 0.0.14 oder älter. Installiere ihn einmal neu mit dem MSI
+  (siehe [Still installieren](#install-it-silently)); ab 0.0.15 aktualisiert
+  er sich selbst.
 - Releases, die dein Server importiert hat, bevor er Updates anbot. Die
   Companions aktualisieren sich ab dem nächsten Release, das er importiert.
 - Ein Companion unter macOS ohne seinen Hintergrunddienst.

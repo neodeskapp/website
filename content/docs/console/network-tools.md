@@ -15,10 +15,18 @@ or a relay doesn't answer.
 
 The tools sit in four tabs: **Network**, **Passwords and hashes**,
 **Encoding** and **Server**. Click a tool to open it, fill in its form and run
-it; the result shows next to the form. The tools that connect somewhere take
-addresses in your private network, but refuse loopback addresses such as
-`localhost`, link-local addresses and cloud metadata services. The address keeps the tab, for example
+it; the result shows next to the form. The address keeps the tab, for example
 `/toolkit#crypto`.
+
+The tools that connect somewhere (ping, TCP port check, certificate check, HTTP
+check, DNS lookup and DNS records) never reach loopback addresses such as
+`localhost`, link-local addresses or cloud metadata services. Addresses in
+your private network, such as `192.168.1.10`, they reach only for accounts
+with **Change server settings**, which Super admin, Administrator and Server
+admin accounts have. For every other account, operators and global admins
+included, they refuse a private address and a name that resolves to one, so
+the server can't be used to look into the network it stands in. Wake-on-LAN
+has no such limit.
 
 ## The tools
 

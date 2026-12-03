@@ -30,6 +30,11 @@ Lade das Paket für dein System von der
 herunter und installiere es. Der Dienst startet sofort und bei jedem
 Hochfahren.
 
+NeoDesk Headless hat noch kein Release: Die Releases von NeoDesk Desktop und
+NeoDesk Companion enthalten seine Pakete nicht. Bis das erste erscheint,
+funktioniert die Seite der Konsole, die hier beschrieben ist, aber auf dem
+Server gibt es nichts zu installieren.
+
 ```sh
 # Debian, Ubuntu
 sudo apt install ./neodesk-headless_*_amd64.deb

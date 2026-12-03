@@ -6,7 +6,7 @@ related: /docs/operations/updating, /docs/operations/postgresql
 icon: backup
 ---
 
-A NeoDesk install keeps its state in a database and in a few files next to it. This page lists them for each install type, explains what the console's **Backups** page saves, and shows how to make and restore a full copy.
+A NeoDesk install keeps its state in a database and in a few files next to it. This page lists them for each install type, explains what the console's **Backups** page saves, and shows how to make and restore a full copy. For a daily encrypted copy on storage away from the server, recordings included, see [Off-site recovery](/docs/operations/backup/offsite-recovery).
 
 ## Why the key file matters
 

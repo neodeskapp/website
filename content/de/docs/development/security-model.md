@@ -40,7 +40,7 @@ Weil der Curve25519-Schlüssel zur Verbindung gehört, öffnet ein geleaktes `id
 
 ### TLS {#tls}
 
-Mit `TLS_SIGNAL=Y` und `TLS_RELAY=Y` und einem Zertifikat in `TLS_CERT` und `TLS_KEY` nehmen die TCP-Ports auch TLS an. Eine TLS-Verbindung beginnt mit dem Byte `0x16`, mit dem keine RustDesk-Nachricht beginnt, deshalb bedient ein Port beide Arten; die WebSocket-Ports nehmen dann nur noch TLS an. Jeder TLS-Listener im Server und in der Konsole verlangt TLS 1.2 oder neuer.
+Mit `TLS_SIGNAL=Y` und `TLS_RELAY=Y` und einem Zertifikat in `TLS_CERT` und `TLS_KEY` nehmen die TCP-Ports auch TLS an. Eine TLS-Verbindung beginnt mit dem Byte `0x16`, mit dem keine RustDesk-Nachricht beginnt, deshalb bedient ein Port beide Arten; die WebSocket-Ports nehmen dann nur noch TLS an. Jeder TLS-Listener im Server und in der Konsole verlangt TLS 1.2 oder neuer. Über TLS 1.2 bieten der HTTPS-Listener der Konsole und der Listener der Client-API nur die ECDHE-Suiten an (AES-GCM, ChaCha20-Poly1305 und AES-CBC mit SHA-1), keinen RSA-Schlüsselaustausch und keine CBC-SHA256-Suiten, deshalb können sich sehr alte Clients wie altes Java oder Windows XP nicht verbinden.
 
 ### WebSocket-Origins {#websocket-origins}
 

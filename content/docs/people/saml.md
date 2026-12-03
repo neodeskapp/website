@@ -78,6 +78,8 @@ When the test fails, it shows the reason the console refused the answer.
 
 The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
 
+![The sign-in page with the password form, Sign in with a passkey and, below it, the SAML button Sign in with Fernhill IT](shot:saml-sign-in)
+
 The sign-in must finish within 10 minutes of the click, in the same browser.
 
 | Message on the sign-in page | Meaning |

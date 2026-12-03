@@ -76,6 +76,9 @@ hinzu, bis zu 20.000 Zeichen. HTML-Tags, `@import`, `expression()`,
 `behavior`, `-moz-binding`, Event-Attribute sowie Script- und Data-Adressen
 sind nicht erlaubt. Ein falscher Wert kann das Aussehen der Konsole und der
 Anmeldeseite verderben.
+Die Seiten für Schnellhilfe und Einladungen laden es nicht, eine Person mit
+einem Support-Link sieht die Seite also immer so, wie NeoDesk sie zeichnet,
+mit der Adresse, von der der Link kommt.
 
 ## Gespeicherte Erscheinungsbilder {#saved-appearances}
 

@@ -95,9 +95,15 @@ Der Server hebt auf, was du schreibst. Die Warnung erscheint nicht, solange
 NeoDesk Desktop oder der Companion auf dem Computer den Chat offen hält oder
 auf dem Computer ein Agent läuft, der Chatnachrichten annimmt.
 
-Das Chatfenster kommt mit Releases von NeoDesk Desktop nach 1.5.0-rc.7.
-Mit 1.5.0-rc.7 oder älter und mit einem RustDesk-Client kann die Person nur in
-einer Fernsitzung lesen und antworten.
+Das Chatfenster braucht NeoDesk Desktop 1.6.0-rc.2 oder NeoDesk Companion
+0.0.15 oder neuer: Der Server spricht Version 3 des Chat-Protokolls, mit
+Zeiten als RFC-3339-Text und Größen in Bytes. Ältere Apps fragen nach Version
+2, die der Server mit `update_required` ablehnt; sie zeigen keinen Chat und
+fragen nach einer Stunde wieder. Mit einer älteren App und mit einem
+RustDesk-Client kann die Person nur in einer Fernsitzung lesen und antworten.
+Eigene Apps, die den Chat-Socket nutzen, fragen nach `?v=3`, wie in der
+[PROTOCOL.md](https://github.com/neodeskapp/neodesk/blob/main/neodesk-server/console/routes/chat/PROTOCOL.md)
+des Servers beschrieben.
 
 [NeoDesk Companion](/docs/console/companion) hält den Chat offen, solange
 er installiert ist: Die Person liest und antwortet unter **Nachrichten** und

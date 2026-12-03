@@ -340,19 +340,19 @@ Zustellung:
 
 ```text quoted
 attempts: 1
-created_ms: 1795991276534
-duration_ms: 8
+created_at: 29 Nov 2026, 23:27 CET
+duration_ms: 0 secs
 event_id: evt_01a2296c-0bc3-7094-81a9-7ceea2272d47
 event_type: webhook.test
 id: dlv_01a2296c-0bf6-7b95-b5a8-9450a23c352a
 last_error:
 last_status: 0
-next_ms: 0
+next_attempt_at: -
 response_excerpt:
 sink: endpoints
 status: succeeded
 target_id: db59dab7-1f37-4e4b-b76b-9ec0b0ef5b30
-updated_ms: 1795991276611
+updated_at: 29 Nov 2026, 23:27 CET
 ```
 
 `status: succeeded` heißt, dass der Empfänger die Nachricht über TLS

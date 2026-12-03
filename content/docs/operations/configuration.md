@@ -136,8 +136,9 @@ The first six are the first defaults of **Connection strategy** under **Settings
 | `SESSION_IDLE_WARN_MS` | `60000` | How long before the idle end the console warns. |
 | `SESSION_REMEMBER_MAX_AGE` | `2592000000` | Milliseconds a sign-in with **Remember me** lasts: its cookie outlives the browser, and the session ends this long after sign-in, without the idle end. At least `SESSION_MAX_AGE`, at most 90 days; `0` hides **Remember me**. |
 | `SESSION_MAX_PER_USER` | not set | Sessions one account may have at once. While it is not set, **One session per account** under **Settings**, **Sign-in** decides: 1 when it is on, 10 when it is off. A value here decides instead and locks that switch. A new sign-in beyond the limit ends the least recently active session; `0` allows any number. See [Your account](/docs/people/your-account). |
-| `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, on, `30` | Sign-in sessions of RustDesk clients. Values saved under **Settings**, **Sign-in** win. |
+| `CLIENT_SESSION_EXPIRY_DAYS`, `CLIENT_SESSION_SLIDING`, `CLIENT_SESSION_MAX_DAYS` | `7`, on, `30` | Sign-in sessions of the apps, also of apps that use the console's address as their API server. Values saved under **Settings**, **Sign-in** win. |
 | `DEFAULT_LANGUAGE` | `en` | Language for a browser that asks for none. |
+| `NEODESK_COMPANION_AUTO_IMPORT` | on | `off` keeps the console from importing new NeoDesk Companion releases every 6 hours; see [Companion updates](/docs/console/companion#updates). |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug`, for the whole process. The installers' env file sets `info`. |
 | `LOG_FORMAT` | `text` | `text` or `json`. |
 
@@ -222,9 +223,9 @@ on. The clock settings and the time zone can also be set under **Settings**,
 
 | Variable | Default | What it does |
 |---|---|---|
-| `BILLING_REQUIRE_WORK_REPORT` | off | On: an ended billed session waits for a work report. Off: it is closed when it ends. |
-| `BILLING_ROUNDING_MINUTES` | `1` | The step sessions are rounded up to, for packages without a step of their own. |
-| `BILLING_TIMEZONE` | the server's time zone, else UTC | The time zone a billing month starts and ends in, such as `Europe/Berlin`. |
+| `BILLING_REQUIRE_WORK_REPORT` | off | The first value of **Work report required** under Billing, **Billing settings**. On: an ended billed session waits for a work report. Once the setting is saved in the console, the console's value counts. |
+| `BILLING_ROUNDING_MINUTES` | `1` | The first value of **Rounding of new packages** under Billing, **Billing settings**: the step a new package starts with. Once the setting is saved in the console, the console's value counts. |
+| `SERVER_TIMEZONE` | `UTC` | The server's time zone, an IANA name such as `Europe/Berlin`: billing months, maintenance windows, scheduled reports and backups, alert mails and fleet schedules count in it. An unknown name stops the server at start. Replaces `BILLING_TIMEZONE`, which is no longer read. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | The time servers the server checks its clock against, comma-separated. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | on | Refuse sessions to devices with a support package while the clock is not synchronized. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | How far the clock may be off, in milliseconds, before it counts as not synchronized. |

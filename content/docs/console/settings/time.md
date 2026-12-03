@@ -1,15 +1,14 @@
 ---
 title: Time settings
-description: Choose the time zone that decides when a billing month starts, and the time servers the server checks its clock against.
+description: Set the server's time zone, which billing, maintenance windows, reports and backups count in, and the time servers that keep its clock right.
 order: 4
 icon: schedule
 related: /docs/console/billing, /docs/project/privacy
 ---
 
-**Settings**, **Time** holds two things billing depends on: the time zone in
-which a billing month starts and ends, and how the server keeps its clock
-correct. The tab needs **Change server settings**, which Super admin and Server
-admin accounts have by default.
+**Settings**, **Time** holds the server's time zone and how the server keeps
+its clock correct. The tab needs **Change server settings**, which Super admin
+and Server admin accounts have by default.
 
 ![The Time tab with the billing time zone, the time servers and, beside them, the current billing period and the server clock](shot:settings-time)
 
@@ -18,19 +17,30 @@ file, which the console writes when you save. In Docker the server keeps them
 in its database. Each row says where its value comes from and has **Reset to
 default** once it is set here.
 
-## Billing time zone
+## Server time zone {#billing-time-zone}
 
-**Time zone** decides when a billing month starts and ends. At midnight on the
-1st in this time zone the billing period closes and a new one starts; sessions
-that are open then are not interrupted, and their time is split between the
-two months. The row shows the zone's offset and the time there now.
+**Server time zone** is the zone of everything the server schedules or counts
+by day: billing periods, maintenance windows, scheduled reports and backups,
+alert and summary mails, fleet schedules, workflow times, ticket due times and
+the dates in export file names. A maintenance window, a notification channel
+or a person with a time zone of its own keeps it.
 
-- **Use the server's time zone** picks the zone the server runs in.
+At midnight in this zone a new day starts, and at midnight on the 1st a new
+billing period. Sessions that are open then are not interrupted, and their time
+is split between the two months. The row shows the zone's offset and the time
+there now.
+
+- **Use the operating system's time zone** fills in the zone the server's
+  operating system reports.
 - **My time zone is not in the list** takes a name such as `Europe/Berlin` or
   `America/New_York`, which replaces the choice in the list.
 
-Without a choice the server uses its own time zone, or UTC when it has none.
-The env file's name for this is `BILLING_TIMEZONE`.
+Without a choice the server uses UTC. It doesn't read the zone of its process,
+so `TZ` and `/etc/localtime` don't change it. The env file's name for this is
+`SERVER_TIMEZONE`; an unknown name there stops the server at start with a
+message that names the variable. `BILLING_TIMEZONE`, its name up to 3.7.0-rc.1, is no
+longer read: a server that still has it logs a warning and uses UTC until
+`SERVER_TIMEZONE` is set.
 
 **Billing period** beside the form shows the current period and when the next
 one starts, in the zone chosen in the form, also before you save.

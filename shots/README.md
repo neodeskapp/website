@@ -35,8 +35,11 @@ list, and some pictures of the docs are not in it (see below).
   release, notification channels, webhooks, alert rules, network targets,
   fleet tasks, maintenance windows, device fields and their values, a custom
   role, sites, SIEM targets, recording rules, a saved report, the feedback
-  form, and tickets that computers opened through the client API with their
-  device tokens. Run it once on a fresh console.
+  form, tickets that computers opened through the client API with their
+  device tokens, SAML with a made-up identity provider (`saml-idp.xml`, a
+  public certificate only), two shared address books and a Pilot pin of the
+  imported Companion release. Run it once on a fresh console;
+  `node shots/data.ts <step> ...` runs only the named steps.
 - `home.ts` takes the console pictures of the home page.
 
 Every picture comes in light and dark from the same data and size. Look at

@@ -92,6 +92,8 @@ Für eine Datenbank auf einem anderen Rechner legst du Rolle und Datenbank dort 
 
 Der Umzug legt die Tabellen in PostgreSQL selbst an und kopiert dann jede Tabelle von Server und Konsole mit ihren IDs dorthin. Bevor er beginnt, speichert er eine Kopie der SQLite-Datei daneben als `db_v2_backup_<time>.sqlite3`. Eine Datenbank, die schon Zeilen enthält, lehnt er ab, außer du erlaubst ihm, alles darin zu ersetzen.
 
+Zieh mit 4.0.0-rc.1 oder neuer um: Aktualisiere die Installation, solange sie noch auf SQLite läuft, und zieh sie dann um. Bis 3.7.0-rc.1 brach der Umzug bei jeder Installation, deren Konsole einmal gestartet war, mit Resten ab, weil er die Tabellen der Funktionen der Konsole nicht anlegte.
+
 ### Docker mit dem Skript {#docker-with-the-script}
 
 ```bash

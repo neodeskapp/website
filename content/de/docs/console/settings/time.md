@@ -1,14 +1,13 @@
 ---
 title: Zeiteinstellungen
-description: Die Zeitzone wählen, in der ein Abrechnungsmonat beginnt, und die Zeitserver, mit denen der Server seine Uhr vergleicht.
+description: Die Zeitzone des Servers für Abrechnung, Wartungsfenster, Berichte und Sicherungen festlegen, und die Zeitserver, die seine Uhr richtig halten.
 order: 4
 ---
 
-**Einstellungen**, **Zeit** enthält zwei Dinge, von denen die Abrechnung
-abhängt: die Zeitzone, in der ein Abrechnungsmonat beginnt und endet, und wie
-der Server seine Uhr richtig hält. Der Tab braucht **Servereinstellungen
-ändern**, das Konten mit den Rollen Super-Admin und Serveradministrator
-standardmäßig haben.
+**Einstellungen**, **Zeit** enthält die Zeitzone des Servers und wie der
+Server seine Uhr richtig hält. Der Tab braucht **Servereinstellungen ändern**,
+das Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig
+haben.
 
 ![Der Tab Zeit mit der Zeitzone für die Abrechnung, den Zeitservern und daneben dem aktuellen Abrechnungszeitraum und der Serveruhr](shot:settings-time)
 
@@ -17,20 +16,31 @@ env-Datei des Servers, die die Konsole beim Speichern schreibt. In Docker
 bewahrt der Server sie in seiner Datenbank auf. Jede Zeile sagt, woher ihr Wert
 kommt, und hat **Auf Standard zurücksetzen**, sobald er hier gesetzt ist.
 
-## Zeitzone für die Abrechnung {#billing-time-zone}
+## Zeitzone des Servers {#billing-time-zone}
 
-**Zeitzone** legt fest, wann ein Abrechnungsmonat beginnt und endet. Um
-Mitternacht am 1. in dieser Zeitzone schließt der Abrechnungszeitraum, und ein
-neuer beginnt; Sitzungen, die dann offen sind, werden nicht unterbrochen, und
-ihre Zeit wird auf beide Monate aufgeteilt. Die Zeile zeigt die Abweichung der
-Zone und die Uhrzeit dort.
+**Zeitzone des Servers** ist die Zone von allem, was der Server plant oder nach
+Tagen zählt: Abrechnungszeiträume, Wartungsfenster, geplante Berichte und
+Sicherungen, Alarm- und Zusammenfassungs-Mails, Flottenpläne, Zeiten in
+Workflows, Fälligkeiten von Tickets und die Daten in den Namen exportierter
+Dateien. Ein Wartungsfenster, ein Benachrichtigungskanal oder eine Person mit
+eigener Zeitzone behält diese.
 
-- **Zeitzone des Servers verwenden** wählt die Zone, in der der Server läuft.
+Um Mitternacht in dieser Zone beginnt ein neuer Tag, um Mitternacht am 1. ein
+neuer Abrechnungszeitraum. Sitzungen, die dann offen sind, werden nicht
+unterbrochen, und ihre Zeit wird auf beide Monate aufgeteilt. Die Zeile zeigt
+die Abweichung der Zone und die Uhrzeit dort.
+
+- **Zeitzone des Betriebssystems verwenden** trägt die Zone ein, die das
+  Betriebssystem des Servers meldet.
 - **Meine Zeitzone steht nicht in der Liste** nimmt einen Namen wie
   `Europe/Berlin` oder `America/New_York`, der die Auswahl in der Liste ersetzt.
 
-Ohne Auswahl nimmt der Server seine eigene Zeitzone, oder UTC, wenn er keine
-hat. In der env-Datei heißt die Einstellung `BILLING_TIMEZONE`.
+Ohne Auswahl nimmt der Server UTC. Die Zeitzone seines Prozesses liest er
+nicht, `TZ` und `/etc/localtime` ändern sie also nicht. In der env-Datei heißt
+die Einstellung `SERVER_TIMEZONE`; ein unbekannter Name dort hält den Server
+beim Start mit einer Meldung an, die die Variable nennt. `BILLING_TIMEZONE`,
+ihr Name bis 3.7.0-rc.1, wird nicht mehr gelesen: Ein Server, der ihn noch hat,
+schreibt eine Warnung ins Log und nimmt UTC, bis `SERVER_TIMEZONE` gesetzt ist.
 
 **Abrechnungszeitraum** neben dem Formular zeigt den aktuellen Zeitraum und
 wann der nächste beginnt, in der Zone aus dem Formular, auch vor dem Speichern.

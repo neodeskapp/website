@@ -78,7 +78,7 @@ neodesk audit retention-set --days 365
 
 Jeder Audit-Eintrag wird beim Schreiben versiegelt: Er bekommt die nächste Kettennummer, den Hash des Eintrags davor und seinen eigenen SHA-256-Hash über seinen Inhalt und diesen Hash. Ändert oder entfernt jemand einen Eintrag in der Datenbank, passen die Einträge nicht mehr zusammen, und die Prüfung findet den ersten, der nicht passt. Einträge, die auf anderem Weg in die Datenbank kamen, etwa aus einer älteren Sicherung, versiegelt der Server in der Reihenfolge ihrer ID, sobald er den nächsten Eintrag schreibt.
 
-**Audit-Protokoll prüfen** geht die Kette vom ältesten Eintrag, den die Aufbewahrung übrig gelassen hat, bis zum neuesten durch. Passt jeder Eintrag, sagt die Prüfung, wie viele sie geprüft hat, und zeigt **Nummer des letzten Eintrags** und **Hash des letzten Eintrags**. Notiere beides außerhalb von NeoDesk: Kommt eine spätere Prüfung mit demselben Hash an derselben Nummer vorbei, ist belegt, dass die Einträge bis dahin nicht umgeschrieben wurden.
+**Audit-Protokoll prüfen** braucht die Berechtigung **Hash-Kette des Audit-Protokolls prüfen**, die die Admin-Rollen haben. Die Prüfung geht die Kette vom ältesten Eintrag, den die Aufbewahrung übrig gelassen hat, bis zum neuesten durch. Passt jeder Eintrag, sagt die Prüfung, wie viele sie geprüft hat, und zeigt **Nummer des letzten Eintrags** und **Hash des letzten Eintrags**. Notiere beides außerhalb von NeoDesk: Kommt eine spätere Prüfung mit demselben Hash an derselben Nummer vorbei, ist belegt, dass die Einträge bis dahin nicht umgeschrieben wurden.
 
 Passt ein Eintrag nicht, nennt **Die Hash-Kette ist unterbrochen** ihn mit seiner ID und Kettennummer und dem Grund:
 
@@ -111,7 +111,7 @@ ok: true
 sealed: 0
 ```
 
-`head` ist der neueste Eintrag und `anchor` der letzte, den die Aufbewahrung gelöscht hat, 0, solange sie keinen gelöscht hat. Bei einer unterbrochenen Kette endet der Befehl mit dem Exit-Code 6 und dem Satz, der den Eintrag nennt, sodass eine geplante Prüfung Alarm schlagen kann.
+`head` ist der neueste Eintrag und `anchor` der letzte, den die Aufbewahrung gelöscht hat, 0, solange sie keinen gelöscht hat. Nach einem [Restlos löschen](/docs/people/users-and-roles#export-or-erase-a-persons-data) eines Kontos behalten die Einträge, die es umgeschrieben hat, ihren Platz in der Kette und sind markiert: Die Prüfung zählt sie als `redacted` und prüft ihren Platz, nicht ihren Inhalt, sodass die Kette vollständig bleibt. Bei einer unterbrochenen Kette endet der Befehl mit dem Exit-Code 6 und dem Satz, der den Eintrag nennt, sodass eine geplante Prüfung Alarm schlagen kann.
 
 #### SIEM-Ziele {#siem-targets}
 

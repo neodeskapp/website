@@ -17,6 +17,8 @@ You need a role that may create accounts: Super admin, Administrator or Global a
 2. Choose how the person gets a password:
    - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
    - **Set a password now**: enter a **Username** of 3 to 64 characters (letters, digits, dot, underscore, at sign or hyphen) and a **Password** that meets the [password rules](#password-rules), and pass the password on yourself. Optionally enter an **Email**.
+
+   A username that differs from another account's only in letter case, such as `Anna` next to `anna`, is refused, also when LDAP, OIDC, SAML or SCIM make or rename the account. Pairs that exist from before keep working, and the server names them in its log at every start so you can rename one.
 3. Pick a **Role**. The list only offers roles you may give (see [who can give which role](#who-can-give-which-role)).
 4. Under **Device access**, choose what the person may see (see [which devices a user sees](#which-devices-a-user-sees)).
 5. Click **Send invite** or **Create user**.
@@ -27,7 +29,7 @@ Accounts added here sign in with a password. Accounts for [LDAP](/docs/people/ld
 
 ## Change a user
 
-A click on the row opens the person's page, with their profile, sign-in, devices and organizations, and activity, and the same actions as the row menu. To change the account, choose **Edit…** in the row menu. The sheet shows the username and how the account signs in. Change the **Email**, **Role** or **Device access** and click **Save**. To set a new password for a password account, type it in **New password**, or leave the field empty to keep the current one. For other people's accounts the sheet also has:
+A click on the row opens the person's page, with their profile, sign-in, devices and organizations, and activity, and the same actions as the row menu. To change the account, choose **Edit…** in the row menu. The sheet shows the username and how the account signs in. Change the **Email**, **Role** or **Device access** and click **Save**. To set a new password for a password account, type it in **New password**, or leave the field empty to keep the current one. Your own email address and password don't change here: change them under [Your account](/docs/people/your-account), which asks for your password. For other people's accounts the sheet also has:
 
 - **End date**: on this date the account is disabled, for example when a contract ends. Admins who may change the account get a notice a week before. Leave it empty for no end date.
 - **Keep this account even when it isn't used**: for service accounts, so the rule that disables accounts that don't sign in leaves it alone.
@@ -250,4 +252,4 @@ An account can be signed in on up to 10 browsers and devices at once, and a sign
 | `API_IP_RATE_LIMIT` | `30` | Failed sign-ins from one address that block the address. |
 | `API_ATTEMPT_WINDOW` | `15` | Minutes in which the failed sign-ins are counted. |
 
-How long the RustDesk client stays signed in is set separately under **Settings**, **Sign-in**, **RustDesk client sessions**: 7 days by default, renewed while the client is in use, for 30 days at most.
+How long the RustDesk client stays signed in is set separately under **Settings**, **Sign-in**, **RustDesk client sessions**: 7 days by default, renewed while the client is in use (**Extend session on activity**), for 30 days at most (**Maximum session lifetime**). This holds whether the app talks to the API port or uses the console's address as its API server.
