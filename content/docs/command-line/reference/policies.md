@@ -22,7 +22,7 @@ neodesk policies attestation <deviceId> [flags]
 |---|---|
 | `<deviceId>` | The device ID |
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/attestation/{deviceId}`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/attestation/{deviceId}`.
 
 ## neodesk policies attestations
 
@@ -32,7 +32,7 @@ List what devices reported about their state.
 neodesk policies attestations [flags]
 ```
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/attestation`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/attestation`.
 
 ## neodesk policies audit
 
@@ -46,7 +46,7 @@ neodesk policies audit <orgId> [flags]
 |---|---|
 | `<orgId>` | The organization ID |
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/policies/{orgId}/audit`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/policies/{orgId}/audit`.
 
 ## neodesk policies connection-clear
 
@@ -91,7 +91,7 @@ neodesk policies effective <orgId> <deviceId> [flags]
 | `<orgId>` | The organization ID |
 | `<deviceId>` | The device ID |
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/policies/{orgId}/effective/{deviceId}`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/policies/{orgId}/effective/{deviceId}`.
 
 ## neodesk policies features-clear
 
@@ -135,7 +135,7 @@ neodesk policies get <orgId> [flags]
 |---|---|
 | `<orgId>` | The organization ID |
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/policies/{orgId}`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/policies/{orgId}`.
 
 ## neodesk policies network-clear
 
@@ -179,7 +179,7 @@ neodesk policies resolved <orgId> [flags]
 |---|---|
 | `<orgId>` | The organization ID |
 
-Needs an admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/policies/{orgId}/resolved`.
+Needs an admin role, and a full API token; only reads. Calls `GET /api/panel/policies/{orgId}/resolved`.
 
 ## neodesk policies security-clear
 
