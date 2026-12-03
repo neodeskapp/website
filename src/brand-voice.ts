@@ -138,7 +138,7 @@ const S: Record<string, VoiceStrings> = {
 		rustdeskDont: 'NeoDesk, the official RustDesk server.',
 		germanTitle: 'In German',
 		german: [
-			'The website and the docs say <i>du</i>. The console says <i>Sie</i>.',
+			'The website, the docs and the console say <i>du</i>.',
 			'The same rules apply: sentence case, short sentences, no exclamation marks. Keep the product\'s terms as the German console shows them.'
 		]
 	},
@@ -184,10 +184,10 @@ const S: Record<string, VoiceStrings> = {
 			['Eine Schaltfläche nennt die Aktion und die Sache.', 'Anmeldeeinstellungen speichern'],
 			['Eine Bestätigung fragt nach genau der Sache, und ihre Schaltfläche wiederholt das Verb.', 'Aus dieser Sicherung wiederherstellen?'],
 			['Ein Fehler sagt, was fehlschlug, und warum, wenn es bekannt ist.', '{host} ist auf Port {port} nicht erreichbar.'],
-			['Wenn man es selbst beheben kann, sagt der Fehler wie.', 'Kopieren nicht möglich. Bitte markieren Sie den Text und kopieren Sie ihn selbst.'],
-			['Eine leere Liste sagt, wann sie sich füllt.', 'Noch keine Anmeldeanfragen. Sie erscheinen hier, wenn sich ein neues Gerät anmelden möchte.'],
+			['Wenn man es selbst beheben kann, sagt der Fehler wie.', 'Kopieren nicht möglich. Bitte markiere den Text und kopiere ihn selbst.'],
+			['Eine leere Liste sagt, wann sie sich füllt.', 'Noch keine Beitrittsanfragen. Sie erscheinen hier, wenn ein neues Gerät beitreten möchte.'],
 			['Eine Einstellung sagt, wann eine Änderung wirkt.', 'Gilt sofort für die nächste E-Mail.'],
-			['Eine Grenze sagt, was man noch tun kann.', 'Sie können diese Seite ansehen, aber nicht ändern.']
+			['Eine Grenze sagt, was man noch tun kann.', 'Du kannst diese Seite ansehen, aber nicht ändern.']
 		],
 		rewritesTitle: 'Vorher und nachher',
 		rewritesLead: 'Dieselbe Nachricht, so geschrieben, wie NeoDesk schreibt.',
@@ -231,7 +231,7 @@ const S: Record<string, VoiceStrings> = {
 		rustdeskDont: 'NeoDesk, der offizielle RustDesk-Server.',
 		germanTitle: 'Auf Deutsch',
 		german: [
-			'Die Website und die Doku sagen <i>du</i>. Die Konsole sagt <i>Sie</i>.',
+			'Die Website, die Doku und die Konsole sagen <i>du</i>.',
 			'Es gelten dieselben Regeln: normale Satzschreibung, kurze Sätze, keine Ausrufezeichen. Übernimm die Begriffe des Produkts so, wie die deutsche Konsole sie zeigt.'
 		]
 	}

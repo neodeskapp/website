@@ -320,8 +320,8 @@ there, on each host. The llms
 files stay in English: they are one set of files at the root for AI tools,
 and every German page's Markdown copy is next to it as for English.
 
-The German text says "du" to the reader. The console's own German says "Sie";
-where a page quotes a console message, it quotes it as the console words it.
+The German text says "du" to the reader, as the console's own German does.
+Where a page quotes a console message, it quotes it as the console words it.
 
 ## What the build makes
 
