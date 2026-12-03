@@ -206,7 +206,7 @@ hat drei Teile: **Aufbewahrung** und **Hash-Kette**, die die
 [Seite Aktivität](/docs/console/activity#forwarding) erklärt, und
 **SIEM-Ziele**.
 
-![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
 
 **SIEM-Ziele** listet jedes Ziel mit **Name**, **Adresse**, **Format** und
 **Zustand**. **Ziel hinzufügen** öffnet das Formular:

@@ -58,7 +58,7 @@ Your own sign-ins to the console are on [Your account](/docs/people/your-account
 
 How long the audit log and the server events are kept, the check of the audit log's hash chain, and the SIEM targets that get a copy of every entry. **Retention** and **Hash chain** show for everyone who may view the audit log; changing the retention and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
 
-![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 
 #### Retention
 

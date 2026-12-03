@@ -57,7 +57,7 @@ For CDAP device agents, `CDAP_TLS_REQUIRED=Y` with `TLS_CERT` and `TLS_KEY` turn
 
 **Settings**, **Sign-in**, **Allowed networks** keeps the console to the networks you name: IPv4 and IPv6 addresses and CIDR ranges, one per line, such as `192.0.2.10` or `198.51.100.0/24`. Leave it empty and every network may sign in, which is the default.
 
-![Settings, Sign-in, Allowed networks: the list of addresses and ranges, with the address the console sees you at under the field](https://img.rath.li/neodeskapp/website/docs-allow-from/allow-from-en-light-27daa3e1.png "1000x180")
+![Settings, Sign-in, Allowed networks: the list of addresses and ranges, with the address the console sees you at under the field](shot:settings-allow-from)
 
 - A sign-in from any other address is refused before the password is checked: password, directory (LDAP), the second factor, passkeys, OIDC and SAML. The sign-in page says `You can't sign in to this console from your network.`, the same for every account, and the audit log gets **Sign-in refused: network not allowed**.
 - It applies at once. A browser that is signed in from outside the list is signed out at its next request, and the sign-in page says why.

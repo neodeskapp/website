@@ -51,6 +51,8 @@ lost token can't be shown again: revoke it and make a new one.
 
 **Used for** at the top of the form chooses **Scripts and the command line**, the token this page is about, or **SCIM provisioning**, a token for an identity provider such as Entra ID or Okta that works only at `/scim/v2`. See [Provisioning with SCIM](/docs/people/scim).
 
+![The New token dialog: the name, what the token is for, its access and the permissions to pick](shot:api-tokens)
+
 ## The permissions
 
 These are the permissions the form offers, under the console's names and in

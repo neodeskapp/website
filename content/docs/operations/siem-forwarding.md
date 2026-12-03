@@ -196,7 +196,7 @@ parts: **Retention** and **Hash chain**, which the
 [Activity page](/docs/console/activity#forwarding) explains, and
 **SIEM targets**.
 
-![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 
 **SIEM targets** lists each target with **Name**, **Address**, **Format** and
 **State**. **Add target** opens the form:

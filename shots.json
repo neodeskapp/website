@@ -1,11 +1,14 @@
 {
-	"about": "The console screenshots of the docs. node shots.mjs takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
-	"base": "http://127.0.0.1:25080",
+	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page, such as an enrollment string). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then, for the shots console behind its own HTTPS proxy (shots/README.md). The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
+	"base": "https://desk.fernhill-it.de",
 	"viewport": {
 		"width": 1280,
 		"height": 800
 	},
 	"scale": 1.25,
+	"resolve": {
+		"desk.fernhill-it.de:443": "127.0.0.1:25443"
+	},
 	"shots": [
 		{
 			"name": "login",
@@ -27,6 +30,12 @@
 				{
 					"wait": 3000
 				}
+			],
+			"api": [
+				[
+					"POST",
+					"/api/setup-guide/hide"
+				]
 			]
 		},
 		{
@@ -39,6 +48,12 @@
 				{
 					"wait": 800
 				}
+			],
+			"api": [
+				[
+					"POST",
+					"/api/setup-guide/show"
+				]
 			]
 		},
 		{
@@ -59,6 +74,12 @@
 					"label": "Client setup",
 					"side": "left"
 				}
+			],
+			"api": [
+				[
+					"POST",
+					"/api/setup-guide/hide"
+				]
 			]
 		},
 		{
@@ -67,6 +88,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				}
 			]
 		},
@@ -76,6 +100,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "tbody tr >> nth=0"
@@ -91,6 +118,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				}
 			],
 			"annotations": [
@@ -108,6 +138,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "role=button[name=\"Add a computer\"]"
@@ -149,6 +182,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				}
 			],
 			"annotations": [
@@ -166,6 +202,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "role=button[name=\"Quick support\"]"
@@ -200,6 +239,25 @@
 			]
 		},
 		{
+			"name": "audit-forwarding",
+			"path": "/security-audit?tab=forwarding",
+			"viewport": {
+				"width": 1280,
+				"height": 1250
+			},
+			"steps": [
+				{
+					"waitFor": "text=SIEM targets"
+				},
+				{
+					"click": "role=button[name=\"Check the audit log\"]"
+				},
+				{
+					"wait": 2500
+				}
+			]
+		},
+		{
 			"name": "activity",
 			"path": "/activity",
 			"steps": [
@@ -229,6 +287,21 @@
 			"steps": [
 				{
 					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "settings-allow-from",
+			"path": "/settings?tab=auth",
+			"steps": [
+				{
+					"waitFor": "text=Allowed networks"
+				},
+				{
+					"scroll": "text=Allowed networks"
+				},
+				{
+					"wait": 1000
 				}
 			]
 		},
@@ -339,13 +412,20 @@
 					"click": "role=dialog >> role=button[name=\"Create token\"]"
 				},
 				{
-					"waitFor": "text=The new token is filled in."
+					"waitFor": "role=button[name=\"Download installer\"]"
 				},
 				{
 					"scroll": "role=tablist"
 				},
 				{
 					"wait": 800
+				}
+			],
+			"annotations": [
+				{
+					"type": "mask",
+					"target": "role=textbox[name=\"Token\"]",
+					"label": "The new token"
 				}
 			]
 		},
@@ -370,6 +450,28 @@
 				},
 				{
 					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "companion-updates",
+			"path": "/devices/add",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"click": "role=tab[name=\"NeoDesk Companion\"]"
+				},
+				{
+					"waitFor": "text=Automatic updates"
+				},
+				{
+					"scroll": "text=Imported release"
+				},
+				{
+					"wait": 1200
 				}
 			]
 		},
@@ -453,6 +555,24 @@
 			},
 			"steps": [
 				{
+					"clickIf": "role=button[name=\"End session\"]"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"clickIf": "role=dialog >> role=button[name=\"End session\"]"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"reload": true
+				},
+				{
+					"wait": 1500
+				},
+				{
 					"waitFor": "text=Printer does not show up"
 				},
 				{
@@ -468,6 +588,24 @@
 				"height": 800
 			},
 			"steps": [
+				{
+					"clickIf": "role=button[name=\"End session\"]"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"clickIf": "role=dialog >> role=button[name=\"End session\"]"
+				},
+				{
+					"wait": 600
+				},
+				{
+					"reload": true
+				},
+				{
+					"wait": 1500
+				},
 				{
 					"waitFor": "text=Printer does not show up"
 				},
@@ -671,6 +809,9 @@
 					"waitFor": "role=button[name=\"Reopen ticket\"]"
 				},
 				{
+					"scroll": "text=Created by"
+				},
+				{
 					"wait": 800
 				}
 			],
@@ -679,7 +820,7 @@
 					"type": "box",
 					"target": "role=button[name=\"Reopen ticket\"]",
 					"label": "Reopen ticket",
-					"side": "above"
+					"side": "below"
 				}
 			]
 		},
@@ -1057,11 +1198,99 @@
 			]
 		},
 		{
+			"name": "passkeys",
+			"path": "/account",
+			"steps": [
+				{
+					"waitFor": "role=heading[name=\"Passkeys and security keys\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Passkeys and security keys\"]"
+				},
+				{
+					"click": "role=button[name=\"Add passkey\"]"
+				},
+				{
+					"wait": 800
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Name\"]",
+						"Work laptop"
+					]
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": "role=heading[name=\"Passkeys and security keys\"] >> xpath=..",
+			"pad": 16
+		},
+		{
+			"name": "api-tokens",
+			"path": "/account",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"New token\"]"
+				},
+				{
+					"click": "role=button[name=\"New token\"]"
+				},
+				{
+					"waitFor": "role=dialog"
+				},
+				{
+					"fill": [
+						"role=dialog >> role=textbox[name=\"Name\"]",
+						"Backup script"
+					]
+				},
+				{
+					"wait": 1000
+				}
+			]
+		},
+		{
 			"name": "settings-sso",
 			"path": "/settings?tab=sso",
 			"steps": [
 				{
 					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "settings-recordings",
+			"path": "/settings?tab=recordings",
+			"viewport": {
+				"width": 1280,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "text=Who is recorded"
+				},
+				{
+					"wait": 1500
+				}
+			]
+		},
+		{
+			"name": "settings-password-sign-in",
+			"path": "/settings?tab=sso",
+			"steps": [
+				{
+					"waitFor": "role=heading[name=\"Password sign-in\"]"
+				},
+				{
+					"scroll": "role=heading[name=\"Password sign-in\"]"
+				},
+				{
+					"wait": 1000
 				}
 			]
 		},
@@ -1080,6 +1309,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "role=button[name=\"Add RDP/VNC target\"]"
@@ -1137,6 +1369,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "tbody tr:has-text(\"reception-01\") >> role=button[name=/more|actions|menu/i]"
@@ -1316,6 +1551,9 @@
 			"path": "/settings?tab=brand",
 			"steps": [
 				{
+					"click": "role=radio[name=\"Your own branding\"]"
+				},
+				{
 					"waitFor": "text=Application name"
 				},
 				{
@@ -1328,13 +1566,10 @@
 			"path": "/settings?tab=brand",
 			"steps": [
 				{
-					"waitFor": "text=Company and contact"
+					"click": "role=radio[name=\"Your own branding\"]"
 				},
 				{
-					"fill": [
-						"role=textbox[name=\"Company name\"]",
-						"Fernhill IT"
-					]
+					"waitFor": "text=Company and contact"
 				},
 				{
 					"fill": [
@@ -1351,7 +1586,7 @@
 				{
 					"fill": [
 						"role=textbox[name=\"Email\"]",
-						"help@fernhill.example"
+						"help@fernhill-it.de"
 					]
 				},
 				{
@@ -1394,7 +1629,7 @@
 			"path": "/settings?tab=time",
 			"steps": [
 				{
-					"waitFor": "text=Billing time zone"
+					"waitFor": "text=Server time zone"
 				},
 				{
 					"waitFor": "text=NTP source"
@@ -1689,6 +1924,9 @@
 					"waitFor": "tbody tr"
 				},
 				{
+					"click": "thead >> role=button[name=/^ID/]"
+				},
+				{
 					"click": "role=checkbox[name=\"Select sales-laptop-01\"]"
 				},
 				{
@@ -1727,6 +1965,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "role=button[name=\"More actions\"]"
@@ -1818,6 +2059,9 @@
 			"steps": [
 				{
 					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
 				},
 				{
 					"click": "role=button[name=\"New group\"]"
@@ -1963,6 +2207,12 @@
 			"path": "/devices",
 			"steps": [
 				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
+				},
+				{
 					"waitFor": "role=checkbox[name=\"Select file-server\"]"
 				},
 				{
@@ -2034,10 +2284,10 @@
 			},
 			"steps": [
 				{
-					"waitFor": "role=button[name=\"CPU running hot\"]"
+					"waitFor": "text=CPU running hot"
 				},
 				{
-					"click": "role=button[name=\"CPU running hot\"]"
+					"click": "text=CPU running hot"
 				},
 				{
 					"waitFor": "role=heading[name=\"Quiet hours\"]"
@@ -2090,6 +2340,124 @@
 				},
 				{
 					"wait": 800
+				}
+			]
+		},
+		{
+			"name": "sites-list",
+			"path": "/sites",
+			"viewport": {
+				"width": 1440,
+				"height": 1226
+			},
+			"scale": 1,
+			"steps": [
+				{
+					"waitFor": "text=Main office"
+				},
+				{
+					"wait": 800
+				}
+			],
+			"clip": {
+				"x": 0,
+				"y": 0,
+				"width": 1440,
+				"height": 462
+			}
+		},
+		{
+			"name": "sites-add-relay-node",
+			"path": "/sites",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"steps": [
+				{
+					"waitFor": "text=Main office"
+				},
+				{
+					"click": "text=Main office"
+				},
+				{
+					"click": "role=button[name=\"Add relay node\"]"
+				},
+				{
+					"waitFor": "text=Waiting for the node to connect"
+				},
+				{
+					"replaceText": [
+						"nd1\\.[A-Za-z0-9_-]{20,}",
+						"nd1.<enrollment-string>"
+					]
+				},
+				{
+					"wait": 600
+				}
+			],
+			"clip": "role=dialog"
+		},
+		{
+			"name": "sites-pin-device",
+			"path": "/devices?open=900100001",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 900
+			},
+			"steps": [
+				{
+					"waitFor": "text=No site"
+				},
+				{
+					"click": "text=No site >> xpath=.. >> role=button[name=\"Change…\"]"
+				},
+				{
+					"waitFor": "role=dialog >> text=Site of"
+				},
+				{
+					"select": [
+						"role=dialog >> select",
+						"Main office (Pineapple Dental Clinic)"
+					]
+				},
+				{
+					"wait": 600
+				}
+			],
+			"clip": "role=dialog >> nth=-1"
+		},
+		{
+			"name": "devices-site-column",
+			"path": "/devices",
+			"scale": 1,
+			"viewport": {
+				"width": 1440,
+				"height": 1000
+			},
+			"steps": [
+				{
+					"waitFor": "tbody tr"
+				},
+				{
+					"click": "thead >> role=button[name=/^ID/]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Site\"]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
+					"wait": 1000
 				}
 			]
 		}

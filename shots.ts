@@ -40,9 +40,18 @@ interface Shot {
 	annotations?: Annotation[];
 	/** A viewport for this shot instead of the one of shots.json */
 	viewport?: { width: number; height: number };
+	/** A device scale for this shot instead of the one of shots.json */
+	scale?: number;
+	/** API requests made as the signed-in account before the page opens: [method, path, body?] */
+	api?: [string, string, unknown?][];
+	/** Only this element goes into the picture, with pad CSS pixels around it, or this box of the page */
+	clip?: string | Box;
+	pad?: number;
 }
 interface ShotsConfig {
 	base: string;
+	/** Host name and port to the address the browser reaches it at, such as the shots console's HTTPS proxy */
+	resolve?: Record<string, string>;
 	viewport: { width: number; height: number };
 	scale: number;
 	shots: Shot[];
@@ -56,7 +65,7 @@ interface Item {
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(): Promise<Browser> } };
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright') as { chromium: { launch(o?: object): Promise<Browser> } };
 
 const config = JSON.parse(fs.readFileSync(path.join(root, 'shots.json'), 'utf8')) as ShotsConfig;
 const OUT = path.join(root, 'content/screenshots');
@@ -109,6 +118,20 @@ async function runStep(page: PwPage, step: Step) {
 		case 'scroll': return at(arg).evaluate((el: Element) => el.scrollIntoView({ block: 'start' }));
 		case 'waitFor': return at(arg).waitFor({ state: 'visible', timeout: 15000 });
 		case 'wait': return page.waitForTimeout(arg);
+		// Clicks the target only when it is there, for a state a shot before may have left
+		case 'clickIf': return (await page.locator(arg).count()) ? at(arg).click() : undefined;
+		case 'reload': return page.reload();
+		// [pattern, replacement]: replaces a secret in every text and field of the page, such as an enrollment string
+		case 'replaceText':
+			return page.evaluate(([pattern, to]: [string, string]) => {
+				const re = new RegExp(pattern, 'g');
+				const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+				for (let n = walk.nextNode(); n; n = walk.nextNode()) if (re.test(n.nodeValue ?? '')) n.nodeValue = (n.nodeValue ?? '').replace(re, to);
+				for (const el of Array.from(document.querySelectorAll("input, textarea"))) {
+					const f = el as HTMLInputElement;
+					if (re.test(f.value)) f.value = f.value.replace(re, to);
+				}
+			}, arg);
 		default: throw new Error(`unknown step ${kind}`);
 	}
 }
@@ -168,13 +191,42 @@ function draw({ items, theme }: { items: Item[]; theme: string }) {
 	}
 }
 
-async function take(context: Context, shot: Shot, theme: string) {
+// Sends the shot's API requests from a page of the console, so they take the
+// browser's session, its CSRF token and its host resolver rules
+async function callApi(context: Context, calls: [string, string, unknown?][]) {
+	const page = await context.newPage();
+	await page.goto(BASE + '/api/auth/login-page');
+	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
+		const { csrfToken } = await (await fetch('/api/auth/login-page')).json();
+		for (const [method, p, body] of calls) {
+			const res = await fetch(p, {
+				method,
+				headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' },
+				body: method === 'GET' ? undefined : JSON.stringify(body ?? {})
+			});
+			if (!res.ok) return `${method} ${p}: ${res.status} ${(await res.text()).slice(0, 200)}`;
+		}
+		return '';
+	}, calls);
+	await page.close();
+	if (failed) throw new Error(failed);
+}
+
+async function take(contexts: Record<number, Context>, shot: Shot, theme: string) {
+	const context = contexts[shot.scale ?? config.scale];
+	if (shot.api?.length) await callApi(context, shot.api);
 	const page = await context.newPage();
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
 	await page.goto(BASE + shot.path);
 	await page.waitForLoadState('load');
 	await page.waitForTimeout(1200);
-	for (const step of shot.steps || []) await runStep(page, step);
+	for (const step of shot.steps || []) {
+		try {
+			await runStep(page, step);
+		} catch (err) {
+			throw new Error(`${JSON.stringify(step)}: ${(err as Error).message.split('\n')[0]}`);
+		}
+	}
 	// No text cursor or hover state in the picture
 	await page.mouse.move(0, (shot.viewport ?? config.viewport).height - 1);
 	await page.evaluate(() => document.activeElement instanceof HTMLElement && document.activeElement.blur());
@@ -188,19 +240,34 @@ async function take(context: Context, shot: Shot, theme: string) {
 		await page.evaluate(draw, { items, theme });
 	}
 	const file = path.join(OUT, `${shot.name}-${theme}.png`);
-	await page.screenshot({ path: file });
+	if (shot.clip && typeof shot.clip === 'object') {
+		await page.screenshot({ path: file, clip: shot.clip });
+	} else if (shot.clip) {
+		const box = await page.locator(shot.clip).first().boundingBox();
+		if (!box) throw new Error(`${shot.name}: clip target not visible: ${shot.clip}`);
+		const pad = shot.pad ?? 0;
+		const x = Math.max(0, box.x - pad), y = Math.max(0, box.y - pad);
+		await page.screenshot({ path: file, clip: { x, y, width: box.width + 2 * pad, height: box.height + 2 * pad } });
+	} else {
+		await page.screenshot({ path: file });
+	}
 	await page.close();
 	console.log('wrote', path.relative(root, file));
 }
 
-const browser = await chromium.launch();
+const rules = Object.entries(config.resolve ?? {}).map(([from, to]) => `MAP ${from} ${to}`).join(', ');
+const browser = await chromium.launch(rules ? { args: [`--host-resolver-rules=${rules}`] } : {});
 let failed = 0;
 try {
 	for (const theme of ['light', 'dark']) {
-		const options = { viewport: config.viewport, deviceScaleFactor: config.scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin' };
-		const signedIn = await browser.newContext(options);
-		await signIn(signedIn);
-		const anonymous = await browser.newContext(options);
+		// One signed-in and one anonymous context per device scale the shots use
+		const signedIn: Record<number, Context> = {}, anonymous: Record<number, Context> = {};
+		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
+			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
+			signedIn[scale] = await browser.newContext(options);
+			await signIn(signedIn[scale]);
+			anonymous[scale] = await browser.newContext(options);
+		}
 		for (const shot of shots) {
 			try {
 				await take(shot.signedIn === false ? anonymous : signedIn, shot, theme);
@@ -209,8 +276,7 @@ try {
 				console.error(`${shot.name} (${theme}): ${(err as Error).message.split('\n')[0]}`);
 			}
 		}
-		await signedIn.close();
-		await anonymous.close();
+		for (const c of [...Object.values(signedIn), ...Object.values(anonymous)]) await c.close();
 	}
 } finally {
 	await browser.close();

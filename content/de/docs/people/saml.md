@@ -102,7 +102,7 @@ Der Knopf ist nur offen, wenn alles davon zutrifft:
 
 Sonst sagt die Seite, was fehlt. Vor dem Schalter zeigt die Seite den Weg zurück: den Befehl unten. Die Konsole fragt nach, bevor sie die Anmeldung mit Passwort ausschaltet, und nennt den Befehl dabei noch einmal.
 
-![Einstellungen, Anmeldung mit Passwort: der Hinweis, dass nur jemand mit einer Shell auf dem Server alle wieder hereinholt, der Befehl neodesk-server password-sign-in on und der Knopf zum Ausschalten](https://img.rath.li/neodeskapp/website/docs-saml/keycloak-password-on-e05f245e.png "640x359")
+![Einstellungen, Anmeldung mit Passwort: der Hinweis, dass nur jemand mit einer Shell auf dem Server alle wieder hereinholt, der Befehl neodesk-server password-sign-in on und der Knopf zum Ausschalten](shot:settings-password-sign-in)
 
 Kein Konto behält die Anmeldung mit Passwort, solange sie aus ist; ein Notfallkonto gibt es nicht. Passwörter bleiben gespeichert und funktionieren wieder, sobald die Anmeldung mit Passwort wieder an ist. `reset-password` setzt weiter ein Passwort, aber anmelden kann man sich damit erst, wenn die Anmeldung mit Passwort wieder an ist.
 

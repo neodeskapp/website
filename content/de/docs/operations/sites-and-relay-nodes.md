@@ -106,7 +106,7 @@ Dieselben Adressen entscheiden, welche Adresse des Knotens ein Computer bekommt.
 
 Um ein Gerät zuzuordnen, öffne es und klicke auf dem Tab **Übersicht** neben **Standort** auf **Ändern…**. Wähle den Standort, oder **Nicht zugeordnet**, um die Zuordnung zu entfernen. Die Liste enthält nur die Standorte der Organisation des Geräts, denn ein Standort dient nur seiner Organisation. Ein zugeordnetes Gerät bleibt an seinem Standort, egal von welcher Adresse es kommt. Die Zeile **Standort** sagt auch, woher der Standort kommt: zugeordnet, über seinen Ordner oder über seine Adresse.
 
-![Der Zuordnungsdialog eines Geräts mit den zwei Standorten seiner Organisation](shot:sites-pin-device)
+![Der Zuordnungsdialog eines Geräts, ein Standort seiner Organisation ist gewählt](shot:sites-pin-device)
 
 Um einen Ordner zuzuordnen, wähle im Menü des Ordners **Bearbeiten** und unter **Standort** den Standort. Die Geräte des Ordners sind dann an diesem Standort, außer ein Gerät hat eine eigene Zuordnung.
 

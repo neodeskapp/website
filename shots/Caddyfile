@@ -1,0 +1,13 @@
+# HTTPS in front of the shots console, so its pages show the sample
+# company's address: Caddy runs in the console container's network and
+# answers https://desk.fernhill-it.de with a certificate of its own CA.
+{
+	auto_https disable_redirects
+	skip_install_trust
+	admin off
+}
+
+desk.fernhill-it.de:443 {
+	tls internal
+	reverse_proxy 127.0.0.1:5000
+}
