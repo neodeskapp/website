@@ -92,7 +92,7 @@
 
   function create(data, base) {
     var pages = data.p.map(function (p) {
-      return { title: p[0], section: data.s[p[1]] || '', path: p[2], reference: /^neodesk /.test(p[0]), titleWords: uniq(words(p[0])), all: new Set(words(p[0] + ' ' + p[3] + ' ' + p[4])) };
+      return { title: p[0], section: data.s[p[1]] || '', path: p[2], reference: /^neodesk /.test(p[0]), api: /(^|\/)development\/api-reference\/./.test(p[2]), titleWords: uniq(words(p[0])), all: new Set(words(p[0] + ' ' + p[3] + ' ' + p[4])) };
     });
     var settingsOn = {};
     var items = data.p.map(function (p, n) {
@@ -182,6 +182,7 @@
       // An identifier such as RELAY_SERVERS or --include-deleted, named in full
       var exact = /^-|_/.test(phrase) && phrase.indexOf(' ') === -1;
       var commandQuery = exact || /^neodesk\b/.test(phrase);
+      var apiQuery = /\/|\bapi\b/.test(phrase);
       var scored = [];
       items.forEach(function (it) {
         var page = pages[it.page];
@@ -216,6 +217,8 @@
         if (it.kind === 3) s *= 1 + (settingsOn[it.page] || 0) / 300;
         // The command reference comes after the guides, unless the reader types a command
         if (page.reference && !commandQuery) s *= 0.8;
+        // The API reference's pages of routes come after both, unless the reader types a route or "api"
+        if (page.api && !apiQuery) s *= 0.6;
         s *= 1 + 0.15 * Math.max(0, 1 - it.labelWords.length / 8);
         scored.push({ it: it, s: s, full: matched >= need && onPage[it.page] >= need, marks: uniq(marks) });
       });
