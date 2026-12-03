@@ -43,23 +43,28 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
   beide Seiten verbunden hat, und hört auf, wenn die Relay-Verbindung endet.
   Sitzungen im Browser laufen immer über das Relay. NeoDesk Desktop oder ein RustDesk-Client, der sich
   direkt mit dem anderen Computer verbindet, ohne Relay, wird nicht gezählt.
-- **Rundung.** Jede Sitzung wird auf den Schritt des Pakets aufgerundet, zum
-  Beispiel auf volle 15 Minuten. Ein Paket ohne Schritt nimmt
-  `BILLING_ROUNDING_MINUTES` aus der Konfiguration des Servers, standardmäßig
-  1 Minute.
+- **Abgerechnete Zeit.** Die Regeln unter **Abrechnungseinstellungen**,
+  **Abgerechnete Zeit** machen aus der Zeit einer Sitzung abgerechnete
+  Minuten: Leerlaufphasen lassen sich herausrechnen, kurze Sitzungen können
+  frei sein, und eine Sitzung kann eine Mindestabrechnung und eine Obergrenze
+  haben. Ein Paket kann für jede Regel einen eigenen Wert festlegen. Danach
+  wird jede Sitzung auf den Schritt des Pakets aufgerundet, zum Beispiel auf
+  volle 15 Minuten.
 - **Enthaltene Zeit und Mehrzeit.** Eine Sitzung verbraucht zuerst die in diesem
   Monat noch enthaltene Zeit. Was darüber hinausgeht, ist Mehrzeit und wird mit
   dem Preis pro zusätzlicher Stunde abgerechnet. Eine Zuweisung kann einen
   eigenen Preis für die Mehrzeit und einen Stundensatz für die enthaltene Zeit
-  haben; die Beträge der Sitzung werden damit gerechnet.
-- **Der Monat.** Um Mitternacht am 1. in der Zeitzone für die Abrechnung
+  haben; die Beträge der Sitzung werden damit gerechnet, in der Währung des
+  Pakets.
+- **Der Monat.** Um Mitternacht am 1. in der Zeitzone des Servers
   beginnt die enthaltene Zeit jeder Zuweisung wieder mit dem Wert des Pakets.
   Eine Sitzung über Mitternacht wird auf beide Monate aufgeteilt. Die Zeitzone
   liegt unter **Einstellungen**, **Zeit**; siehe
   [Zeiteinstellungen](/docs/console/settings/time).
 - **Nach der Sitzung.** Eine beendete Sitzung ist **Abgeschlossen**, oder
-  **Bericht fehlt**, wenn der Server mit `BILLING_REQUIRE_WORK_REPORT=Y` läuft.
-  Das Speichern ihres Arbeitsberichts schließt sie ab.
+  **Bericht fehlt**, wenn unter **Abrechnungseinstellungen** **Arbeitsbericht
+  erforderlich** eingeschaltet ist. Das Speichern ihres Arbeitsberichts
+  schließt sie ab.
 
 Der Server lehnt eine Sitzung zu einem Gerät ab, dessen Zuweisung **Pausiert**
 ist. Er lehnt auch Sitzungen zu Geräten mit Paket ab, solange die Serveruhr
@@ -76,7 +81,7 @@ es zugewiesen ist), **Geräte**, **Enthaltene Zeit**, **Verbraucht in diesem
 Monat** und **Preis pro zusätzlicher Stunde**. **Monatsvorschau**, oder ein
 Klick auf die Zeile, zeigt den Verbrauch des Pakets in einem Monat: verbrauchte
 und verbleibende Zeit, Mehrverbrauch und die Summe des Monats, in der Zeitzone
-für die Abrechnung. **Älterer Monat** und **Neuerer Monat** blättern durch die
+des Servers. **Älterer Monat** und **Neuerer Monat** blättern durch die
 Monate, die der Server aufbewahrt hat.
 
 ### Ein Paket anlegen {#create-a-package}
@@ -90,8 +95,9 @@ Klicke oben auf der Seite auf **Neues Paket**.
 | **Name** | Steht in der Paketliste und beim Zuweisen. |
 | **Beschreibung** | Optional, steht unter dem Namen in der Liste. |
 | **Enthaltene Zeit pro Monat** und **Einheit** | Die Zeit, die das Paket jeden Monat abdeckt, in **Stunden** oder **Minuten**. 0 heißt, jede Sitzung wird als Mehrzeit abgerechnet. Anfangs 10 Stunden. |
-| **Abrechnung in Schritten von (Minuten)** | Jede Sitzung wird auf so viele Minuten aufgerundet: 5, 10, 15, 20, 30 oder **Eigener Wert**. Anfangs 10. |
-| **Preis pro zusätzlicher Stunde** und **Währung** | Der Preis jeder Stunde über der enthaltenen Zeit, mit einem Währungscode aus drei Buchstaben wie EUR. |
+| **Abrechnung in Schritten von (Minuten)** | Jede Sitzung wird auf so viele Minuten aufgerundet: 1, 5, 10, 15, 20, 30 oder **Eigener Wert**. Anfangs **Rundung neuer Pakete** aus den **Abrechnungseinstellungen**, 1 Minute, solange du das nicht geändert hast. |
+| **Preis pro zusätzlicher Stunde** und **Währung** | Der Preis jeder Stunde über der enthaltenen Zeit, in deinem Zahlenformat, und die Währung aus der Liste nach ISO 4217. Die Währung ist anfangs **Währung neuer Pakete**, EUR, solange du das nicht geändert hast. Zuweisungen und Sitzungen eines Pakets werden in seiner Währung abgerechnet, deshalb lässt sie sich nicht ändern, solange das Paket zugewiesen ist. |
+| **Abrechnungsregeln** | Jede Regel von **Abgerechnete Zeit** folgt den **Abrechnungseinstellungen** als **Serverregel** oder nimmt für dieses Paket einen **Eigenen Wert**. |
 
 **Paket erstellen** speichert es. Das Zeilenmenü eines Pakets hat
 **Bearbeiten** und **Paket löschen**. Ein Paket, das noch zugewiesen ist, lässt
@@ -127,8 +133,30 @@ Sitzungen auf diesen Geräten nicht mehr auf das Paket.
 ### Abrechnungseinstellungen {#billing-settings}
 
 **Abrechnungseinstellungen** am Ende des Tabs Pakete öffnet sich mit einem
-Klick. Dort liegen die E-Mail-Benachrichtigungen für [Hilfeanfragen](/docs/console/help-requests) und ein Link
-zu den Einstellungen der Serveruhr:
+Klick. Dort liegen die Regeln für die abgerechnete Zeit, die
+E-Mail-Benachrichtigungen für [Hilfeanfragen](/docs/console/help-requests) und
+ein Link zu den Zeiteinstellungen des Servers.
+
+**Abgerechnete Zeit** legt fest, wie aus der Zeit einer Sitzung abgerechnete
+Minuten werden. Eine Änderung gilt für Sitzungen, die nach dem Speichern enden.
+
+| Einstellung | Was sie bewirkt |
+|---|---|
+| **Leerlaufzeit herausrechnen** | Phasen ohne Maus-, Tastatur- oder Zwischenablage-Eingaben auf dem gesteuerten Computer werden nicht abgerechnet. Der Computer meldet sie, er braucht also NeoDesk Desktop 1.6.0-rc.2 oder NeoDesk Companion 0.0.14; Computer mit älteren Apps werden voll abgerechnet. |
+| **Leerlauf nach** | Eine Phase ohne Eingabe gilt als Leerlauf, sobald sie so viele Minuten dauert, 1 bis 120. |
+| **Leerlaufphase** | **Die ganze Phase herausrechnen**, oder ihre ersten Minuten bis **Leerlauf nach** abrechnen und den Rest herausrechnen. |
+| **Kurze Sitzungen frei** | Sitzungen unter so vielen Sekunden werden nicht abgerechnet, etwa ein falsches Gerät oder ein kurzer Blick. 0 schaltet die Regel aus. |
+| **Mindestabrechnung** | Jede abgerechnete Sitzung zählt mindestens so viele Minuten. 0 schaltet die Regel aus. |
+| **Obergrenze pro Sitzung** | Eine Sitzung wird nie mit mehr als so vielen Minuten abgerechnet, falls sie versehentlich offen bleibt. 0 schaltet die Regel aus. |
+| **Arbeitsbericht erforderlich** | Eine beendete Sitzung wartet auf ihren Arbeitsbericht, bevor sie als abgeschlossen gilt. |
+| **Rundung neuer Pakete** | Der Rundungsschritt, mit dem ein neues Paket startet, standardmäßig 1 Minute. Jedes Paket behält seinen eigenen. |
+| **Währung neuer Pakete** | Die Währung, mit der ein neues Paket startet, standardmäßig EUR. |
+
+Bis zum ersten Speichern hier nehmen **Arbeitsbericht erforderlich** und
+**Rundung neuer Pakete** ihre Werte aus `BILLING_REQUIRE_WORK_REPORT` und
+`BILLING_ROUNDING_MINUTES` in der Konfiguration des Servers.
+
+**E-Mail-Benachrichtigungen** gelten für Hilfeanfragen:
 
 | Einstellung | Was sie bewirkt |
 |---|---|
@@ -158,6 +186,18 @@ und ihren Arbeitsbericht.
 **Exportieren**, für Konten mit **Abrechnungsdaten exportieren**, lädt
 **Sitzungen (CSV)** mit den aktuellen Filtern herunter, und **Arbeitsberichte
 (CSV)** oder **Arbeitsberichte (PDF)** für die gewählte Organisation.
+
+- Die CSV-Dateien sind UTF-8 mit Byte Order Mark, durch Kommas getrennt, mit
+  CRLF als Zeilenende, damit Tabellenprogramme sie so öffnen. Zeiten stehen in
+  RFC 3339 in UTC mit Millisekunden, etwa `2026-12-02T13:03:00.120Z`, und
+  Beträge als Dezimaltext in der Haupteinheit der Währung, etwa `12.50`, neben
+  einer Spalte mit der Währung.
+- Die Dateien heißen nach dem Tag des Exports:
+  `billing-sessions-2026-12-02.csv`, `billing-reports-2026-12-02.csv` und
+  `billing-reports-2026-12-02.pdf`, das Datum in der Zeitzone des Servers.
+- Das PDF nennt Gerät und Organisation, ist in deiner Sprache der Konsole
+  geschrieben und kommt auf A4 oder US Letter, wie es in deiner Region üblich
+  ist.
 
 ## Berichte {#reports}
 
@@ -193,5 +233,7 @@ Formular, wenn die Sitzung endet.
 ## Über die Kommandozeile {#from-the-command-line}
 
 `neodesk billing` deckt dasselbe ab: Pakete, Zuweisungen (Verträge), Sitzungen,
-Arbeitsberichte, die Exporte und die Uhr. Siehe
+Arbeitsberichte, die Exporte und die Uhr. Beträge in seinen Antworten und in
+der API sind ganze Zahlen der kleinsten Einheit der Währung, etwa Cent, in
+Feldern, die auf `_minor` enden: `overage_rate_minor` und `hourly_rate_minor`. Siehe
 [neodesk billing](/docs/command-line/reference/billing).

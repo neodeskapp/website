@@ -46,6 +46,11 @@ sudo bash neodesk-docker.sh
 
 Was das Skript macht:
 
+- Es prüft die Dateien, die es aus dem Release nimmt, gegen die `SHA256SUMS`
+  des Release und die Signatur dieser Liste gegen den Release-Schlüssel, und es
+  bricht ab, ohne etwas zu ändern, wenn die Signatur nicht passt.
+  `--skip-verify` nimmt das Release eines Forks allein nach seinen
+  SHA-256-Summen.
 - Es prüft, ob die Ports frei sind und ob es `ghcr.io` erreicht.
 - Es schreibt `docker-compose.yml` und `.env` nach `/opt/neodesk/docker`.
 - Es ermittelt die Adresse, unter der Clients diesen Server erreichen, und

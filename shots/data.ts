@@ -70,6 +70,9 @@ function berlin(dayOffset: number, hh: number, mm = 0): number {
 	return utc - (offset ? Number(offset[1]) : 0) * HOUR;
 }
 
+// A time as the API takes it since 4.0.0-rc.1: RFC 3339 in UTC
+const iso = (ms: number) => new Date(ms).toISOString();
+
 const steps: [string, () => Promise<void>][] = [];
 const step = (name: string, fn: () => Promise<void>) => steps.push([name, fn]);
 
@@ -127,7 +130,7 @@ step('alert rules', async () => {
 	}
 	await api('PUT', `/api/integrations/rule-channels/${rules['Disk almost full']}`, { channels: [channels['Office Gotify'], channels['Server room on Discord']] });
 	await api('PUT', `/api/integrations/rule-channels/${rules['CPU running hot']}`, { channels: [channels['On-call phone']] });
-	await api('POST', `/api/automation/rules/${rules['Lab server offline']}/pause`, { until_ms: berlin(1, 8) });
+	await api('POST', `/api/automation/rules/${rules['Lab server offline']}/pause`, { ends_at: iso(berlin(1, 8)) });
 	await api('PUT', `/api/automation/rules/${rules['CPU running hot']}/quiet-hours`, {
 		days: ['mon', 'tue', 'wed', 'thu', 'fri'], start_time: '22:00', end_time: '06:00', time_zone: 'Europe/Berlin', summary: 'send', bypass_severity: 'critical'
 	});
@@ -173,11 +176,11 @@ step('fleet workflow', async () => {
 
 step('maintenance windows', async () => {
 	await api('POST', '/api/maintenance/windows', {
-		name: 'Scanner firmware update', note: 'Kestrel Freight warehouse scanners get the new firmware.', scope: '900100009, 900100010, 900100011', schedule: 'once', start_ms: now - 30 * MIN, end_ms: berlin(0, 23, 55), time_zone: 'Europe/Berlin', grace_min: 15
+		name: 'Scanner firmware update', note: 'Kestrel Freight warehouse scanners get the new firmware.', scope: '900100009, 900100010, 900100011', schedule: 'once', starts_at: iso(now - 30 * MIN), ends_at: iso(berlin(0, 23, 55)), time_zone: 'Europe/Berlin', grace_min: 15
 	});
 	await api('POST', '/api/maintenance/windows', {
 		name: 'Server move to the new rack', note: 'Every service is down while the servers move.', scope: 'all',
-		schedule: 'once', start_ms: berlin(2, 19), end_ms: berlin(2, 22), time_zone: 'Europe/Berlin', grace_min: 30
+		schedule: 'once', starts_at: iso(berlin(2, 19)), ends_at: iso(berlin(2, 22)), time_zone: 'Europe/Berlin', grace_min: 30
 	});
 	await api('POST', '/api/maintenance/windows', {
 		name: 'Patch night', note: 'Updates and restarts of the Linux servers.', scope: 'tag:server',
@@ -322,6 +325,38 @@ step('tickets from computers', async () => {
 	await api('POST', `/api/tickets/${scannerId}/comments`, { body: "Thanks, Anna. I'm putting a new scanner driver on tonight. Please leave the scanner switched on when you go home." });
 	await api('POST', `/api/tickets/${scannerId}/comments`, { body: 'Vendor driver 3.2 fixes E-42 on this model. Added it to the evening task for reception.', is_internal: true, internal: true });
 	await asComputer('900100001', 'POST', `/api/tickets/nd/${scannerId}/comments`, { body: 'Okay, I will leave it on tonight. Thank you!' });
+});
+
+step('saml', async () => {
+	// A made-up identity provider (shots/saml-idp.xml, a public certificate only), so the
+	// sign-in page shows its button and Settings, Single sign-on its SAML section
+	await api('PUT', '/api/settings/saml', {
+		enabled: true, display_name: 'Fernhill IT', metadata_xml: fs.readFileSync(path.join(import.meta.dirname, 'saml-idp.xml'), 'utf8'),
+		attr_username: 'uid', attr_email: 'email', attr_name: 'displayName', attr_groups: 'groups', default_role: 'viewer', allow_signup: true
+	});
+});
+
+step('address books', async () => {
+	const accounts = (await api('GET', '/api/address-books/accounts')).data as { id: number; username: string }[];
+	const id = (name: string) => accounts.find((a) => a.username === name)?.id;
+	const books: [string, string, [string, number][], boolean][] = [
+		['Pineapple Dental Clinic', 'Reception, treatment rooms and the practice server.', [['mara.jensen', 3], ['lena.hoffmann', 2], ['tom.becker', 1]], false],
+		['Kestrel Freight', 'Warehouse scanners and the office laptops.', [['mara.jensen', 2], ['tom.becker', 1]], true]
+	];
+	const have = ((await api('GET', '/api/address-books')).data?.books ?? []) as { guid: string; name: string }[];
+	for (const [name, note, members, selfJoin] of books) {
+		// A book from an earlier run keeps its place; only its members are set again
+		const book = have.find((b) => b.name === name) ?? ((await api('POST', '/api/address-books', { name, note, self_join: selfJoin })).data as { guid: string });
+		const list = members.flatMap(([user, rule]) => (id(user) ? [{ id: id(user), rule }] : []));
+		await api('PUT', `/api/address-books/${book.guid}/members`, { members: list });
+	}
+});
+
+step('companion pilot', async () => {
+	const rollout = await api('GET', '/api/companion-releases/rollout');
+	const tag = (rollout.releases as string[] | undefined)?.[0];
+	if (!tag) throw new Error('no imported Companion release to pin');
+	await api('PUT', '/api/companion-releases/rollout', { action: 'pin', group: 'pilot', tag, expected_tag: '' });
 });
 
 await signIn();

@@ -13,6 +13,42 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 
 The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release candidates before it, 3.6.0-rc.1 to 3.6.0-rc.7, were pre-releases. The newest release is {{VERSION}}. The Stable channel installs the newest stable release, and so does the `latest` image in Docker.
 
+## Update from 3.6.0 or 3.7.0-rc.1
+
+4.0.0-rc.1 changes interfaces that scripts and apps rely on. Update as below,
+then check these points; the
+[release notes](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+have the full list.
+
+- **Update the apps.** Chat, telemetry details, fleet runs and resource rules
+  need NeoDesk Desktop 1.6.0-rc.2 or NeoDesk Companion 0.0.15. Older apps
+  keep connecting for remote sessions; see [Chat](/docs/console/chat). A
+  Companion 0.0.14 or older needs one install by hand to get
+  [updates from the server](/docs/console/companion#updates).
+- **Set the time zone.** `BILLING_TIMEZONE` is no longer read. Set
+  `SERVER_TIMEZONE` or **Server time zone** under **Settings**, **Time**;
+  without it the server uses UTC. See [Time settings](/docs/console/settings/time).
+- **Billing keeps money in minor units.** Stored amounts are converted. API
+  fields such as `overage_rate` are now `overage_rate_minor`, and the
+  currency list and its commands are gone. See [Billing](/docs/console/billing).
+- **Times in the API are RFC 3339** in UTC with milliseconds, and an unset
+  time is `null`. Fields that were Unix numbers have new names that end in
+  `_at`. Update scripts that read them; see
+  [The HTTP API](/docs/development/api).
+- **CSV exports have one shape**: UTF-8 with a byte order mark, comma
+  separated, RFC 3339 times, and new file names such as
+  `billing-reports-2026-12-02.csv`.
+- **Log lines** start with a UTC time with milliseconds, in text mode too.
+- **Branded Companions** come from embedded builds only; the generator's
+  download mode is gone.
+- **The network tools** reach private addresses only for accounts with
+  **Change server settings**; see [Network tools](/docs/console/network-tools).
+- **`neodesk mcp`** offers no tools that delete, run or change permissions to
+  a client that can't ask you, unless you give `--allow-agent-confirm`; see
+  [MCP](/docs/command-line/mcp).
+- **Off-site backups** need restic 0.18 or newer; see
+  [Off-site recovery](/docs/operations/backup/offsite-recovery).
+
 ## Update a 3.6.0-rc.4 install
 
 An install of 3.6.0-rc.4 or older needs one step by hand. Its update command fetches the installer from the repository's main branch, where it no longer is. On Linux and Windows it still updates the server, but keeps the old installer. On Docker it stops with a download error before it changes anything. Run the new installer once as below. After that, the update commands further down work again. The console's **Updates** page replaces only the server binary, so the step is needed once in any case.

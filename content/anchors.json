@@ -1060,6 +1060,12 @@
 		"a-computer-that-joins-again",
 		"a-server-without-a-desktop"
 	],
+	"console/address-books": [
+		"who-can-do-what",
+		"make-a-book-and-share-it",
+		"devices-that-add-themselves",
+		"from-the-command-line"
+	],
 	"console/alerts-and-automation": [
 		"alert-rules",
 		"alert-mail",
@@ -1121,7 +1127,8 @@
 		"what-the-person-at-the-computer-sees",
 		"nobody-signed-in",
 		"in-the-audit-log",
-		"updates"
+		"updates",
+		"pilot-groups"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",
@@ -1883,6 +1890,11 @@
 		"scheduled-backups",
 		"backups-before-updates"
 	],
+	"operations/backup/offsite-recovery": [
+		"what-you-need",
+		"set-up-the-daily-backup",
+		"restore-on-a-fresh-server"
+	],
 	"operations/capacity-test": [
 		"run-the-test",
 		"the-result",
@@ -2064,7 +2076,8 @@
 		"roll-back",
 		"releases-so-far",
 		"update-a-360-rc4-install",
-		"the-consoles-port-after-the-update"
+		"the-consoles-port-after-the-update",
+		"update-from-360-or-370-rc1"
 	],
 	"people/ldap": [
 		"where-it-is-set",

@@ -16,6 +16,8 @@ Dafür brauchst du eine Rolle, die Konten anlegen darf: Super-Admin, Administrat
 2. Wähle, wie die Person zu einem Passwort kommt:
    - **Einladung per E-Mail senden**: Die Person bekommt einen Link und wählt ihr Passwort selbst. Der Link gilt 7 Tage. Trage die **E-Mail** ein, an die die Einladung geht. Der **Benutzername** ist freiwillig; bleibt er leer, wird es der Teil der Adresse vor dem @. Kann die Konsole E-Mails senden, beginnt das Fenster mit dieser Auswahl. Ohne Mailserver unter **Einstellungen**, **E-Mail** (siehe [E-Mail-Einstellungen](/docs/console/settings/email)) lässt sie sich nicht wählen.
    - **Passwort jetzt festlegen**: Trage unter **Benutzername** einen Namen mit 3 bis 64 Zeichen ein (Buchstaben, Ziffern, Punkt, Unterstrich, At-Zeichen oder Bindestrich) und unter **Passwort** ein Passwort, das die [Passwortregeln](#password-rules) erfüllt, und gib das Passwort selbst weiter. Eine **E-Mail** ist freiwillig.
+
+   Ein Benutzername, der sich von dem eines anderen Kontos nur in Groß- und Kleinschreibung unterscheidet, etwa `Anna` neben `anna`, wird abgelehnt, auch wenn LDAP, OIDC, SAML oder SCIM das Konto anlegen oder umbenennen. Paare, die es schon vorher gab, funktionieren weiter, und der Server nennt sie bei jedem Start im Log, damit du eins umbenennen kannst.
 3. Wähle eine **Rolle**. Die Liste bietet nur Rollen an, die du vergeben darfst (siehe [wer welche Rolle vergeben darf](#who-can-give-which-role)).
 4. Wähle unter **Gerätezugriff**, was die Person sehen darf (siehe [welche Geräte ein Benutzer sieht](#which-devices-a-user-sees)).
 5. Klicke auf **Einladung senden** oder **Benutzer anlegen**.
@@ -26,7 +28,7 @@ Konten, die du hier anlegst, melden sich mit einem Passwort an. Konten für [LDA
 
 ## Benutzer ändern {#change-a-user}
 
-Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Geräten und Organisationen und Aktivität und denselben Aktionen wie im Menü der Zeile. Um das Konto zu ändern, wähle **Bearbeiten…** im Menü der Zeile. Das Fenster zeigt den Benutzernamen und wie sich das Konto anmeldet. Ändere **E-Mail**, **Rolle** oder **Gerätezugriff** und klicke auf **Speichern**. Ein neues Passwort für ein Passwortkonto tippst du in **Neues Passwort** ein. Lässt du das Feld leer, bleibt das aktuelle Passwort. Bei den Konten anderer hat das Fenster außerdem:
+Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Geräten und Organisationen und Aktivität und denselben Aktionen wie im Menü der Zeile. Um das Konto zu ändern, wähle **Bearbeiten…** im Menü der Zeile. Das Fenster zeigt den Benutzernamen und wie sich das Konto anmeldet. Ändere **E-Mail**, **Rolle** oder **Gerätezugriff** und klicke auf **Speichern**. Ein neues Passwort für ein Passwortkonto tippst du in **Neues Passwort** ein. Lässt du das Feld leer, bleibt das aktuelle Passwort. Deine eigene E-Mail-Adresse und dein eigenes Passwort änderst du nicht hier, sondern unter [Dein Konto](/docs/people/your-account), das nach deinem Passwort fragt. Bei den Konten anderer hat das Fenster außerdem:
 
 - **Enddatum**: An diesem Tag wird das Konto deaktiviert, etwa wenn ein Vertrag endet. Admins, die das Konto ändern dürfen, bekommen eine Woche vorher einen Hinweis. Leer heißt: kein Enddatum.
 - **Dieses Konto behalten, auch wenn es nicht benutzt wird**: für Dienstkonten, damit die Regel, die Konten ohne Anmeldung deaktiviert, dieses Konto in Ruhe lässt.
@@ -249,4 +251,4 @@ Ein Konto kann auf bis zu 10 Browsern und Geräten gleichzeitig angemeldet sein.
 | `API_IP_RATE_LIMIT` | `30` | Fehlgeschlagene Anmeldungen von einer Adresse, nach denen die Adresse blockiert wird. |
 | `API_ATTEMPT_WINDOW` | `15` | Minuten, in denen die fehlgeschlagenen Anmeldungen gezählt werden. |
 
-Wie lange der RustDesk-Client angemeldet bleibt, stellst du getrennt davon unter **Einstellungen**, **Anmeldung**, **RustDesk-Clientsitzungen** ein: standardmäßig 7 Tage. Solange der Client genutzt wird, verlängert sich die Sitzung, höchstens auf 30 Tage.
+Wie lange der RustDesk-Client angemeldet bleibt, stellst du getrennt davon unter **Einstellungen**, **Anmeldung**, **RustDesk-Clientsitzungen** ein: standardmäßig 7 Tage. Solange der Client genutzt wird, verlängert sich die Sitzung (**Sitzung bei Aktivität verlängern**), höchstens auf 30 Tage (**Maximale Sitzungsdauer**). Das gilt, ob die App den API-Port nutzt oder die Adresse der Konsole als API-Server.

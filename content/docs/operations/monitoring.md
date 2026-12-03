@@ -117,7 +117,7 @@ These come with `METRICS_ENABLED` alone. All of them except `neodesk_build_info`
 
 Apart from `neodesk_build_info` and `neodesk_uptime_seconds`, these are on the server only, and the three relay metrics on relay nodes too.
 
-The client API takes up to 40 heartbeats a minute from one device, and up to 6000 a minute from one address, so many computers behind one office address fit. An IPv6 address counts as its /64. A call over a limit gets 429 with `Retry-After`, and the log has one line per address and limit a minute.
+The client API takes up to 40 heartbeats a minute from one device, and up to 6000 a minute from one address, so many computers behind one office address fit. The other calls of the apps that name their device count the same way, 60 a minute for each device with the same ceiling of 6000 for the address; sign-in and enrollment still count per address. An IPv6 address counts as its /64. A call over a limit gets 429 with `Retry-After`, and the log has one line per address and limit a minute.
 
 Relay nodes also have `neodesk_node_connected` (gauge), which is 1 while the node's control connection to the central server is up and 0 while it is down.
 

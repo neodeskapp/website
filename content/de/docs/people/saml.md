@@ -78,6 +78,8 @@ Schlägt der Test fehl, zeigt er den Grund, aus dem die Konsole die Antwort abge
 
 Die Anmeldeseite zeigt unter dem Passwortformular „oder“ und den Knopf **Mit** … **anmelden** mit dem Namen auf dem Knopf. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. SAML-Konten tragen auf der Benutzerseite das Kennzeichen **SSO** und können sich nicht mit Passwort anmelden. Nach einem zweiten Faktor fragt die Konsole sie nicht: Darum kümmert sich der Anbieter.
 
+![Die Anmeldeseite mit dem Passwortformular, der Anmeldung mit Passkey und darunter der SAML-Schaltfläche Mit Fernhill IT anmelden](shot:saml-sign-in)
+
 Die Anmeldung muss innerhalb von 10 Minuten nach dem Klick fertig sein, im selben Browser.
 
 | Meldung auf der Anmeldeseite | Bedeutung |

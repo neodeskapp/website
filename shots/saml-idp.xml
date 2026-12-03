@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://login.fernhill-it.de/realms/fernhill">
+  <md:IDPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol" WantAuthnRequestsSigned="true">
+    <md:KeyDescriptor use="signing">
+      <ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#">
+        <ds:X509Data><ds:X509Certificate>MIIDHzCCAgegAwIBAgIUZ4WA67KcsAjr80yFAn9pd8EGnCkwDQYJKoZIhvcNAQELBQAwHzEdMBsGA1UEAwwUbG9naW4uZmVybmhpbGwtaXQuZGUwHhcNMjYxMjAzMDU0OTUyWhcNMzYxMTMwMDU0OTUyWjAfMR0wGwYDVQQDDBRsb2dpbi5mZXJuaGlsbC1pdC5kZTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALfjjDLPBgkAWAMDrLLxwiHrWmHF69YTGzeBNMYzsdHPochvlfnyh/5WnRVjAvwexmMMX5e5W7J87oqECWFGtHcuTZH58rylXCL1o+bnwA9LPTtKL5uDZ3qTM+H2Gct2iV9+ASXArTwld5V/MasB4jg6Su/tLxNAZfMlc6S9Dv6DIq3HVPHFBeYEnkEk8oG50l86hBYzzQn23uLuEh0AynbuWGsd4EzS/GY93FUAqVga1Xsy+3mB0BkVUjKdL28z9B2aPw8a44VCRcHF3jOBEGBqhPrSDmn9LletFh/s4ajWf3ImVmCXlVRyFm97jyUODdJn6H2Ya7XY3S3AGKls3UMCAwEAAaNTMFEwHQYDVR0OBBYEFJ5M5clh4W32kh6DMy9mJRUmD0n4MB8GA1UdIwQYMBaAFJ5M5clh4W32kh6DMy9mJRUmD0n4MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAJkSoh2yZpnPzevh8MQlrV2bH2yQVZGkLvKvehTknLe8emPDC3uoMPdmfiT/6pX26e4o029hXxZuZq8Xktii85lK0Wkq7fZWn1LVl/q1McqAWlhOsX4KnIt9qsbRj+awdNGSHXSRm1pfUaKgB/AchJsKMtYcWZDrx8TyOVl7MpjQXGJAvtqa/gPfQEob6fkD9dPONlhTrNC0wtdEvI0WjuQJH11igPpo+bCVB1krhqG2ioIe0YjfUFlzWnstlOQGMAH56WbWQT5GUHSojCO4U6B9SU4kSMApliYvkv/MxplfvYSQLhnTy8btS9UtfUXNNLtzKcgvP6VPzf1RBgo3TL4=</ds:X509Certificate></ds:X509Data>
+      </ds:KeyInfo>
+    </md:KeyDescriptor>
+    <md:NameIDFormat>urn:oasis:names:tc:SAML:2.0:nameid-format:persistent</md:NameIDFormat>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://login.fernhill-it.de/realms/fernhill/protocol/saml"/>
+    <md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://login.fernhill-it.de/realms/fernhill/protocol/saml"/>
+  </md:IDPSSODescriptor>
+</md:EntityDescriptor>

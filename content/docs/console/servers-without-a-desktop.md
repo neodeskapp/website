@@ -28,6 +28,11 @@ Download the package for your system from the
 [NeoDesk release page](https://github.com/neodeskapp/neodesk-client/releases)
 and install it. The service starts at once and at every boot.
 
+NeoDesk Headless has no release yet: the releases of NeoDesk Desktop and
+NeoDesk Companion don't carry its packages. Until the first one is out, the
+console's side described here works, but there is nothing to install on the
+server.
+
 ```sh
 # Debian, Ubuntu
 sudo apt install ./neodesk-headless_*_amd64.deb

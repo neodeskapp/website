@@ -43,20 +43,23 @@ You change the permissions of a role on the
   connected both sides, and stops when the relay connection ends. Sessions in
   the browser always go through the relay. NeoDesk Desktop or a RustDesk client
   that connects directly to the other computer, without the relay, isn't counted.
-- **Rounding.** Each session is rounded up to the package's step, for example
-  to whole 15 minutes. A package without a step uses `BILLING_ROUNDING_MINUTES`
-  from the server's configuration, 1 minute by default.
+- **Billed time.** The rules under **Billing settings**, **Billed time** turn
+  a session's time into billed minutes: idle stretches can be left out, short
+  sessions can be free, and a session can have a minimum charge and a cap. A
+  package can set its own value for each rule. Then each session is rounded up
+  to the package's step, for example to whole 15 minutes.
 - **Included time and overage.** A session first uses the included time left
   this month. What goes beyond it is overage, billed at the overage rate per
   hour. An assignment can have its own overage rate and an hourly rate for the
-  included time; the session's amounts are counted with those.
-- **The month.** At midnight on the 1st, in the billing time zone, the
+  included time; the session's amounts are counted with those, in the
+  package's currency.
+- **The month.** At midnight on the 1st, in the server's time zone, the
   included time of every assignment starts again at the package's amount. A
   session that runs over midnight is split between the two months. The time
   zone is under **Settings**, **Time**; see [Time settings](/docs/console/settings/time).
 - **After the session.** An ended session is **Closed**, or **Pending report**
-  when the server runs with `BILLING_REQUIRE_WORK_REPORT=Y`. Saving its work
-  report closes it.
+  when **Work report required** is on under **Billing settings**. Saving its
+  work report closes it.
 
 The server refuses a session to a device whose assignment is **Suspended**.
 It also refuses sessions to devices with a package while the server clock is
@@ -71,7 +74,7 @@ sessions may be blocked until it is."
 organizations it is assigned to), **Devices**, **Included time**, **Used this
 month** and **Overage rate per hour**. **Month preview**, or a click on the
 row, shows the package's use in a month: used and remaining time, overage and
-the month's total, in the billing time zone. **Older month** and **Newer
+the month's total, in the server's time zone. **Older month** and **Newer
 month** page through the months the server kept.
 
 ### Create a package
@@ -85,8 +88,9 @@ Click **New package** at the top of the page.
 | **Name** | Shown in the package list and when you assign it. |
 | **Description** | Optional, shown under the name in the list. |
 | **Included time per month** and **Unit** | The time the package covers each month, in **Hours** or **Minutes**. 0 means every session is billed as overage. Starts at 10 hours. |
-| **Billed in steps of (minutes)** | Each session is rounded up to this many minutes: 5, 10, 15, 20, 30 or **Custom**. Starts at 10. |
-| **Overage rate per hour** and **Currency** | The price of each hour beyond the included time, with a three-letter currency code such as EUR. |
+| **Billed in steps of (minutes)** | Each session is rounded up to this many minutes: 1, 5, 10, 15, 20, 30 or **Custom**. Starts at **Rounding of new packages** under **Billing settings**, 1 minute unless you changed it. |
+| **Overage rate per hour** and **Currency** | The price of each hour beyond the included time, typed in your number format, and the currency from the ISO 4217 list. The currency starts at **Currency of new packages**, EUR unless you changed it. A package's assignments and sessions bill in its currency, so it can't change while the package is assigned. |
+| **Billing rules** | Each rule of **Billed time** follows **Billing settings** as **Server rule**, or takes an **Own value** for this package. |
 
 **Create package** saves it. The row menu of a package has **Edit** and
 **Delete package**. A package that is still assigned can't be deleted; remove
@@ -120,8 +124,30 @@ an assignment, sessions on these devices no longer count against the package.
 ### Billing settings
 
 **Billing settings** at the end of the Packages tab opens with a click. It
-holds the email notifications for [help requests](/docs/console/help-requests) and a link to the server
-clock settings:
+holds the rules for billed time, the email notifications for
+[help requests](/docs/console/help-requests) and a link to the server's time
+settings.
+
+**Billed time** says how the time of a session becomes billed minutes. A
+change applies to sessions that end after the save.
+
+| Setting | What it does |
+|---|---|
+| **Leave out idle time** | Stretches without mouse, keyboard or clipboard input on the controlled computer are not billed. The computer reports them, so it needs NeoDesk Desktop 1.6.0-rc.2 or NeoDesk Companion 0.0.14; computers with older apps are billed in full. |
+| **Idle after** | A stretch without input counts as idle once it is this many minutes long, 1 to 120. |
+| **Idle stretch** | **Leave out the whole stretch**, or bill its first minutes up to **Idle after** and leave out the rest. |
+| **Free short sessions** | Sessions shorter than this many seconds are not billed, such as a wrong device or a quick check. 0 is off. |
+| **Minimum charge** | Every billed session counts at least this many minutes. 0 is off. |
+| **Cap per session** | A session never bills more than this many minutes, for one left open by mistake. 0 is off. |
+| **Work report required** | An ended session waits for its work report before it counts as closed. |
+| **Rounding of new packages** | The rounding step a new package starts with, 1 minute by default. Each package keeps its own. |
+| **Currency of new packages** | The currency a new package starts with, EUR by default. |
+
+Until the first save here, **Work report required** and **Rounding of new
+packages** take their values from `BILLING_REQUIRE_WORK_REPORT` and
+`BILLING_ROUNDING_MINUTES` in the server's configuration.
+
+**Email notifications** are for help requests:
 
 | Setting | What it does |
 |---|---|
@@ -151,6 +177,17 @@ report.
 **Export**, for accounts with **Export billing data**, downloads **Sessions
 (CSV)** with the current filters, and **Work reports (CSV)** or **Work reports
 (PDF)** for the chosen organization.
+
+- The CSV files are UTF-8 with a byte order mark, comma separated, with CRLF
+  line ends, so spreadsheets open them as they are. Times are RFC 3339 in UTC
+  with milliseconds, such as `2026-12-02T13:03:00.120Z`, and amounts are
+  decimal text in the currency's main unit, such as `12.50`, next to a
+  currency column.
+- The files are named by the day of the export:
+  `billing-sessions-2026-12-02.csv`, `billing-reports-2026-12-02.csv` and
+  `billing-reports-2026-12-02.pdf`, the date in the server's time zone.
+- The PDF names the device and the organization, is written in your console
+  language and comes on A4 or US Letter, as your region uses.
 
 ## Reports
 
@@ -184,5 +221,7 @@ menu during the session makes the form open when the session ends.
 ## From the command line
 
 `neodesk billing` covers the same: packages, assignments (contracts), sessions,
-work reports, the exports and the clock. See
+work reports, the exports and the clock. Amounts in its answers and in the API
+are whole numbers of the currency's smallest unit, such as cents, in fields
+that end in `_minor`: `overage_rate_minor` and `hourly_rate_minor`. See
 [neodesk billing](/docs/command-line/reference/billing).

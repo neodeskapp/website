@@ -160,16 +160,46 @@ waits while a session is open.
   Companion release on GitHub every six hours, checks its signature and keeps
   it, as **Import latest release** on the **NeoDesk Companion** tab does. To
   hold updates back, turn off **Import new releases automatically** on that
-  tab; importing by hand still works then. The tab shows the last check and its
+  tab; importing by hand still works then. `NEODESK_COMPANION_AUTO_IMPORT=off`
+  in the server's configuration keeps the import off, and the tab says so. The tab shows the last check and its
   result, the release the Companions update to, and how many Companions run
   each version.
 - **The Companion checks what it gets.** It takes an update only when the
   release's signature checks out with the key built into the app and the
-  version is newer than its own. A server can't hand it other files or an
-  older version.
+  version is newer than its own. A server can't hand it other files, and an
+  older version only when you roll a group back (see
+  [Pilot groups](#pilot-groups)).
 - **The policy decides.** With **Install updates automatically** turned off
   in an organization's [policies](/docs/console/policies), its Companions
   don't update.
+
+### Pilot groups
+
+**Companion update groups** at the end of the **NeoDesk Companion** tab lets
+a few computers test a release before the rest get it.
+
+![Companion update groups with companion-v0.0.15 pinned for Pilot, no release pinned for Production, and the unassigned Companions on automatic updates](shot:companion-pilot) A Companion is in one
+of three groups:
+
+- **Unassigned**, where every Companion starts: it takes the newest release
+  the server imported, as above.
+- **Pilot** and **Production**: it takes the release pinned for its group,
+  and nothing while the group has no pin.
+
+A Companion can join a group once it has checked in with a version that
+knows groups, from 0.0.15 on. To test a release:
+
+1. Under **Installed Companions**, set the **Update group** of the test
+   computers to **Pilot** and of the others to **Production**.
+2. In the **Pilot** row, choose a signed release and click **Pin release**.
+   The Pilot Companions install it; **Update result** shows how many are at
+   the pinned version, still pending or failed.
+3. Once a Pilot computer runs the release, **Promote Pilot to Production**
+   pins the same build for Production.
+
+To go back, choose an older release in a group's row and click **Roll back**.
+After you confirm, the group's Companions on the current release may install
+the older one; the row says from which version the roll back is allowed.
 
 On macOS the Companion updates through its background service, the same
 one NeoDesk Desktop uses there. Its window offers to install the service with
@@ -198,9 +228,8 @@ hand out the releases signed with your key.
 
 What doesn't update by itself:
 
-- A Companion installed from a release from before the Companion had its
-  updater. Install it once more with the MSI (see
-  [Install it silently](#install-it-silently)); from then on it updates
+- A Companion 0.0.14 or older. Install it once more with the MSI (see
+  [Install it silently](#install-it-silently)); from 0.0.15 on it updates
   itself.
 - Releases your server imported before it offered updates. The Companions
   update from the next release it imports.

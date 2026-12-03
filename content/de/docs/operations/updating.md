@@ -10,6 +10,47 @@ Wie du aktualisierst, hängt davon ab, wie du installiert hast. Eine Docker-Inst
 
 Das erste stabile Release von NeoDesk ist 3.6.0 vom 29. November 2026. Die Release Candidates davor, 3.6.0-rc.1 bis 3.6.0-rc.7, waren Pre-Releases. Das neueste Release ist {{VERSION}}. Der Kanal Stabil installiert das neueste stabile Release, und das Image `latest` unter Docker ebenso.
 
+## Von 3.6.0 oder 3.7.0-rc.1 aktualisieren {#update-from-360-or-370-rc1}
+
+4.0.0-rc.1 ändert Schnittstellen, auf die sich Skripte und Apps verlassen.
+Aktualisiere wie unten beschrieben und prüfe dann diese Punkte; die
+[Release Notes](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+haben die vollständige Liste.
+
+- **Aktualisiere die Apps.** Chat, Telemetriedetails, Flottenläufe und
+  Ressourcenregeln brauchen NeoDesk Desktop 1.6.0-rc.2 oder NeoDesk Companion
+  0.0.15. Ältere Apps verbinden sich weiter für Fernsitzungen; siehe
+  [Chat](/docs/console/chat). Ein Companion 0.0.14 oder älter muss einmal von
+  Hand installiert werden, um
+  [Updates vom Server](/docs/console/companion#updates) zu bekommen.
+- **Setz die Zeitzone.** `BILLING_TIMEZONE` wird nicht mehr gelesen. Setz
+  `SERVER_TIMEZONE` oder **Zeitzone des Servers** unter **Einstellungen**,
+  **Zeit**; ohne sie nimmt der Server UTC. Siehe
+  [Zeiteinstellungen](/docs/console/settings/time).
+- **Die Abrechnung führt Geld in kleinsten Einheiten.** Gespeicherte Beträge
+  werden umgerechnet. API-Felder wie `overage_rate` heißen jetzt
+  `overage_rate_minor`, und die Währungsliste und ihre Befehle gibt es nicht
+  mehr. Siehe [Abrechnung](/docs/console/billing).
+- **Zeiten in der API sind RFC 3339** in UTC mit Millisekunden, und eine
+  nicht gesetzte Zeit ist `null`. Felder, die Unix-Zahlen waren, haben neue
+  Namen, die auf `_at` enden. Pass Skripte an, die sie lesen; siehe
+  [Die HTTP-API](/docs/development/api).
+- **CSV-Exporte haben eine Form**: UTF-8 mit Byte Order Mark, durch Kommas
+  getrennt, Zeiten in RFC 3339 und neue Dateinamen wie
+  `billing-reports-2026-12-02.csv`.
+- **Logzeilen** beginnen mit einer UTC-Zeit mit Millisekunden, auch im
+  Textmodus.
+- **Gebrandete Companions** kommen nur noch aus eingebetteten Builds; den
+  Download-Modus des Generators gibt es nicht mehr.
+- **Die Netzwerk-Tools** erreichen private Adressen nur für Konten mit
+  **Servereinstellungen ändern**; siehe
+  [Netzwerk-Tools](/docs/console/network-tools).
+- **`neodesk mcp`** bietet einem Client, der dich nicht fragen kann, keine
+  Tools an, die löschen, etwas ausführen oder Berechtigungen ändern, außer
+  mit `--allow-agent-confirm`; siehe [MCP](/docs/command-line/mcp).
+- **Sicherungen außerhalb** brauchen restic 0.18 oder neuer; siehe
+  [Wiederherstellung von außerhalb](/docs/operations/backup/offsite-recovery).
+
 ## Eine Installation von 3.6.0-rc.4 aktualisieren {#update-a-360-rc4-install}
 
 Eine Installation von 3.6.0-rc.4 oder älter braucht einen Schritt von Hand. Ihr Update-Befehl holt den Installer aus dem Branch main des Repositorys, wo er nicht mehr liegt. Unter Linux und Windows aktualisiert er den Server trotzdem, behält aber den alten Installer. Unter Docker bricht er mit einem Downloadfehler ab, bevor er etwas ändert. Führe den neuen Installer einmal so aus wie unten. Danach funktionieren die Update-Befehle weiter unten wieder. Die Seite **Updates** der Konsole ersetzt nur das Binary des Servers, deshalb ist der Schritt in jedem Fall einmal nötig.

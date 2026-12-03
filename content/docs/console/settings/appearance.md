@@ -72,6 +72,9 @@ stay readable. Pictures from other websites don't load.
 20,000 characters. HTML tags, `@import`, `expression()`, `behavior`,
 `-moz-binding`, event attributes, and script and data addresses are not
 allowed. A wrong value can spoil how the console and the sign-in page look.
+The quick support and invite pages don't load it, so a person who gets a
+support link always sees the page as NeoDesk draws it, with the address the
+link comes from.
 
 ## Saved appearances
 
