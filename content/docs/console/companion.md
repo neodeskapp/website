@@ -21,11 +21,21 @@ The company name, logo and accent colour come from your server's branding.
 [Using NeoDesk Companion](/docs/console/companion/using-the-app) describes
 the Companion for the person at the computer; you can send them that page.
 
-The Companion runs in two ways:
+The Companion runs in three ways:
 
-- **Without installing**, for [quick support](/docs/console/quick-support):
+- **For one session**, for [quick support](/docs/console/quick-support):
   the quick support link hands out the Companion, it runs one session, and
   nothing stays on the computer.
+- **Started from its download**, without installing it: the program `.exe`
+  or the zip on Windows, the app from the disk image on macOS, the tar.gz on
+  Linux. It opens the same window with Get help, Messages and My tickets,
+  after the person joined your server with an invite. Support reaches the
+  computer only while that window is open, and the window says so. On
+  Windows its **Install** button installs it with the server and ID it has;
+  on macOS the person moves it to Applications. This needs NeoDesk Companion
+  0.0.17 or newer. Older Companions, and a Companion your server builds with
+  its settings compiled in, open a small window with the ID and the code
+  instead.
 - **Installed**, as a Windows service with an icon in the notification area.
   It joins your server by itself, shows up under **Devices** and keeps
   Messages and My tickets open between sessions.
