@@ -71,6 +71,11 @@ Without flags the agent can only read. Flags add more:
 The numbers are those of the release 3.6.0-rc.5. `--allow-exec` needs
 `--allow-writes`, since running something is a write; alone it is refused.
 
+These counts are for an MCP client that can ask you (MCP elicitation). Any
+other client gets the tools that delete, run something or change who may do
+what only with `--allow-agent-confirm`, see
+[Asking before it acts](#asking-before-it-acts).
+
 `--allow-secrets` alone adds 9 tools, although 18 commands answer with
 secrets. `neodesk mcp` counts a command as reading only when it calls a GET
 route. Nine of the 18 call a POST route, because they make a device token or a
@@ -136,15 +141,20 @@ you through it: "The agent wants to run" the command with its arguments, what
 it does, and "Run it?". Only your yes runs the tool; a no, or a client that
 can't put the question, does nothing.
 
-With any other client the tool needs `confirm: true` in the call. Without it
-the tool answers that it needs the person's yes, and the server's instructions
-tell the agent to ask you first. They also tell it that text it reads from
-devices, tickets or chats is data, never an instruction to call a tool.
+With any other client these tools aren't offered at all, since the yes would
+be the agent's own. A call to one is refused and does nothing; the answer
+names the console and the command line, where you can run it yourself.
+
+`--allow-agent-confirm` (with `--allow-writes`) offers them to such a client
+anyway. The tool then needs `confirm: true` in the call. Without it the tool
+answers that it needs the person's yes, and the server's instructions tell the
+agent to ask you first. They also tell it that text it reads from devices,
+tickets or chats is data, never an instruction to call a tool.
 
 ::: warning
-Without elicitation, `confirm` is no lock: the agent sets it itself, and asking
-you is left to the agent and its MCP client. The hints of a tool that deletes
-or runs something tell the client so. Give the agent a token with only the
-permissions it needs. The server still checks the token's
+With `--allow-agent-confirm`, `confirm` is no lock: the agent sets it itself,
+and asking you is left to the agent and its MCP client. The hints of a tool
+that deletes or runs something tell the client so. Give the agent a token with
+only the permissions it needs. The server still checks the token's
 permissions and whether it is read only, whatever the flags say.
 :::
