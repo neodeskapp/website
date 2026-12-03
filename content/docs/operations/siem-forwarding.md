@@ -100,8 +100,8 @@ Every message has an RFC 5424 header and the event after it:
   `signin.locked_out`, `signin.blocked` and `alert.raised`, 5 (notice) for
   `signin.failed` and `signin.second_factor_failed`, 6 (informational) for
   the rest. With the default facility, a failed sign-in is `<109>`.
-- The time is when the event happened, in UTC. For an audit entry it is the
-  entry's time.
+- The time is when the event happened, in UTC with six decimals of the
+  second, as RFC 5424 allows. For an audit entry it is the entry's time.
 - The message ID is the event type, so a receiver can filter on it without
   reading the message. There is no structured data.
 
@@ -120,7 +120,7 @@ the entry; for sign-ins, `data.signin` says how it happened:
 | `data.audit.action` | The action, such as `login_failed` or `user_created` |
 | `data.audit.details` | The details, masked as stored |
 | `data.audit.ip_address` | The address the request came from |
-| `data.audit.created_at` | When the entry was written, in UTC |
+| `data.audit.created_at` | When the entry was written, in UTC with microseconds, as the hash chain holds it |
 | `data.audit.user_id`, `username` | The account that acted, when there is one |
 | `data.audit.target_user_id`, `target_username` | The account it was about, when there is one |
 | `data.signin.method` | `password`, `ldap`, `oidc`, `saml` or `passkey` |
@@ -131,7 +131,7 @@ the entry; for sign-ins, `data.signin` says how it happened:
 A failed sign-in as it reached the receiver, all on one line:
 
 ```text quoted
-<109>1 2026-11-29T22:18:31.000000Z NeoDesk neodesk - signin.failed - {"version":1,"delivery_id":"dlv_01a22963-6ea6-7986-903f-8a42c90726ef","event":{"id":"evt_01a22963-6e77-713d-8bc1-27497d559046","type":"signin.failed","occurred_at":"2026-11-29T22:18:31Z","subject":"Sign-in failed","link":"https://desk.example.com/security-audit","data":{"audit":{"action":"login_failed","created_at":"2026-11-29T22:18:31.000000Z","details":"Username: j***e; ip=172.24.0.11; ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0","hash":"13a0eb83bce78bf019c9e6a1c919b821843359011050ad554433eb5bd033e22f","id":119,"ip_address":"172.24.0.11","prev_hash":"dfc4cc410b035ce0a0b6c41ccca77659c8f55dbdd930c94f9d1893e5a8221823","seq":119,"target_user_id":null,"user_id":null},"signin":{"channel":"console","method":"password"}}},"server":{"name":"NeoDesk","url":"https://desk.example.com"}}
+<109>1 2026-11-29T22:18:31.000000Z NeoDesk neodesk - signin.failed - {"version":1,"delivery_id":"dlv_01a22963-6ea6-7986-903f-8a42c90726ef","event":{"id":"evt_01a22963-6e77-713d-8bc1-27497d559046","type":"signin.failed","occurred_at":"2026-11-29T22:18:31.000Z","subject":"Sign-in failed","link":"https://desk.example.com/security-audit","data":{"audit":{"action":"login_failed","created_at":"2026-11-29T22:18:31.000000Z","details":"Username: j***e; ip=172.24.0.11; ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0","hash":"13a0eb83bce78bf019c9e6a1c919b821843359011050ad554433eb5bd033e22f","id":119,"ip_address":"172.24.0.11","prev_hash":"dfc4cc410b035ce0a0b6c41ccca77659c8f55dbdd930c94f9d1893e5a8221823","seq":119,"target_user_id":null,"user_id":null},"signin":{"channel":"console","method":"password"}}},"server":{"name":"NeoDesk","url":"https://desk.example.com"}}
 ```
 
 ## CEF
@@ -355,11 +355,11 @@ sudo jq -r '[.event.occurred_at, .event.type, (.event.data.audit.username // "-"
 After the test and a sign-in:
 
 ```text quoted
-2026-11-29T22:25:08.233111868Z	webhook.test	-	Test from NeoDesk
-2026-11-29T22:25:08Z	audit.entry	admin	integration_tested
-2026-11-29T22:25:08Z	audit.entry	admin	api_token_write
-2026-11-29T22:25:11Z	signin.succeeded	admin	Signed in
-2026-11-29T22:25:11Z	audit.entry	admin	session_replaced
+2026-11-29T22:25:08.233Z	webhook.test	-	Test from NeoDesk
+2026-11-29T22:25:08.000Z	audit.entry	admin	integration_tested
+2026-11-29T22:25:08.000Z	audit.entry	admin	api_token_write
+2026-11-29T22:25:11.000Z	signin.succeeded	admin	Signed in
+2026-11-29T22:25:11.000Z	audit.entry	admin	session_replaced
 ```
 
 One whole event, a failed sign-in:
@@ -375,7 +375,7 @@ sudo tail -n 1 /var/log/neodesk/events.jsonl | jq .
   "event": {
     "id": "evt_01a22963-6e77-713d-8bc1-27497d559046",
     "type": "signin.failed",
-    "occurred_at": "2026-11-29T22:18:31Z",
+    "occurred_at": "2026-11-29T22:18:31.000Z",
     "subject": "Sign-in failed",
     "link": "https://desk.example.com/security-audit",
     "data": {

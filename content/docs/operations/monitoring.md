@@ -414,7 +414,13 @@ spec:
 
 ## Log format
 
-`LOG_FORMAT=json` makes the server write one JSON object per line, with `timestamp`, `level`, `component` and `message`, which log collectors read without parsing. `LOG_LEVEL` sets how much it writes; see [Configuration](/docs/operations/configuration#console-sessions-and-logs).
+Each line of the log starts with its time in UTC, as RFC 3339 with milliseconds:
+
+```text
+2026-12-02T14:03:05.123Z Server time zone: Europe/Berlin
+```
+
+`LOG_FORMAT=json` makes the server write one JSON object per line, with `timestamp` (the same time), `level`, `component` and `message`, which log collectors read without parsing. `LOG_LEVEL` sets how much it writes; see [Configuration](/docs/operations/configuration#console-sessions-and-logs).
 
 ## Audit entries
 
@@ -425,7 +431,7 @@ The console and the server keep separate audit records, both in the database:
 
 Both show under **Activity**, **Audit log**; see [Activity and audit log](/docs/console/activity#audit-log). Scripts read the server's events from `/api/audit/events` on the API port, with `limit`, `offset` and `action` in the query, as an account or API key that may view audit logs. To send the audit log and every sign-in to a SIEM as they happen, see [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
-With `AUDIT_LOG_FILE`, the server also appends each of its events to that file, one JSON object per line with `timestamp`, `action`, `actor`, `target` and `details`. Only the server's own account may read the file. The server keeps the file open and never shortens it, so rotate it with a tool that truncates in place, such as logrotate's `copytruncate`.
+With `AUDIT_LOG_FILE`, the server also appends each of its events to that file, one JSON object per line with `timestamp` (UTC with milliseconds, `2026-12-02T14:03:05.123Z`), `action`, `actor`, `target` and `details`. Only the server's own account may read the file. The server keeps the file open and never shortens it, so rotate it with a tool that truncates in place, such as logrotate's `copytruncate`.
 
 ## How long records are kept
 

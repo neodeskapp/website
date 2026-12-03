@@ -30,10 +30,10 @@ wss://desk.example.com:21122/cdap
 Jede Nachricht hat denselben Rahmen:
 
 ```json
-{"type": "state_update", "timestamp": "2026-11-22T10:15:00Z", "payload": {"widget_id": "temp", "value": 21.5}}
+{"type": "state_update", "timestamp": "2026-11-22T10:15:00.000Z", "payload": {"widget_id": "temp", "value": 21.5}}
 ```
 
-`type` und `payload` sind Pflicht. Der Server füllt `timestamp` (RFC 3339, UTC) in allem, was er schickt, und braucht es nicht in dem, was er bekommt. `id` trägt bei Befehlen die Befehls-ID und beim Start einer Sitzung die Sitzungs-ID.
+`type` und `payload` sind Pflicht. Der Server füllt `timestamp` (RFC 3339 in UTC mit Millisekunden) in allem, was er schickt, und braucht es nicht in dem, was er bekommt. `id` trägt bei Befehlen die Befehls-ID und beim Start einer Sitzung die Sitzungs-ID.
 
 Eine Verbindung durchläuft drei Schritte:
 
@@ -91,7 +91,7 @@ Die Antwort:
       "manifest_version": "1.0",
       "device": {"name": "Greenhouse", "type": "iot", "firmware": "2.1.0", "tags": ["site-a"]},
       "capabilities": ["telemetry", "commands"],
-      "heartbeat_interval": 15,
+      "heartbeat_interval_seconds": 15,
       "widgets": [
         {"id": "temp", "type": "gauge", "label": "Temperature", "unit": "°C", "min": -10, "max": 50},
         {"id": "heater", "type": "toggle", "label": "Heater", "group": "Controls"}
@@ -120,7 +120,7 @@ Die Antwort ist `{"type": "registered", "payload": {"device_id": "greenhouse-1",
 | `device.linked_peer_id` | Die ID eines Geräts in der Geräteliste, das zu diesem gehört |
 | `bridge.name`, `version`, `protocol`, `target_host`, `target_port` | Optional, für eine Bridge; der Server speichert `protocol` als Betriebssystem des Geräts und `version` als seine Version |
 | `capabilities` | Beliebige aus `telemetry`, `commands`, `terminal`, `alerts`, `logs`, `remote_desktop`, `video_stream`, `audio`, `clipboard`, `file_transfer`, `input_control`, `keyboard_input`, `mouse_input`, `multi_monitor`, `unattended_access`. Eine unbekannte wird abgelehnt |
-| `heartbeat_interval` | Sekunden zwischen zwei Heartbeats: 15, wenn der Wert fehlt, höchstens 300 |
+| `heartbeat_interval_seconds` | Sekunden zwischen zwei Heartbeats: 15, wenn der Wert fehlt, höchstens 300. Ein Manifest, das ihn `heartbeat_interval` nennt, wird bei der Registrierung mit einem Fehler abgelehnt, der das neue Feld nennt |
 | `widgets` | Bis zu 200, siehe unten |
 | `alerts` | Bis zu 200, siehe unten |
 
@@ -165,7 +165,7 @@ Ausgelöste Warnungen erscheinen unter **Aktive Warnungen** auf der Seite des Ge
 | `event` | `event_type`, `data` | Gibt es als Ereignis `cdap_event` weiter |
 | `log` | `level`, `message`, `context` | Gibt es als Ereignis `cdap_log` weiter; `error` und `critical` gehen außerdem ins Server-Log |
 | `help_request` | `message`, `hostname` | Legt eine Anfrage unter **Hilfeanfragen** an, mit den ersten 2048 Zeichen der Nachricht, und antwortet mit `help_request_ack` und deren `id` |
-| `chat_message` | `text`, `to_id` | Speichert die ersten 4096 Zeichen als Chatnachricht vom Gerät und antwortet mit `chat_message_ack` und deren `id` |
+| `chat_message` | `text`, `to_id` | Speichert die ersten 4.096 Zeichen als Chatnachricht vom Gerät und antwortet mit `chat_message_ack` und deren `id` |
 | `token_refresh` | `{}` | Antwortet mit `token_refreshed`, einem neuen `token` und `expires_at` |
 | `unregister` | `reason` | Schließt die Verbindung |
 

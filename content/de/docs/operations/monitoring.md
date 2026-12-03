@@ -413,7 +413,13 @@ spec:
 
 ## Log-Format {#log-format}
 
-Mit `LOG_FORMAT=json` schreibt der Server ein JSON-Objekt pro Zeile, mit `timestamp`, `level`, `component` und `message`. Log-Sammler lesen das, ohne es parsen zu müssen. `LOG_LEVEL` legt fest, wie viel er schreibt; siehe [Konfiguration](/docs/operations/configuration#console-sessions-and-logs).
+Jede Zeile des Logs beginnt mit ihrer Zeit in UTC, als RFC 3339 mit Millisekunden:
+
+```text
+2026-12-02T14:03:05.123Z Server time zone: Europe/Berlin
+```
+
+Mit `LOG_FORMAT=json` schreibt der Server ein JSON-Objekt pro Zeile, mit `timestamp` (derselben Zeit), `level`, `component` und `message`. Log-Sammler lesen das, ohne es parsen zu müssen. `LOG_LEVEL` legt fest, wie viel er schreibt; siehe [Konfiguration](/docs/operations/configuration#console-sessions-and-logs).
 
 ## Audit-Einträge {#audit-entries}
 
@@ -424,7 +430,7 @@ Konsole und Server führen getrennte Audit-Aufzeichnungen, beide in der Datenban
 
 Beide erscheinen unter **Aktivität**, **Audit-Protokoll**; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#audit-log). Skripte lesen die Ereignisse des Servers von `/api/audit/events` auf dem API-Port, mit `limit`, `offset` und `action` in der Query. Das Konto oder der API-Schlüssel, mit dem sie das tun, braucht die Berechtigung, Audit-Protokolle zu sehen. Wie das Audit-Protokoll und jede Anmeldung gleich beim Schreiben an ein SIEM gehen, steht in [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
-Mit `AUDIT_LOG_FILE` hängt der Server außerdem jedes seiner Ereignisse an diese Datei an, ein JSON-Objekt pro Zeile mit `timestamp`, `action`, `actor`, `target` und `details`. Nur das Konto, unter dem der Server läuft, darf die Datei lesen. Der Server hält die Datei offen und kürzt sie nie. Rotiere sie deshalb mit einem Werkzeug, das die Datei an Ort und Stelle kürzt, etwa mit `copytruncate` von logrotate.
+Mit `AUDIT_LOG_FILE` hängt der Server außerdem jedes seiner Ereignisse an diese Datei an, ein JSON-Objekt pro Zeile mit `timestamp` (UTC mit Millisekunden, `2026-12-02T14:03:05.123Z`), `action`, `actor`, `target` und `details`. Nur das Konto, unter dem der Server läuft, darf die Datei lesen. Der Server hält die Datei offen und kürzt sie nie. Rotiere sie deshalb mit einem Werkzeug, das die Datei an Ort und Stelle kürzt, etwa mit `copytruncate` von logrotate.
 
 ## Wie lange Einträge aufbewahrt werden {#how-long-records-are-kept}
 

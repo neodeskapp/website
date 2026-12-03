@@ -35,10 +35,16 @@ have the full list.
   time is `null`. Fields that were Unix numbers have new names that end in
   `_at`. Update scripts that read them; see
   [The HTTP API](/docs/development/api).
+- **Numbers in the API name their unit**, such as `uptime_seconds`,
+  `memory_bytes` or `max_bandwidth_bps` in bits per second, and some changed
+  their unit with the name. A request that still sends an old name is refused
+  with 400; see [Formats in the API](/docs/development/api#formats-in-the-api).
 - **CSV exports have one shape**: UTF-8 with a byte order mark, comma
   separated, RFC 3339 times, and new file names such as
   `billing-reports-2026-12-02.csv`.
 - **Log lines** start with a UTC time with milliseconds, in text mode too.
+- **A Kubernetes cluster** needs one full restart for this update instead of a
+  rolling one; see [Kubernetes](/docs/getting-started/kubernetes#updating-from-400-rc1-or-older).
 - **Branded Companions** come from embedded builds only; the generator's
   download mode is gone.
 - **The network tools** reach private addresses only for accounts with
