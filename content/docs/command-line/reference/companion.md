@@ -141,7 +141,7 @@ Needs enrollment.manage; changes something: needs a token with read and write ac
 
 ## neodesk companion template-delete
 
-Delete a Companion template.
+Delete a Companion template; its enrollment token stops working.
 
 ```text quoted
 neodesk companion template-delete <id> [flags]

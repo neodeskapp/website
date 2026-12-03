@@ -41,7 +41,7 @@ Needs device.view; only reads. Calls `GET /api/maintenance/windows/{id}`.
 
 Create a maintenance window. While it runs, no alert rule sends an alert for its devices; the alerts are written as held.
 
-The devices are named as a fleet task's targets: device IDs, group names, org:&lt;id>, group:&lt;name>, tag:&lt;tag>, site:&lt;id>, or all for the whole server (needs server.config). --minutes starts the window now. A window that runs once takes start_ms and end_ms; a repeating one takes schedule weekly with days, start_time and duration_min, or schedule cron with cron and duration_min. Times are read in the server's time zone unless time_zone is set. grace_min (15 unless set) is how long after the end a device may still be offline before it alerts. Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+The devices are named as a fleet task's targets: device IDs, group names, org:&lt;id>, group:&lt;name>, tag:&lt;tag>, site:&lt;id>, or all for the whole server (needs server.config). --minutes starts the window now. A window that runs once takes starts_at and ends_at (RFC 3339 times with their offset); a repeating one takes schedule weekly with days, start_time and duration_minutes, or schedule cron with cron and duration_minutes. Wall clock times are read in the server's time zone unless time_zone is set. grace_minutes (15 unless set) is how long after the end a device may still be offline before it alerts. Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
 neodesk maintenance window-create --name NAME [flags]
@@ -59,7 +59,7 @@ Needs org.manage_devices; changes something: needs a token with read and write a
 
 ```bash quoted
 neodesk maintenance window-create --name "Patch night" --scope "group:Berlin office" --minutes 120
-neodesk maintenance window-create --data '{"name":"Weekly updates","scope":"tag:servers","schedule":"weekly","days":["sat"],"start_time":"22:00","duration_min":480}'
+neodesk maintenance window-create --data '{"name":"Weekly updates","scope":"tag:servers","schedule":"weekly","days":["sat"],"start_time":"22:00","duration_minutes":480}'
 ```
 
 ## neodesk maintenance window-delete
