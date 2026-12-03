@@ -234,6 +234,15 @@
 			"path": "/security-audit",
 			"steps": [
 				{
+					"waitFor": "text=entries"
+				},
+				{
+					"select": [
+						"main select",
+						"Settings and server"
+					]
+				},
+				{
 					"wait": 2000
 				}
 			]
@@ -316,6 +325,32 @@
 					"wait": 1500
 				}
 			]
+		},
+		{
+			"name": "users-edit-profile",
+			"path": "/users",
+			"steps": [
+				{
+					"waitFor": "text=mara.jensen"
+				},
+				{
+					"click": "text=mara.jensen"
+				},
+				{
+					"waitFor": "role=button[name=\"Edit profile\"]"
+				},
+				{
+					"click": "role=button[name=\"Edit profile\"]"
+				},
+				{
+					"waitFor": "role=dialog"
+				},
+				{
+					"wait": 1000
+				}
+			],
+			"clip": "role=dialog",
+			"pad": 0
 		},
 		{
 			"name": "organizations",
@@ -1224,6 +1259,23 @@
 				}
 			],
 			"clip": "role=heading[name=\"Passkeys and security keys\"] >> xpath=..",
+			"pad": 16
+		},
+		{
+			"name": "account-preferences",
+			"path": "/account",
+			"steps": [
+				{
+					"waitFor": "#preferences-preview"
+				},
+				{
+					"scroll": "#preferences-preview"
+				},
+				{
+					"wait": 1200
+				}
+			],
+			"clip": "#preferences",
 			"pad": 16
 		},
 		{

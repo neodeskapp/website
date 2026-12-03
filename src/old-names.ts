@@ -97,6 +97,16 @@ export const OLD_NAMES: OldName[] = [
 	...renamed('disk_quota_bytes', 'disk_quota'),
 	...renamed('received_bps', 'received_per_second'),
 	...renamed('transmitted_bps', 'transmitted_per_second'),
+	// Token lifetimes, and the CDAP SDKs' and bridges' options
+	...renamed('expires_in_seconds', 'expires_in'),
+	...renamed('heartbeat_seconds', 'heartbeat_sec'),
+	...renamed('timeout_seconds', 'timeout_sec'),
+	...renamed('poll_interval_seconds', 'poll_interval_sec'),
+	...renamed('reconnect_seconds', 'reconnect_sec'),
+	...renamed('max_reconnect_seconds', 'max_reconnect'),
+	...renamed('heartbeatSeconds', 'heartbeatSec'),
+	...renamed('reconnectSeconds', 'reconnectSec'),
+	...renamed('maxReconnectSeconds', 'maxReconnect'),
 	// Export file names and language keys
 	...renamed('billing-reports-YYYY-MM-DD.csv', 'billing-reports-YYYYMMDD'),
 	...renamed('<type>-report-YYYY-MM-DD.csv', 'neodesk_<type>_'),
@@ -117,6 +127,9 @@ export const OLD_NAME_MENTIONS: { page: string; sentence: RegExp }[] = [
 	// The refusal of a CDAP manifest with the old field
 	{ page: 'development/cdap-protocol', sentence: /A manifest that names it `heartbeat_interval` is refused/g },
 	{ page: 'development/cdap-protocol', sentence: /Ein Manifest, das ihn `heartbeat_interval` nennt, wird/g },
+	// The Node SDK's refusal of an old option
+	{ page: 'development/cdap-sdks', sentence: /an option under its old name \(`heartbeatSec`\) throws/g },
+	{ page: 'development/cdap-sdks', sentence: /eine Option unter ihrem alten Namen \(`heartbeatSec`\) wirft/g },
 	// The server's refusal message, quoted
 	{ page: 'development/api', sentence: /"max_bandwidth_mbps is now named max_bandwidth_bps \(bits per second, not megabits\); send max_bandwidth_bps"/g }
 ];

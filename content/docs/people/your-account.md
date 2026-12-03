@@ -30,7 +30,9 @@ The settings search in the top bar (Ctrl K) finds the fields of this page too, f
 
 Three preferences decide how dates, times and numbers read for you. Each change applies at once, and **Preview** under them shows a date and time, a number and a size as the console now shows them to you.
 
-- **Formats**: the order of day, month and year, the month names, the digits and the separators of numbers and amounts. The list names each choice in the console's language with an example, such as "English (United Kingdom)" or "German (Switzerland)". **Automatic** takes the first language with a country that your browser asks for, and otherwise the usual country of the console's language; English without a country reads as in the United Kingdom. Formats don't change the console's language, but month and day names come from them, so with an English console and German formats a month reads "Dezember 2026".
+![Preferences with Formats British English, Clock 24-hour, the time zone Europe/Berlin, and the preview of a date and time, a number and a size](shot:account-preferences)
+
+- **Formats**: the order of day, month and year, the month names, the digits and the separators of numbers and amounts. The list names each choice in the console's language with an example, such as "British English: 2 Dec 2026, 15:03, 1,234.5" or "German (Germany)". **Automatic** takes the first language with a country that your browser asks for, and otherwise the usual country of the console's language; English without a country reads as in the United Kingdom. Formats don't change the console's language, but month and day names come from them, so with an English console and German formats a month reads "Dezember 2026".
 - **Clock**: **12-hour** or **24-hour**. **Automatic** uses the clock of your formats.
 - **Time zone**: the zone the console and mails to you give times in. **This browser's** takes the zone of the browser you use. A time the server keeps in another zone, such as the start of a backup, shows that zone's name next to it ("03:00 Europe/Berlin").
 

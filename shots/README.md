@@ -30,8 +30,10 @@ list, and some pictures of the docs are not in it (see below).
   `https://desk.fernhill-it.de` on 127.0.0.1:25443. `shots.json` maps that
   name there (`resolve`), so pages and links show the sample company's
   address and nothing warns about HTTP.
-- `data.ts` adds what the shots show through the console's API: settings
-  (time zone, public address, mail server), the imported NeoDesk Companion
+- `data.ts` adds what the shots show through the console's API: the admin
+  account's Formats (en-GB) and Clock (24-hour), so every shot reads as the
+  docs' Formats rules ask whatever the browser's language, settings (time
+  zone, public address, mail server), the imported NeoDesk Companion
   release, notification channels, webhooks, alert rules, network targets,
   fleet tasks, maintenance windows, device fields and their values, a custom
   role, sites, SIEM targets, recording rules, a saved report, the feedback

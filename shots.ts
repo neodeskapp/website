@@ -256,14 +256,16 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 }
 
 const rules = Object.entries(config.resolve ?? {}).map(([from, to]) => `MAP ${from} ${to}`).join(', ');
-const browser = await chromium.launch(rules ? { args: [`--host-resolver-rules=${rules}`] } : {});
+// Date and time fields draw in the browser process's language, which LANG sets, not the
+// page's locale: en_GB gives 22:00 and 03/12/2026, as the docs' formats ask
+const browser = await chromium.launch({ ...(rules ? { args: [`--host-resolver-rules=${rules}`] } : {}), env: { ...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB' } });
 let failed = 0;
 try {
 	for (const theme of ['light', 'dark']) {
 		// One signed-in and one anonymous context per device scale the shots use
 		const signedIn: Record<number, Context> = {}, anonymous: Record<number, Context> = {};
 		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
-			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
+			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
 			signedIn[scale] = await browser.newContext(options);
 			await signIn(signedIn[scale]);
 			anonymous[scale] = await browser.newContext(options);

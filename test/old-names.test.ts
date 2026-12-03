@@ -23,6 +23,8 @@ test('a JSON key, a flag and a CLI command with an old name are found', () => {
 	assert.deepEqual(found('neodesk scaling relay-create --max-bandwidth-mbps 100'), ['--max-bandwidth-mbps']);
 	assert.deepEqual(found('neodesk billing currency-set EUR'), ['currency-set']);
 	assert.deepEqual(found('neodesk billing currencies'), ['billing currencies']);
+	assert.deepEqual(found('{"cdap": {"heartbeat_sec": 15}, "modbus": {"poll_interval_sec": 3}}'), ['heartbeat_sec', 'poll_interval_sec']);
+	assert.deepEqual(found('new CdapBridge({ heartbeatSec: 15, maxReconnect: 60 }), `expires_in` 3600'), ['heartbeatSec', 'maxReconnect', 'expires_in']);
 });
 
 test('a new name that holds an old one is no match', () => {
@@ -30,7 +32,8 @@ test('a new name that holds an old one is no match', () => {
 		'`overage_rate_minor`, `amount_overage_minor`, `heartbeat_interval_seconds`, `tz_offset_minutes`',
 		'`--max-bandwidth-bps`, `frame_loss_percent`, `bandwidth_limit_bps`, `transferred_bytes`',
 		'`bandwidth_transferred_bytes`, `heapUsedBytes`, `memory_bytes`, `SERVER_TIMEZONE`',
-		'the anchor neodesk-billing-timezone, `billing-reports-2026-12-02.csv`'
+		'the anchor neodesk-billing-timezone, `billing-reports-2026-12-02.csv`',
+		'`expires_in_seconds`, `heartbeat_seconds`, `max_reconnect_seconds`, `maxReconnectSeconds`, `poll_interval_seconds`'
 	].join('\n');
 	assert.deepEqual(oldNameProblems(text), []);
 });

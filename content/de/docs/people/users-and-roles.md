@@ -30,6 +30,8 @@ Konten, die du hier anlegst, melden sich mit einem Passwort an. Konten für [LDA
 
 Ein Klick auf die Zeile öffnet die Seite der Person, mit Profil, Anmeldung, Geräten und Organisationen und Aktivität und denselben Aktionen wie im Menü der Zeile. **Profil bearbeiten** setzt dort **Vorname**, **Nachname**, **Zeitzone**, **Formate** und **Uhr** der Person, die Einstellungen, nach denen die Konsole ihr Zeiten und Zahlen zeigt; siehe [Formate, Uhr und Zeitzone](/docs/people/your-account#formats-clock-and-time-zone). Den Namen eines Kontos mit Single Sign-on liefert dessen Anbieter. Um das Konto zu ändern, wähle **Bearbeiten…** im Menü der Zeile. Das Fenster zeigt den Benutzernamen und wie sich das Konto anmeldet. Ändere **E-Mail**, **Rolle** oder **Gerätezugriff** und klicke auf **Speichern**. Ein neues Passwort für ein Passwortkonto tippst du in **Neues Passwort** ein. Lässt du das Feld leer, bleibt das aktuelle Passwort. Deine eigene E-Mail-Adresse und dein eigenes Passwort änderst du nicht hier, sondern unter [Dein Konto](/docs/people/your-account), das nach deinem Passwort fragt. Bei den Konten anderer hat das Fenster außerdem:
 
+![Der Dialog zum Bearbeiten des Profils von mara.jensen mit Vor- und Nachname, Zeitzone, Formaten und Uhr](shot:users-edit-profile)
+
 - **Enddatum**: An diesem Tag wird das Konto deaktiviert, etwa wenn ein Vertrag endet. Admins, die das Konto ändern dürfen, bekommen eine Woche vorher einen Hinweis. Leer heißt: kein Enddatum.
 - **Dieses Konto behalten, auch wenn es nicht benutzt wird**: für Dienstkonten, damit die Regel, die Konten ohne Anmeldung deaktiviert, dieses Konto in Ruhe lässt.
 

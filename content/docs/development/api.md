@@ -218,7 +218,7 @@ The server keeps recordings in the folder `mesh-recordings` next to its database
 
 ## Device tokens
 
-A super admin can make device tokens through the API: `POST /api/tokens` with `name`, `max_uses` (0 for no limit), `expires_in` in seconds (0 for none) and `note`. The answer holds the token once. `GET /api/tokens` lists them, `DELETE /api/tokens/<id>` revokes one, and `POST /api/tokens/<id>/bind` with `{"peer_id": "..."}` ties a token that has not been used yet to one device ID of 6 to 16 characters and makes it active. A CDAP device signs in with such a bound token; see [Signing in](/docs/development/cdap-protocol#signing-in).
+A super admin can make device tokens through the API: `POST /api/tokens` with `name`, `max_uses` (0 for no limit), `expires_in_seconds` (0 for none) and `note`. The answer holds the token once. `GET /api/tokens` lists them, `DELETE /api/tokens/<id>` revokes one, and `POST /api/tokens/<id>/bind` with `{"peer_id": "..."}` ties a token that has not been used yet to one device ID of 6 to 16 characters and makes it active. A CDAP device signs in with such a bound token; see [Signing in](/docs/development/cdap-protocol#signing-in).
 
 The list also holds the tokens the server issues itself when it admits a device, for example at an approved registration or when a computer joins through an invite. They belong to no account, so deleting an account ends none of them. The console's **Device tokens** page lists and revokes the same tokens.
 

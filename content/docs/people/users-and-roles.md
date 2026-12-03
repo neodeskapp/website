@@ -31,6 +31,8 @@ Accounts added here sign in with a password. Accounts for [LDAP](/docs/people/ld
 
 A click on the row opens the person's page, with their profile, sign-in, devices and organizations, and activity, and the same actions as the row menu. **Edit profile** there sets the person's **First name**, **Last name**, **Time zone**, **Formats** and **Clock**, the preferences that decide how the console shows them times and numbers; see [Formats, clock and time zone](/docs/people/your-account#formats-clock-and-time-zone). The name of a single sign-on account comes from its provider. To change the account, choose **Edit…** in the row menu. The sheet shows the username and how the account signs in. Change the **Email**, **Role** or **Device access** and click **Save**. To set a new password for a password account, type it in **New password**, or leave the field empty to keep the current one. Your own email address and password don't change here: change them under [Your account](/docs/people/your-account), which asks for your password. For other people's accounts the sheet also has:
 
+![The dialog Edit the profile of mara.jensen with first and last name, Time zone, Formats and Clock](shot:users-edit-profile)
+
 - **End date**: on this date the account is disabled, for example when a contract ends. Admins who may change the account get a notice a week before. Leave it empty for no end date.
 - **Keep this account even when it isn't used**: for service accounts, so the rule that disables accounts that don't sign in leaves it alone.
 
