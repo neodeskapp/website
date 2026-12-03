@@ -86,6 +86,31 @@ helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set
 
 Kubernetes ersetzt einen Pod nach dem anderen, die übrigen arbeiten weiter. Der erste neue Pod aktualisiert die Datenbank, während er eine Sperre hält. Im Cluster sind die Update- und Neustart-Schaltflächen der Konsole aus und sagen das auch. Alle Pods startest du mit `kubectl -n neodesk rollout restart deployment/neodesk` neu.
 
+### Update von 4.0.0-rc.1 oder älter {#updating-from-400-rc1-or-older}
+
+Dieses Update ist ein einmaliger vollständiger Neustart. Sobald der erste neue
+Pod die Datenbank geändert hat, scheitern Pods der älteren Version an der
+Abrechnung, der Telemetrie, den Relay-Einstellungen und den
+Verbindungsrichtlinien. Halte deshalb alle an, bevor die neue Version startet:
+
+```bash
+kubectl -n neodesk scale deployment/neodesk --replicas=0
+kubectl -n neodesk get pods
+```
+
+Warte, bis die Liste keinen `neodesk`-Pod mehr zeigt, dann führe das Update wie
+oben aus und skaliere wieder auf die Zahl deiner Replikate, anstelle von
+`<replicas>`:
+
+```bash
+helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
+kubectl -n neodesk scale deployment/neodesk --replicas=<replicas>
+```
+
+Remote-Sitzungen brechen ab, solange kein Pod läuft, und die Clients verbinden
+sich neu, sobald die neuen Pods bereit sind. Spätere Updates ersetzen wieder
+einen Pod nach dem anderen.
+
 Ein Pod, der anhält, meldet sich zuerst als nicht bereit, nimmt keine neuen Sitzungen an und gibt laufenden Relay-Sitzungen `shutdownGraceSeconds` Zeit (standardmäßig 30). Sitzungen, deren Verbindungen sich auf diesem Pod treffen, enden danach; die Clients verbinden sich innerhalb von Sekunden über die anderen Pods neu. Sitzungen auf anderen Pods laufen weiter.
 
 ## Wenn Valkey ausfällt
