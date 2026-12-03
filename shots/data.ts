@@ -1,0 +1,340 @@
+// Fills a fresh shots console (see shots/README.md) with the data the docs
+// screenshots show, through the console's API: alert rules, notification
+// channels, webhooks, network targets, fleet tasks, maintenance windows,
+// device fields and their values, a custom role, settings, and tickets that
+// computers opened through the client API.
+//
+//   ND_ADMIN_PASSWORD_FILE=<file> ND_DEVICE_TOKENS=<dir> node shots/data.ts
+//
+// ND_URL is the console (default http://127.0.0.1:25080, where
+// shots/console.sh starts it). ND_DEVICE_TOKENS
+// is a folder with device tokens, one file per device ID, which
+// shots/instance.sh writes; without it the tickets from computers are left
+// out. Run it once on a fresh instance: it does not look for what is
+// already there.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const BASE = (process.env.ND_URL || 'http://127.0.0.1:25080').replace(/\/$/, '');
+const PASSWORD = process.env.ND_ADMIN_PASSWORD_FILE
+	? fs.readFileSync(process.env.ND_ADMIN_PASSWORD_FILE, 'utf8').trim()
+	: process.env.ND_ADMIN_PASSWORD || '';
+if (!PASSWORD) {
+	console.error('Set ND_ADMIN_PASSWORD_FILE (or ND_ADMIN_PASSWORD)');
+	process.exit(2);
+}
+
+const jar = new Map<string, string>();
+let csrf = '';
+async function call(method: string, p: string, body?: unknown, headers: Record<string, string> = {}): Promise<any> {
+	const h: Record<string, string> = { Accept: 'application/json', ...headers };
+	if (jar.size && !h.Authorization) h.Cookie = [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+	if (method !== 'GET') {
+		h['Content-Type'] = 'application/json';
+		if (csrf && !h.Authorization) h['X-CSRF-Token'] = csrf;
+	}
+	const res = await fetch(BASE + p, { method, headers: h, body: method === 'GET' ? undefined : JSON.stringify(body ?? {}) });
+	const set = res.headers.getSetCookie();
+	if (!h.Authorization) for (const c of set) {
+		const [pair] = c.split(';');
+		const i = pair.indexOf('=');
+		jar.set(pair.slice(0, i), pair.slice(i + 1));
+	}
+	const text = await res.text();
+	let data: any = text;
+	try {
+		data = JSON.parse(text);
+	} catch {}
+	if (!res.ok) throw new Error(`${method} ${p}: ${res.status} ${text.slice(0, 300)}`);
+	return data;
+}
+const api = (method: string, p: string, body?: unknown) => call(method, p, body);
+const unwrap = (d: any) => (d && typeof d === 'object' && 'data' in d ? d.data : d);
+
+async function signIn() {
+	csrf = (await call('GET', '/api/auth/login-page')).csrfToken;
+	const r = await call('POST', '/api/auth/login', { username: process.env.ND_ADMIN_USER || 'admin', password: PASSWORD });
+	csrf = r.csrfToken || (await call('GET', '/api/auth/login-page')).csrfToken;
+}
+
+const MIN = 60_000;
+const HOUR = 60 * MIN;
+const DAY = 24 * HOUR;
+const now = Date.now();
+// Today at hh:mm in Berlin, as a time stamp
+function berlin(dayOffset: number, hh: number, mm = 0): number {
+	const d = new Date(now + dayOffset * DAY);
+	const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' }).format(d);
+	const utc = Date.parse(`${ymd}T${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}:00Z`);
+	const offset = new Date(utc).toLocaleString('en-US', { timeZone: 'Europe/Berlin', timeZoneName: 'shortOffset' }).match(/GMT([+-]\d+)/);
+	return utc - (offset ? Number(offset[1]) : 0) * HOUR;
+}
+
+const steps: [string, () => Promise<void>][] = [];
+const step = (name: string, fn: () => Promise<void>) => steps.push([name, fn]);
+
+step('server time zone and public address', async () => {
+	await api('PUT', '/api/panel/billing/clock/settings', {
+		ntp_servers: 'pool.ntp.org', max_skew_ms: 2000, require_synced_clock: false, trust_os_ntp: true, server_timezone: 'Europe/Berlin'
+	});
+	await api('PUT', '/api/settings/public-endpoints', {
+		public_server_id: 'desk.fernhill-it.de', public_relay_server: 'desk.fernhill-it.de', public_api_url: 'https://desk.fernhill-it.de'
+	});
+});
+
+step('NeoDesk Companion release', async () => {
+	await api('POST', '/api/companion-releases/sync');
+});
+
+const channels: Record<string, string> = {};
+step('notification channels', async () => {
+	const list: [string, string, Record<string, unknown>, Record<string, string>, string[], boolean][] = [
+		['Helpdesk on Slack', 'slack', {}, { webhook_url: 'https://hooks.slack.com/services/T0FERN/B0HELP/fernhillexample' }, ['alert.raised', 'help_request.opened', 'help_request.waiting'], true],
+		['Technicians in Teams', 'teams', {}, { webhook_url: 'https://fernhill.webhook.office.com/webhookb2/fernhill-example' }, ['help_request.opened', 'chat.waiting'], true],
+		['Server room on Discord', 'discord', {}, { webhook_url: 'https://discord.com/api/webhooks/100/fernhill-example' }, [], true],
+		['On-call phone', 'ntfy', { server: 'https://ntfy.sh', topic: 'fernhill-oncall', priority: 4 }, {}, ['alert.raised', 'device.offline'], true],
+		['Office Gotify', 'gotify', { server: 'https://push.fernhill-it.de', priority: 5 }, { token: 'AbCdEfGhIjKlMnO' }, ['alert.raised'], true],
+		['Weekend duty', 'pushover', { priority: 0 }, { user_key: 'uFernhillExampleUserKey0000000', app_token: 'aFernhillExampleAppToken000000' }, ['alert.raised'], false]
+	];
+	const known = unwrap(await api('GET', '/api/integrations/events')).events as string[];
+	for (const [name, kind, settings, secrets, events, enabled] of list) {
+		const t = unwrap(await api('POST', '/api/integrations/targets', { kind, name, settings, secrets, events: events.filter((e) => known.includes(e)), enabled }));
+		channels[name] = String(t.id);
+	}
+});
+
+step('webhooks', async () => {
+	const known = unwrap(await api('GET', '/api/integrations/events')).events as string[];
+	const pick = (...e: string[]) => e.filter((x) => known.includes(x));
+	await api('POST', '/api/integrations/targets', { kind: 'webhook', name: 'Ops dashboard', url: 'https://hooks.fernhill-it.de/neodesk', events: pick('device.online', 'device.offline', 'alert.raised', 'alert.resolved', 'ticket.created'), enabled: true });
+	await api('POST', '/api/integrations/targets', { kind: 'webhook', name: 'Kestrel Freight monitoring', url: 'https://monitor.kestrel-freight.de/hooks/neodesk', events: pick('device.offline', 'alert.raised', 'alert.resolved'), enabled: true });
+	const old = unwrap(await api('POST', '/api/integrations/targets', { kind: 'webhook', name: 'Old ticket bridge', url: 'https://bridge.fernhill-it.invalid/tickets', events: pick('ticket.created', 'ticket.updated', 'ticket.commented'), enabled: true }));
+	// A test delivery to the old bridge fails, so its delivery log has entries
+	for (let i = 0; i < 2; i++) await api('POST', `/api/integrations/targets/${old.id}/test`).catch(() => {});
+});
+
+const rules: Record<string, string> = {};
+step('alert rules', async () => {
+	const list = [
+		{ name: 'Disk almost full', description: 'Clean up or order a larger disk', condition_type: 'disk_usage', condition_op: 'gt', condition_value: 90, severity: 'warning', scope_device_id: null, enabled: true, notify_emails: 'it@fernhill-it.de, mara.jensen@fernhill-it.de' },
+		{ name: 'Memory nearly full', description: '', condition_type: 'memory_usage', condition_op: 'gte', condition_value: 95, severity: 'info', scope_device_id: null, enabled: true, notify_emails: '' },
+		{ name: 'CPU running hot', description: 'The build server runs hot during nightly builds', condition_type: 'cpu_usage', condition_op: 'gt', condition_value: 90, severity: 'warning', scope_device_id: null, enabled: true, notify_emails: '' },
+		{ name: 'Lab server offline', description: 'lab-win-vm runs the nightly builds', condition_type: 'offline_duration', condition_op: 'gt', condition_value: 600, severity: 'critical', scope_device_id: '900100026', enabled: true, notify_emails: 'it@fernhill-it.de' }
+	];
+	for (const r of list) {
+		const out = await api('POST', '/api/automation/rules', r);
+		rules[r.name] = String(out.rule?.id ?? out.data?.rule?.id ?? out.id);
+	}
+	await api('PUT', `/api/integrations/rule-channels/${rules['Disk almost full']}`, { channels: [channels['Office Gotify'], channels['Server room on Discord']] });
+	await api('PUT', `/api/integrations/rule-channels/${rules['CPU running hot']}`, { channels: [channels['On-call phone']] });
+	await api('POST', `/api/automation/rules/${rules['Lab server offline']}/pause`, { until_ms: berlin(1, 8) });
+	await api('PUT', `/api/automation/rules/${rules['CPU running hot']}/quiet-hours`, {
+		days: ['mon', 'tue', 'wed', 'thu', 'fri'], start_time: '22:00', end_time: '06:00', time_zone: 'Europe/Berlin', summary: 'send', bypass_severity: 'critical'
+	});
+});
+
+step('network targets', async () => {
+	const list = [
+		{ name: 'NeoDesk website', host: 'neode.sk', check_type: 'tcp', port: 443, interval_ms: 60_000, enabled: true },
+		{ name: 'NeoDesk docs', host: 'docs.neode.sk', check_type: 'tcp', port: 443, interval_ms: 60_000, enabled: true },
+		{ name: 'Elmbrook file server', host: '10.20.0.15', check_type: 'tcp', port: 445, interval_ms: 60_000, enabled: true },
+		{ name: 'Kestrel Freight VPN gateway', host: '10.30.0.1', check_type: 'ping', port: null, interval_ms: 60_000, enabled: false }
+	];
+	for (const t of list) {
+		const out = await api('POST', '/api/network/targets', t);
+		if (t.enabled) await api('POST', `/api/network/targets/${encodeURIComponent(out.id ?? out.data?.id)}/check`).catch(() => {});
+	}
+	await api('POST', '/api/network/monitor/start', { interval_ms: 60_000 });
+});
+
+step('fleet tasks', async () => {
+	const list = [
+		{ name: 'Install 7-Zip at reception', type: 'install', targets: '900100001, 900100002, 900100031', schedule_type: 'immediate', schedule_value: '', script: '7zip', retries: 1, timeout: 600 },
+		{ name: 'Weekly system updates', type: 'update', targets: '900100003, 900100004, 900100017', schedule_type: 'cron', schedule_value: '0 3 * * 1', script: '', retries: 2, timeout: 3600 },
+		{ name: 'Clear the print queue', type: 'script', targets: '900100008', schedule_type: 'once', schedule_value: new Date(berlin(1, 8, 30)).toISOString(), script: 'Get-Printer | ForEach-Object { Get-PrintJob -PrinterName $_.Name | Remove-PrintJob }', retries: 0, timeout: 300 }
+	];
+	for (const t of list) await api('POST', '/api/panel/fleet/tasks', t);
+});
+
+step('fleet workflow', async () => {
+	await api('POST', '/api/panel/fleet/workflows', {
+		name: 'Warehouse disk check',
+		nodes: [
+			{ id: 'n1', type: 'trigger_manual', category: 'trigger', label: 'Manual trigger', x: 10, y: 140, config: {} },
+			{ id: 'n2', type: 'action_message', category: 'action', label: 'Tell technicians', x: 230, y: 240, config: { message: 'The warehouse disk check found a computer with little free space.', channels: channels['Technicians in Teams'] } },
+			{ id: 'n3', type: 'result_alert', category: 'result', label: 'Alert on-call', x: 230, y: 40, config: { message: 'A warehouse computer has less than 10 % disk space left.', severity: 'warning', channels: [channels['Helpdesk on Slack'], channels['On-call phone']].join(',') } }
+		],
+		connections: [
+			{ id: 'c1', from: 'n1', to: 'n3' },
+			{ id: 'c2', from: 'n1', to: 'n2' }
+		]
+	});
+});
+
+step('maintenance windows', async () => {
+	await api('POST', '/api/maintenance/windows', {
+		name: 'Scanner firmware update', note: 'Kestrel Freight warehouse scanners get the new firmware.', scope: '900100009, 900100010, 900100011', schedule: 'once', start_ms: now - 30 * MIN, end_ms: berlin(0, 23, 55), time_zone: 'Europe/Berlin', grace_min: 15
+	});
+	await api('POST', '/api/maintenance/windows', {
+		name: 'Server move to the new rack', note: 'Every service is down while the servers move.', scope: 'all',
+		schedule: 'once', start_ms: berlin(2, 19), end_ms: berlin(2, 22), time_zone: 'Europe/Berlin', grace_min: 30
+	});
+	await api('POST', '/api/maintenance/windows', {
+		name: 'Patch night', note: 'Updates and restarts of the Linux servers.', scope: 'tag:server',
+		schedule: 'weekly', days: ['sat'], start_time: '22:00', duration_min: 480, time_zone: 'Europe/Berlin', grace_min: 15
+	});
+});
+
+step('device fields', async () => {
+	const fields = [
+		{ key: 'customer', label: 'Customer', type: 'choice', help: 'The customer this computer belongs to.', choices: [{ label: 'Pineapple Dental Clinic' }, { label: 'Kestrel Freight' }, { label: 'Mossgate Labs' }] },
+		{ key: 'contract_end', label: 'Contract end', type: 'date', help: 'The day the support contract for this computer ends.' },
+		{ key: 'location', label: 'Location', type: 'text', help: 'Building and room.' },
+		{ key: 'asset_number', label: 'Asset number', type: 'text', help: 'The number on the inventory sticker.' },
+		{ key: 'warranty_until', label: 'Warranty until', type: 'date' },
+		{ key: 'managed_backup', label: 'Managed backup', type: 'yesno' },
+		{ key: 'contract_price', label: 'Contract price (EUR per month)', type: 'number', help: 'What the customer pays for this computer.', restricted: true }
+	];
+	for (const f of fields) await api('POST', '/api/device-fields', f);
+	const C = { p: 'Pineapple Dental Clinic', k: 'Kestrel Freight', m: 'Mossgate Labs' };
+	const values: Record<string, [string, string, string, string, string, boolean, number]> = {
+		'900100001': [C.p, '2028-01-18', 'Reception', 'FH-01043', '2028-04-01', true, 29],
+		'900100002': [C.p, '2026-12-19', 'Room 2.14', 'FH-01044', '2027-06-30', true, 29],
+		'900100003': [C.p, '2027-08-31', 'Accounts office', 'FH-01051', '2028-02-15', true, 29],
+		'900100004': [C.p, '2027-01-28', 'Front desk', 'FH-01052', '2027-02-01', false, 25],
+		'900100005': [C.p, '2027-11-30', 'Practice manager', 'FH-01060', '2028-09-01', true, 35],
+		'900100007': [C.p, '2027-03-09', 'Reception', 'FH-01071', '2027-10-01', false, 25],
+		'900100008': [C.k, '2027-01-13', 'Warehouse office', 'KF-2201', '2027-05-01', true, 29],
+		'900100009': [C.k, '2027-02-22', 'Warehouse, gate 1', 'KF-2210', '2027-06-01', false, 12],
+		'900100010': [C.k, '2027-06-30', 'Warehouse, gate 2', 'KF-2211', '2027-06-01', false, 12],
+		'900100017': [C.k, '2027-09-30', 'Kestrel Freight, sales office', 'KF-2230', '2028-01-01', true, 29],
+		'900100024': [C.m, '2027-12-31', 'Lab building', 'ML-0301', '2028-03-01', false, 15],
+		'900100026': [C.m, '2027-12-31', 'Lab building', 'ML-0305', '2028-03-01', true, 15]
+	};
+	for (const [id, [customer, end, location, asset, warranty, backup, price]] of Object.entries(values)) {
+		await api('PUT', `/api/devices/${id}/fields`, { values: { customer, contract_end: end, location, asset_number: asset, warranty_until: warranty, managed_backup: backup, contract_price: price } });
+	}
+});
+
+step('custom role', async () => {
+	await api('POST', '/api/panel/roles', { label: 'Helpdesk', description: 'First-line support: connects to computers and answers help requests and tickets, without changing devices or settings.', copy_from: 'operator' });
+});
+
+step('email settings', async () => {
+	await api('PUT', '/api/settings/email/smtp', {
+		host: 'smtp.fernhill-it.de', port: 587, secure: false, user: 'desk@fernhill-it.de', pass: 'not-a-real-password',
+		from: 'NeoDesk <desk@fernhill-it.de>', alert_email: 'it@fernhill-it.de', tlsVerify: true
+	});
+});
+
+step('sites', async () => {
+	const orgs = unwrap(await api('GET', '/api/panel/org'));
+	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
+	const sites: [string, string, string, [string, string][]][] = [
+		['Kestrel Freight depot', 'Kestrel Freight', '', [['10.0.1.0/24', 'private']]],
+		['Lab building', '', '', [['10.0.3.0/24', 'private']]],
+		['Branch', 'Pineapple Dental Clinic', '', [['10.0.4.0/24', 'private']]],
+		['Main office', 'Pineapple Dental Clinic', 'pineapple-vpn', [['10.0.1.0/24', 'private'], ['10.0.2.0/24', 'private'], ['198.51.100.0/24', 'public']]]
+	];
+	const ids: Record<string, string> = {};
+	for (const [name, orgName, vpn, networks] of sites) {
+		const site = unwrap(await api('POST', '/api/sites', { name, vpn_group: vpn, org_id: orgName ? org(orgName) : '' }));
+		ids[name] = String(site.id);
+		await api('PUT', `/api/sites/${site.id}/networks`, { networks: networks.map(([cidr, kind]) => ({ cidr, kind })) });
+	}
+	// Folders put their devices at a site: Office, Warehouse and Lab of the demo data
+	const folders = unwrap(await api('GET', '/api/folders'));
+	const folder = (name: string) => (folders.folders ?? folders).find((f: any) => f.name === name)?.id;
+	for (const [f, site] of [['Office', 'Main office'], ['Warehouse', 'Kestrel Freight depot'], ['Lab', 'Lab building']]) {
+		const id = folder(f);
+		if (id !== undefined) await api('PATCH', `/api/folders/${id}/site`, { site_id: ids[site] });
+	}
+});
+
+step('SIEM forwarding', async () => {
+	await api('PUT', '/api/settings/audit/retention', { days: 365 });
+	const known = unwrap(await api('GET', '/api/integrations/events')).events as string[];
+	for (const [name, url] of [
+		['Security operations (Splunk)', 'tls://siem.fernhill-it.de:6514'],
+		['Kestrel Freight SIEM', 'tcp://10.30.0.20:514'],
+		['Lab syslog', 'udp://10.0.3.5:514']
+	]) {
+		await api('POST', '/api/integrations/targets', { kind: 'syslog', name, url, events: known.filter((e) => e.startsWith('audit')), enabled: true });
+	}
+});
+
+step('recording rules', async () => {
+	const orgs = unwrap(await api('GET', '/api/panel/org'));
+	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
+	await api('PUT', '/api/recordings/rules', { scope: 'server', scope_id: '', mode: 'on_request', watermark: 'on', retention_days: 90 });
+	await api('PUT', '/api/recordings/rules', { scope: 'org', scope_id: org('Pineapple Dental Clinic'), mode: 'always', watermark: 'on', retention_days: 365 });
+	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: '' });
+});
+
+step('saved report', async () => {
+	const saved = unwrap(await api('POST', '/api/reports/save', { type: 'devices', title: 'Monthly device summary' }));
+	const id = saved.id ?? saved.report?.id;
+	await api('PUT', `/api/reports/saved/${id}/schedule`, {
+		enabled: true, frequency: 'monthly', day: 1, time_of_day: '08:00', format: 'csv',
+		recipients: [{ user: 'mara.jensen' }, { user: 'tom.becker' }, { email: 'board@fernhill-it.de' }]
+	});
+});
+
+step('quick support feedback form', async () => {
+	await api('PUT', '/api/support/feedback/form', {
+		enabled: true,
+		questions: [
+			{ kind: 'rating', label: 'How happy are you with the help?', required: true },
+			{ kind: 'yesno', label: 'Is the problem solved?', required: false },
+			{ kind: 'text', label: 'Anything you want to tell us?', required: false, long: true }
+		]
+	});
+});
+
+// Tickets that computers opened, with the client API and their device tokens
+step('tickets from computers', async () => {
+	const dir = process.env.ND_DEVICE_TOKENS;
+	if (!dir) {
+		console.log('  skipped: no ND_DEVICE_TOKENS');
+		return;
+	}
+	const token = (id: string) => fs.readFileSync(path.join(dir, id), 'utf8').trim();
+	const asComputer = (id: string, method: string, p: string, body?: unknown) => call(method, p, body, { Authorization: 'Bearer ' + token(id) });
+	const png = 'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAACv5IkSAAAAAXNSR0IArs4c6QAAAG5JREFUWIXt0rENACEQBMHlE6AACqAA+i+DAiiAAiiAAiiAAiiAAsjQA0+wkh2NNAjzfQIAAAAAAAAAAACA/2vZW+7pnqOzvXvv0W/H2tF71rfK/R5+Ewf2z6pqxQ4AAAAAAAAAAAAAAADgB3kA5gUFHpGqRaEAAAAASUVORK5CYII=';
+	const scanner = unwrap(await asComputer('900100001', 'POST', '/api/tickets/nd', {
+		title: 'Scanner at the front desk stops after one page',
+		description: 'The scanner at reception takes the first page and then stops with E-42 on its display. Switching it off and on helps for one more page.',
+		reporter: 'Anna Weber', os: 'Windows 11 Pro', priority: 'high', category: 'hardware',
+		screenshot: { name: 'screenshot.png', type: 'image/png', data_b64: png }
+	}));
+	const scannerId = scanner.ticket?.id ?? scanner.id;
+	await asComputer('900100002', 'POST', '/api/tickets/nd', {
+		title: 'Excel closes when I open the monthly report',
+		description: 'Excel closes without a message as soon as I open the monthly report from the shared drive. Other files open fine.',
+		reporter: 'Ben Fischer', os: 'Windows 11 Pro', priority: 'medium', category: 'software'
+	});
+	await asComputer('900100017', 'POST', '/api/tickets/nd', {
+		title: 'VPN keeps dropping on my laptop',
+		description: 'The VPN to the office disconnects every 20 minutes or so, and I have to sign in again.',
+		reporter: 'Niklas Schulz', os: 'Windows 11 Pro', priority: 'high', category: 'network'
+	});
+	await api('PATCH', `/api/tickets/${scannerId}`, { assigned_to: 'mara.jensen', status: 'in_progress' });
+	await api('POST', `/api/tickets/${scannerId}/comments`, { body: "Thanks, Anna. I'm putting a new scanner driver on tonight. Please leave the scanner switched on when you go home." });
+	await api('POST', `/api/tickets/${scannerId}/comments`, { body: 'Vendor driver 3.2 fixes E-42 on this model. Added it to the evening task for reception.', is_internal: true, internal: true });
+	await asComputer('900100001', 'POST', `/api/tickets/nd/${scannerId}/comments`, { body: 'Okay, I will leave it on tonight. Thank you!' });
+});
+
+await signIn();
+const only = process.argv.slice(2);
+let failed = 0;
+for (const [name, fn] of steps) {
+	if (only.length && !only.includes(name)) continue;
+	try {
+		await fn();
+		console.log('done', name);
+	} catch (err) {
+		failed++;
+		console.error('failed', name + ':', (err as Error).message);
+	}
+}
+process.exit(failed ? 1 : 0);

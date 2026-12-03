@@ -1,0 +1,55 @@
+Demo Northwind Clinic|Pineapple Dental Clinic
+demo-northwind-clinic|pineapple-dental-clinic
+Demo Harbor Logistics|Kestrel Freight
+demo-harbor-logistics|kestrel-freight
+Demo Lab Collective|Mossgate Labs
+demo-lab-collective|mossgate-labs
+nurse@northwind.example.invalid|nurses@pineapple-dental.de
+manager@northwind.example.invalid|office@pineapple-dental.de
+dispatch@harbor.example.invalid|dispatch@kestrel-freight.de
+Demo Nurse Station|Nurse Station
+Demo Practice Manager|Practice Manager
+Demo Dispatch Desk|Dispatch Desk
+demo.nurse|nurses
+demo.practice|office
+demo.dispatch|dispatch
+operator@example.invalid|mara.jensen@fernhill-it.de
+viewer@example.invalid|tom.becker@fernhill-it.de
+serveradmin@example.invalid|lena.hoffmann@fernhill-it.de
+demo@example.invalid|team@fernhill-it.de
+relay.example.invalid|desk.fernhill-it.de
+example.invalid|fernhill-it.de
+Example Software GmbH|Shelfprint Software GmbH
+Example Ledger Ltd|Ledgerline Ltd
+Demo Label Studio|Shelfprint Labels
+Demo Accounting Suite|Ledgerline Accounting
+NeoDesk (demo)|NeoDesk
+Demo Team|Front office
+demo-infra|fernhill-infra
+Demo on-call|On-call
+demo0001|oncall01
+demo_operator|mara.jensen
+demo_viewer|tom.becker
+demo_serveradmin|lena.hoffmann
+demo_helpdesk|jonas.wolf
+demo.front|reception
+demo.ledger|p.krause
+demo.boss|h.lindner
+demo.pixel|s.okafor
+demo.stock|warehouse
+demo.ci|ci
+demo.ops|ops
+demo.seller|n.schulz
+demo.help|helpdesk
+demo.lab|lab
+demo.lost|k.brandt
+demo.old|m.vogel
+demo-noted-pc|reception-03
+demo-stolen-laptop|sales-laptop-04
+demo-unknown-box|DESKTOP-7Q2KJ4M
+demo-old-xp-box|lab-win7
+demo-retired-pc|accounts-old
+demo-ceo-macbook|md-macbook
+demo-uuid-|
+demo-|
+Demo |

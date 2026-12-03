@@ -163,6 +163,8 @@ NeoDesk Desktop installiert der Companion eine neue Version nur direkt nach
 dem Start des Computers oder einer Anmeldung und wartet, solange eine Sitzung
 läuft.
 
+![Der Tab NeoDesk Companion: die importierte Version, automatische Updates und die installierten Companions](shot:companion-updates)
+
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab

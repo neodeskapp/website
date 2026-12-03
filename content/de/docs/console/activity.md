@@ -57,7 +57,7 @@ Deine eigenen Anmeldungen an der Konsole stehen auf [Ihr Konto](/docs/people/you
 
 Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf; die Aufbewahrung ändern und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
 
-![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](https://img.rath.li/neodeskapp/website/docs-siem/forwarding-tab-light-b599f583.png "1000x987")
+![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
 
 #### Aufbewahrung {#retention}
 

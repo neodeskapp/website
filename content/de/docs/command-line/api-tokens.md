@@ -52,6 +52,8 @@ Widerruf es und erstell ein neues.
 
 **Wofür** oben im Formular wählt **Skripte und Kommandozeile**, das Token, um das es auf dieser Seite geht, oder **SCIM-Bereitstellung**, ein Token für einen Identitätsanbieter wie Entra ID oder Okta, das nur unter `/scim/v2` funktioniert. Siehe [Bereitstellung mit SCIM](/docs/people/scim).
 
+![Der Dialog für ein neues Token: der Name, wofür das Token ist, sein Zugriff und die Berechtigungen zur Auswahl](shot:api-tokens)
+
 ## Die Berechtigungen {#the-permissions}
 
 Das sind die Berechtigungen, die das Formular anbietet, mit den Namen der

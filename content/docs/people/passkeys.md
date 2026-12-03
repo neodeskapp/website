@@ -29,6 +29,8 @@ When the passkey is the account's first second factor (no authenticator app yet)
 
 Each passkey shows whether it is a **Synced passkey** or **On one device**, whether it **Signs in without a password**, when it was added and when it was last used. A security key that doesn't check a PIN or fingerprint is a second factor only. An account can have up to 20 passkeys.
 
+![The form under Passkeys and security keys that adds a passkey: its name and your password](shot:passkeys)
+
 ## Sign in with a passkey
 
 On the sign-in page, click **Sign in with a passkey**. Your browser shows the passkeys it has for this console; choose yours and confirm with your fingerprint, face or PIN. You don't type a username or password.

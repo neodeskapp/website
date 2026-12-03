@@ -28,6 +28,8 @@ Ist der Passkey der erste zweite Faktor des Kontos (noch keine Authenticator-App
 
 Jeder Passkey zeigt, ob er ein **Synchronisierter Passkey** ist oder **Auf einem Gerät** liegt, ob er **ohne Passwort anmeldet**, wann er hinzugefügt und wann er zuletzt genutzt wurde. Ein Sicherheitsschlüssel, der keine PIN und keinen Fingerabdruck prüft, ist nur ein zweiter Faktor. Ein Konto kann bis zu 20 Passkeys haben.
 
+![Das Formular unter Passkeys und Sicherheitsschlüssel, das einen Passkey hinzufügt: sein Name und dein Passwort](shot:passkeys)
+
 ## Mit einem Passkey anmelden {#sign-in-with-a-passkey}
 
 Klicke auf der Anmeldeseite auf **Mit Passkey anmelden**. Dein Browser zeigt die Passkeys, die er für diese Konsole hat; wähle deinen und bestätige mit Fingerabdruck, Gesicht oder PIN. Benutzername und Passwort tippst du nicht ein.

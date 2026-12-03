@@ -56,7 +56,7 @@ Für CDAP-Geräte-Agents schaltet `CDAP_TLS_REQUIRED=Y` mit `TLS_CERT` und `TLS_
 
 **Einstellungen**, **Anmeldung**, **Erlaubte Netzwerke** beschränkt die Konsole auf die Netzwerke, die du nennst: IPv4- und IPv6-Adressen und CIDR-Bereiche, eine pro Zeile, etwa `192.0.2.10` oder `198.51.100.0/24`. Bleibt die Liste leer, kann sich jedes Netzwerk anmelden; so ist es voreingestellt.
 
-![Einstellungen, Anmeldung, Erlaubte Netzwerke: die Liste der Adressen und Bereiche, unter dem Feld die Adresse, unter der die Konsole dich sieht](https://img.rath.li/neodeskapp/website/docs-allow-from/allow-from-de-light-523fc09c.png "1000x181")
+![Einstellungen, Anmeldung, Erlaubte Netzwerke: die Liste der Adressen und Bereiche, unter dem Feld die Adresse, unter der die Konsole dich sieht](shot:settings-allow-from)
 
 - Eine Anmeldung von jeder anderen Adresse wird abgelehnt, bevor das Passwort geprüft wird: Passwort, Verzeichnis (LDAP), zweiter Faktor, Passkeys, OIDC und SAML. Die Anmeldeseite sagt `Von deinem Netzwerk aus kannst du dich nicht an dieser Konsole anmelden.`, für jedes Konto gleich, und das Audit-Log bekommt **Anmeldung abgelehnt: Netzwerk nicht erlaubt**.
 - Die Liste gilt sofort. Ein Browser, der von außerhalb der Liste angemeldet ist, wird bei seiner nächsten Anfrage abgemeldet, und die Anmeldeseite sagt, warum.

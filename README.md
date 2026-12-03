@@ -189,15 +189,15 @@ The home page's first screen shows `public/img/hero-console-*.png` and
 over the mark, at least twice their largest shown size. Their WebP is lossy at quality 88,
 plus a copy at half the width (`-half.webp`) for narrow screens, and the page
 preloads the console's on wide screens, where it is the largest thing on the
-first screen. The console is the public demo, demo.neode.sk, taken as its
-administrator, so no read-only notice shows: /devices at 1280 by 760 at 2x, cut to the page beside
+first screen. The console is the shots console (`shots/README.md`), taken by
+`shots/home.ts`: /devices at 1280 by 760 at 2x, cut to the page beside
 the sidebar and scaled to 1600 px. The client is a rendered test screen of the client
 repository at 2x (`client-home-default` in `flutter/test/nd/home_screens_test.dart`),
 scaled to 1100 px. Take both again when either looks different.
 
 The other console pictures of the home page (`devices-*`, `detail-*`,
-`overview-*`) come from the published server image in a local Docker container,
-filled with the server repository's `devseed demo` and renamed to the sample company Fernhill IT. They
+`overview-*`) come from the same console and script, filled with the server
+repository's `devseed demo` and renamed to the sample company Fernhill IT. They
 are taken at a device scale of 2.5 (the device list, shown up to 1400 px wide)
 or 2, so every picture has at least two pixels per CSS pixel at its largest
 size. Take them at the scale itself rather than scaling a larger picture down:
@@ -563,7 +563,9 @@ Use them rarely: most pages need none.
 Screenshots are in `content/screenshots/` in a dark and a light version.
 `shots.ts` retakes them from a running console, as `shots.json` describes
 each one; `ND_ADMIN_PASSWORD_FILE=<file> node shots.ts [name ...]`. A run of
-every shot deletes the ones `shots.json` no longer names. It needs
+every shot deletes the ones `shots.json` no longer names. `shots/README.md`
+says how to start the console they are taken from, fill it with the sample
+data and take every picture again. It needs
 Playwright with Chromium (`npm install --no-save playwright` and
 `npx playwright install chromium`, or `PLAYWRIGHT_MODULE` pointing at an
 installed copy). Write

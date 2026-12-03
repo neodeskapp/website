@@ -108,7 +108,7 @@ The same addresses decide which address of the node a computer gets. A computer 
 
 To pin a device, open it, and on the **Overview** tab click **Change…** next to **Site**. Pick the site, or **Not pinned** to remove the pin. The list has only the sites of the device's organization, since a site serves that organization alone. A pinned device stays at its site from any address. The **Site** row also says where the site came from: pinned, from its folder or from its address.
 
-![The pin dialog of a device, with the two sites of its organization](shot:sites-pin-device)
+![The pin dialog of a device, with a site of its organization chosen](shot:sites-pin-device)
 
 To pin a folder, choose **Edit** in the folder's menu and pick the site under **Site**. The folder's devices are at that site unless a device has its own pin.
 
