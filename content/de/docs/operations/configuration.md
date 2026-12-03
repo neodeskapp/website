@@ -225,7 +225,7 @@ unter **Einstellungen**, **Zeit** setzen; siehe
 |---|---|---|
 | `BILLING_REQUIRE_WORK_REPORT` | aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `BILLING_ROUNDING_MINUTES` | `1` | Der erste Wert von **Rundung neuer Pakete** unter Abrechnung, **Abrechnungseinstellungen**: der Schritt, mit dem ein neues Paket startet. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
-| `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Ersetzt `BILLING_TIMEZONE`, das nicht mehr gelesen wird. |
+| `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Eine unter **Einstellungen**, **Zeit** gespeicherte Zone hat Vorrang. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |

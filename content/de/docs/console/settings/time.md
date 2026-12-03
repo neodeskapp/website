@@ -9,7 +9,7 @@ Server seine Uhr richtig hält. Der Tab braucht **Servereinstellungen ändern**,
 das Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig
 haben.
 
-![Der Tab Zeit mit der Zeitzone für die Abrechnung, den Zeitservern und daneben dem aktuellen Abrechnungszeitraum und der Serveruhr](shot:settings-time)
+![Der Tab Zeit mit der Zeitzone des Servers, den Zeitservern und daneben dem aktuellen Abrechnungszeitraum und der Serveruhr](shot:settings-time)
 
 Auf einem unter Linux oder Windows installierten Server liegen die Werte in der
 env-Datei des Servers, die die Konsole beim Speichern schreibt. In Docker
@@ -38,9 +38,10 @@ die Abweichung der Zone und die Uhrzeit dort.
 Ohne Auswahl nimmt der Server UTC. Die Zeitzone seines Prozesses liest er
 nicht, `TZ` und `/etc/localtime` ändern sie also nicht. In der env-Datei heißt
 die Einstellung `SERVER_TIMEZONE`; ein unbekannter Name dort hält den Server
-beim Start mit einer Meldung an, die die Variable nennt. `BILLING_TIMEZONE`,
-ihr Name bis 3.7.0-rc.1, wird nicht mehr gelesen: Ein Server, der ihn noch hat,
-schreibt eine Warnung ins Log und nimmt UTC, bis `SERVER_TIMEZONE` gesetzt ist.
+beim Start mit einer Meldung an, die die Variable nennt. Ein von 3.6.0
+aktualisierter Server schreibt für seine bisherige Zeitzone der Abrechnung eine
+Warnung ins Log und nimmt UTC, bis `SERVER_TIMEZONE` gesetzt ist; siehe
+[Aktualisieren](/docs/operations/updating#update-from-360-or-370-rc1).
 
 **Abrechnungszeitraum** neben dem Formular zeigt den aktuellen Zeitraum und
 wann der nächste beginnt, in der Zone aus dem Formular, auch vor dem Speichern.
