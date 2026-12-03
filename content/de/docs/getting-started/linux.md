@@ -64,7 +64,7 @@ nächsten Update prüft der installierte Server die Signatur selbst.
 |--------|------------------------|
 | `--channel dev` | Der Entwicklungs-Build. Die Installation behält diesen Kanal für spätere Updates. |
 | `--from-source` | Ein Build des Checkouts, in dem das Skript läuft, siehe [Aus dem Repository bauen](#build-from-the-repository). |
-| `--binary <file>` | Ein `neodesk-server`-Binary, das du schon hast. |
+| `--binary <file>` | Ein `neodesk-server`-Binary, das du schon hast. Ist seine Version ein Release, muss es zur signierten `SHA256SUMS` dieses Releases passen; jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `--skip-verify` prüft nichts. |
 
 ### Was das Skript fragt {#what-the-script-asks}
 
