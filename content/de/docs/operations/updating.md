@@ -12,9 +12,11 @@ Das erste stabile Release von NeoDesk ist 3.6.0 vom 29. November 2026. Die Relea
 
 ## Von 3.6.0 oder 3.7.0-rc.1 aktualisieren {#update-from-360-or-370-rc1}
 
-4.0.0-rc.1 ändert Schnittstellen, auf die sich Skripte und Apps verlassen.
-Aktualisiere wie unten beschrieben und prüfe dann diese Punkte; die
-[Release Notes](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+4.0.0-rc.1 ändert Schnittstellen, auf die sich Skripte und Apps verlassen,
+und 4.0.0-rc.2 schließt diese Arbeit ab. Aktualisiere wie unten beschrieben
+und prüfe dann diese Punkte; die Release Notes von
+[4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+und [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
 haben die vollständige Liste.
 
 - **Aktualisiere die Apps.** Chat, Telemetriedetails, Flottenläufe und
@@ -23,10 +25,10 @@ haben die vollständige Liste.
   [Chat](/docs/console/chat). Ein Companion 0.0.14 oder älter muss einmal von
   Hand installiert werden, um
   [Updates vom Server](/docs/console/companion#updates) zu bekommen.
-- **Setz die Zeitzone.** `BILLING_TIMEZONE` wird nicht mehr gelesen. Setz
-  `SERVER_TIMEZONE` oder **Zeitzone des Servers** unter **Einstellungen**,
-  **Zeit**; ohne sie nimmt der Server UTC. Siehe
-  [Zeiteinstellungen](/docs/console/settings/time).
+- **Prüf die Zeitzone.** `BILLING_TIMEZONE` wird nicht mehr gelesen. Das
+  Update übernimmt sie, oder die unter **Einstellungen**, **Zeit** gespeicherte
+  Zeitzone der Abrechnung, einmal in `SERVER_TIMEZONE`; ohne beide nimmt der
+  Server UTC. Siehe [Zeiteinstellungen](/docs/console/settings/time).
 - **Die Abrechnung führt Geld in kleinsten Einheiten.** Gespeicherte Beträge
   werden umgerechnet. API-Felder wie `overage_rate` heißen jetzt
   `overage_rate_minor`, und die Währungsliste und ihre Befehle gibt es nicht

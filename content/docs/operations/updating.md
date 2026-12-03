@@ -15,9 +15,10 @@ The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release
 
 ## Update from 3.6.0 or 3.7.0-rc.1
 
-4.0.0-rc.1 changes interfaces that scripts and apps rely on. Update as below,
-then check these points; the
-[release notes](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+4.0.0-rc.1 changes interfaces that scripts and apps rely on, and 4.0.0-rc.2
+finishes that work. Update as below, then check these points; the release
+notes of [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
+and [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
 have the full list.
 
 - **Update the apps.** Chat, telemetry details, fleet runs and resource rules
@@ -25,9 +26,10 @@ have the full list.
   keep connecting for remote sessions; see [Chat](/docs/console/chat). A
   Companion 0.0.14 or older needs one install by hand to get
   [updates from the server](/docs/console/companion#updates).
-- **Set the time zone.** `BILLING_TIMEZONE` is no longer read. Set
-  `SERVER_TIMEZONE` or **Server time zone** under **Settings**, **Time**;
-  without it the server uses UTC. See [Time settings](/docs/console/settings/time).
+- **Check the time zone.** `BILLING_TIMEZONE` is no longer read. The update
+  carries it, or the billing zone saved under **Settings**, **Time**, over to
+  `SERVER_TIMEZONE` once; without either the server uses UTC. See
+  [Time settings](/docs/console/settings/time).
 - **Billing keeps money in minor units.** Stored amounts are converted. API
   fields such as `overage_rate` are now `overage_rate_minor`, and the
   currency list and its commands are gone. See [Billing](/docs/console/billing).

@@ -38,10 +38,14 @@ die Abweichung der Zone und die Uhrzeit dort.
 Ohne Auswahl nimmt der Server UTC. Die Zeitzone seines Prozesses liest er
 nicht, `TZ` und `/etc/localtime` ändern sie also nicht. In der env-Datei heißt
 die Einstellung `SERVER_TIMEZONE`; ein unbekannter Name dort hält den Server
-beim Start mit einer Meldung an, die die Variable nennt. Ein von 3.6.0
-aktualisierter Server schreibt für seine bisherige Zeitzone der Abrechnung eine
-Warnung ins Log und nimmt UTC, bis `SERVER_TIMEZONE` gesetzt ist; siehe
-[Aktualisieren](/docs/operations/updating#update-from-360-or-370-rc1).
+beim Start mit einer Meldung an, die die Variable nennt. Ein von 3.6.0 oder
+3.7.0-rc.1 aktualisierter Server behält seine bisherige Zeitzone der
+Abrechnung, aus seiner env-Datei oder von diesem Tab: Das Update schreibt sie
+einmal in `SERVER_TIMEZONE`, und die env-Datei sagt das. Eine Installation,
+deren env-Datei die Zeitzone der Abrechnung setzte und die auf 4.0.0-rc.1
+aktualisiert wurde, hat dort `SERVER_TIMEZONE=UTC` bekommen und bleibt bei
+UTC: Wähl ihre Zone hier.
+Siehe [Aktualisieren](/docs/operations/updating#update-from-360-or-370-rc1).
 
 **Abrechnungszeitraum** neben dem Formular zeigt den aktuellen Zeitraum und
 wann der nächste beginnt, in der Zone aus dem Formular, auch vor dem Speichern.

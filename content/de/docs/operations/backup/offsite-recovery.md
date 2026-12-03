@@ -114,7 +114,7 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
    Servers, in `deploy/systemd/` des Tags des Release:
 
    ```bash
-   v=4.0.0-rc.1
+   v={{VERSION}}
    for f in neodesk-offsite-backup.service neodesk-offsite-backup.timer; do
      sudo curl -fsSL -o /etc/systemd/system/$f \
        https://raw.githubusercontent.com/neodeskapp/neodesk/v$v/deploy/systemd/$f

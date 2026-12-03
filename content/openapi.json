@@ -4,7 +4,7 @@
   "title": "NeoDesk HTTP API",
   "version": "dev",
   "summary": "The console's routes for API tokens and the server API of a NeoDesk server.",
-  "description": "A NeoDesk server answers HTTP on two ports, and this description covers both.\n\n**The console** (port 3375, 5000 on installs from before 3.6.0-rc.5) serves the web console and the routes the `neodesk` command line and its MCP server call. A script signs in with an API token of the console, sent as `Authorization: Bearer ndt_...`. A token acts as the account that made it, with only the permissions picked for it, and a read-only token can only read. A browser signs in with the session cookie instead and sends the CSRF token in the `X-CSRF-Token` header with every write; requests with an API token need no CSRF token. Every console route here has a command of the `neodesk` command line, named in `x-command`.\n\n**The server API** (port 21114 on Linux and Windows, 21121 in Docker) is the API of the server process itself. Its paths start with `/api` on that port; in this description they are listed under the server `{scheme}://{host}:21114/api`. A script signs in with an API key in the `X-API-Key` header or with the token `POST /api/auth/login` answers, sent as `Authorization: Bearer`. On Linux and Windows only callers on the server itself and those listed in `API_ALLOW_FROM` reach more than the client API there.\n\n`x-permission` names the permission a route asks for, by its short name (`device.view`). Super admins pass every check. A route about one device also checks that the account sees the device.\n\nErrors: the console answers `{\"success\": false, \"error\": \"...\", \"code\": \"...\"}`, where `code` is there for some errors only; the server API answers `{\"error\": \"...\"}`. Most console routes answer `{\"success\": true, \"data\": ...}`.\n\nRoutes that page take `limit` and `offset` or `page` and `limit` in the query, as each route describes, and answer the `total` next to the rows.",
+  "description": "A NeoDesk server answers HTTP on two ports, and this description covers both.\n\n**The console** (port 3375, 5000 on installs from before 3.6.0-rc.5) serves the web console and the routes the `neodesk` command line and its MCP server call. A script signs in with an API token of the console, sent as `Authorization: Bearer ndt_...`. A token acts as the account that made it. A full token, made with every permission of the account, may do what the account may do, also with permissions the account gains later; any other token has only the permissions picked for it. A read-only token can only read. A browser signs in with the session cookie instead and sends the CSRF token in the `X-CSRF-Token` header with every write; requests with an API token need no CSRF token. Every console route here has a command of the `neodesk` command line, named in `x-command`.\n\n**The server API** (port 21114 on Linux and Windows, 21121 in Docker) is the API of the server process itself. Its paths start with `/api` on that port; in this description they are listed under the server `{scheme}://{host}:21114/api`. A script signs in with an API key in the `X-API-Key` header or with the token `POST /api/auth/login` answers, sent as `Authorization: Bearer`. On Linux and Windows only callers on the server itself and those listed in `API_ALLOW_FROM` reach more than the client API there.\n\n`x-permission` names the permission a route asks for, by its short name (`device.view`). Super admins pass every check. A route about one device also checks that the account sees the device.\n\nErrors: the console answers `{\"success\": false, \"error\": \"...\", \"code\": \"...\"}`, where `code` is there for some errors only; the server API answers `{\"error\": \"...\"}`. Most console routes answer `{\"success\": true, \"data\": ...}`.\n\nRoutes that page take `limit` and `offset` or `page` and `limit` in the query, as each route describes, and answer the `total` next to the rows.",
   "license": {
    "name": "AGPL-3.0-only",
    "identifier": "AGPL-3.0-only"
@@ -2729,7 +2729,7 @@
    "post": {
     "operationId": "cdapStudioCreate",
     "summary": "Make a flow",
-    "description": "Only the operator role and super admins may; an API token only when it carries every permission of its account. The flow is saved as a draft of the account.",
+    "description": "Only the operator role and super admins may; an API token only when it is full. The flow is saved as a draft of the account.",
     "tags": [
      "cdap-studio"
     ],
@@ -2812,7 +2812,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio create"
    }
   },
@@ -2820,7 +2820,7 @@
    "post": {
     "operationId": "cdapStudioImport",
     "summary": "Import a flow file (give it with --data @flow.json)",
-    "description": "Takes the content of a .bdflow file, as the export writes it, and saves it as a new draft of the account. Only the operator role and super admins may; an API token only when it carries every permission of its account. version, format, exportedAt and exportedBy of the file are not read.",
+    "description": "Takes the content of a .bdflow file, as the export writes it, and saves it as a new draft of the account. Only the operator role and super admins may; an API token only when it is full. version, format, exportedAt and exportedBy of the file are not read.",
     "tags": [
      "cdap-studio"
     ],
@@ -2901,7 +2901,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio import"
    }
   },
@@ -2909,7 +2909,7 @@
    "delete": {
     "operationId": "cdapStudioDelete",
     "summary": "Delete a flow",
-    "description": "Only the operator role and super admins may; an API token only when it carries every permission of its account.",
+    "description": "Only the operator role and super admins may; an API token only when it is full.",
     "tags": [
      "cdap-studio"
     ],
@@ -2961,7 +2961,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio delete",
     "x-destructive": true
    },
@@ -3021,7 +3021,7 @@
    "put": {
     "operationId": "cdapStudioSet",
     "summary": "Change a flow",
-    "description": "Changes only what the body has. An empty name keeps the old one. Only the operator role and super admins may; an API token only when it carries every permission of its account.",
+    "description": "Changes only what the body has. An empty name keeps the old one. Only the operator role and super admins may; an API token only when it is full.",
     "tags": [
      "cdap-studio"
     ],
@@ -3114,7 +3114,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio set"
    }
   },
@@ -3122,7 +3122,7 @@
    "post": {
     "operationId": "cdapStudioDeploy",
     "summary": "Mark a flow as deployed",
-    "description": "Sets the flow's status to deployed. Nothing is started. Only the operator role and super admins may; an API token only when it carries every permission of its account.",
+    "description": "Sets the flow's status to deployed. Nothing is started. Only the operator role and super admins may; an API token only when it is full.",
     "tags": [
      "cdap-studio"
     ],
@@ -3184,7 +3184,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio deploy"
    }
   },
@@ -3279,7 +3279,7 @@
    "post": {
     "operationId": "cdapStudioTest",
     "summary": "Check a flow without running it",
-    "description": "A dry run: answers one made-up result per node and counts the nodes and wires. Nothing of the flow runs and no body is read. Only the operator role and super admins may; an API token only when it carries every permission of its account.",
+    "description": "A dry run: answers one made-up result per node and counts the nodes and wires. Nothing of the flow runs and no body is read. Only the operator role and super admins may; an API token only when it is full.",
     "tags": [
      "cdap-studio"
     ],
@@ -3387,7 +3387,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the operator role, and a token with all of its account's permissions",
+    "x-permission": "the operator role, and a full API token",
     "x-command": "neodesk cdap-studio test"
    }
   },
@@ -26422,7 +26422,7 @@
      {
       "name": "all",
       "in": "query",
-      "description": "true: every account's tokens (super admins; a token only when it carries all of its account's permissions)",
+      "description": "true: every account's tokens (super admins; a token only when it is full)",
       "schema": {
        "type": "boolean",
        "default": false
@@ -26577,7 +26577,7 @@
             },
             "full": {
              "type": "boolean",
-             "description": "It carries every permission of its account"
+             "description": "It is full: made with every permission of its account, it may do what the account may do now"
             }
            }
           }
@@ -26664,7 +26664,7 @@
    "delete": {
     "operationId": "apiTokensRevoke",
     "summary": "Revoke an API token at once. Scripts that use it stop working",
-    "description": "Your own token, or any for a super admin (a token of a super admin only when it carries all of its account's permissions); another account's answers 404. What was made with the token ends with it: guest links, device tokens, support sessions, invites, pairing codes, share links and organization invitations, counted under ended. The computers it let in stay. A token revoked before answers as it is.",
+    "description": "Your own token, or any for a super admin (a token of a super admin only when it is full); another account's answers 404. What was made with the token ends with it: guest links, device tokens, support sessions, invites, pairing codes, share links and organization invitations, counted under ended. The computers it let in stay. A token revoked before answers as it is.",
     "tags": [
      "api-tokens"
     ],
@@ -26834,7 +26834,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies attestations"
    }
   },
@@ -26893,7 +26893,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies attestation"
    }
   },
@@ -34905,7 +34905,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies get"
    }
   },
@@ -34956,7 +34956,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies audit"
    }
   },
@@ -35165,7 +35165,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies effective"
    }
   },
@@ -36071,7 +36071,7 @@
       "$ref": "#/components/responses/ConsoleForbidden"
      }
     },
-    "x-permission": "an admin role, and a token with all of its account's permissions",
+    "x-permission": "an admin role, and a full API token",
     "x-command": "neodesk policies resolved"
    }
   },
@@ -37424,7 +37424,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles override-set"
    }
   },
@@ -37570,7 +37570,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles override-batch"
    }
   },
@@ -37668,7 +37668,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles override-delete",
     "x-destructive": true
    }
@@ -37913,7 +37913,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles create"
    }
   },
@@ -38049,7 +38049,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles delete",
     "x-destructive": true
    },
@@ -38213,7 +38213,7 @@
       "csrfToken": []
      }
     ],
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles update"
    }
   },
@@ -38400,7 +38400,7 @@
       }
      }
     },
-    "x-permission": "the super_admin role, and a token with all of its account's permissions",
+    "x-permission": "the super_admin role, and a full API token",
     "x-command": "neodesk roles uses"
    }
   },
@@ -66967,6 +66967,179 @@
      }
     },
     "x-command": "neodesk account profile"
+   },
+   "put": {
+    "operationId": "accountSetProfile",
+    "summary": "Change the account's own profile: name, email, phone, picture, time zone, Formats and Clock",
+    "description": "Give only what changes; a field left out keeps its value, and a body with none of them changes nothing. Text fields are cut to 200 characters, null saves \"\". A new email address needs the account's password (or its sign-in code) and waits for a confirmation mail; when that is refused, the other fields are saved anyway and the answer is the refusal with saved naming them. Only the console calls it, in a signed-in session: an API token can't change its account's profile.",
+    "tags": [
+     "account"
+    ],
+    "security": [
+     {
+      "consoleSession": [],
+      "csrfToken": []
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "first_name": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "First name; \"\" or null takes it away"
+         },
+         "last_name": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "Last name; \"\" or null takes it away"
+         },
+         "email": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "Email address, at most 200 characters; another address asks for password and a confirmation"
+         },
+         "phone": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "Phone number"
+         },
+         "role_display": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "A job title shown with the name"
+         },
+         "avatar_url": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "An http(s) address of a picture; the server fetches and stores it when it changed"
+         },
+         "time_zone": {
+          "type": [
+           "string",
+           "null"
+          ],
+          "description": "An IANA time zone such as Europe/Berlin, \"\" or null for none; others are refused with time_zone_invalid"
+         },
+         "formats": {
+          "type": "string",
+          "description": "\"auto\", or a Formats locale with a region (BCP 47, such as en-GB or de-CH; the list is GET /api/console/bootstrap formats_locales); others are refused with formats_invalid"
+         },
+         "clock": {
+          "type": "string",
+          "enum": [
+           "auto",
+           "12h",
+           "24h"
+          ],
+          "description": "\"auto\" (the Formats locale's own), 12-hour or 24-hour; others are refused with clock_invalid"
+         },
+         "password": {
+          "type": "string",
+          "description": "The account's password, for a new email address"
+         },
+         "code": {
+          "type": "string",
+          "description": "The account's sign-in code, for a new email address of an account without a password"
+         }
+        }
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Saved",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "avatar": {
+           "type": "string",
+           "description": "What happened to the picture: \"unchanged\", or what fetching the new address did (\"stored\", \"cleared\", \"skipped\" or \"failed\")"
+          },
+          "avatar_error": {
+           "type": "string",
+           "description": "Why fetching the picture failed, such as invalid_url"
+          }
+         },
+         "required": [
+          "success",
+          "avatar"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Refused: email_too_long, time_zone_invalid, formats_invalid, clock_invalid, or the new email address (such as password_required), with the other fields saved when saved is there",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": false
+          },
+          "error": {
+           "type": "string",
+           "description": "What went wrong, in English"
+          },
+          "code": {
+           "type": "string",
+           "description": "A stable code, such as password_required"
+          },
+          "saved": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           },
+           "description": "The fields saved although the email address was refused"
+          },
+          "avatar": {
+           "type": "string",
+           "description": "As in a 200 answer, when the body had avatar_url"
+          },
+          "avatar_error": {
+           "type": "string",
+           "description": "As in a 200 answer"
+          }
+         },
+         "required": [
+          "success",
+          "error"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
+    }
    }
   },
   "/api/users/me/security-events": {
@@ -104898,6 +105071,10 @@
        "null"
       ],
       "description": "The username that revoked it"
+     },
+     "full": {
+      "type": "boolean",
+      "description": "Full access: made with every permission of its account, it may do whatever the account may do, also with permissions the account gains later. permissions are then the ones it was made with. A token that is not full keeps to its permissions."
      }
     }
    },

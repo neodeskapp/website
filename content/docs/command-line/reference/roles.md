@@ -27,7 +27,7 @@ neodesk roles create --label LABEL [flags]
 | `--permissions A,B` | the permissions, comma separated, like device.view,audit.view |
 | `--copy-from COPY_FROM` | a role whose permissions the new role starts with, like operator |
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/panel/roles`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/panel/roles`.
 
 ```bash quoted
 neodesk roles create --label Helpdesk --permissions device.view,device.connect,chat.support
@@ -48,7 +48,7 @@ neodesk roles delete <role> [flags]
 |---|---|
 | `<role>` | The custom role's stable name, like custom_helpdesk |
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/roles/{role}`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/roles/{role}`.
 
 ## neodesk roles list
 
@@ -70,7 +70,7 @@ Give the body with --data JSON: {"role":"operator","changes":[{"permission":"dev
 neodesk roles override-batch [flags]
 ```
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/panel/role-permissions/batch`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/panel/role-permissions/batch`.
 
 ```bash quoted
 neodesk roles override-batch --data '{"role":"operator","changes":[{"permission":"device.edit","granted":true},{"permission":"device.ban","granted":null}]}'
@@ -89,7 +89,7 @@ neodesk roles override-delete <role> <permission> [flags]
 | `<role>` | The role |
 | `<permission>` | The permission |
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/role-permissions/{role}/{permission}`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/role-permissions/{role}/{permission}`.
 
 ## neodesk roles override-set
 
@@ -105,7 +105,7 @@ neodesk roles override-set --role ROLE --permission PERMISSION --granted  [flags
 | `--permission PERMISSION` | the permission, like device.edit (required) |
 | `--granted` | true gives it, false takes it away (required) |
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/panel/role-permissions`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/panel/role-permissions`.
 
 ```bash quoted
 neodesk roles override-set --role operator --permission device.delete --granted false
@@ -159,7 +159,7 @@ neodesk roles update <role> [flags]
 | `--description DESCRIPTION` | the new description |
 | `--permissions A,B` | all permissions the role has from now on, comma separated |
 
-Needs the super_admin role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `PATCH /api/panel/roles/{role}`.
+Needs the super_admin role, and a full API token; changes something: needs a token with read and write access. Calls `PATCH /api/panel/roles/{role}`.
 
 ```bash quoted
 neodesk roles update custom_helpdesk --label "Helpdesk team"
@@ -177,4 +177,4 @@ neodesk roles uses <role> [flags]
 |---|---|
 | `<role>` | The custom role's stable name |
 
-Needs the super_admin role, and a token with all of its account's permissions; only reads. Calls `GET /api/panel/roles/{role}/uses`.
+Needs the super_admin role, and a full API token; only reads. Calls `GET /api/panel/roles/{role}/uses`.

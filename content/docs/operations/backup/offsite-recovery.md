@@ -112,7 +112,7 @@ the account `neodesk`. Run them as root.
    `deploy/systemd/` of the release's tag:
 
    ```bash
-   v=4.0.0-rc.1
+   v={{VERSION}}
    for f in neodesk-offsite-backup.service neodesk-offsite-backup.timer; do
      sudo curl -fsSL -o /etc/systemd/system/$f \
        https://raw.githubusercontent.com/neodeskapp/neodesk/v$v/deploy/systemd/$f

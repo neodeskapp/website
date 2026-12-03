@@ -38,9 +38,13 @@ there now.
 Without a choice the server uses UTC. It doesn't read the zone of its process,
 so `TZ` and `/etc/localtime` don't change it. The env file's name for this is
 `SERVER_TIMEZONE`; an unknown name there stops the server at start with a
-message that names the variable. A server updated from 3.6.0 logs a warning
-for the billing time zone it had and uses UTC until `SERVER_TIMEZONE` is set;
-see [Updating](/docs/operations/updating#update-from-360-or-370-rc1).
+message that names the variable. A server updated from 3.6.0 or 3.7.0-rc.1
+keeps the billing time zone it had, from its env file or from this tab: the
+update writes it into `SERVER_TIMEZONE` once, and the env file says so. An
+install whose env file set the billing time zone and that was updated to
+4.0.0-rc.1 got `SERVER_TIMEZONE=UTC` there and stays on UTC: choose its zone
+here. See
+[Updating](/docs/operations/updating#update-from-360-or-370-rc1).
 
 **Billing period** beside the form shows the current period and when the next
 one starts, in the zone chosen in the form, also before you save.

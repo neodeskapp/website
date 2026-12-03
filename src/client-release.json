@@ -345,120 +345,120 @@
 	},
 	"companion": {
 		"main": {
-			"tag": "companion-v0.0.16",
-			"version": "0.0.16",
+			"tag": "companion-v0.0.17",
+			"version": "0.0.17",
 			"prerelease": false,
-			"published": "2026-12-03T15:17:31Z",
-			"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/companion-v0.0.16",
-			"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/SHA256SUMS",
+			"published": "2026-12-03T21:43:21Z",
+			"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/companion-v0.0.17",
+			"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/SHA256SUMS",
 			"files": [
 				{
-					"name": "NeoDesk-Companion-0.0.16-arm64.exe",
+					"name": "NeoDesk-Companion-0.0.17-arm64.exe",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "exe",
-					"size": 24763160,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.exe",
-					"sha256": "6c00a66cf3a5274e410806df2e4e9d7faaa050a3fd960b12922f2498c16336e8"
+					"size": 24776464,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-arm64.exe",
+					"sha256": "246b2624e6d211c6f3a3caab4bceedec810c9316f7cd6aa36e30df45adf382d2"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-arm64.msi",
+					"name": "NeoDesk-Companion-0.0.17-arm64.msi",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "msi",
-					"size": 27320320,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.msi",
-					"sha256": "feb4fa4ecab7e4684666d6bd641ea2ae9bd7fce69f434467c7c1962b426f7ad3"
+					"size": 27348992,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-arm64.msi",
+					"sha256": "613568f596a6c9d9fedae4943afca0c6888acb27d8de2219699200e21efac93a"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-arm64.zip",
+					"name": "NeoDesk-Companion-0.0.17-arm64.zip",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 33975489,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.zip",
-					"sha256": "3d253b1e0d73211db882c4e97fd1055f1ebd8708acad254272850b9a82bc134e"
+					"size": 33995526,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-arm64.zip",
+					"sha256": "b09f5b141d3a9b9535920864bbc51a517c677084c27be9696d37dd102d561bb1"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-Linux-arm64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.17-Linux-arm64.tar.gz",
 					"os": "linux",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 34518867,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-Linux-arm64.tar.gz",
-					"sha256": "11c6e6b8acc9123355505358b19e5352ed8e4cf01de47e6e0cf4f83ac6a70770"
+					"size": 34536661,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-Linux-arm64.tar.gz",
+					"sha256": "982988f33b10fb931b668a0f538ddefaa3fa4a291eda169ad44aec01a74c9bc2"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-Linux-x64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.17-Linux-x64.tar.gz",
 					"os": "linux",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 35430324,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-Linux-x64.tar.gz",
-					"sha256": "33abe097a446b512bf7a131b8dfdc6e7c9a904f920eaba15660ae8c53d536f4a"
+					"size": 35447267,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-Linux-x64.tar.gz",
+					"sha256": "e145c0a6868049d1c61ff766294a382524a69e10829c110955176fe2cf4f5707"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-macOS-arm64.dmg",
+					"name": "NeoDesk-Companion-0.0.17-macOS-arm64.dmg",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "dmg",
-					"size": 32221301,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-arm64.dmg",
-					"sha256": "bb1c585c566f0ca8250d87adf13b5fa6860813bcca3429ce94687efa53b8ffca"
+					"size": 32246103,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-macOS-arm64.dmg",
+					"sha256": "4a6342503510761799b07c6d93460942fd89a35e989d255317cafe60f524598d"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-macOS-arm64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.17-macOS-arm64.tar.gz",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 32326292,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-arm64.tar.gz",
-					"sha256": "55eadbc11dd86a34cbf73b87be85097cb392391bf4f7547797092b7ef1879380"
+					"size": 32358703,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-macOS-arm64.tar.gz",
+					"sha256": "c9746917ccbba9863ad518f540bfc0fc9043756c6ffe99c3012e2954374e3c59"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-macOS-x64.dmg",
+					"name": "NeoDesk-Companion-0.0.17-macOS-x64.dmg",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "dmg",
-					"size": 38986469,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-x64.dmg",
-					"sha256": "712a7d3c285da94c5002ba3012f5c2b6bd49ce83624116a050d71d1d6e67cc6a"
+					"size": 39009854,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-macOS-x64.dmg",
+					"sha256": "50d28d7b6a6256267cf72388d558f75ab53f5202c8387426cfa8a2f7754c5c2b"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-macOS-x64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.17-macOS-x64.tar.gz",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 39165175,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-x64.tar.gz",
-					"sha256": "a4849825a808f18c6c4946c55ed17cf2b24cca59d58d7a564ea6cf15a408101a"
+					"size": 39202026,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-macOS-x64.tar.gz",
+					"sha256": "e0c602486adfba632b2ccb8f8268787f7b2b58170e8880187a6d2a70ac2a90ff"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-x64.exe",
+					"name": "NeoDesk-Companion-0.0.17-x64.exe",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "exe",
-					"size": 26898840,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.exe",
-					"sha256": "b3e2b9786750beeeef9ba2d26a15ab6780e012f64d3d67a1c4db3cdcad0544e0"
+					"size": 26910616,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-x64.exe",
+					"sha256": "2637fc727734affbb13e747762f34028afbcd0b41acaedae0e709095e51e57a9"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-x64.msi",
+					"name": "NeoDesk-Companion-0.0.17-x64.msi",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "msi",
-					"size": 29253632,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.msi",
-					"sha256": "9fd6abf1792fb34917c899c0d0e4cb70086ea48af69a28d9914fc0e0989d379a"
+					"size": 29302784,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-x64.msi",
+					"sha256": "3da44cb07577601a708a1a76f5b0c79fe12be3d486f2b1e681d0d7644d7fa217"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.16-x64.zip",
+					"name": "NeoDesk-Companion-0.0.17-x64.zip",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 36168568,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.zip",
-					"sha256": "b0869ff87a41d8f4e610c8fb34e63855249e4c97ca177d999307abdfe84bd3e4"
+					"size": 36180228,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.17/NeoDesk-Companion-0.0.17-x64.zip",
+					"sha256": "66cea06e2a3419fde80adbe17a1cbf68cb42697f6b29c79f5b264d59ad270c8c"
 				}
 			]
 		},

@@ -23,7 +23,7 @@ neodesk cdap-studio create [flags]
 | `--description DESCRIPTION` | what the flow does, at most 500 characters |
 | `--flow-json FLOW_JSON` | the flow as JSON text, like {"nodes":[],"wires":[]} (left out: {}) |
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows`.
 
 ## neodesk cdap-studio delete
 
@@ -37,7 +37,7 @@ neodesk cdap-studio delete <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/cdap-studio/flows/{id}`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/cdap-studio/flows/{id}`.
 
 ## neodesk cdap-studio deploy
 
@@ -53,7 +53,7 @@ neodesk cdap-studio deploy <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/{id}/deploy`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/{id}/deploy`.
 
 ## neodesk cdap-studio export
 
@@ -93,7 +93,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk cdap-studio import [flags]
 ```
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/import`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/import`.
 
 ## neodesk cdap-studio list
 
@@ -119,7 +119,7 @@ neodesk cdap-studio set <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `PUT /api/cdap-studio/flows/{id}`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access. Calls `PUT /api/cdap-studio/flows/{id}`.
 
 ## neodesk cdap-studio templates
 
@@ -145,4 +145,4 @@ neodesk cdap-studio test <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs the operator role, and a token with all of its account's permissions; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/{id}/test`.
+Needs the operator role, and a full API token; changes something: needs a token with read and write access. Calls `POST /api/cdap-studio/flows/{id}/test`.
