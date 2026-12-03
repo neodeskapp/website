@@ -57,15 +57,17 @@ Continue with [First sign-in](/docs/getting-started/first-sign-in).
 ## Data in a shared folder
 
 By default the data lives in Docker volumes. To keep it in folders on the NAS
-instead, replace the two volume lines of the `neodesk` service with folders and
-set `PUID` and `PGID` in `.env` to the numbers of the user and group that own
-them. `id <user>` over SSH prints them as `uid` and `gid`; put them in place of
+instead, replace the first two volume lines of the `neodesk` service with
+folders and set `PUID` and `PGID` in `.env` to the numbers of the user and
+group that own them. The third line, the command line's sign-in, stays a
+volume. `id <user>` over SSH prints them as `uid` and `gid`; put them in place of
 `<uid>` and `<gid>`.
 
 ```yaml
     volumes:
       - /volume1/docker/neodesk/data:/opt/neodesk/data
       - /volume1/docker/neodesk/console:/app/data
+      - cli-signin:/root/.config/neodesk
 ```
 
 ```ini

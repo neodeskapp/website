@@ -61,15 +61,17 @@ Weiter geht es mit [Die erste Anmeldung](/docs/getting-started/first-sign-in).
 ## Daten in einem gemeinsamen Ordner {#data-in-a-shared-folder}
 
 Standardmäßig liegen die Daten in Docker-Volumes. Willst du sie stattdessen in
-Ordnern auf dem NAS haben, ersetze die beiden Volume-Zeilen des Services
-`neodesk` durch Ordner und setze `PUID` und `PGID` in `.env` auf die Nummern
-des Benutzers und der Gruppe, denen die Ordner gehören. `id <user>` über SSH
+Ordnern auf dem NAS haben, ersetze die ersten beiden Volume-Zeilen des
+Services `neodesk` durch Ordner und setze `PUID` und `PGID` in `.env` auf die
+Nummern des Benutzers und der Gruppe, denen die Ordner gehören. Die dritte
+Zeile, die Anmeldung der Kommandozeile, bleibt ein Volume. `id <user>` über SSH
 gibt sie als `uid` und `gid` aus; setze sie für `<uid>` und `<gid>` ein.
 
 ```yaml
     volumes:
       - /volume1/docker/neodesk/data:/opt/neodesk/data
       - /volume1/docker/neodesk/console:/app/data
+      - cli-signin:/root/.config/neodesk
 ```
 
 ```ini

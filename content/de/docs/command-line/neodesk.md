@@ -138,8 +138,15 @@ docker compose exec neodesk neodesk login --url http://127.0.0.1:3375
 Im Container ist die Konsole auf 3375, egal unter welchem Port des Hosts du
 sie veröffentlichst.
 
-Diese Anmeldung liegt im Container und ist weg, wenn der Container neu
-angelegt wird, etwa bei einem Update.
+Als root, der Benutzer, mit dem `docker exec` Befehle ausführt, landet die
+Anmeldung im Volume `neodesk-cli` und bleibt erhalten, wenn der Container neu
+angelegt wird, etwa bei einem Update oder dem Umzug auf PostgreSQL. Melde dich
+ohne `--user` oder `-u` an: Die Anmeldung eines anderen Benutzers bleibt im
+Container und ist beim nächsten Update weg, und `neodesk login` sagt das. Eine
+eigene Compose-Datei braucht das Volume auch; übernimm `neodesk-cli` aus der
+aktuellen `docker-compose.quick.single.yml`, sonst sagt `neodesk login`, dass
+die Anmeldung nicht bleibt. Das Volume ist in keinem Backup, denn es enthält
+das API-Token eines Admins. Geht es verloren, melde dich neu an.
 
 ### In Skripten {#in-scripts}
 
