@@ -5,8 +5,10 @@ order: 2
 ---
 
 Mit einem API-Token kann ein Skript, die Kommandozeile `neodesk` oder ein
-KI-Agent die Konsole als dein Konto nutzen, ohne Browser. Es kann nur, was du
-dafür ausgewählt hast, und nie mehr als dein Konto.
+KI-Agent die Konsole als dein Konto nutzen, ohne Browser. Ein Token mit
+Vollzugriff kann alles, was dein Konto kann, auch das, was dein Konto später
+darf. Jedes andere Token kann nur, was du dafür ausgewählt hast, und nie mehr
+als dein Konto.
 
 ## Wer Tokens erstellen kann {#who-can-make-tokens}
 
@@ -28,9 +30,12 @@ haben.
    Der Name darf 80 Zeichen lang sein.
 4. Wähle unter **Zugriff** **Nur lesen** oder **Lesen und schreiben**. Ein
    Token, das nur lesen darf, kann Dinge ansehen, aber nichts ändern.
-5. Hak unter **Berechtigungen** an, was das Token darf. Die Liste enthält nur
-   die Berechtigungen, die dein Konto hat. **Alle wählen** hakt alle an,
-   **Keine** keine. Wähl mindestens eine.
+5. Wähle unter **Berechtigungen** **Ausgewählte Berechtigungen** oder
+   **Vollzugriff** (siehe [Vollzugriff](#full-access)). Mit **Ausgewählte
+   Berechtigungen** hakst du an, was das Token darf. Die Liste enthält nur die
+   Berechtigungen, die dein Konto hat. **Alle wählen** hakt alle an,
+   **Keine** keine. Wähl mindestens eine. Hakst du jede Berechtigung an,
+   bekommt das Token Vollzugriff, und das Formular sagt es dir.
 6. Wähle unter **Läuft ab** **In 7 Tagen**, **In 30 Tagen**, **In 90 Tagen**,
    **In 365 Tagen** oder **An einem Datum**. Ein Token gilt höchstens ein
    Jahr; ein Datum meint das Ende dieses Tages in UTC.
@@ -118,18 +123,45 @@ device.ban“.
 | Shell auf Geräten öffnen | `device.shell` |
 
 **Servereinstellungen ändern** reicht an die Dateien und Geheimnisse des Servers,
-deshalb bekommt ein Token diese Berechtigung nur zusammen mit allen anderen
-Berechtigungen deines Kontos. Allein lehnt das Formular sie ab, mit der
-Meldung des Servers „A token gets server.config only together with all of your
+deshalb bekommt nur ein Token mit Vollzugriff diese Berechtigung. In einem
+Token mit weniger Berechtigungen lehnt das Formular sie ab, mit der Meldung
+des Servers „A token gets server.config only as a full token, with all of your
 permissions“.
+
+## Vollzugriff {#full-access}
+
+Ein Token mit Vollzugriff, auch volles Token genannt, ist eines, das mit jeder
+Berechtigung erstellt wurde, die dein Konto in dem Moment hat: mit
+**Vollzugriff** oder indem du jede Berechtigung anhakst. Diese Markierung
+behält es:
+
+- Es folgt deinem Konto. Es kann alles, was dein Konto kann, und bekommt dein
+  Konto eine neue Berechtigung, etwa weil ein Admin deiner Rolle eine gibt
+  oder ein Update neue Berechtigungen bringt, hat das Token sie auch. Verliert
+  dein Konto eine Berechtigung, verliert das Token sie.
+- Ein Token mit **Ausgewählte Berechtigungen** bekommt nie eine Berechtigung
+  dazu, mit der es nicht erstellt wurde, auch nicht, wenn dein Konto sie
+  bekommt.
+- Nur ein volles Token besteht Prüfungen nach der Rolle, ändert Konten und
+  Anmeldeeinstellungen, hat **Servereinstellungen ändern** und erreicht die
+  Geheimnisse des Servers (siehe [Was ein Token darf](#what-a-token-can-do)).
+
+Tokens, die erstellt wurden, bevor der Server diese Markierung speicherte,
+werden einmal markiert, wenn der Server nach dem Update startet: Ein Token,
+das jede Berechtigung seines Kontos hat, abgesehen von den Berechtigungen, die
+seit 3.6.0 dazukamen, wird ein volles Token. SCIM-Tokens sind nie voll. Gib
+einem Skript nur dann ein volles Token, wenn es Konten oder
+Servereinstellungen ändern muss; für alles andere wähl seine Berechtigungen.
 
 ## Was ein Token darf {#what-a-token-can-do}
 
 Ein Token handelt als das Konto, das es erstellt hat, mit weniger Rechten:
 
-- Es hat nur die Berechtigungen, die für es ausgewählt wurden, und jede nur,
-  solange das Konto sie noch hat. Verliert das Konto eine Berechtigung, wird
-  es deaktiviert oder gelöscht, verlieren seine Tokens sie sofort.
+- Ein volles Token hat, was sein Konto hat. Jedes andere Token hat nur die
+  Berechtigungen, die für es ausgewählt wurden. In beiden Fällen zählt eine
+  Berechtigung nur, solange das Konto sie noch hat: Verliert das Konto eine
+  Berechtigung, wird es deaktiviert oder gelöscht, verlieren seine Tokens sie
+  sofort.
 - Ein Token, das nur lesen darf, liest nur. Jede Anfrage, die etwas ändern
   würde, bekommt „This API token is read-only: it can only read“.
 - Kein Token meldet sich an oder ab, ändert ein Passwort oder einen zweiten
@@ -140,12 +172,12 @@ Ein Token handelt als das Konto, das es erstellt hat, mit weniger Rechten:
   auch nicht mit **Gespeicherte Anmeldung verwenden**. Mit **Gespeicherte
   Anmeldung verwalten** kann es eine speichern, ändern und löschen, das
   Passwort aber nie zurücklesen.
-- Manches braucht ein volles Token, eines, das gerade jede Berechtigung seines
-  Kontos hat: Prüfungen, die nach der Rolle des Kontos gehen, Änderungen an
-  Konten, Rollen, Benutzergruppen, Bereichszugriff, Mitgliedern von
-  Organisationen und Mandanten sowie an den Anmeldeeinstellungen (LDAP, OIDC,
-  Zwei-Faktor-Anmeldung, Registrierung). Ein Token, das nicht voll ist,
-  verliert außerdem **Servereinstellungen ändern**.
+- Manches braucht ein [volles Token](#full-access): Prüfungen, die nach der
+  Rolle des Kontos gehen, Änderungen an Konten, Rollen, Benutzergruppen,
+  Bereichszugriff, Mitgliedern von Organisationen und Mandanten sowie an den
+  Anmeldeeinstellungen (LDAP, OIDC, Zwei-Faktor-Anmeldung, Registrierung). Ein
+  Token, das nicht voll ist, verliert außerdem **Servereinstellungen ändern**
+  und bekommt „Server settings need a full API token“, wenn es danach fragt.
 - Die Geheimnisse des Servers brauchen ein volles Token mit Lese- und
   Schreibzugriff, sogar zum Lesen: die vollständige Sicherung und die
   Wiederherstellung, die Dateien des Servers, die Dateien der erweiterten
@@ -190,7 +222,8 @@ curl -H "Authorization: Bearer $NEODESK_TOKEN" https://<console-address>/api/pan
 ```
 
 Die Antwort nennt das Token, das Konto, als das es handelt, die Berechtigungen,
-die es gerade hat, und `full`, also ob es jede Berechtigung seines Kontos hat.
+die es gerade hat, und `full`, also ob es ein volles Token ist. Die Liste der
+Tokens in der API hat `full` ebenfalls für jedes Token.
 Jede Route, die die Kommandozeile aufruft, nimmt das Token auf dieselbe Weise;
 jeder Befehl in der [Befehlsreferenz](/docs/command-line/reference) nennt
 seine Route. Die [API-Referenz](/docs/development/api-reference) zeigt jede
@@ -222,6 +255,7 @@ Lehnt die Konsole ein Token ab, antwortet sie mit JSON mit `error` und `code`:
 | 401 | `token_invalid` | Das Token ist unbekannt, abgelaufen oder widerrufen, sein Konto ist deaktiviert, oder diese Adresse darf es nicht nutzen |
 | 403 | `token_read_only` | Ein Token, das nur lesen darf, wollte etwas ändern |
 | 403 | `token_not_allowed` | Das darf kein Token, etwa sich anmelden oder sein eigenes Konto ändern |
+| 403 | `token_not_full` | Das braucht ein volles Token, etwa Konten, Servereinstellungen oder die Geheimnisse des Servers |
 | 429 | `token_rate_limited` | Zu viele Anfragen, oder zu viele abgelehnte Tokens von dieser Adresse |
 
 ### Ein selbst signiertes Zertifikat {#a-self-signed-certificate}
@@ -250,8 +284,8 @@ Proxys und lässt `--cacert` weg.
 ## Tokens ansehen und widerrufen {#see-and-revoke-tokens}
 
 **API-Tokens** zeigt **Deine Tokens**: den Namen jedes Tokens mit seinem
-Anfang, `ndt_` und der ID, den Zugriff und die erlaubten Adressen, wie viele
-Berechtigungen es hat, wann es abläuft, wann und von wo es zuletzt benutzt
+Anfang, `ndt_` und der ID, den Zugriff und die erlaubten Adressen,
+**Vollzugriff** oder wie viele Berechtigungen es hat, wann es abläuft, wann und von wo es zuletzt benutzt
 wurde, und seinen Status: **Aktiv**, **Abgelaufen** oder **Widerrufen**. Die
 Liste zeigt die aktiven Tokens; wähl **Alle** für die übrigen. Super-Admins
 können **Tokens aller Konten** anhaken, um die Tokens aller Konten zu sehen.

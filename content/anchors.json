@@ -8,7 +8,8 @@
 		"use-it-with-curl",
 		"see-and-revoke-tokens",
 		"a-self-signed-certificate",
-		"what-ends-with-a-token"
+		"what-ends-with-a-token",
+		"full-access"
 	],
 	"command-line/mcp": [
 		"before-you-start",
