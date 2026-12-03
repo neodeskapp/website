@@ -408,6 +408,13 @@ The build checks the pages as it reads them and the files it wrote to
   commit, so CI needs the full history.
 - Heading ids: see [Heading ids](#heading-ids).
 - Formats: units, times and dates in docs prose; see [Formats](#formats).
+- Old names: no docs page, code blocks included, names an environment variable,
+  API field, flag or file name the server renamed or dropped
+  (`BILLING_TIMEZONE`, `start_ms`, `--max-bandwidth-mbps`). `OLD_NAMES` in
+  `src/old-names.ts` lists each with its new name; add the names of every
+  rename to it. `OLD_NAME_MENTIONS` lists the few sentences that name one on
+  purpose, such as the update checklist's "`BILLING_TIMEZONE` is no longer
+  read", each on its own page.
 - Install commands: every command in `src/install.ts`, which the landing page
   and llms.txt show, is in a code block of the same language on its docs
   page. The landing page's list of client ports comes from the table on the

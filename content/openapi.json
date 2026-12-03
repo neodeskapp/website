@@ -495,7 +495,7 @@
                "null"
               ]
              },
-             "total_active_secs": {
+             "total_active_seconds": {
               "type": [
                "integer",
                "null"
@@ -634,7 +634,7 @@
              "device_id": {
               "type": "string"
              },
-             "duration_secs": {
+             "duration_seconds": {
               "type": "integer"
              },
              "ended_at": {
@@ -674,7 +674,7 @@
                "null"
               ]
              },
-             "total_active_secs": {
+             "total_active_seconds": {
               "type": [
                "integer",
                "null"
@@ -805,7 +805,7 @@
              "session_count": {
               "type": "integer"
              },
-             "total_secs": {
+             "total_seconds": {
               "type": "integer"
              }
             }
@@ -2145,7 +2145,7 @@
           ],
           "description": "The one device the rule watches; null or missing for every device"
          },
-         "cooldown_secs": {
+         "cooldown_seconds": {
           "type": [
            "integer",
            "null"
@@ -2419,7 +2419,7 @@
           ],
           "description": "The one device the rule watches; null or missing for every device"
          },
-         "cooldown_secs": {
+         "cooldown_seconds": {
           "type": [
            "integer",
            "null"
@@ -7662,7 +7662,7 @@
    "delete": {
     "operationId": "companionTemplateDelete",
     "summary": "Delete a Companion template",
-    "description": "Templates can't be deleted yet: after checking the ID the route always answers 501 db_backend_missing_run.",
+    "description": "Deletes the template, and with it its enrollment token: enrollment and registration no longer take it. A device already enrolled keeps its own token.",
     "tags": [
      "companion"
     ],
@@ -7680,7 +7680,7 @@
     ],
     "responses": {
      "200": {
-      "description": "Not answered yet: the route answers 501 until deleting is built",
+      "description": "Deleted",
       "content": {
        "application/json": {
         "schema": {
@@ -7705,8 +7705,8 @@
      "403": {
       "$ref": "#/components/responses/ConsoleForbidden"
      },
-     "501": {
-      "description": "db_backend_missing_run",
+     "404": {
+      "description": "template_not_found",
       "content": {
        "application/json": {
         "schema": {
@@ -7955,9 +7955,12 @@
             ]
            }
           },
-          "size": {
-           "type": "string",
-           "description": "The size as text, like 12.3 MB, or - when unknown"
+          "size_bytes": {
+           "type": [
+            "integer",
+            "null"
+           ],
+           "description": "The size of the database in bytes, null when unknown"
           },
           "last_backup": {
            "type": "string",
@@ -7968,7 +7971,7 @@
          "required": [
           "type",
           "tables",
-          "size"
+          "size_bytes"
          ]
         }
        }
@@ -9712,13 +9715,13 @@
                "type": "object",
                "description": "The latest metrics, when there are any",
                "properties": {
-                "cpu_usage": {
+                "cpu_percent": {
                  "type": "number"
                 },
-                "memory_usage": {
+                "memory_percent": {
                  "type": "number"
                 },
-                "disk_usage": {
+                "disk_percent": {
                  "type": "number"
                 },
                 "updated_at": {
@@ -9732,26 +9735,26 @@
                "items": {
                 "type": "object",
                 "properties": {
-                 "cpu": {
+                 "cpu_percent": {
                   "type": "number"
                  },
-                 "memory": {
+                 "memory_percent": {
                   "type": "number"
                  },
-                 "disk": {
+                 "disk_percent": {
                   "type": "number"
                  },
-                 "time": {
+                 "at": {
                   "type": "string",
                   "format": "date-time"
                  },
-                 "net_rx": {
+                 "received_bps": {
                   "type": [
                    "number",
                    "null"
                   ]
                  },
-                 "net_tx": {
+                 "transmitted_bps": {
                   "type": [
                    "number",
                    "null"
@@ -10315,7 +10318,7 @@
       }
      },
      {
-      "name": "tz_offset",
+      "name": "tz_offset_minutes",
       "in": "query",
       "description": "Minutes from local time to UTC, as JavaScript's getTimezoneOffset gives them (default the server's own)",
       "schema": {
@@ -12761,6 +12764,16 @@
        }
       }
      },
+     "409": {
+      "description": "The device runs a stock RustDesk client, which can't take a password from the console (stock_client): set the password on the computer",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
      "503": {
       "description": "The server has no key for device passwords (vault_unavailable)",
       "content": {
@@ -15095,7 +15108,7 @@
           "type": "string",
           "minLength": 1
          },
-         "size": {
+         "sizeBytes": {
           "type": "integer",
           "description": "In bytes",
           "minimum": 0,
@@ -15274,7 +15287,7 @@
         "schema": {
          "type": "object",
          "properties": {
-          "bytesTransferred": {
+          "transferredBytes": {
            "type": "integer"
           },
           "chunksReceived": {
@@ -15292,7 +15305,7 @@
           },
           "percent": {
            "type": "number",
-           "description": "bytesTransferred of totalBytes, 0 to 100"
+           "description": "transferredBytes of sizeBytes, 0 to 100"
           },
           "status": {
            "type": "string",
@@ -21605,7 +21618,7 @@
              "cpu_cores": {
               "type": "integer"
              },
-             "cpu_usage": {
+             "cpu_percent": {
               "type": [
                "number",
                "null"
@@ -21640,10 +21653,10 @@
               "format": "date-time",
               "description": "When the server received the report"
              },
-             "memory_total_mb": {
+             "memory_total_bytes": {
               "type": "integer"
              },
-             "memory_used_mb": {
+             "memory_used_bytes": {
               "type": "integer"
              },
              "os": {
@@ -21900,7 +21913,7 @@
              ],
              "format": "date-time"
             },
-            "uptime_secs": {
+            "uptime_seconds": {
              "type": "integer"
             }
            },
@@ -23686,7 +23699,7 @@
          "url": {
           "type": "string"
          },
-         "timeout": {
+         "timeout_ms": {
           "type": [
            "integer",
            "string",
@@ -23976,7 +23989,7 @@
          "host": {
           "type": "string"
          },
-         "timeout": {
+         "timeout_ms": {
           "type": [
            "integer",
            "string",
@@ -24184,7 +24197,7 @@
            "type": "integer",
            "description": "Targets not checked yet"
           },
-          "avg_latency": {
+          "avg_latency_ms": {
            "type": [
             "number",
             "null"
@@ -24197,7 +24210,7 @@
           "up",
           "down",
           "unknown",
-          "avg_latency"
+          "avg_latency_ms"
          ]
         }
        }
@@ -24954,7 +24967,7 @@
           "minimum": 1,
           "maximum": 65535
          },
-         "timeout": {
+         "timeout_ms": {
           "type": [
            "integer",
            "string",
@@ -26470,6 +26483,25 @@
                    }
                   },
                   "description": "Computers it let in, which stay when it ends"
+                 },
+                 "accounts": {
+                  "type": "array",
+                  "items": {
+                   "type": "object",
+                   "properties": {
+                    "id": {
+                     "type": "integer"
+                    },
+                    "username": {
+                     "type": "string"
+                    },
+                    "at": {
+                     "type": "string",
+                     "format": "date-time"
+                    }
+                   }
+                  },
+                  "description": "Accounts it created, which stay when it ends"
                  }
                 }
                }
@@ -26673,6 +26705,25 @@
                 }
                ],
                "description": "What ended with it; 0 each for a token revoked before"
+              },
+              "accounts": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer"
+                 },
+                 "username": {
+                  "type": "string"
+                 },
+                 "at": {
+                  "type": "string",
+                  "format": "date-time"
+                 }
+                }
+               },
+               "description": "Accounts it created, which stay"
               }
              }
             }
@@ -27868,7 +27919,7 @@
      {
       "name": "period",
       "in": "query",
-      "description": "The billing month, YYYY-MM; the current month in the billing time zone when missing",
+      "description": "The billing month, YYYY-MM; the current month in the server's time zone when missing",
       "schema": {
        "type": "string",
        "pattern": "^[0-9]{4}-[0-9]{2}$"
@@ -30682,7 +30733,7 @@
           "maximum": 3,
           "default": 0
          },
-         "timeout": {
+         "timeout_seconds": {
           "type": [
            "integer",
            "string"
@@ -30694,9 +30745,9 @@
          },
          "hold_alerts": {
           "type": "boolean",
-          "description": "Types update, install, restart and script, run now or once: open a maintenance window for the task's devices from its start until its last device reports, plus the grace time. The answer then carries it as maintenance_window. The API server never sees this field."
+          "description": "Types update, install, restart and script: every run of the task, whatever started it (made to run now, Run now or its schedule), holds the alerts of the devices it reaches with a maintenance window from its start until its last device reports, plus the grace time. A task that runs at once answers with its window as maintenance_window."
          },
-         "hold_grace_min": {
+         "hold_grace_minutes": {
           "type": "integer",
           "minimum": 0,
           "maximum": 1440,
@@ -31005,7 +31056,7 @@
           "minimum": 0,
           "maximum": 3
          },
-         "timeout": {
+         "timeout_seconds": {
           "type": [
            "integer",
            "string"
@@ -31013,6 +31064,16 @@
           "description": "Seconds",
           "minimum": 10,
           "maximum": 3600
+         },
+         "hold_alerts": {
+          "type": "boolean",
+          "description": "Types update, install, restart and script: every run of the task, whatever started it (made to run now, Run now or its schedule), holds the alerts of the devices it reaches with a maintenance window from its start until its last device reports, plus the grace time. Left as it is when not given."
+         },
+         "hold_grace_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "The grace time of that window in minutes, 15 unless set"
          }
         }
        }
@@ -36340,7 +36401,7 @@
           "no_policy": {
            "type": "integer"
           },
-          "compliance_rate": {
+          "compliance_percent": {
            "type": "integer",
            "description": "Percent"
           },
@@ -36454,7 +36515,7 @@
           "compliant",
           "non_compliant",
           "no_policy",
-          "compliance_rate",
+          "compliance_percent",
           "categories"
          ]
         }
@@ -38347,7 +38408,7 @@
    "get": {
     "operationId": "scalingCapacity",
     "summary": "Sum up what the relay inventory is set up for",
-    "description": "max_sessions and max_bandwidth_mbps are the sums over the entries, 50 and 100 when they sum to nothing. max_devices is 500 plus 200 for each entry.",
+    "description": "max_sessions and max_bandwidth_bps are the sums over the entries, 50 and 100000000 (100 Mbit/s) when they sum to nothing. max_devices is 500 plus 200 for each entry.",
     "tags": [
      "scaling"
     ],
@@ -38371,7 +38432,7 @@
             "max_sessions": {
              "type": "number"
             },
-            "max_bandwidth_mbps": {
+            "max_bandwidth_bps": {
              "type": "number"
             }
            },
@@ -38379,7 +38440,7 @@
             "relay_count",
             "max_devices",
             "max_sessions",
-            "max_bandwidth_mbps"
+            "max_bandwidth_bps"
            ]
           }
          },
@@ -38476,7 +38537,7 @@
           "minimum": 1,
           "maximum": 100000
          },
-         "max_bandwidth_mbps": {
+         "max_bandwidth_bps": {
           "type": [
            "integer",
            "string"
@@ -38724,7 +38785,7 @@
           "minimum": 1,
           "maximum": 100000
          },
-         "max_bandwidth_mbps": {
+         "max_bandwidth_bps": {
           "type": [
            "integer",
            "string"
@@ -46731,16 +46792,16 @@
                "relaySessions": {
                 "type": "integer"
                },
-               "cpu": {
+               "cpuPercent": {
                 "type": "number"
                },
-               "mem": {
+               "memPercent": {
                 "type": "number"
                },
-               "disk": {
+               "diskPercent": {
                 "type": "number"
                },
-               "errorRate": {
+               "errorPercent": {
                 "type": "number"
                }
               }
@@ -46844,7 +46905,7 @@
              "isSymlink": {
               "type": "boolean"
              },
-             "size": {
+             "sizeBytes": {
               "type": "integer"
              },
              "mtime": {
@@ -46898,7 +46959,7 @@
              "isSymlink": {
               "type": "boolean"
              },
-             "size": {
+             "sizeBytes": {
               "type": "integer"
              },
              "mtime": {
@@ -46996,7 +47057,7 @@
           "path": {
            "type": "string"
           },
-          "size": {
+          "sizeBytes": {
            "type": "integer"
           },
           "mtime": {
@@ -47020,7 +47081,7 @@
          "required": [
           "success",
           "path",
-          "size",
+          "sizeBytes",
           "mtime",
           "mode",
           "isBinary",
@@ -47179,7 +47240,7 @@
              "type": "string",
              "format": "date-time"
             },
-            "cpu": {
+            "cpuPercent": {
              "type": "number",
              "description": "CPU use in percent"
             },
@@ -47187,16 +47248,16 @@
              "type": "object",
              "description": "Memory in bytes",
              "properties": {
-              "total": {
+              "totalBytes": {
                "type": "integer"
               },
-              "free": {
+              "freeBytes": {
                "type": "integer"
               },
-              "used": {
+              "usedBytes": {
                "type": "integer"
               },
-              "percent": {
+              "usedPercent": {
                "type": "number"
               }
              }
@@ -47205,13 +47266,13 @@
              "type": "object",
              "description": "Swap in bytes, zero outside Linux",
              "properties": {
-              "total": {
+              "totalBytes": {
                "type": "integer"
               },
-              "used": {
+              "usedBytes": {
                "type": "integer"
               },
-              "free": {
+              "freeBytes": {
                "type": "integer"
               }
              }
@@ -47223,11 +47284,11 @@
              },
              "description": "The load averages over 1, 5 and 15 minutes"
             },
-            "uptime": {
+            "uptimeSeconds": {
              "type": "number",
              "description": "Seconds since the machine started"
             },
-            "nodeUptime": {
+            "nodeUptimeSeconds": {
              "type": "number",
              "description": "Seconds since the console started"
             },
@@ -47264,13 +47325,13 @@
                "fstype": {
                 "type": "string"
                },
-               "size": {
+               "sizeBytes": {
                 "type": "integer"
                },
-               "used": {
+               "usedBytes": {
                 "type": "integer"
                },
-               "avail": {
+               "availBytes": {
                 "type": "integer"
                }
               }
@@ -47309,10 +47370,10 @@
                 "type": "string",
                 "format": "date-time"
                },
-               "cpu": {
+               "cpuPercent": {
                 "type": "number"
                },
-               "mem": {
+               "memPercent": {
                 "type": "number"
                }
               }
@@ -47565,11 +47626,11 @@
              "type": "integer",
              "description": "Relay sessions running now"
             },
-            "total_relayed": {
+            "relayed_sessions": {
              "type": "integer",
              "description": "Relay sessions since the server started"
             },
-            "bytes_transferred": {
+            "transferred_bytes": {
              "type": "integer"
             },
             "active_sessions": {
@@ -47621,7 +47682,7 @@
             "backend": {
              "const": "neodesk"
             },
-            "uptime": {
+            "uptime_seconds": {
              "type": "integer",
              "description": "Seconds since the console started"
             },
@@ -47827,7 +47888,7 @@
               "type": "boolean",
               "description": "Whether saving creates the file when it is missing"
              },
-             "size": {
+             "size_bytes": {
               "type": "integer"
              },
              "mtime": {
@@ -47921,7 +47982,7 @@
             "path": {
              "type": "string"
             },
-            "size": {
+            "size_bytes": {
              "type": "integer"
             },
             "mtime": {
@@ -48064,7 +48125,7 @@
             "path": {
              "type": "string"
             },
-            "size": {
+            "size_bytes": {
              "type": "integer"
             },
             "mtime": {
@@ -50209,7 +50270,7 @@
               "type": "string",
               "description": "The address on the console, such as /uploads/bg-<16 hex>.png"
              },
-             "size": {
+             "size_bytes": {
               "type": "integer",
               "description": "In bytes"
              },
@@ -50225,7 +50286,7 @@
             "required": [
              "name",
              "url",
-             "size",
+             "size_bytes",
              "updatedAt",
              "inUse"
             ]
@@ -52442,7 +52503,7 @@
    "put": {
     "operationId": "settingsSmtpSet",
     "summary": "Set the mail server the console sends mail with",
-    "description": "Only host and from are required. A missing, empty or masked (********) password keeps the saved one, but only while host, port and user stay and the certificate check stays on; else the password must be given. Logs the change in the audit log.",
+    "description": "A member left out keeps its saved value; host and from are required when none is saved. A missing or masked (********) password keeps the saved one, but only while host, port and user stay and the certificate check stays on; else the password must be given. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -53737,11 +53798,11 @@
               "arch": {
                "type": "string"
               },
-              "uptime": {
+              "uptimeSeconds": {
                "type": "integer",
                "description": "Seconds since the console started"
               },
-              "memoryUsage": {
+              "heapUsedBytes": {
                "type": "integer",
                "description": "Heap in use, in bytes"
               }
@@ -53821,9 +53882,9 @@
               "tls": {
                "type": "boolean"
               },
-              "uptime": {
-               "type": "string",
-               "description": "Time since the server started, like 3h2m1.5s"
+              "uptime_seconds": {
+               "type": "integer",
+               "description": "Seconds since the server started"
               },
               "version": {
                "type": "string"
@@ -53984,7 +54045,7 @@
            "type": "string",
            "description": "Like uid={{username}},ou=users,dc=example,dc=com"
           },
-          "conn_timeout_sec": {
+          "conn_timeout_seconds": {
            "type": "integer",
            "description": "Default 10",
            "minimum": 0,
@@ -54038,7 +54099,7 @@
    "put": {
     "operationId": "settingsLdapSet",
     "summary": "Set the LDAP sign-in settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API, which replaces the stored ones: a setting left out goes back to its default, except bind_password and allow_signup, which stay. A masked bind password keeps the stored one; an empty one clears it. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked bind password keeps the stored one; an empty one clears it. Switched on, the settings must be usable for a sign-in. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -54124,7 +54185,7 @@
           "type": "string",
           "description": "Like uid={{username}},ou=users,dc=example,dc=com"
          },
-         "conn_timeout_sec": {
+         "conn_timeout_seconds": {
           "type": "integer",
           "description": "Default 10",
           "minimum": 0,
@@ -54286,7 +54347,7 @@
           "type": "string",
           "description": "Like uid={{username}},ou=users,dc=example,dc=com"
          },
-         "conn_timeout_sec": {
+         "conn_timeout_seconds": {
           "type": "integer",
           "description": "Default 10",
           "minimum": 0,
@@ -54942,7 +55003,7 @@
    "put": {
     "operationId": "settingsOidcSet",
     "summary": "Set the single sign-on (OIDC) settings (give them as --data JSON)",
-    "description": "Passes the settings on to the server API. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log.",
+    "description": "Passes the settings on to the server API, which changes only the settings the body names: a setting left out keeps its stored value. A missing or masked client_secret keeps the stored one; an empty one clears it. Switched on, it needs a redirect_url with the path of the callback, and settings a sign-in can use. Logs the change in the audit log.",
     "tags": [
      "settings"
     ],
@@ -55781,7 +55842,7 @@
                "type": "string",
                "description": "The version of the web app's files"
               },
-              "uptime": {
+              "uptimeSeconds": {
                "type": "integer",
                "description": "Seconds since the console started"
               }
@@ -55789,7 +55850,7 @@
              "required": [
               "status",
               "cacheVersion",
-              "uptime"
+              "uptimeSeconds"
              ]
             },
             {
@@ -60110,9 +60171,9 @@
               "version": {
                "type": "string"
               },
-              "uptime": {
-               "type": "string",
-               "description": "How long the server has run, as Go writes a duration (3h2m1s)"
+              "uptime_seconds": {
+               "type": "integer",
+               "description": "Seconds since the server started"
               },
               "tls": {
                "type": "boolean"
@@ -61473,19 +61534,22 @@
               "type": "string",
               "description": "The command line, cut at 64 characters"
              },
-             "cpu": {
-              "type": "number",
-              "description": "CPU share in percent"
+             "cpu_percent": {
+              "type": [
+               "number",
+               "null"
+              ],
+              "description": "CPU share in percent, null where the system doesn't tell (Windows)"
              },
-             "mem": {
+             "memory_bytes": {
               "type": "number",
-              "description": "Memory in megabytes"
+              "description": "Memory in bytes"
              }
             },
             "required": [
              "name",
-             "cpu",
-             "mem"
+             "cpu_percent",
+             "memory_bytes"
             ]
            }
           },
@@ -61501,24 +61565,24 @@
               "type": "string",
               "description": "The drive letter, on Windows only"
              },
-             "total": {
+             "total_bytes": {
               "type": "integer",
               "description": "Bytes"
              },
-             "used": {
+             "used_bytes": {
               "type": "integer",
               "description": "Bytes"
              },
-             "free": {
+             "free_bytes": {
               "type": "integer",
               "description": "Bytes"
              }
             },
             "required": [
              "mount",
-             "total",
-             "used",
-             "free"
+             "total_bytes",
+             "used_bytes",
+             "free_bytes"
             ]
            }
           },
@@ -61528,29 +61592,29 @@
             "pid": {
              "type": "integer"
             },
-            "uptime": {
+            "uptimeSeconds": {
              "type": "integer",
              "description": "Seconds"
             },
-            "heapUsed": {
+            "heapUsedBytes": {
              "type": "integer",
-             "description": "Megabytes"
+             "description": "Bytes"
             },
-            "heapTotal": {
+            "heapTotalBytes": {
              "type": "integer",
-             "description": "Megabytes"
+             "description": "Bytes"
             },
-            "rss": {
+            "rssBytes": {
              "type": "integer",
-             "description": "Megabytes"
+             "description": "Bytes"
             }
            },
            "required": [
             "pid",
-            "uptime",
-            "heapUsed",
-            "heapTotal",
-            "rss"
+            "uptimeSeconds",
+            "heapUsedBytes",
+            "heapTotalBytes",
+            "rssBytes"
            ]
           }
          },
@@ -64518,7 +64582,7 @@
               "expired": {
                "type": "boolean"
               },
-              "secondsLeft": {
+              "remainingSeconds": {
                "type": "integer"
               }
              }
@@ -64793,7 +64857,7 @@
                "type": "string",
                "format": "date-time"
               },
-              "daysLeft": {
+              "remainingDays": {
                "type": "integer"
               },
               "serial": {
@@ -66867,6 +66931,19 @@
             "time_zone": {
              "type": "string",
              "description": "\"\" for none"
+            },
+            "formats": {
+             "type": "string",
+             "description": "\"auto\", or a Formats locale with a region (BCP 47, such as en-GB or de-CH; the list is GET /api/console/bootstrap formats_locales): date order, month names, digits and separators"
+            },
+            "clock": {
+             "type": "string",
+             "enum": [
+              "auto",
+              "12h",
+              "24h"
+             ],
+             "description": "\"auto\" (the Formats locale's own), 12-hour or 24-hour"
             }
            }
           }
@@ -67614,6 +67691,25 @@
                 }
                ],
                "description": "What ended with it; 0 each for a token revoked before"
+              },
+              "accounts": {
+               "type": "array",
+               "items": {
+                "type": "object",
+                "properties": {
+                 "id": {
+                  "type": "integer"
+                 },
+                 "username": {
+                  "type": "string"
+                 },
+                 "at": {
+                  "type": "string",
+                  "format": "date-time"
+                 }
+                }
+               },
+               "description": "Accounts it created, which stay"
               }
              }
             }
@@ -69094,8 +69190,8 @@
   "/api/users/{id}/profile": {
    "put": {
     "operationId": "usersSetProfile",
-    "summary": "Set an account's first and last name, which make its display name, and its time zone",
-    "description": "Give only what changes, at least one of the three. Names are cut to 200 characters. Only an account whose role you could give, or your own. For an LDAP or single sign-on account the directory or the identity provider sets the name again at its next sign-in.",
+    "summary": "Set an account's first and last name, which make its display name, its time zone, Formats and Clock",
+    "description": "Give only what changes, at least one of the five. Names are cut to 200 characters. Only an account whose role you could give, or your own. For an LDAP or single sign-on account the directory or the identity provider sets the name again at its next sign-in.",
     "tags": [
      "users"
     ],
@@ -69127,7 +69223,20 @@
          },
          "time_zone": {
           "type": "string",
-          "description": "An IANA time zone such as Europe/Berlin, \"\" for none; mails to the person give times in it"
+          "description": "An IANA time zone such as Europe/Berlin, \"\" for none; the console and mails give the person times in it"
+         },
+         "formats": {
+          "type": "string",
+          "description": "\"auto\", or a Formats locale with a region (BCP 47, such as en-GB or de-CH; the list is GET /api/console/bootstrap formats_locales): date order, month names, digits and separators"
+         },
+         "clock": {
+          "type": "string",
+          "enum": [
+           "auto",
+           "12h",
+           "24h"
+          ],
+          "description": "\"auto\" (the Formats locale's own), 12-hour or 24-hour"
          }
         }
        }
@@ -72316,7 +72425,7 @@
            "type": "string",
            "description": "Like uid={{username}},ou=users,dc=example,dc=com"
           },
-          "conn_timeout_sec": {
+          "conn_timeout_seconds": {
            "type": "integer",
            "description": "0 gives 10"
           },
@@ -72433,7 +72542,7 @@
           "type": "string",
           "description": "Like uid={{username}},ou=users,dc=example,dc=com"
          },
-         "conn_timeout_sec": {
+         "conn_timeout_seconds": {
           "type": "integer",
           "description": "0 gives 10"
          },
@@ -72597,7 +72706,7 @@
           "type": "string",
           "description": "Like uid={{username}},ou=users,dc=example,dc=com"
          },
-         "conn_timeout_sec": {
+         "conn_timeout_seconds": {
           "type": "integer",
           "description": "0 gives 10"
          },
@@ -74250,7 +74359,7 @@
      {
       "name": "period",
       "in": "query",
-      "description": "The billing month, YYYY-MM; the current month in the billing time zone when missing",
+      "description": "The billing month, YYYY-MM; the current month in the server's time zone when missing",
       "schema": {
        "type": "string",
        "pattern": "^[0-9]{4}-[0-9]{2}$"
@@ -75852,7 +75961,7 @@
            "admin"
           ]
          },
-         "duration": {
+         "duration_seconds": {
           "type": "integer",
           "description": "How long it lasts, in seconds",
           "minimum": 1,
@@ -75866,7 +75975,7 @@
          "grantee",
          "device_id",
          "role",
-         "duration"
+         "duration_seconds"
         ]
        }
       }
@@ -81615,7 +81724,7 @@
           "maximum": 3,
           "default": 0
          },
-         "timeout": {
+         "timeout_seconds": {
           "type": [
            "integer",
            "string"
@@ -81624,6 +81733,16 @@
           "minimum": 10,
           "maximum": 3600,
           "default": 300
+         },
+         "hold_alerts": {
+          "type": "boolean",
+          "description": "Types update, install, restart and script: the console holds the alerts of the devices each run reaches, whatever started the run"
+         },
+         "hold_grace_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "The grace time of the window in minutes; the console's default (15) unless set"
          }
         },
         "required": [
@@ -81949,7 +82068,7 @@
           "minimum": 0,
           "maximum": 3
          },
-         "timeout": {
+         "timeout_seconds": {
           "type": [
            "integer",
            "string"
@@ -81957,6 +82076,16 @@
           "description": "Seconds",
           "minimum": 10,
           "maximum": 3600
+         },
+         "hold_alerts": {
+          "type": "boolean",
+          "description": "Types update, install, restart and script: the console holds the alerts of the devices each run reaches, whatever started the run"
+         },
+         "hold_grace_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1440,
+          "description": "The grace time of the window in minutes; the console's default (15) unless set"
          }
         }
        }
@@ -84082,9 +84211,9 @@
            "type": "integer",
            "description": "Devices the database marks online"
           },
-          "uptime": {
-           "type": "string",
-           "description": "Time since the server started, like 3h2m1.5s"
+          "uptime_seconds": {
+           "type": "integer",
+           "description": "Seconds since the server started"
           },
           "tls": {
            "type": "boolean",
@@ -84157,7 +84286,7 @@
           "version",
           "peers_total",
           "peers_online",
-          "uptime",
+          "uptime_seconds",
           "tls"
          ]
         }
@@ -87592,7 +87721,7 @@
            "type": "integer",
            "description": "Devices with rules that have not reported on the rules they follow now"
           },
-          "compliance_rate": {
+          "compliance_percent": {
            "type": "integer",
            "description": "compliant in percent of with_policy"
           },
@@ -87705,7 +87834,7 @@
           "compliant",
           "non_compliant",
           "unreported",
-          "compliance_rate",
+          "compliance_percent",
           "categories",
           "devices"
          ]
@@ -92751,10 +92880,10 @@
           "disabled": {
            "type": "integer"
           },
-          "avg_uptime_secs": {
+          "avg_uptime_seconds": {
            "type": "number"
           },
-          "avg_beat_age_secs": {
+          "avg_beat_age_seconds": {
            "type": "number",
            "description": "Average seconds since the last heartbeat"
           }
@@ -93344,7 +93473,7 @@
       }
      },
      {
-      "name": "tz_offset",
+      "name": "tz_offset_minutes",
       "in": "query",
       "description": "Minutes from local time to UTC, as JavaScript's getTimezoneOffset gives them",
       "schema": {
@@ -94297,31 +94426,31 @@
              "peer_id": {
               "type": "string"
              },
-             "cpu_usage": {
+             "cpu_percent": {
               "type": [
                "number",
                "null"
               ]
              },
-             "memory_usage": {
+             "memory_percent": {
               "type": [
                "number",
                "null"
               ]
              },
-             "disk_usage": {
+             "disk_percent": {
               "type": [
                "number",
                "null"
               ]
              },
-             "net_rx_bps": {
+             "received_bps": {
               "type": "number",
-              "description": "Only when the device sent it"
+              "description": "Bits per second the device received, left out when it sent none"
              },
-             "net_tx_bps": {
+             "transmitted_bps": {
               "type": "number",
-              "description": "Only when the device sent it"
+              "description": "Bits per second the device sent, left out when it sent none"
              },
              "created_at": {
               "type": "string",
@@ -97909,10 +98038,10 @@
           "goroutines": {
            "type": "integer"
           },
-          "memory_alloc_mb": {
+          "memory_alloc_bytes": {
            "type": "number"
           },
-          "memory_sys_mb": {
+          "memory_sys_bytes": {
            "type": "number"
           },
           "peers_total": {
@@ -97924,9 +98053,9 @@
           "peers_in_memory": {
            "type": "integer"
           },
-          "uptime": {
-           "type": "string",
-           "description": "Time since the server started, like 3h2m1.5s"
+          "uptime_seconds": {
+           "type": "integer",
+           "description": "Seconds since the server started"
           },
           "uptime_seconds": {
            "type": "integer"
@@ -97955,10 +98084,10 @@
           "peers_disabled": {
            "type": "integer"
           },
-          "avg_uptime_secs": {
+          "avg_uptime_seconds": {
            "type": "number"
           },
-          "avg_beat_age_secs": {
+          "avg_beat_age_seconds": {
            "type": "number"
           },
           "total_registrations": {
@@ -97970,10 +98099,10 @@
           "relay_active_sessions": {
            "type": "integer"
           },
-          "relay_total_relayed": {
+          "relay_relayed_sessions": {
            "type": "integer"
           },
-          "bandwidth_bytes_transferred": {
+          "bandwidth_transferred_bytes": {
            "type": "integer"
           },
           "bandwidth_active_sessions": {
@@ -101832,7 +101961,7 @@
                "grace": {
                 "type": "boolean"
                },
-               "grace_min": {
+               "grace_minutes": {
                 "type": "integer"
                },
                "can_end": {
@@ -104645,7 +104774,7 @@
       ],
       "description": "The one device the rule watches, null for every device"
      },
-     "cooldown_secs": {
+     "cooldown_seconds": {
       "type": "integer",
       "description": "Seconds between two alerts of the rule for one device"
      },
@@ -104937,7 +105066,7 @@
      "relaySessions": {
       "type": "integer"
      },
-     "threshold": {
+     "thresholdPercent": {
       "type": "integer",
       "description": "The load in percent of processor, memory or disk at which the test stops adding connections (80)"
      },
@@ -104962,13 +105091,13 @@
      "finalMetrics": {
       "type": "object",
       "properties": {
-       "cpu": {
+       "cpuPercent": {
         "type": "number"
        },
-       "mem": {
+       "memPercent": {
         "type": "number"
        },
-       "disk": {
+       "diskPercent": {
         "type": "number"
        }
       }
@@ -104995,16 +105124,16 @@
         "relaySessions": {
          "type": "integer"
         },
-        "cpu": {
+        "cpuPercent": {
          "type": "number"
         },
-        "mem": {
+        "memPercent": {
          "type": "number"
         },
-        "disk": {
+        "diskPercent": {
          "type": "number"
         },
-        "errorRate": {
+        "errorPercent": {
          "type": "number"
         }
        }
@@ -105018,7 +105147,7 @@
       "type": "array",
       "items": {}
      },
-     "errorRate": {
+     "errorPercent": {
       "type": "number"
      },
      "diskBaselineHigh": {
@@ -105609,7 +105738,7 @@
      },
      "timezone": {
       "type": "string",
-      "description": "The billing time zone the months follow"
+      "description": "The server's time zone (SERVER_TIMEZONE), which the months follow"
      },
      "companies": {
       "type": "array",
@@ -106036,7 +106165,7 @@
      "command_count": {
       "type": "integer"
      },
-     "heartbeat_interval": {
+     "heartbeat_interval_seconds": {
       "type": "integer"
      },
      "username": {
@@ -106203,7 +106332,7 @@
       },
       "description": "Such as telemetry, commands, alerts, logs"
      },
-     "heartbeat_interval": {
+     "heartbeat_interval_seconds": {
       "type": "integer",
       "description": "Seconds between heartbeats"
      },
@@ -107391,6 +107520,19 @@
        "time_zone": {
         "type": "string",
         "description": "\"\" for none"
+       },
+       "formats": {
+        "type": "string",
+        "description": "\"auto\", or a Formats locale with a region (BCP 47, such as en-GB or de-CH; the list is GET /api/console/bootstrap formats_locales): date order, month names, digits and separators"
+       },
+       "clock": {
+        "type": "string",
+        "enum": [
+         "auto",
+         "12h",
+         "24h"
+        ],
+        "description": "\"auto\" (the Formats locale's own), 12-hour or 24-hour"
        },
        "invite": {
         "oneOf": [
@@ -108968,7 +109110,7 @@
       "type": "string",
       "description": "The file name without folders; characters other than letters, digits, dot, underscore and dash become underscores"
      },
-     "size": {
+     "sizeBytes": {
       "type": "integer",
       "description": "The bytes the transfer announced"
      },
@@ -108988,7 +109130,7 @@
        "cancelled"
       ]
      },
-     "bytesTransferred": {
+     "transferredBytes": {
       "type": "integer"
      },
      "totalChunks": {
@@ -109194,7 +109336,7 @@
      "retries": {
       "type": "integer"
      },
-     "timeout": {
+     "timeout_seconds": {
       "type": "integer",
       "description": "Seconds"
      },
@@ -109229,6 +109371,14 @@
      "workflow_id": {
       "type": "integer",
       "description": "The workflow that made the task; left out for none"
+     },
+     "hold_alerts": {
+      "type": "boolean",
+      "description": "Each run holds the alerts of its devices (only present when true)"
+     },
+     "hold_grace_minutes": {
+      "type": "integer",
+      "description": "The grace time of the window of each run in minutes (only present when set)"
      },
      "counts": {
       "type": "object",
@@ -109462,7 +109612,7 @@
        "null"
       ]
      },
-     "artifact_size": {
+     "artifact_size_bytes": {
       "type": "integer",
       "description": "Bytes"
      },
@@ -110433,7 +110583,7 @@
      "session_type": {
       "type": "string"
      },
-     "size": {
+     "size_bytes": {
       "type": "integer",
       "description": "Bytes"
      },
@@ -110749,12 +110899,12 @@
        "ask_always"
       ]
      },
-     "max_session_duration": {
+     "max_session_duration_minutes": {
       "type": "integer",
       "minimum": 0,
       "maximum": 1440
      },
-     "idle_lock_timeout": {
+     "idle_lock_timeout_minutes": {
       "type": "integer",
       "minimum": 0,
       "maximum": 120
@@ -111374,7 +111524,7 @@
       "type": "string",
       "description": "YYYY-MM-DD"
      },
-     "tz_offset": {
+     "tz_offset_minutes": {
       "type": "integer"
      },
      "from": {
@@ -111469,14 +111619,6 @@
      "missed_beats": {
       "type": "integer"
      },
-     "uptime": {
-      "type": "string",
-      "description": "Like 1h2m3s"
-     },
-     "time_since_last_beat": {
-      "type": "string",
-      "description": "Like 4.5s"
-     },
      "ip_history": {
       "type": "array",
       "items": {
@@ -111486,7 +111628,7 @@
      "uptime_seconds": {
       "type": "number"
      },
-     "time_since_last_beat_secs": {
+     "time_since_last_beat_seconds": {
       "type": "number"
      },
      "has_pk": {
@@ -111797,10 +111939,10 @@
      "active_sessions": {
       "type": "integer"
      },
-     "bytes_up": {
+     "up_bytes": {
       "type": "integer"
      },
-     "bytes_down": {
+     "down_bytes": {
       "type": "integer"
      },
      "forwarded_devices": {
@@ -112326,7 +112468,7 @@
      "max_sessions": {
       "type": "number"
      },
-     "max_bandwidth_mbps": {
+     "max_bandwidth_bps": {
       "type": "number"
      },
      "connected_devices": {
@@ -112337,15 +112479,15 @@
       "type": "number",
       "description": "Always 0"
      },
-     "bandwidth_mbps": {
+     "bandwidth_bps": {
       "type": "number",
       "description": "Always 0"
      },
-     "cpu": {
+     "cpu_percent": {
       "type": "number",
       "description": "Always 0"
      },
-     "memory": {
+     "memory_percent": {
       "type": "number",
       "description": "Always 0"
      },
@@ -114543,11 +114685,11 @@
      "duration_ms": {
       "type": "integer"
      },
-     "size": {
+     "size_bytes": {
       "type": "integer",
       "description": "Bytes of the file a player gets"
      },
-     "stored": {
+     "stored_bytes": {
       "type": "integer",
       "description": "Bytes on the storage, encryption included"
      },
@@ -114599,7 +114741,7 @@
      "format",
      "state",
      "started_at",
-     "size",
+     "size_bytes",
      "held"
     ]
    },
@@ -115811,7 +115953,7 @@
       "pattern": "^\\d{2}:\\d{2}$",
       "description": "A wall clock time, HH:MM in 24 hours"
      },
-     "duration_min": {
+     "duration_minutes": {
       "type": "integer"
      },
      "cron": {
@@ -115821,7 +115963,7 @@
       "type": "string",
       "description": "Its own time zone; empty for the server's"
      },
-     "grace_min": {
+     "grace_minutes": {
       "type": "integer"
      },
      "source": {
@@ -115944,7 +116086,7 @@
       "description": "HH:MM of a weekly window",
       "pattern": "^\\d{2}:\\d{2}$"
      },
-     "duration_min": {
+     "duration_minutes": {
       "type": "integer",
       "minimum": 1,
       "maximum": 10080,
@@ -115958,7 +116100,7 @@
       "type": "string",
       "description": "IANA zone; empty for the server's"
      },
-     "grace_min": {
+     "grace_minutes": {
       "type": "integer",
       "minimum": 0,
       "maximum": 1440,

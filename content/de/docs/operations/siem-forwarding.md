@@ -105,8 +105,9 @@ Jede Nachricht hat einen Kopf nach RFC 5424 und danach das Ereignis:
   `signin.locked_out`, `signin.blocked` und `alert.raised`, 5 (notice) für
   `signin.failed` und `signin.second_factor_failed`, 6 (informational) für den
   Rest. Mit der Standard-Facility ist eine fehlgeschlagene Anmeldung `<109>`.
-- Die Zeit ist der Zeitpunkt des Ereignisses, in UTC. Bei einem Audit-Eintrag
-  ist es die Zeit des Eintrags.
+- Die Zeit ist der Zeitpunkt des Ereignisses, in UTC mit sechs
+  Nachkommastellen der Sekunde, wie RFC 5424 es erlaubt. Bei einem
+  Audit-Eintrag ist es die Zeit des Eintrags.
 - Die Message-ID ist der Typ des Ereignisses, sodass ein Empfänger danach
   filtern kann, ohne die Nachricht zu lesen. Strukturierte Daten gibt es
   keine.
@@ -127,7 +128,7 @@ abgelaufen ist:
 | `data.audit.action` | Die Aktion, etwa `login_failed` oder `user_created` |
 | `data.audit.details` | Die Details, maskiert wie gespeichert |
 | `data.audit.ip_address` | Die Adresse, von der die Anfrage kam |
-| `data.audit.created_at` | Wann der Eintrag geschrieben wurde, in UTC |
+| `data.audit.created_at` | Wann der Eintrag geschrieben wurde, in UTC mit Mikrosekunden, wie die Hash-Kette ihn hält |
 | `data.audit.user_id`, `username` | Das Konto, das gehandelt hat, wenn es eines gibt |
 | `data.audit.target_user_id`, `target_username` | Das Konto, um das es ging, wenn es eines gibt |
 | `data.signin.method` | `password`, `ldap`, `oidc`, `saml` oder `passkey` |
@@ -139,7 +140,7 @@ Eine fehlgeschlagene Anmeldung, wie sie beim Empfänger ankam, alles in einer
 Zeile:
 
 ```text quoted
-<109>1 2026-11-29T22:18:31.000000Z NeoDesk neodesk - signin.failed - {"version":1,"delivery_id":"dlv_01a22963-6ea6-7986-903f-8a42c90726ef","event":{"id":"evt_01a22963-6e77-713d-8bc1-27497d559046","type":"signin.failed","occurred_at":"2026-11-29T22:18:31Z","subject":"Sign-in failed","link":"https://desk.example.com/security-audit","data":{"audit":{"action":"login_failed","created_at":"2026-11-29T22:18:31.000000Z","details":"Username: j***e; ip=172.24.0.11; ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0","hash":"13a0eb83bce78bf019c9e6a1c919b821843359011050ad554433eb5bd033e22f","id":119,"ip_address":"172.24.0.11","prev_hash":"dfc4cc410b035ce0a0b6c41ccca77659c8f55dbdd930c94f9d1893e5a8221823","seq":119,"target_user_id":null,"user_id":null},"signin":{"channel":"console","method":"password"}}},"server":{"name":"NeoDesk","url":"https://desk.example.com"}}
+<109>1 2026-11-29T22:18:31.000000Z NeoDesk neodesk - signin.failed - {"version":1,"delivery_id":"dlv_01a22963-6ea6-7986-903f-8a42c90726ef","event":{"id":"evt_01a22963-6e77-713d-8bc1-27497d559046","type":"signin.failed","occurred_at":"2026-11-29T22:18:31.000Z","subject":"Sign-in failed","link":"https://desk.example.com/security-audit","data":{"audit":{"action":"login_failed","created_at":"2026-11-29T22:18:31.000000Z","details":"Username: j***e; ip=172.24.0.11; ua=Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:145.0) Gecko/20100101 Firefox/145.0","hash":"13a0eb83bce78bf019c9e6a1c919b821843359011050ad554433eb5bd033e22f","id":119,"ip_address":"172.24.0.11","prev_hash":"dfc4cc410b035ce0a0b6c41ccca77659c8f55dbdd930c94f9d1893e5a8221823","seq":119,"target_user_id":null,"user_id":null},"signin":{"channel":"console","method":"password"}}},"server":{"name":"NeoDesk","url":"https://desk.example.com"}}
 ```
 
 ## CEF {#cef}
@@ -369,11 +370,11 @@ sudo jq -r '[.event.occurred_at, .event.type, (.event.data.audit.username // "-"
 Nach dem Test und einer Anmeldung:
 
 ```text quoted
-2026-11-29T22:25:08.233111868Z	webhook.test	-	Test from NeoDesk
-2026-11-29T22:25:08Z	audit.entry	admin	integration_tested
-2026-11-29T22:25:08Z	audit.entry	admin	api_token_write
-2026-11-29T22:25:11Z	signin.succeeded	admin	Signed in
-2026-11-29T22:25:11Z	audit.entry	admin	session_replaced
+2026-11-29T22:25:08.233Z	webhook.test	-	Test from NeoDesk
+2026-11-29T22:25:08.000Z	audit.entry	admin	integration_tested
+2026-11-29T22:25:08.000Z	audit.entry	admin	api_token_write
+2026-11-29T22:25:11.000Z	signin.succeeded	admin	Signed in
+2026-11-29T22:25:11.000Z	audit.entry	admin	session_replaced
 ```
 
 Ein ganzes Ereignis, eine fehlgeschlagene Anmeldung:
@@ -389,7 +390,7 @@ sudo tail -n 1 /var/log/neodesk/events.jsonl | jq .
   "event": {
     "id": "evt_01a22963-6e77-713d-8bc1-27497d559046",
     "type": "signin.failed",
-    "occurred_at": "2026-11-29T22:18:31Z",
+    "occurred_at": "2026-11-29T22:18:31.000Z",
     "subject": "Sign-in failed",
     "link": "https://desk.example.com/security-audit",
     "data": {

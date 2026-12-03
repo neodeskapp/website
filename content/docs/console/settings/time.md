@@ -10,7 +10,7 @@ related: /docs/console/billing, /docs/project/privacy
 its clock correct. The tab needs **Change server settings**, which Super admin
 and Server admin accounts have by default.
 
-![The Time tab with the billing time zone, the time servers and, beside them, the current billing period and the server clock](shot:settings-time)
+![The Time tab with the server time zone, the time servers and, beside them, the current billing period and the server clock](shot:settings-time)
 
 On a server installed on Linux or Windows the values live in the server's env
 file, which the console writes when you save. In Docker the server keeps them
@@ -38,9 +38,9 @@ there now.
 Without a choice the server uses UTC. It doesn't read the zone of its process,
 so `TZ` and `/etc/localtime` don't change it. The env file's name for this is
 `SERVER_TIMEZONE`; an unknown name there stops the server at start with a
-message that names the variable. `BILLING_TIMEZONE`, its name up to 3.7.0-rc.1, is no
-longer read: a server that still has it logs a warning and uses UTC until
-`SERVER_TIMEZONE` is set.
+message that names the variable. A server updated from 3.6.0 logs a warning
+for the billing time zone it had and uses UTC until `SERVER_TIMEZONE` is set;
+see [Updating](/docs/operations/updating#update-from-360-or-370-rc1).
 
 **Billing period** beside the form shows the current period and when the next
 one starts, in the zone chosen in the form, also before you save.

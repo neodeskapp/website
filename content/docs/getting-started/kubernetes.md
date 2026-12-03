@@ -86,6 +86,29 @@ helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set
 
 Kubernetes replaces one pod at a time and keeps the others serving. The first new pod updates the database while it holds a lock. In a cluster the console's own update and restart buttons are off and say so; restart all pods with `kubectl -n neodesk rollout restart deployment/neodesk`.
 
+### Updating from 4.0.0-rc.1 or older
+
+This update is a one-time full restart. Once the first new pod has changed the
+database, pods of the older version fail on billing, telemetry, relay settings
+and connection policies, so stop them all before the new version starts:
+
+```bash
+kubectl -n neodesk scale deployment/neodesk --replicas=0
+kubectl -n neodesk get pods
+```
+
+Wait until the list shows no `neodesk` pod, then upgrade as above, with the new
+version in place of `<tag>`, and scale back to the number of replicas you run,
+in place of `<replicas>`:
+
+```bash
+helm upgrade neodesk neodesk/deploy/helm/neodesk -n neodesk --reuse-values --set image.tag=<tag>
+kubectl -n neodesk scale deployment/neodesk --replicas=<replicas>
+```
+
+Remote sessions drop while no pod runs, and the clients reconnect once the new
+pods are ready. Later updates replace one pod at a time again.
+
 A stopping pod first reports not ready, takes no new sessions and gives running relay sessions `shutdownGraceSeconds` (30 by default) to end. Sessions whose connections meet on that pod end after that grace; the clients reconnect through the other pods within seconds. Sessions on other pods keep running.
 
 ## When Valkey goes away

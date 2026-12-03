@@ -740,7 +740,7 @@ Needs user.edit; changes something: needs a token with read and write access. Ca
 
 ## neodesk users set-profile
 
-Set an account's first and last name, which make its display name, and its time zone.
+Set an account's first and last name, which make its display name, its time zone, Formats and Clock.
 
 Give only what changes. For an LDAP or single sign-on account the directory or the identity provider sets the name again at its next sign-in.
 
@@ -756,13 +756,16 @@ neodesk users set-profile <id> [flags]
 |---|---|
 | `--first-name FIRST_NAME` | first name; "" takes it away |
 | `--last-name LAST_NAME` | last name; "" takes it away |
-| `--time-zone TIME_ZONE` | an IANA time zone such as Europe/Berlin, "" for none; mails to the person give times in it |
+| `--time-zone TIME_ZONE` | an IANA time zone such as Europe/Berlin, "" for none; the console and mails give the person times in it |
+| `--formats FORMATS` | auto, or a Formats locale such as en-GB or de-CH: date order, month names, digits and separators |
+| `--clock CLOCK` | auto, 12h or 24h |
 
 Needs user.edit; changes something: needs a token with read and write access. Calls `PUT /api/users/{id}/profile`.
 
 ```bash quoted
 neodesk users set-profile 12 --first-name Ada --last-name Lovelace
 neodesk users set-profile 12 --time-zone Europe/Berlin
+neodesk users set-profile 12 --formats en-GB --clock 24h
 ```
 
 ## neodesk users show

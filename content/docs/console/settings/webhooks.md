@@ -53,7 +53,7 @@ Each event is one POST with this JSON body:
   "event": {
     "id": "evt_9628bdb3-3e38-4255-8b0e-932f3bd1734d",
     "type": "alert.raised",
-    "occurred_at": "2026-11-30T01:02:12.082054139Z",
+    "occurred_at": "2026-11-30T01:02:12.082Z",
     "organization_id": "5ece1b8c-7d7d-4698-a791-8dd054c20b27",
     "device": { "id": "900100031", "name": "reception-03" },
     "subject": "Computer offline",
@@ -78,7 +78,7 @@ Each event is one POST with this JSON body:
 | `delivery_id` | The delivery. Every attempt of one delivery has the same ID; **Redeliver** makes a new one. |
 | `event.id` | The event. It stays the same when a delivery is redelivered, so use it to drop duplicates. |
 | `event.type` | One of the [event types](#events). |
-| `event.occurred_at` | When it happened, in UTC. |
+| `event.occurred_at` | When it happened: RFC 3339 in UTC with milliseconds, as every time in the API. |
 | `event.organization_id`, `event.device` | The organization and device it belongs to, when there is one. |
 | `event.device.fields` | The device's values of its [device fields](/docs/console/device-fields), by key, when it has any. Restricted fields are left out, and a webhook of an organization gets only the server's fields and its own organization's. The values are read when the delivery goes out. Syslog targets with **Format** JSON get them too; chat messages and CEF lines don't. |
 | `event.subject` | What it is about in a few words: the rule's name, the ticket's title. |

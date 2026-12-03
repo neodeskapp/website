@@ -165,7 +165,9 @@ pro Feldschlüssel.
 du siehst, für die Felder, die du siehst, mit Komma oder Semikolon als
 **Trennzeichen**. Ein Gerät, das den Standardwert eines Felds hat, bekommt eine
 leere Zelle, so lässt sich eine exportierte Datei ohne Änderungen wieder
-importieren.
+importieren. Die Datei heißt `device-fields-2026-12-02.csv`, nach dem Tag in
+der Zeitzone des Servers, in UTF-8 mit Byte Order Mark und CRLF als
+Zeilenende.
 
 Zum Importieren wählst du eine **CSV-Datei**. Bis zu 2 MB und 10.000 Zeilen.
 Die Konsole prüft die Datei zuerst und ändert nichts, bis du auf die

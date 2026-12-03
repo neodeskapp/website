@@ -153,7 +153,7 @@ dort schreiben.
 ## Nachrichten schreiben {#writing-messages}
 
 Enter sendet, Umschalt+Enter fügt eine Zeile ein. Eine Nachricht hat bis zu
-4096 Zeichen und bis zu 10 Dateien mit je 50 MB. Dateien fügst du mit der
+4.096 Zeichen und bis zu 10 Dateien mit je 50 MB. Dateien fügst du mit der
 Büroklammer hinzu, du kannst ein Bild aus der Zwischenablage einfügen oder
 Dateien auf die Unterhaltung ziehen.
 

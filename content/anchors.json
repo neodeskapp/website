@@ -1501,7 +1501,8 @@
 		"meshcentral-agents",
 		"device-tokens",
 		"the-client-api",
-		"routes-that-need-a-person"
+		"routes-that-need-a-person",
+		"formats-in-the-api"
 	],
 	"development/api-reference": [
 		"get-the-description",
@@ -1852,7 +1853,8 @@
 		"how-the-replicas-share-the-work",
 		"upgrades-and-restarts",
 		"when-valkey-goes-away",
-		"without-helm"
+		"without-helm",
+		"updating-from-400-rc1-or-older"
 	],
 	"getting-started/linux": [
 		"requirements",
@@ -2206,7 +2208,8 @@
 		"for-administrators",
 		"how-many-sessions-an-account-may-have",
 		"what-signs-an-account-out-everywhere",
-		"on-the-command-line"
+		"on-the-command-line",
+		"formats-clock-and-time-zone"
 	],
 	"project/accessibility": [
 		"standard-and-status",

@@ -68,7 +68,8 @@ The report shows only fields you can see. The CSV download and the JSON have the
 
 - **Download** offers the report **As JSON**, with every part of it, or **As
   CSV (main table)**, the report's main table for a spreadsheet. A saved copy
-  downloads as JSON only.
+  downloads as JSON only. The CSV is named by the report's type and the day in
+  the server's time zone, such as `devices-report-2026-12-02.csv`.
 - **Save report** asks for a **Name** and keeps a copy. The copy stays as the
   report was; later changes don't update it.
 
@@ -92,7 +93,8 @@ section is there for Super admin, Administrator and Global admin accounts.
   account without an address is marked and gets nothing. **Other addresses**
   takes any other address; those mails are in the console's default language.
 - **Format**: the report's main table as a CSV file, attached to the mail.
-  Reports have no PDF.
+  A report over several days is named by its first and last day, such as
+  `tickets-report-2026-11-01--2026-11-30.csv`. Reports have no PDF.
 - **Device fields**: the columns and grouping of a **Devices** or **Security**
   report, as under [Device fields in reports](#device-fields-in-reports). A
   field the schedule's owner can no longer see is left out, and the report

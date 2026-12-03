@@ -136,7 +136,7 @@ neodesk automation rule-mute <id> --device DEVICE [flags]
 |---|---|
 | `--device DEVICE` | the device ID (required) |
 | `--minutes N` | how long, in minutes from now |
-| `--until N` | until when, in milliseconds since 1970 |
+| `--until UNTIL` | until when, an RFC 3339 time with its offset (2026-12-03T18:00:00Z) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/automation/rules/{id}/mute`.
 
@@ -159,7 +159,7 @@ neodesk automation rule-pause <id> [flags]
 | Flag | What it is |
 |---|---|
 | `--minutes N` | how long, in minutes from now |
-| `--until N` | until when, in milliseconds since 1970 |
+| `--until UNTIL` | until when, an RFC 3339 time with its offset (2026-12-03T18:00:00Z) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/automation/rules/{id}/pause`.
 

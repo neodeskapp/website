@@ -48,7 +48,7 @@ neodesk scaling relay-create [flags]
 | `--address ADDRESS` | host:port the relay answers at, like relay.example.com:21117; each address once |
 | `--location LOCATION` | where the relay is, at most 80 characters |
 | `--max-sessions N` | most sessions at once, 1 to 100000 (left out: 50) |
-| `--max-bandwidth-mbps N` | most bandwidth, in Mbit/s, 1 to 1000000 (left out: 100) |
+| `--max-bandwidth-bps N` | most bandwidth in bits per second, 1000000 to 1000000000000 (left out: 100000000, 100 Mbit/s) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/scaling/relays`.
 

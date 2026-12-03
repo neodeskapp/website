@@ -31,6 +31,7 @@ import type { OgData, OgTemplate } from './src/og.ts';
 import type { Page, Section, Shared, Pager } from './src/types.ts';
 import { LOCALES, DEFAULT_LOCALE, missingStrings, stringsOf, fill } from './src/i18n.ts';
 import { formatBytes, dayKey, formatProblems } from './src/format.ts';
+import { oldNameProblems } from './src/old-names.ts';
 import type { Locale, Strings } from './src/i18n.ts';
 import { checkOldNames, checkConsolePort, checkVersion, checkWithoutScripts, checkButtonNames, checkIndexing, checkLocales, checkTranslations, checkLlms, checkStructuredData, checkMarkdownLinks, checkSeo, checkPreviews } from './src/checks.ts';
 import { checkSkipLinks, checkHeadingLinks, checkAriaLabels, checkLabelInName, checkTablesAndRegions, checkLinkNames, checkBreadcrumbs } from './src/checks.ts';
@@ -343,6 +344,8 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 		if (/^# /m.test(body.replace(/```[\s\S]*?```/g, ''))) problems.push(`${rel}: the body has a "# " heading; the title is the h1`);
 		// Units, clock and dates in prose follow the Formats rules in README.md
 		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
+		// Names the server renamed or dropped, code blocks included (src/old-names.ts)
+		for (const p of oldNameProblems(body.trimStart(), slug)) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}" is an old name; the server's is ${p.now}`);
 		pages.push({
 			file,
 			rel,

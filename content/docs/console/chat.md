@@ -144,7 +144,7 @@ write there.
 
 ## Writing messages
 
-Enter sends, Shift+Enter adds a line. A message can have up to 4096 characters
+Enter sends, Shift+Enter adds a line. A message can have up to 4,096 characters
 and up to 10 files of 50 MB each. Add files with the clip button, paste a
 picture from the clipboard, or drop files on the conversation.
 

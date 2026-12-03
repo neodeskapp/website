@@ -20,11 +20,25 @@ The page has these parts, and the links at the top jump to each:
 - **Signed-in devices**: the browsers and devices where your account is signed in, described below.
 - **Recent sign-ins and security events**: the sign-ins of your account, changes to its password and two-factor sign-in, and each time an administrator viewed NeoDesk as you, the last 50 with the newest first.
 - **API tokens**: your tokens for scripts, the command line and AI agents. Only Super admin, Administrator, Global admin and Server admin accounts have this part. See [API tokens](/docs/command-line/api-tokens).
-- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), **Language**, which applies to your account on every device, **Time zone**, the one security mails to you give times in, and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#theme)).
+- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), then **Language**, **Formats**, **Clock** and **Time zone**, which go with your account to every device (see [Formats, clock and time zone](#formats-clock-and-time-zone)), and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#theme)).
 
 The account menu has short ways to some of these: **Signed-in devices** opens the list in a sheet, **API tokens** opens that part of the page, and **Theme**, **Language** and **Accessibility** change the same preferences.
 
 The settings search in the top bar (Ctrl K) finds the fields of this page too, for example "password" or "signed-in devices".
+
+## Formats, clock and time zone
+
+Three preferences decide how dates, times and numbers read for you. Each change applies at once, and **Preview** under them shows a date and time, a number and a size as the console now shows them to you.
+
+- **Formats**: the order of day, month and year, the month names, the digits and the separators of numbers and amounts. The list names each choice in the console's language with an example, such as "English (United Kingdom)" or "German (Switzerland)". **Automatic** takes the first language with a country that your browser asks for, and otherwise the usual country of the console's language; English without a country reads as in the United Kingdom. Formats don't change the console's language, but month and day names come from them, so with an English console and German formats a month reads "Dezember 2026".
+- **Clock**: **12-hour** or **24-hour**. **Automatic** uses the clock of your formats.
+- **Time zone**: the zone the console and mails to you give times in. **This browser's** takes the zone of the browser you use. A time the server keeps in another zone, such as the start of a backup, shows that zone's name next to it ("03:00 Europe/Berlin").
+
+The work reports PDF follows your formats and clock too, and comes on US Letter when your formats are for the United States or Canada, on A4 otherwise. Mails take the usual formats of your language, in your time zone. An administrator sets the same three for a person on the person's page, with **Edit profile**; see [Change a user](/docs/people/users-and-roles#change-a-user). On the command line, with the account's ID in place of `<id>`:
+
+```bash
+neodesk users set-profile <id> --formats en-GB --clock 24h
+```
 
 ## Signed-in devices
 

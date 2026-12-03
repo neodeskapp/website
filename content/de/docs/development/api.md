@@ -43,7 +43,7 @@ curl -X POST http://127.0.0.1:21114/api/keys \
 ```
 
 ```json
-{"id": 4, "key": "3f1c...", "prefix": "3f1c9a20", "name": "inventory-export", "role": "viewer", "expires_at": "2027-02-20 10:15:00"}
+{"id": 4, "key": "3f1c...", "prefix": "3f1c9a20", "name": "inventory-export", "role": "viewer", "expires_at": "2027-02-20T10:15:00.000Z"}
 ```
 
 Nur in dieser Antwort steht der ganze Schlüssel, speichere ihn also sofort.
@@ -100,6 +100,18 @@ Diese Routen ändern, wer was darf. Sie nehmen nur einen Anmelde-Token an und be
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super-Admin oder Administrator |
 
 Zusätzlich zur Berechtigung legt kein Konto ein Konto an oder ändert es, und kein Konto legt einen Schlüssel an, mit einer Rolle, deren Berechtigungen über die eigenen hinausgehen, die Änderungen auf der Seite Berechtigungen eingeschlossen.
+
+## Formate in der API {#formats-in-the-api}
+
+Jede Route auf dieser Seite und jede Route der Konsole schreibt Werte auf dieselbe Art:
+
+- **Zeiten** sind RFC 3339 in UTC mit Millisekunden, etwa `2026-12-02T14:03:05.123Z`, und ihre Namen enden auf `_at` (`created_at`, `expires_at`). Eine nicht gesetzte Zeit ist `null`. Anfragen nehmen RFC 3339 mit beliebigem Offset, etwa `2026-12-02T15:03:05+01:00`; eine Zeit ohne Offset wird mit 400 abgelehnt.
+- **Tage und Uhrzeiten**, die kein Zeitpunkt sind, etwa der Beginn eines wöchentlichen Wartungsfensters, sind `YYYY-MM-DD` oder `HH:MM` im 24-Stunden-Format, gelesen in der Zeitzone, die das Objekt nennt, sonst in der des Servers.
+- **Zahlen** tragen ihre Einheit im Namen: `_ms`, `_seconds`, `_minutes`, `_hours` oder `_days` für eine Dauer, `_bytes` für eine Größe, `_bps` für eine Rate in Bit pro Sekunde und `_percent` für einen Prozentwert von 0 bis 100. Antworten mit Namen in camelCase schreiben die Einheit genauso: `uptimeSeconds`, `heapUsedBytes`. Eine Größe ist immer eine Zahl von Bytes, nie Text wie "12.3 MB".
+- **Geld** ist eine ganze Zahl der kleinsten Einheit der Währung, in einem Feld, das auf `_minor` endet, mit dem ISO-4217-Code in `currency` daneben: `"overage_rate_minor": 1250, "currency": "EUR"` sind 12,50 €, und `1250` in JPY sind 1.250 ¥.
+- **Alte Namen** umbenannter Felder in Anfragen werden mit 400 abgelehnt, mit einer Meldung, die das neue Feld nennt: "max_bandwidth_mbps is now named max_bandwidth_bps (bits per second, not megabits); send max_bandwidth_bps". Einen Wert unter seinem alten Namen liest der Server nie.
+
+Unix-Zeiten gibt es nur noch, wo ein Standard sie verlangt, etwa `exp` und `iat` in Anmelde-Tokens und den Header `X-NeoDesk-Timestamp` von Webhooks, und in den Feldern, die RustDesk-Clients lesen und die RustDesks eigene Namen behalten.
 
 ## Geräte {#devices}
 
@@ -175,7 +187,7 @@ curl -X POST http://127.0.0.1:21114/api/cdap/devices/greenhouse-1/command \
 
 Die Aktion ist `set`, `trigger`, `execute`, `reset` oder `query`. Zusätzlich zur Berechtigung entscheidet die eigene Regel des Widgets, welche Rolle die Aktion nutzen darf; siehe [Widget-Berechtigungen](/docs/development/cdap-protocol#widget-permissions). Der Server antwortet mit 202, sobald der Befehl unterwegs ist, mit 404, wenn das Gerät kein solches Widget hat, und mit 502, wenn das Gerät nicht verbunden ist. Die Antwort des Geräts kommt später als Ereignis `cdap_command_response` auf `/api/ws/events`, mit derselben `command_id`.
 
-Super-Admins können einem anderen Konto befristet eine höhere Rolle auf einem Gerät geben: `POST /api/cdap/delegate` mit `grantee`, `device_id`, `role` (`operator` oder `admin`), `duration` in Sekunden (höchstens 86400) und optional `widget_ids` und `reason`. `GET /api/cdap/delegations` listet diese Delegierungen auf, und `DELETE /api/cdap/delegate/<id>` beendet eine. Der Server hält sie nur im Arbeitsspeicher, ein Neustart beendet also alle.
+Super-Admins können einem anderen Konto befristet eine höhere Rolle auf einem Gerät geben: `POST /api/cdap/delegate` mit `grantee`, `device_id`, `role` (`operator` oder `admin`), `duration_seconds` (höchstens 86.400) und optional `widget_ids` und `reason`. `GET /api/cdap/delegations` listet diese Delegierungen auf, und `DELETE /api/cdap/delegate/<id>` beendet eine. Der Server hält sie nur im Arbeitsspeicher, ein Neustart beendet also alle.
 
 Die WebSockets unter `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) tragen die Sitzungen der Konsole mit einem Gerät. Terminal, Desktop und Dateien brauchen einen Super-Admin; Video und Audio brauchen **Mit Geräten verbinden**.
 

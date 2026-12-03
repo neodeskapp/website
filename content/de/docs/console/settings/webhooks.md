@@ -53,7 +53,7 @@ Jedes Ereignis ist ein POST mit diesem JSON als Body:
   "event": {
     "id": "evt_9628bdb3-3e38-4255-8b0e-932f3bd1734d",
     "type": "alert.raised",
-    "occurred_at": "2026-11-30T01:02:12.082054139Z",
+    "occurred_at": "2026-11-30T01:02:12.082Z",
     "organization_id": "5ece1b8c-7d7d-4698-a791-8dd054c20b27",
     "device": { "id": "900100031", "name": "reception-03" },
     "subject": "Computer offline",
@@ -78,7 +78,7 @@ Jedes Ereignis ist ein POST mit diesem JSON als Body:
 | `delivery_id` | Die Zustellung. Jeder Versuch derselben Zustellung hat dieselbe ID; **Erneut zustellen** erzeugt eine neue. |
 | `event.id` | Das Ereignis. Es bleibt gleich, wenn eine Zustellung erneut zugestellt wird, nimm es also, um Doppelte zu verwerfen. |
 | `event.type` | Einer der [Ereignistypen](#events). |
-| `event.occurred_at` | Wann es passiert ist, in UTC. |
+| `event.occurred_at` | Wann es passiert ist: RFC 3339 in UTC mit Millisekunden, wie jede Zeit in der API. |
 | `event.organization_id`, `event.device` | Die Organisation und das Gerät, zu denen es gehört, wenn es eines gibt. |
 | `event.device.fields` | Die Werte der [Gerätefelder](/docs/console/device-fields) des Geräts, nach Schlüssel, wenn es welche hat. Eingeschränkte Felder fehlen, und ein Webhook einer Organisation bekommt nur die Felder des Servers und seiner eigenen Organisation. Die Werte werden gelesen, wenn die Zustellung rausgeht. Syslog-Ziele mit **Format** JSON bekommen sie auch, Chat-Nachrichten und CEF-Zeilen nicht. |
 | `event.subject` | Worum es geht, in wenigen Worten: der Name der Regel, der Titel des Tickets. |

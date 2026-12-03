@@ -16,7 +16,7 @@ NeoDesk's server is a separate program written in Go, not RustDesk's server. Tra
 The ID server listens on 21116 over UDP and TCP, the NAT test one port below it, the relay on 21117, and a WebSocket for each two ports above them (21118 and 21119). [Ports](/docs/operations/ports) has the full list.
 
 - **UDP**: one datagram is one message.
-- **TCP**: each message has RustDesk's variable header of 1 to 4 bytes. The two low bits of the first byte are the header's length minus one; the rest of the header, read little-endian and shifted right by two, is the payload's length. The server accepts messages up to 64 kB on the ID server and up to 16 MB of session data when it bridges a TCP and a WebSocket end of a relay.
+- **TCP**: each message has RustDesk's variable header of 1 to 4 bytes. The two low bits of the first byte are the header's length minus one; the rest of the header, read little-endian and shifted right by two, is the payload's length. The server accepts messages up to 65,536 bytes on the ID server and up to 16,777,216 bytes of session data when it bridges a TCP and a WebSocket end of a relay. These caps are RustDesk's own, so they stay binary figures.
 - **WebSocket**: one binary message is one protobuf message.
 
 On TCP the ID server first offers newer clients a key exchange and then encrypts the connection; an older client that sends something else is served unencrypted. TLS on these ports is optional, and the server tells a TLS connection from a plain one by its first byte. See [Security model](/docs/development/security-model#the-id-server-connection).
@@ -65,7 +65,7 @@ A stock client applies these options from the plain heartbeat answer. NeoDesk's 
 
 ### Messages the server doesn't serve
 
-- `HttpProxyRequest` is answered only for a path under `/api/` with GET, POST, PUT, PATCH or DELETE, and only by this server's own API; the ID server sends nothing on to another host. Any other request gets an `HttpProxyResponse` with an error, and so does an answer whose body is larger than 60 kB.
+- `HttpProxyRequest` is answered only for a path under `/api/` with GET, POST, PUT, PATCH or DELETE, and only by this server's own API; the ID server sends nothing on to another host. Any other request gets an `HttpProxyResponse` with an error, and so does an answer whose body is larger than 61,440 bytes.
 - `IceCandidate` is passed on only between the two ends of a punch the server started.
 - A `FetchLocalAddr` that comes from a client is dropped: only the server sends it.
 - A new device that the join mode turns away gets `RegisterPkResponse` with `NOT_DEPLOYED`. RustDesk 1.5 and newer then log that the server requires deployment; `rustdesk --deploy --token <device-token>` posts to `/api/devices/deploy` on the API server, which answers `OK`, `ID_TAKEN`, `INVALID_INPUT` or `NOT_ENABLED` (Open mode), or an error the client prints as it is. See [Join by script with a device token](/docs/console/enrollment#join-by-script-with-a-device-token).

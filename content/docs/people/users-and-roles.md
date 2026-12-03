@@ -29,7 +29,7 @@ Accounts added here sign in with a password. Accounts for [LDAP](/docs/people/ld
 
 ## Change a user
 
-A click on the row opens the person's page, with their profile, sign-in, devices and organizations, and activity, and the same actions as the row menu. To change the account, choose **Edit…** in the row menu. The sheet shows the username and how the account signs in. Change the **Email**, **Role** or **Device access** and click **Save**. To set a new password for a password account, type it in **New password**, or leave the field empty to keep the current one. Your own email address and password don't change here: change them under [Your account](/docs/people/your-account), which asks for your password. For other people's accounts the sheet also has:
+A click on the row opens the person's page, with their profile, sign-in, devices and organizations, and activity, and the same actions as the row menu. **Edit profile** there sets the person's **First name**, **Last name**, **Time zone**, **Formats** and **Clock**, the preferences that decide how the console shows them times and numbers; see [Formats, clock and time zone](/docs/people/your-account#formats-clock-and-time-zone). The name of a single sign-on account comes from its provider. To change the account, choose **Edit…** in the row menu. The sheet shows the username and how the account signs in. Change the **Email**, **Role** or **Device access** and click **Save**. To set a new password for a password account, type it in **New password**, or leave the field empty to keep the current one. Your own email address and password don't change here: change them under [Your account](/docs/people/your-account), which asks for your password. For other people's accounts the sheet also has:
 
 - **End date**: on this date the account is disabled, for example when a contract ends. Admins who may change the account get a notice a week before. Leave it empty for no end date.
 - **Keep this account even when it isn't used**: for service accounts, so the rule that disables accounts that don't sign in leaves it alone.
@@ -77,7 +77,7 @@ The export is one ZIP file with a JSON file per part and a README.txt that says 
 
 | File | What it holds |
 | --- | --- |
-| `account.json` | The account: username, name, email address, role, language, time zone, end date, sign-in rules, preferences and dashboards. |
+| `account.json` | The account: username, name, email address, role, language, time zone, formats and clock, end date, sign-in rules, preferences and dashboards. |
 | `memberships.json` | Organizations, user groups, device groups, devices given one by one, console access and the devices it owns. |
 | `sign-in.json` | Whether it has a password, its two-factor sign-in, passkeys with names and dates, a linked directory, single sign-on or SCIM identity, API tokens with names and dates, client sign-ins, known browsers and recent sign-in attempts. |
 | `audit-log.json` | Audit log entries the person made and entries about the account. |

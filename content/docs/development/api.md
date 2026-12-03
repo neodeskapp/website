@@ -44,7 +44,7 @@ curl -X POST http://127.0.0.1:21114/api/keys \
 ```
 
 ```json
-{"id": 4, "key": "3f1c...", "prefix": "3f1c9a20", "name": "inventory-export", "role": "viewer", "expires_at": "2027-02-20 10:15:00"}
+{"id": 4, "key": "3f1c...", "prefix": "3f1c9a20", "name": "inventory-export", "role": "viewer", "expires_at": "2027-02-20T10:15:00.000Z"}
 ```
 
 The answer is the only place the whole key appears, so store it right away.
@@ -101,6 +101,18 @@ These routes change who may do what. They take only a sign-in token and answer a
 | `POST /api/users/<id>/totp/setup`, `POST /api/users/<id>/totp/confirm`, `DELETE /api/users/<id>/totp` | Super admin or Administrator |
 
 On top of the permission, no account creates or changes an account, or creates a key, with a role whose permissions go beyond its own, the changes on the Permissions page included.
+
+## Formats in the API
+
+Every route on this page, and every route of the console, writes values the same way:
+
+- **Times** are RFC 3339 in UTC with milliseconds, such as `2026-12-02T14:03:05.123Z`, and their names end in `_at` (`created_at`, `expires_at`). A time that isn't set is `null`. Requests take RFC 3339 with any offset, such as `2026-12-02T15:03:05+01:00`; a time without one is refused with 400.
+- **Days and clock times** that aren't a moment, such as the start of a weekly maintenance window, are `YYYY-MM-DD` or 24-hour `HH:MM`, read in the time zone the object names, or else the server's.
+- **Numbers** carry their unit in their name: `_ms`, `_seconds`, `_minutes`, `_hours` or `_days` for a duration, `_bytes` for a size, `_bps` for a rate in bits per second, and `_percent` for a percentage from 0 to 100. Answers whose names are camelCase write the unit the same way: `uptimeSeconds`, `heapUsedBytes`. A size is always a number of bytes, never text such as "12.3 MB".
+- **Money** is a whole number of the currency's smallest unit, in a field that ends in `_minor`, with its ISO 4217 code in `currency` next to it: `"overage_rate_minor": 1250, "currency": "EUR"` is €12.50, and `1250` in JPY is ¥1,250.
+- **Old names** of renamed request fields are refused with 400 and a message that names the new field: "max_bandwidth_mbps is now named max_bandwidth_bps (bits per second, not megabits); send max_bandwidth_bps". The server never reads a value under its old name.
+
+Unix times are left only where a standard asks for them, such as `exp` and `iat` in sign-in tokens and the `X-NeoDesk-Timestamp` header of webhooks, and in the fields RustDesk clients read, which keep RustDesk's own names.
 
 ## Devices
 
@@ -176,7 +188,7 @@ curl -X POST http://127.0.0.1:21114/api/cdap/devices/greenhouse-1/command \
 
 The action is `set`, `trigger`, `execute`, `reset` or `query`. On top of the permission, the widget's own rule decides which role may use the action; see [Widget permissions](/docs/development/cdap-protocol#widget-permissions). The server answers 202 once the command is on its way, 404 when the device has no such widget, and 502 when the device is not connected. The device's answer arrives later as a `cdap_command_response` event on `/api/ws/events`, with the same `command_id`.
 
-Super admins can give another account a higher role on one device for a while: `POST /api/cdap/delegate` with `grantee`, `device_id`, `role` (`operator` or `admin`), `duration` in seconds (at most 86400), and optionally `widget_ids` and `reason`. `GET /api/cdap/delegations` lists them and `DELETE /api/cdap/delegate/<id>` ends one. The server keeps them in memory only, so a restart ends them all.
+Super admins can give another account a higher role on one device for a while: `POST /api/cdap/delegate` with `grantee`, `device_id`, `role` (`operator` or `admin`), `duration_seconds` (at most 86,400), and optionally `widget_ids` and `reason`. `GET /api/cdap/delegations` lists them and `DELETE /api/cdap/delegate/<id>` ends one. The server keeps them in memory only, so a restart ends them all.
 
 The WebSockets under `/api/cdap/devices/<id>/` (`terminal`, `desktop`, `files`, `video`, `audio`) carry the console's sessions with a device. Terminal, desktop and files need a super admin; video and audio need **Connect to devices**.
 

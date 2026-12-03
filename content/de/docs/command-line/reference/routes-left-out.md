@@ -110,6 +110,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/smtp/test`
 - `POST /api/nd/telemetry`
 - `POST /api/nd/unattended/caller`
+- `POST /api/nd/session/caller`
 - `POST /api/nd/shell/caller`
 - `POST /api/nd/resource-policy/report`
 - `POST /api/tickets/nd`

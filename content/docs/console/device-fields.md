@@ -156,6 +156,8 @@ column `id` with the device ID, then one column per field key.
 **Export CSV** writes the values set on each device you see, for the fields you
 see, with commas or semicolons as **Separator**. A device that has a field's
 default gets an empty cell, so an exported file imports back without changes.
+The file is `device-fields-2026-12-02.csv`, named by the day in the server's
+time zone, in UTF-8 with a byte order mark and CRLF line ends.
 
 To import, pick a **CSV file**. Up to 2 MB and 10,000 lines. The console checks
 the file first and changes nothing until you click the import button, which

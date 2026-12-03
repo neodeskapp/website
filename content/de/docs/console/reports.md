@@ -70,7 +70,8 @@ Der Bericht zeigt nur Felder, die du sehen kannst. Der CSV-Download und das JSON
 - **Herunterladen** bietet den Bericht **Als JSON** an, mit allen Teilen, oder
   **Als CSV (Haupttabelle)**, die Haupttabelle des Berichts für eine
   Tabellenkalkulation. Eine gespeicherte Kopie lässt sich nur als JSON
-  herunterladen.
+  herunterladen. Die CSV-Datei ist nach dem Typ des Berichts und dem Tag in der
+  Zeitzone des Servers benannt, etwa `devices-report-2026-12-02.csv`.
 - **Bericht speichern** fragt nach einem **Namen** und legt eine Kopie ab. Die
   Kopie bleibt, wie der Bericht war; spätere Änderungen fließen nicht in sie ein.
 
@@ -95,7 +96,8 @@ Super-Admin, Administrator und Globaler Administrator.
   Konto ohne Adresse ist markiert und bekommt nichts. **Weitere Adressen** nimmt
   jede andere Adresse; diese Mails sind in der Standardsprache der Konsole.
 - **Format**: die Haupttabelle des Berichts als CSV-Datei im Anhang der Mail.
-  Berichte haben kein PDF.
+  Ein Bericht über mehrere Tage ist nach seinem ersten und letzten Tag benannt,
+  etwa `tickets-report-2026-11-01--2026-11-30.csv`. Berichte haben kein PDF.
 - **Gerätefelder**: die Spalten und die Gruppierung eines Berichts **Geräte**
   oder **Sicherheit**, wie unter
   [Gerätefelder in Berichten](#device-fields-in-reports). Ein Feld, das der

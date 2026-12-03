@@ -35,11 +35,19 @@ haben die vollständige Liste.
   nicht gesetzte Zeit ist `null`. Felder, die Unix-Zahlen waren, haben neue
   Namen, die auf `_at` enden. Pass Skripte an, die sie lesen; siehe
   [Die HTTP-API](/docs/development/api).
+- **Zahlen in der API nennen ihre Einheit**, etwa `uptime_seconds`,
+  `memory_bytes` oder `max_bandwidth_bps` in Bit pro Sekunde, und manche haben
+  mit dem Namen ihre Einheit gewechselt. Eine Anfrage, die noch einen alten
+  Namen schickt, wird mit 400 abgelehnt; siehe
+  [Formate in der API](/docs/development/api#formats-in-the-api).
 - **CSV-Exporte haben eine Form**: UTF-8 mit Byte Order Mark, durch Kommas
   getrennt, Zeiten in RFC 3339 und neue Dateinamen wie
   `billing-reports-2026-12-02.csv`.
 - **Logzeilen** beginnen mit einer UTC-Zeit mit Millisekunden, auch im
   Textmodus.
+- **Ein Kubernetes-Cluster** braucht für dieses Update einmal einen
+  vollständigen Neustart statt eines rollierenden; siehe
+  [Kubernetes](/docs/getting-started/kubernetes#updating-from-400-rc1-or-older).
 - **Gebrandete Companions** kommen nur noch aus eingebetteten Builds; den
   Download-Modus des Generators gibt es nicht mehr.
 - **Die Netzwerk-Tools** erreichen private Adressen nur für Konten mit
