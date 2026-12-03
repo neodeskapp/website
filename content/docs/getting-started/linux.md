@@ -67,7 +67,7 @@ signature itself.
 |--------|-----------------------------|
 | `--channel dev` | The development build. The install keeps this channel for later updates. |
 | `--from-source` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `--binary <file>` | A `neodesk-server` binary you have. |
+| `--binary <file>` | A `neodesk-server` binary you have. When its version is a release, it must match that release's signed `SHA256SUMS`; any other binary goes in with a note that it was not checked. `--skip-verify` checks nothing. |
 
 ### What the script asks
 

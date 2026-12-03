@@ -195,7 +195,7 @@ Ohne Optionen ist das neue Binary das neueste Release aus dem Kanal der Installa
   sudo ./install/neodesk.sh --update --from-source
   ```
 
-- `--binary <file>` installiert ein Binary, das du selbst gebaut hast.
+- `--binary <file>` installiert ein Binary, das du schon hast. Ist seine Version ein Release, wird es wie ein Download gegen die signierte `SHA256SUMS` dieses Releases geprüft; ein selbst gebautes Binary mit der Version eines Releases braucht `--skip-verify`.
 
 ## Windows {#windows}
 

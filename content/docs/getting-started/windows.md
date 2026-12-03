@@ -94,7 +94,7 @@ refuses a release without a valid one.
 |-----------|-----------------------------|
 | `-Channel dev` | The development build. The install keeps this channel for later updates. |
 | `-FromSource` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `-Binary <path>` | A `neodesk-server.exe` you have. |
+| `-Binary <path>` | A `neodesk-server.exe` you have. When its version is a release, it must match that release's `SHA256SUMS` (and its signature, once a server is installed); any other binary goes in with a note that it was not checked. `-SkipVerify` checks nothing. |
 
 ### What the script asks
 
