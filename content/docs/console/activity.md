@@ -42,6 +42,8 @@ Type into **Search by person, action, device or details** to find entries, or na
 
 The tab loads the newest 2,000 entries and shows 50 per page. The search and the filter go into the address bar, so you can share or bookmark a filtered view.
 
+**Export CSV** downloads every entry that matches the search and the filter, not only the 2,000 the tab loads, as `audit-log-2026-12-02.csv`, named by the day in the server's time zone. The file has the columns `id`, `time`, `username`, `name`, `action`, `details` and `ip_address`, with times in UTC as in the API (`2026-12-02T14:03:05.123Z`). The export is an entry of the audit log itself, with how many entries went out.
+
 The console replaces passwords, secrets, tokens and keys in the details with three stars before it stores them. Each entry is sealed into a [hash chain](#hash-chain) as it is written, and entries older than the [retention](#retention) are deleted, after 90 days unless you change it.
 
 ### Server events

@@ -41,6 +41,8 @@ Tippe in **Nach Person, Aktion, Gerät oder Details suchen**, um Einträge zu fi
 
 Der Tab lädt die neuesten 2.000 Einträge und zeigt 50 pro Seite. Suche und Filter landen in der Adressleiste, sodass du eine gefilterte Ansicht teilen oder als Lesezeichen speichern kannst.
 
+**CSV exportieren** lädt jeden Eintrag herunter, der zu Suche und Filter passt, nicht nur die 2.000, die der Tab lädt, als `audit-log-2026-12-02.csv`, benannt nach dem Tag in der Zeitzone des Servers. Die Datei hat die Spalten `id`, `time`, `username`, `name`, `action`, `details` und `ip_address`, mit Zeiten in UTC wie in der API (`2026-12-02T14:03:05.123Z`). Der Export ist selbst ein Eintrag im Audit-Protokoll, mit der Zahl der exportierten Einträge.
+
 Die Konsole ersetzt Passwörter, Secrets, Tokens und Schlüssel in den Details durch drei Sternchen, bevor sie die Einträge speichert. Jeder Eintrag wird beim Schreiben in eine [Hash-Kette](#hash-chain) versiegelt, und Einträge, die älter als die [Aufbewahrung](#retention) sind, werden gelöscht, nach 90 Tagen, wenn du nichts änderst.
 
 ### Server-Ereignisse {#server-events}
