@@ -16,6 +16,8 @@ So back up the key files with the database, and restore both together. A databas
 
 `.device_vault_key`, in the same folder as the key pair, holds the key of the details saved for [saved sign-in](/docs/console/saved-sign-in) and of the device passwords that organisations store in their address book. The server makes it at its first start. Neither the console's full backup nor the Linux and Windows installers' backups hold it, so a backup alone can't open those passwords. The Docker script's backup does hold it, since it copies the whole data volume. When you move the server, copy the file with the data. A server without it makes a new key, and the saved sign-in details and the address book's device passwords have to be saved again. Keep the file as safe as the key pair: the file and a copy of the database together open the passwords.
 
+`.integrations_key`, in the same folder, holds the key of the integrations' secrets: webhook signing secrets and the tokens and passwords of the other integrations. The backups treat it like `.device_vault_key`: the console's full backup and the Linux and Windows installers' backups leave it out, the Docker script's backup holds it with the data volume. A server without it makes a new key, and every integration's secrets have to be entered again. Copy it along when you move the server, and keep it as safe as the key pair.
+
 `mesh_agent_server.pem` works the same way for mesh agents. Their `.msh` files name the server by an ID made from this file's key. When the file is missing at start, the server makes a new one and the ID changes, so agents set up with the old `.msh` file no longer accept the server and have to be installed again with a new one.
 
 ## What to back up
@@ -24,7 +26,7 @@ Docker keeps everything in named volumes:
 
 | Volume | Path in the container | What is in it |
 |---|---|---|
-| `neodesk-data` | `/opt/neodesk/data` | The SQLite database `db_v2.sqlite3`, the key pair, the API key `.api_key`, `mesh_agent_server.pem`, the key of the stored RDP and VNC passwords `.remote_target_vault_key`, the key of saved sign-in and the address book's device passwords `.device_vault_key`, and the first admin password `.admin_credentials` until the admin changes it |
+| `neodesk-data` | `/opt/neodesk/data` | The SQLite database `db_v2.sqlite3`, the key pair, the API key `.api_key`, `mesh_agent_server.pem`, the key of the stored RDP and VNC passwords `.remote_target_vault_key`, the key of saved sign-in and the address book's device passwords `.device_vault_key`, the key of the integrations' secrets `.integrations_key`, and the first admin password `.admin_credentials` until the admin changes it |
 | `neodesk-console-data` | `/app/data` | The session secret, uploaded pictures and fonts, the public client endpoints, chat files and ticket attachments, the console's own backups |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | The database, when you run PostgreSQL |
 
@@ -36,7 +38,7 @@ A Linux install, with the installer's default folders:
 
 | Path | What is in it |
 |---|---|
-| `/opt/neodesk` | The binary, the SQLite database, the key pair, `.device_vault_key`, the API key, `ssl/` with the certificates, `mesh_agent_server.pem` |
+| `/opt/neodesk` | The binary, the SQLite database, the key pair, `.device_vault_key`, `.integrations_key`, the API key, `ssl/` with the certificates, `mesh_agent_server.pem` |
 | `/opt/NeoDeskConsole` | The env file `.env` and the console's `data/` folder |
 | `/etc/systemd/system/neodesk-server.service` | The service with its arguments |
 
@@ -61,7 +63,7 @@ A full backup holds every secret of the server, so only Super admin and Administ
 - the console's `.env`, when its folder has one (a Docker install has none),
 - a summary of devices, the blocklist and recent audit events.
 
-It does not hold the compose files, the systemd unit or `.device_vault_key`, and in Docker not `.remote_target_vault_key`: keep a copy of those files, or the saved sign-in details, the address book's device passwords and the stored RDP and VNC passwords can't be read after a restore onto a new server or volume. The archive contains secrets: the keys, password hashes and two-factor secrets. Store it like a password.
+It does not hold the compose files, the systemd unit, `.device_vault_key` or `.integrations_key`, and in Docker not `.remote_target_vault_key`: keep a copy of those files, or the saved sign-in details, the address book's device passwords, the integrations' secrets and the stored RDP and VNC passwords can't be read after a restore onto a new server or volume. The archive contains secrets: the keys, password hashes and two-factor secrets. Store it like a password.
 
 **Make a backup now** writes the same archive on the server instead, in the folder of the scheduled backups, and deletes the oldest beyond **Keep scheduled backups**.
 
@@ -149,7 +151,7 @@ sudo tar czf /root/neodesk-backup.tar.gz /opt/neodesk /opt/NeoDeskConsole /etc/s
 sudo systemctl start neodesk-server
 ```
 
-The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backups page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit and `.device_vault_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
+The installer's **Backup** menu item, which every update runs first, works while the server runs. It writes `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` with the same archive as **Download backup** on the console's Backups page (on SQLite and on PostgreSQL), and a copy of the key pair, the API key and `.admin_credentials`. It leaves out the systemd unit, `.device_vault_key` and `.integrations_key`. Only root can read the backups: the folder is 0700 and each archive 0600. The newest five stay and older ones are removed; `BACKUP_KEEP=<number>` in the installer's environment keeps another number, and `BACKUP_KEEP=0` keeps them all. An update that finds the release installed already makes no backup. Up to 3.6.0-rc.4 the backups went to `/opt/rustdesk-backups`; the first run of the new installer as root moves them to `/opt/neodesk-backups`. On Windows the same item writes a zip file to `C:\NeoDesk-Backups`, which only Administrators and SYSTEM can open.
 
 ## Restore
 
@@ -197,4 +199,4 @@ sudo systemctl start neodesk-server
 
 ### On a new machine
 
-Install NeoDesk the same way as before ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) or [Windows](/docs/getting-started/windows)), stop it, restore the files or volumes as above, put `.device_vault_key` next to the key pair if your backup doesn't hold it, and start it. Point the server's public address at the new machine, or give clients the new address; with the old key file in place they need nothing else.
+Install NeoDesk the same way as before ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) or [Windows](/docs/getting-started/windows)), stop it, restore the files or volumes as above, put `.device_vault_key` and `.integrations_key` next to the key pair if your backup doesn't hold them, and start it. Point the server's public address at the new machine, or give clients the new address; with the old key file in place they need nothing else.

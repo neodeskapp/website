@@ -14,6 +14,8 @@ Sichere die Schlüsseldateien deshalb zusammen mit der Datenbank, und stelle bei
 
 `.device_vault_key` liegt im selben Ordner wie das Schlüsselpaar und enthält den Schlüssel der Angaben für die [gespeicherte Anmeldung](/docs/console/saved-sign-in) und der Gerätepasswörter, die Organisationen in ihrem Adressbuch speichern. Der Server legt die Datei beim ersten Start an. Weder die vollständige Sicherung der Konsole noch die Backups der Installer für Linux und Windows enthalten sie, damit ein Backup allein diese Passwörter nicht öffnet. Das Backup des Docker-Skripts enthält sie, weil es das ganze Daten-Volume kopiert. Ziehst du mit dem Server um, kopiere die Datei mit den Daten. Ein Server ohne sie erzeugt einen neuen Schlüssel, und die Angaben der gespeicherten Anmeldung und die Gerätepasswörter im Adressbuch müssen neu gespeichert werden. Bewahre die Datei so sicher auf wie das Schlüsselpaar: Die Datei und eine Kopie der Datenbank öffnen zusammen die Passwörter.
 
+`.integrations_key` im selben Ordner enthält den Schlüssel der Geheimnisse der Integrationen: die Signaturgeheimnisse der Webhooks und die Tokens und Passwörter der anderen Integrationen. Die Backups behandeln die Datei wie `.device_vault_key`: Die vollständige Sicherung der Konsole und die Backups der Installer für Linux und Windows lassen sie weg, das Backup des Docker-Skripts enthält sie mit dem Daten-Volume. Ein Server ohne sie erzeugt einen neuen Schlüssel, und die Geheimnisse aller Integrationen müssen neu eingegeben werden. Kopiere sie mit, wenn du mit dem Server umziehst, und bewahre sie so sicher auf wie das Schlüsselpaar.
+
 `mesh_agent_server.pem` funktioniert für Mesh-Agents genauso. Ihre `.msh`-Dateien nennen den Server über eine ID, die aus dem Schlüssel dieser Datei entsteht. Fehlt die Datei beim Start, erzeugt der Server eine neue, und die ID ändert sich. Agents, die mit der alten `.msh`-Datei eingerichtet wurden, akzeptieren den Server dann nicht mehr und müssen mit einer neuen Datei neu installiert werden.
 
 ## Was du sichern musst {#what-to-back-up}
@@ -22,7 +24,7 @@ Docker hält alles in benannten Volumes:
 
 | Volume | Pfad im Container | Inhalt |
 |---|---|---|
-| `neodesk-data` | `/opt/neodesk/data` | Die SQLite-Datenbank `db_v2.sqlite3`, das Schlüsselpaar, der API-Schlüssel `.api_key`, `mesh_agent_server.pem`, der Schlüssel für die gespeicherten RDP- und VNC-Passwörter `.remote_target_vault_key`, der Schlüssel der gespeicherten Anmeldung und der Gerätepasswörter im Adressbuch `.device_vault_key` und das erste Admin-Passwort `.admin_credentials`, bis der Admin es ändert |
+| `neodesk-data` | `/opt/neodesk/data` | Die SQLite-Datenbank `db_v2.sqlite3`, das Schlüsselpaar, der API-Schlüssel `.api_key`, `mesh_agent_server.pem`, der Schlüssel für die gespeicherten RDP- und VNC-Passwörter `.remote_target_vault_key`, der Schlüssel der gespeicherten Anmeldung und der Gerätepasswörter im Adressbuch `.device_vault_key`, der Schlüssel der Geheimnisse der Integrationen `.integrations_key` und das erste Admin-Passwort `.admin_credentials`, bis der Admin es ändert |
 | `neodesk-console-data` | `/app/data` | Das Sitzungsgeheimnis, hochgeladene Bilder und Schriften, die öffentlichen Client-Endpunkte, Chat-Dateien und Ticket-Anhänge, die eigenen Backups der Konsole |
 | `neodesk-postgres-data` | `/var/lib/postgresql/data` | Die Datenbank, wenn du PostgreSQL nutzt |
 
@@ -34,7 +36,7 @@ Eine Linux-Installation mit den Standardordnern des Installers:
 
 | Pfad | Inhalt |
 |---|---|
-| `/opt/neodesk` | Das Binary, die SQLite-Datenbank, das Schlüsselpaar, `.device_vault_key`, der API-Schlüssel, `ssl/` mit den Zertifikaten, `mesh_agent_server.pem` |
+| `/opt/neodesk` | Das Binary, die SQLite-Datenbank, das Schlüsselpaar, `.device_vault_key`, `.integrations_key`, der API-Schlüssel, `ssl/` mit den Zertifikaten, `mesh_agent_server.pem` |
 | `/opt/NeoDeskConsole` | Die env-Datei `.env` und der Ordner `data/` der Konsole |
 | `/etc/systemd/system/neodesk-server.service` | Der Dienst mit seinen Argumenten |
 
@@ -59,7 +61,7 @@ Eine vollständige Sicherung enthält jedes Geheimnis des Servers. Deshalb dürf
 - der `.env` der Konsole, wenn ihr Ordner eine hat (eine Docker-Installation hat keine),
 - einer Übersicht über die Geräte, die Sperrliste und die letzten Audit-Ereignisse.
 
-Die Compose-Dateien, die systemd-Unit und `.device_vault_key` sind nicht darin, und unter Docker auch nicht `.remote_target_vault_key`. Bewahre von diesen Dateien eine Kopie auf, sonst lassen sich die Angaben der gespeicherten Anmeldung, die Gerätepasswörter im Adressbuch und die gespeicherten RDP- und VNC-Passwörter nach einer Wiederherstellung auf einem neuen Server oder Volume nicht mehr lesen. Das Archiv enthält Geheimnisse: die Schlüssel, Passwort-Hashes und die Geheimnisse der Zwei-Faktor-Anmeldung. Bewahre es auf wie ein Passwort.
+Die Compose-Dateien, die systemd-Unit, `.device_vault_key` und `.integrations_key` sind nicht darin, und unter Docker auch nicht `.remote_target_vault_key`. Bewahre von diesen Dateien eine Kopie auf, sonst lassen sich die Angaben der gespeicherten Anmeldung, die Gerätepasswörter im Adressbuch, die Geheimnisse der Integrationen und die gespeicherten RDP- und VNC-Passwörter nach einer Wiederherstellung auf einem neuen Server oder Volume nicht mehr lesen. Das Archiv enthält Geheimnisse: die Schlüssel, Passwort-Hashes und die Geheimnisse der Zwei-Faktor-Anmeldung. Bewahre es auf wie ein Passwort.
 
 **Jetzt sichern** schreibt dasselbe Archiv stattdessen auf dem Server, in den Ordner der geplanten Sicherungen, und löscht die ältesten über **Geplante Sicherungen behalten** hinaus.
 
@@ -147,7 +149,7 @@ sudo tar czf /root/neodesk-backup.tar.gz /opt/neodesk /opt/NeoDeskConsole /etc/s
 sudo systemctl start neodesk-server
 ```
 
-Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit und `.device_vault_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
+Der Menüpunkt **Backup** des Installers, den jedes Update als Erstes ausführt, funktioniert bei laufendem Server. Er schreibt `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` mit demselben Archiv wie **Sicherung herunterladen** auf der Seite **Sicherungen** der Konsole (unter SQLite wie unter PostgreSQL) und dazu eine Kopie des Schlüsselpaars, des API-Schlüssels und von `.admin_credentials`. Die systemd-Unit, `.device_vault_key` und `.integrations_key` lässt er weg. Nur root kann die Backups lesen: Der Ordner hat 0700 und jedes Archiv 0600. Die neuesten fünf bleiben, ältere werden entfernt; `BACKUP_KEEP=<number>` in der Umgebung des Installers behält eine andere Zahl, `BACKUP_KEEP=0` alle. Ein Update, das das Release schon installiert vorfindet, macht kein Backup. Bis 3.6.0-rc.4 landeten die Backups in `/opt/rustdesk-backups`; der erste Lauf des neuen Installers als root verschiebt sie nach `/opt/neodesk-backups`. Unter Windows schreibt derselbe Menüpunkt eine ZIP-Datei nach `C:\NeoDesk-Backups`, die nur Administratoren und SYSTEM öffnen können.
 
 ## Wiederherstellen {#restore}
 
@@ -195,4 +197,4 @@ sudo systemctl start neodesk-server
 
 ### Auf einem neuen Server {#on-a-new-machine}
 
-Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien oder Volumes wie oben beschrieben wieder her, lege `.device_vault_key` neben das Schlüsselpaar, falls dein Backup die Datei nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
+Installiere NeoDesk auf demselben Weg wie vorher ([Docker](/docs/getting-started/docker), [Linux](/docs/getting-started/linux) oder [Windows](/docs/getting-started/windows)), stoppe es, stelle die Dateien oder Volumes wie oben beschrieben wieder her, lege `.device_vault_key` und `.integrations_key` neben das Schlüsselpaar, falls dein Backup sie nicht enthält, und starte es. Lass die öffentliche Adresse des Servers auf den neuen Server zeigen oder gib den Clients die neue Adresse. Liegt die alte Schlüsseldatei an ihrem Platz, brauchen die Clients sonst nichts.
