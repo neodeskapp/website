@@ -52,7 +52,10 @@ You change the permissions of a role on the
   this month. What goes beyond it is overage, billed at the overage rate per
   hour. An assignment can have its own overage rate and an hourly rate for the
   included time; the session's amounts are counted with those, in the
-  package's currency.
+  package's currency. A session's amount is its billed minutes times the rate
+  per hour, divided by 60, rounded once to the currency's smallest unit; a
+  month's total adds these rounded amounts. Amounts in different currencies
+  are never added together.
 - **The month.** At midnight on the 1st, in the server's time zone, the
   included time of every assignment starts again at the package's amount. A
   session that runs over midnight is split between the two months. The time
@@ -74,7 +77,8 @@ sessions may be blocked until it is."
 organizations it is assigned to), **Devices**, **Included time**, **Used this
 month** and **Overage rate per hour**. **Month preview**, or a click on the
 row, shows the package's use in a month: used and remaining time, overage and
-the month's total, in the server's time zone. **Older month** and **Newer
+the month's total, one line per currency when its assignments bill in more
+than one, in the server's time zone. **Older month** and **Newer
 month** page through the months the server kept.
 
 ### Create a package
@@ -187,7 +191,10 @@ report.
   `billing-sessions-2026-12-02.csv`, `billing-reports-2026-12-02.csv` and
   `billing-reports-2026-12-02.pdf`, the date in the server's time zone.
 - The PDF names the device and the organization, is written in your console
-  language and comes on A4 or US Letter, as your region uses.
+  language with dates and amounts in your formats (see
+  [Formats, clock and time zone](/docs/people/your-account#formats-clock-and-time-zone)),
+  and comes on US Letter for formats of the United States or Canada, on A4
+  otherwise.
 
 ## Reports
 
@@ -223,5 +230,5 @@ menu during the session makes the form open when the session ends.
 `neodesk billing` covers the same: packages, assignments (contracts), sessions,
 work reports, the exports and the clock. Amounts in its answers and in the API
 are whole numbers of the currency's smallest unit, such as cents, in fields
-that end in `_minor`: `overage_rate_minor` and `hourly_rate_minor`. See
+that end in `_minor`, with the ISO 4217 code in `currency` next to them: `overage_rate_minor`, `hourly_rate_minor`, `amount_included_minor` and `amount_overage_minor`. See
 [neodesk billing](/docs/command-line/reference/billing).

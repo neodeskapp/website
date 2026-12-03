@@ -55,7 +55,10 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
   dem Preis pro zusätzlicher Stunde abgerechnet. Eine Zuweisung kann einen
   eigenen Preis für die Mehrzeit und einen Stundensatz für die enthaltene Zeit
   haben; die Beträge der Sitzung werden damit gerechnet, in der Währung des
-  Pakets.
+  Pakets. Der Betrag einer Sitzung sind ihre abgerechneten Minuten mal der
+  Preis pro Stunde, geteilt durch 60, einmal auf die kleinste Einheit der
+  Währung gerundet; die Summe eines Monats addiert diese gerundeten Beträge.
+  Beträge in verschiedenen Währungen werden nie zusammengezählt.
 - **Der Monat.** Um Mitternacht am 1. in der Zeitzone des Servers
   beginnt die enthaltene Zeit jeder Zuweisung wieder mit dem Wert des Pakets.
   Eine Sitzung über Mitternacht wird auf beide Monate aufgeteilt. Die Zeitzone
@@ -80,7 +83,8 @@ Abrechenbare Sitzungen können blockiert werden, bis sie es ist."
 es zugewiesen ist), **Geräte**, **Enthaltene Zeit**, **Verbraucht in diesem
 Monat** und **Preis pro zusätzlicher Stunde**. **Monatsvorschau**, oder ein
 Klick auf die Zeile, zeigt den Verbrauch des Pakets in einem Monat: verbrauchte
-und verbleibende Zeit, Mehrverbrauch und die Summe des Monats, in der Zeitzone
+und verbleibende Zeit, Mehrverbrauch und die Summe des Monats, eine Zeile je
+Währung, wenn seine Zuweisungen in mehr als einer abrechnen, in der Zeitzone
 des Servers. **Älterer Monat** und **Neuerer Monat** blättern durch die
 Monate, die der Server aufbewahrt hat.
 
@@ -196,8 +200,10 @@ und ihren Arbeitsbericht.
   `billing-sessions-2026-12-02.csv`, `billing-reports-2026-12-02.csv` und
   `billing-reports-2026-12-02.pdf`, das Datum in der Zeitzone des Servers.
 - Das PDF nennt Gerät und Organisation, ist in deiner Sprache der Konsole
-  geschrieben und kommt auf A4 oder US Letter, wie es in deiner Region üblich
-  ist.
+  geschrieben, mit Daten und Beträgen in deinen Formaten (siehe
+  [Formate, Uhr und Zeitzone](/docs/people/your-account#formats-clock-and-time-zone)),
+  und kommt im US-Letter-Format für Formate der Vereinigten Staaten oder
+  Kanadas, sonst in A4.
 
 ## Berichte {#reports}
 
@@ -235,5 +241,5 @@ Formular, wenn die Sitzung endet.
 `neodesk billing` deckt dasselbe ab: Pakete, Zuweisungen (Verträge), Sitzungen,
 Arbeitsberichte, die Exporte und die Uhr. Beträge in seinen Antworten und in
 der API sind ganze Zahlen der kleinsten Einheit der Währung, etwa Cent, in
-Feldern, die auf `_minor` enden: `overage_rate_minor` und `hourly_rate_minor`. Siehe
+Feldern, die auf `_minor` enden, mit dem ISO-4217-Code in `currency` daneben: `overage_rate_minor`, `hourly_rate_minor`, `amount_included_minor` und `amount_overage_minor`. Siehe
 [neodesk billing](/docs/command-line/reference/billing).
