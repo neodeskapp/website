@@ -318,10 +318,14 @@ und seine Einstellungen.
   installieren, und entfernt die alte `NeoDesk Client.app`.
 
 ::: note
-Die Builds für macOS sind nicht notarisiert. Beim ersten Start meldet macOS,
-dass es die App nicht prüfen kann: Öffne **Systemeinstellungen**,
-**Datenschutz & Sicherheit** und klicke auf **Dennoch öffnen**. Nach jedem
-Update fragt macOS erneut nach Bildschirmaufnahme und Bedienungshilfen.
+Ab NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.16 sind die Builds
+für macOS mit einer Developer ID signiert und notarisiert, macOS öffnet sie
+also ohne Warnung. Das erste Update von einem älteren Build fragt noch einmal
+nach Bildschirmaufnahme, Bedienungshilfen und Eingabeüberwachung; spätere
+Updates behalten die Berechtigungen. NeoDesk Client 1.5.0 ist nicht
+notarisiert: Beim ersten Start meldet macOS, dass es die App nicht prüfen
+kann, und du öffnest **Systemeinstellungen**, **Datenschutz & Sicherheit**
+und klickst auf **Dennoch öffnen**.
 :::
 
 ## Links, die die App öffnen {#links-that-open-the-app}

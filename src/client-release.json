@@ -172,293 +172,293 @@
 		]
 	},
 	"preview": {
-		"tag": "desktop-v1.6.0-rc.2",
-		"version": "1.6.0-rc.2",
+		"tag": "desktop-v1.6.0-rc.3",
+		"version": "1.6.0-rc.3",
 		"prerelease": true,
-		"published": "2026-12-03T05:14:17Z",
-		"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.6.0-rc.2",
-		"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/SHA256SUMS",
+		"published": "2026-12-03T14:51:35Z",
+		"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.6.0-rc.3",
+		"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/SHA256SUMS",
 		"files": [
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-aarch64-portable.tar.gz",
+				"name": "neodesk-1.6.0-rc.3-linux-aarch64-portable.tar.gz",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 34396009,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-aarch64-portable.tar.gz",
-				"sha256": "23bb3697da1e81cdb27485f15dde51ad9ead5e1a87f4c838028308476f6d7a90"
+				"size": 34460273,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-aarch64-portable.tar.gz",
+				"sha256": "7623ee995868117cc0744c815d363af7362f37acf4c008218cc12cae734ec985"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-aarch64-suse.rpm",
+				"name": "neodesk-1.6.0-rc.3-linux-aarch64-suse.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "suse",
-				"size": 34317232,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-aarch64-suse.rpm",
-				"sha256": "a8c34de5d44e2a0bbefcd3e1c18ff86091d2c00b8692dc5b084456e522e3c2df"
+				"size": 34379026,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-aarch64-suse.rpm",
+				"sha256": "409991621c93fefe7fe0903c64db95d86b45e770872ffb89aaa3699490e0ec08"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-aarch64.deb",
+				"name": "neodesk-1.6.0-rc.3-linux-aarch64.deb",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "deb",
-				"size": 23906856,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-aarch64.deb",
-				"sha256": "49a94552e60e7604e7268a44276af8459c22e5bc4fd843b1d70af4d01a94a975"
+				"size": 23960604,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-aarch64.deb",
+				"sha256": "783737c18a7475295e38c09e985733aaa6adc39550eaa8c6816128dc1be8da1a"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-aarch64.rpm",
+				"name": "neodesk-1.6.0-rc.3-linux-aarch64.rpm",
 				"os": "linux",
 				"arch": "arm64",
 				"kind": "rpm",
-				"size": 34317160,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-aarch64.rpm",
-				"sha256": "11a991b0a163236e7c79593ee5a2d2f7ebcf7349d0bfca72bfc693c8a1431d95"
+				"size": 34378976,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-aarch64.rpm",
+				"sha256": "f44a3cd4072d70cc0286e29b504eba73a178010c8859eac3d436ac217b12381c"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-x86_64-portable.tar.gz",
+				"name": "neodesk-1.6.0-rc.3-linux-x86_64-portable.tar.gz",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 35315735,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-x86_64-portable.tar.gz",
-				"sha256": "6dbec34b0448a020954ca9ea51997d37b459cfcfe0fd48d61f5cc9275590235b"
+				"size": 35373890,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-x86_64-portable.tar.gz",
+				"sha256": "c7055dc46b748738ba079494af4a4aa9a6789839fb88d61ec81e6980fcc51cfa"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-x86_64-suse.rpm",
+				"name": "neodesk-1.6.0-rc.3-linux-x86_64-suse.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "suse",
-				"size": 35116231,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-x86_64-suse.rpm",
-				"sha256": "91bfa8cdfdfa83e218c25af8d87ce851494322e8e32130bc0578f3c70d63efbe"
+				"size": 35176849,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-x86_64-suse.rpm",
+				"sha256": "1bf97f2a11b2f3e9350d29bb322e9ceadbd0cb8fc2adc9368b6b015cac6b4df6"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-x86_64.deb",
+				"name": "neodesk-1.6.0-rc.3-linux-x86_64.deb",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "deb",
-				"size": 25604608,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-x86_64.deb",
-				"sha256": "b09b5659aab22188214012a639cbe9bddac8c2f524cfa43ff19e9b608c78e763"
+				"size": 25648464,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-x86_64.deb",
+				"sha256": "24e3004ef0aa77e87cde9a75870906296eceac17a24aa5f77c5dbe69c4981f97"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-linux-x86_64.rpm",
+				"name": "neodesk-1.6.0-rc.3-linux-x86_64.rpm",
 				"os": "linux",
 				"arch": "x64",
 				"kind": "rpm",
-				"size": 35116200,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-linux-x86_64.rpm",
-				"sha256": "9719568283a898f31b81bd71c15fe9fd42b91050ed7c8011115a338ed36660eb"
+				"size": 35176783,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-linux-x86_64.rpm",
+				"sha256": "c20f2e8d2f1903ad5bf45ab797d3b3a84962f8d2f8294c91afc0e2ce1138bbb3"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-macos-aarch64-portable.zip",
+				"name": "neodesk-1.6.0-rc.3-macos-aarch64-portable.zip",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 32151766,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-macos-aarch64-portable.zip",
-				"sha256": "eb9871db59bc467170339543931f3fbfe9224754d759e70122e5210e2d5012cc"
+				"size": 32393919,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-macos-aarch64-portable.zip",
+				"sha256": "78181c894635ced71245bf34a3b77496bb448ea91468a52492e42557c467cd74"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-macos-aarch64.dmg",
+				"name": "neodesk-1.6.0-rc.3-macos-aarch64.dmg",
 				"os": "macos",
 				"arch": "arm64",
 				"kind": "dmg",
-				"size": 31977825,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-macos-aarch64.dmg",
-				"sha256": "b9bb2929e120955d787d424aa07a5798954960cfed98661c80ff400e8c5af8e8"
+				"size": 32224923,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-macos-aarch64.dmg",
+				"sha256": "9f853827bcc4fedc138f10de7db0a05b8bbd2f4ab52db97d624a2723b324e51c"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-macos-x86_64-portable.zip",
+				"name": "neodesk-1.6.0-rc.3-macos-x86_64-portable.zip",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 38959948,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-macos-x86_64-portable.zip",
-				"sha256": "d96a635f27c1312608df9703ceb0cd2f30a5d4980811d8ae7252463dabbc4105"
+				"size": 39253991,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-macos-x86_64-portable.zip",
+				"sha256": "c9a0a3d9244db90a1fba32ad6609bd710b23155a33b2b9605deacea47d20a2ce"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-macos-x86_64.dmg",
+				"name": "neodesk-1.6.0-rc.3-macos-x86_64.dmg",
 				"os": "macos",
 				"arch": "x64",
 				"kind": "dmg",
-				"size": 38705190,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-macos-x86_64.dmg",
-				"sha256": "43227a1cb18de6d1bed37d0d1a0dfc6300d83f36e88d6c49d97c8d9a8182b16c"
+				"size": 38987191,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-macos-x86_64.dmg",
+				"sha256": "94eb865a25471596934ba8a4be1ea42ab68cd675b984e884f323fc8d01f29a3b"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-aarch64.exe",
+				"name": "neodesk-1.6.0-rc.3-windows-aarch64.exe",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "exe",
-				"size": 24721680,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-aarch64.exe",
-				"sha256": "4462514748f0010283c9e666e2ca8230cd6ce1367258c7b8708925ba82cd952e"
+				"size": 24765712,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-aarch64.exe",
+				"sha256": "be6f7ea0bab6e9005b2114cfa8faeb271c84fd3a1ff6baed766eaa947a537643"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-aarch64.msi",
+				"name": "neodesk-1.6.0-rc.3-windows-aarch64.msi",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "msi",
-				"size": 27295744,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-aarch64.msi",
-				"sha256": "ea24cefd37b2d585727d2dffbb06ca82534b05944bb2ab9588f0e403c1d18ac9"
+				"size": 27328512,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-aarch64.msi",
+				"sha256": "46960d84f6e87a85afc72bf083102e5802910507782c4a0f8f19ee95178d994c"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-aarch64.tar.gz",
+				"name": "neodesk-1.6.0-rc.3-windows-aarch64.tar.gz",
 				"os": "windows",
 				"arch": "arm64",
 				"kind": "portable",
-				"size": 33898454,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-aarch64.tar.gz",
-				"sha256": "76b1d0f10ccecf260fc19b2185967c54f9d5167aedadf648d79cdb5ab59eaad5"
+				"size": 33956171,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-aarch64.tar.gz",
+				"sha256": "81b89e64e8200c972fd386e2f6545d4f402141f21257cb256e2aeaa23107dbdd"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-x86_64.exe",
+				"name": "neodesk-1.6.0-rc.3-windows-x86_64.exe",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "exe",
-				"size": 26854288,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-x86_64.exe",
-				"sha256": "5fc7533c85f7fbb93f40feedbbb62bbb6e64d379f384b1845472d652a08c4984"
+				"size": 26898320,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-x86_64.exe",
+				"sha256": "3914709b3fd21bad6577a6039a44297548ce1970efccf8c257809be52928156c"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-x86_64.msi",
+				"name": "neodesk-1.6.0-rc.3-windows-x86_64.msi",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "msi",
-				"size": 29229056,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-x86_64.msi",
-				"sha256": "c5c0983e7a6ebe30cb6c1506bfda0d07bfb7b1abf2d0b78ce97eb149637075e6"
+				"size": 29261824,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-x86_64.msi",
+				"sha256": "d789fa3a2719fe6c00fb648360491daf1a02de48889336cc9690a005cbcd8394"
 			},
 			{
-				"name": "neodesk-1.6.0-rc.2-windows-x86_64.tar.gz",
+				"name": "neodesk-1.6.0-rc.3-windows-x86_64.tar.gz",
 				"os": "windows",
 				"arch": "x64",
 				"kind": "portable",
-				"size": 36084767,
-				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.2/neodesk-1.6.0-rc.2-windows-x86_64.tar.gz",
-				"sha256": "870bf6301a48262adec1ec7453968e27e340d4df1e3d425696a64920204ad0f1"
+				"size": 36147882,
+				"url": "https://github.com/neodeskapp/neodesk-client/releases/download/desktop-v1.6.0-rc.3/neodesk-1.6.0-rc.3-windows-x86_64.tar.gz",
+				"sha256": "9b45a46a167bc54215fc7203ed9c5c485c45135340cf1bc4333d10b017af6b35"
 			}
 		]
 	},
 	"companion": {
 		"main": {
-			"tag": "companion-v0.0.15",
-			"version": "0.0.15",
+			"tag": "companion-v0.0.16",
+			"version": "0.0.16",
 			"prerelease": false,
-			"published": "2026-12-03T05:08:16Z",
-			"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/companion-v0.0.15",
-			"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/SHA256SUMS",
+			"published": "2026-12-03T15:17:31Z",
+			"page": "https://github.com/neodeskapp/neodesk-client/releases/tag/companion-v0.0.16",
+			"sums": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/SHA256SUMS",
 			"files": [
 				{
-					"name": "NeoDesk-Companion-0.0.15-arm64.exe",
+					"name": "NeoDesk-Companion-0.0.16-arm64.exe",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "exe",
-					"size": 24721176,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-arm64.exe",
-					"sha256": "07070d4d3ce6fd5736368d6c8f1cc61ceb410d5236ea8e19774f6cf7cd65aafa"
+					"size": 24763160,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.exe",
+					"sha256": "6c00a66cf3a5274e410806df2e4e9d7faaa050a3fd960b12922f2498c16336e8"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-arm64.msi",
+					"name": "NeoDesk-Companion-0.0.16-arm64.msi",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "msi",
-					"size": 27287552,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-arm64.msi",
-					"sha256": "dc34b3390156b1234b4088893fc2a9e3224fde79a4585abd54bd3960f1eaeb5e"
+					"size": 27320320,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.msi",
+					"sha256": "feb4fa4ecab7e4684666d6bd641ea2ae9bd7fce69f434467c7c1962b426f7ad3"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-arm64.zip",
+					"name": "NeoDesk-Companion-0.0.16-arm64.zip",
 					"os": "windows",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 33919104,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-arm64.zip",
-					"sha256": "e0a39e17360fc270e1aea2d3427cd9745e42dfd1d1312c5fe8f7193c10e8c71f"
+					"size": 33975489,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-arm64.zip",
+					"sha256": "3d253b1e0d73211db882c4e97fd1055f1ebd8708acad254272850b9a82bc134e"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-Linux-arm64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.16-Linux-arm64.tar.gz",
 					"os": "linux",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 34453369,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-Linux-arm64.tar.gz",
-					"sha256": "ba7aa2a9227bbb038d57f2607b30a7bc53138d28718daa66100963acaa2df1ee"
+					"size": 34518867,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-Linux-arm64.tar.gz",
+					"sha256": "11c6e6b8acc9123355505358b19e5352ed8e4cf01de47e6e0cf4f83ac6a70770"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-Linux-x64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.16-Linux-x64.tar.gz",
 					"os": "linux",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 35370680,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-Linux-x64.tar.gz",
-					"sha256": "ba909ce43be341eca21566e2c3509a74804484b6cbc86d5f89c0ad4aae55fecd"
+					"size": 35430324,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-Linux-x64.tar.gz",
+					"sha256": "33abe097a446b512bf7a131b8dfdc6e7c9a904f920eaba15660ae8c53d536f4a"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-macOS-arm64.dmg",
+					"name": "NeoDesk-Companion-0.0.16-macOS-arm64.dmg",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "dmg",
-					"size": 31978583,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-macOS-arm64.dmg",
-					"sha256": "857e38f2a429453b8a7d9e255e8764465471ec5a63d5d70cb1bff551a0d409eb"
+					"size": 32221301,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-arm64.dmg",
+					"sha256": "bb1c585c566f0ca8250d87adf13b5fa6860813bcca3429ce94687efa53b8ffca"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-macOS-arm64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.16-macOS-arm64.tar.gz",
 					"os": "macos",
 					"arch": "arm64",
 					"kind": "portable",
-					"size": 32109691,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-macOS-arm64.tar.gz",
-					"sha256": "84eb384a329eaee9a8706affc0a1b0bad285247394f67c5eba2f1ed3c10984d4"
+					"size": 32326292,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-arm64.tar.gz",
+					"sha256": "55eadbc11dd86a34cbf73b87be85097cb392391bf4f7547797092b7ef1879380"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-macOS-x64.dmg",
+					"name": "NeoDesk-Companion-0.0.16-macOS-x64.dmg",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "dmg",
-					"size": 38704254,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-macOS-x64.dmg",
-					"sha256": "eaf97ecae48397c0bb8a01212c752afdf53675b5e32944d3fa5a96a77f0a586a"
+					"size": 38986469,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-x64.dmg",
+					"sha256": "712a7d3c285da94c5002ba3012f5c2b6bd49ce83624116a050d71d1d6e67cc6a"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-macOS-x64.tar.gz",
+					"name": "NeoDesk-Companion-0.0.16-macOS-x64.tar.gz",
 					"os": "macos",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 38894981,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-macOS-x64.tar.gz",
-					"sha256": "f212c7bf35c215cc1bb5cd647d603e105f61650fc9f00c3e56d5da5b2c962056"
+					"size": 39165175,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-macOS-x64.tar.gz",
+					"sha256": "a4849825a808f18c6c4946c55ed17cf2b24cca59d58d7a564ea6cf15a408101a"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-x64.exe",
+					"name": "NeoDesk-Companion-0.0.16-x64.exe",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "exe",
-					"size": 26855320,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-x64.exe",
-					"sha256": "5bd610d7224f90296851459f00a65bf5b9809eaec7c03583e4b3571b9767218e"
+					"size": 26898840,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.exe",
+					"sha256": "b3e2b9786750beeeef9ba2d26a15ab6780e012f64d3d67a1c4db3cdcad0544e0"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-x64.msi",
+					"name": "NeoDesk-Companion-0.0.16-x64.msi",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "msi",
-					"size": 29204480,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-x64.msi",
-					"sha256": "98d75bd2a6074be5e7e1dd4cdfced0417cd3d9f1bdfa25607503e4847b6c7dbb"
+					"size": 29253632,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.msi",
+					"sha256": "9fd6abf1792fb34917c899c0d0e4cb70086ea48af69a28d9914fc0e0989d379a"
 				},
 				{
-					"name": "NeoDesk-Companion-0.0.15-x64.zip",
+					"name": "NeoDesk-Companion-0.0.16-x64.zip",
 					"os": "windows",
 					"arch": "x64",
 					"kind": "portable",
-					"size": 36106957,
-					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.15/NeoDesk-Companion-0.0.15-x64.zip",
-					"sha256": "626dac132b14f5ccee67827f3196ab02e193930e176eb8cd4c8dbf2e20656d1e"
+					"size": 36168568,
+					"url": "https://github.com/neodeskapp/neodesk-client/releases/download/companion-v0.0.16/NeoDesk-Companion-0.0.16-x64.zip",
+					"sha256": "b0869ff87a41d8f4e610c8fb34e63855249e4c97ca177d999307abdfe84bd3e4"
 				}
 			]
 		},

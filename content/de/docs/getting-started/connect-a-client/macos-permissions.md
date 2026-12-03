@@ -35,9 +35,11 @@ Zurück in NeoDesk zeigt die Karte die nächste Berechtigung oder verschwindet.
 
 ## Die Karte bleibt, obwohl der Schalter an ist {#card-stays}
 
-Die macOS-Builds sind nicht notarisiert, und nach einem Update hält macOS die
-neue App für eine andere: Der Schalter in den Systemeinstellungen steht noch
-auf an, gehört aber zur alten App. Wähle **NeoDesk Desktop** in der Liste aus,
+Builds vor NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.16 sind nicht
+notarisiert. Nach einem Update von einem solchen Build, auch dem Update auf
+den ersten notarisierten, hält macOS die neue App für eine andere: Der
+Schalter in den Systemeinstellungen steht noch auf an, gehört aber zur alten
+App. Updates zwischen notarisierten Builds behalten die Berechtigungen. Wähle **NeoDesk Desktop** in der Liste aus,
 entferne es mit der Minus-Taste, klicke dann auf der Karte noch einmal auf
 **Systemeinstellungen öffnen** und schalte den neuen Eintrag ein.
 
