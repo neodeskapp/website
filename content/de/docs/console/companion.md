@@ -20,11 +20,19 @@ Firmenname, Logo und Akzentfarbe kommen aus dem Branding deines Servers.
 beschreibt den Companion für die Person am Computer; diese Seite kannst du ihr
 schicken.
 
-Der Companion läuft auf zwei Arten:
+Der Companion läuft auf drei Arten:
 
-- **Ohne Installation**, für die [Schnellhilfe](/docs/console/quick-support):
+- **Für eine Sitzung**, für die [Schnellhilfe](/docs/console/quick-support):
   Der Schnellhilfe-Link gibt den Companion aus, er führt eine Sitzung aus,
   und auf dem Computer bleibt nichts zurück.
+- **Aus seinem Download gestartet**, ohne Installation: das Programm `.exe`
+  oder das Zip unter Windows, die App aus dem Disk-Image unter macOS, das
+  tar.gz unter Linux. Es öffnet dasselbe Fenster mit Hilfe holen,
+  Nachrichten und Meine Tickets, nachdem die Person deinem Server mit einer
+  Einladung beigetreten ist. Der Support erreicht den Computer nur, solange
+  dieses Fenster offen ist, und das Fenster sagt das. Unter Windows
+  installiert sein Knopf **Installieren** ihn mit dem Server und der ID, die
+  er hat; unter macOS zieht die Person ihn nach Programme.
 - **Installiert**, als Windows-Dienst mit einem Symbol im Infobereich. Er
   tritt deinem Server von selbst bei, erscheint unter **Geräte** und hält
   Nachrichten und Meine Tickets auch zwischen Sitzungen offen.

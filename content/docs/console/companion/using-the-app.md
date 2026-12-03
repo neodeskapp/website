@@ -42,6 +42,18 @@ with **Connect to your support team**.
 
 An app your company installed for you skips this.
 
+## If the app isn't installed
+
+Started from its download, the app works without installing, but your
+support team reaches this computer only while its window is open. A note
+above each page says so.
+
+- On Windows, click **Install** in that note and allow it when Windows asks.
+  The installed app opens with the same connection to your support team.
+- On a Mac, move the app to Applications and open it from there. It then
+  asks to install its background service.
+- On Linux, keep the window open while your support team helps you.
+
 ## Get help
 
 Use this when someone from your support team is about to help you on the

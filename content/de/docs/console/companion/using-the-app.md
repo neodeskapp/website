@@ -44,6 +44,19 @@ nicht. Sie öffnet sich mit **Mit deinem Support-Team verbinden**.
 
 Eine App, die deine Firma für dich installiert hat, überspringt das.
 
+## Wenn die App nicht installiert ist {#if-the-app-isnt-installed}
+
+Aus dem Download gestartet, läuft die App ohne Installation, aber dein
+Support erreicht diesen Computer nur, solange ihr Fenster offen ist. Ein
+Hinweis über jeder Seite sagt das.
+
+- Unter Windows klick in diesem Hinweis auf **Installieren** und erlaub es,
+  wenn Windows fragt. Die installierte App öffnet sich mit derselben
+  Verbindung zu deinem Support.
+- Auf einem Mac zieh die App nach Programme und öffne sie von dort. Dann
+  fragt sie, ob sie ihren Hintergrunddienst installieren soll.
+- Unter Linux lass das Fenster offen, solange dein Support dir hilft.
+
 ## Hilfe holen {#get-help}
 
 Das brauchst du, wenn dir jemand von deinem Support gleich am Telefon oder per

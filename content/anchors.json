@@ -1137,7 +1137,8 @@
 		"my-tickets",
 		"the-bar-at-the-top-of-the-screen",
 		"when-support-connects-without-asking",
-		"if-the-app-asks-for-an-invite"
+		"if-the-app-asks-for-an-invite",
+		"if-the-app-isnt-installed"
 	],
 	"console/device-details": [
 		"tabs",
