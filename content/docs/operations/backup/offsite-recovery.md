@@ -18,8 +18,10 @@ The two repositories keep the data apart from the keys:
 - The **data repository** holds the database, the configuration and the
   recordings.
 - The **key repository** holds the key of the recordings
-  (`recordings.key`), the key of the saved device passwords, the server's key
-  pair, the TLS private keys and the configuration that can hold passwords.
+  (`recordings.key`), the key of the saved device passwords, the key of the
+  secrets of [webhooks](/docs/console/settings/webhooks) and notification
+  channels (`.integrations_key`), the server's key pair, the TLS private keys
+  and the configuration that can hold passwords.
 
 Keep the access to the key repository apart from the access to the data
 repository. Each data snapshot names the key snapshot it belongs to, and a
