@@ -96,6 +96,38 @@ ${unfolded(s.items, current)
 		.join('\n    ');
 }
 
+/**
+ * Puts the sidebar where the reader left it, right after the list and so before the page
+ * is first shown: a list that is drawn at its top and scrolled afterwards flickers on
+ * every click. docs.js stores the list's scroll position when the reader leaves a page,
+ * and for a click on an entry also where on the screen it was. The clicked entry is put
+ * back at that height, so it stays under the pointer; a page reached another way keeps
+ * the list's position, and a current entry that is out of view is moved to the middle.
+ * A list that is not shown (the panel on narrow screens) is left alone until docs.js
+ * calls this again when the panel opens. It places the list once on each page.
+ */
+const SIDEBAR_SCRIPT = `(function(){
+var side=document.getElementById('sidebar'),done=false;
+function place(){
+var box=side.getBoundingClientRect();
+if(done||!box.height)return;
+done=true;
+var here=side.querySelector('a[aria-current="page"]'),was=null,clicked=false;
+try{was=JSON.parse(sessionStorage.getItem('sidebar'))}catch(e){}
+if(was&&was.top>=0){
+side.scrollTop=was.top;
+clicked=!!here&&was.href===here.href;
+if(clicked)side.scrollTop+=here.getBoundingClientRect().top-was.y;
+}
+if(!here)return;
+var at=here.getBoundingClientRect(),top=Math.max(box.top,0),bottom=Math.min(box.bottom,innerHeight);
+if(at.top>=top&&at.bottom<=bottom)return;
+side.scrollTop+=clicked?(at.top<top?at.top-top:at.bottom-bottom):at.top-(top+bottom-at.height)/2;
+}
+window.NeoDeskSidebar=place;
+place();
+})();`;
+
 interface FrameOptions extends Shared {
 	/** The page's own title; the frame adds the site's name */
 	title: string;
@@ -209,6 +241,7 @@ ${main}
 ${o.plain ? '' : `  <nav id="sidebar" class="sidebar" aria-label="${esc(t.documentation)}">
     ${sidebar(o, current)}
   </nav>
+  <script>${SIDEBAR_SCRIPT}</script>
 `}  <main id="content" class="article">
 ${main}
   </main>

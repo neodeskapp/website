@@ -1,5 +1,5 @@
 /* The docs' behaviour in the browser: search, copy buttons and heading links, the "On this page"
-   marker and the sidebar panel on small screens. The pages read fine without it.
+   marker, the sidebar's place from page to page and its panel on small screens. The pages read fine without it.
    Its words come from the page, in the page's language: data-copied on a copy
    button and the search dialog's data attributes. */
 (function () {
@@ -159,6 +159,8 @@
     if (open && siteMenu) siteMenu.open = false;
     if (!menu || !panel) return;
     BEHIND.forEach(function (sel) { $$(sel).forEach(function (el) { el.inert = open; }); });
+    // The panel opens where the reader left the list, like the sidebar on a wide screen
+    if (open && window.NeoDeskSidebar) window.NeoDeskSidebar();
   }
   if (menu) menu.addEventListener('click', function () { setMenu(menu.getAttribute('aria-expanded') !== 'true'); });
   if (siteMenu) siteMenu.addEventListener('toggle', function () { if (siteMenu.open) setMenu(false); });
@@ -180,13 +182,22 @@
     if (menu && menu.getAttribute('aria-expanded') === 'true') { setMenu(false); menu.focus(); }
   });
 
-  /* ---- Keep the current page visible in a long sidebar ---- */
-  // After the first frame, so reading the sidebar's size does not force a layout of its own
-  var here = $('.sidebar li a[aria-current="page"]');
-  var side = $('.sidebar');
-  if (here && side) requestAnimationFrame(function () {
-    if (side.scrollHeight > side.clientHeight) side.scrollTop = here.offsetTop - side.clientHeight / 2;
-  });
+  /* ---- The sidebar stays where it is from page to page ----
+     Leaving a page stores how far the list is scrolled and, after a click on one of its
+     entries, where on the screen that entry was. The script right after the list
+     (SIDEBAR_SCRIPT in src/layout.ts) puts the next page's list there before it is shown. */
+  var clicked = null;
+  if (panel) {
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (a) clicked = { href: a.href, y: a.getBoundingClientRect().top };
+    });
+    window.addEventListener('pagehide', function () {
+      var state = { top: panel.scrollTop };
+      if (clicked) { state.href = clicked.href; state.y = clicked.y; }
+      try { sessionStorage.setItem('sidebar', JSON.stringify(state)); } catch (e) { /* the next page starts at the current entry */ }
+    });
+  }
 
   /* ---- "On this page": mark the section being read ---- */
   var tocLinks = $$('.toc a');

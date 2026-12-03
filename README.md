@@ -62,6 +62,7 @@ content/openapi.json the server's OpenAPI description; the build makes the API r
 src/openapi.ts       the API reference's pages, made from content/openapi.json at build time
 openapi-sync.ts      copies the OpenAPI description from a server checkout into content/openapi.json
 search-test.ts       checks in a headless browser that search finds the expected pages
+sidebar-test.ts      checks in a headless browser that the docs sidebar stays in place from page to page
 src/search.ts        the search index and its check
 public/img/releases/ the images of the release notes, one folder per tag
 ```
@@ -448,6 +449,21 @@ the logo opens the brand page. It answers every request from
 as for that build; with `LIVE=1` it searches the deployed site at that
 address instead. It needs Playwright, as `shots.ts` does. The queries are in
 `CASES` in `search-test.ts`.
+
+## Testing the sidebar
+
+The docs sidebar keeps its place from page to page. `src/docs.js` stores how
+far the list is scrolled when the reader leaves a page and, after a click on
+an entry, where on the screen that entry was. A short script right after the
+list (`SIDEBAR_SCRIPT` in `src/layout.ts`) puts the next page's list there
+before the page is first shown, so the clicked entry stays under the pointer.
+A page reached another way keeps the list's position, and an entry that is
+out of view is moved to the middle. On a phone the panel opens the same way.
+
+`npm run test:sidebar` clicks through the list of the built site in a
+headless Chromium and checks on every frame that the list is drawn in one
+place only. It answers every request from `dist/` and needs Playwright, as
+`search-test.ts` does.
 
 ## Testing accessibility
 
