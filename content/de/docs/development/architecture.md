@@ -146,6 +146,8 @@ Der Import:
 3. ordnet Konten, die es in beiden Dateien gibt, über den Namen zu: Das Konto behält seine Zeile und seine id in der Hauptdatenbank und übernimmt das Profil, die Zwei-Faktor-Einstellungen und den Passwort-Hash aus der Konsole;
 4. schreibt die Markierung `sqlite_auth_consolidation_v1`, damit auch eine ältere Version, die nach einem Rollback startet, die Hauptdatenbank liest.
 
+Vollständige Backups älterer Versionen enthalten eine zweite Kopie der Hauptdatenbank als `console/auth.db`, die eine Wiederherstellung von Hand nicht braucht. Landet diese Kopie als `auth.db` im Datenordner, erkennt die Konsole, dass ihre Konten und ihr neuester Audit-Eintrag schon in der Hauptdatenbank stehen. Sie importiert dann nichts, schreibt die Markierung und nennt die Datei in einer Warnung im Log; lösche sie.
+
 `auth.db` wird nur gelesen, nie geändert oder gelöscht. Um den Import von Hand auszuführen, ohne den Server zu starten, halte zuerst den Server an und nutze die Flags unten. `-migrate-sqlite-auth-dry-run` importiert in eine Kopie in einem temporären Ordner; beide Aufrufe geben einen JSON-Bericht darüber aus, was sie getan haben. Setze für `<data-dir>` den Ordner ein, in dem die beiden Datenbanken liegen, und für `<backup-dir>` einen Ordner für den Snapshot:
 
 ```bash
