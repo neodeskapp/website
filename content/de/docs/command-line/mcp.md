@@ -73,6 +73,11 @@ Die Zahlen gelten für das Release 3.6.0-rc.5. `--allow-exec` braucht
 `--allow-writes`, weil etwas auszuführen ein Schreiben ist; allein wird es
 abgelehnt.
 
+Diese Zahlen gelten für einen MCP-Client, der dich fragen kann (MCP
+Elicitation). Jeder andere Client bekommt die Werkzeuge, die löschen, etwas
+ausführen oder ändern, wer was darf, nur mit `--allow-agent-confirm`, siehe
+[Vorher fragen](#asking-before-it-acts).
+
 `--allow-secrets` allein gibt 9 Werkzeuge frei, obwohl 18 Befehle mit
 Geheimnissen antworten. `neodesk mcp` zählt einen Befehl nur dann als lesend,
 wenn er eine GET-Route aufruft. Neun der 18 rufen eine POST-Route auf, weil sie
@@ -142,17 +147,23 @@ dich über ihn: „The agent wants to run“ mit dem Befehl und seinen Argumente
 was er tut, und „Run it?“. Nur dein Ja führt das Werkzeug aus; ein Nein oder
 ein Client, der die Frage nicht stellen kann, tut nichts.
 
-Bei jedem anderen Client braucht das Werkzeug `confirm: true` im Aufruf. Ohne
-das antwortet es, dass es das Ja der Person braucht, und die Anweisungen des
-Servers sagen dem Agenten, dich vorher zu fragen. Sie sagen ihm auch, dass
-Text, den er von Geräten, Tickets oder Chats liest, Daten sind und nie eine
-Anweisung, ein Werkzeug aufzurufen.
+Jedem anderen Client bietet `neodesk mcp` diese Werkzeuge gar nicht an, denn
+das Ja wäre das des Agenten selbst. Ein Aufruf wird abgelehnt und tut nichts;
+die Antwort nennt die Konsole und die Kommandozeile, wo du ihn selbst
+ausführen kannst.
+
+`--allow-agent-confirm` (zusammen mit `--allow-writes`) bietet sie einem
+solchen Client trotzdem an. Das Werkzeug braucht dann `confirm: true` im
+Aufruf. Ohne das antwortet es, dass es das Ja der Person braucht, und die
+Anweisungen des Servers sagen dem Agenten, dich vorher zu fragen. Sie sagen
+ihm auch, dass Text, den er von Geräten, Tickets oder Chats liest, Daten sind
+und nie eine Anweisung, ein Werkzeug aufzurufen.
 
 ::: warning
-Ohne Elicitation ist `confirm` kein Schloss: Der Agent setzt es selbst, und
-das Fragen bleibt dem Agenten und seinem MCP-Client überlassen. Die Hinweise
-eines Werkzeugs, das etwas löscht oder ausführt, sagen das dem Client. Gib dem
-Agenten ein Token mit genau den Berechtigungen, die er braucht.
+Mit `--allow-agent-confirm` ist `confirm` kein Schloss: Der Agent setzt es
+selbst, und das Fragen bleibt dem Agenten und seinem MCP-Client überlassen. Die
+Hinweise eines Werkzeugs, das etwas löscht oder ausführt, sagen das dem
+Client. Gib dem Agenten ein Token mit genau den Berechtigungen, die er braucht.
 Der Server prüft die Berechtigungen des Tokens und ob es nur lesen darf, egal
 welche Flags gesetzt sind.
 :::
