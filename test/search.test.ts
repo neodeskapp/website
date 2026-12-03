@@ -18,7 +18,9 @@ const pages = [
 	['Geräte', 0, 'console/devices/', 'Die Geräteliste der Konsole.', 'gerätegruppen ordner'],
 	['neodesk devices', 2, 'command-line/reference/devices/', 'Manage devices from the command line.', ''],
 	['Users and roles', 0, 'people/users-and-roles/', 'Add people to the console and choose what they may do.', 'admin operator viewer'],
-	['Organizations', 0, 'people/organizations/', 'Tenants with their own devices and people.', 'tenant']
+	['Organizations', 0, 'people/organizations/', 'Tenants with their own devices and people.', 'tenant'],
+	['Console: updates', 1, 'development/api-reference/console-updates/', '3 operations. Updates of the server and its backups.', ''],
+	['Console: users', 1, 'development/api-reference/console-users/', '2 operations. The people who sign in to the console.', '']
 ];
 // [page, kind, label, heading id, text]; kind 1 heading, 2 command, 3 setting
 const entries = [
@@ -33,7 +35,9 @@ const entries = [
 	[5, 2, 'neodesk users list', '', 'Lists every user.'],
 	[7, 2, 'neodesk devices list', '', 'Lists the devices. --include-deleted --limit'],
 	[2, 1, 'Roll back', '', 'Go back to the version before.'],
-	[9, 1, 'Settings and deleting', '', 'Deleting an organization deletes its devices, including those deleted before.']
+	[9, 1, 'Settings and deleting', '', 'Deleting an organization deletes its devices, including those deleted before.'],
+	[10, 1, 'GET /api/settings/updates', 'get-api-settings-updates', 'Lists the updates.'],
+	[11, 1, 'POST /api/users/{id}/reset-password', 'post-api-users-id-reset-password', 'Reset a password. Sets a new password for a user.']
 ];
 const index = create({ s: ['Running the server', 'Development', 'Command line'], p: pages, e: entries }, '/docs/');
 const labels = (q: string) => index.search(q).map((r) => r.it.label);
@@ -81,6 +85,20 @@ test('a page with every word comes before the command reference', () => {
 	assert.equal(top('neodesk users'), 'neodesk users');
 	const r = labels('update');
 	assert.ok(r.indexOf('Updating') < r.indexOf('neodesk users update'), `Updating after the command: ${r.join(', ')}`);
+});
+
+test('the API reference comes after the guides and the command reference', () => {
+	assert.equal(top('updates'), 'Updating');
+	assert.equal(top('users'), 'Users and roles');
+	const r = labels('reset password');
+	assert.equal(r[0], 'neodesk users reset-password');
+	assert.ok(r.includes('POST /api/users/{id}/reset-password'), `the route is not found: ${r.join(', ')}`);
+});
+
+test('a route or "api" in the query puts the API reference first', () => {
+	assert.equal(top('/api/users'), 'POST /api/users/{id}/reset-password');
+	assert.equal(top('api updates'), 'GET /api/settings/updates');
+	assert.equal(top('api reset password'), 'POST /api/users/{id}/reset-password');
 });
 
 test('the best result comes first, whatever its kind', () => {
