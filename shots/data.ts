@@ -138,7 +138,7 @@ step('alert rules', async () => {
 	await api('PUT', `/api/integrations/rule-channels/${rules['CPU running hot']}`, { channels: [channels['On-call phone']] });
 	await api('POST', `/api/automation/rules/${rules['Lab server offline']}/pause`, { ends_at: iso(berlin(1, 8)) });
 	await api('PUT', `/api/automation/rules/${rules['CPU running hot']}/quiet-hours`, {
-		days: ['mon', 'tue', 'wed', 'thu', 'fri'], start_time: '22:00', end_time: '06:00', time_zone: 'Europe/Berlin', summary: 'send', bypass_severity: 'critical'
+		days: ['mon', 'tue', 'wed', 'thu', 'fri'], start_time: '22:00', end_time: '07:00', time_zone: 'Europe/Berlin', summary: 'send', bypass_severity: 'critical'
 	});
 });
 

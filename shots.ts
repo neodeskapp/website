@@ -263,7 +263,7 @@ try {
 		// One signed-in and one anonymous context per device scale the shots use
 		const signedIn: Record<number, Context> = {}, anonymous: Record<number, Context> = {};
 		for (const scale of new Set([config.scale, ...shots.map((s) => s.scale ?? config.scale)])) {
-			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-US', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
+			const options = { viewport: config.viewport, deviceScaleFactor: scale, colorScheme: theme, locale: 'en-GB', timezoneId: 'Europe/Berlin', ignoreHTTPSErrors: !!rules };
 			signedIn[scale] = await browser.newContext(options);
 			await signIn(signedIn[scale]);
 			anonymous[scale] = await browser.newContext(options);
