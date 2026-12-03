@@ -107,6 +107,8 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 
 **Sitzungsinfo** zeigt das Gerät, die Verbindung, Verschlüsselung, Round-Trip-Zeit, Bildrate, Bildschirmgröße und Videoformat.
 
+**Entferntes Gerät neu starten** fragt nach, bevor es das Gerät neu startet. Danach meldet dir die Konsole, wenn das Gerät wieder online ist: mit einem Eintrag unter der Glocke in der oberen Leiste, mit einer Meldung im Viewer, wenn er noch offen ist, und mit einer Mail an die Adresse deines Kontos, wenn du in der Nachfrage **Mir auch eine Mail schicken** ankreuzt. Das Gerät gilt als zurück, sobald der Server gesehen hat, dass es offline ging und sich wieder verbunden hat; ein Gerät, das in etwa einer halben Minute neu startet, löst deshalb keine Meldung aus. Eine Sitzung über einen Gastlink bekommt auch keine. NeoDesk Desktop macht dasselbe bei einem Neustart aus einer seiner Sitzungen: Es zeigt die Benachrichtigung selbst und bietet die Mail an, solange es am Server angemeldet ist.
+
 Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Recording**, **Nur ansehen**, **Input blocked**, **Privatsphäre-Modus** oder **Sound off**. Ein Klick darauf schaltet sie wieder aus.
 
 In einem schmaleren Fenster behalten die Steuerungen ihre Symbole und zeigen ihre Namen als Tooltip. Unter 760 Pixeln wandern **Chat** und **Dateiübertragung** in **Mehr**.

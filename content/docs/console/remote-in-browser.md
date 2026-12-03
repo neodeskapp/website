@@ -108,6 +108,8 @@ While a session shows its screen, the session controls sit at the end of the Vie
 
 **Session info** shows the device, the connection, encryption, round trip time, frame rate, screen size and video format.
 
+**Restart remote device** asks before it restarts the device. Afterwards the console tells you when the device is back online: with an entry under the bell in the top bar, with a message in the Viewer if it is still open, and with a mail to your account's address if you tick **Also send me a mail** in the question. The device counts as back once the server saw it go offline and connect again, so a device that restarts within about half a minute sends no notice. A session from a guest link gets none either. NeoDesk Desktop does the same for a restart from one of its sessions: it shows the notification itself and offers the mail while it is signed in to the server.
+
 While a setting is on, it also shows at the start of the controls: **Recording**, **View only**, **Input blocked**, **Privacy mode** or **Sound off**. A click there turns it off again.
 
 In a narrower window the controls keep their icons and show their names as tooltips. Below 760 pixels, **Chat** and **File transfer** move into **More**.
