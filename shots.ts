@@ -256,7 +256,9 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 }
 
 const rules = Object.entries(config.resolve ?? {}).map(([from, to]) => `MAP ${from} ${to}`).join(', ');
-const browser = await chromium.launch(rules ? { args: [`--host-resolver-rules=${rules}`] } : {});
+// Date and time fields draw in the browser process's language, which LANG sets, not the
+// page's locale: en_GB gives 22:00 and 03/12/2026, as the docs' formats ask
+const browser = await chromium.launch({ ...(rules ? { args: [`--host-resolver-rules=${rules}`] } : {}), env: { ...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB' } });
 let failed = 0;
 try {
 	for (const theme of ['light', 'dark']) {
