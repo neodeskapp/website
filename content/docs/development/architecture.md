@@ -147,6 +147,8 @@ The import:
 3. matches accounts that exist in both files by name: the account keeps its row and id in the main database and takes the console's profile, two-factor settings and password hash;
 4. writes the marker `sqlite_auth_consolidation_v1`, so an older version started after a rollback also reads the main database.
 
+Full backups of older versions hold a second copy of the main database as `console/auth.db`, which a restore by hand doesn't need. When that copy ends up in the data folder as `auth.db`, the console sees that its accounts and its newest audit entry are already in the main database, imports nothing, writes the marker and logs a warning that names the file; delete it.
+
 `auth.db` is only read, never changed or deleted. To run the import by hand without starting the server, stop the server first and use the flags below. `-migrate-sqlite-auth-dry-run` imports into a copy in a temporary folder; both print a JSON report of what they did. Put the folder that holds the two databases in place of `<data-dir>`, and a folder for the snapshot in place of `<backup-dir>`:
 
 ```bash
