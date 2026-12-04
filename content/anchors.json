@@ -1870,7 +1870,8 @@
 		"files-and-the-service",
 		"later-the-neodesk-command",
 		"build-from-the-repository",
-		"next-steps"
+		"next-steps",
+		"check-a-download"
 	],
 	"getting-started/migrate-from-rustdesk": [
 		"what-carries-over",
@@ -1896,7 +1897,8 @@
 		"later-update-and-uninstall",
 		"build-from-the-repository",
 		"next-steps",
-		"when-powershell-refuses-the-script"
+		"when-powershell-refuses-the-script",
+		"check-a-download"
 	],
 	"operations/backup": [
 		"why-the-key-file-matters",

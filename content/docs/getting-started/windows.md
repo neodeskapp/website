@@ -94,7 +94,25 @@ refuses a release without a valid one.
 |-----------|-----------------------------|
 | `-Channel dev` | The development build. The install keeps this channel for later updates. |
 | `-FromSource` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `-Binary <path>` | A `neodesk-server.exe` you have. When its version is a release, it must match that release's `SHA256SUMS` (and its signature, once a server is installed); any other binary goes in with a note that it was not checked. `-SkipVerify` checks nothing. |
+| `-Binary <path>` | A `neodesk-server.exe` you have. When its version is a release, it must match that release's `SHA256SUMS` (and its signature, once a server is installed); any other binary goes in with a note that it was not checked. `-SkipVerify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
+
+### Check a download yourself {#check-a-download}
+
+To check a `neodesk-server-windows-amd64.exe` you downloaded yourself, for
+example for `-Binary`, compare its SHA-256 with its line in the release's
+`SHA256SUMS`, in PowerShell in the folder with both files:
+
+```powershell
+(Get-FileHash .\neodesk-server-windows-amd64.exe -Algorithm SHA256).Hash.ToLower()
+Select-String neodesk-server-windows-amd64.exe .\SHA256SUMS
+```
+
+The two hashes must be the same. That shows the file is the one the list
+names; whether the release key signed the list, Windows can't check without
+an extra tool. Run the commands of
+[Check a download yourself](/docs/getting-started/linux#check-a-download) on
+the Linux page in Git Bash (it comes with Git for Windows) or in WSL, in the
+same folder.
 
 ### What the script asks
 
