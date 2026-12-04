@@ -67,11 +67,14 @@ Click **Create task**:
   (cron)** with a cron expression such as `*/5 * * * *`. The server reads the
   times in its own time zone.
 - **Hold alerts for these devices while the task runs**, for update, install,
-  restart and script tasks that run right away or once: a
-  [maintenance window](/docs/console/maintenance-windows) for the task's
-  devices from its start until its last device reports, plus 15 minutes. A
-  device that hasn't come back by then still raises its alert. It's ticked by
-  default for update and restart tasks.
+  restart and script tasks: every run of the task, whether it runs right away,
+  once, on its schedule or through **Run now**, opens a
+  [maintenance window](/docs/console/maintenance-windows) for the devices of
+  that run, from its start until its last device reports, plus 15 minutes. A
+  run while the window is still open adds its devices to it. A device that
+  hasn't come back by then still raises its alert. The task keeps the option,
+  and you can change it when you edit the task. It's ticked by default for
+  update and restart tasks.
 - **Script or command**: what the type needs, see the table.
 - **Retries**, 0 to 3, and **Time limit in seconds**, 30 to 3600. A run that
   takes longer is stopped and counts as timed out.

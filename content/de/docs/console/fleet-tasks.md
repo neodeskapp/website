@@ -72,11 +72,15 @@ Klicke auf **Aufgabe erstellen**:
   liest die Zeiten in seiner eigenen Zeitzone.
 - **Alarme dieser Geräte zurückhalten, solange die Aufgabe läuft**, für
   Aufgaben vom Typ **Skript**, **Installation**, **Aktualisierung** und
-  **Neustart**, die sofort oder einmal laufen: ein
-  [Wartungsfenster](/docs/console/maintenance-windows) für die Geräte der
-  Aufgabe von ihrem Start, bis sich ihr letztes Gerät meldet, plus 15 Minuten.
-  Ein Gerät, das bis dahin nicht zurück ist, meldet seinen Alarm trotzdem. Bei
-  Aktualisierungen und Neustarts ist es schon angekreuzt.
+  **Neustart**: Jeder Lauf der Aufgabe, ob sofort, einmal, nach ihrem Zeitplan
+  oder über **Jetzt ausführen**, öffnet ein
+  [Wartungsfenster](/docs/console/maintenance-windows) für die Geräte dieses
+  Laufs, von seinem Start, bis sich sein letztes Gerät meldet, plus
+  15 Minuten. Ein Lauf, während das Fenster noch offen ist, fügt ihm seine
+  Geräte hinzu. Ein Gerät, das bis dahin nicht zurück ist, meldet seinen Alarm
+  trotzdem. Die Aufgabe behält die Einstellung, und du kannst sie beim
+  Bearbeiten der Aufgabe ändern. Bei Aktualisierungen und Neustarts ist es
+  schon angekreuzt.
 - **Skript oder Befehl**: was der Typ braucht, siehe die Tabelle.
 - **Wiederholungen**, 0 bis 3, und **Zeitlimit in Sekunden**, 30 bis 3600.
   Ein Lauf, der länger dauert, wird abgebrochen und zählt als
