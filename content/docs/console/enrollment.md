@@ -27,6 +27,20 @@ A RustDesk server can ask every client for its key before it brokers a connectio
 
 An install upgraded from a version without this check keeps accepting devices that have no key, so none of them drops off. **Settings**, **Joining** then shows under **Server key** how many devices connected without the key, with **Require the key** to switch the check on. **Require the server key** in the same place switches it off again.
 
+### Oldest key exchange {#oldest-key-exchange}
+
+Every session and every app's connection to the server starts with a key exchange, which sets up the encryption. In the original scheme (version 0) both directions of a session use the same key. Version 1 gives each direction its own key. Current NeoDesk apps and RustDesk 1.5.0 and newer use version 1 with the server and with each other; older apps, such as NeoDesk Desktop 1.6.0-rc.3, know only version 0.
+
+**Settings**, **Joining**, **Oldest key exchange** sets the oldest version the server still accepts. **Version 0, every app** is the default and changes nothing. With **Version 1**:
+
+- the server refuses older apps when they ask it for a session, and they show "This server needs a newer app. Update the app and try again.";
+- the browser refuses a session with a computer whose app knows only version 0, and says that NeoDesk on that computer is too old for this server;
+- NeoDesk apps get the setting from the server and refuse sessions with older apps in both directions, as the controlling and as the controlled computer.
+
+The setting applies to the next connection; sessions that are open stay.
+
+Before you raise it, look at the list under the choice. It shows the devices that last connected with an older version than the one chosen, with their app version and when the server saw them. Stock RustDesk clients are listed too. Below it, a line counts the devices the server hasn't seen connect with a version yet: older apps that only check in and never start a session through this server stay unseen, so check their app version under **Devices** first.
+
 ### One computer or many {#token-kinds}
 
 **Create token** asks what the token is for:
