@@ -195,6 +195,12 @@ Without options, the new binary is the newest release of the install's channel, 
 
 - `--binary <file>` installs a binary you have. A binary whose version is a release is checked against that release's signed `SHA256SUMS`, as a download is; a binary you built yourself with a release's version needs `--skip-verify`.
 
+  Coming from 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 or 4.0.0-rc.2, the `neodesk-setup` your install has is that version's script: up to 4.0.0-rc.1 it doesn't check a `--binary` file at all, and 4.0.0-rc.2's runs the file to read its version before it checks it. For that update, check the file yourself first, see [Check a download yourself](/docs/getting-started/linux#check-a-download), or run the new release's `neodesk.sh`, checked the same way, in place of `neodesk-setup`:
+
+  ```bash
+  sudo bash neodesk.sh --update --binary ./neodesk-server-linux-amd64
+  ```
+
 ## Windows
 
 In PowerShell as Administrator:
@@ -203,7 +209,7 @@ In PowerShell as Administrator:
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Update
 ```
 
-It works like the Linux update: a backup to `C:\NeoDesk-Backups`, the new binary with the old one kept as `.prev`, the env file merged, the Windows service `NeoDeskServer` written again and restarted, the old binary back if the new one fails, and the copy of the script replaced with the `neodesk.ps1` of the release it installed. `-Channel`, `-FromSource` and `-Binary <path>` work as on Linux.
+It works like the Linux update: a backup to `C:\NeoDesk-Backups`, the new binary with the old one kept as `.prev`, the env file merged, the Windows service `NeoDeskServer` written again and restarted, the old binary back if the new one fails, and the copy of the script replaced with the `neodesk.ps1` of the release it installed. `-Channel`, `-FromSource` and `-Binary <path>` work as on Linux. Coming from 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 or 4.0.0-rc.2, check a `-Binary` file yourself first, see [Check a download yourself](/docs/getting-started/windows#check-a-download), or run the new release's `neodesk.ps1` with `-Update -Binary <path>` in place of `C:\NeoDesk\neodesk.ps1`, for the same reason as on Linux.
 
 An install made by an older script ran the server through NSSM or as a scheduled task. This update makes it the Windows service `NeoDeskServer`, keeping its settings, and removes the task. The console's **Updates** page replaces only the binary, so such an install stays as it was until the script's update has run once.
 

@@ -67,7 +67,42 @@ signature itself.
 |--------|-----------------------------|
 | `--channel dev` | The development build. The install keeps this channel for later updates. |
 | `--from-source` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `--binary <file>` | A `neodesk-server` binary you have. When its version is a release, it must match that release's signed `SHA256SUMS`; any other binary goes in with a note that it was not checked. `--skip-verify` checks nothing. |
+| `--binary <file>` | A `neodesk-server` binary you have. When its version is a release, it must match that release's signed `SHA256SUMS`; any other binary goes in with a note that it was not checked. `--skip-verify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
+
+### Check a download yourself {#check-a-download}
+
+The script checks what it downloads. To check files you download yourself from
+a [release](https://github.com/neodeskapp/neodesk/releases), for example a
+binary for `--binary`, put the release's `SHA256SUMS` and `SHA256SUMS.sig` in
+the same folder and run this there in bash. It needs OpenSSL 3
+(`openssl version`) and nothing of NeoDesk:
+
+```bash
+cat > neodesk-release.pem <<'EOF'
+-----BEGIN PUBLIC KEY-----
+MCowBQYDK2VwAyEAiwissiXvSjeFFsG8SdKEZq11uAtRLWCrD7Ky1vfY2n4=
+-----END PUBLIC KEY-----
+EOF
+printf 'neodesk-release-files-v1\n' | cat - SHA256SUMS > SHA256SUMS.signed
+openssl pkeyutl -verify -pubin -inkey neodesk-release.pem -rawin -in SHA256SUMS.signed -sigfile <(base64 -d SHA256SUMS.sig) \
+  && sha256sum -c --ignore-missing SHA256SUMS
+```
+
+`openssl` prints `Signature Verified Successfully` when the release key signed
+the list, and `sha256sum` prints `OK` for each file of the release in the
+folder. Anything else, such as `Signature Verification Failure` or `FAILED`:
+don't install the file.
+
+- The key is the release key that the installers and the server carry.
+- The signature covers the line `neodesk-release-files-v1` followed by
+  `SHA256SUMS`. That is why `openssl pkeyutl -verify ... -in SHA256SUMS`
+  fails on a good release.
+- The signed text has to be a file (`SHA256SUMS.signed`): OpenSSL can't read
+  it from a pipe for this kind of signature (Ed25519).
+- macOS's own `openssl` is LibreSSL, which can't check it. Use OpenSSL 3, for
+  example from `brew install openssl@3`.
+- On Windows, run the same in Git Bash or WSL; see
+  [Check a download on Windows](/docs/getting-started/windows#check-a-download).
 
 ### What the script asks
 

@@ -97,7 +97,25 @@ gültige Signatur ab.
 |-----------|------------------------|
 | `-Channel dev` | Der Entwicklungs-Build. Die Installation behält diesen Kanal für spätere Updates. |
 | `-FromSource` | Ein Build des Checkouts, in dem das Skript läuft, siehe [Aus dem Repository bauen](#build-from-the-repository). |
-| `-Binary <path>` | Eine `neodesk-server.exe`, die du schon hast. Ist ihre Version ein Release, muss sie zur `SHA256SUMS` dieses Releases passen (und zu deren Signatur, sobald ein Server installiert ist); jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `-SkipVerify` prüft nichts. |
+| `-Binary <path>` | Eine `neodesk-server.exe`, die du schon hast. Ist ihre Version ein Release, muss sie zur `SHA256SUMS` dieses Releases passen (und zu deren Signatur, sobald ein Server installiert ist); jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `-SkipVerify` prüft nichts. Wie du die Datei vorher selbst prüfst, steht unter [Einen Download selbst prüfen](#check-a-download). |
+
+### Einen Download selbst prüfen {#check-a-download}
+
+Um eine selbst geladene `neodesk-server-windows-amd64.exe` zu prüfen, zum
+Beispiel für `-Binary`, vergleichst du ihren SHA-256 mit ihrer Zeile in der
+`SHA256SUMS` des Releases, in PowerShell im Ordner mit beiden Dateien:
+
+```powershell
+(Get-FileHash .\neodesk-server-windows-amd64.exe -Algorithm SHA256).Hash.ToLower()
+Select-String neodesk-server-windows-amd64.exe .\SHA256SUMS
+```
+
+Die beiden Hashes müssen gleich sein. Das zeigt, dass die Datei die ist, die
+die Liste nennt; ob der Release-Schlüssel die Liste signiert hat, kann Windows
+ohne ein zusätzliches Werkzeug nicht prüfen. Führe dafür die Befehle aus
+[Einen Download selbst prüfen](/docs/getting-started/linux#check-a-download)
+auf der Linux-Seite in Git Bash (kommt mit Git for Windows) oder in WSL im
+selben Ordner aus.
 
 ### Was das Skript fragt {#what-the-script-asks}
 
