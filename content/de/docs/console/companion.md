@@ -380,6 +380,8 @@ zeigt die
 den Namen, den der Server bestätigt hat, und die Person kann die Sitzung
 mit **Beenden** beenden.
 
+![Eine Windows-Benachrichtigung von NeoDesk Companion: Sam Keller from Fernhill IT connected to this computer](shot:companion-notification "side by side")
+
 Der Companion hat keinen Schalter, um das auszuschalten. Das entscheidest du in
 den Richtlinien.
 
