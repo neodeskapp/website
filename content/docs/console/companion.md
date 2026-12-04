@@ -350,6 +350,8 @@ connected to this computer." During the session the
 shows the name the server confirmed, and the person can end the session
 with **Stop**.
 
+![A Windows notification from NeoDesk Companion: Sam Keller from Fernhill IT connected to this computer](shot:companion-notification "side by side")
+
 The Companion has no switch to turn this off. You decide it in the policies.
 
 ### Nobody signed in

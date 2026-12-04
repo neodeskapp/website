@@ -149,6 +149,8 @@ Wenn sich jemand auf diese Art verbindet:
 - Die Leiste oben auf dem Bildschirm zeigt den Namen, wie bei jeder
   Sitzung. Mit **Beenden** beendest du die Sitzung.
 
+![Eine Windows-Benachrichtigung von NeoDesk Companion: Sam Keller from Fernhill IT connected to this computer](shot:companion-notification "side by side")
+
 In der App gibt es dafür keinen Schalter: Das entscheidet deine Firma. Wenn
 du Fragen dazu hast, frag deinen Support. Steht unter **Hilfe holen** keine
 solche Zeile, kommt niemand hinein, ohne dass du auf **Erlauben** klickst.

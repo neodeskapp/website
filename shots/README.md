@@ -57,6 +57,14 @@ each new picture before you commit it.
   `client-cm-bar` for `client-bar`, `client-quick-support-keep` for
   `companion-offer`, the top 880 px of `companion-home-unattended` for
   `companion-unattended`).
+- `companion-notification` is the Windows notification of an unattended
+  session, so no test can render it. It comes from the published NeoDesk
+  Companion installed on a Windows 11 computer and joined to a console on
+  HTTPS (over plain HTTP the Companion asks for Allow instead), with
+  **Session approval** set to unattended for its organization. A staff
+  account named Sam Keller connects from the browser viewer, and the
+  notification is cut out of a screen capture along its edge, once with
+  Windows in light mode and once in dark mode.
 - The remote viewer shots need a NeoDesk client connected to the console
   with the device ID in `shots.json` and its password in
   `ND_DEVICE_PASSWORD`.
