@@ -1,6 +1,6 @@
 ---
 title: USB and drive access
-description: Block USB storage and disc drives on each device, check disk encryption, limit CPU and memory per user, and see which system follows which rule.
+description: Block or log USB storage and disc drives, limit screens, check disk encryption, limit CPU and memory per user, and see which system follows which rule.
 order: 14.5
 icon: usb
 related: /docs/console/policies, /docs/console/fleet-tasks, /docs/command-line/reference/resource-control
@@ -36,9 +36,9 @@ no rules, the device puts everything back.
 |---|---|---|---|
 | **USB storage**: **Blocked** | Followed | Followed | Followed |
 | **USB storage**: **Only listed devices** | Followed on Windows 10 21H2 and later | Followed | Followed |
-| **Log USB storage**, **Log disc drive use** | Not yet | Not yet | Not yet |
+| **Log USB storage**, **Log disc drive use** | Reported | Reported | Reported |
 | **Optical drives**: **Blocked** | Followed | Followed | Followed |
-| **Monitors** | Not yet | Not yet | Not yet |
+| **Monitors** | Followed | Followed on X11; on Wayland only **Highest brightness** | **Highest resolution** and **Screen power schedule** |
 | **Require disk encryption** | Checked (BitLocker) | Checked (LUKS) | Checked (FileVault) |
 | **Make disks read-only**, **Watch disk health (S.M.A.R.T.)**, **Hidden partitions** | Not yet | Not yet | Not yet |
 | **CPU limit**, **Memory limit** | Not supported | Followed for each signed-in user | Not supported |
@@ -59,10 +59,28 @@ in already offline on Windows and refuse the rules below that would lock
 people out. Older ones report disk encryption and the usage limits as not
 supported.
 
+Apps released after NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.17
+follow the monitor rules and report the drives the log switches ask for. The
+drive reports also need a server released after 4.0.0-rc.2. Older apps report
+the monitor rules as not supported and report no drives.
+
 "Checked" means NeoDesk doesn't turn encryption on: the device reports the
 rule as followed when the disks it runs from are encrypted and as not
 followed when they aren't. A rule with a part the system follows and a part
 it can't is reported as **partly followed**.
+
+## Logged drives
+
+With **Log USB storage** on, a device reports each USB drive that is plugged
+in; with **Log disc drive use** on, each disc put into a disc drive. Each
+report says whether the rule lets the drive be used. The reports are under
+**Activity**, **Audit log**, on the **Server events** tab, as **USB drive
+plugged in** and **Disc drive used**, with the drive's name and its vendor and
+product ID in the details.
+
+A drive left in is reported once, not each time the device starts. One that
+is taken out and put back is reported again. While the server can't be
+reached, the device keeps up to 200 reports and sends them later.
 
 ## How the rules are applied
 
@@ -84,6 +102,11 @@ it can't is reported as **partly followed**.
   writing CD and DVD drives. It holds for drives opened after the change.
 - **Require disk encryption**: BitLocker's protection status of the Windows
   drive.
+- **Monitors**: the display configuration of the signed-in session sets how
+  many screens are on and their resolution, for that session only.
+  **Highest brightness** holds on screens whose brightness Windows can set,
+  mostly built-in ones. During the **Screen power schedule** the screens
+  switch off after a minute without use.
 
 ### Linux
 
@@ -101,6 +124,12 @@ it can't is reported as **partly followed**.
   `CPUQuota` (the percent of all processors) and `MemoryMax`. It applies to
   sessions that run already. It needs systemd with cgroup v2, which current
   Ubuntu, Debian and Fedora releases have.
+- **Monitors**: on an X11 desktop, `xrandr` sets how many screens are on and
+  their resolution, and `xset` switches them off after a minute without use
+  during the **Screen power schedule**. **Highest brightness** uses
+  the kernel's backlights, so it holds on screens that have one, mostly
+  built-in ones. Wayland has no common way to change screens, so there only
+  **Highest brightness** is followed.
 
 ### macOS
 
@@ -110,6 +139,14 @@ it can't is reported as **partly followed**.
   configuration profile or MDM is needed. The rules hold while the service
   runs.
 - **Require disk encryption**: whether FileVault is on.
+- **Monitors**: **Highest resolution** sets the screens' resolution for the
+  signed-in session, and during the **Screen power schedule** `pmset` puts
+  the screens to sleep after a minute without use. macOS has no public way to
+  switch a single screen off or to set its brightness, so it can't follow
+  **Most monitors allowed** or **Highest brightness**.
+
+On every system, the monitor rule never switches off the primary screen or
+the last one that is on.
 
 ## Rules a device refuses
 
@@ -131,3 +168,7 @@ device puts back what it changed at its next fetch: the drivers get their
 earlier start type, the policy values and the registry keys NeoDesk made go,
 the udev, polkit and systemd files are deleted. Uninstalling NeoDesk does the
 same.
+
+Screens get back what the monitor rule changed, as far as the person hasn't
+changed it since. These changes last for the session only, so a restart also
+brings the person's own screen settings back until the rule applies again.

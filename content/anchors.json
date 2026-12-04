@@ -1489,7 +1489,8 @@
 		"linux",
 		"macos",
 		"rules-a-device-refuses",
-		"when-the-rules-go"
+		"when-the-rules-go",
+		"logged-drives"
 	],
 	"development/api": [
 		"where-it-listens",

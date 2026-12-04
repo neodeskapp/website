@@ -1,6 +1,6 @@
 ---
 title: USB- und Laufwerkszugriff
-description: USB-Speicher und Disc-Laufwerke sperren, Verschlüsselung prüfen, CPU und Speicher pro Benutzer begrenzen und sehen, welches System was einhält.
+description: USB- und Disc-Laufwerke sperren oder protokollieren, Bildschirme, CPU und Speicher begrenzen, Verschlüsselung prüfen und sehen, welches System was einhält.
 order: 14.5
 ---
 
@@ -35,9 +35,9 @@ Kraft; antwortet der Server ohne Regeln, stellt das Gerät alles wieder her.
 |---|---|---|---|
 | **USB-Speicher**: **Gesperrt** | Eingehalten | Eingehalten | Eingehalten |
 | **USB-Speicher**: **Nur aufgeführte Geräte** | Eingehalten ab Windows 10 21H2 | Eingehalten | Eingehalten |
-| **USB-Speicher protokollieren**, **Nutzung von Disc-Laufwerken protokollieren** | Noch nicht | Noch nicht | Noch nicht |
+| **USB-Speicher protokollieren**, **Nutzung von Disc-Laufwerken protokollieren** | Gemeldet | Gemeldet | Gemeldet |
 | **Optische Laufwerke**: **Gesperrt** | Eingehalten | Eingehalten | Eingehalten |
-| **Monitore** | Noch nicht | Noch nicht | Noch nicht |
+| **Monitore** | Eingehalten | Unter X11 eingehalten; unter Wayland nur **Höchste Helligkeit** | **Höchste Auflösung** und **Zeitplan für die Bildschirme** |
 | **Festplattenverschlüsselung verlangen** | Geprüft (BitLocker) | Geprüft (LUKS) | Geprüft (FileVault) |
 | **Festplatten schreibgeschützt machen**, **Festplattenzustand überwachen (S.M.A.R.T.)**, **Ausgeblendete Partitionen** | Noch nicht | Noch nicht | Noch nicht |
 | **CPU-Grenze**, **Speichergrenze** | Nicht unterstützt | Für jeden angemeldeten Benutzer eingehalten | Nicht unterstützt |
@@ -60,11 +60,32 @@ Netz und lehnen die Regeln unten ab, die jemanden aussperren würden. Ältere
 melden die Festplattenverschlüsselung und die Nutzungsgrenzen als nicht
 unterstützt.
 
+Apps, die nach NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.17
+erschienen sind, halten die Regeln für Monitore ein und melden die Laufwerke,
+die die Protokoll-Schalter verlangen. Die Meldungen der Laufwerke brauchen
+außerdem einen Server, der nach 4.0.0-rc.2 erschienen ist. Ältere Apps melden
+die Regeln für Monitore als nicht unterstützt und melden keine Laufwerke.
+
 "Geprüft" heißt: NeoDesk schaltet die Verschlüsselung nicht ein. Das Gerät
 meldet die Regel als eingehalten, wenn die Festplatten, von denen es läuft,
 verschlüsselt sind, und als nicht eingehalten, wenn nicht. Eine Regel mit
 einem Teil, den das System einhält, und einem, den es nicht kann, meldet es
 als **teilweise eingehalten**.
+
+## Protokollierte Laufwerke {#logged-drives}
+
+Mit **USB-Speicher protokollieren** meldet ein Gerät jedes USB-Laufwerk, das
+eingesteckt wird, mit **Nutzung von Disc-Laufwerken protokollieren** jede
+Disc, die in ein Disc-Laufwerk kommt. Jede Meldung sagt, ob die Regel das
+Laufwerk nutzen lässt. Die Meldungen stehen unter **Aktivität**,
+**Audit-Protokoll** im Tab **Server-Ereignisse** als **USB-Laufwerk
+angeschlossen** und **Disc-Laufwerk genutzt**, mit dem Namen des Laufwerks
+und seiner Hersteller- und Produkt-ID in den Details.
+
+Ein Laufwerk, das stecken bleibt, wird einmal gemeldet, nicht bei jedem Start
+des Geräts. Eines, das herausgenommen und wieder eingesteckt wird, wird
+wieder gemeldet. Solange der Server nicht erreichbar ist, behält das Gerät bis
+zu 200 Meldungen und schickt sie später.
 
 ## Wie die Regeln umgesetzt werden {#how-the-rules-are-applied}
 
@@ -88,6 +109,12 @@ als **teilweise eingehalten**.
   gilt für Laufwerke, die nach der Änderung geöffnet werden.
 - **Festplattenverschlüsselung verlangen**: der Schutzstatus von BitLocker
   für das Windows-Laufwerk.
+- **Monitore**: Die Anzeigekonfiguration der angemeldeten Sitzung legt fest,
+  wie viele Bildschirme an sind und mit welcher Auflösung, nur für diese
+  Sitzung. **Höchste Helligkeit** gilt für Bildschirme, deren Helligkeit
+  Windows einstellen kann, meist eingebaute. Im Zeitraum des **Zeitplans für
+  die Bildschirme** schalten sich die Bildschirme nach einer Minute ohne
+  Nutzung aus.
 
 ### Linux {#linux}
 
@@ -107,6 +134,13 @@ als **teilweise eingehalten**.
   `CPUQuota` (den Prozentsatz aller Prozessoren) und `MemoryMax`. Es gilt auch
   für Sitzungen, die schon laufen, und braucht systemd mit cgroup v2, das
   aktuelle Versionen von Ubuntu, Debian und Fedora haben.
+- **Monitore**: Auf einem X11-Desktop legt `xrandr` fest, wie viele
+  Bildschirme an sind und mit welcher Auflösung, und `xset` schaltet sie im
+  Zeitraum des **Zeitplans für die Bildschirme** nach einer Minute ohne
+  Nutzung aus. **Höchste Helligkeit** nutzt die Hintergrundbeleuchtung des
+  Kernels und gilt deshalb für Bildschirme, die eine haben, meist eingebaute.
+  Wayland hat keinen gemeinsamen Weg, Bildschirme zu ändern, deshalb wird dort
+  nur **Höchste Helligkeit** eingehalten.
 
 ### macOS {#macos}
 
@@ -116,6 +150,15 @@ als **teilweise eingehalten**.
   ausgeworfen. Ein Konfigurationsprofil oder MDM ist nicht nötig. Die Regeln
   gelten, solange der Dienst läuft.
 - **Festplattenverschlüsselung verlangen**: ob FileVault an ist.
+- **Monitore**: **Höchste Auflösung** setzt die Auflösung der Bildschirme für
+  die angemeldete Sitzung, und im Zeitraum des **Zeitplans für die
+  Bildschirme** schickt `pmset` die Bildschirme nach einer Minute ohne Nutzung
+  in den Ruhezustand. macOS hat keinen öffentlichen Weg, einen einzelnen
+  Bildschirm auszuschalten oder seine Helligkeit einzustellen, deshalb kann es
+  **Höchstzahl an Monitoren** und **Höchste Helligkeit** nicht einhalten.
+
+Auf jedem System schaltet die Regel für Monitore nie den Hauptbildschirm oder
+den letzten aus, der an ist.
 
 ## Regeln, die ein Gerät ablehnt {#rules-a-device-refuses}
 
@@ -139,3 +182,8 @@ bekommen ihre frühere Startart zurück, die Richtlinienwerte und die von
 NeoDesk angelegten Registrierungsschlüssel verschwinden, die Dateien für
 udev, polkit und systemd werden gelöscht. Das Deinstallieren von NeoDesk tut
 dasselbe.
+
+Bildschirme bekommen zurück, was die Regel für Monitore geändert hat, soweit
+die Person es seitdem nicht selbst geändert hat. Diese Änderungen gelten nur
+für die Sitzung, ein Neustart bringt also auch die eigenen Einstellungen der
+Person zurück, bis die Regel wieder umgesetzt wird.
