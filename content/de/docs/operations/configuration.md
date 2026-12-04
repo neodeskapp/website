@@ -130,7 +130,7 @@ Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **
 |---|---|---|
 | `DATA_DIR` | `/app/data` unter Docker, sonst `data` im Ordner der Konsole | Wo die Konsole ihre Dateien ablegt: Sitzungsgeheimnis, Uploads, Backups. |
 | `SESSION_SECRET` | erzeugt und in `DATA_DIR/.session_secret` gespeichert | Signiert das Sitzungs-Cookie. Änderst du es, werden alle abgemeldet. |
-| `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, nach denen eine Sitzung der Konsole endet (1 Minute bis 24 Stunden). |
+| `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, nach denen eine Sitzung der Konsole endet (1 Minute bis 24 Stunden). Der Server speichert Aktivität höchstens einmal pro Minute (unter 4 Minuten nach jedem Viertel der Zeit), darum kann eine Sitzung bis zu so viel früher enden, nie später. |
 | `SESSION_MAX_AGE` | `86400000` | Millisekunden nach der Anmeldung, nach denen eine Sitzung in jedem Fall endet (5 Minuten bis 7 Tage). |
 | `SESSION_IDLE_WARN_MS` | `60000` | Wie lange vor dem Ende durch Inaktivität die Konsole warnt. |
 | `SESSION_REMEMBER_MAX_AGE` | `2592000000` | Millisekunden, die eine Anmeldung mit **Angemeldet bleiben** hält: Ihr Cookie überdauert den Browser, und die Sitzung endet so lange nach der Anmeldung, ohne Ende durch Inaktivität. Mindestens `SESSION_MAX_AGE`, höchstens 90 Tage; `0` blendet **Angemeldet bleiben** aus. |

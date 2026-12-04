@@ -247,7 +247,7 @@ An account can be signed in on up to 10 browsers and devices at once, and a sign
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `SESSION_MAX_PER_USER` | not set | Console sessions per account, 1 to 1000, or `0` for any number. When set, it decides instead of **One session per account**. |
-| `SESSION_IDLE_TIMEOUT` | `1800000` | Milliseconds without activity before the session ends, 1 minute to 24 hours. |
+| `SESSION_IDLE_TIMEOUT` | `1800000` | Milliseconds without activity before the session ends, 1 minute to 24 hours. The server stores activity at most once a minute (every quarter of the timeout below 4 minutes), so a session can end up to that much earlier, never later. |
 | `SESSION_MAX_AGE` | `86400000` | Milliseconds after sign-in when the session ends, 5 minutes to 7 days. |
 | `API_MAX_FAILED_ATTEMPTS` | `10` | Failed sign-ins of one account from one address that lock it there. |
 | `API_LOCKOUT_MINUTES` | `15` | How long that lock lasts after the last failed attempt. |
