@@ -19,11 +19,12 @@ und prüfe dann diese Punkte; die Release Notes von
 und [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
 haben die vollständige Liste.
 
-- **Aktualisiere die Apps.** Chat, Telemetriedetails, Flottenläufe und
-  Ressourcenregeln brauchen NeoDesk Desktop 1.6.0-rc.2 oder NeoDesk Companion
-  0.0.15. Ältere Apps verbinden sich weiter für Fernsitzungen; siehe
-  [Chat](/docs/console/chat). Ein Companion 0.0.14 oder älter muss einmal von
-  Hand installiert werden, um
+- **Aktualisiere die Apps.** Chat, Netzwerkverkehr, Dateigrößen und
+  Downloads, Verbindungsmodi und Zeitlimits von Skripten brauchen NeoDesk
+  Desktop 1.6.0-rc.2 oder NeoDesk Companion 0.0.15. Ältere Apps verbinden
+  sich weiter für Fernsitzungen; was ihnen fehlt, steht unter
+  [Apps und Serverversionen](#apps-and-server-versions). Ein Companion 0.0.14
+  oder älter muss einmal von Hand installiert werden, um
   [Updates vom Server](/docs/console/companion#updates) zu bekommen.
 - **Prüf die Zeitzone.** `BILLING_TIMEZONE` wird nicht mehr gelesen. Das
   Update übernimmt sie, oder die unter **Einstellungen**, **Zeit** gespeicherte
@@ -60,6 +61,52 @@ haben die vollständige Liste.
   mit `--allow-agent-confirm`; siehe [MCP](/docs/command-line/mcp).
 - **Sicherungen außerhalb** brauchen restic 0.18 oder neuer; siehe
   [Wiederherstellung von außerhalb](/docs/operations/backup/offsite-recovery).
+
+## Apps und Serverversionen {#apps-and-server-versions}
+
+Server 4.0 und die mit ihm erschienenen Apps nennen in den Feldern des
+Geräteprotokolls die Einheit, etwa `received_bps`, `size_bytes` und
+`timeout_seconds`, und schicken Zeiten als Text in RFC 3339 statt als
+Unix-Zahlen. Keine Seite liest die alten Namen.
+Eine App und ein Server von verschiedenen Seiten dieser Änderung verlieren
+deshalb einige Angaben. Fernsitzungen funktionieren in jeder Kombination.
+
+| App | Server 3.6.0 oder 3.7.0-rc.1 | Server 4.0.0-rc.1 oder neuer |
+|-----|------------------------------|------------------------------|
+| NeoDesk Desktop 1.6.0-rc.1 oder älter, NeoDesk Companion 0.0.14 oder älter | Alles | Fernsitzungen, mit den Lücken unten |
+| NeoDesk Desktop 1.6.0-rc.2 oder neuer, NeoDesk Companion 0.0.15 oder neuer | Fernsitzungen, mit den Lücken unten | Alles |
+
+Eine ältere App an einem Server 4.0:
+
+- Das Gerätepanel zeigt keinen Netzwerkverkehr: keine Zeile **Netzwerk** und
+  kein Netzwerkdiagramm.
+- **Dateien** im Gerätepanel zeigt jede Datei mit 0 B, und ein Download hört
+  nach den ersten 65 kB der Datei auf.
+- Eine Änderung des **Verbindungsmodus** lehnt die App ab, sie steht dann auf
+  **Abgelehnt**.
+- Skripte in Flottenläufen bekommen das Zeitlimit der App von 5 Minuten statt
+  des eingestellten.
+- Der Chat öffnet sich nicht: Der Server lehnt die Chat-Protokollversion 2
+  der App ab. Siehe [Chat](/docs/console/chat).
+- Der Companion zeigt die Größe von Ticketdateien als 0 B.
+
+USB- und Laufwerksregeln brauchen ohnehin NeoDesk Desktop 1.6.0-rc.2 oder
+NeoDesk Companion 0.0.15; ältere Apps befolgen sie nicht.
+
+Eine neuere App an einem Server 3.6.0 oder 3.7.0-rc.1:
+
+- Das Gerätepanel zeigt keinen Netzwerkverkehr.
+- **Prozesse** zeigt jeden Prozess mit 0 % CPU und ohne Arbeitsspeicher.
+- **Dateien** zeigt jede Datei mit 0 B, und ein Download hört nach den ersten
+  65 kB auf.
+- Eine Änderung des **Verbindungsmodus** lehnt die App ab.
+- Skripte in Flottenläufen bekommen das Zeitlimit der App von 5 Minuten.
+- Der Chat öffnet sich nicht: Die App fragt nach Chat-Protokollversion 3, die
+  diese Server nicht haben.
+- Der Companion zeigt die Größe von Ticketdateien als 0 B.
+
+Diese Server haben keine USB- und Laufwerksregeln für Apps, dort fehlt also
+nichts. Aktualisiere Server und Apps zusammen, den Server zuerst.
 
 ## Eine Installation von 3.6.0-rc.4 aktualisieren {#update-a-360-rc4-install}
 

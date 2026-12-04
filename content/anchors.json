@@ -2102,7 +2102,8 @@
 		"releases-so-far",
 		"update-a-360-rc4-install",
 		"the-consoles-port-after-the-update",
-		"update-from-360-or-370-rc1"
+		"update-from-360-or-370-rc1",
+		"apps-and-server-versions"
 	],
 	"people/ldap": [
 		"where-it-is-set",

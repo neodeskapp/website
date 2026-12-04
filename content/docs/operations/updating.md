@@ -21,10 +21,11 @@ notes of [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-
 and [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
 have the full list.
 
-- **Update the apps.** Chat, telemetry details, fleet runs and resource rules
-  need NeoDesk Desktop 1.6.0-rc.2 or NeoDesk Companion 0.0.15. Older apps
-  keep connecting for remote sessions; see [Chat](/docs/console/chat). A
-  Companion 0.0.14 or older needs one install by hand to get
+- **Update the apps.** Chat, network traffic, file sizes and downloads,
+  connection modes and script time limits need NeoDesk Desktop 1.6.0-rc.2 or
+  NeoDesk Companion 0.0.15. Older apps keep connecting for remote sessions;
+  see [Apps and server versions](#apps-and-server-versions) for what they
+  lose. A Companion 0.0.14 or older needs one install by hand to get
   [updates from the server](/docs/console/companion#updates).
 - **Check the time zone.** `BILLING_TIMEZONE` is no longer read. The update
   carries it, or the billing zone saved under **Settings**, **Time**, over to
@@ -56,6 +57,51 @@ have the full list.
   [MCP](/docs/command-line/mcp).
 - **Off-site backups** need restic 0.18 or newer; see
   [Off-site recovery](/docs/operations/backup/offsite-recovery).
+
+## Apps and server versions
+
+Server 4.0 and the apps released with it name the units in the fields of the
+device protocol, such as `received_bps`, `size_bytes` and
+`timeout_seconds`, and send times as RFC 3339 text instead of Unix numbers. Neither side reads the old
+names, so an app and a server from different sides of this change lose some
+details. Remote sessions work in every combination.
+
+| App | Server 3.6.0 or 3.7.0-rc.1 | Server 4.0.0-rc.1 or newer |
+|-----|----------------------------|----------------------------|
+| NeoDesk Desktop 1.6.0-rc.1 or older, NeoDesk Companion 0.0.14 or older | Everything | Remote sessions, with the gaps below |
+| NeoDesk Desktop 1.6.0-rc.2 or newer, NeoDesk Companion 0.0.15 or newer | Remote sessions, with the gaps below | Everything |
+
+An older app on a 4.0 server:
+
+- The device panel shows no network traffic: no **Network** row and no
+  network chart.
+- **Files** in the device panel lists every file as 0 B, and a download stops
+  after the first 65 kB of the file.
+- A change of the **Connection mode** is refused by the app and shows as
+  **Rejected**.
+- Scripts in fleet runs get the app's default time limit of 5 minutes
+  instead of the one you set.
+- Chat doesn't open: the server refuses the app's chat protocol version 2.
+  See [Chat](/docs/console/chat).
+- The Companion shows the size of ticket files as 0 B.
+
+USB and drive rules need NeoDesk Desktop 1.6.0-rc.2 or NeoDesk Companion
+0.0.15 in any case; older apps don't follow them.
+
+A newer app on a 3.6.0 or 3.7.0-rc.1 server:
+
+- The device panel shows no network traffic.
+- **Processes** shows every process with 0 % CPU and no memory.
+- **Files** lists every file as 0 B, and a download stops after the first
+  65 kB.
+- A change of the **Connection mode** is refused by the app.
+- Scripts in fleet runs get the app's default time limit of 5 minutes.
+- Chat doesn't open: the app asks for chat protocol version 3, which these
+  servers don't have.
+- The Companion shows the size of ticket files as 0 B.
+
+These servers have no USB and drive rules for apps, so nothing is lost there.
+Update the server and the apps together, server first.
 
 ## Update a 3.6.0-rc.4 install
 
