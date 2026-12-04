@@ -63,8 +63,9 @@ nächsten Update prüft der installierte Server die Signatur selbst.
 | Option | Woher der Server kommt |
 |--------|------------------------|
 | `--channel dev` | Der Entwicklungs-Build. Die Installation behält diesen Kanal für spätere Updates. |
+| `--release <version>` | Mit `--binary`: das Release, aus dem die Datei stammt, etwa `4.0.0`. Nur dieses Release wird angesehen, und eine Datei, die es nicht aufführt, wird abgelehnt, bevor sie läuft. |
 | `--from-source` | Ein Build des Checkouts, in dem das Skript läuft, siehe [Aus dem Repository bauen](#build-from-the-repository). |
-| `--binary <file>` | Ein `neodesk-server`-Binary, das du schon hast. Ist seine Version ein Release, muss es zur signierten `SHA256SUMS` dieses Releases passen; jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `--skip-verify` prüft nichts. Wie du die Datei vorher selbst prüfst, steht unter [Einen Download selbst prüfen](#check-a-download). |
+| `--binary <file>` | Ein `neodesk-server`-Binary, das du schon hast. Bevor es läuft, sucht das Skript seinen SHA-256 in den signierten `SHA256SUMS` der neuesten Releases und prüft die Signatur der Liste. Eine Datei, die kein Release aufführt, läuft erst nach einer Warnung, um ihre Version zu lesen: Ist diese Version ein Release, wird die Datei abgelehnt; jedes andere Binary (ein eigener Build) wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `--skip-verify` prüft nichts. Wie du die Datei vorher selbst prüfst, steht unter [Einen Download selbst prüfen](#check-a-download). |
 
 ### Einen Download selbst prüfen {#check-a-download}
 

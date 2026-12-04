@@ -97,7 +97,7 @@ gültige Signatur ab.
 |-----------|------------------------|
 | `-Channel dev` | Der Entwicklungs-Build. Die Installation behält diesen Kanal für spätere Updates. |
 | `-FromSource` | Ein Build des Checkouts, in dem das Skript läuft, siehe [Aus dem Repository bauen](#build-from-the-repository). |
-| `-Binary <path>` | Eine `neodesk-server.exe`, die du schon hast. Ist ihre Version ein Release, muss sie zur `SHA256SUMS` dieses Releases passen (und zu deren Signatur, sobald ein Server installiert ist); jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `-SkipVerify` prüft nichts. Wie du die Datei vorher selbst prüfst, steht unter [Einen Download selbst prüfen](#check-a-download). |
+| `-Binary <path>` | Eine `neodesk-server.exe`, die du schon hast. Bevor sie läuft, sucht das Skript ihren SHA-256 in den `SHA256SUMS` der neuesten Releases (und prüft die Signatur der Liste, sobald ein Server installiert ist). Eine Datei, die kein Release aufführt, läuft erst nach einer Warnung, um ihre Version zu lesen: Ist diese Version ein Release, wird sie abgelehnt; jedes andere Binary wird mit dem Hinweis installiert, dass es nicht geprüft wurde. `-Release <version>` nennt das eine Release, das angesehen wird. `-SkipVerify` prüft nichts. Wie du die Datei vorher selbst prüfst, steht unter [Einen Download selbst prüfen](#check-a-download). |
 
 ### Einen Download selbst prüfen {#check-a-download}
 

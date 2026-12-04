@@ -108,8 +108,16 @@ the account `neodesk`. Run them as root.
    | `configuration_files` | Absolute paths of other files to keep, such as a reverse proxy's configuration. A restore puts them under `deployment/`. |
    | `environment_keys` | Names of variables from the server's environment to keep besides its env file. |
 
-4. Install the two systemd units. They are in the server's repository, in
-   `deploy/systemd/` of the release's tag:
+4. Check the two systemd units. An install by a `neodesk.sh` newer than
+   4.0.0-rc.2 has them in `/etc/systemd/system`, written with the install's
+   paths and the timer off. This shows them:
+
+   ```bash
+   systemctl cat neodesk-offsite-backup.service neodesk-offsite-backup.timer
+   ```
+
+   An older install doesn't have them; fetch them from `deploy/systemd/` of
+   the release's tag:
 
    ```bash
    v={{VERSION}}
@@ -119,9 +127,9 @@ the account `neodesk`. Run them as root.
    done
    ```
 
-   The service runs as `neodesk` in `/opt/neodesk`. It names the env file
-   `/opt/neodesk/.env`, but the Linux installer keeps it in
-   `/opt/NeoDeskConsole/.env`, so point it there in
+   The service runs as `neodesk` in `/opt/neodesk` and reads the env file
+   `/opt/NeoDeskConsole/.env`, where the Linux installer keeps it. An install
+   on other paths: set `NEODESK_ENV_FILE` in
    `/etc/neodesk/offsite-source.env`, which the service reads after its own
    settings:
 
