@@ -78,9 +78,12 @@ and its end in the tooltip, and a banner on its device page.
 
 A fleet task of type update, install, restart or script can hold the alerts of
 its devices while it runs: tick **Hold alerts for these devices while the task
-runs** when you create it. The window starts with the task and ends when its
-last device has reported, plus the grace time. It's ticked by default for
-update and restart tasks. See [Fleet tasks](/docs/console/fleet-tasks#tasks).
+runs** when you create or edit it. The task keeps the option, and each run
+opens its own window, whether it runs right away, once, on its schedule or
+through **Run now**. The window starts with the run and ends when its last
+device has reported, plus the grace time. A run while the window is still open
+adds its devices to it. It's ticked by default for update and restart tasks.
+See [Fleet tasks](/docs/console/fleet-tasks#tasks).
 
 ## Held alerts
 

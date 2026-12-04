@@ -84,11 +84,15 @@ auf seiner Geräteseite steht ein Hinweis.
 ## Fleet-Aufgaben
 
 Eine Fleet-Aufgabe vom Typ Aktualisierung, Installation, Neustart oder Skript
-kann die Alarme ihrer Geräte zurückhalten, solange sie läuft: Kreuze beim Anlegen
-**Alarme dieser Geräte zurückhalten, solange die Aufgabe läuft** an. Das
-Fenster beginnt mit der Aufgabe und endet, wenn sich ihr letztes Gerät
-gemeldet hat, plus die Karenzzeit. Bei Aktualisierungen und Neustarts ist es
-schon angekreuzt. Siehe [Fleet-Aufgaben](/docs/console/fleet-tasks#tasks).
+kann die Alarme ihrer Geräte zurückhalten, solange sie läuft: Kreuze beim
+Anlegen oder Bearbeiten **Alarme dieser Geräte zurückhalten, solange die
+Aufgabe läuft** an. Die Aufgabe behält die Einstellung, und jeder Lauf öffnet
+sein eigenes Fenster, ob sofort, einmal, nach ihrem Zeitplan oder über
+**Jetzt ausführen**. Das Fenster beginnt mit dem Lauf und endet, wenn sich
+sein letztes Gerät gemeldet hat, plus die Karenzzeit. Ein Lauf, während das
+Fenster noch offen ist, fügt ihm seine Geräte hinzu. Bei Aktualisierungen und
+Neustarts ist es schon angekreuzt. Siehe
+[Fleet-Aufgaben](/docs/console/fleet-tasks#tasks).
 
 ## Zurückgehaltene Alarme
 
