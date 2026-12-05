@@ -214,9 +214,9 @@ and the next one goes.
 A syslog target isn't switched off when deliveries fail. Its state on the
 **Forwarding** tab says since when it fails, and the delivery log lists each
 message with its result. With newline framing, NeoDesk ends each message
-with LF and records a permanent failure for a message over 65,535 bytes,
+with LF and records a permanent failure for a message over 65,000 bytes,
 including the header and excluding the final LF. Over UDP, the limit is
-65,000 bytes. After a size failure the next message can go out.
+the same. After a size failure the next message goes out.
 
 Over TCP and TLS, a message counts as delivered once NeoDesk has written it to
 the connection. A receiver that closed the connection is noticed before the

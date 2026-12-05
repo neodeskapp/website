@@ -112,7 +112,7 @@ für diese Nachrichten auf UTC ein.
 <109>Nov 29 22:18:31 NeoDesk neodesk: <message>
 ```
 
-Die Priorität ist die Facility mal 8 plus dem syslog-Schweregrad. Mit der
+Die Priorität ist die Facility mal 8 plus der syslog-Schweregrad. Mit der
 Standard-Facility hat eine fehlgeschlagene Anmeldung die Priorität `<109>`.
 
 | Schweregrad | Syslog | CEF | Ereignisse |
@@ -225,9 +225,9 @@ Ein syslog-Ziel wird nicht ausgeschaltet, wenn Zustellungen fehlschlagen. Sein
 Zustand auf dem Tab **Weiterleitung** sagt, seit wann es Störungen hat, und das
 Zustellprotokoll listet jede Nachricht mit ihrem Ergebnis. Bei
 Zeilenumbruch beendet NeoDesk jede Nachricht mit LF. Eine Nachricht mit
-mehr als 65.535 Byte einschließlich Header und ohne das abschließende LF
-wird als endgültig fehlgeschlagen eingetragen. Bei UDP liegt die Grenze
-bei 65.000 Byte. Danach kann die nächste Nachricht gesendet werden.
+mehr als 65.000 Byte einschließlich Header und ohne das abschließende LF
+wird als endgültig fehlgeschlagen eingetragen. Bei UDP gilt dieselbe
+Grenze. Nach einem solchen Fehler wird die nächste Nachricht gesendet.
 
 Über TCP und TLS gilt eine Nachricht als zugestellt, sobald NeoDesk sie in die
 Verbindung geschrieben hat. Hat der Empfänger die Verbindung geschlossen,
