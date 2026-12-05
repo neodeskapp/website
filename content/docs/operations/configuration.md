@@ -131,7 +131,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 |---|---|---|
 | `DATA_DIR` | `/app/data` in Docker, else `data` in the console folder | Where the console keeps its files: session secret, uploads, backups. |
 | `SESSION_SECRET` | made and saved in `DATA_DIR/.session_secret` | Signs the session cookie. Changing it signs everyone out. |
-| `SESSION_IDLE_TIMEOUT` | `1800000` | Milliseconds without activity before a console session ends (1 minute to 24 hours). |
+| `SESSION_IDLE_TIMEOUT` | `1800000` | Milliseconds without activity before a console session ends (1 minute to 24 hours). The server stores activity at most once a minute (every quarter of the timeout below 4 minutes), so a session can end up to that much earlier, never later. |
 | `SESSION_MAX_AGE` | `86400000` | Milliseconds after sign-in when a session ends anyway (5 minutes to 7 days). |
 | `SESSION_IDLE_WARN_MS` | `60000` | How long before the idle end the console warns. |
 | `SESSION_REMEMBER_MAX_AGE` | `2592000000` | Milliseconds a sign-in with **Remember me** lasts: its cookie outlives the browser, and the session ends this long after sign-in, without the idle end. At least `SESSION_MAX_AGE`, at most 90 days; `0` hides **Remember me**. |

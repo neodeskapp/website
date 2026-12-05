@@ -246,7 +246,7 @@ Ein Konto kann auf bis zu 10 Browsern und Geräten gleichzeitig angemeldet sein.
 | Variable | Standardwert | Bedeutung |
 | --- | --- | --- |
 | `SESSION_MAX_PER_USER` | nicht gesetzt | Konsolensitzungen pro Konto, 1 bis 1000, oder `0` für beliebig viele. Ist es gesetzt, entscheidet es statt **Eine Sitzung pro Konto**. |
-| `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, bis die Sitzung endet, 1 Minute bis 24 Stunden. |
+| `SESSION_IDLE_TIMEOUT` | `1800000` | Millisekunden ohne Aktivität, bis die Sitzung endet, 1 Minute bis 24 Stunden. Der Server speichert Aktivität höchstens einmal pro Minute (unter 4 Minuten nach jedem Viertel der Zeit), darum kann eine Sitzung bis zu so viel früher enden, nie später. |
 | `SESSION_MAX_AGE` | `86400000` | Millisekunden nach der Anmeldung, bis die Sitzung endet, 5 Minuten bis 7 Tage. |
 | `API_MAX_FAILED_ATTEMPTS` | `10` | Fehlgeschlagene Anmeldungen eines Kontos von einer Adresse, nach denen das Konto für diese Adresse gesperrt wird. |
 | `API_LOCKOUT_MINUTES` | `15` | Wie lange diese Sperre nach dem letzten Fehlversuch dauert. |
