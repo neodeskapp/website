@@ -17,9 +17,11 @@ The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release
 
 4.0.0-rc.1 changes interfaces that scripts and apps rely on, and 4.0.0-rc.2
 finishes that work. Update as below, then check these points; the release
-notes of [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1)
-and [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
-have the full list.
+notes of [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1),
+[4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
+and [4.0.0-rc.3](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.3)
+have the full list. NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18
+go with 4.0.0-rc.3.
 
 - **Update the apps.** Chat, network traffic, file sizes and downloads,
   connection modes and script time limits need NeoDesk Desktop 1.6.0-rc.2 or

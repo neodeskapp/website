@@ -33,9 +33,10 @@ Der Companion läuft auf drei Arten:
   dieses Fenster offen ist, und das Fenster sagt das. Unter Windows
   installiert sein Knopf **Installieren** ihn mit dem Server und der ID, die
   er hat; unter macOS zieht die Person ihn nach Programme. Das braucht
-  NeoDesk Companion 0.0.17 oder neuer. Ältere Companions und ein Companion,
-  den dein Server mit seinen Einstellungen eingebaut kompiliert, öffnen
-  stattdessen ein kleines Fenster mit der ID und dem Code.
+  NeoDesk Companion 0.0.17 oder neuer, und 0.0.18 oder neuer bei einem
+  Companion, den dein Server mit seinen Einstellungen eingebaut kompiliert.
+  Ältere Companions öffnen stattdessen ein kleines Fenster mit der ID und dem
+  Code.
 - **Installiert**, als Windows-Dienst mit einem Symbol im Infobereich. Er
   tritt deinem Server von selbst bei, erscheint unter **Geräte** und hält
   Nachrichten und Meine Tickets auch zwischen Sitzungen offen.

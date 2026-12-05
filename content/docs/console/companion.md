@@ -33,9 +33,9 @@ The Companion runs in three ways:
   computer only while that window is open, and the window says so. On
   Windows its **Install** button installs it with the server and ID it has;
   on macOS the person moves it to Applications. This needs NeoDesk Companion
-  0.0.17 or newer. Older Companions, and a Companion your server builds with
-  its settings compiled in, open a small window with the ID and the code
-  instead.
+  0.0.17 or newer, and 0.0.18 or newer for a Companion your server builds with
+  its settings compiled in. Older Companions open a small window with the ID
+  and the code instead.
 - **Installed**, as a Windows service with an icon in the notification area.
   It joins your server by itself, shows up under **Devices** and keeps
   Messages and My tickets open between sessions.
