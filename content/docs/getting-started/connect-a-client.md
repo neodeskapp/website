@@ -17,9 +17,10 @@ NeoDesk Desktop needs none of this typed in: an invite link from
 **Add a computer** installs it and joins the computer, see
 [Add a computer](/docs/console/add-a-computer). To install it without an
 invite, take the file for your system from the [download page](/download/).
-On Windows the apps need Windows 10 or 11, or Windows Server 2016 or newer.
-For Windows 7 and 8, [NeoDesk Client 1.5.0](https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0) is the last
-version.
+On Windows, NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18 and newer
+need Windows 10 or 11, or Windows Server 2016 or newer. For Windows 7 and 8,
+[NeoDesk Client 1.5.0](https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0) is the last version of
+Desktop, and NeoDesk Companion 0.0.17 the last of the Companion.
 
 NeoDesk Desktop has no ID server built in. Until an invite, a pairing code
 or its settings give it your server, it connects to no server, and it never
