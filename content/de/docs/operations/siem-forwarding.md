@@ -63,8 +63,8 @@ und die Ereignisse, die er bekommt. Die Adresse legt die Übertragung fest:
 
 | Adresse | Übertragung |
 |---|---|
-| `tls://<host>:6514` | TCP mit TLS (RFC 5425). Ohne Port: 6514 |
-| `tcp://<host>:514` | Einfaches TCP, jede Nachricht mit ihrer Länge davor (Octet Counting, RFC 6587). Ohne Port: 514 |
+| `tls://<host>:6514` | TCP mit TLS. Ohne Port: 6514 |
+| `tcp://<host>:514` | Einfaches TCP. Ohne Port: 514 |
 | `udp://<host>:514` | UDP, eine Nachricht pro Datagramm (RFC 5426). Ohne Port: 514 |
 
 Nimm TLS, wenn die Nachrichten durch ein Netz gehen, das du nicht
@@ -73,9 +73,8 @@ Zertifikate des Systems, oder gegen **CA-Zertifikate**, wenn du welche angibst,
 und verlangt TLS 1.2 oder neuer. Ein eigenes Client-Zertifikat sendet es
 nicht.
 
-Bei UDP lässt sich nicht feststellen, ob eine Nachricht angekommen ist: Eine
-Nachricht gilt als zugestellt, sobald sie gesendet ist, und eine, die länger
-als 65.000 Byte ist, wird aufgegeben.
+Bei UDP gilt eine Nachricht als zugestellt, sobald NeoDesk das Datagramm
+gesendet hat. Ob sie angekommen ist, prüfst du am Empfänger.
 
 Der Host ist ein Name oder eine IP-Adresse. Adressen aus privaten Bereichen
 gehen. Loopback-, Link-Local-, Multicast- und Cloud-Metadaten-Adressen werden
@@ -87,30 +86,47 @@ Netzwerkadresse der Maschine, nicht `127.0.0.1` oder `localhost`.
 | Einstellung | Schlüssel | Standard | Was sie tut |
 |---|---|---|---|
 | **Format** | `format` | `json` | `json` oder `cef`, siehe unten |
+| **Nachrichtenbegrenzung** | `framing` | `octet` | `octet` stellt jeder Nachricht über TCP oder TLS ihre Länge in Byte und ein Leerzeichen voran. Wähle `newline` für Empfänger, die eine Nachricht pro Zeile lesen, etwa einen Wazuh-4.x-Manager. UDP sendet eine Nachricht pro Datagramm und ignoriert diese Einstellung. |
+| **Syslog-Header** | `header` | `rfc5424` | Wähle `rfc5424`, wenn dein Empfänger es unterstützt. Wähle `rfc3164` für einen BSD-Syslog-Header mit Zeitstempel in UTC und dem Programmnamen `neodesk`. |
 | **Facility** | `facility` | `13` (log audit) | Die syslog-Facility, 0 bis 23 |
-| **App-Name** | `app_name` | `neodesk` | Das Feld APP-NAME, höchstens 48 Zeichen ohne Leerzeichen |
+| **App-Name** | `app_name` | `neodesk` | Das Feld APP-NAME im RFC-5424-Header, höchstens 48 Zeichen ohne Leerzeichen |
 | **Hostname** | `hostname` | der Name der Konsole (Branding) | Das Feld HOSTNAME, höchstens 255 Zeichen; Leerzeichen werden zu `_` |
 | **CA-Zertifikate** | `ca_pem` | Die Zertifikate des Systems | PEM-Zertifikate, auf die das Zertifikat des Empfängers zurückgehen muss. Nur TLS |
 | **Zertifikatsname** | `tls_server_name` | Der Host der Adresse | Der Name, den das Zertifikat des Empfängers tragen muss. Nur TLS |
 
 ### Die Nachricht {#the-message}
 
-Jede Nachricht hat einen Kopf nach RFC 5424 und danach das Ereignis:
+Mit **RFC 5424** enthält der Header den Zeitpunkt des Ereignisses in UTC
+mit sechs Nachkommastellen und den Ereignistyp als Message-ID.
 
 ```text quoted
 <PRI>1 <time> <host-name> <app-name> - <event-type> - <message>
 ```
 
-- `PRI` ist die Facility mal 8 plus der Schweregrad: 4 (warning) für
-  `signin.locked_out`, `signin.blocked` und `alert.raised`, 5 (notice) für
-  `signin.failed` und `signin.second_factor_failed`, 6 (informational) für den
-  Rest. Mit der Standard-Facility ist eine fehlgeschlagene Anmeldung `<109>`.
-- Die Zeit ist der Zeitpunkt des Ereignisses, in UTC mit sechs
-  Nachkommastellen der Sekunde, wie RFC 5424 es erlaubt. Bei einem
-  Audit-Eintrag ist es die Zeit des Eintrags.
-- Die Message-ID ist der Typ des Ereignisses, sodass ein Empfänger danach
-  filtern kann, ohne die Nachricht zu lesen. Strukturierte Daten gibt es
-  keine.
+Mit **RFC 3164** steht der Zeitstempel in UTC. Der Programmname lautet
+immer `neodesk`. Der Header enthält keine Zeitzone. Liest dein Empfänger
+diesen Zeitstempel normalerweise als Ortszeit, etwa bei rsyslog, stell ihn
+für diese Nachrichten auf UTC ein.
+
+```text quoted
+<109>Nov 29 22:18:31 NeoDesk neodesk: <message>
+```
+
+Die Priorität ist die Facility mal 8 plus der syslog-Schweregrad. Mit der
+Standard-Facility hat eine fehlgeschlagene Anmeldung die Priorität `<109>`.
+
+| Schweregrad | Syslog | CEF | Ereignisse |
+|---|---|---|---|
+| Kritisch | 2 | 10 | Ereignisse mit kritischem Schweregrad |
+| Warnung | 4 | 7 | Ereignisse mit Schweregrad Warnung, `signin.locked_out`, `signin.blocked` und `alert.raised` ohne Schweregrad |
+| Hinweis | 5 | 5 | `signin.failed` und `signin.second_factor_failed` ohne Schweregrad |
+| Information | 6 | 3 | Ereignisse mit Schweregrad Info und weitere Ereignisse ohne Schweregrad |
+
+`alert.raised` und `workflow.alert` verwenden den eigenen Schweregrad.
+`alert.summary` übernimmt den höchsten Schweregrad der enthaltenen Alarme.
+`alert.acknowledged` ist informativ und enthält den ursprünglichen
+Schweregrad in `event.data.severity` in JSON und `cs6` (`alertSeverity`) in
+CEF.
 
 ## JSON {#json}
 
@@ -152,8 +168,7 @@ ArcSight, QRadar und andere SIEMs lesen:
 CEF:0|NeoDesk|NeoDesk Server|<version>|<event-type>|<subject>|<severity>|<extension>
 ```
 
-Der Schweregrad ist 7 für die Warnungen, 5 für die Hinweise und 3 für den
-Rest. Die Erweiterung hat diese Schlüssel, jeden nur, wenn er einen Wert hat:
+Die Erweiterung hat diese Schlüssel, jeden nur, wenn er einen Wert hat:
 
 | Schlüssel | Inhalt |
 |---|---|
@@ -174,8 +189,23 @@ Rest. Die Erweiterung hat diese Schlüssel, jeden nur, wenn er einen Wert hat:
 | `request` | Die Seite der Konsole, zu der das Ereignis führt |
 | `cs4` (`deviceId`), `dhost` | Das Gerät, bei Geräte-Ereignissen |
 
-Jedes eigene Feld kommt mit seiner Beschriftung, etwa `cn1Label=chainSeq`. Ein
-neues Konto, wie es beim Empfänger ankam:
+Jedes eigene Feld kommt mit seiner Beschriftung, etwa `cn1Label=chainSeq`.
+Alarme, Tickets und Sitzungen enthalten weitere Felder.
+
+| Ereignis | Weitere Felder |
+|---|---|
+| Alarme | `msg` für die Alarmmeldung oder Zusammenfassung, `cs1` (`ruleId`), `cs2` (`alertId` oder `alerts`), `cs3` (`metric`), `cs5` (`reading`), `cs6` (`alertSeverity`) bei Bestätigungen, `start` für den Zeitpunkt der Auslösung, `suser` für die Person, die bestätigt hat, und `cnt` für die Anzahl in der Zusammenfassung |
+| Tickets | `msg` für die Beschreibung oder den Kommentar, `suser` für die Person, die das Ticket oder den Kommentar erstellt hat, `duser` für die zugewiesene Person, `cs1` (`ticketId`), `cs2` (`status`), `cs3` (`priority`), `cs5` (`category`) und `cs6` (`ticketDetails`) für Angaben zur Änderung und zum Kommentar |
+| Sitzungen | `suser` für den Benutzernamen, `shost` für den Namen des Quellgeräts, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`) und `cs3` (`transport`) |
+
+In CEF-Feldern werden Zeilenumbrüche und Steuerzeichen durch Leerzeichen
+ersetzt. Tabulatoren bleiben erhalten. Nach dem Maskieren sind für `msg`
+höchstens 1023 Byte und für jedes Feld von `cs1` bis `cs6` höchstens 4000
+Byte vorgesehen. Ein gekürzter Wert endet innerhalb dieser Grenze mit `…`.
+Wähle JSON für vollständige Ereignisdaten. Die Größenbegrenzung der
+Übertragung gilt weiter.
+
+Ein neues Konto, wie es beim Empfänger ankam:
 
 ```text quoted
 <110>1 2026-11-29T22:18:50.000000Z NeoDesk neodesk - audit.entry - CEF:0|NeoDesk|NeoDesk Server|{{VERSION}}|audit.entry|user_created|3|rt=1795990730000 externalId=evt_01a22963-b811-7b62-ba2f-9342641ed97f act=user_created suser=admin suid=1 duser=jane.doe duid=13 src=127.0.0.1 msg=Created user: jane.doe (operator) cn1Label=chainSeq cn1=122 cs1Label=entryHash cs1=57e05afcc0a89ab7029f7808ae5c2d38c91a63109fad710d395d0125e44c817d cs2Label=prevHash cs2=3e46be4e4b00115a24cb8f4acecf2c70f88bd42a2183339ba40b02fd1ac19474 request=https://desk.example.com/security-audit
@@ -193,7 +223,11 @@ ließ, wird aufgegeben, und das nächste geht.
 
 Ein syslog-Ziel wird nicht ausgeschaltet, wenn Zustellungen fehlschlagen. Sein
 Zustand auf dem Tab **Weiterleitung** sagt, seit wann es Störungen hat, und das
-Zustellprotokoll listet jede Nachricht mit ihrem Ergebnis.
+Zustellprotokoll listet jede Nachricht mit ihrem Ergebnis. Bei
+Zeilenumbruch beendet NeoDesk jede Nachricht mit LF. Eine Nachricht mit
+mehr als 65.000 Byte einschließlich Header und ohne das abschließende LF
+wird als endgültig fehlgeschlagen eingetragen. Bei UDP gilt dieselbe
+Grenze. Nach einem solchen Fehler wird die nächste Nachricht gesendet.
 
 Über TCP und TLS gilt eine Nachricht als zugestellt, sobald NeoDesk sie in die
 Verbindung geschrieben hat. Hat der Empfänger die Verbindung geschlossen,
@@ -218,6 +252,9 @@ hat drei Teile: **Aufbewahrung** und **Hash-Kette**, die die
   `tls://siem.example.com:6514`, in **Host** eingefügt, wird aufgeteilt.
 - **Format**: **JSON (das ganze Ereignis)** oder
   **CEF (Common Event Format)**.
+- **Nachrichtenbegrenzung** legt die Trennung der Nachrichten über TCP
+  und TLS fest. **Syslog-Header** legt das Headerformat für alle
+  Übertragungsarten fest.
 - **Ereignisse**: **Audit-Protokoll**, **Anmeldungen** und
   **Weitere Ereignisse**. Bei einem neuen Ziel sind das Audit-Protokoll und
   alle Anmeldungen angehakt.

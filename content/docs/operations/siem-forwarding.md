@@ -60,8 +60,8 @@ events it gets. The address picks the transport:
 
 | Address | Transport |
 |---|---|
-| `tls://<host>:6514` | TCP with TLS (RFC 5425). Without a port: 6514 |
-| `tcp://<host>:514` | Plain TCP, each message with its length in front (octet counting, RFC 6587). Without a port: 514 |
+| `tls://<host>:6514` | TCP with TLS. Without a port: 6514 |
+| `tcp://<host>:514` | Plain TCP. Without a port: 514 |
 | `udp://<host>:514` | UDP, one message per datagram (RFC 5426). Without a port: 514 |
 
 Use TLS when the messages cross a network you don't control. NeoDesk checks
@@ -69,8 +69,8 @@ the receiver's certificate against the system's certificates, or against
 **CA certificates** when you give some, and wants TLS 1.2 or newer. It sends
 no client certificate of its own.
 
-UDP can't tell whether a message arrived: a message counts as delivered when
-it was sent, and one longer than 65,000 bytes is given up.
+UDP counts a message as delivered when it sends the datagram. Check the
+receiver to see whether it arrived.
 
 The host is a name or an IP address. Addresses in private ranges are fine.
 Loopback, link-local, multicast and cloud metadata addresses are refused, so a
@@ -82,28 +82,46 @@ receiver on the NeoDesk server itself needs the machine's network address, not
 | Setting | Key | Default | What it does |
 |---|---|---|---|
 | **Format** | `format` | `json` | `json` or `cef`, see below |
+| **Framing** | `framing` | `octet` | `octet` prefixes each TCP or TLS message with its length in bytes and a space. Choose `newline` for receivers that read one message per line, such as a Wazuh 4.x manager. UDP sends one message per datagram and ignores this setting. |
+| **Syslog header** | `header` | `rfc5424` | Choose `rfc5424` for receivers that support it. Choose `rfc3164` for a BSD syslog header with a UTC timestamp and the program name `neodesk`. |
 | **Facility** | `facility` | `13` (log audit) | The syslog facility, 0 to 23 |
-| **App name** | `app_name` | `neodesk` | The APP-NAME field, at most 48 characters without spaces |
+| **App name** | `app_name` | `neodesk` | The RFC 5424 APP-NAME field, at most 48 characters without spaces |
 | **Host name** | `hostname` | the console's name (Branding) | The HOSTNAME field, at most 255 characters; spaces become `_` |
 | **CA certificates** | `ca_pem` | The system's certificates | PEM certificates the receiver's certificate must chain to. TLS only |
 | **Certificate name** | `tls_server_name` | The address's host | The name the receiver's certificate must carry. TLS only |
 
 ### The message
 
-Every message has an RFC 5424 header and the event after it:
+With **RFC 5424**, the header includes the event time in UTC with six
+fractional digits and the event type as the message ID.
 
 ```text quoted
 <PRI>1 <time> <host-name> <app-name> - <event-type> - <message>
 ```
 
-- `PRI` is the facility times 8 plus the severity: 4 (warning) for
-  `signin.locked_out`, `signin.blocked` and `alert.raised`, 5 (notice) for
-  `signin.failed` and `signin.second_factor_failed`, 6 (informational) for
-  the rest. With the default facility, a failed sign-in is `<109>`.
-- The time is when the event happened, in UTC with six decimals of the
-  second, as RFC 5424 allows. For an audit entry it is the entry's time.
-- The message ID is the event type, so a receiver can filter on it without
-  reading the message. There is no structured data.
+With **RFC 3164**, the timestamp is in UTC and the program tag is always
+`neodesk`. The header carries no time zone. Configure the receiver to
+interpret this timestamp as UTC if it normally assumes local time, as
+rsyslog does.
+
+```text quoted
+<109>Nov 29 22:18:31 NeoDesk neodesk: <message>
+```
+
+The priority is the facility times 8 plus the syslog severity. With the
+default facility, a failed sign-in has priority `<109>`.
+
+| Severity | Syslog | CEF | Events |
+|---|---|---|---|
+| Critical | 2 | 10 | Events with critical severity |
+| Warning | 4 | 7 | Events with warning severity, `signin.locked_out`, `signin.blocked`, and `alert.raised` without a severity |
+| Notice | 5 | 5 | `signin.failed` and `signin.second_factor_failed` without a severity |
+| Informational | 6 | 3 | Events with info severity and other events without a severity |
+
+`alert.raised` and `workflow.alert` use their own severity. `alert.summary`
+uses the highest severity among its alerts. `alert.acknowledged` is
+informational and carries the original severity in `event.data.severity`
+in JSON and `cs6` (`alertSeverity`) in CEF.
 
 ## JSON
 
@@ -143,8 +161,7 @@ ArcSight, QRadar and other SIEMs read:
 CEF:0|NeoDesk|NeoDesk Server|<version>|<event-type>|<subject>|<severity>|<extension>
 ```
 
-The severity is 7 for the warnings, 5 for the notices and 3 for the rest. The
-extension has these keys, each only when it has a value:
+The extension has these keys, each only when it has a value:
 
 | Key | What it holds |
 |---|---|
@@ -165,8 +182,21 @@ extension has these keys, each only when it has a value:
 | `request` | The console page the event leads to |
 | `cs4` (`deviceId`), `dhost` | The device, for device events |
 
-Each custom field comes with its label, such as `cn1Label=chainSeq`. A new
-account, as it reached the receiver:
+Each custom field comes with its label, such as `cn1Label=chainSeq`. Alerts,
+tickets and sessions also carry event-specific fields.
+
+| Event | Additional fields |
+|---|---|
+| Alerts | `msg` for the alert message or summary, `cs1` (`ruleId`), `cs2` (`alertId` or `alerts`), `cs3` (`metric`), `cs5` (`reading`), `cs6` (`alertSeverity`) for acknowledgements, `start` for trigger time, `suser` for the person who acknowledged, and `cnt` for the summary count |
+| Tickets | `msg` for the description or comment, `suser` for the creator or comment author, `duser` for the assignee, `cs1` (`ticketId`), `cs2` (`status`), `cs3` (`priority`), `cs5` (`category`), and `cs6` (`ticketDetails`) for change and comment metadata |
+| Sessions | `suser` for the username, `shost` for the source device name, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`), and `cs3` (`transport`) |
+
+CEF fields replace line breaks and control characters with spaces and keep
+tabs. After escaping, `msg` is limited to 1023 bytes and each of `cs1` through
+`cs6` to 4000 bytes. A shortened value ends in `…` within the limit. Use JSON
+for complete event data, subject to the transport's message size limit.
+
+A new account, as it reached the receiver:
 
 ```text quoted
 <110>1 2026-11-29T22:18:50.000000Z NeoDesk neodesk - audit.entry - CEF:0|NeoDesk|NeoDesk Server|{{VERSION}}|audit.entry|user_created|3|rt=1795990730000 externalId=evt_01a22963-b811-7b62-ba2f-9342641ed97f act=user_created suser=admin suid=1 duser=jane.doe duid=13 src=127.0.0.1 msg=Created user: jane.doe (operator) cn1Label=chainSeq cn1=122 cs1Label=entryHash cs1=57e05afcc0a89ab7029f7808ae5c2d38c91a63109fad710d395d0125e44c817d cs2Label=prevHash cs2=3e46be4e4b00115a24cb8f4acecf2c70f88bd42a2183339ba40b02fd1ac19474 request=https://desk.example.com/security-audit
@@ -183,7 +213,10 @@ and the next one goes.
 
 A syslog target isn't switched off when deliveries fail. Its state on the
 **Forwarding** tab says since when it fails, and the delivery log lists each
-message with its result.
+message with its result. With newline framing, NeoDesk ends each message
+with LF and records a permanent failure for a message over 65,000 bytes,
+including the header and excluding the final LF. Over UDP, the limit is
+the same. After a size failure the next message goes out.
 
 Over TCP and TLS, a message counts as delivered once NeoDesk has written it to
 the connection. A receiver that closed the connection is noticed before the
@@ -206,6 +239,8 @@ parts: **Retention** and **Hash chain**, which the
   **Host** and **Port**. Pasting a whole address such as
   `tls://siem.example.com:6514` into **Host** splits it up.
 - **Format**: **JSON (the whole event)** or **CEF (Common Event Format)**.
+- **Framing** sets the message boundary for TCP and TLS. **Syslog header** sets
+  the header format for all transports.
 - **Events**: **Audit log**, **Sign-ins** and **Other events**. A new target
   has the audit log and all sign-ins ticked.
 - **More**: **Facility**, **App name**, **Host name**, and for TLS
