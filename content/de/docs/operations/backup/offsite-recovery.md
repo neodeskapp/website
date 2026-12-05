@@ -120,8 +120,13 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
 
    Eine Installation, die von 4.0.0-rc.2 oder älter aktualisiert wurde, hat
    sie noch nicht, weil dieses Update noch den alten Installer ausgeführt hat.
-   Führe `sudo neodesk-setup --update` noch einmal aus, oder hol sie aus
-   `deploy/systemd/` des Tags des Release:
+   Führe das Update noch einmal aus:
+
+   ```bash
+   sudo neodesk-setup --update
+   ```
+
+   Oder hol sie aus `deploy/systemd/` des Tags des Release:
 
    ```bash
    v={{VERSION}}

@@ -117,9 +117,13 @@ the account `neodesk`. Run them as root.
    ```
 
    An install updated from 4.0.0-rc.2 or older doesn't have them yet,
-   because that update still ran the old installer. Run
-   `sudo neodesk-setup --update` once more, or fetch them from
-   `deploy/systemd/` of the release's tag:
+   because that update still ran the old installer. Run the update once more:
+
+   ```bash
+   sudo neodesk-setup --update
+   ```
+
+   Or fetch them from `deploy/systemd/` of the release's tag:
 
    ```bash
    v={{VERSION}}
