@@ -108,7 +108,7 @@ den ganzen Befehl.
 |---|---|---|
 | `SERVER` | Der ID-Server, Hostname und optional der Port | Ja, für eine stille Installation |
 | `KEY` | Der öffentliche Schlüssel des Servers | Ja, für eine stille Installation |
-| `API` | Die API-Adresse. Ohne sie nimmt die App `https://` und den Host von `SERVER`. | Nein |
+| `API` | Die API-Adresse. Ohne sie nimmt die App `https://` und den Host von `SERVER`. Ein Port in einer `https://`-Adresse bleibt erhalten, `https://desk.example.com:21114` geht also an 21114. | Nein |
 | `TOKEN` | Ein Rollout-Token oder ein Token für einen Computer | Auf Servern im Modus **Verwaltet** und **Gesperrt** |
 | `GROUP` | Ein Ordner, als ID oder Name. Der eigene Ordner des Tokens hat Vorrang. | Nein |
 
@@ -164,6 +164,33 @@ ID, seinen Server und seine Einstellungen.
 
 Ein installierter Companion zählt als Gerät, auch für die Gerätegrenze
 eines Tenants.
+
+### Neben NeoDesk Desktop {#next-to-neodesk-desktop}
+
+Der Companion und NeoDesk Desktop lassen sich auf demselben Computer
+installieren. Jede App hat eine eigene ID, und der Computer erscheint unter
+**Geräte** als zwei Geräte mit demselben Hostnamen.
+
+- Ein neuer Companion nimmt seine eigene ID. Ein Companion, der allein
+  installiert ist, behält seine ID, auch über Updates.
+- Wird Desktop neben einem Companion installiert, der die ID des Computers
+  hat, wechselt der Companion zu seiner eigenen ID und bittet den Server, sein
+  Gerät dorthin zu verschieben. Das Gerät behält seinen Namen, seinen Ordner,
+  seine Richtlinien und seinen Token. Desktop tritt dann als neues Gerät bei
+  und wartet im Modus **Verwaltet** wie jedes andere auf die Genehmigung.
+- Hatte Desktop die ID des Computers zuerst, tritt der Companion als neues
+  Gerät bei und braucht unter Umständen seine Einladung noch einmal.
+- Eine Anmeldung in Desktop macht dieses Konto nicht zum Besitzer des
+  Companion-Geräts, und eine Strategie, die einer der beiden Apps zugewiesen
+  ist, erreicht die andere nicht.
+- Jede App hat ihren eigenen Dienst, unter Windows eigene Dienst-Pipes und
+  unter macOS und Linux eigene launchd-Jobs und Sockets. Installieren,
+  Aktualisieren oder Entfernen der einen lässt die andere weiterlaufen.
+- `neodesk://`-Links: Unter Windows öffnet Desktop sie und reicht
+  Support-Einladungen, Beitritte, **Hilfe holen** und **Meine Tickets** an den
+  Companion weiter. Ist nur der Companion installiert, öffnet er sie selbst.
+  Auf einem Mac, wo macOS jede der beiden Apps starten kann, reicht jede App
+  die Links der anderen weiter.
 
 ## Updates {#updates}
 
@@ -226,7 +253,7 @@ Companions der Gruppe mit dem aktuellen Release das ältere installieren; die
 Zeile sagt, ab welcher Version der Rollback freigegeben ist.
 
 Unter macOS aktualisiert sich der Companion über seinen Hintergrunddienst,
-denselben, den NeoDesk Desktop dort nutzt. Sein Fenster bietet mit
+der eigene launchd-Jobs neben denen von NeoDesk Desktop hat. Sein Fenster bietet mit
 **Installieren** an, den Dienst zu installieren, und fragt dafür nach dem
 Passwort eines Administrators. Mit einem Werkzeug zur Geräteverwaltung führst
 du stattdessen das hier als root aus, ohne Passwort:

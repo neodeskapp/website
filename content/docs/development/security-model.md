@@ -37,6 +37,8 @@ On TCP, the ID server begins with a key exchange that RustDesk clients from 1.2 
 2. The client checks the signature, encrypts a fresh symmetric key with NaCl box to the server's key, and sends it with its own public key.
 3. From then on every message is encrypted with NaCl secretbox (XSalsa20 and Poly1305). The nonce is a counter that goes up by one per message.
 
+With key exchange version 1, which the server offers and current NeoDesk apps and RustDesk clients pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Settings**, **Joining** refuses clients below a version; see [Join requests](/docs/console/enrollment).
+
 Because the Curve25519 key belongs to the connection, a leaked `id_ed25519` doesn't open recorded connections. A client that sends anything other than the key exchange first is served without encryption. Messages over UDP are never encrypted.
 
 ### TLS
@@ -51,7 +53,9 @@ The ID server's and the relay's WebSockets accept the origins in `WS_ALLOWED_ORI
 
 - **Who may start one.** For each connection request the ID server works out which registered device is asking, or refuses. See [Who may start a session](/docs/development/rustdesk-compatibility#who-may-start-a-session) for the order of the checks.
 - **The relay.** The ID server records the UUID of each relay session it authorizes, with the two devices, before either reaches the relay. The relay pairs only those UUIDs, once each; a UUID that was used can't be authorized again until it expires. These tickets live only in the process's memory, which is why the ID server and the relay can't run apart. After pairing the relay copies bytes between the two ends without reading them, and closes a pair that is silent for 30 seconds.
-- **The session.** The two clients encrypt the session between themselves; the relay has no key for it.
+- **The session.** The two clients encrypt the session between themselves; the relay has no key for it. With key exchange version 1 on both sides, each direction has its own key, as on the ID server connection.
+- **The device's identity.** The controlling app checks the device's ID and key that the server signed. When a server key is set and that check fails, NeoDesk Desktop ends the connection instead of going on without encryption. A stock RustDesk device whose new key its server hasn't taken yet gets one refused attempt: it registers its key again, and the next attempt is encrypted.
+- **No unencrypted sessions.** An installed NeoDesk app refuses every connection that can't be encrypted and tells the controller why. That includes direct IP access, which is never encrypted, so it doesn't reach an installed app. A NeoDesk app that runs without being installed still takes such a connection after NeoDesk Desktop asked the operator.
 - **NeoDesk Viewer**, which runs in the browser. It never presses Ctrl+C on the device by itself, and files come from the device only when the operator copies them there.
 
 ### The browser's bridge

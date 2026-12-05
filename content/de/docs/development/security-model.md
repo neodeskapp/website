@@ -36,6 +36,8 @@ Beim ersten Start erzeugt der Server ein Ed25519-Schlüsselpaar: `id_ed25519` en
 2. Der Client prüft die Signatur, verschlüsselt einen frischen symmetrischen Schlüssel mit NaCl box an den Schlüssel des Servers und schickt ihn zusammen mit seinem eigenen öffentlichen Schlüssel.
 3. Ab dann ist jede Nachricht mit NaCl secretbox (XSalsa20 und Poly1305) verschlüsselt. Die Nonce ist ein Zähler, der pro Nachricht um eins steigt.
 
+Mit Schlüsselaustausch Version 1, den der Server anbietet und aktuelle NeoDesk-Apps und RustDesk-Clients wählen, hat jede Richtung einen eigenen Schlüssel, abgeleitet aus dem symmetrischen Schlüssel und beiden Verbindungsschlüsseln mit BLAKE2b mit Schlüssel (keyed BLAKE2b). So wird kein Paar aus Schlüssel und Nonce in beide Richtungen benutzt. Der Server signiert die Version, die er anbietet, also kann niemand dazwischen einen Client auf das alte Verfahren herunterhandeln. Ein Client, der Version 0 wählt, bekommt wie bisher einen Schlüssel für beide Richtungen. **Ältester Schlüsselaustausch** unter **Einstellungen**, **Beitritt** weist Clients unter einer Version ab; siehe [Beitrittsanfragen](/docs/console/enrollment).
+
 Weil der Curve25519-Schlüssel zur Verbindung gehört, öffnet ein geleaktes `id_ed25519` keine aufgezeichneten Verbindungen. Ein Client, der zuerst etwas anderes als den Schlüsselaustausch schickt, wird ohne Verschlüsselung bedient. Nachrichten über UDP werden nie verschlüsselt.
 
 ### TLS {#tls}
@@ -50,7 +52,9 @@ Die WebSockets des ID-Servers und des Relays akzeptieren die Origins in `WS_ALLO
 
 - **Wer eine starten darf.** Für jede Verbindungsanfrage ermittelt der ID-Server, welches registrierte Gerät fragt, oder er lehnt ab. Die Reihenfolge der Prüfungen steht unter [Wer eine Sitzung starten darf](/docs/development/rustdesk-compatibility#who-may-start-a-session).
 - **Das Relay.** Der ID-Server hält die UUID jeder Relay-Sitzung, die er autorisiert, zusammen mit den beiden Geräten fest, bevor eines davon das Relay erreicht. Das Relay führt nur diese UUIDs zusammen, jede einmal; eine benutzte UUID kann erst nach ihrem Ablauf wieder autorisiert werden. Diese Tickets liegen nur im Speicher des Prozesses, deshalb können ID-Server und Relay nicht getrennt laufen. Nach dem Zusammenführen kopiert das Relay Bytes zwischen den beiden Enden, ohne sie zu lesen, und schließt ein Paar, das 30 Sekunden lang still ist.
-- **Die Sitzung.** Die beiden Clients verschlüsseln die Sitzung untereinander; das Relay hat keinen Schlüssel dafür.
+- **Die Sitzung.** Die beiden Clients verschlüsseln die Sitzung untereinander; das Relay hat keinen Schlüssel dafür. Mit Schlüsselaustausch Version 1 auf beiden Seiten hat jede Richtung ihren eigenen Schlüssel, wie bei der Verbindung zum ID-Server.
+- **Die Identität des Geräts.** Die steuernde App prüft die ID und den Schlüssel des Geräts, die der Server signiert hat. Ist ein Server-Schlüssel eingetragen und scheitert diese Prüfung, beendet NeoDesk Desktop die Verbindung, statt ohne Verschlüsselung weiterzumachen. Ein normales RustDesk-Gerät, dessen neuen Schlüssel sein Server noch nicht übernommen hat, bekommt einen abgewiesenen Versuch: Es registriert seinen Schlüssel neu, und der nächste Versuch ist verschlüsselt.
+- **Keine unverschlüsselten Sitzungen.** Eine installierte NeoDesk-App weist jede Verbindung ab, die sich nicht verschlüsseln lässt, und sagt der steuernden Seite, warum. Dazu gehört der direkte Zugriff über die IP-Adresse, der nie verschlüsselt ist; er erreicht eine installierte App also nicht. Eine NeoDesk-App, die ohne Installation läuft, nimmt eine solche Verbindung weiter an, nachdem NeoDesk Desktop die bedienende Person gefragt hat.
 - **NeoDesk Viewer**, der im Browser läuft. Er drückt auf dem Gerät nie von sich aus Strg+C, und Dateien kommen nur dann vom Gerät, wenn der Operator sie dorthin kopiert.
 
 ### Die Brücke für den Browser {#the-browsers-bridge}

@@ -1129,7 +1129,8 @@
 		"nobody-signed-in",
 		"in-the-audit-log",
 		"updates",
-		"pilot-groups"
+		"pilot-groups",
+		"next-to-neodesk-desktop"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",

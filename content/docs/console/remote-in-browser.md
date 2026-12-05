@@ -79,6 +79,8 @@ While the password form shows, the Viewer already asks the device without a pass
 
 When a computer that shares several Windows sessions asks which one to show, the Viewer takes the one that is current on the computer, so the picture comes without a question. **Windows sessions** under **Keyboard** switches to another.
 
+When the person at a Windows computer works over Remote Desktop, the computer's own screen shows the sign-in screen. If exactly one person is signed in over Remote Desktop and nobody at the computer itself, a current NeoDesk app shows that person's desktop, and the person gets the notification and the session bar there, where they can allow, chat and stop the session. The sign-in screen stays one choice away under **Windows sessions**. With nobody signed in, someone at the computer itself, or several people over Remote Desktop, nothing changes.
+
 For a RustDesk device, the Viewer stops before it sends a password if the connection to the device can't be secured. **Session info** shows whether a running session is end-to-end encrypted.
 
 ## During a session
