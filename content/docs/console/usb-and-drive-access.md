@@ -58,16 +58,16 @@ NeoDesk Desktop, and NeoDesk Companion on macOS and Linux, follow the rules
 only from a server they reach over HTTPS. NeoDesk Companion on Windows and
 NeoDesk Headless follow them over HTTP too.
 
-Apps released after NeoDesk Desktop 1.6.0-rc.2 and NeoDesk Companion 0.0.15
-check disk encryption, limit CPU and memory on Linux, take USB drives plugged
+NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.16 and newer check
+disk encryption, limit CPU and memory on Linux, take USB drives plugged
 in already offline on Windows and refuse the rules below that would lock
 people out. Older ones report disk encryption and the usage limits as not
 supported.
 
-Apps released after NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.17
-follow the monitor rules and report the drives the log switches ask for. The
-drive reports also need a server released after 4.0.0-rc.2. Older apps report
-the monitor rules as not supported and report no drives.
+NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18 and newer follow
+the monitor rules and report the drives the log switches ask for. The drive
+reports also need server 4.0.0-rc.3 or newer. Older apps report the monitor
+rules as not supported and report no drives.
 
 The same apps follow **Make disks read-only**, **Hidden partitions**,
 **Watch disk health (S.M.A.R.T.)**, the CPU and memory limits on Windows, the

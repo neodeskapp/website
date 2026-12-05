@@ -57,17 +57,17 @@ NeoDesk Desktop und NeoDesk Companion unter macOS und Linux halten die Regeln
 nur von einem Server ein, den sie über HTTPS erreichen. NeoDesk Companion
 unter Windows und NeoDesk Headless halten sie auch über HTTP ein.
 
-Apps, die nach NeoDesk Desktop 1.6.0-rc.2 und NeoDesk Companion 0.0.15
-erschienen sind, prüfen die Festplattenverschlüsselung, begrenzen unter Linux
+NeoDesk Desktop ab 1.6.0-rc.3 und NeoDesk Companion ab 0.0.16 prüfen die
+Festplattenverschlüsselung, begrenzen unter Linux
 CPU und Speicher, nehmen unter Windows schon eingesteckte USB-Laufwerke vom
 Netz und lehnen die Regeln unten ab, die jemanden aussperren würden. Ältere
 melden die Festplattenverschlüsselung und die Nutzungsgrenzen als nicht
 unterstützt.
 
-Apps, die nach NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.17
-erschienen sind, halten die Regeln für Monitore ein und melden die Laufwerke,
-die die Protokoll-Schalter verlangen. Die Meldungen der Laufwerke brauchen
-außerdem einen Server, der nach 4.0.0-rc.2 erschienen ist. Ältere Apps melden
+NeoDesk Desktop ab 1.6.0-rc.4 und NeoDesk Companion ab 0.0.18 halten die
+Regeln für Monitore ein und melden die Laufwerke, die die Protokoll-Schalter
+verlangen. Die Meldungen der Laufwerke brauchen außerdem den Server ab
+4.0.0-rc.3. Ältere Apps melden
 die Regeln für Monitore als nicht unterstützt und melden keine Laufwerke.
 
 Dieselben Apps halten **Festplatten schreibgeschützt machen**,
