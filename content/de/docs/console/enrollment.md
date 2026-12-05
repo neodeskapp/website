@@ -28,7 +28,7 @@ Eine Installation, die von einer Version ohne diese Prüfung aktualisiert wurde,
 
 ### Ältester Schlüsselaustausch {#oldest-key-exchange}
 
-Jede Sitzung und jede Verbindung einer App zum Server beginnt mit einem Schlüsselaustausch, der die Verschlüsselung einrichtet. Im ursprünglichen Verfahren (Version 0) nutzen beide Richtungen einer Sitzung denselben Schlüssel. Version 1 gibt jeder Richtung ihren eigenen. Aktuelle NeoDesk-Apps und RustDesk ab 1.5.0 nutzen Version 1 mit dem Server und untereinander; ältere Apps wie NeoDesk Desktop 1.6.0-rc.3 kennen nur Version 0.
+Jede Sitzung und jede Verbindung einer App zum Server beginnt mit einem Schlüsselaustausch, der die Verschlüsselung einrichtet. Im ursprünglichen Verfahren (Version 0) nutzen beide Richtungen einer Sitzung denselben Schlüssel. Version 1 gibt jeder Richtung ihren eigenen. NeoDesk Desktop ab 1.6.0-rc.4, NeoDesk Companion ab 0.0.18 und RustDesk ab 1.5.0 nutzen Version 1 mit dem Server und untereinander; ältere Apps wie NeoDesk Desktop 1.6.0-rc.3 und NeoDesk Companion 0.0.17 kennen nur Version 0.
 
 **Einstellungen**, **Beitritt**, **Ältester Schlüsselaustausch** legt die älteste Version fest, die der Server noch annimmt. **Version 0, jede App** ist die Voreinstellung und ändert nichts. Mit **Version 1**:
 
@@ -40,7 +40,7 @@ Die Einstellung gilt ab der nächsten Verbindung; offene Sitzungen bleiben.
 
 Bevor du sie erhöhst, schau dir die Liste unter der Auswahl an. Sie zeigt die Geräte, die sich zuletzt mit einer älteren Version als der gewählten verbunden haben, mit ihrer App-Version und wann der Server sie gesehen hat. Normale RustDesk-Clients stehen auch darin. Darunter zählt eine Zeile die Geräte, bei denen der Server noch keine Version gesehen hat: Ältere Apps, die sich nur melden und nie eine Sitzung über diesen Server starten, bleiben unsichtbar. Prüfe ihre App-Version also vorher unter **Geräte**.
 
-Die Einstellung betrifft die Verschlüsselung des Kanals einer App zum Server. Eine App ohne Server-Schlüssel in ihren Einstellungen spricht ohne diesen Kanal mit dem Server, also weist der Server sie nicht wegen ihrer Version ab. Eine aktuelle NeoDesk-App weist sie als gesteuerter Computer ab, und [Server-Schlüssel](#server-key) weist Clients ohne den Schlüssel schon am Server ab.
+Die Einstellung betrifft die Verschlüsselung des Kanals einer App zum Server. Eine App ohne Server-Schlüssel in ihren Einstellungen spricht ohne diesen Kanal mit dem Server, also weist der Server sie nicht wegen ihrer Version ab. Eine NeoDesk-App ab diesen Versionen weist sie als gesteuerter Computer ab, und [Server-Schlüssel](#server-key) weist Clients ohne den Schlüssel schon am Server ab.
 
 ### Ein Computer oder viele {#token-kinds}
 

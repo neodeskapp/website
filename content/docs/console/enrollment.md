@@ -29,7 +29,7 @@ An install upgraded from a version without this check keeps accepting devices th
 
 ### Oldest key exchange {#oldest-key-exchange}
 
-Every session and every app's connection to the server starts with a key exchange, which sets up the encryption. In the original scheme (version 0) both directions of a session use the same key. Version 1 gives each direction its own key. Current NeoDesk apps and RustDesk 1.5.0 and newer use version 1 with the server and with each other; older apps, such as NeoDesk Desktop 1.6.0-rc.3, know only version 0.
+Every session and every app's connection to the server starts with a key exchange, which sets up the encryption. In the original scheme (version 0) both directions of a session use the same key. Version 1 gives each direction its own key. NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk from 1.5.0 use version 1 with the server and with each other; older apps, such as NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion 0.0.17, know only version 0.
 
 **Settings**, **Joining**, **Oldest key exchange** sets the oldest version the server still accepts. **Version 0, every app** is the default and changes nothing. With **Version 1**:
 
@@ -41,7 +41,7 @@ The setting applies to the next connection; sessions that are open stay.
 
 Before you raise it, look at the list under the choice. It shows the devices that last connected with an older version than the one chosen, with their app version and when the server saw them. Stock RustDesk clients are listed too. Below it, a line counts the devices the server hasn't seen connect with a version yet: older apps that only check in and never start a session through this server stay unseen, so check their app version under **Devices** first.
 
-The setting is about the encryption of the app's channel to the server. An app that has no server key in its settings talks to the server without that channel, so the server doesn't refuse it for its version. A current NeoDesk app refuses it as the controlled computer, and [Server key](#server-key) refuses clients without the key at the server.
+The setting is about the encryption of the app's channel to the server. An app that has no server key in its settings talks to the server without that channel, so the server doesn't refuse it for its version. A NeoDesk app from those versions on refuses it as the controlled computer, and [Server key](#server-key) refuses clients without the key at the server.
 
 ### One computer or many {#token-kinds}
 
