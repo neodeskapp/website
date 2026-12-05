@@ -113,6 +113,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/session/caller`
 - `POST /api/nd/shell/caller`
 - `POST /api/nd/resource-policy/report`
+- `POST /api/nd/resource-policy/events`
 - `POST /api/tickets/nd`
 - `PUT /api/nd/smtp`
 - `POST /api/nd/rules/{id}/pause`
@@ -142,6 +143,10 @@ For the sign-in page: whether SAML and password sign-in are on.
 Making API tokens needs a browser session: a token never makes another token.
 
 - `POST /api/panel/api-tokens`
+
+NeoDesk Desktop asks for a mail when the device it restarts is back online, with its own sign-in.
+
+- `POST /api/restart-notice`
 
 NeoDesk Desktop's sign-in is allowed or denied by a person in the browser, on the page the app opens; the console refuses API tokens there.
 
@@ -298,6 +303,10 @@ The RustDesk client API: desktop clients call it with their own sign-in.
 - `PUT /api/ab/tag/rename/{guid}`
 - `PUT /api/ab/tag/update/{guid}`
 
+The browser viewer asks to be told when the device it restarts is back online; it belongs to the session that sends the restart.
+
+- `POST /api/devices/{id}/restart-notice`
+
 The browser viewer starts its recording here while it records a session; use the console.
 
 - `POST /api/recordings`
@@ -432,6 +441,7 @@ The same route at the /api/nd address the old console also served; the command l
 - `POST /api/nd/transfer`
 - `POST /api/nd/transfers/{id}/cancel`
 - `POST /api/nd/api/nd/resource-policy/report`
+- `POST /api/nd/api/nd/resource-policy/events`
 - `PUT /api/nd/api/panel/fleet/resources/{orgId}/{resourceId}`
 - `PUT /api/nd/api/panel/fleet/tasks/{taskId}`
 - `PUT /api/nd/api/panel/fleet/workflows/{workflowId}`

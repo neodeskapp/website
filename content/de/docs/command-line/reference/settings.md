@@ -1,6 +1,6 @@
 ---
 title: neodesk settings
-description: 55 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
+description: 57 Befehle. Einstellungen des Servers: Mail, Anmeldung, Adressen, Registrierung, Sitzungen.
 order: 54
 quoted: true
 ---
@@ -345,6 +345,36 @@ Needs server.config; changes something: needs a token with read and write access
 ```bash quoted
 neodesk settings inactive-accounts-set --days 90
 neodesk settings inactive-accounts-set --days 0
+```
+
+## neodesk settings key-exchange
+
+Show the oldest key exchange version the server accepts.
+
+old_devices lists the devices that last ran or reported an older version than newest_version, so you see who a higher minimum would shut out. unseen_devices_count counts the devices the server has not seen run or report one yet.
+
+```text quoted
+neodesk settings key-exchange [flags]
+```
+
+Needs server.config; only reads. Calls `GET /api/settings/key-exchange`.
+
+## neodesk settings key-exchange-set
+
+Set the oldest key exchange version the server accepts.
+
+```text quoted
+neodesk settings key-exchange-set --min-version N [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--min-version N` | 0 accepts every app; 1 refuses apps that know only the original scheme (required) |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/settings/key-exchange`.
+
+```bash quoted
+neodesk settings key-exchange-set --min-version 1
 ```
 
 ## neodesk settings ldap

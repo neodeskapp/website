@@ -745,6 +745,8 @@
 		"neodesk-settings-impersonation-set",
 		"neodesk-settings-inactive-accounts",
 		"neodesk-settings-inactive-accounts-set",
+		"neodesk-settings-key-exchange",
+		"neodesk-settings-key-exchange-set",
 		"neodesk-settings-ldap",
 		"neodesk-settings-ldap-set",
 		"neodesk-settings-ldap-test",

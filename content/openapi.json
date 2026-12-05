@@ -1700,6 +1700,10 @@
               ],
               "format": "date-time",
               "description": "On SQLite the stored text, on PostgreSQL an ISO time with"
+             },
+             "reading": {
+              "type": "object",
+              "description": "What the rule saw, for writing it in the reader's language: kind metric (metric, op, value, threshold) or date (field, date, empty for a restricted field, left, days). Left out for an alert without one, such as one written before readings were kept"
              }
             }
            }
@@ -3433,15 +3437,13 @@
                "nodes": {
                 "type": "array",
                 "items": {
-                 "type": "object",
-                 "properties": {}
+                 "$ref": "#/components/schemas/StudioFlowNode"
                 }
                },
                "wires": {
                 "type": "array",
                 "items": {
-                 "type": "object",
-                 "properties": {}
+                 "$ref": "#/components/schemas/StudioFlowWire"
                 }
                }
               }
@@ -3945,6 +3947,9 @@
         }
        }
       }
+     },
+     "400": {
+      "$ref": "#/components/responses/ConsoleBadRequest"
      },
      "401": {
       "$ref": "#/components/responses/ConsoleUnauthorized"
@@ -7142,6 +7147,10 @@
              "count"
             ]
            }
+          },
+          "off": {
+           "type": "boolean",
+           "description": "NEODESK_COMPANION_AUTO_IMPORT=off keeps the automatic import from running on this server, paused or not"
           }
          },
          "required": [
@@ -7272,6 +7281,10 @@
              "count"
             ]
            }
+          },
+          "off": {
+           "type": "boolean",
+           "description": "NEODESK_COMPANION_AUTO_IMPORT=off keeps the automatic import from running on this server, paused or not"
           }
          },
          "required": [
@@ -7304,11 +7317,19 @@
     "operationId": "companionRollout",
     "summary": "Show Companion update groups, signed release pins and device results",
     "description": "Requires an administrator. Returns Pilot and Production targets, group result counts, device assignments and the available signed release tags.",
-    "tags": ["companion"],
+    "tags": [
+     "companion"
+    ],
     "responses": {
-     "200": {"description": "Companion rollout state"},
-     "401": {"$ref": "#/components/responses/ConsoleUnauthorized"},
-     "403": {"$ref": "#/components/responses/ConsoleForbidden"}
+     "200": {
+      "description": "Companion rollout state"
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     }
     },
     "x-permission": "enrollment.manage",
     "x-command": "neodesk companion rollout"
@@ -7317,31 +7338,64 @@
     "operationId": "companionRolloutSet",
     "summary": "Assign, pin, promote or roll back a Companion update group",
     "description": "Requires an administrator. Assign uses device_id and group (an empty string restores automatic updating). Pin and rollback use group, tag and expected_tag. Promote uses the pilot tag and the expected production tag. For an unpinned group use an empty expected_tag.",
-    "tags": ["companion"],
+    "tags": [
+     "companion"
+    ],
     "requestBody": {
      "required": true,
      "content": {
       "application/json": {
        "schema": {
         "type": "object",
-        "required": ["action"],
+        "required": [
+         "action"
+        ],
         "properties": {
-         "action": {"enum": ["assign", "pin", "promote", "rollback"]},
-         "device_id": {"type": "string"},
-         "group": {"enum": ["", "pilot", "production"]},
-         "tag": {"type": "string"},
-         "expected_tag": {"type": "string"}
+         "action": {
+          "enum": [
+           "assign",
+           "pin",
+           "promote",
+           "rollback"
+          ]
+         },
+         "device_id": {
+          "type": "string"
+         },
+         "group": {
+          "enum": [
+           "",
+           "pilot",
+           "production"
+          ]
+         },
+         "tag": {
+          "type": "string"
+         },
+         "expected_tag": {
+          "type": "string"
+         }
         }
        }
       }
      }
     },
     "responses": {
-     "200": {"description": "Updated Companion rollout state"},
-     "400": {"description": "Invalid action or missing parameters"},
-     "401": {"$ref": "#/components/responses/ConsoleUnauthorized"},
-     "403": {"$ref": "#/components/responses/ConsoleForbidden"},
-     "409": {"description": "The release, device, or group does not meet the action requirements"}
+     "200": {
+      "description": "Updated Companion rollout state"
+     },
+     "400": {
+      "description": "Invalid action or missing parameters"
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "409": {
+      "description": "The release, device, or group does not meet the action requirements"
+     }
     },
     "x-permission": "enrollment.manage",
     "x-command": "neodesk companion rollout-set"
@@ -8600,7 +8654,7 @@
    "get": {
     "operationId": "deviceGroupsList",
     "summary": "List device groups",
-    "description": "Answers the groups the account may see, without the groups that hold a folder's access list. A field group carries field_filter (the conditions on fields the account sees), field_filter_hidden (how many it doesn't see) and filter_locked; its tag_filter holds only the conditions the account sees.",
+    "description": "Answers the groups the account may see, without the groups that hold a folder's access list. A field group carries field_filter (the conditions on fields the account sees), field_filter_hidden_count (how many it doesn't see) and filter_locked; its tag_filter holds only the conditions the account sees.",
     "tags": [
      "device-groups"
     ],
@@ -8829,6 +8883,21 @@
             },
             "team_id": {
              "type": "string"
+            },
+            "field_filter": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "Field groups: the conditions of the filter on fields the account sees, as key:op:value"
+            },
+            "field_filter_hidden_count": {
+             "type": "integer",
+             "description": "Field groups: how many conditions are on fields the account doesn't see"
+            },
+            "filter_locked": {
+             "type": "boolean",
+             "description": "Field groups: the filter has conditions the account doesn't see, so it can't change the filter"
             }
            }
           }
@@ -9700,137 +9769,158 @@
            "const": true
           },
           "data": {
-           "allOf": [
+           "oneOf": [
             {
-             "$ref": "#/components/schemas/Device"
-            },
-            {
-             "type": "object",
-             "properties": {
-              "sysinfo": {
-               "type": "object",
-               "description": "The system information the device reported, or its hostname, platform, OS and version from the server"
+             "allOf": [
+              {
+               "$ref": "#/components/schemas/Device"
               },
-              "metrics": {
+              {
                "type": "object",
-               "description": "The latest metrics, when there are any",
                "properties": {
-                "cpu_percent": {
-                 "type": "number"
+                "sysinfo": {
+                 "type": "object",
+                 "description": "The system information the device reported, or its hostname, platform, OS and version from the server"
                 },
-                "memory_percent": {
-                 "type": "number"
+                "metrics": {
+                 "type": "object",
+                 "description": "The latest metrics, when there are any",
+                 "properties": {
+                  "cpu_percent": {
+                   "type": "number"
+                  },
+                  "memory_percent": {
+                   "type": "number"
+                  },
+                  "disk_percent": {
+                   "type": "number"
+                  },
+                  "updated_at": {
+                   "type": "string",
+                   "format": "date-time"
+                  }
+                 }
                 },
-                "disk_percent": {
-                 "type": "number"
+                "metrics_history": {
+                 "type": "array",
+                 "items": {
+                  "type": "object",
+                  "properties": {
+                   "cpu_percent": {
+                    "type": "number"
+                   },
+                   "memory_percent": {
+                    "type": "number"
+                   },
+                   "disk_percent": {
+                    "type": "number"
+                   },
+                   "at": {
+                    "type": "string",
+                    "format": "date-time"
+                   },
+                   "received_bps": {
+                    "type": [
+                     "number",
+                     "null"
+                    ]
+                   },
+                   "transmitted_bps": {
+                    "type": [
+                     "number",
+                     "null"
+                    ]
+                   }
+                  }
+                 },
+                 "description": "The newest 48 metric samples, newest first"
                 },
-                "updated_at": {
+                "telemetry": {
+                 "type": "object",
+                 "properties": {
+                  "device_id": {
+                   "type": "string"
+                  },
+                  "schema": {
+                   "type": "integer"
+                  },
+                  "snapshots": {
+                   "type": "object",
+                   "properties": {}
+                  }
+                 },
+                 "description": "Only when the server has telemetry of the device"
+                },
+                "connection_mode": {
+                 "type": "object",
+                 "properties": {
+                  "can_change": {
+                   "type": "boolean",
+                   "description": "The account may change the connection mode"
+                  },
+                  "command": {
+                   "type": "null"
+                  },
+                  "controllable": {
+                   "type": "boolean"
+                  },
+                  "device_id": {
+                   "type": "string"
+                  },
+                  "policy": {
+                   "type": "null"
+                  },
+                  "support_agent": {
+                   "type": "boolean"
+                  }
+                 },
+                 "description": "Only when the server has one"
+                },
+                "banned_by": {
                  "type": "string",
-                 "format": "date-time"
+                 "description": "Who banned it, from the console's audit log; missing for a ban made elsewhere"
+                },
+                "site_pin": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "description": "Only on servers with sites: the site it is pinned to"
+                },
+                "site_source": {
+                 "type": "string",
+                 "description": "Only on servers with sites: how its site was found"
+                },
+                "site_org": {
+                 "description": "Only on servers with sites: its organization"
+                },
+                "via_node": {
+                 "type": [
+                  "object",
+                  "null"
+                 ],
+                 "description": "Only on servers with sites: the relay node it comes through"
                 }
                }
-              },
-              "metrics_history": {
-               "type": "array",
-               "items": {
-                "type": "object",
-                "properties": {
-                 "cpu_percent": {
-                  "type": "number"
-                 },
-                 "memory_percent": {
-                  "type": "number"
-                 },
-                 "disk_percent": {
-                  "type": "number"
-                 },
-                 "at": {
-                  "type": "string",
-                  "format": "date-time"
-                 },
-                 "received_bps": {
-                  "type": [
-                   "number",
-                   "null"
-                  ]
-                 },
-                 "transmitted_bps": {
-                  "type": [
-                   "number",
-                   "null"
-                  ]
-                 }
-                }
-               },
-               "description": "The newest 48 metric samples, newest first"
-              },
-              "telemetry": {
-               "type": "object",
-               "properties": {
-                "device_id": {
-                 "type": "string"
-                },
-                "schema": {
-                 "type": "integer"
-                },
-                "snapshots": {
-                 "type": "object",
-                 "properties": {}
-                }
-               },
-               "description": "Only when the server has telemetry of the device"
-              },
-              "connection_mode": {
-               "type": "object",
-               "properties": {
-                "can_change": {
-                 "type": "boolean",
-                 "description": "The account may change the connection mode"
-                },
-                "command": {
-                 "type": "null"
-                },
-                "controllable": {
-                 "type": "boolean"
-                },
-                "device_id": {
-                 "type": "string"
-                },
-                "policy": {
-                 "type": "null"
-                },
-                "support_agent": {
-                 "type": "boolean"
-                }
-               },
-               "description": "Only when the server has one"
-              },
-              "banned_by": {
-               "type": "string",
-               "description": "Who banned it, from the console's audit log; missing for a ban made elsewhere"
-              },
-              "site_pin": {
-               "type": [
-                "object",
-                "null"
-               ],
-               "description": "Only on servers with sites: the site it is pinned to"
-              },
-              "site_source": {
-               "type": "string",
-               "description": "Only on servers with sites: how its site was found"
-              },
-              "site_org": {
-               "description": "Only on servers with sites: its organization"
-              },
-              "via_node": {
-               "type": [
-                "object",
-                "null"
-               ],
-               "description": "Only on servers with sites: the relay node it comes through"
               }
-             }
+             ]
+            },
+            {
+             "allOf": [
+              {
+               "$ref": "#/components/schemas/RemoteTargetDevice"
+              },
+              {
+               "type": "object",
+               "properties": {
+                "sysinfo": {
+                 "type": "object",
+                 "description": "The system information the device reported, or its hostname, platform, OS and version from the server"
+                }
+               }
+              }
+             ],
+             "description": "An RDP or VNC remote target, by its rt_ id"
             }
            ]
           }
@@ -19180,9 +19270,14 @@
              },
              "description": "Keys only the language has, without those starting with _"
             },
-            "coverage": {
-             "type": "string",
-             "description": "The share of English keys the language has, in percent with one decimal, like 98.7"
+            "coverage_percent": {
+             "type": [
+              "number",
+              "null"
+             ],
+             "minimum": 0,
+             "maximum": 100,
+             "description": "The share of English keys the language has, in percent (0 to 100) rounded to one decimal, like 98.7. Null when English has no keys. Not sent for English itself."
             },
             "error": {
              "type": "string",
@@ -25820,6 +25915,37 @@
           },
           "paths": {
            "type": "object"
+          },
+          "externalDocs": {
+           "type": "object"
+          },
+          "servers": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "security": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "tags": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           }
+          },
+          "components": {
+           "type": "object"
+          },
+          "x-left-out": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           },
+           "description": "The server API's /api routes the description leaves out, each with the reason"
           }
          },
          "required": [
@@ -32251,9 +32377,9 @@
               "type": "integer",
               "description": "Reference keys the file has with an empty text"
              },
-             "coverage": {
+             "coverage_percent": {
               "type": "integer",
-              "description": "Percent of the reference keys the file has, rounded"
+              "description": "Percent of the reference keys the file has, 0 to 100, rounded"
              },
              "error": {
               "type": [
@@ -32261,6 +32387,10 @@
                "null"
               ],
               "description": "Why the file could not be read, null when it could"
+             },
+             "untranslated_keys": {
+              "type": "integer",
+              "description": "Reference keys whose text is still the English one, where the language doesn't write it the same"
              }
             },
             "required": [
@@ -32275,7 +32405,7 @@
              "missing_keys",
              "extra_keys",
              "empty_keys",
-             "coverage",
+             "coverage_percent",
              "error"
             ]
            }
@@ -32439,6 +32569,25 @@
           "total": {
            "type": "integer",
            "description": "The number of reference keys"
+          },
+          "untranslated": {
+           "type": "array",
+           "description": "The keys whose text is still the English one",
+           "items": {
+            "type": "object",
+            "properties": {
+             "key": {
+              "type": "string"
+             },
+             "en_value": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "key",
+             "en_value"
+            ]
+           }
           }
          },
          "required": [
@@ -50963,7 +51112,23 @@
       "content": {
        "application/json": {
         "schema": {
-         "$ref": "#/components/schemas/BrandingMessage"
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/BrandingMessage"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "removed": {
+             "type": "array",
+             "items": {
+              "type": "string"
+             },
+             "description": "The uploaded pictures the reset deleted, by file name; missing when it deleted none"
+            }
+           }
+          }
+         ]
         }
        }
       }
@@ -52250,6 +52415,7 @@
                "chat",
                "alert",
                "help",
+               "restart-back",
                "test"
               ]
              },
@@ -53846,6 +54012,10 @@
                 },
                 "same_nat_relay": {
                  "type": "boolean"
+                },
+                "min_kx_version": {
+                 "type": "integer",
+                 "description": "The oldest key exchange version the server accepts (Settings, Joining, Oldest key exchange)"
                 }
                }
               },
@@ -57178,6 +57348,138 @@
     "x-command": "neodesk settings server-key-check-set"
    }
   },
+  "/api/settings/key-exchange": {
+   "get": {
+    "operationId": "settingsKeyExchange",
+    "summary": "Show the oldest key exchange version the server accepts",
+    "description": "The server API keeps the setting. old_devices lists the devices that last ran or reported an older version than the newest, so an admin sees who a higher minimum would shut out.",
+    "tags": [
+     "settings"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/SettingsKeyExchange"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "Something failed on the server",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk settings key-exchange"
+   },
+   "put": {
+    "operationId": "settingsKeyExchangeSet",
+    "summary": "Set the oldest key exchange version the server accepts",
+    "description": "Passes the setting on to the server API and answers with it as the server applied it. New connections follow it; open sessions stay. Logs the change in the audit log.",
+    "tags": [
+     "settings"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "min_version": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "0 accepts every app; 1 refuses apps that know only the original scheme. At most newest_version"
+         }
+        },
+        "required": [
+         "min_version"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "The setting as the server applied it",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "data": {
+           "$ref": "#/components/schemas/SettingsKeyExchange"
+          }
+         },
+         "required": [
+          "success",
+          "data"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "No min_version in the body, or not a whole number from 0 to newest_version",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ConsoleUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ConsoleForbidden"
+     },
+     "500": {
+      "description": "Something failed on the server",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ConsoleError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "server.config",
+    "x-command": "neodesk settings key-exchange-set"
+   }
+  },
   "/api/settings/themes/{id}/apply": {
    "post": {
     "operationId": "brandingThemeApply",
@@ -60238,6 +60540,10 @@
                 },
                 "relay_servers": {
                  "type": "string"
+                },
+                "min_kx_version": {
+                 "type": "integer",
+                 "description": "The oldest key exchange version the server accepts (Settings, Joining, Oldest key exchange)"
                 }
                }
               }
@@ -65252,11 +65558,72 @@
               },
               "broadcast": {
                "type": "string"
+              },
+              "via": {
+               "type": "string",
+               "enum": [
+                "node",
+                "server"
+               ],
+               "description": "node: the relay node of the device's site sent the packet into its LAN (broadcast is then \"\"); server: this server sent it to broadcast"
+              },
+              "device": {
+               "type": "string",
+               "description": "The device the MAC address belongs to, when the server knows it"
+              },
+              "site": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "description": "The device's site"
+              },
+              "node": {
+               "type": "object",
+               "properties": {
+                "id": {
+                 "type": "string"
+                },
+                "name": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "id",
+                "name"
+               ],
+               "description": "With via node, the node that sent the packet; with via server, the node that could not"
+              },
+              "reason": {
+               "type": "string",
+               "enum": [
+                "no_device",
+                "no_site",
+                "no_node",
+                "node_offline",
+                "node_outdated",
+                "node_failed"
+               ],
+               "description": "With via server, why no relay node sent it"
+              },
+              "detail": {
+               "type": "string",
+               "description": "With reason node_failed, what the node said"
               }
              },
              "required": [
               "mac",
-              "broadcast"
+              "broadcast",
+              "via"
              ]
             }
            },
@@ -80031,6 +80398,192 @@
     ]
    }
   },
+  "/devices/{id}/resources/events": {
+   "servers": [
+    {
+     "url": "{scheme}://{host}:21114/api",
+     "description": "The server API",
+     "variables": {
+      "scheme": {
+       "default": "http",
+       "enum": [
+        "http",
+        "https"
+       ]
+      },
+      "host": {
+       "default": "localhost",
+       "description": "The server's address; 21121 in place of 21114 in Docker"
+      }
+     }
+    }
+   ],
+   "post": {
+    "operationId": "serverPostDeviceResourcesEvents",
+    "summary": "Write the drives a device logs to the activity log",
+    "description": "The USB drives plugged into the device and the discs put into its disc drives while its rules log them (Log USB storage, Log disc drive use), each written to the activity log as usb_storage_plugged_in or disc_drive_used with what the device reported. Events of a kind whose rule the device follows now doesn't log them are left out. A device sends them through the console's POST /api/nd/resource-policy/events.",
+    "tags": [
+     "server resource control"
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "The device's ID"
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "events": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+           "type": "object",
+           "properties": {
+            "kind": {
+             "type": "string",
+             "enum": [
+              "usb",
+              "optical"
+             ],
+             "description": "usb: a USB drive was plugged in; optical: a disc was put into a disc drive"
+            },
+            "vendor_id": {
+             "type": "string",
+             "pattern": "^([0-9a-f]{4})?$",
+             "description": "The USB vendor ID, empty when the device has none to give"
+            },
+            "product_id": {
+             "type": "string",
+             "pattern": "^([0-9a-f]{4})?$",
+             "description": "The USB product ID, empty when the device has none to give"
+            },
+            "label": {
+             "type": "string",
+             "maxLength": 100,
+             "description": "The drive's or the disc's name"
+            },
+            "result": {
+             "type": "string",
+             "enum": [
+              "allowed",
+              "blocked"
+             ],
+             "description": "Whether the rule the device follows lets the drive be used"
+            },
+            "seen_at": {
+             "type": "string",
+             "format": "date-time",
+             "description": "When the device saw the drive"
+            }
+           },
+           "required": [
+            "kind",
+            "result",
+            "seen_at"
+           ]
+          }
+         }
+        },
+        "required": [
+         "events"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "success": {
+           "const": true
+          },
+          "device_id": {
+           "type": "string"
+          },
+          "logged": {
+           "type": "integer",
+           "description": "How many events went into the activity log"
+          }
+         },
+         "required": [
+          "success",
+          "device_id",
+          "logged"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "The body has no events, more than 50, or an event with an unknown kind or result, a malformed ID or time, or a label that is too long",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "description": "The account may not do this, or the device is not in the caller's organization or scope",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "There is no such device",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "413": {
+      "description": "The body is larger than 65,536 bytes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     }
+    },
+    "x-permission": "server.config",
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   }
+  },
   "/enrollment/approve/{id}": {
    "servers": [
     {
@@ -84450,6 +85003,10 @@
              "items": {
               "type": "string"
              }
+            },
+            "min_kx_version": {
+             "type": "integer",
+             "description": "The oldest key exchange version the server accepts (Settings, Joining, Oldest key exchange)"
             }
            }
           }
@@ -98040,6 +98597,282 @@
     ]
    }
   },
+  "/key-exchange": {
+   "servers": [
+    {
+     "url": "{scheme}://{host}:21114/api",
+     "description": "The server API",
+     "variables": {
+      "scheme": {
+       "default": "http",
+       "enum": [
+        "http",
+        "https"
+       ]
+      },
+      "host": {
+       "default": "localhost",
+       "description": "The server's address; 21121 in place of 21114 in Docker"
+      }
+     }
+    }
+   ],
+   "get": {
+    "operationId": "serverGetKeyExchange",
+    "summary": "Show the oldest key exchange version the server accepts",
+    "description": "old_devices lists the devices that last ran or reported an older key exchange version than the newest.",
+    "tags": [
+     "server keys"
+    ],
+    "responses": {
+     "200": {
+      "description": "Done",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "description": "The oldest key exchange version the server accepts, and the devices a higher minimum would shut out.",
+         "properties": {
+          "min_version": {
+           "type": "integer",
+           "description": "The oldest key exchange version the signal server, the browser viewer and the NeoDesk apps accept. 0 accepts every app; 1 refuses apps that know only the original scheme with one key for both directions"
+          },
+          "newest_version": {
+           "type": "integer",
+           "description": "The newest key exchange version this server speaks, the highest min_version it takes"
+          },
+          "old_devices": {
+           "type": "array",
+           "description": "The devices whose last key exchange version is below newest_version, the oldest first. A minimum of N shuts out the ones below N",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string",
+              "description": "The name the console shows: the one set in the console, else the computer's"
+             },
+             "platform": {
+              "type": "string"
+             },
+             "app_version": {
+              "type": "string",
+              "description": "The app version the device last reported; empty when it reported none"
+             },
+             "kx_version": {
+              "type": "integer",
+              "description": "The key exchange version the device last ran or reported"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "signal",
+               "app"
+              ],
+              "description": "signal: what the device's own secure channel to the signal server ran; app: what a NeoDesk app reported in its sealed heartbeat"
+             },
+             "seen_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the server last saw that version"
+             },
+             "last_online_at": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date-time"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "platform",
+             "app_version",
+             "kx_version",
+             "source",
+             "seen_at",
+             "last_online_at"
+            ]
+           }
+          },
+          "unseen_devices_count": {
+           "type": "integer",
+           "description": "How many devices the server has not seen run or report a key exchange version: apps that register over UDP and send no sealed heartbeat (older NeoDesk apps, stock RustDesk) until they start a session through this server"
+          }
+         },
+         "required": [
+          "min_version",
+          "newest_version",
+          "old_devices",
+          "unseen_devices_count"
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ServerForbidden"
+     }
+    },
+    "x-permission": "server.config",
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   },
+   "put": {
+    "operationId": "serverPutKeyExchange",
+    "summary": "Set the oldest key exchange version the server accepts",
+    "description": "Stores the setting and applies it at once: the signal server refuses secure channels below it, the console's viewer refuses devices below it, and the NeoDesk apps get it in their sealed heartbeat answer. The change is written in the audit log.",
+    "tags": [
+     "server keys"
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "min_version": {
+          "type": "integer",
+          "minimum": 0
+         }
+        },
+        "required": [
+         "min_version"
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Saved and applied",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "description": "The oldest key exchange version the server accepts, and the devices a higher minimum would shut out.",
+         "properties": {
+          "min_version": {
+           "type": "integer",
+           "description": "The oldest key exchange version the signal server, the browser viewer and the NeoDesk apps accept. 0 accepts every app; 1 refuses apps that know only the original scheme with one key for both directions"
+          },
+          "newest_version": {
+           "type": "integer",
+           "description": "The newest key exchange version this server speaks, the highest min_version it takes"
+          },
+          "old_devices": {
+           "type": "array",
+           "description": "The devices whose last key exchange version is below newest_version, the oldest first. A minimum of N shuts out the ones below N",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string",
+              "description": "The name the console shows: the one set in the console, else the computer's"
+             },
+             "platform": {
+              "type": "string"
+             },
+             "app_version": {
+              "type": "string",
+              "description": "The app version the device last reported; empty when it reported none"
+             },
+             "kx_version": {
+              "type": "integer",
+              "description": "The key exchange version the device last ran or reported"
+             },
+             "source": {
+              "type": "string",
+              "enum": [
+               "signal",
+               "app"
+              ],
+              "description": "signal: what the device's own secure channel to the signal server ran; app: what a NeoDesk app reported in its sealed heartbeat"
+             },
+             "seen_at": {
+              "type": "string",
+              "format": "date-time",
+              "description": "When the server last saw that version"
+             },
+             "last_online_at": {
+              "type": [
+               "string",
+               "null"
+              ],
+              "format": "date-time"
+             }
+            },
+            "required": [
+             "id",
+             "name",
+             "platform",
+             "app_version",
+             "kx_version",
+             "source",
+             "seen_at",
+             "last_online_at"
+            ]
+           }
+          },
+          "unseen_devices_count": {
+           "type": "integer",
+           "description": "How many devices the server has not seen run or report a key exchange version: apps that register over UDP and send no sealed heartbeat (older NeoDesk apps, stock RustDesk) until they start a session through this server"
+          }
+         },
+         "required": [
+          "min_version",
+          "newest_version",
+          "old_devices",
+          "unseen_devices_count"
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "min_version is missing or not a whole number from 0 to newest_version",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ServerError"
+        }
+       }
+      }
+     },
+     "401": {
+      "$ref": "#/components/responses/ServerUnauthorized"
+     },
+     "403": {
+      "$ref": "#/components/responses/ServerForbidden"
+     }
+    },
+    "x-permission": "server.config",
+    "security": [
+     {
+      "serverApiKey": []
+     },
+     {
+      "serverSignIn": []
+     }
+    ]
+   }
+  },
   "/server-key/fingerprint": {
    "servers": [
     {
@@ -98229,9 +99062,6 @@
           "uptime_seconds": {
            "type": "integer",
            "description": "Seconds since the server started"
-          },
-          "uptime_seconds": {
-           "type": "integer"
           },
           "peers_online_live": {
            "type": "integer"
@@ -105075,6 +105905,14 @@
      "full": {
       "type": "boolean",
       "description": "Full access: made with every permission of its account, it may do whatever the account may do, also with permissions the account gains later. permissions are then the ones it was made with. A token that is not full keeps to its permissions."
+     },
+     "scope": {
+      "type": "string",
+      "enum": [
+       "",
+       "scim"
+      ],
+      "description": "\"\" for a token of the console's API, \"scim\" for a token that provisions accounts over SCIM and reaches /scim/v2 only"
      }
     }
    },
@@ -107745,6 +108583,45 @@
        "last_super_admin": {
         "type": "boolean",
         "description": "It is the last Super admin that can sign in"
+       },
+       "created_with_token": {
+        "type": "object",
+        "description": "The API token the account was created with (users API or SCIM), while the console keeps the note of it; left out for an account made otherwise",
+        "properties": {
+         "id": {
+          "type": "string",
+          "description": "The token's public id"
+         },
+         "hint": {
+          "type": "string",
+          "description": "How lists show the token: ndt_<id>_…"
+         },
+         "name": {
+          "type": "string",
+          "description": "The token's name, empty once the token is deleted"
+         },
+         "at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the account was created with it"
+         },
+         "state": {
+          "type": "string",
+          "enum": [
+           "active",
+           "expired",
+           "revoked",
+           "deleted"
+          ]
+         }
+        },
+        "required": [
+         "id",
+         "hint",
+         "name",
+         "at",
+         "state"
+        ]
        }
       }
      }
@@ -108256,6 +109133,18 @@
      "revision": {
       "type": "string",
       "description": "Changes whenever a setting changes; the console sends it as X-Branding-Revision with /css/branding.css"
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "neodesk",
+       "custom"
+      ],
+      "description": "The branding mode of the server"
+     },
+     "canHidePoweredBy": {
+      "type": "boolean",
+      "description": "Whether this server may hide the \"Powered by NeoDesk\" badge, which decides whether the settings page shows its two switches"
      }
     },
     "required": [
@@ -108461,6 +109350,18 @@
      },
      "rdclientBgSize": {
       "type": "string"
+     },
+     "logoDarkUrl": {
+      "type": "string",
+      "description": "The logo for dark backgrounds, an uploaded picture; \"\" for none"
+     },
+     "iconUrl": {
+      "type": "string",
+      "description": "The square icon (favicon), an uploaded PNG or SVG; \"\" for none"
+     },
+     "mailLogoUrl": {
+      "type": "string",
+      "description": "The logo for mails, an uploaded PNG, JPEG or GIF; \"\" for none"
      }
     }
    },
@@ -108922,6 +109823,21 @@
        "member_count": {
         "type": "integer",
         "description": "How many of the devices the account sees are in the group"
+       },
+       "field_filter": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        },
+        "description": "Field groups: the conditions of the filter on fields the account sees, as key:op:value"
+       },
+       "field_filter_hidden_count": {
+        "type": "integer",
+        "description": "Field groups: how many conditions are on fields the account doesn't see"
+       },
+       "filter_locked": {
+        "type": "boolean",
+        "description": "Field groups: the filter has conditions the account doesn't see, so it can't change the filter"
        }
       }
      }
@@ -113808,6 +114724,13 @@
        "null"
       ],
       "description": "The name the person at the computer gave, for a ticket the computer opened"
+     },
+     "requester_email": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "For a ticket a mail opened (source mail): the address of the person who wrote in, who gets the ticket's mails; null otherwise"
      }
     }
    },
@@ -113871,6 +114794,14 @@
        "staff",
        "device"
       ]
+     },
+     "edited_at": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "When its author last changed the text; null while it was never edited"
      }
     }
    },
@@ -115548,6 +116479,87 @@
      "counting_since"
     ]
    },
+   "SettingsKeyExchange": {
+    "type": "object",
+    "description": "The oldest key exchange version the server accepts, and the devices a higher minimum would shut out.",
+    "properties": {
+     "min_version": {
+      "type": "integer",
+      "description": "The oldest key exchange version the signal server, the browser viewer and the NeoDesk apps accept. 0 accepts every app; 1 refuses apps that know only the original scheme with one key for both directions"
+     },
+     "newest_version": {
+      "type": "integer",
+      "description": "The newest key exchange version this server speaks, the highest min_version it takes"
+     },
+     "old_devices": {
+      "type": "array",
+      "description": "The devices whose last key exchange version is below newest_version, the oldest first. A minimum of N shuts out the ones below N",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string",
+         "description": "The name the console shows: the one set in the console, else the computer's"
+        },
+        "platform": {
+         "type": "string"
+        },
+        "app_version": {
+         "type": "string",
+         "description": "The app version the device last reported; empty when it reported none"
+        },
+        "kx_version": {
+         "type": "integer",
+         "description": "The key exchange version the device last ran or reported"
+        },
+        "source": {
+         "type": "string",
+         "enum": [
+          "signal",
+          "app"
+         ],
+         "description": "signal: what the device's own secure channel to the signal server ran; app: what a NeoDesk app reported in its sealed heartbeat"
+        },
+        "seen_at": {
+         "type": "string",
+         "format": "date-time",
+         "description": "When the server last saw that version"
+        },
+        "last_online_at": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "format": "date-time"
+        }
+       },
+       "required": [
+        "id",
+        "name",
+        "platform",
+        "app_version",
+        "kx_version",
+        "source",
+        "seen_at",
+        "last_online_at"
+       ]
+      }
+     },
+     "unseen_devices_count": {
+      "type": "integer",
+      "description": "How many devices the server has not seen run or report a key exchange version: apps that register over UDP and send no sealed heartbeat (older NeoDesk apps, stock RustDesk) until they start a session through this server"
+     }
+    },
+    "required": [
+     "min_version",
+     "newest_version",
+     "old_devices",
+     "unseen_devices_count"
+    ]
+   },
    "SettingsSaml": {
     "type": "object",
     "description": "The SAML single sign-on settings. The metadata itself is not in the answer.",
@@ -115659,6 +116671,29 @@
      "https": {
       "type": "boolean",
       "description": "Whether the console's address is HTTPS, which SAML needs"
+     },
+     "console_url": {
+      "type": "string",
+      "description": "The console's address the addresses are made of"
+     },
+     "console_from": {
+      "type": "string",
+      "description": "Where that address comes from: oidc_panel_url (the Console address of OpenID Connect, which comes first), PANEL_PUBLIC_URL, PUBLIC_URL, PANEL_PUBLIC_HOST, or request (the address the request came to)",
+      "enum": [
+       "oidc_panel_url",
+       "PANEL_PUBLIC_URL",
+       "PUBLIC_URL",
+       "PANEL_PUBLIC_HOST",
+       "request"
+      ]
+     },
+     "public_url": {
+      "type": "string",
+      "description": "The console's address in the server's configuration, empty when none is set. The panel warns when the Console address of OpenID Connect differs from it"
+     },
+     "public_from": {
+      "type": "string",
+      "description": "The variable public_url comes from (PANEL_PUBLIC_URL, PUBLIC_URL, PANEL_PUBLIC_HOST), empty when none is set"
      }
     },
     "required": [
@@ -116382,6 +117417,10 @@
      "can_manage": {
       "type": "boolean",
       "description": "The account may change and delete it"
+     },
+     "value_count": {
+      "type": "integer",
+      "description": "How many devices have a value for the field; only GET /api/device-fields/{id} gives it, to an account that may manage the field"
      }
     },
     "required": [
@@ -117107,6 +118146,63 @@
     "required": [
      "currency",
      "amount_minor"
+    ]
+   },
+   "StudioFlowNode": {
+    "type": "object",
+    "description": "A node of a CDAP studio flow.",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "type": {
+      "type": "string",
+      "description": "What the node does, such as modbus-tcp, filter, alert or widget-update"
+     },
+     "label": {
+      "type": "string"
+     },
+     "x": {
+      "type": "number",
+      "description": "Its place in the editor, in pixels"
+     },
+     "y": {
+      "type": "number",
+      "description": "Its place in the editor, in pixels"
+     },
+     "config": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The settings of its type"
+     }
+    },
+    "required": [
+     "id",
+     "type"
+    ]
+   },
+   "StudioFlowWire": {
+    "type": "object",
+    "description": "A wire of a CDAP studio flow, from a port of one node to a port of another.",
+    "properties": {
+     "from": {
+      "type": "string",
+      "description": "The id of the node it leaves"
+     },
+     "fromPort": {
+      "type": "string"
+     },
+     "to": {
+      "type": "string",
+      "description": "The id of the node it reaches"
+     },
+     "toPort": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to"
     ]
    }
   },
