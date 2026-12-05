@@ -225,7 +225,9 @@ NEODESK_COMMIT_SHA=$(git rev-parse HEAD) docker compose -f install/docker-compos
 sudo neodesk-setup --update
 ```
 
-`neodesk-setup` ist der Installer, den die Installation als Befehl hinterlassen hat. `sudo neodesk --update` erreicht ihn ebenfalls. `--update` läuft ohne Rückfragen. Im Menü (`sudo neodesk-setup`) heißt dasselbe **Update**, dann **Update now**. Das Update:
+`neodesk-setup` ist der Installer, den die Installation als Befehl hinterlassen hat. `sudo neodesk --update` erreicht ihn ebenfalls. `--update` läuft ohne Rückfragen. Im Menü (`sudo neodesk-setup`) heißt dasselbe **Update**, dann **Update now**.
+
+Hat das Release, das es installiert, einen neueren Installer als das installierte `neodesk-setup`, läuft das Update zuerst in diesem Installer weiter, damit die Prüfungen des neuen Releases gelten: `neodesk-setup` holt das `neodesk.sh` des Releases, prüft es gegen die signierte `SHA256SUMS` des Releases und startet es mit denselben Optionen, bevor es etwas anhält oder ändert. Das Release ist das einer `--binary`-Datei, sonst das neueste aus dem Kanal der Installation. Passen die Datei oder ihre Signatur nicht, bricht das Update ab, und nichts ändert sich. Das Update:
 
 1. erstellt das Backup des Installers in `/opt/neodesk-backups/neodesk_backup_<time>.tar.gz` und behält die neuesten fünf, siehe [Backup und Wiederherstellung](/docs/operations/backup#cold-backup-of-a-linux-install). Ist das Release schon installiert, macht es kein Backup, ändert nichts und lässt den Dienst laufen,
 2. holt das neue Binary und behält das alte als `neodesk-server.prev`,
@@ -244,7 +246,7 @@ Ohne Optionen ist das neue Binary das neueste Release aus dem Kanal der Installa
   sudo ./install/neodesk.sh --update --from-source
   ```
 
-- `--binary <file>` installiert ein Binary, das du schon hast. Ist seine Version ein Release, wird es wie ein Download gegen die signierte `SHA256SUMS` dieses Releases geprüft; ein selbst gebautes Binary mit der Version eines Releases braucht `--skip-verify`.
+- `--binary <file>` installiert ein Binary, das du schon hast. Bevor es läuft, wird es über seinen SHA-256 in den signierten `SHA256SUMS` der Releases gesucht, siehe die [Tabelle auf der Linux-Seite](/docs/getting-started/linux#where-the-server-comes-from); `--release <version>` nennt sein Release. Ein selbst gebautes Binary mit der Version eines Releases braucht `--skip-verify`.
 
   Kommst du von 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 oder 4.0.0-rc.2, ist das `neodesk-setup` deiner Installation das Skript dieser Version: Bis 4.0.0-rc.1 prüft es eine `--binary`-Datei gar nicht, und das von 4.0.0-rc.2 startet die Datei, um ihre Version zu lesen, bevor es sie prüft. Prüfe die Datei für dieses Update deshalb vorher selbst, siehe [Einen Download selbst prüfen](/docs/getting-started/linux#check-a-download), oder führe statt `neodesk-setup` das `neodesk.sh` des neuen Releases aus, genauso geprüft:
 
@@ -260,7 +262,7 @@ In PowerShell als Administrator:
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -Update
 ```
 
-Es läuft wie das Update unter Linux ab: ein Backup nach `C:\NeoDesk-Backups`, das neue Binary, wobei das alte als `.prev` bleibt, die env-Datei zusammengeführt, der Windows-Dienst `NeoDeskServer` neu geschrieben und neu gestartet, das alte Binary zurück, wenn das neue scheitert, und die Kopie des Skripts durch das `neodesk.ps1` des Releases ersetzt, das es installiert hat. `-Channel`, `-FromSource` und `-Binary <path>` funktionieren wie unter Linux. Kommst du von 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 oder 4.0.0-rc.2, prüfe eine `-Binary`-Datei vorher selbst, siehe [Einen Download selbst prüfen](/docs/getting-started/windows#check-a-download), oder führe statt `C:\NeoDesk\neodesk.ps1` das `neodesk.ps1` des neuen Releases mit `-Update -Binary <path>` aus, aus demselben Grund wie unter Linux.
+Es läuft wie das Update unter Linux ab: ein Backup nach `C:\NeoDesk-Backups`, das neue Binary, wobei das alte als `.prev` bleibt, die env-Datei zusammengeführt, der Windows-Dienst `NeoDeskServer` neu geschrieben und neu gestartet, das alte Binary zurück, wenn das neue scheitert, und die Kopie des Skripts durch das `neodesk.ps1` des Releases ersetzt, das es installiert hat. Wie unter Linux übergibt ein Update zuerst an das `neodesk.ps1` des Releases, wenn es neuer ist, sobald der installierte Server es gegen die signierte `SHA256SUMS` des Releases geprüft hat. `-Channel`, `-FromSource` und `-Binary <path>` funktionieren wie unter Linux. Kommst du von 3.6.0, 3.7.0-rc.1, 4.0.0-rc.1 oder 4.0.0-rc.2, prüfe eine `-Binary`-Datei vorher selbst, siehe [Einen Download selbst prüfen](/docs/getting-started/windows#check-a-download), oder führe statt `C:\NeoDesk\neodesk.ps1` das `neodesk.ps1` des neuen Releases mit `-Update -Binary <path>` aus, aus demselben Grund wie unter Linux.
 
 Eine Installation von einem älteren Skript hat den Server über NSSM oder als geplante Aufgabe betrieben. Dieses Update macht daraus den Windows-Dienst `NeoDeskServer`, behält ihre Einstellungen und entfernt die Aufgabe. Die Seite **Updates** der Konsole ersetzt nur das Binary, eine solche Installation bleibt also, wie sie ist, bis das Update des Skripts einmal gelaufen ist.
 

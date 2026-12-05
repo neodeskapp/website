@@ -66,8 +66,9 @@ signature itself.
 | Option | Where the server comes from |
 |--------|-----------------------------|
 | `--channel dev` | The development build. The install keeps this channel for later updates. |
+| `--release <version>` | With `--binary`: the release the file is of, such as `4.0.0`. Only that release is looked at, and a file it doesn't list is refused before it runs. |
 | `--from-source` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `--binary <file>` | A `neodesk-server` binary you have. When its version is a release, it must match that release's signed `SHA256SUMS`; any other binary goes in with a note that it was not checked. `--skip-verify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
+| `--binary <file>` | A `neodesk-server` binary you have. Before it runs, the script looks its SHA-256 up in the signed `SHA256SUMS` of the newest releases and checks the list's signature. A file no release lists runs only after a warning, to read its version: when that version is a release, the file is refused; any other binary (your own build) goes in with a note that it was not checked. `--skip-verify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
 
 ### Check a download yourself {#check-a-download}
 

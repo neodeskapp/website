@@ -94,7 +94,7 @@ refuses a release without a valid one.
 |-----------|-----------------------------|
 | `-Channel dev` | The development build. The install keeps this channel for later updates. |
 | `-FromSource` | A build of the checkout the script runs in, see [Build from the repository](#build-from-the-repository). |
-| `-Binary <path>` | A `neodesk-server.exe` you have. When its version is a release, it must match that release's `SHA256SUMS` (and its signature, once a server is installed); any other binary goes in with a note that it was not checked. `-SkipVerify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
+| `-Binary <path>` | A `neodesk-server.exe` you have. Before it runs, the script looks its SHA-256 up in the `SHA256SUMS` of the newest releases (and checks the list's signature, once a server is installed). A file no release lists runs only after a warning, to read its version: when that version is a release, the file is refused; any other binary goes in with a note that it was not checked. `-Release <version>` names the one release to look at. `-SkipVerify` checks nothing. To check the file before you give it to the script, see [Check a download yourself](#check-a-download). |
 
 ### Check a download yourself {#check-a-download}
 

@@ -110,8 +110,23 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
    | `configuration_files` | Absolute Pfade weiterer Dateien, die mitgesichert werden, etwa die Konfiguration eines Reverse Proxys. Eine Wiederherstellung legt sie unter `deployment/` ab. |
    | `environment_keys` | Namen von Variablen aus der Umgebung des Servers, die neben seiner env-Datei mitgesichert werden. |
 
-4. Installiere die beiden systemd-Units. Sie liegen im Repository des
-   Servers, in `deploy/systemd/` des Tags des Release:
+4. Prüfe die beiden systemd-Units. Der Installer ab 4.0.0-rc.3 schreibt sie
+   bei jeder Installation und jedem Update nach `/etc/systemd/system`, mit den
+   Pfaden der Installation und mit ausgeschaltetem Timer. Das zeigt sie:
+
+   ```bash
+   systemctl cat neodesk-offsite-backup.service neodesk-offsite-backup.timer
+   ```
+
+   Eine Installation, die von 4.0.0-rc.2 oder älter aktualisiert wurde, hat
+   sie noch nicht, weil dieses Update noch den alten Installer ausgeführt hat.
+   Führe das Update noch einmal aus:
+
+   ```bash
+   sudo neodesk-setup --update
+   ```
+
+   Oder hol sie aus `deploy/systemd/` des Tags des Release:
 
    ```bash
    v={{VERSION}}
@@ -121,11 +136,11 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
    done
    ```
 
-   Der Dienst läuft als `neodesk` in `/opt/neodesk`. Er nennt als env-Datei
-   `/opt/neodesk/.env`, der Linux-Installer legt sie aber in
-   `/opt/NeoDeskConsole/.env` ab. Zeig deshalb in
-   `/etc/neodesk/offsite-source.env` dorthin, das der Dienst nach seinen
-   eigenen Einstellungen liest:
+   Der Dienst läuft als `neodesk` in `/opt/neodesk` und liest die env-Datei
+   `/opt/NeoDeskConsole/.env`, wo der Linux-Installer sie ablegt. Eine
+   Installation mit anderen Pfaden: setze `NEODESK_ENV_FILE` in
+   `/etc/neodesk/offsite-source.env`, das der Dienst nach seinen eigenen
+   Einstellungen liest:
 
    ```bash
    echo 'NEODESK_ENV_FILE=/opt/NeoDeskConsole/.env' | sudo tee /etc/neodesk/offsite-source.env
