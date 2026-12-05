@@ -1212,7 +1212,8 @@
 		"join-by-script-with-a-device-token",
 		"token-kinds",
 		"server-key",
-		"token-field-presets"
+		"token-field-presets",
+		"oldest-key-exchange"
 	],
 	"console/fleet-tasks": [
 		"how-the-work-reaches-a-computer",
