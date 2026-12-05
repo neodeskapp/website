@@ -167,7 +167,8 @@ eines Tenants.
 
 ### Neben NeoDesk Desktop {#next-to-neodesk-desktop}
 
-Der Companion und NeoDesk Desktop lassen sich auf demselben Computer
+Ab NeoDesk Companion 0.0.18 und NeoDesk Desktop 1.6.0-rc.4, mit dem Server ab
+4.0.0-rc.3, lassen sich der Companion und Desktop auf demselben Computer
 installieren. Jede App hat eine eigene ID, und der Computer erscheint unter
 **Geräte** als zwei Geräte mit demselben Hostnamen.
 

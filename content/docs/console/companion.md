@@ -158,9 +158,10 @@ An installed Companion counts as a device, also for a tenant's device limit.
 
 ### Next to NeoDesk Desktop
 
-The Companion and NeoDesk Desktop can be installed on the same computer. Each
-has an ID of its own, and the computer shows as two devices under
-**Devices**, with the same host name.
+From NeoDesk Companion 0.0.18 and NeoDesk Desktop 1.6.0-rc.4 on, with server
+4.0.0-rc.3 or newer, the Companion and Desktop can be installed on the same
+computer. Each has an ID of its own, and the computer shows as two devices
+under **Devices**, with the same host name.
 
 - A fresh Companion takes its own ID. A Companion installed alone keeps the
   ID it has, also through updates.
