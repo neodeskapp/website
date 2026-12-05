@@ -17,6 +17,10 @@ NeoDesk Desktop needs none of this typed in: an invite link from
 **Add a computer** installs it and joins the computer, see
 [Add a computer](/docs/console/add-a-computer). To install it without an
 invite, take the file for your system from the [download page](/download/).
+On Windows, NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18 and newer
+need Windows 10 or 11, or Windows Server 2016 or newer. For Windows 7 and 8,
+[NeoDesk Client 1.5.0](https://github.com/neodeskapp/neodesk-client/releases/tag/desktop-v1.5.0) is the last version of
+Desktop, and NeoDesk Companion 0.0.17 the last of the Companion.
 
 NeoDesk Desktop has no ID server built in. Until an invite, a pairing code
 or its settings give it your server, it connects to no server, and it never
@@ -292,7 +296,9 @@ Agent. The computer keeps its ID, its server and its settings.
   old folder, service and Start menu entries. Desktop lives in
   `C:\Program Files\NeoDesk Desktop\` and runs as the service NeoDesk
   Desktop, the Companion in `C:\Program Files\NeoDesk Companion\` as the
-  service NeoDesk Companion.
+  service NeoDesk Companion. Computers on Windows 7 or 8 stay on NeoDesk
+  Client 1.5.0: newer versions don't run there, and their MSI stops with
+  "needs Windows 10 or newer".
 - **Linux:** Desktop's package is still called `neodesk`, so the package
   manager updates it like any other package, from the package repository or
   from a downloaded file.
