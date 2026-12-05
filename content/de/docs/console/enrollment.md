@@ -40,6 +40,8 @@ Die Einstellung gilt ab der nächsten Verbindung; offene Sitzungen bleiben.
 
 Bevor du sie erhöhst, schau dir die Liste unter der Auswahl an. Sie zeigt die Geräte, die sich zuletzt mit einer älteren Version als der gewählten verbunden haben, mit ihrer App-Version und wann der Server sie gesehen hat. Normale RustDesk-Clients stehen auch darin. Darunter zählt eine Zeile die Geräte, bei denen der Server noch keine Version gesehen hat: Ältere Apps, die sich nur melden und nie eine Sitzung über diesen Server starten, bleiben unsichtbar. Prüfe ihre App-Version also vorher unter **Geräte**.
 
+Die Einstellung betrifft die Verschlüsselung des Kanals einer App zum Server. Eine App ohne Server-Schlüssel in ihren Einstellungen spricht ohne diesen Kanal mit dem Server, also weist der Server sie nicht wegen ihrer Version ab. Eine aktuelle NeoDesk-App weist sie als gesteuerter Computer ab, und [Server-Schlüssel](#server-key) weist Clients ohne den Schlüssel schon am Server ab.
+
 ### Ein Computer oder viele {#token-kinds}
 
 **Token erstellen** fragt, wofür das Token ist:
