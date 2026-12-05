@@ -105,7 +105,7 @@ command.
 |---|---|---|
 | `SERVER` | The ID server, host name and optional port | Yes, for a silent install |
 | `KEY` | The server's public key | Yes, for a silent install |
-| `API` | The API address. Without it the app uses `https://` and the host of `SERVER`. | No |
+| `API` | The API address. Without it the app uses `https://` and the host of `SERVER`. A port in an `https://` address is kept, so `https://desk.example.com:21114` goes to 21114. | No |
 | `TOKEN` | A rollout token or a token for one computer | On **Managed** and **Locked** servers |
 | `GROUP` | A folder, by id or name. The token's own folder wins. | No |
 
@@ -155,6 +155,33 @@ Support Agent installed before the rename in place: the computer keeps its ID,
 its server and its settings.
 
 An installed Companion counts as a device, also for a tenant's device limit.
+
+### Next to NeoDesk Desktop
+
+From NeoDesk Companion 0.0.18 and NeoDesk Desktop 1.6.0-rc.4 on, with server
+4.0.0-rc.3 or newer, the Companion and Desktop can be installed on the same
+computer. Each has an ID of its own, and the computer shows as two devices
+under **Devices**, with the same host name.
+
+- A fresh Companion takes its own ID. A Companion installed alone keeps the
+  ID it has, also through updates.
+- When Desktop is installed next to a Companion that has the computer's ID,
+  the Companion moves to its own ID and asks the server to move its device
+  there. The device keeps its name, folder, policies and token. Desktop then
+  joins as a new device, and under **Managed** it waits for approval like any
+  other.
+- When Desktop had the computer's ID first, the Companion joins as a new
+  device and may need its invite again.
+- A sign-in in Desktop doesn't make that account the owner of the
+  Companion's device, and a strategy assigned to one of them doesn't reach
+  the other.
+- Each app has its own service, service pipes on Windows, and launchd jobs
+  and sockets on macOS and Linux. Installing, updating or removing one leaves
+  the other running.
+- `neodesk://` links: on Windows, Desktop opens them and hands support
+  invites, joins, **Get help** and **My tickets** on to the Companion. With
+  only the Companion installed, the Companion opens them. On a Mac, where
+  macOS may start either app, each app hands the other's links on.
 
 ## Updates
 
@@ -211,8 +238,8 @@ To go back, choose an older release in a group's row and click **Roll back**.
 After you confirm, the group's Companions on the current release may install
 the older one; the row says from which version the roll back is allowed.
 
-On macOS the Companion updates through its background service, the same
-one NeoDesk Desktop uses there. Its window offers to install the service with
+On macOS the Companion updates through its background service, which has
+launchd jobs of its own next to NeoDesk Desktop's. Its window offers to install the service with
 **Install**, which asks for an administrator's password. With a device
 management tool, run this as root instead, which needs no password:
 

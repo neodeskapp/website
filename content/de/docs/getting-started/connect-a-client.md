@@ -341,7 +341,11 @@ Ein Link kann auf dem Computer, auf dem jemand ihn anklickt, eine Client-App
 starten:
 
 - `neodesk://`-Links öffnen NeoDesk Desktop. Es übernimmt dieses Schema
-  unter Windows, macOS und Linux.
+  unter Windows, macOS und Linux. Auf einem Computer, der auch NeoDesk
+  Companion hat, reicht Desktop die Links des Companions an ihn weiter
+  (Support-Einladungen, Beitritte, **Hilfe holen** und **Meine Tickets**), und
+  auf einem Mac reicht der Companion die Links von Desktop genauso weiter. Ist
+  nur der Companion installiert, öffnet er sie selbst.
 - `rustdesk://`-Links gehören dem normalen RustDesk. Unter Windows übernimmt
   NeoDesk Desktop sie nur auf einem Computer ohne normales RustDesk, wenn
   kein anderes Programm sie hat, und gibt sie zurück, wenn es entfernt wird.
@@ -478,6 +482,12 @@ Geh diese Punkte der Reihe nach durch:
   davor offen sein. Verbindet sich das Gerät, zeigt in der Konsole aber keinen
   Namen und kein Betriebssystem, ist das Feld meist leer und 21114 antwortet
   nicht.
+- **`https://` mit Port.** NeoDesk Desktop und der Companion nutzen den Port
+  einer `https://`-Adresse so, wie er dasteht, `https://desk.example.com:21114`
+  eingeschlossen. Releases bis NeoDesk Desktop 1.6.0-rc.3 und NeoDesk
+  Companion 0.0.17 ließen `:21114` weg und gingen auf 443. Steht ein Reverse
+  Proxy auf 443 vor der API, schreib die Adresse ohne Port,
+  `https://desk.example.com`.
 - **Eine öffentliche Adresse.** Erreichen mehrere Computer in einem Büro den
   Server über dieselbe öffentliche Adresse, kann eine Sitzung, die einer von
   ihnen startet, mit „ID does not exist“ fehlschlagen (im deutschen Client

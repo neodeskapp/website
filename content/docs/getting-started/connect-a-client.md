@@ -322,7 +322,10 @@ and click **Open Anyway**.
 A link can start a client app on the computer it is clicked on:
 
 - `neodesk://` links open NeoDesk Desktop. It takes this scheme on Windows,
-  macOS and Linux.
+  macOS and Linux. On a computer that also has NeoDesk Companion, Desktop
+  hands the Companion's links on to it (support invites, joins, **Get help**
+  and **My tickets**), and on a Mac the Companion hands Desktop's links on in
+  the same way. With only the Companion installed, it opens them itself.
 - `rustdesk://` links belong to stock RustDesk. On Windows NeoDesk Desktop
   takes them only on a computer without stock RustDesk, where no other program
   has them, and gives them back when it is removed. On Linux and macOS it never
@@ -449,6 +452,11 @@ Go through these in order:
   has to be open on the server and in any firewall in front of it. When the
   device connects but shows no name or operating system in the console, the
   field is usually empty and 21114 doesn't answer.
+- **`https://` with a port.** NeoDesk Desktop and the Companion use the port
+  of an `https://` address as given, `https://desk.example.com:21114`
+  included. Releases up to NeoDesk Desktop 1.6.0-rc.3 and NeoDesk Companion
+  0.0.17 dropped `:21114` and went to 443. With a reverse proxy on 443 in
+  front of the API, write the address without the port, `https://desk.example.com`.
 - **One public address.** When several computers in one office reach the
   server through the same public address, a session started from one of them
   can fail with "ID does not exist". See

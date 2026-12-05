@@ -78,6 +78,8 @@ Solange das Passwortformular zu sehen ist, fragt der Viewer das Gerät schon ohn
 
 Fragt ein Computer, der mehrere Windows-Sitzungen teilt, welche er zeigen soll, nimmt der Viewer die, die auf dem Computer gerade aktiv ist, sodass das Bild ohne Rückfrage kommt. **Windows-Sitzungen** unter **Tastatur** wechselt zu einer anderen.
 
+Arbeitet die Person an einem Windows-Computer über Remotedesktop, zeigt der eigene Bildschirm des Computers die Anmeldung. Ist genau eine Person über Remotedesktop angemeldet und niemand am Computer selbst, zeigen NeoDesk Desktop ab 1.6.0-rc.4 und NeoDesk Companion ab 0.0.18 den Desktop dieser Person, und die Person bekommt dort die Benachrichtigung und die Sitzungsleiste, über die sie erlauben, chatten und die Sitzung beenden kann. Die Anmeldung bleibt unter **Windows-Sitzungen** eine Auswahl entfernt. Ist niemand angemeldet, jemand am Computer selbst oder sind mehrere Personen über Remotedesktop angemeldet, ändert sich nichts.
+
 Bei einem RustDesk-Gerät bricht der Viewer ab, bevor er ein Passwort sendet, wenn sich die Verbindung zum Gerät nicht absichern lässt. **Sitzungsinfo** zeigt, ob eine laufende Sitzung Ende-zu-Ende-verschlüsselt ist.
 
 ## Während einer Sitzung {#during-a-session}
