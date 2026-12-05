@@ -108,16 +108,18 @@ the account `neodesk`. Run them as root.
    | `configuration_files` | Absolute paths of other files to keep, such as a reverse proxy's configuration. A restore puts them under `deployment/`. |
    | `environment_keys` | Names of variables from the server's environment to keep besides its env file. |
 
-4. Check the two systemd units. An install by a `neodesk.sh` newer than
-   4.0.0-rc.2 has them in `/etc/systemd/system`, written with the install's
-   paths and the timer off. This shows them:
+4. Check the two systemd units. The installer of 4.0.0-rc.3 and newer
+   writes them to `/etc/systemd/system` at every install and update, with the
+   install's paths and the timer off. This shows them:
 
    ```bash
    systemctl cat neodesk-offsite-backup.service neodesk-offsite-backup.timer
    ```
 
-   An older install doesn't have them; fetch them from `deploy/systemd/` of
-   the release's tag:
+   An install updated from 4.0.0-rc.2 or older doesn't have them yet,
+   because that update still ran the old installer. Run
+   `sudo neodesk-setup --update` once more, or fetch them from
+   `deploy/systemd/` of the release's tag:
 
    ```bash
    v={{VERSION}}

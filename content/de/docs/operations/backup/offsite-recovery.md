@@ -110,17 +110,18 @@ Installers, die als Konto `neodesk` läuft. Führe sie als root aus.
    | `configuration_files` | Absolute Pfade weiterer Dateien, die mitgesichert werden, etwa die Konfiguration eines Reverse Proxys. Eine Wiederherstellung legt sie unter `deployment/` ab. |
    | `environment_keys` | Namen von Variablen aus der Umgebung des Servers, die neben seiner env-Datei mitgesichert werden. |
 
-4. Prüfe die beiden systemd-Units. Eine Installation durch ein `neodesk.sh`,
-   das neuer als 4.0.0-rc.2 ist, hat sie in `/etc/systemd/system`, mit den
-   Pfaden der Installation geschrieben und mit ausgeschaltetem Timer. Das
-   zeigt sie:
+4. Prüfe die beiden systemd-Units. Der Installer ab 4.0.0-rc.3 schreibt sie
+   bei jeder Installation und jedem Update nach `/etc/systemd/system`, mit den
+   Pfaden der Installation und mit ausgeschaltetem Timer. Das zeigt sie:
 
    ```bash
    systemctl cat neodesk-offsite-backup.service neodesk-offsite-backup.timer
    ```
 
-   Eine ältere Installation hat sie nicht; hol sie aus `deploy/systemd/` des
-   Tags des Release:
+   Eine Installation, die von 4.0.0-rc.2 oder älter aktualisiert wurde, hat
+   sie noch nicht, weil dieses Update noch den alten Installer ausgeführt hat.
+   Führe `sudo neodesk-setup --update` noch einmal aus, oder hol sie aus
+   `deploy/systemd/` des Tags des Release:
 
    ```bash
    v={{VERSION}}
