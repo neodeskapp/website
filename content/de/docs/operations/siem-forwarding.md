@@ -53,7 +53,11 @@ jeder Eintrag geht einmal hinaus.
 Ein Eintrag über ein Gerät oder eine Organisation, etwa eine gestartete
 Aufzeichnung oder ein freigegebenes Gerät, trägt sie mit: `device` und
 `organization_id` des Ereignisses sowie `data.audit.device_id` und
-`data.audit.org_id`. Er geht trotzdem nur an Ziele ohne Beschränkung. Eine
+`data.audit.org_id`. Die Organisation ist die, die der Eintrag beim
+Versiegeln genannt hat, nicht die spätere Organisation des Geräts. Er geht
+trotzdem nur an Ziele ohne Beschränkung, und das wird bei jeder Zustellung
+neu geprüft: Ein Ziel, das später eine Beschränkung bekommt, erhält keine der
+Einträge, die noch auf es warten, und auch keine erneut gesendeten. Eine
 Geräte-ID, die eine Anfrage nur genannt hat, etwa die ID einer Aufnahme mit
 dem Token einer Vorlage, ist nicht das Gerät des Eintrags.
 
@@ -213,7 +217,7 @@ Andere Ereignisse enthalten eigene Felder.
 | Alarme von Geräten | `src`, `cs2` (`sourceDeviceId`), `act` für den Alarm, `msg` für seine Details, `cs5` (`reportedBy`) |
 | Abgelehnte Sitzungen | `src`, `cs2` (`sourceDeviceId`), `reason`, `cs3` (`feature`), `cn2` (`suppressed`), `outcome=failure` |
 | Flottenaufgaben | `cs1` (`taskId`), `cs2` (`taskType`), `cs3` (`runId`), `cs5` (`task`), `fileHash` für den SHA-256 des Skripts, `suser` für die Person, die sie gestartet hat, `cn2` (`deviceCount`), `cn3` (`exitCode`), `cs6` (`status`) und `outcome` bei einem beendeten Durchgang |
-| Sicherheit | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`) und `outcome=failure` bei jedem Typ außer `security.new_device` und `security.join_request_waiting` |
+| Sicherheit | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cs5` (`reportedBy`), `cs6` (`summary`, `yes` bei einer Zusammenfassung), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`) und `outcome=failure` bei jedem Typ außer `security.new_device` und `security.join_request_waiting` |
 
 In CEF-Feldern werden Zeilenumbrüche und Steuerzeichen durch Leerzeichen
 ersetzt. Tabulatoren bleiben erhalten. Nach dem Maskieren sind für `msg`

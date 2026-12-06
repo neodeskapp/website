@@ -50,9 +50,13 @@ goes out once.
 
 An entry about one device or organization, such as a recording started or a
 device approved, carries them: the event's `device` and `organization_id`,
-and `data.audit.device_id` and `data.audit.org_id`. It still goes only to
-targets without a limit. A device ID that a request only named, such as the ID
-an enrolment with a template token gives, isn't the entry's device.
+and `data.audit.device_id` and `data.audit.org_id`. The organization is the
+one the entry named when it was sealed, not the device's organization of
+later. It still goes only to targets without a limit, checked again as each
+delivery goes out: a target that gets a limit later gets none of the entries
+still waiting for it, nor any sent again. A device ID that a request only
+named, such as the ID an enrolment with a template token gives, isn't the
+entry's device.
 
 The other events of NeoDesk, such as `alert.raised` or `device.offline`, can
 go to a syslog target too, among them the remote session, fleet task and
@@ -204,7 +208,7 @@ events carry fields of their own.
 | Alarms | `src`, `cs2` (`sourceDeviceId`), `act` for the alarm, `msg` for its details, `cs5` (`reportedBy`) |
 | Refused sessions | `src`, `cs2` (`sourceDeviceId`), `reason`, `cs3` (`feature`), `cn2` (`suppressed`), `outcome=failure` |
 | Fleet tasks | `cs1` (`taskId`), `cs2` (`taskType`), `cs3` (`runId`), `cs5` (`task`), `fileHash` for the script's SHA-256, `suser` for who started it, `cn2` (`deviceCount`), `cn3` (`exitCode`), `cs6` (`status`), and `outcome` for a finished run |
-| Security | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`), and `outcome=failure` for every type but `security.new_device` and `security.join_request_waiting` |
+| Security | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cs5` (`reportedBy`), `cs6` (`summary`, `yes` on a summary), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`), and `outcome=failure` for every type but `security.new_device` and `security.join_request_waiting` |
 
 CEF fields replace line breaks and control characters with spaces and keep
 tabs. After escaping, `msg` is limited to 1023 bytes and each of `cs1` through
