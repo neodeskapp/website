@@ -9,6 +9,11 @@ auf deinen Computer gebracht hat. Mit ihm bittest du deinen Support um Hilfe,
 schreibst ihm und sagst Bescheid, wenn etwas nicht funktioniert. Einrichten
 musst du nichts.
 
+Wenn deine Firma diesen Computer über den Companion verwaltet, kann dein
+Support-Team [Flottenaufgaben](/docs/console/fleet-tasks) schicken, etwa
+Aktualisierungen oder Softwareinstallationen. Dafür braucht dein Support-Team
+keine Support-Sitzung zu öffnen.
+
 ## Die App öffnen {#open-the-app}
 
 Die App hat ein Symbol im Infobereich, unten rechts auf dem Bildschirm neben

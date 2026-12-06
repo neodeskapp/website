@@ -10,6 +10,10 @@ your computer. With it you can ask your support team for help, write to them
 and tell them when something isn't working. You don't have to set anything
 up.
 
+If your company manages this computer through the Companion, your support
+team can send [fleet tasks](/docs/console/fleet-tasks), such as updates or
+software installs, without opening a support session.
+
 ## Open the app
 
 The app has an icon in the notification area, at the bottom right of the
