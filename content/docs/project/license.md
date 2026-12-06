@@ -8,7 +8,7 @@ icon: gavel
 
 NeoDesk is free software under the GNU Affero General Public License, version 3 (AGPL-3.0). The [LICENSE file](https://github.com/neodeskapp/neodesk/blob/main/LICENSE) in the repository holds the full text, and [NOTICE.md](https://github.com/neodeskapp/neodesk/blob/main/NOTICE.md) holds the notes this page sums up; where they differ from this page, the files count. None of them is legal advice.
 
-NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGPL-3.0. UNITRONIX holds the copyright NOTICE.md names. NeoDesk is maintained by Linus Rath at [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk).
+NeoDesk is a modified version of BetterDesk by UNITRONIX, released under the AGPL-3.0. UNITRONIX holds the copyright in BetterDesk and the NeoDesk authors hold it in the modifications; NOTICE.md names both. NeoDesk is maintained by Linus Rath at [neodeskapp/neodesk](https://github.com/neodeskapp/neodesk).
 
 ## AGPL-3.0
 
@@ -24,6 +24,14 @@ NeoDesk's own releases in neodeskapp/neodesk, from the release candidates of 3.6
 
 Third-party contributions that were merged earlier under other terms have been withdrawn and recreated by the maintainer under the AGPL-3.0 where applicable.
 
+## Enterprise features and license keys
+
+All of NeoDesk's source code is in the repository under the AGPL-3.0. That includes enterprise features: features a server switches on only with a license key. Their code is public and under the same license as everything else, and there is no second edition with closed code.
+
+License keys are sold by the company that runs the project, named in the [imprint](https://neode.sk/imprint/). No key is on sale yet, and no server can open a feature that needs one.
+
+Contributors sign a [Contributor License Agreement](https://github.com/neodeskapp/cla/blob/main/CLA.md), so that their work can be licensed under other terms than the AGPL-3.0 too; see [Contributor licensing](/docs/development/contributing#contributor-licensing).
+
 ## Price and support
 
 NeoDesk is free. There is no paid version, and every feature is in the release everyone gets.
@@ -31,6 +39,8 @@ NeoDesk is free. There is no paid version, and every feature is in the release e
 Help with questions and bugs is free on the [NeoDesk Discord](https://discord.gg/nwERSawufr) and in the [discussions on GitHub](https://github.com/neodeskapp/neodesk/discussions). Paid support and help with a setup are available on request: write to [support@neode.sk](mailto:support@neode.sk).
 
 ## Trademark
+
+The names and logos of NeoDesk are not covered by the AGPL-3.0. The [trademark policy](https://github.com/neodeskapp/neodesk/blob/main/TRADEMARKS.md) says what you may use them for: an unchanged official release keeps the name, a changed version needs another name and logo.
 
 RustDesk is made by [Purslane Tech Pte. Ltd.](https://rustdesk.com/terms) NeoDesk is not affiliated with or endorsed by RustDesk or Purslane Tech. NeoDesk is an independent project that implements the RustDesk protocol for client compatibility. Its use of the name "RustDesk" is purely descriptive.
 
