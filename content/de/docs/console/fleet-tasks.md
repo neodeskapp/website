@@ -15,13 +15,16 @@ Administrator.
 
 ## Wie die Arbeit zum Computer kommt {#how-the-work-reaches-a-computer}
 
-Der Server gibt jeden Auftrag mit der Antwort auf den nächsten Heartbeat an den
-Computer, und NeoDesk Desktop führt ihn dort aus. Ein Computer, der offline
-ist, bekommt seinen Auftrag, wenn er zurückkommt: Eine Aufgabe wartet bis zu
-sieben Tage, eine Ressourcenliste oder ein Scan einen Tag. Der installierte
-[NeoDesk Companion](/docs/console/companion) nimmt Flottenarbeit an wie
-Desktop. Der Companion in einer Schnellhilfe-Sitzung nimmt keine an, und der Server lässt sie aus,
-wenn eine Gruppe oder Organisation sie mitbringt.
+Der Server schickt jeden Auftrag mit der Antwort auf den nächsten Heartbeat
+des Computers. Eine Aufgabe wartet bis zu sieben Tage auf einen Computer, der
+offline ist. Eine Ressourcenliste oder ein Scan wartet einen Tag.
+
+Ein verwalteter [NeoDesk Companion](/docs/console/companion) nimmt Flottenaufgaben
+an wie NeoDesk Desktop. Allgemeine Builds für eingehende Verbindungen und
+Schnellhilfe-Sitzungen nehmen keine Flottenaufgaben an. Der Server überspringt
+diese Geräte, wenn sie zu einer Gruppe, Organisation oder einer anderen Auswahl
+gehören. Wenn der Server einen verwalteten Companion wegen einer älteren App
+ablehnt, aktualisiere ihn und warte auf seinen nächsten Heartbeat.
 
 Hat der Server keine Flottenfunktionen, sagt das ein Hinweis oben. Die
 Formulare öffnen sich trotzdem, damit du siehst, was sich einstellen lässt, und
@@ -94,6 +97,21 @@ Klicke auf **Aufgabe erstellen**:
 | **Neustart** | Ein Neustart des Computers eine Minute später, mit einem Hinweis | Nichts |
 | **Datei kopieren** | Ein Download an einen Pfad auf dem Computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, mit `"sha256"`, um die Datei zu prüfen |
 | **Registry ändern** | Ein Import des Texts als .reg-Datei, nur unter Windows | Die Registry-Einträge |
+
+Installationen, Aktualisierungen, Neustarts, das Kopieren von Dateien und
+Registry-Änderungen brauchen Administratorrechte. Wenn das Gerät die Aufgabe
+nicht mit diesen Rechten ausführen kann, siehst du den Grund im fehlgeschlagenen Lauf.
+
+- Unter Windows führt der installierte Companion-Dienst Aufgaben als
+  LocalSystem aus. Registry-Aufgaben gibt es nur unter Windows.
+- Unter macOS führt ein verwalteter Companion Skripte mit den Rechten der
+  angemeldeten Person aus und nimmt Compliance-Scans an. Installationen,
+  Aktualisierungen, Neustarts und das Kopieren von Dateien schlagen fehl.
+  Im Lauf siehst du, dass das Gerät keine Aufgaben mit Administratorrechten
+  ausführen kann.
+- Unter Linux läuft ein verwalteter Companion normalerweise mit den Rechten
+  der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
+  Headless als root und kann Aufgaben mit Administratorrechten ausführen.
 
 Ein `field:`-Eintrag kann nur ein Feld nennen, das du sehen kannst. Konten,
 die das Feld nicht sehen, etwa ein eingeschränktes, zeigt die Aufgabe den

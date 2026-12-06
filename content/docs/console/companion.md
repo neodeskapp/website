@@ -44,6 +44,20 @@ This page covers the installed Companion on Windows. On macOS the
 Companion can be copied to Applications and updates itself once its
 background service runs; see [Updates](#updates).
 
+## Fleet tasks
+
+A managed Companion takes [fleet tasks](/docs/console/fleet-tasks) from your
+server like NeoDesk Desktop. A Companion installed with the Windows rollout
+installer is managed. Generic incoming-only builds and Quick Support sessions
+cannot take tasks. Update an older managed Companion before assigning it work.
+
+The Windows service runs tasks as LocalSystem. A managed macOS Companion runs
+scripts as the signed-in user and takes compliance scans. Install, update,
+restart and copy file tasks fail, and the task output says the device can't
+run tasks that need administrator rights. A managed Linux Companion normally
+runs as the signed-in user. NeoDesk Headless runs as root in a standard Linux
+installation.
+
 ## Deploy it
 
 Open **Devices**, then **Add computers**, tab **Silent install**. The tab needs

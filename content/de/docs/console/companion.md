@@ -45,6 +45,24 @@ Diese Seite beschreibt den installierten Companion unter Windows. Unter
 macOS lässt sich der Companion nach Programme kopieren und aktualisiert sich
 selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates).
 
+## Flottenaufgaben {#fleet-tasks}
+
+Ein verwalteter Companion nimmt [Flottenaufgaben](/docs/console/fleet-tasks)
+von deinem Server an wie NeoDesk Desktop. Ein Companion, den du unter Windows
+mit dem Rollout-Installationspaket installierst, ist verwaltet. Allgemeine
+Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
+Aufgaben an. Aktualisiere ältere verwaltete Companions, bevor du ihnen Aufgaben
+zuweist.
+
+Der Windows-Dienst führt Aufgaben als LocalSystem aus. Ein verwalteter
+Companion unter macOS führt Skripte mit den Rechten der angemeldeten Person
+aus und nimmt Compliance-Scans an. Installationen, Aktualisierungen,
+Neustarts und das Kopieren von Dateien schlagen fehl. In der Aufgabenausgabe
+siehst du, dass das Gerät keine Aufgaben mit Administratorrechten ausführen
+kann. Ein verwalteter Companion unter Linux läuft normalerweise mit den
+Rechten der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
+Headless als root.
+
 ## Verteilen {#deploy-it}
 
 Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Stille Installation**.

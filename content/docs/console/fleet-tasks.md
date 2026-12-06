@@ -15,12 +15,15 @@ operator have by default, besides Super admin and Administrator.
 
 ## How the work reaches a computer
 
-The server hands each job to the computer with the answer to its next
-heartbeat, and NeoDesk Desktop runs it there. A computer that is offline gets
-its job when it comes back: a task waits up to seven days, a resource list or
-a scan one day. The installed [NeoDesk Companion](/docs/console/companion)
-takes fleet work like Desktop. The Companion in a quick support session takes none, and the server
-leaves it out when a group or organization brings it in.
+The server sends each job in its answer to the computer's next heartbeat.
+A task waits up to seven days for an offline computer. A resource list or scan
+waits one day.
+
+A managed [NeoDesk Companion](/docs/console/companion) takes fleet work like
+NeoDesk Desktop. Generic incoming-only builds and Quick Support sessions
+cannot take fleet tasks. The server skips those devices when a group,
+organization or other selection includes them. If a managed Companion is
+refused because its app is older, update it and wait for its next heartbeat.
 
 When the server has no fleet functions, a notice at the top says so. The
 forms still open, so you can see what can be set, and a workflow can still be
@@ -87,6 +90,19 @@ Click **Create task**:
 | **Restart** | A restart of the computer one minute later, with a notice | Nothing |
 | **Copy file** | A download to a path on the computer | `{"url": "https://...", "path": "C:\\Tools\\file.exe"}`, with `"sha256"` to check the file |
 | **Change registry** | An import of the text as a .reg file, on Windows only | The registry entries |
+
+Install, update, restart, copy file and registry tasks need administrator
+rights. A run fails with a reason if the device cannot run it with those
+rights.
+
+- On Windows, the installed Companion service runs tasks as LocalSystem.
+  Registry tasks are available only on Windows.
+- On macOS, a managed Companion runs scripts as the signed-in user and
+  takes compliance scans. Install, update, restart and copy file tasks fail
+  with a message that the device can't run tasks that need administrator rights.
+- On Linux, a managed Companion normally runs as the signed-in user. In a
+  standard Linux installation, NeoDesk Headless runs as root and can take
+  administrator tasks.
 
 A `field:` entry can only name a field you can see. To accounts that don't see
 the field, such as a restricted one, the task shows the entry as
