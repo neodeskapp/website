@@ -36,11 +36,13 @@ Choose **I created them myself** and enter the logins for your service users. **
 |---|---|
 | `agent:id:*` | `agent:read`, `agent:delete`, `agent:modify_group`, `agent:upgrade`, `active-response:command`, `sca:read` |
 | `group:id:*` | `group:read`, `group:modify_assignments` |
-| `rule:file:*` | `rules:read`, `rules:delete` |
-| `decoder:file:*` | `decoders:read`, `decoders:delete` |
-| `list:file:*` | `lists:read`, `lists:delete` |
-| `node:id:*` | `cluster:read`, `cluster:restart` |
-| `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `manager:restart`, `cluster:status` |
+| `rule:file:*` | `rules:read` |
+| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml` | `rules:delete` |
+| `decoder:file:0011-neodesk_decoders.xml` | `decoders:read`, `decoders:delete` |
+| `list:file:neodesk-critical-devices`, `list:file:neodesk-device-agents`, `list:file:neodesk-operators`, `list:file:neodesk-servers`, `list:file:neodesk-work-hours` | `lists:read` |
+| `node:id:*` | `cluster:read` |
+| `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `cluster:status` |
+| `*:*:*` (Wazuh 4.13 and later) | `manager:restart` |
 
 For the indexer user, add the cluster permissions `cluster_composite_ops_ro` and `cluster:monitor/health`. Grant `read` on these patterns and map the role to the user. The connection test skips patterns that do not apply to the Wazuh version.
 
@@ -54,7 +56,7 @@ For the indexer user, add the cluster permissions `cluster_composite_ops_ro` and
 
 Open the saved connection and select **Test connection**. Open **Test stages** for the result of each check. A warning can accompany a passing test. A skipped stage either depends on an earlier stage or does not apply.
 
-![A connection test reports that the API user lacks the event ingestion permission](shot:wazuh-connection-test)
+![A successful connection test for a Wazuh manager](shot:wazuh-connection-test)
 
 | Stage | What to check |
 |---|---|
@@ -75,6 +77,35 @@ If its organization goes missing, NeoDesk stops using the connection immediately
 To remove a connection yourself, open it and select **Delete**. With the administrator logins, NeoDesk removes the recorded objects it created. If cleanup fails, the connection stays and the result lists what remains. Without the logins NeoDesk deletes the connection and lists the objects left in Wazuh. Manage users and roles you created yourself in Wazuh.
 
 ## Install the rules and decoder
+
+### Install from the console
+
+Open the connection under **Settings › Integrations › Wazuh**, run **Test connection**, then select **Install pack** in **Wazuh content pack**. You need NeoDesk's `server.config` permission. The connection's Wazuh API user needs the [permissions above](#create-the-users-yourself). The setup in the console grants them for the manager version it detects. If you upgrade Wazuh to 4.13 or later, run setup again or add `manager:restart` to the API role you created.
+
+![The Wazuh content pack in the NeoDesk console](shot:wazuh-pack)
+
+NeoDesk writes its named rule and decoder files in `/var/ossec/etc/rules` and `/var/ossec/etc/decoders`. An update replaces those files and loses edits made inside them. Keep custom rules in their own file. If a file uses a pack name but lacks the pack header, NeoDesk stops and names the file. NeoDesk creates missing list files in `/var/ossec/etc/lists` and leaves existing lists and `ossec.conf` untouched. **Remove pack** deletes the pack's rule and decoder files and leaves the lists and their `<list>` declarations in place.
+
+If Wazuh has undeclared lists that the rules need, NeoDesk skips those rule files or leaves existing copies as they are. In the console the pack shows as partly installed. Copy the displayed `<list>` lines into the manager's `<ruleset>` section in `/var/ossec/etc/ossec.conf`, reload the rules or restart the manager, then select **Install again**.
+
+NeoDesk validates the configuration and checks the rules with Wazuh logtest. From Wazuh 4.13 it reloads `analysisd` using `manager:restart`. On older managers, wait for the prompt to restart the manager, then run the command shown in the console on the manager as an administrator. The console detects the restart automatically. NeoDesk never restarts the manager.
+
+```bash
+sudo systemctl restart wazuh-manager
+```
+
+For a Wazuh cluster, [run the script on the master](#install-with-the-script) and make sure the required lists are declared on each node. A run started from the console refuses a cluster before writing any files.
+
+Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. A new pack operation waits for that recovery to finish. List files created during the run stay on the manager.
+
+The command line can start and follow the same operations. Replace `<connection>` with the connection ID from `ndcli wazuh list`.
+
+```bash
+ndcli wazuh pack-install <connection>
+ndcli wazuh pack-uninstall <connection>
+```
+
+### Install with the script
 
 Get `contrib/wazuh` from the [NeoDesk server repository](https://github.com/neodeskapp/neodesk/tree/main/contrib/wazuh). Use the files for your server build. The running server can export its own pack. Run the installer on the Wazuh manager from the folder containing `install.sh` and `neodesk_pack.py`.
 

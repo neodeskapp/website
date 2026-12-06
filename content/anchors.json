@@ -2143,7 +2143,9 @@
 		"correlation-rules",
 		"dashboards",
 		"limits",
-		"metrics"
+		"metrics",
+		"install-from-the-console",
+		"install-with-the-script"
 	],
 	"people/ldap": [
 		"where-it-is-set",

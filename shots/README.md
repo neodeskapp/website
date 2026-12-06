@@ -76,16 +76,19 @@ each new picture before you commit it.
 
 ## Wazuh screenshots
 
-On a fresh shots console, seed the sample connections with
-`node shots/data.ts 'Wazuh connections'`. For the permission result, set
-`ND_WAZUH_SHOT_API_URL` to an isolated HTTPS fixture that the console can
-reach and `ND_WAZUH_SHOT_CA_FILE` to its PEM certificate before seeding.
-Use the API recordings from `neodesk-server/console/wazuh/testdata/v4/`
-and leave `event:ingest` out of the policies response. Then take the three
-console screenshots.
+Start a test Wazuh manager that the shots console can reach. Set
+`ND_WAZUH_SHOT_API_URL` to its API address and `ND_WAZUH_SHOT_CA_FILE` to its
+PEM CA certificate, then seed the sample connections with
+`node shots/data.ts 'Wazuh connections'`.
+
+In the console, edit **Fernhill IT security** and run setup with the test
+manager's administrator login. Run **Test connection**, then **Install pack**.
+If the pack is partly installed, add the displayed list declarations on the
+manager and install again. Once the pack shows as installed, take the console
+screenshots in both themes.
 
 ```bash
-node shots.ts wazuh-connections wazuh-connection-test wazuh-event-settings
+node shots.ts wazuh-connections wazuh-connection-test wazuh-pack wazuh-event-settings
 ```
 
 Run the server repository's dashboard check to capture the panel grids in both

@@ -2605,6 +2605,17 @@
 			"pad": 12
 		},
 		{
+			"name": "wazuh-pack",
+			"path": "/settings?tab=integrations#wazuh-section",
+			"steps": [
+				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
+				{ "waitFor": "#wazuh-pack button:has-text(\"Remove pack\")" },
+				{ "scroll": "#wazuh-pack" }
+			],
+			"clip": "#wazuh-pack",
+			"pad": 12
+		},
+		{
 			"name": "wazuh-event-settings",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"viewport": { "width": 1280, "height": 1700 },
