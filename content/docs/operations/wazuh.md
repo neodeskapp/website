@@ -88,21 +88,21 @@ NeoDesk writes its named rule and decoder files in `/var/ossec/etc/rules` and `/
 
 If Wazuh has undeclared lists that the rules need, NeoDesk skips those rule files or leaves existing copies as they are. In the console the pack shows as partly installed. Copy the displayed `<list>` lines into the manager's `<ruleset>` section in `/var/ossec/etc/ossec.conf`, reload the rules or restart the manager, then select **Install again**.
 
-NeoDesk validates the configuration and checks the rules with Wazuh logtest. From Wazuh 4.13 it reloads `analysisd` using `manager:restart`. On older managers, wait for the prompt to restart the manager, then run the command shown in the console on the manager as an administrator. The console detects the restart automatically. NeoDesk never restarts the manager.
+NeoDesk validates the configuration and checks the rules with Wazuh logtest. From Wazuh 4.13 it reloads `analysisd` using `manager:restart`. On older managers the console asks you to restart the manager. Run the command it shows on the manager as an administrator. The console detects the restart automatically. NeoDesk never restarts the manager.
 
 ```bash
 sudo systemctl restart wazuh-manager
 ```
 
-For a Wazuh cluster, [run the script on the master](#install-with-the-script) and make sure the required lists are declared on each node. A run started from the console refuses a cluster before writing any files.
+For a Wazuh cluster, [run the script on the master](#install-with-the-script) and follow the [steps for the workers](#lists-and-clusters). The NeoDesk installer refuses a cluster before writing any files because Wazuh’s API cannot tell which rules a worker is running.
 
-Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. A new pack operation waits for that recovery to finish. List files created during the run stay on the manager.
+Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. You can start a new pack operation only after recovery finishes. List files created during the run stay on the manager.
 
-The command line can start and follow the same operations. Replace `<connection>` with the connection ID from `ndcli wazuh list`.
+The command line can start and follow the same operations. Replace `<connection>` with the connection ID from `neodesk wazuh list`.
 
 ```bash
-ndcli wazuh pack-install <connection>
-ndcli wazuh pack-uninstall <connection>
+neodesk wazuh pack-install <connection>
+neodesk wazuh pack-uninstall <connection>
 ```
 
 ### Install with the script
@@ -141,7 +141,11 @@ sudo systemctl restart wazuh-manager
 
 ### Lists and clusters
 
-The script declares the lists on the manager where you run it. For a manual install, add these lines yourself. In a cluster, run the script on the master and declare the lists on each worker too. The master syncs the files, but each node has its own `ossec.conf`. On Wazuh 4.13 and later workers reload after the copy. Restart older workers after syncing.
+The script declares the lists on the manager where you run it. For a manual install, add these lines yourself.
+
+In a Wazuh cluster, run the script on the master. Make sure you declare the required lists on every node. The master syncs the files to the workers, and each node has its own `ossec.conf`. A worker that lacks a required `<list>` declaration skips the rules that use it, even if cluster validation reports no errors.
+
+Once the files have synced after an install, update, or removal, reload `analysisd` on each worker running Wazuh 4.13 or later. Restart each worker on older versions. A worker keeps running its previous rules until you reload or restart it.
 
 ```xml
 <list>etc/lists/neodesk-servers</list>
@@ -174,6 +178,8 @@ To update a script-installed pack, run the matching installer with the new pack.
 ```bash
 sudo bash install.sh --uninstall
 ```
+
+On a Wazuh cluster, run the script on the master and follow the [steps for the workers](#lists-and-clusters) after updating or removing the pack.
 
 ### Rule IDs and local rules
 

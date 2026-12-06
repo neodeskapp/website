@@ -87,21 +87,21 @@ NeoDesk schreibt seine Regel- und Decoderdateien unter den Namen des Pakets nach
 
 Wenn Wazuh benötigte Listen noch nicht deklariert, überspringt NeoDesk die betroffenen Regeldateien oder lässt vorhandene Dateien unverändert. In der Konsole erscheint das Paket als teilweise installiert. Kopiere die angezeigten `<list>`-Zeilen auf dem Manager in den Abschnitt `<ruleset>` in `/var/ossec/etc/ossec.conf`. Lade die Regeln neu oder starte den Manager neu. Wähle anschließend **Erneut installieren**.
 
-NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Wazuh 4.13 lädt NeoDesk `analysisd` mit der Berechtigung `manager:restart` neu. Bei älteren Managern wartet die Änderung auf einen Neustart. Führe dann als Administrator auf dem Manager den angezeigten Befehl aus. Die Konsole erkennt den Neustart automatisch. NeoDesk startet den Manager nie neu.
+NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Wazuh 4.13 lädt NeoDesk `analysisd` mit der Berechtigung `manager:restart` neu. Bei älteren Managern fordert dich die Konsole auf, den Manager neu zu starten. Führe den angezeigten Befehl als Administrator auf dem Manager aus. Die Konsole erkennt den Neustart automatisch. NeoDesk startet den Manager nie neu.
 
 ```bash
 sudo systemctl restart wazuh-manager
 ```
 
-Bei einem Wazuh-Cluster führst du [das Skript auf dem Master aus](#install-with-the-script). Prüfe auf jedem Knoten, ob die benötigten Listen deklariert sind. Die Konsole bricht bei einem Cluster ab, bevor sie Dateien schreibt.
+Bei einem Wazuh-Cluster führst du [das Skript auf dem Master aus](#install-with-the-script) und befolgst die [Schritte für die Worker](#lists-and-clusters). Der NeoDesk-Installer bricht bei einem Cluster ab, bevor er Dateien schreibt, weil die Wazuh-API keine Auskunft darüber gibt, welche Regeln ein Worker gerade verwendet.
 
-Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand verschlüsselt. Bei einem Fehler versucht es, die Dateien wiederherzustellen, und prüft die vorherige Konfiguration. Falls NeoDesk schon versucht hatte, die neuen Regeln zu laden, lädt es die wiederhergestellten Regeln erneut. Die Konsole zeigt, was NeoDesk wiederhergestellt hat und was du noch auf dem Manager tun kannst. Solange die Wiederherstellung aussteht, behält NeoDesk die Sicherung und versucht es jede Minute erneut. Erst danach kannst du einen neuen Vorgang starten. Beim Vorgang neu angelegte Listen bleiben auf dem Manager.
+Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand verschlüsselt. Bei einem Fehler versucht es, die Dateien wiederherzustellen, und prüft die vorherige Konfiguration. Falls NeoDesk schon versucht hatte, die neuen Regeln zu laden, lädt es die wiederhergestellten Regeln erneut. Die Konsole zeigt, was NeoDesk wiederhergestellt hat und was du noch auf dem Manager tun kannst. Solange die Wiederherstellung aussteht, behält NeoDesk die Sicherung und versucht es jede Minute erneut. Erst nach der Wiederherstellung kannst du einen neuen Vorgang mit dem Paket starten. Beim Vorgang neu angelegte Listen bleiben auf dem Manager.
 
-Über die Kommandozeile kannst du dieselben Vorgänge starten und verfolgen. Ersetze `<connection>` durch die Verbindungs-ID aus `ndcli wazuh list`.
+Über die Kommandozeile kannst du dieselben Vorgänge starten und verfolgen. Ersetze `<connection>` durch die Verbindungs-ID aus `neodesk wazuh list`.
 
 ```bash
-ndcli wazuh pack-install <connection>
-ndcli wazuh pack-uninstall <connection>
+neodesk wazuh pack-install <connection>
+neodesk wazuh pack-uninstall <connection>
 ```
 
 ### Mit dem Skript installieren {#install-with-the-script}
@@ -140,7 +140,11 @@ sudo systemctl restart wazuh-manager
 
 ### Listen und Cluster {#lists-and-clusters}
 
-Das Skript trägt die Listen auf dem Manager ein, auf dem du es ausführst. Bei einer manuellen Installation fügst du diese Zeilen selbst ein. In einem Cluster führst du das Skript auf dem Master aus und trägst die Listen auf jedem Worker ein. Der Master kopiert die Dateien, aber jeder Knoten hat seine eigene `ossec.conf`. Worker ab Wazuh 4.13 laden die Regeln nach dem Kopieren neu. Starte ältere Worker anschließend neu.
+Das Skript trägt die Listen auf dem Manager ein, auf dem du es ausführst. Bei einer manuellen Installation fügst du diese Zeilen selbst ein.
+
+In einem Wazuh-Cluster führst du das Skript auf dem Master aus und deklarierst die benötigten Listen auf jedem Knoten. Der Master synchronisiert die Dateien mit den Workern. Jeder Knoten hat eine eigene `ossec.conf`. Fehlt einem Worker eine benötigte `<list>`-Zeile, überspringt er die betroffenen Regeln, auch wenn die Cluster-Prüfung keine Fehler meldet.
+
+Sobald die Dateien nach einer Installation, einem Update oder einer Entfernung synchronisiert sind, lädst du ab Wazuh 4.13 auf jedem Worker `analysisd` neu. Bei älteren Versionen startest du jeden Worker neu. Ein Worker verwendet bis dahin seine bisherigen Regeln.
 
 ```xml
 <list>etc/lists/neodesk-servers</list>
@@ -173,6 +177,8 @@ Für ein Update führst du das passende Installationsskript mit dem neuen Paket 
 ```bash
 sudo bash install.sh --uninstall
 ```
+
+Bei einem Wazuh-Cluster führst du das Skript auf dem Master aus. Befolge nach dem Aktualisieren oder Entfernen des Pakets die [Schritte für die Worker](#lists-and-clusters).
 
 ### Regel-IDs und eigene Regeln {#rule-ids-and-local-rules}
 
