@@ -334,7 +334,7 @@ Open these under **Dashboard Management › Dashboards**. The time picker uses W
 - Wazuh's syslog input uses plain TCP or UDP. The socket write gives no confirmation that the manager received the event.
 - API delivery defaults to 20 event requests per minute and allows at most 30. The effective limit also reserves five requests per minute from the connection budget for other operations. With a connection budget of five or less, API delivery cannot send events.
 - Counting rules compare `neodesk.server.instance`, the installation UUID stored in the NeoDesk database and shared by its cluster nodes. The ID stays the same on a restored clone. Send a parallel clone's events to a separate manager if you need separate counts.
-- Rule 117907 also matches the public console URL. Configure the same public console URL on all NeoDesk nodes so the field is present and consistent.
+- Rule 117907 also compares the public console URL. Set the same public console URL on all NeoDesk nodes so the field is present and the same everywhere.
 
 ## Metrics
 
