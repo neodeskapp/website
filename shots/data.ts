@@ -260,6 +260,26 @@ step('sites', async () => {
 	}
 });
 
+step('Wazuh connections', async () => {
+	const base = '/api/integrations/wazuh/connections';
+	const caFile = process.env.ND_WAZUH_SHOT_CA_FILE;
+	const primary = unwrap(await api('POST', base, {
+		name: 'Fernhill IT security',
+		api_url: process.env.ND_WAZUH_SHOT_API_URL || 'https://wazuh.example.com:55000',
+		api_user: 'event-writer',
+		api_password: 'example-password',
+		...(caFile ? { ca_certs: fs.readFileSync(caFile, 'utf8') } : {})
+	}));
+	await api('PATCH', `${base}/${primary.id}/events`, { enabled: true, mode: 'file' });
+	await api('POST', base, {
+		name: 'Lab manager',
+		enabled: false,
+		api_url: 'https://lab-wazuh.example.com:55000',
+		api_user: 'lab-writer',
+		api_password: 'example-password'
+	});
+});
+
 step('SIEM forwarding', async () => {
 	await api('PUT', '/api/settings/audit/retention', { days: 365 });
 	const known = unwrap(await api('GET', '/api/integrations/events')).events as string[];

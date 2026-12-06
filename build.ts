@@ -347,6 +347,16 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 		for (const p of formatProblems(body.trimStart())) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}": ${p.message}`);
 		// Names the server renamed or dropped, code blocks included (src/old-names.ts)
 		for (const p of oldNameProblems(body.trimStart(), slug)) problems.push(`${rel}:${bodyLine + p.line - 1}: "${p.text}" is an old name; the server's is ${p.now}`);
+		// The server's wazuhdocs command generates these tables for both locales.
+		let pageBody = body;
+		if (slug === 'operations/wazuh') {
+			for (const table of ['fields', 'rules', 'correlation']) {
+				const marker = `<!-- wazuh-${table} -->`;
+				if (!body.includes(marker)) problems.push(`${rel}: missing ${marker}`);
+				const fragment = at('content/wazuh-reference', `${table}.${locale.code}.md`);
+				pageBody = pageBody.replace(marker, () => read(fragment).trim());
+			}
+		}
 		pages.push({
 			file,
 			rel,
@@ -367,7 +377,7 @@ function loadPages(dir: string, locale: Locale, version: string): Page[] {
 			howto: data.howto ? data.howto.split(',').map((s) => s.trim()).filter(Boolean) : undefined,
 			fold: data.fold === 'true',
 			quoted: data.quoted === 'true',
-			body: body.trim() + '\n',
+			body: pageBody.trim() + '\n',
 			updated: updatedOf(file),
 			bodyLine,
 			headings: [],

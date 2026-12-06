@@ -1,0 +1,355 @@
+---
+title: Send events to Wazuh
+description: Connect a Wazuh server, install rules and a decoder for NeoDesk events, and verify delivery through a file, the API or syslog.
+order: 9.6
+icon: receipt_long
+related: /docs/operations/siem-forwarding, /docs/operations/monitoring, /docs/console/settings/webhooks
+---
+
+NeoDesk sends its events to Wazuh, including remote sessions, sign-ins, audit entries, fleet tasks and security reports. The rules and decoder for NeoDesk's events turn them into alerts in Wazuh. With an indexer login, NeoDesk can check whether a test event reached the alerts index.
+
+## What you need
+
+- A Wazuh manager on version 4.10 or later in the 4.x series. The pack is tested on 4.10.5 and 4.14.11. The connection test accepts 4.8 and 4.9 with a warning. The pack installer requires 4.10 or later.
+- An API user for the connection. For the arrival check, also provide a read-only indexer user.
+- For file delivery, a Wazuh agent on each NeoDesk host that can write the event file.
+
+## Connect
+
+Open **Settings › Integrations › Wazuh** and select **Add Wazuh connection**. Choose the whole server or one organization as the scope. You set the scope when you add the connection. You need the `server.config` permission to manage it. An organization connection only sends events for that organization and excludes audit entries and sign-ins.
+
+![Wazuh connections in the NeoDesk console, with a file target enabled](shot:wazuh-connections)
+
+Enter the manager's HTTPS API address, usually on port 55000. To check arrival, enter the indexer's HTTPS address, usually on port 9200, and its login. The optional dashboard address is a link and also allows HTTP. NeoDesk requires HTTPS for the API and indexer and follows no redirects on its requests. If the API or indexer uses a private CA, paste the CA certificates in PEM format into **CA certificates**. Use names that match the certificates.
+
+### Let NeoDesk create the users
+
+Choose **Let NeoDesk create them**. Enter a Wazuh API administrator login and, if you entered an indexer address, an indexer administrator login. NeoDesk uses those credentials for this setup run and stores the passwords of the users it creates.
+
+On the API, setup creates a user, a role and policies. On the indexer, it creates a read-only user, a role and a role mapping. Names start with `neodesk-` and a connection-specific random suffix. Setup records the objects so you can run it again to repair them. It removes extra policies or roles attached to its own role or user and stops if it finds an object with the same name that it did not create. Each API policy has an extra named resource so Wazuh accepts otherwise identical policies for different connections.
+
+### Create the users yourself
+
+Choose **I created them myself** and enter the logins for your service users. **Roles to create in Wazuh** in the form shows the permissions the connection test checks. In Wazuh, use an allow policy for each resource below, attach the policies to a role and assign the role to the API user. Remove any matching deny entries, including denies for a single resource within the wildcard.
+
+| Resource | Actions |
+|---|---|
+| `agent:id:*` | `agent:read`, `agent:delete`, `agent:modify_group`, `agent:upgrade`, `active-response:command`, `sca:read` |
+| `group:id:*` | `group:read`, `group:modify_assignments` |
+| `rule:file:*` | `rules:read`, `rules:delete` |
+| `decoder:file:*` | `decoders:read`, `decoders:delete` |
+| `list:file:*` | `lists:read`, `lists:delete` |
+| `node:id:*` | `cluster:read`, `cluster:restart` |
+| `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `manager:restart`, `cluster:status` |
+
+For the indexer user, add the cluster permissions `cluster_composite_ops_ro` and `cluster:monitor/health`. Grant `read` on these patterns and map the role to the user. The connection test skips patterns that do not apply to the Wazuh version.
+
+| Index pattern | Checked on |
+|---|---|
+| `wazuh-alerts-*` | All supported versions |
+| `wazuh-states-vulnerabilities-*` | 4.8 and later within 4.x |
+| `wazuh-states-inventory-*` | 4.13 and later within 4.x |
+
+### Test the connection
+
+Open the saved connection and select **Test connection**. Open **Test stages** for the result of each check. A warning can accompany a passing test. A skipped stage either depends on an earlier stage or does not apply.
+
+![A connection test reports that the API user lacks the event ingestion permission](shot:wazuh-connection-test)
+
+| Stage | What to check |
+|---|---|
+| API or indexer address | Check DNS, the port and the route from the NeoDesk server. |
+| API or indexer certificate | Check the CA, the certificate chain and the name in the address. |
+| API or indexer sign-in | Check the credentials for that endpoint. |
+| Wazuh version | Check that the address belongs to the Wazuh API. NeoDesk accepts only Wazuh 4.x from 4.8. |
+| API permissions | Fix each missing action or narrower deny named in the test. Then run the test again. |
+| Indexer health | Check cluster permissions if access is denied. Red means some data cannot be read. Yellow means all indices can be read but some replicas are missing. |
+| Index access | Grant read access to the named pattern. A missing index gives a warning, for example before the first alerts arrive. An incomplete search can also warn about failed shards or a timeout. |
+
+The connection budget defaults to 30 requests per minute and can be set from 1 to 300. API and indexer requests share it, and each NeoDesk process has its own budget. A Wazuh API rate limit is shared by all its users. On HTTP 429 NeoDesk pauses requests for the rest of Wazuh's rate-limit window.
+
+### Remove a connection
+
+If its organization goes missing, NeoDesk stops using the connection immediately. After 24 continuous hours it deletes the connection from NeoDesk. Remove any accounts and roles left in Wazuh yourself.
+
+To remove a connection yourself, open it and select **Delete**. With the administrator logins, NeoDesk removes the recorded objects it created. If cleanup fails, the connection stays and the result lists what remains. Without the logins NeoDesk deletes the connection and lists the objects left in Wazuh. Manage users and roles you created yourself in Wazuh.
+
+## Install the rules and decoder
+
+Get `contrib/wazuh` from the [NeoDesk server repository](https://github.com/neodeskapp/neodesk/tree/main/contrib/wazuh). Use the files for your server build. The running server can export its own pack. Run the installer on the Wazuh manager from the folder containing `install.sh` and `neodesk_pack.py`.
+
+```bash
+neodesk-server wazuh pack export --out neodesk-wazuh-pack
+sudo bash install.sh --pack neodesk-wazuh-pack
+```
+
+With the checked-in pack next to the script, run this instead.
+
+```bash
+sudo bash install.sh
+```
+
+The script verifies the pack and manager version, installs the files, adds its marked list declarations to `ossec.conf` and runs configuration and rule tests. Keep the marked block intact so the script can update or remove it. It reloads the rules on Wazuh 4.13 and later. On older versions it asks before restarting the manager. Use `--yes` for an unattended restart, `--no-reload` to apply the files yourself, or `--restart` to request a restart on newer versions too. If a check fails, the script restores the files and configuration it changed wherever they still match what it wrote.
+
+### Install by hand
+
+Copy the rules and decoder to the manager. Copy the lists once and keep any entries you already added. The following commands assume the pack is in `pack/` and that the list files do not exist yet.
+
+```bash
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_rules.xml pack/0012-neodesk_correlation.xml /var/ossec/etc/rules/
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_decoders.xml /var/ossec/etc/decoders/
+sudo install -m 0660 -o wazuh -g wazuh pack/neodesk-* /var/ossec/etc/lists/
+```
+
+Add the list declarations shown below inside the existing `<ruleset>` section in `/var/ossec/etc/ossec.conf`. A second `<ruleset>` can replace the existing list declarations. Check for warnings even if the validation command exits successfully. After validation, reload or restart the manager.
+
+```bash
+sudo /var/ossec/bin/wazuh-analysisd -t
+sudo systemctl restart wazuh-manager
+```
+
+### Lists and clusters
+
+The script declares the lists on the manager where you run it. For a manual install, add these lines yourself. In a cluster, run the script on the master and declare the lists on each worker too. The master syncs the files, but each node has its own `ossec.conf`. On Wazuh 4.13 and later workers reload after the copy. Restart older workers after syncing.
+
+```xml
+<list>etc/lists/neodesk-servers</list>
+<list>etc/lists/neodesk-critical-devices</list>
+<list>etc/lists/neodesk-operators</list>
+<list>etc/lists/neodesk-device-agents</list>
+<list>etc/lists/neodesk-work-hours</list>
+```
+
+You fill the lists on the manager. The shipped correlation rules use `neodesk-critical-devices` and `neodesk-work-hours`. The other three lists ship with the pack and the current rules leave them unused. Each file starts with a placeholder that matches no device. For the device lists, add one NeoDesk device ID and name per line, separated by a colon. Use unique keys. Reload the rules or restart the manager after changes.
+
+```text
+123456789:Domain controller
+```
+
+### Check, update or remove the pack
+
+On the manager, run logtest with a sample session event. With the default rule range, phase 3 should show rule 117063 at level 3. Use the script's vectors and sequences to check every shipped rule, including the correlation rules.
+
+```bash
+echo '{"integration":"neodesk","neodesk":{"schema":1,"event":{"type":"session.started","category":"session","action":"session_started"}}}' |
+  sudo /var/ossec/bin/wazuh-logtest
+
+sudo /var/ossec/framework/python/bin/python3 neodesk_pack.py logtest \
+  --vectors pack/neodesk_vectors.jsonl --sequences pack/neodesk_sequences.jsonl
+```
+
+To update a script-installed pack, run the matching installer with the new pack. It keeps populated lists and refuses to replace files it cannot verify. To remove it, run the following command. Move or remove local rules that depend on the pack first. The installer keeps populated lists and Wazuh's compiled `.cdb` files. For a manual installation, undo the file copies and remove the five declarations yourself, then reload or restart the manager.
+
+```bash
+sudo bash install.sh --uninstall
+```
+
+### Rule IDs and local rules
+
+The pack reserves 117000 to 117999. The root and category rules use offsets 0 to 49, event types 50 to 199, audit actions 200 to 899 and correlation rules 900 to 999. To avoid a collision, export with a different base. All 1,000 IDs must stay within Wazuh's custom rule range of 100000 to 120000. Remove a script-installed pack before changing its base.
+
+```bash
+neodesk-server wazuh pack export --base 101000 --out neodesk-wazuh-pack
+sudo bash install.sh --pack neodesk-wazuh-pack
+```
+
+Keep your child rules and overrides in a file loaded after the pack, such as `local_rules.xml`. For example, raise a higher-level alert when a role changes outside office hours. Use the actual parent ID if you changed the base.
+
+```xml
+<group name="local,">
+  <rule id="100100" level="12">
+    <if_sid>117575</if_sid>
+    <time>6 pm - 8 am</time>
+    <description>NeoDesk role changed outside office hours</description>
+  </rule>
+</group>
+```
+
+### Install the dashboards
+
+In Wazuh, open **Dashboard Management › Saved objects › Import** and select `dashboards/neodesk-dashboards.ndjson`. Enable overwrite for an update. Or run the import script with a login that can write saved objects. Pass `--tenant <tenant>` for a named tenant and `--cacert` when the dashboard uses a private CA. Use the same command with `--remove` to remove the five dashboards and their panels.
+
+Use `<dashboard-address>` for the dashboard's host and port, `<dashboard-user>` for the saved-objects user, and `<password-file>` for a file containing its password.
+
+```bash
+bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard-user>' \
+  --password-file '<password-file>'
+```
+
+Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After the first NeoDesk alerts arrive, go to **Dashboard Management › Index patterns**, open that pattern and select **Refresh field list**. To make console links clickable, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
+
+## Send events
+
+Open the connection's **Events to Wazuh** section, choose a mode, turn on **Send events to Wazuh** and save.
+
+![The NeoDesk event settings with file mode, a file path and the agent configuration](shot:wazuh-event-settings)
+
+| Mode | What it needs | What NeoDesk marks delivered | Where the acknowledgement stops |
+|---|---|---|---|
+| File | A host agent reading the NeoDesk file | NeoDesk appended the line and synced it to disk | Agent reading, manager processing and indexing happen separately. |
+| API | A compatible manager, `event:ingest` and request budget | The Wazuh API confirmed that it passed the line to analysisd | Confirmation ends before rule matching and indexing. |
+| Syslog | A manager listening on TCP or UDP and allowing the NeoDesk sender | A successful local socket write | There is no receiver acknowledgement. The transport is unencrypted. |
+
+### File mode
+
+Set `WAZUH_FILE_GID` on the NeoDesk server to a numeric group the Wazuh agent can read. The NeoDesk process must be able to assign this group. Give the agent access to the group and the parent directories. Copy **Agent configuration** from the console, put the block inside `ossec_config` on the Wazuh agent and restart the agent. Use the path the agent sees. Keep `only-future-events` set to `no` so it can read existing lines in the active file.
+
+```xml
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/lib/neodesk/wazuh/neodesk.json</location>
+  <only-future-events>no</only-future-events>
+</localfile>
+```
+
+On a native install the file is at `wazuh/neodesk.json` under `DATA_DIR`. With Docker, bind mount the event directory so the agent can read it on the host. For example, mount `/var/lib/neodesk/wazuh` on the host at `/app/data/wazuh` in the container. Create the host directory with the NeoDesk process's UID and group. On an existing Docker installation use its current `PGID` as `WAZUH_FILE_GID`. Configure the agent on each NeoDesk host in a cluster. One node holds the lease to write the file at a time.
+
+Only one connection can enable file mode. The agent sends the file to its enrolled manager, even if the connection's API points elsewhere. For the arrival check, use the indexer that receives alerts from that manager.
+
+### API and syslog modes
+
+Test the connection first for API mode. NeoDesk uses `POST /events` and sends up to 100 lines per request. It retries transient refusals and keeps confirmed lines out of subsequent attempts. Both API and syslog deliveries appear under the manager in Wazuh.
+
+For syslog, configure the manager to receive traffic from the NeoDesk hosts. Enter a receiver address in the events settings. TCP sends one newline-terminated RFC 3164 message per event. UDP sends one message per datagram. The program tag is `neodesk`.
+
+```text
+tcp://manager.example.com:514
+udp://manager.example.com:514
+```
+
+### Choose events and inspect deliveries
+
+An empty event selection sends all eligible types. You can also choose specific types under **Events**. Organization connections receive only events assigned to their organization. The list excludes audit entries and sign-ins for those connections.
+
+Custom device fields and file names are off by default. If you enable custom fields, NeoDesk sends up to 50 fields by key for devices it knows, excluding restricted fields. An organization connection can send unrestricted server fields and its own organization's fields. Turning on file names can send a reported file name and path in a file-transfer event. File counts and sizes can be present without names.
+
+Open **Delivery log** in the event settings to see the status, attempts and last error of deliveries. Pending deliveries survive a NeoDesk restart. NeoDesk keeps the order of pending deliveries and uses the current target settings for them. Turning delivery off pauses the backlog. Delivery is at least once up to the acknowledgement in the table. Use `data.neodesk.event.id` to recognize duplicate alerts from a resend.
+
+## Check that events arrive
+
+Select **Send a test event**. NeoDesk queues an `integration.heartbeat` for this target and, after delivery, looks for its unique nonce in `wazuh-alerts-*`. The enabled targets also get an hourly check. The heartbeat rule is 117093 at level 3 with the default rule base.
+
+| Result | What to do |
+|---|---|
+| Waiting for the test event (`pending`) | Wait for the queue and indexer search to finish. A backlog can delay the heartbeat. |
+| Arrival could not be checked (`not_checked`) | Add an indexer address and reader login. NeoDesk skips the heartbeat without them. |
+| Test event could not be sent (`not_sent`) | Check that both the connection and event target are enabled. Open **Delivery log** for the most recent error. In file mode check disk space, the path and its permissions. In API mode check the version, role and budget. In syslog mode check the host, port and protocol. |
+| Could not read from the indexer (`indexer_unreadable`) | The heartbeat reached the acknowledgement point. Test the indexer address, TLS and login, and check read access and shard health for `wazuh-alerts-*`. |
+| Test event not found (`not_found`) | The search worked but found no heartbeat in time. In file mode check the agent's path and enrollment. In syslog mode check the manager's input and sender allowlist. In all modes check the rules, alert forwarding to the indexer, manager alert threshold and clocks. |
+| Events arrive in Wazuh (`found`) | The heartbeat reached the alerts index. The displayed delay covers queueing, delivery and the search. |
+
+If other NeoDesk alerts are present but the heartbeat is missing, check that the manager loaded the current heartbeat rule, `log_alert_level` is at most 3 and clocks differ by less than five minutes. Other recent NeoDesk alerts may come from another target.
+
+## What arrives in Wazuh
+
+Each event is one JSON object. The outer `integration` value selects the rules for NeoDesk events. Wazuh's JSON decoder handles file and API delivery. For syslog, the pack's decoder selects the `neodesk` program tag before parsing the JSON. The JSON line is under 60 kB before framing. NeoDesk can shorten text or omit fields to keep the event within that limit. In the example, `<console-address>` is the public hostname of the NeoDesk console.
+
+```json
+{
+  "integration": "neodesk",
+  "neodesk": {
+    "schema": 1,
+    "event": {
+      "id": "0193a5b0-7e1c-7000-8000-000000000064",
+      "type": "session.ended",
+      "category": "session",
+      "action": "session_ended",
+      "outcome": "success",
+      "severity": "info",
+      "time": "2026-12-05T10:36:00.123Z",
+      "origin": "server",
+      "source": "neodesk",
+      "subject": "Remote session ended"
+    },
+    "server": {
+      "instance": "f209fa43-bdf4-4fa2-850a-dc118bf1790a",
+      "url": "https://<console-address>"
+    },
+    "device": { "id": "123456789", "name": "Office PC" },
+    "session": { "kind": "remote", "duration_s": 1260 }
+  }
+}
+```
+
+### Fields
+
+The alert holds the decoded values under `data.neodesk`. Optional fields are present when NeoDesk knows the value and the target allows it. A wildcard in the event column stands for the types with that prefix. An event with a device or organization only carries the corresponding fields when the source provides them.
+
+Wazuh 4.x decodes both strings and JSON numbers as text. The usual index mapping stores them as `keyword`. For example, Wazuh stores the integer 1260 as `"1260"`. A value above 2147483647 can have a decimal suffix, as in `"3221225477.000000"`. Use the stored string in exact queries. NeoDesk ships no index mapping for these fields.
+
+<!-- wazuh-fields -->
+
+### Rules, levels and tags
+
+The IDs below use the default base. Level 0 rules route events to other rules. Level 3 covers routine events, and level 4 covers some failures and changes to monitoring. Levels 5 to 8 cover access and administrative changes. Levels 10 and 11 cover suspicious activity such as repeated failed sign-ins. With Wazuh's default threshold of 3, rules at or above that level create alerts.
+
+The rules use the `neodesk` group and category or authentication groups for filtering. Compliance tags appear in fields such as `rule.pci_dss` and `rule.gdpr`. A tag identifies an event related to a control. Some rules also carry MITRE ATT&CK technique IDs.
+
+The rules for `audit.entry` (117069) and the sign-in types (117070 to 117075) also match actions without a more specific rule. The table shows single-event matches, including the isolated test rules. A Webhook test goes to its own webhook, and the Wazuh test uses the heartbeat.
+
+<details>
+<summary>Show the event and audit rule table</summary>
+
+<!-- wazuh-rules -->
+
+</details>
+
+### Correlation rules
+
+These rules can take the place of the single-event alert. Wazuh tries the higher-level child rule first, and the first loaded rule breaks a tie. The manager keeps recent events in memory. It forgets them on restart and can process events in a burst out of order. Counting is per Wazuh agent and per NeoDesk installation. The count includes the current event. The timeframe is in seconds.
+
+<!-- wazuh-correlation -->
+
+To change a threshold, copy the rule from `0012-neodesk_correlation.xml` into a later local file, add `overwrite="yes"` to the rule and change `frequency`, `timeframe`, `time` or `weekday` as applicable. Keep the same ID. Wazuh retains the original rule's parent and counting selectors. For example, set `frequency="8" timeframe="600"` on rule 117900 for eight failures in ten minutes. To turn it off, overwrite it with an extra field condition that NeoDesk events cannot meet.
+
+```xml
+<field name="integration" type="pcre2">^off\z</field>
+```
+
+To switch off every correlation rule, put the following inside `<ruleset>` in `ossec.conf`. Reload or restart after changing rules.
+
+```xml
+<rule_exclude>0012-neodesk_correlation.xml</rule_exclude>
+```
+
+### Dashboards
+
+Open these under **Dashboard Management › Dashboards**. The time picker uses Wazuh's alert timestamp. Session duration appears in seconds in the latest sessions table. The security panels count alert records. Some records summarize several occurrences or report how many events a rate cap left out.
+
+| Dashboard | What it shows |
+|---|---|
+| NeoDesk overview | Event categories, levels, top rules, devices and actors, and recent events with console links |
+| NeoDesk remote sessions | Session starts, refusals, file transfers, alarms and recent activity |
+| NeoDesk sign-ins and accounts | Successful and failed sign-ins, lockouts, second factors and account or role changes |
+| NeoDesk administration and fleet | Audit activity, access changes, backups, recordings, fleet task starts and run status |
+| NeoDesk security events | Security reports by type, reason and address, relay reports, refused device tokens, waiting join requests and suppression summaries |
+
+![NeoDesk overview panels with sample events by category, level and rule](shot:wazuh-dashboard-overview)
+
+![NeoDesk security panels with sample reports by time, type and reason](shot:wazuh-dashboard-security-events)
+
+## Limits
+
+- File delivery confirms the line was written and synced to disk. An agent that is down across a rotation misses unread lines in the rotated file. NeoDesk rotates at about 52 MB, keeps five rotated files and waits five minutes between rotations. It pauses writes at about 210 MB during that wait.
+- Wazuh's syslog input uses plain TCP or UDP. The socket write gives no confirmation that the manager received the event.
+- API delivery defaults to 20 event requests per minute and allows at most 30. The effective limit also reserves five requests per minute from the connection budget for other operations. With a connection budget of five or less, API delivery cannot send events.
+- Counting rules compare `neodesk.server.instance`, the installation UUID stored in the NeoDesk database and shared by its cluster nodes. The ID stays the same on a restored clone. Send a parallel clone's events to a separate manager if you need separate counts.
+- Rule 117907 also compares the public console URL. Set the same public console URL on all NeoDesk nodes so the field is present and the same everywhere.
+
+## Metrics
+
+NeoDesk exposes these metrics alongside the other [Prometheus metrics](/docs/operations/monitoring).
+
+| Metric | What it measures |
+|---|---|
+| `neodesk_wazuh_events_total` | Delivery attempts by connection, mode and result. Results include delivered, retry, failed and skipped. |
+| `neodesk_wazuh_event_lag_seconds` | Age of the last event at its transport acknowledgement, by connection and mode. |
+| `neodesk_wazuh_events_waiting` | Number of pending deliveries per connection. |
+| `neodesk_wazuh_oldest_waiting_seconds` | Age of the oldest queued delivery per connection, or zero when empty. |
+| `neodesk_wazuh_encode_check_failures_total` | Lines the encoder produced that failed the field catalogue's checks. |
+| `neodesk_wazuh_loopback_state` | Latest heartbeat result by connection and state. |
+| `neodesk_wazuh_loopback_delay_seconds` | Elapsed time of the latest heartbeat that reached the index, per connection. |
+| `neodesk_wazuh_requests_total` | Requests by connection, endpoint and result. |
+| `neodesk_wazuh_rate_limited_total` | HTTP 429 responses per connection. |
+| `neodesk_wazuh_budget_wait_seconds_total` | Total time requests waited for the connection budget. |
+| `neodesk_wazuh_budget_waiting_requests` | Requests currently waiting for the connection budget. |

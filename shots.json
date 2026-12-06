@@ -2580,6 +2580,42 @@
 					"wait": 600
 				}
 			]
+		},
+		{
+			"name": "wazuh-connections",
+			"path": "/settings?tab=integrations#wazuh-section",
+			"steps": [
+				{ "waitFor": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
+				{ "scroll": "#wazuh-section" }
+			],
+			"clip": "#wazuh-section",
+			"pad": 12
+		},
+		{
+			"name": "wazuh-connection-test",
+			"path": "/settings?tab=integrations#wazuh-section",
+			"steps": [
+				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
+				{ "click": "#wazuh-test button:has-text(\"Test connection\")" },
+				{ "waitFor": ".test-report" },
+				{ "click": ".test-report summary" },
+				{ "scroll": "#wazuh-test" }
+			],
+			"clip": "#wazuh-test",
+			"pad": 12
+		},
+		{
+			"name": "wazuh-event-settings",
+			"path": "/settings?tab=integrations#wazuh-section",
+			"viewport": { "width": 1280, "height": 1700 },
+			"steps": [
+				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
+				{ "waitFor": "#wazuh-events pre" },
+				{ "replaceText": ["(?:/[^/\\s<>\\x22]+)+/wazuh/neodesk\\.json", "/var/lib/neodesk/wazuh/neodesk.json"] },
+				{ "scroll": "#wazuh-events" }
+			],
+			"clip": "#wazuh-events",
+			"pad": 12
 		}
 	]
 }
