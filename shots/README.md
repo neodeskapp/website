@@ -88,10 +88,17 @@ console screenshots.
 node shots.ts wazuh-connections wazuh-connection-test wazuh-event-settings
 ```
 
-The two dashboard screenshots come from the server repository's
-`contrib/wazuh/dashboards/check.sh` stack. Use the sample events and
-panel readiness checks from `check.py` and `browser.py`. Set the dashboard
-theme in each run, capture the populated panels without the app header,
-and copy both theme variants under `content/screenshots/` as
-`wazuh-dashboard-overview-{light,dark}.png` and
-`wazuh-dashboard-security-events-{light,dark}.png`.
+Run the server repository's dashboard check to capture the panel grids in both
+themes. Use a Python environment with Playwright and its Chromium installed.
+The check sends sample events in batches through a real Wazuh manager and opens
+each dashboard over the resulting alert time range.
+
+```bash
+WZ_DASH_PACK="$PWD/contrib/wazuh/pack" WZ_DASH_SCREENSHOTS=/tmp/neodesk-wazuh-shots \
+  bash contrib/wazuh/dashboards/check.sh 4.14.11
+```
+
+Run the command with the default rule base. Copy both theme variants of
+`overview-summary`, `sign-ins-and-accounts-summary` and
+`security-events-summary` to `content/screenshots/`, dropping `-summary`
+from their names.

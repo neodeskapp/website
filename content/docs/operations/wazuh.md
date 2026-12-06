@@ -176,7 +176,7 @@ bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard
   --password-file '<password-file>'
 ```
 
-Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After the first NeoDesk alerts arrive, go to **Dashboard Management › Index patterns**, open that pattern and select **Refresh field list**. To make console links clickable, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
+Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After the first NeoDesk alerts arrive, go to **Dashboard Management › Index patterns**, open that pattern and select **Refresh field list**. To make console links clickable in the tables and in Discover, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
 
 ## Send events
 
@@ -314,17 +314,19 @@ To switch off every correlation rule, put the following inside `<ruleset>` in `o
 
 ### Dashboards
 
-Open these under **Dashboard Management › Dashboards**. The time picker uses Wazuh's alert timestamp. Session duration appears in seconds in the latest sessions table. The security panels count alert records. Some records summarize several occurrences or report how many events a rate cap left out.
+Open these under **Dashboard Management › Dashboards**. The time picker uses Wazuh's alert timestamp. The dashboard labels are in English. If several NeoDesk installations share Wazuh, filter by an ID in **Alerts by installation** to narrow the overview. Session duration appears in seconds in the latest sessions table. The security panels count alert records. Some records summarize several occurrences or report how many events a rate cap left out.
 
 | Dashboard | What it shows |
 |---|---|
-| NeoDesk overview | Event categories, levels, top rules, devices and actors, and recent events with console links |
+| NeoDesk overview | Event categories, alert levels highest first, correlation alerts by rule and time, recent correlation alerts with console links, alert counts and console URLs by installation, top rules, devices and accounts, and recent events |
 | NeoDesk remote sessions | Session starts, refusals, file transfers, alarms and recent activity |
-| NeoDesk sign-ins and accounts | Successful and failed sign-ins, lockouts, second factors and account or role changes |
+| NeoDesk sign-ins and accounts | Successful and failed sign-ins, brute-force alerts, failures by address and account, lockouts, second factors, and account and role changes |
 | NeoDesk administration and fleet | Audit activity, access changes, backups, recordings, fleet task starts and run status |
 | NeoDesk security events | Security reports by type, reason and address, relay reports, refused device tokens, waiting join requests and suppression summaries |
 
-![NeoDesk overview panels with sample events by category, level and rule](shot:wazuh-dashboard-overview)
+![NeoDesk overview with sample events by category, alert levels highest first, and installation counts with console URLs](shot:wazuh-dashboard-overview)
+
+![Successful and failed sign-ins, brute-force alerts over time, and recent alerts with rule descriptions and console links](shot:wazuh-dashboard-sign-ins-and-accounts)
 
 ![NeoDesk security panels with sample reports by time, type and reason](shot:wazuh-dashboard-security-events)
 
