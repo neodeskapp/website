@@ -35,11 +35,13 @@ Wähle **Ich habe sie selbst angelegt** und gib die Zugangsdaten deiner Dienstbe
 |---|---|
 | `agent:id:*` | `agent:read`, `agent:delete`, `agent:modify_group`, `agent:upgrade`, `active-response:command`, `sca:read` |
 | `group:id:*` | `group:read`, `group:modify_assignments` |
-| `rule:file:*` | `rules:read`, `rules:delete` |
-| `decoder:file:*` | `decoders:read`, `decoders:delete` |
-| `list:file:*` | `lists:read`, `lists:delete` |
-| `node:id:*` | `cluster:read`, `cluster:restart` |
-| `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `manager:restart`, `cluster:status` |
+| `rule:file:*` | `rules:read` |
+| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml` | `rules:delete` |
+| `decoder:file:0011-neodesk_decoders.xml` | `decoders:read`, `decoders:delete` |
+| `list:file:neodesk-critical-devices`, `list:file:neodesk-device-agents`, `list:file:neodesk-operators`, `list:file:neodesk-servers`, `list:file:neodesk-work-hours` | `lists:read` |
+| `node:id:*` | `cluster:read` |
+| `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `cluster:status` |
+| `*:*:*` (ab Wazuh 4.13) | `manager:restart` |
 
 Gib der Indexer-Rolle die Cluster-Berechtigungen `cluster_composite_ops_ro` und `cluster:monitor/health`. Erlaube `read` für die folgenden Muster und ordne dem Benutzer die Rolle zu. Der Verbindungstest überspringt Muster, die für die Wazuh-Version nicht gelten.
 
@@ -53,7 +55,7 @@ Gib der Indexer-Rolle die Cluster-Berechtigungen `cluster_composite_ops_ro` und 
 
 Öffne die gespeicherte Verbindung und wähle **Verbindung testen**. Unter **Testschritte** findest du das Ergebnis jeder Prüfung. Der Test kann mit einer Warnung bestehen. Übersprungene Schritte sind entweder von einem früheren Schritt abhängig oder treffen auf die Verbindung nicht zu.
 
-![Ein Verbindungstest meldet, dass dem API-Benutzer die Berechtigung zur Ereignisannahme fehlt](shot:wazuh-connection-test)
+![Ein erfolgreicher Verbindungstest für einen Wazuh-Manager](shot:wazuh-connection-test)
 
 | Schritt | Was du prüfst |
 |---|---|
@@ -74,6 +76,35 @@ Wenn die Organisation fehlt, sperrt NeoDesk die Verbindung sofort. Fehlt sie 24 
 Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit den Administratorzugängen entfernt NeoDesk die Objekte, die es angelegt und gespeichert hat. Wenn die Bereinigung fehlschlägt, bleibt die Verbindung erhalten und das Ergebnis zeigt die verbliebenen Objekte. Ohne Administratorzugänge löscht NeoDesk die Verbindung und listet die Objekte auf, die in Wazuh bleiben. Benutzer und Rollen, die du selbst angelegt hast, verwaltest du in Wazuh.
 
 ## Regeln und Decoder installieren {#install-the-rules-and-decoder}
+
+### In der Konsole installieren {#install-from-the-console}
+
+Öffne unter **Einstellungen › Integrationen › Wazuh** die Verbindung, wähle **Verbindung testen** und dann im Abschnitt **Wazuh-Regelpaket** die Schaltfläche **Paket installieren**. Du brauchst in NeoDesk die Berechtigung `server.config`. Der Wazuh-API-Benutzer der Verbindung benötigt die [Berechtigungen aus der Tabelle oben](#create-the-users-yourself). Bei der Einrichtung vergibt die Konsole sie passend zur erkannten Version. Wenn du Wazuh auf 4.13 oder neuer aktualisierst, führe die Einrichtung erneut aus oder ergänze `manager:restart` in der selbst angelegten API-Rolle.
+
+![Das Wazuh-Regelpaket in der NeoDesk-Konsole](shot:wazuh-pack)
+
+NeoDesk schreibt seine Regel- und Decoderdateien unter den Namen des Pakets nach `/var/ossec/etc/rules` und `/var/ossec/etc/decoders`. Bei einem Update ersetzt NeoDesk diese Dateien. Änderungen darin gehen verloren. Lege eigene Regeln in einer eigenen Datei ab. Steht unter einem Paketnamen eine Datei ohne den Paketkopf, bricht NeoDesk ab und nennt die Datei. NeoDesk legt fehlende Listendateien in `/var/ossec/etc/lists` an. Vorhandene Listen und `ossec.conf` bleiben unverändert. **Paket entfernen** löscht die Regeln und den Decoder des Pakets. Die Listen und ihre `<list>`-Einträge bleiben erhalten.
+
+Wenn Wazuh benötigte Listen noch nicht deklariert, überspringt NeoDesk die betroffenen Regeldateien oder lässt vorhandene Dateien unverändert. In der Konsole erscheint das Paket als teilweise installiert. Kopiere die angezeigten `<list>`-Zeilen auf dem Manager in den Abschnitt `<ruleset>` in `/var/ossec/etc/ossec.conf`. Lade die Regeln neu oder starte den Manager neu. Wähle anschließend **Erneut installieren**.
+
+NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Wazuh 4.13 lädt NeoDesk `analysisd` mit der Berechtigung `manager:restart` neu. Bei älteren Managern fordert dich die Konsole auf, den Manager neu zu starten. Führe den angezeigten Befehl als Administrator auf dem Manager aus. Die Konsole erkennt den Neustart automatisch. NeoDesk startet den Manager nie neu.
+
+```bash
+sudo systemctl restart wazuh-manager
+```
+
+Bei einem Wazuh-Cluster führst du [das Skript auf dem Master aus](#install-with-the-script) und befolgst die [Schritte für die Worker](#lists-and-clusters). Der NeoDesk-Installer bricht bei einem Cluster ab, bevor er Dateien schreibt, weil die Wazuh-API keine Auskunft darüber gibt, welche Regeln ein Worker gerade verwendet.
+
+Vor dem Ändern der Regeln oder Decoder speichert NeoDesk deren vorherigen Stand verschlüsselt. Bei einem Fehler versucht es, die Dateien wiederherzustellen, und prüft die vorherige Konfiguration. Falls NeoDesk schon versucht hatte, die neuen Regeln zu laden, lädt es die wiederhergestellten Regeln erneut. Die Konsole zeigt, was NeoDesk wiederhergestellt hat und was du noch auf dem Manager tun kannst. Solange die Wiederherstellung aussteht, behält NeoDesk die Sicherung und versucht es jede Minute erneut. Erst nach der Wiederherstellung kannst du einen neuen Vorgang mit dem Paket starten. Beim Vorgang neu angelegte Listen bleiben auf dem Manager.
+
+Über die Kommandozeile kannst du dieselben Vorgänge starten und verfolgen. Ersetze `<connection>` durch die Verbindungs-ID aus `neodesk wazuh list`.
+
+```bash
+neodesk wazuh pack-install <connection>
+neodesk wazuh pack-uninstall <connection>
+```
+
+### Mit dem Skript installieren {#install-with-the-script}
 
 Hole `contrib/wazuh` aus dem [NeoDesk-Server-Repository](https://github.com/neodeskapp/neodesk/tree/main/contrib/wazuh). Verwende die Dateien, die zu deinem Server-Build gehören. Der laufende Server kann sein Regelpaket exportieren. Führe das Installationsskript auf dem Wazuh-Manager aus, aus dem Ordner mit `install.sh` und `neodesk_pack.py`.
 
@@ -109,7 +140,11 @@ sudo systemctl restart wazuh-manager
 
 ### Listen und Cluster {#lists-and-clusters}
 
-Das Skript trägt die Listen auf dem Manager ein, auf dem du es ausführst. Bei einer manuellen Installation fügst du diese Zeilen selbst ein. In einem Cluster führst du das Skript auf dem Master aus und trägst die Listen auf jedem Worker ein. Der Master kopiert die Dateien, aber jeder Knoten hat seine eigene `ossec.conf`. Worker ab Wazuh 4.13 laden die Regeln nach dem Kopieren neu. Starte ältere Worker anschließend neu.
+Das Skript trägt die Listen auf dem Manager ein, auf dem du es ausführst. Bei einer manuellen Installation fügst du diese Zeilen selbst ein.
+
+In einem Wazuh-Cluster führst du das Skript auf dem Master aus und deklarierst die benötigten Listen auf jedem Knoten. Der Master synchronisiert die Dateien mit den Workern. Jeder Knoten hat eine eigene `ossec.conf`. Fehlt einem Worker eine benötigte `<list>`-Zeile, überspringt er die betroffenen Regeln, auch wenn die Cluster-Prüfung keine Fehler meldet.
+
+Sobald die Dateien nach einer Installation, einem Update oder einer Entfernung synchronisiert sind, lädst du ab Wazuh 4.13 auf jedem Worker `analysisd` neu. Bei älteren Versionen startest du jeden Worker neu. Ein Worker verwendet bis dahin seine bisherigen Regeln.
 
 ```xml
 <list>etc/lists/neodesk-servers</list>
@@ -142,6 +177,8 @@ Für ein Update führst du das passende Installationsskript mit dem neuen Paket 
 ```bash
 sudo bash install.sh --uninstall
 ```
+
+Bei einem Wazuh-Cluster führst du das Skript auf dem Master aus. Befolge nach dem Aktualisieren oder Entfernen des Pakets die [Schritte für die Worker](#lists-and-clusters).
 
 ### Regel-IDs und eigene Regeln {#rule-ids-and-local-rules}
 
