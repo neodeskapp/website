@@ -323,6 +323,8 @@ Zum Filtern gibt es die Gruppe `neodesk` sowie Gruppen für Kategorien oder Anme
 
 Die Regeln für `audit.entry` (117069) und die Anmeldetypen (117070 bis 117075) erfassen auch Aktionen ohne eigene Regel. Die Tabelle zeigt Treffer für einzelne Ereignisse, einschließlich der Regeln für isolierte Tests. Ein Webhook-Test geht an seinen eigenen Webhook, und der Wazuh-Test verwendet das Heartbeat-Ereignis.
 
+Findet die Prüfung eine Unterbrechung der Hash-Kette des Audit-Protokolls, meldet `audit_chain_broken` auf Stufe 10 die Sequenznummer, an der die Prüfung fehlschlug. Ist die Kette intakt, schreibt die Prüfung `audit_verified`. Der Sicherungsplan schreibt `backup_created` bei automatischen und manuell gestarteten Läufen. Beim Herunterladen einer vollständigen Sicherung oder einer Momentaufnahme der Einstellungen wird `backup_downloaded` auf Stufe 5 geschrieben. Bestehende Audit-Einträge behalten ihre ursprüngliche Aktion. In den Details siehst du, wie eine frühere Prüfung ausging oder wie die Sicherung erstellt wurde.
+
 <details>
 <summary>Regeltabelle für Ereignisse und Audit-Aktionen zeigen</summary>
 
@@ -333,6 +335,8 @@ Die Regeln für `audit.entry` (117069) und die Anmeldetypen (117070 bis 117075) 
 ### Korrelationsregeln {#correlation-rules}
 
 Diese Regeln können den Alert für das Einzelereignis ersetzen. Wazuh prüft zuerst die Unterregel mit der höheren Stufe. Bei Gleichstand entscheidet die Ladereihenfolge. Der Manager hält frühere Ereignisse im Arbeitsspeicher. Bei einem Neustart gehen sie verloren. Treffen viele Ereignisse auf einmal ein, kann der Manager sie in einer anderen Reihenfolge verarbeiten. Er zählt pro Wazuh-Agent und NeoDesk-Installation. Das aktuelle Ereignis zählt mit. Das Zeitfenster ist in Sekunden angegeben.
+
+Mit `neodesk_correlation` kannst du diese Alerts in deinen eigenen Wazuh-Regeln und Dashboards auswählen. Der Basiswert der Regel-IDs spielt dabei keine Rolle. Die mitgelieferten Dashboards gleichen auch die ursprünglichen Beschreibungen ab, damit Alerts sichtbar bleiben, die vor Einführung der Gruppe indexiert wurden.
 
 <!-- wazuh-correlation -->
 

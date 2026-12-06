@@ -324,6 +324,8 @@ The rules use the `neodesk` group and category or authentication groups for filt
 
 The rules for `audit.entry` (117069) and the sign-in types (117070 to 117075) also match actions without a more specific rule. The table shows single-event matches, including the isolated test rules. A Webhook test goes to its own webhook, and the Wazuh test uses the heartbeat.
 
+When a hash chain check finds a break in the audit log, `audit_chain_broken` raises a level 10 alert and records the failing sequence number. A check that finds the chain intact writes `audit_verified`. The backup scheduler writes `backup_created` for automatic and manual runs. Downloading a full backup or a settings snapshot writes `backup_downloaded` at level 5. Existing audit entries keep their original actions. Their details show the outcome of an earlier chain check or how the backup was made.
+
 <details>
 <summary>Show the event and audit rule table</summary>
 
@@ -334,6 +336,8 @@ The rules for `audit.entry` (117069) and the sign-in types (117070 to 117075) al
 ### Correlation rules
 
 These rules can take the place of the single-event alert. Wazuh tries the higher-level child rule first, and the first loaded rule breaks a tie. The manager keeps recent events in memory. It forgets them on restart and can process events in a burst out of order. Counting is per Wazuh agent and per NeoDesk installation. The count includes the current event. The timeframe is in seconds.
+
+Use `neodesk_correlation` to select these alerts in your own Wazuh rules and dashboards, regardless of the pack's rule base. The shipped dashboards also match the original descriptions so that alerts indexed before the group was added still appear.
 
 <!-- wazuh-correlation -->
 
