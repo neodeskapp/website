@@ -94,7 +94,7 @@ NeoDesk validates the configuration and checks the rules with Wazuh logtest. Fro
 sudo systemctl restart wazuh-manager
 ```
 
-For a Wazuh cluster, [run the script on the master](#install-with-the-script) and follow the [steps for the workers](#lists-and-clusters). The NeoDesk installer refuses a cluster before writing any files because Wazuh’s API cannot tell which rules a worker is running.
+For a Wazuh cluster, [run the script on the master](#install-with-the-script) and follow the [steps for the workers](#lists-and-clusters). The NeoDesk installer refuses a cluster before writing any files because Wazuh's API cannot tell which rules a worker is running.
 
 Before changing rules or decoders, NeoDesk saves their earlier state in an encrypted snapshot. On failure it tries to restore those files and validates the previous configuration. If it had already attempted to reload the new rules, it also reloads the restored rules. The console shows what was restored and any steps still needed on the manager. NeoDesk keeps the snapshot and tries again every minute while recovery is pending. You can start a new pack operation only after recovery finishes. List files created during the run stay on the manager.
 
