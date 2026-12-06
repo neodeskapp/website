@@ -463,3 +463,17 @@
 | 117707 | 3 | `audit.entry` | `device_token_refused` | `neodesk`, `neodesk_security`, `neodesk_audit_chain` | `pci_dss_10.2.4`, `hipaa_164.312.b`, `nist_800_53_SI.4`, `tsc_CC7.2` | – |
 | 117708 | 7 | `audit.entry` | `wazuh_events_changed` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `gdpr_IV_32.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
 | 117709 | 3 | `audit.entry` | `wazuh_events_tested` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | – | – |
+| 117711 | 4 | `audit.entry` | `wazuh_pack_install_failed` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | – | – |
+| 117712 | 7 | `audit.entry` | `wazuh_pack_installed` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `gdpr_IV_32.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117713 | 4 | `audit.entry` | `wazuh_pack_uninstall_failed` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | – | – |
+| 117714 | 7 | `audit.entry` | `wazuh_pack_uninstalled` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `gdpr_IV_32.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117715 | 5 | `audit.entry` | `wazuh_pack_staged` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `gdpr_IV_32.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117716 | 5 | `audit.entry` | `wazuh_agent_linked` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117717 | 5 | `audit.entry` | `wazuh_agent_unlinked` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117718 | 5 | `audit.entry` | `wazuh_suggestion_confirmed` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117719 | 3 | `audit.entry` | `wazuh_suggestion_rejected` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | – | – |
+| 117720 | 3 | `audit.entry` | `wazuh_agents_synced` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | – | – |
+| 117721 | 5 | `audit.entry` | `wazuh_fields_kept` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117722 | 5 | `audit.entry` | `wazuh_fields_released` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.2`, `nist_800_53_CM.3`, `tsc_CC8.1` | – |
+| 117723 | 10 | `audit.entry` | `audit_chain_broken` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `pci_dss_10.2.3`, `hipaa_164.312.b`, `nist_800_53_AU.9`, `tsc_CC7.2` | `T1070` |
+| 117724 | 5 | `audit.entry` | `backup_downloaded` | `neodesk`, `neodesk_admin`, `neodesk_audit_chain` | `gdpr_IV_32.2`, `hipaa_164.312.b`, `tsc_CC6.1` | – |
