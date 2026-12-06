@@ -241,7 +241,7 @@ Sitzung gesendet oder empfangen wurden.
 | `direction` | `download` (vom Gerät) oder `upload` (zum Gerät) |
 | `path`, `file_name` | Der Ordner und die größte Datei, die die Meldung nennt. Leer, außer der Webhook hat **Dateinamen senden** eingeschaltet |
 | `file_count` | Wie viele Dateien die Übertragung hatte |
-| `size` | Die Bytes aller Dateien zusammen, nur wenn die Meldung jede Datei aufzählt; der Client zählt höchstens zehn auf |
+| `size_bytes` | Die Bytes aller Dateien zusammen, nur wenn die Meldung jede Datei aufzählt; der Client zählt höchstens zehn auf |
 | `reported_by` | Immer `device` |
 
 Dateinamen sind personenbezogene Daten, deshalb ist **Dateinamen senden**

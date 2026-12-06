@@ -235,7 +235,7 @@ in a session.
 | `direction` | `download` (from the device) or `upload` (to the device) |
 | `path`, `file_name` | The folder and the largest file the report names. Empty unless the webhook has **Send file names** on |
 | `file_count` | How many files the transfer had |
-| `size` | The bytes of all files together, only when the report lists every file; the client lists ten at most |
+| `size_bytes` | The bytes of all files together, only when the report lists every file; the client lists ten at most |
 | `reported_by` | Always `device` |
 
 File names are personal data, so **Send file names** is off by default.
