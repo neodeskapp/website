@@ -68,16 +68,27 @@ NeoDesk is distributed under the AGPL-3.0, as [LICENSE](https://github.com/neode
 
 ### Copyright
 
-- The copyright notice in NOTICE.md names the project's copyright holder, UNITRONIX. It does not transfer the copyright in later contributions to UNITRONIX. A contributor keeps the copyright in original code they write, unless a separate written agreement says otherwise.
+- The copyright notices in NOTICE.md name UNITRONIX for BetterDesk and the NeoDesk authors for the modifications. You keep the copyright in what you contribute.
 - A `Co-authored-by` trailer records authorship. It is not a copyright assignment, not a license grant beyond the project license and not a promise of exclusive ownership. Don't invent an email address for it.
-- Where UNITRONIX has no assignment, the contributor's copyright and the AGPL treatment of their code are kept, and nobody claims exclusive ownership of it.
-- Where UNITRONIX needs exclusive control of a contribution, it gets a written copyright assignment or a suitable contributor agreement before the code is accepted. That agreement stays outside the public repository; the maintainer's contribution register records a reference to it.
+
+### Contributor License Agreement
+
+Before a pull request can be merged, every author of its commits signs the [Contributor License Agreement](https://github.com/neodeskapp/cla/blob/main/CLA.md). A bot asks for it on your first pull request, and the pull request's CLA check stays red until everyone has signed. You sign by posting this comment on the pull request:
+
+```text
+I have read the CLA Document and I hereby sign the CLA
+```
+
+- One signature covers every repository of the neodeskapp organisation and all your later pull requests.
+- The signatures are public, in [neodeskapp/cla](https://github.com/neodeskapp/cla): your GitHub user name and ID, the pull request and the time.
+- Your contribution is published under the AGPL-3.0 like the rest of NeoDesk. The agreement also lets the company behind NeoDesk license it under other terms, which selling license keys for [enterprise features](/docs/project/license#enterprise-features-and-license-keys) and commercial licenses needs.
+- If the check does not update after you signed, comment `recheck`. A commit whose author email is not linked to a GitHub account can't be matched to a signature.
 
 ### Direct contribution and clean-room work
 
 There are two paths, both open to review:
 
-- **Direct contribution:** the contributor's copyright, provenance, AGPL license and attribution are kept. A pull request is not a copyright assignment.
+- **Direct contribution:** the contributor's copyright, provenance, AGPL license and attribution are kept. A pull request is not a copyright assignment, and neither is the Contributor License Agreement.
 - **Clean-room implementation:** the code is written only from the reviewed specification, observable behaviour and independently written test vectors. The source is credited for the report or design, not as an author of code they did not write.
 
 When an external patch is not accepted directly:
@@ -93,7 +104,7 @@ Code that speaks RustDesk's protocol has its own rules and a release gate, see [
 
 ### AGPL obligations
 
-This policy adds no proprietary restrictions to AGPL-covered code. Modified NeoDesk code that is conveyed keeps the AGPL notices, the availability of its source and the source offer to users over a network. A commercial grant or a dual license can only be offered for material whose copyright and third-party permissions UNITRONIX actually controls.
+This policy adds no proprietary restrictions to AGPL-covered code. Modified NeoDesk code that is conveyed keeps the AGPL notices, the availability of its source and the source offer to users over a network. A commercial grant or a dual license can only be offered for material the company behind NeoDesk holds the rights to: its own work and contributions under the Contributor License Agreement. The code that comes from BetterDesk stays under the AGPL-3.0 only.
 
 Before an implementation derived from outside work is merged, the maintainer records:
 

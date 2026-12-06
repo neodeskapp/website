@@ -1591,7 +1591,8 @@
 		"contributor-licensing",
 		"copyright",
 		"direct-contribution-and-clean-room-work",
-		"agpl-obligations"
+		"agpl-obligations",
+		"contributor-license-agreement"
 	],
 	"development/design": [
 		"rules-for-every-screen"
@@ -2267,7 +2268,8 @@
 		"trademark",
 		"clean-room-notice",
 		"third-party-notices",
-		"price-and-support"
+		"price-and-support",
+		"enterprise-features-and-license-keys"
 	],
 	"project/privacy": [
 		"what-stays-on-your-server",

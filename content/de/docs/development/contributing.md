@@ -67,16 +67,27 @@ NeoDesk wird unter der AGPL-3.0 verbreitet, wie [LICENSE](https://github.com/neo
 
 ### Urheberrecht {#copyright}
 
-- Der Urheberrechtsvermerk in NOTICE.md nennt den Urheberrechtsinhaber des Projekts, UNITRONIX. Er überträgt das Urheberrecht an späteren Beiträgen nicht auf UNITRONIX. Mitwirkende behalten das Urheberrecht an originalem Code, den sie schreiben, sofern keine gesonderte schriftliche Vereinbarung etwas anderes sagt.
+- Die Urheberrechtsvermerke in NOTICE.md nennen UNITRONIX für BetterDesk und die NeoDesk-Autoren für die Änderungen. Das Urheberrecht an deinem Beitrag behältst du.
 - Ein `Co-authored-by`-Trailer hält die Urheberschaft fest. Er ist keine Abtretung des Urheberrechts, keine Lizenzgewährung über die Projektlizenz hinaus und kein Versprechen exklusiven Eigentums. Erfinde dafür keine E-Mail-Adresse.
-- Wo UNITRONIX keine Abtretung hat, bleiben das Urheberrecht der Mitwirkenden und die AGPL-Behandlung ihres Codes erhalten, und niemand beansprucht exklusives Eigentum daran.
-- Wo UNITRONIX die exklusive Kontrolle über einen Beitrag braucht, bekommt es vor der Annahme des Codes eine schriftliche Abtretung des Urheberrechts oder eine passende Vereinbarung mit den Mitwirkenden. Diese Vereinbarung bleibt außerhalb des öffentlichen Repositorys; das Beitragsregister des Maintainers hält einen Verweis darauf fest.
+
+### Mitwirkendenvereinbarung (CLA) {#contributor-license-agreement}
+
+Bevor ein Pull Request gemergt werden kann, unterschreiben alle Autoren seiner Commits die [Mitwirkendenvereinbarung (Contributor License Agreement)](https://github.com/neodeskapp/cla/blob/main/CLA.md). Ein Bot fragt bei deinem ersten Pull Request danach, und die CLA-Prüfung des Pull Requests bleibt rot, bis alle unterschrieben haben. Du unterschreibst, indem du diesen Kommentar im Pull Request schreibst:
+
+```text
+I have read the CLA Document and I hereby sign the CLA
+```
+
+- Eine Unterschrift gilt für alle Repositorys der Organisation neodeskapp und für alle deine späteren Pull Requests.
+- Die Unterschriften sind öffentlich, in [neodeskapp/cla](https://github.com/neodeskapp/cla): dein GitHub-Benutzername und deine ID, der Pull Request und der Zeitpunkt.
+- Dein Beitrag wird wie der Rest von NeoDesk unter der AGPL-3.0 veröffentlicht. Die Vereinbarung erlaubt der Firma hinter NeoDesk außerdem, ihn unter anderen Bedingungen zu lizenzieren. Das braucht sie, um Lizenzschlüssel für [Enterprise-Funktionen](/docs/project/license#enterprise-features-and-license-keys) und kommerzielle Lizenzen zu verkaufen.
+- Wenn sich die Prüfung nach deiner Unterschrift nicht aktualisiert, kommentiere `recheck`. Ein Commit, dessen Autoren-E-Mail mit keinem GitHub-Konto verknüpft ist, lässt sich keiner Unterschrift zuordnen.
 
 ### Direkter Beitrag und Clean-Room-Arbeit {#direct-contribution-and-clean-room-work}
 
 Es gibt zwei Wege, und beide lassen sich offen prüfen:
 
-- **Direkter Beitrag:** Urheberrecht, Herkunft, AGPL-Lizenz und Namensnennung der Mitwirkenden bleiben erhalten. Ein Pull Request ist keine Abtretung des Urheberrechts.
+- **Direkter Beitrag:** Urheberrecht, Herkunft, AGPL-Lizenz und Namensnennung der Mitwirkenden bleiben erhalten. Ein Pull Request ist keine Abtretung des Urheberrechts, und die Mitwirkendenvereinbarung ist auch keine.
 - **Clean-Room-Implementierung:** Der Code entsteht nur aus der geprüften Spezifikation, aus beobachtbarem Verhalten und aus unabhängig geschriebenen Testvektoren. Die Person, von der die Meldung oder der Entwurf stammt, wird dafür genannt, nicht als Autorin von Code, den sie nicht geschrieben hat.
 
 Wenn ein externer Patch nicht direkt übernommen wird:
@@ -92,7 +103,7 @@ Code, der das Protokoll von RustDesk spricht, hat eigene Regeln und ein Release-
 
 ### Pflichten aus der AGPL {#agpl-obligations}
 
-Diese Richtlinie fügt Code unter der AGPL keine proprietären Einschränkungen hinzu. Veränderter NeoDesk-Code, der weitergegeben wird, behält die AGPL-Hinweise, die Verfügbarkeit seines Quellcodes und das Angebot des Quellcodes an Benutzer über ein Netzwerk. Eine kommerzielle Rechteeinräumung oder eine Doppellizenz lässt sich nur für Material anbieten, dessen Urheberrecht und Genehmigungen Dritter UNITRONIX tatsächlich kontrolliert.
+Diese Richtlinie fügt Code unter der AGPL keine proprietären Einschränkungen hinzu. Veränderter NeoDesk-Code, der weitergegeben wird, behält die AGPL-Hinweise, die Verfügbarkeit seines Quellcodes und das Angebot des Quellcodes an Benutzer über ein Netzwerk. Eine kommerzielle Rechteeinräumung oder eine Doppellizenz lässt sich nur für Material anbieten, an dem die Firma hinter NeoDesk die Rechte hält: ihre eigene Arbeit und Beiträge unter der Mitwirkendenvereinbarung. Der Code, der aus BetterDesk stammt, bleibt allein unter der AGPL-3.0.
 
 Bevor eine Implementierung, die auf fremder Arbeit beruht, gemergt wird, hält der Maintainer fest:
 
