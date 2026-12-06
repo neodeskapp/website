@@ -1132,7 +1132,8 @@
 		"in-the-audit-log",
 		"updates",
 		"pilot-groups",
-		"next-to-neodesk-desktop"
+		"next-to-neodesk-desktop",
+		"fleet-tasks"
 	],
 	"console/companion/using-the-app": [
 		"open-the-app",
