@@ -18,6 +18,8 @@ mit der Kommandozeile `neodesk`. Beides braucht die Berechtigung, die
 Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und
 Serveradministrator standardmäßig haben.
 
+Wenn dein Empfänger Wazuh ist, kannst du [Ereignisse an Wazuh senden](/docs/operations/wazuh) und die NeoDesk-Regeln, die Zustellung per Datei oder API sowie die Ankunftsprüfung nutzen. Für TLS oder CEF richtest du ein Syslog-Ziel wie auf dieser Seite beschrieben ein.
+
 ## Was gesendet wird {#what-goes-out}
 
 Jeder Audit-Eintrag wird zu einem Ereignis, in der Reihenfolge des

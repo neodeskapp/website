@@ -140,6 +140,8 @@ kann.
 
 ## Ereignisse {#events}
 
+Wie du diese Ereignistypen mit den NeoDesk-Regeln und dem Decoder an Wazuh weiterleitest, steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh).
+
 | Gruppe | Ereignis | Typ |
 |---|---|---|
 | Alarme | **Alarm ausgelöst** | `alert.raised` |

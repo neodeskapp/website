@@ -18,6 +18,8 @@ You set it up on the **Forwarding** tab of the audit log, or with the
 `neodesk` command line. Both need permission to change the server's
 configuration, which Super admin and Server admin accounts have by default.
 
+If your receiver is Wazuh, [send events to Wazuh](/docs/operations/wazuh) to use the NeoDesk event rules, a file or API target, and an arrival check. Use a syslog target on this page for TLS or CEF.
+
 ## What goes out
 
 Every audit entry becomes one event, in the order of the audit log. Sign-in

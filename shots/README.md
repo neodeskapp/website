@@ -73,3 +73,25 @@ each new picture before you commit it.
   saved workflow, and the quick support feedback shot answers from
   NeoDesk Companion. The Sites shots other than `sites-list` need relay nodes.
   These are not in `data.ts` yet.
+
+## Wazuh screenshots
+
+On a fresh shots console, seed the sample connections with
+`node shots/data.ts 'Wazuh connections'`. For the permission result, set
+`ND_WAZUH_SHOT_API_URL` to an isolated HTTPS fixture that the console can
+reach and `ND_WAZUH_SHOT_CA_FILE` to its PEM certificate before seeding.
+Use the API recordings from `neodesk-server/console/wazuh/testdata/v4/`
+and leave `event:ingest` out of the policies response. Then take the three
+console screenshots.
+
+```bash
+node shots.ts wazuh-connections wazuh-connection-test wazuh-event-settings
+```
+
+The two dashboard screenshots come from the server repository's
+`contrib/wazuh/dashboards/check.sh` stack. Use the sample events and
+panel readiness checks from `check.py` and `browser.py`. Set the dashboard
+theme in each run, capture the populated panels without the app header,
+and copy both theme variants under `content/screenshots/` as
+`wazuh-dashboard-overview-{light,dark}.png` and
+`wazuh-dashboard-security-events-{light,dark}.png`.
