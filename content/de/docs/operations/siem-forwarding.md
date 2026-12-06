@@ -50,8 +50,22 @@ Anmeldungen, weil diese zum ganzen Server gehören. Laufen mehrere
 NeoDesk-Server auf einer Datenbank, sendet einer von ihnen die Einträge, und
 jeder Eintrag geht einmal hinaus.
 
+Ein Eintrag über ein Gerät oder eine Organisation, etwa eine gestartete
+Aufzeichnung oder ein freigegebenes Gerät, trägt sie mit: `device` und
+`organization_id` des Ereignisses sowie `data.audit.device_id` und
+`data.audit.org_id`. Die Organisation ist die, die der Eintrag beim
+Versiegeln genannt hat, nicht die spätere Organisation des Geräts. Er geht
+trotzdem nur an Ziele ohne Beschränkung, und das wird bei jeder Zustellung
+neu geprüft: Ein Ziel, das später eine Beschränkung bekommt, erhält keine der
+Einträge, die noch auf es warten, und auch keine erneut gesendeten. Eine
+Geräte-ID, die eine Anfrage nur genannt hat, etwa die ID einer Aufnahme mit
+dem Token einer Vorlage, ist nicht das Gerät des Eintrags.
+
 Die anderen Ereignisse von NeoDesk, etwa `alert.raised` oder `device.offline`,
-können ebenfalls an ein syslog-Ziel gehen. `neodesk integrations events`
+können ebenfalls an ein syslog-Ziel gehen, darunter die Ereignisse zu
+Fernsitzungen, Flottenaufgaben und Sicherheit, die auf der
+[Webhook-Seite](/docs/console/settings/webhooks#sessions-fleet-tasks-and-security)
+beschrieben sind. `neodesk integrations events`
 listet sie alle. Webhooks können die Audit- und Anmelde-Ereignisse abonnieren
 wie jedes andere Ereignis; siehe
 [neodesk integrations](/docs/command-line/reference/integrations).
@@ -91,6 +105,7 @@ Netzwerkadresse der Maschine, nicht `127.0.0.1` oder `localhost`.
 | **Facility** | `facility` | `13` (log audit) | Die syslog-Facility, 0 bis 23 |
 | **App-Name** | `app_name` | `neodesk` | Das Feld APP-NAME im RFC-5424-Header, höchstens 48 Zeichen ohne Leerzeichen |
 | **Hostname** | `hostname` | der Name der Konsole (Branding) | Das Feld HOSTNAME, höchstens 255 Zeichen; Leerzeichen werden zu `_` |
+| **Dateinamen senden** | `include_file_names` | aus | Dateiübertragungen nennen die Datei und ihren Ordner; siehe [Dateiübertragungen](/docs/console/settings/webhooks#file-transfers) |
 | **CA-Zertifikate** | `ca_pem` | Die Zertifikate des Systems | PEM-Zertifikate, auf die das Zertifikat des Empfängers zurückgehen muss. Nur TLS |
 | **Zertifikatsname** | `tls_server_name` | Der Host der Adresse | Der Name, den das Zertifikat des Empfängers tragen muss. Nur TLS |
 
@@ -118,8 +133,8 @@ Standard-Facility hat eine fehlgeschlagene Anmeldung die Priorität `<109>`.
 | Schweregrad | Syslog | CEF | Ereignisse |
 |---|---|---|---|
 | Kritisch | 2 | 10 | Ereignisse mit kritischem Schweregrad |
-| Warnung | 4 | 7 | Ereignisse mit Schweregrad Warnung, `signin.locked_out`, `signin.blocked` und `alert.raised` ohne Schweregrad |
-| Hinweis | 5 | 5 | `signin.failed` und `signin.second_factor_failed` ohne Schweregrad |
+| Warnung | 4 | 7 | Ereignisse mit Schweregrad Warnung, `signin.locked_out`, `signin.blocked`, `session.alarm`, `security.key_mismatch`, `security.device_token_refused` und `alert.raised` ohne Schweregrad |
+| Hinweis | 5 | 5 | `signin.failed`, `signin.second_factor_failed`, `session.refused`, `security.address_blocked`, `security.banned_device`, `security.rate_limited` und `security.relay_refused` ohne Schweregrad |
 | Information | 6 | 3 | Ereignisse mit Schweregrad Info und weitere Ereignisse ohne Schweregrad |
 
 `alert.raised` und `workflow.alert` verwenden den eigenen Schweregrad.
@@ -147,6 +162,7 @@ abgelaufen ist:
 | `data.audit.created_at` | Wann der Eintrag geschrieben wurde, in UTC mit Mikrosekunden, wie die Hash-Kette ihn hält |
 | `data.audit.user_id`, `username` | Das Konto, das gehandelt hat, wenn es eines gibt |
 | `data.audit.target_user_id`, `target_username` | Das Konto, um das es ging, wenn es eines gibt |
+| `data.audit.device_id`, `org_id` | Das Gerät und die Organisation, um die es im Eintrag geht, leer, wenn er keine nennt |
 | `data.signin.method` | `password`, `ldap`, `oidc`, `saml` oder `passkey` |
 | `data.signin.second_factor` | `totp`, `recovery` oder `passkey`, wenn ein zweiter Faktor angegeben wurde oder fehlschlug |
 | `data.signin.channel` | `console`, `client` (die Kontoanmeldung im RustDesk-Client und in NeoDesk Desktop) oder `operator` (die Operator-Anmeldung von NeoDesk Desktop) |
@@ -190,13 +206,18 @@ Die Erweiterung hat diese Schlüssel, jeden nur, wenn er einen Wert hat:
 | `cs4` (`deviceId`), `dhost` | Das Gerät, bei Geräte-Ereignissen |
 
 Jedes eigene Feld kommt mit seiner Beschriftung, etwa `cn1Label=chainSeq`.
-Alarme, Tickets und Sitzungen enthalten weitere Felder.
+Andere Ereignisse enthalten eigene Felder.
 
 | Ereignis | Weitere Felder |
 |---|---|
 | Alarme | `msg` für die Alarmmeldung oder Zusammenfassung, `cs1` (`ruleId`), `cs2` (`alertId` oder `alerts`), `cs3` (`metric`), `cs5` (`reading`), `cs6` (`alertSeverity`) bei Bestätigungen, `start` für den Zeitpunkt der Auslösung, `suser` für die Person, die bestätigt hat, und `cnt` für die Anzahl in der Zusammenfassung |
 | Tickets | `msg` für die Beschreibung oder den Kommentar, `suser` für die Person, die das Ticket oder den Kommentar erstellt hat, `duser` für die zugewiesene Person, `cs1` (`ticketId`), `cs2` (`status`), `cs3` (`priority`), `cs5` (`category`) und `cs6` (`ticketDetails`) für Angaben zur Änderung und zum Kommentar |
-| Sitzungen | `suser` für den Benutzernamen, `shost` für den Namen des Quellgeräts, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`) und `cs3` (`transport`) |
+| Sitzungen | `suser` für den Benutzernamen, `shost` für den Namen des Quellgeräts, `src` für die Adresse des Operators, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`), `cs3` (`transport`), `cs5` (`sessionKind`), `cs6` (`relay`), `flexString1` (`recordingId`), `flexString2` (`unattended`) und beim Ende `cn1` (`durationSeconds`) und `reason` |
+| Dateiübertragungen | `src`, `shost`, `cs2` (`sourceDeviceId`), `cs3` (`direction`), `filePath` und `fname` mit **Dateinamen senden**, `fsize`, `cn2` (`fileCount`), `cs5` (`reportedBy`) |
+| Alarme von Geräten | `src`, `cs2` (`sourceDeviceId`), `act` für den Alarm, `msg` für seine Details, `cs5` (`reportedBy`) |
+| Abgelehnte Sitzungen | `src`, `cs2` (`sourceDeviceId`), `reason`, `cs3` (`feature`), `cn2` (`suppressed`), `outcome=failure` |
+| Flottenaufgaben | `cs1` (`taskId`), `cs2` (`taskType`), `cs3` (`runId`), `cs5` (`task`), `fileHash` für den SHA-256 des Skripts, `suser` für die Person, die sie gestartet hat, `cn2` (`deviceCount`), `cn3` (`exitCode`), `cs6` (`status`) und `outcome` bei einem beendeten Durchgang |
+| Sicherheit | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cs5` (`reportedBy`), `cs6` (`summary`, `yes` bei einer Zusammenfassung), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`) und `outcome=failure` bei jedem Typ außer `security.new_device` und `security.join_request_waiting` |
 
 In CEF-Feldern werden Zeilenumbrüche und Steuerzeichen durch Leerzeichen
 ersetzt. Tabulatoren bleiben erhalten. Nach dem Maskieren sind für `msg`

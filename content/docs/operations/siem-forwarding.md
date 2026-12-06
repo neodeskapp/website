@@ -48,8 +48,20 @@ entries and no sign-ins, since these belong to the whole server. With several
 NeoDesk servers on one database, one of them sends the entries, and each entry
 goes out once.
 
+An entry about one device or organization, such as a recording started or a
+device approved, carries them: the event's `device` and `organization_id`,
+and `data.audit.device_id` and `data.audit.org_id`. The organization is the
+one the entry named when it was sealed, not the device's organization of
+later. It still goes only to targets without a limit, checked again as each
+delivery goes out: a target that gets a limit later gets none of the entries
+still waiting for it, nor any sent again. A device ID that a request only
+named, such as the ID an enrolment with a template token gives, isn't the
+entry's device.
+
 The other events of NeoDesk, such as `alert.raised` or `device.offline`, can
-go to a syslog target too. `neodesk integrations events` lists them all.
+go to a syslog target too, among them the remote session, fleet task and
+security events described on the
+[webhooks page](/docs/console/settings/webhooks#sessions-fleet-tasks-and-security). `neodesk integrations events` lists them all.
 Webhooks can subscribe to the audit and sign-in events like to any other
 event; see [neodesk integrations](/docs/command-line/reference/integrations).
 
@@ -87,6 +99,7 @@ receiver on the NeoDesk server itself needs the machine's network address, not
 | **Facility** | `facility` | `13` (log audit) | The syslog facility, 0 to 23 |
 | **App name** | `app_name` | `neodesk` | The RFC 5424 APP-NAME field, at most 48 characters without spaces |
 | **Host name** | `hostname` | the console's name (Branding) | The HOSTNAME field, at most 255 characters; spaces become `_` |
+| **Send file names** | `include_file_names` | off | File transfers name the file and its folder; see [File transfers](/docs/console/settings/webhooks#file-transfers) |
 | **CA certificates** | `ca_pem` | The system's certificates | PEM certificates the receiver's certificate must chain to. TLS only |
 | **Certificate name** | `tls_server_name` | The address's host | The name the receiver's certificate must carry. TLS only |
 
@@ -114,8 +127,8 @@ default facility, a failed sign-in has priority `<109>`.
 | Severity | Syslog | CEF | Events |
 |---|---|---|---|
 | Critical | 2 | 10 | Events with critical severity |
-| Warning | 4 | 7 | Events with warning severity, `signin.locked_out`, `signin.blocked`, and `alert.raised` without a severity |
-| Notice | 5 | 5 | `signin.failed` and `signin.second_factor_failed` without a severity |
+| Warning | 4 | 7 | Events with warning severity, `signin.locked_out`, `signin.blocked`, `session.alarm`, `security.key_mismatch`, `security.device_token_refused`, and `alert.raised` without a severity |
+| Notice | 5 | 5 | `signin.failed`, `signin.second_factor_failed`, `session.refused`, `security.address_blocked`, `security.banned_device`, `security.rate_limited` and `security.relay_refused` without a severity |
 | Informational | 6 | 3 | Events with info severity and other events without a severity |
 
 `alert.raised` and `workflow.alert` use their own severity. `alert.summary`
@@ -141,6 +154,7 @@ the entry; for sign-ins, `data.signin` says how it happened:
 | `data.audit.created_at` | When the entry was written, in UTC with microseconds, as the hash chain holds it |
 | `data.audit.user_id`, `username` | The account that acted, when there is one |
 | `data.audit.target_user_id`, `target_username` | The account it was about, when there is one |
+| `data.audit.device_id`, `org_id` | The device and organization the entry is about, empty when it names none |
 | `data.signin.method` | `password`, `ldap`, `oidc`, `saml` or `passkey` |
 | `data.signin.second_factor` | `totp`, `recovery` or `passkey`, when a second factor was given or failed |
 | `data.signin.channel` | `console`, `client` (the account sign-in of the RustDesk client and NeoDesk Desktop) or `operator` (NeoDesk Desktop's operator sign-in) |
@@ -182,14 +196,19 @@ The extension has these keys, each only when it has a value:
 | `request` | The console page the event leads to |
 | `cs4` (`deviceId`), `dhost` | The device, for device events |
 
-Each custom field comes with its label, such as `cn1Label=chainSeq`. Alerts,
-tickets and sessions also carry event-specific fields.
+Each custom field comes with its label, such as `cn1Label=chainSeq`. Other
+events carry fields of their own.
 
 | Event | Additional fields |
 |---|---|
 | Alerts | `msg` for the alert message or summary, `cs1` (`ruleId`), `cs2` (`alertId` or `alerts`), `cs3` (`metric`), `cs5` (`reading`), `cs6` (`alertSeverity`) for acknowledgements, `start` for trigger time, `suser` for the person who acknowledged, and `cnt` for the summary count |
 | Tickets | `msg` for the description or comment, `suser` for the creator or comment author, `duser` for the assignee, `cs1` (`ticketId`), `cs2` (`status`), `cs3` (`priority`), `cs5` (`category`), and `cs6` (`ticketDetails`) for change and comment metadata |
-| Sessions | `suser` for the username, `shost` for the source device name, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`), and `cs3` (`transport`) |
+| Sessions | `suser` for the username, `shost` for the source device name, `src` for the operator's address, `cs1` (`sessionId`), `cs2` (`sourceDeviceId`), `cs3` (`transport`), `cs5` (`sessionKind`), `cs6` (`relay`), `flexString1` (`recordingId`), `flexString2` (`unattended`), and for the end `cn1` (`durationSeconds`) and `reason` |
+| File transfers | `src`, `shost`, `cs2` (`sourceDeviceId`), `cs3` (`direction`), `filePath` and `fname` with **Send file names**, `fsize`, `cn2` (`fileCount`), `cs5` (`reportedBy`) |
+| Alarms | `src`, `cs2` (`sourceDeviceId`), `act` for the alarm, `msg` for its details, `cs5` (`reportedBy`) |
+| Refused sessions | `src`, `cs2` (`sourceDeviceId`), `reason`, `cs3` (`feature`), `cn2` (`suppressed`), `outcome=failure` |
+| Fleet tasks | `cs1` (`taskId`), `cs2` (`taskType`), `cs3` (`runId`), `cs5` (`task`), `fileHash` for the script's SHA-256, `suser` for who started it, `cn2` (`deviceCount`), `cn3` (`exitCode`), `cs6` (`status`), and `outcome` for a finished run |
+| Security | `src`, `reason`, `cs2` (`claimedDeviceId`), `cs3` (`relayNode`), `cs5` (`reportedBy`), `cs6` (`summary`, `yes` on a summary), `cn1` (`count`), `cn2` (`suppressed`), `cn3` (`waitingSeconds`), and `outcome=failure` for every type but `security.new_device` and `security.join_request_waiting` |
 
 CEF fields replace line breaks and control characters with spaces and keep
 tabs. After escaping, `msg` is limited to 1023 bytes and each of `cs1` through

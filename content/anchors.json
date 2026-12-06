@@ -1449,7 +1449,14 @@
 		"test-and-delivery-log",
 		"retries-and-switching-off",
 		"addresses-the-server-refuses",
-		"from-the-command-line"
+		"from-the-command-line",
+		"sessions-fleet-tasks-and-security",
+		"remote-sessions",
+		"file-transfers",
+		"alarms-from-devices",
+		"refused-sessions",
+		"fleet-tasks",
+		"security"
 	],
 	"console/tickets": [
 		"who-can-use-them",
