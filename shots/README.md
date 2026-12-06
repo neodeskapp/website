@@ -94,9 +94,11 @@ The check sends sample events in batches through a real Wazuh manager and opens
 each dashboard over the resulting alert time range.
 
 ```bash
-WZ_DASH_SCREENSHOTS=/tmp/neodesk-wazuh-shots bash contrib/wazuh/dashboards/check.sh 4.14.11
+WZ_DASH_PACK="$PWD/contrib/wazuh/pack" WZ_DASH_SCREENSHOTS=/tmp/neodesk-wazuh-shots \
+  bash contrib/wazuh/dashboards/check.sh 4.14.11
 ```
 
-Copy the light and dark `overview-summary` and `security-events-summary` images
-to `content/screenshots/`, dropping `-summary` from their names. Copy both
-`wazuh-dashboard-correlation` images with their names as captured.
+Run the command with the default rule base. Copy both theme variants of
+`overview-summary`, `sign-ins-and-accounts-summary` and
+`security-events-summary` to `content/screenshots/`, dropping `-summary`
+from their names.

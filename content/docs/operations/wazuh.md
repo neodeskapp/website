@@ -318,15 +318,15 @@ Open these under **Dashboard Management › Dashboards**. The time picker uses W
 
 | Dashboard | What it shows |
 |---|---|
-| NeoDesk overview | Event categories, levels, correlation alerts by rule and time, recent correlation alerts with console links, counts by installation, top rules, devices and actors, and recent events |
+| NeoDesk overview | Event categories, alert levels highest first, correlation alerts by rule and time, recent correlation alerts with console links, alert counts and console URLs by installation, top rules, devices and accounts, and recent events |
 | NeoDesk remote sessions | Session starts, refusals, file transfers, alarms and recent activity |
 | NeoDesk sign-ins and accounts | Successful and failed sign-ins, brute-force alerts, failures by address and account, lockouts, second factors, and account and role changes |
 | NeoDesk administration and fleet | Audit activity, access changes, backups, recordings, fleet task starts and run status |
 | NeoDesk security events | Security reports by type, reason and address, relay reports, refused device tokens, waiting join requests and suppression summaries |
 
-![NeoDesk overview with sample events by category, alert level and installation](shot:wazuh-dashboard-overview)
+![NeoDesk overview with sample events by category, alert levels highest first, and installation counts with console URLs](shot:wazuh-dashboard-overview)
 
-![Correlation alert counts by rule ID over time and the latest alerts with device, account, address and console links](shot:wazuh-dashboard-correlation)
+![Successful and failed sign-ins, brute-force alerts over time, and recent alerts with rule descriptions and console links](shot:wazuh-dashboard-sign-ins-and-accounts)
 
 ![NeoDesk security panels with sample reports by time, type and reason](shot:wazuh-dashboard-security-events)
 

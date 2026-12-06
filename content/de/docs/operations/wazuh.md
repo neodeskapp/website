@@ -317,15 +317,15 @@ Um alle Korrelationsregeln abzuschalten, füge diese Zeile in `<ruleset>` in `os
 
 | Dashboard | Was es zeigt |
 |---|---|
-| NeoDesk overview | Ereignisse nach Kategorie und Stufe, Korrelationsalerts nach Regel und Zeit, aktuelle Korrelationsalerts mit Konsolenlinks, Alerts nach Installation, häufigste Regeln, Geräte und Akteure sowie letzte Ereignisse |
+| NeoDesk overview | Ereignisse nach Kategorie, Alert-Stufen absteigend, Korrelationsalerts nach Regel und Zeit, aktuelle Korrelationsalerts mit Konsolenlinks, Alert-Anzahlen und Konsolenadressen je Installation, häufigste Regeln, Geräte und Konten sowie letzte Ereignisse |
 | NeoDesk remote sessions | Sitzungsstarts, Ablehnungen, Dateiübertragungen, Alarme und letzte Aktivitäten |
 | NeoDesk sign-ins and accounts | Erfolgreiche und fehlgeschlagene Anmeldungen, Brute-Force-Alerts, Fehlversuche nach Adresse und Konto, Sperren, zweite Faktoren sowie Konto- und Rollenänderungen |
 | NeoDesk administration and fleet | Audit-Vorgänge, Zugriffsänderungen, Sicherungen, Aufzeichnungen, Starts von Fleet-Aufgaben und Laufstatus |
 | NeoDesk security events | Sicherheitsmeldungen nach Typ, Grund und Adresse, Relay-Meldungen, abgelehnte Geräte-Token, wartende Beitrittsanfragen und Zusammenfassungen ausgelassener Ereignisse |
 
-![NeoDesk-Übersicht mit Beispielereignissen nach Kategorie, Stufe und Installation](shot:wazuh-dashboard-overview)
+![NeoDesk-Übersicht mit Beispielereignissen nach Kategorie, absteigenden Alert-Stufen und Alert-Anzahlen je Installation mit Konsolenadressen](shot:wazuh-dashboard-overview)
 
-![Korrelationsalerts im Zeitverlauf nach Regel-ID und die letzten Alerts mit Gerät, Konto, Adresse und Konsolenlinks](shot:wazuh-dashboard-correlation)
+![Erfolgreiche und fehlgeschlagene Anmeldungen, Brute-Force-Alerts im Zeitverlauf und letzte Alerts mit Regelbeschreibungen und Konsolenlinks](shot:wazuh-dashboard-sign-ins-and-accounts)
 
 ![NeoDesk-Sicherheits-Dashboard mit Beispielmeldungen nach Zeit, Typ und Grund](shot:wazuh-dashboard-security-events)
 
