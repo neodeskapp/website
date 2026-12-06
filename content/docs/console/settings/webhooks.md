@@ -31,6 +31,8 @@ Click **Add webhook** and fill in:
   group**; see [Scope](#scope).
 - **Custom headers**: sent with every delivery; see
   [Custom headers](#custom-headers).
+- **Send file names**: file transfers then name the file and its folder; see
+  [File transfers](#file-transfers).
 - **On**: off, the server sends nothing and drops the events meant for the
   webhook.
 
@@ -153,6 +155,19 @@ lost or may have leaked.
 | | **Ticket closed** | `ticket.closed` |
 | Remote sessions | **Remote session started** | `session.started` |
 | | **Remote session ended** | `session.ended` |
+| | **File transfer** | `session.file_transfer` |
+| | **Security alarm from a device** | `session.alarm` |
+| | **Remote session refused** | `session.refused` |
+| Fleet tasks | **Task started** | `fleet.task_started` |
+| | **Task finished on a device** | `fleet.run_finished` |
+| Security | **Blocked device or address** | `security.address_blocked` |
+| | **Banned device tried to register** | `security.banned_device` |
+| | **Device key doesn't match** | `security.key_mismatch` |
+| | **Registrations rate-limited** | `security.rate_limited` |
+| | **Relay refused a connection** | `security.relay_refused` |
+| | **New device** | `security.new_device` |
+| | **Join request waiting** | `security.join_request_waiting` |
+| | **Device tokens refused repeatedly** | `security.device_token_refused` |
 | Quick support | **Quick support feedback** | `quick_support.feedback` |
 | Chat | **Person waiting in chat** | `chat.waiting` |
 | Workflows | **Workflow alert** | `workflow.alert` |
@@ -175,7 +190,120 @@ and **Send message** of a [fleet workflow](/docs/console/fleet-tasks#workflows).
 [mail when someone waits](/docs/console/chat#mail-when-someone-waits), so
 only while that mail is on.
 
+The data of the session, fleet and security events is under
+[Sessions, fleet tasks and security](#sessions-fleet-tasks-and-security).
 `neodesk integrations events` lists the types the server knows.
+
+## Sessions, fleet tasks and security
+
+In the `data` of these events, text fields are always there and empty when
+the server doesn't know them; a number the server doesn't know is left out.
+Addresses are IPv4 or IPv6 as text.
+
+### Remote sessions
+
+`session.started` comes once per connection, when the device confirms it or
+at the latest 10 seconds after the request. `session.ended` comes when the
+connection ends, also for a session whose start went out before an update.
+A second connection between the same two computers is its own session.
+
+| Field | What it holds |
+|---|---|
+| `session_id` | The session |
+| `from_id`, `from_name` | The operator's device and its name; for the console's web client, `from_id` is empty and `from_name` is Web Remote |
+| `from_ip` | The operator's address. For the console's web client it is the browser's address as the console saw it, never the server's own |
+| `username` | The account the operator signed in with |
+| `transport` | `punch_hole` (direct first) or `request_relay` |
+| `kind` | `remote`, `file`, `terminal`, `port_forward` or `camera` |
+| `relay` | `central` or `lan` (the server's relay), `node:<id>` or `nodes:<a>,<b>` (relay nodes), `direct` (the device confirmed the session and no relay was used), or empty |
+| `unattended` | `yes` when nobody at the device had to let the session in (the permanent password, or a session the server vouched for), `no` when someone did, `unknown` when the device didn't say |
+| `recording_id` | The session's recording, empty for none |
+| `duration_s` | `session.ended` only: how long it lasted, in seconds |
+| `reason` | `session.ended` only: `closed`, `relay_closed`, `host_offline` or `superseded` (the operator's next attempt replaced one the device never confirmed) |
+
+On `session.ended`, `transport` and `relay` say how the session ended up, for
+example after a direct attempt fell back to the relay.
+
+### File transfers
+
+`session.file_transfer` comes when the device reports files sent or received
+in a session.
+
+| Field | What it holds |
+|---|---|
+| `from_id`, `from_name`, `from_ip` | The operator's device, as the device reported it |
+| `direction` | `download` (from the device) or `upload` (to the device) |
+| `path`, `file_name` | The folder and the largest file the report names. Empty unless the webhook has **Send file names** on |
+| `file_count` | How many files the transfer had |
+| `size` | The bytes of all files together, only when the report lists every file; the client lists ten at most |
+| `reported_by` | Always `device` |
+
+File names are personal data, so **Send file names** is off by default.
+Notification channels never get them.
+
+### Alarms from devices
+
+`session.alarm` comes when a device reports something it refused or noticed.
+`alarm` is one of `ip_not_allowed`, `id_not_allowed`, `too_many_attempts`,
+`attempts_in_a_minute`, `too_many_login_attempts`,
+`login_attempts_in_a_minute`, `login_attempts_in_an_hour`,
+`ipv6_prefix_attempts`, `terminal_login_backoff`,
+`terminal_login_concurrency` or `session_scope_violation`. `details` is what
+the device added, `from_id` and `from_ip` the operator's device as the device
+reported it.
+
+`reported_by` is `device` on file transfers and alarms: the device said so.
+The server checked the device's ID and uuid, not a signature, so the content
+is the device's word. `from_ip` is the address the device named, never the address its report
+came from.
+
+### Refused sessions
+
+`session.refused` comes when the server refuses a session request: the
+operator isn't allowed, a policy switched the feature off (`feature` names
+it), or the relay wasn't granted. A device that is offline or refuses the
+session itself isn't one. `reason` is one of the reasons of the audit action
+**Connection denied**, or `billing_suspended`, `billing_blocked`,
+`relay_ticket_rejected` and `relay_unavailable`. One address gets one event
+per reason a minute; `suppressed` counts the refusals left out since the last
+one.
+
+### Fleet tasks
+
+`fleet.task_started` comes when a run of a [fleet task](/docs/console/fleet-tasks)
+starts, before any of its devices finish. It has `task_id`, `task` (the name),
+`type` (`script`, `restart`, `update`, `install`, `file_deploy` or
+`registry`), `batch` (the run's number), `started_by`, `script_sha256`,
+`device_count` and `skipped_count` (devices busy with an earlier run or
+outside the starter's scope).
+
+`fleet.run_finished` comes once per device and attempt, with the device as
+`event.device`. `status` is `success`, `failed`, `timeout`, `unsupported` or
+`cancelled`; `exit_code` is there when the device gave one. `task`, `type` and
+`script_sha256` are what that attempt sent, also when the task changed since.
+
+### Security
+
+- `security.address_blocked`: an address or device ID on the blocklist tried to register. `reason` is `ip_blocked` or `id_blocked`.
+- `security.banned_device`: a banned device tried to register, over any of its connections. `reason` is `banned`.
+- `security.key_mismatch`: a device's key or uuid didn't match the one it registered with. `reason` is `key_mismatch`, `uuid_mismatch` or `id_change_key_mismatch`.
+- `security.rate_limited`: an address went past the registration limit. `reason` is `registration`.
+- `security.relay_refused`: the relay refused a connection; a relay node reports the ones it refused from other nodes with `node_id` and `count`, without an address. `reason` is `no_server_key`, `connection_limit`, `unknown_session`, `node_no_ticket`, `node_wrong_key`, `node_rate_limited`, `node_handshake` or `node_bad_frame`.
+- `security.new_device`: a device got in without an admin's click. `reason` is `new_device`.
+- `security.join_request_waiting`: a join request has waited an hour; `waiting_s` says how long. `reason` is `join_request`.
+- `security.device_token_refused`: an address had device tokens refused again and again; `count` says how many. `reason` is `limit_reached` or `limit_reached_many_addresses`.
+
+Every security event has `from_ip`, `reason` and `claimed_id`. `claimed_id` is
+a device ID the request named but nobody proved, so `event.device` and the
+organization stay empty for it. Only `security.new_device` has a device.
+
+A refusal can come as fast as someone sends requests, so each server sends
+one event per type, reason and address a minute, an IPv6 address counting
+with its /64, and at most 600 a minute in all. The next event of the same
+kind says in `suppressed` how many were left out, and a kind with left-out
+events and nothing after them sends one summary with that count, so no
+refusal goes uncounted. New devices and waiting join requests are one event
+each and not limited.
 
 ## Scope
 
@@ -184,6 +312,7 @@ organization** or **One device group**. With a scope, events that belong to no
 device or organization, such as a new ticket without a device, are not sent.
 A device group scope also needs a device, so workflow alerts and messages,
 which belong to an organization but to no single device, don't reach it.
+Audit entries and sign-ins go only to webhooks with **All devices**.
 
 ## Custom headers
 

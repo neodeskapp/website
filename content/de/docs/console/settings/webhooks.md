@@ -30,6 +30,8 @@ Klicke auf **Webhook hinzufügen** und fülle aus:
   Gerätegruppe**; siehe [Einschränkung](#scope).
 - **Eigene Header**: gehen mit jeder Zustellung mit; siehe
   [Eigene Header](#custom-headers).
+- **Dateinamen senden**: Dateiübertragungen nennen dann die Datei und ihren
+  Ordner; siehe [Dateiübertragungen](#file-transfers).
 - **Ein**: Wenn aus, sendet der Server nichts und verwirft die Ereignisse für
   den Webhook.
 
@@ -156,6 +158,19 @@ kann.
 | | **Ticket geschlossen** | `ticket.closed` |
 | Fernsitzungen | **Fernsitzung gestartet** | `session.started` |
 | | **Fernsitzung beendet** | `session.ended` |
+| | **Dateiübertragung** | `session.file_transfer` |
+| | **Sicherheitsalarm eines Geräts** | `session.alarm` |
+| | **Fernsitzung abgelehnt** | `session.refused` |
+| Flottenaufgaben | **Aufgabe gestartet** | `fleet.task_started` |
+| | **Aufgabe auf einem Gerät beendet** | `fleet.run_finished` |
+| Sicherheit | **Gesperrtes Gerät oder gesperrte Adresse** | `security.address_blocked` |
+| | **Gebanntes Gerät wollte sich registrieren** | `security.banned_device` |
+| | **Geräteschlüssel passt nicht** | `security.key_mismatch` |
+| | **Registrierungen begrenzt** | `security.rate_limited` |
+| | **Relay hat eine Verbindung abgelehnt** | `security.relay_refused` |
+| | **Neues Gerät** | `security.new_device` |
+| | **Beitrittsanfrage wartet** | `security.join_request_waiting` |
+| | **Gerätetokens wiederholt abgelehnt** | `security.device_token_refused` |
 | Schnellhilfe | **Rückmeldung zur Schnellhilfe** | `quick_support.feedback` |
 | Chat | **Person wartet im Chat** | `chat.waiting` |
 | Workflows | **Workflow-Alarm** | `workflow.alert` |
@@ -180,7 +195,127 @@ kommt zur selben Zeit wie die
 [Mail, wenn jemand wartet](/docs/console/chat#mail-when-someone-waits), also
 nur, solange diese Mail eingeschaltet ist.
 
+Die Daten der Sitzungs-, Flotten- und Sicherheitsereignisse stehen unter
+[Sitzungen, Flottenaufgaben und Sicherheit](#sessions-fleet-tasks-and-security).
 `neodesk integrations events` listet die Typen, die der Server kennt.
+
+## Sitzungen, Flottenaufgaben und Sicherheit {#sessions-fleet-tasks-and-security}
+
+In `data` dieser Ereignisse sind Textfelder immer da und leer, wenn der Server
+sie nicht kennt; eine Zahl, die der Server nicht kennt, fehlt. Adressen sind
+IPv4 oder IPv6 als Text.
+
+### Fernsitzungen {#remote-sessions}
+
+`session.started` kommt einmal pro Verbindung, wenn das Gerät sie bestätigt,
+spätestens 10 Sekunden nach der Anfrage. `session.ended` kommt, wenn die
+Verbindung endet, auch für eine Sitzung, deren Start vor einem Update
+hinausging. Eine zweite Verbindung zwischen denselben zwei Computern ist eine
+eigene Sitzung.
+
+| Feld | Was es enthält |
+|---|---|
+| `session_id` | Die Sitzung |
+| `from_id`, `from_name` | Das Gerät des Operators und sein Name; beim Web-Client der Konsole ist `from_id` leer und `from_name` Web Remote |
+| `from_ip` | Die Adresse des Operators. Beim Web-Client der Konsole ist es die Adresse des Browsers, wie die Konsole sie gesehen hat, nie die des Servers selbst |
+| `username` | Das Konto, mit dem sich der Operator angemeldet hat |
+| `transport` | `punch_hole` (erst direkt) oder `request_relay` |
+| `kind` | `remote`, `file`, `terminal`, `port_forward` oder `camera` |
+| `relay` | `central` oder `lan` (das Relay des Servers), `node:<id>` oder `nodes:<a>,<b>` (Relay-Knoten), `direct` (das Gerät hat die Sitzung bestätigt, und es wurde kein Relay benutzt) oder leer |
+| `unattended` | `yes`, wenn niemand am Gerät die Sitzung hereinlassen musste (das feste Passwort oder eine Sitzung, für die der Server bürgt), `no`, wenn jemand es getan hat, `unknown`, wenn das Gerät nichts gesagt hat |
+| `recording_id` | Die Aufzeichnung der Sitzung, leer, wenn es keine gibt |
+| `duration_s` | Nur `session.ended`: wie lange sie gedauert hat, in Sekunden |
+| `reason` | Nur `session.ended`: `closed`, `relay_closed`, `host_offline` oder `superseded` (der nächste Versuch des Operators hat einen ersetzt, den das Gerät nie bestätigt hat) |
+
+Bei `session.ended` sagen `transport` und `relay`, wie die Sitzung am Ende
+lief, etwa wenn ein direkter Versuch auf das Relay ausgewichen ist.
+
+### Dateiübertragungen {#file-transfers}
+
+`session.file_transfer` kommt, wenn das Gerät Dateien meldet, die in einer
+Sitzung gesendet oder empfangen wurden.
+
+| Feld | Was es enthält |
+|---|---|
+| `from_id`, `from_name`, `from_ip` | Das Gerät des Operators, wie das Gerät es gemeldet hat |
+| `direction` | `download` (vom Gerät) oder `upload` (zum Gerät) |
+| `path`, `file_name` | Der Ordner und die größte Datei, die die Meldung nennt. Leer, außer der Webhook hat **Dateinamen senden** eingeschaltet |
+| `file_count` | Wie viele Dateien die Übertragung hatte |
+| `size` | Die Bytes aller Dateien zusammen, nur wenn die Meldung jede Datei aufzählt; der Client zählt höchstens zehn auf |
+| `reported_by` | Immer `device` |
+
+Dateinamen sind personenbezogene Daten, deshalb ist **Dateinamen senden**
+anfangs aus. Benachrichtigungskanäle bekommen sie nie.
+
+### Alarme von Geräten {#alarms-from-devices}
+
+`session.alarm` kommt, wenn ein Gerät etwas meldet, das es abgelehnt oder
+bemerkt hat. `alarm` ist eines von `ip_not_allowed`, `id_not_allowed`,
+`too_many_attempts`, `attempts_in_a_minute`, `too_many_login_attempts`,
+`login_attempts_in_a_minute`, `login_attempts_in_an_hour`,
+`ipv6_prefix_attempts`, `terminal_login_backoff`,
+`terminal_login_concurrency` oder `session_scope_violation`. `details` ist,
+was das Gerät dazugeschrieben hat, `from_id` und `from_ip` das Gerät des
+Operators, wie das Gerät es gemeldet hat.
+
+`reported_by` ist bei Dateiübertragungen und Alarmen `device`: Das Gerät hat
+es gesagt. Der Server hat die ID und die uuid des Geräts geprüft, keine
+Signatur, der Inhalt ist also die Aussage des Geräts. `from_ip` ist die
+Adresse, die das Gerät genannt hat, nie die Adresse, von der seine Meldung
+kam.
+
+### Abgelehnte Sitzungen {#refused-sessions}
+
+`session.refused` kommt, wenn der Server eine Sitzungsanfrage ablehnt: Der
+Operator darf nicht, eine Richtlinie hat die Funktion ausgeschaltet
+(`feature` nennt sie), oder das Relay wurde nicht gewährt. Ein Gerät, das
+offline ist oder die Sitzung selbst ablehnt, zählt nicht dazu. `reason` ist
+einer der Gründe der Audit-Aktion **Verbindung abgelehnt** oder
+`billing_suspended`, `billing_blocked`, `relay_ticket_rejected` und
+`relay_unavailable`. Eine Adresse bekommt pro Grund ein Ereignis in der
+Minute; `suppressed` zählt die Ablehnungen, die seit dem letzten ausgelassen
+wurden.
+
+### Flottenaufgaben {#fleet-tasks}
+
+`fleet.task_started` kommt, wenn ein Durchgang einer
+[Flottenaufgabe](/docs/console/fleet-tasks) beginnt, bevor eines ihrer Geräte
+fertig ist. Es hat `task_id`, `task` (den Namen), `type` (`script`,
+`restart`, `update`, `install`, `file_deploy` oder `registry`), `batch` (die
+Nummer des Durchgangs), `started_by`, `script_sha256`, `device_count` und
+`skipped_count` (Geräte, die noch mit einem früheren Durchgang beschäftigt
+waren oder außerhalb des Bereichs der Person lagen, die ihn gestartet hat).
+
+`fleet.run_finished` kommt einmal pro Gerät und Versuch, mit dem Gerät als
+`event.device`. `status` ist `success`, `failed`, `timeout`, `unsupported`
+oder `cancelled`; `exit_code` ist da, wenn das Gerät einen geliefert hat.
+`task`, `type` und `script_sha256` sind das, was dieser Versuch gesendet hat,
+auch wenn sich die Aufgabe seitdem geändert hat.
+
+### Sicherheit {#security}
+
+- `security.address_blocked`: eine Adresse oder Geräte-ID auf der Sperrliste wollte sich registrieren. `reason` ist `ip_blocked` oder `id_blocked`.
+- `security.banned_device`: ein gebanntes Gerät wollte sich registrieren, über irgendeine seiner Verbindungen. `reason` ist `banned`.
+- `security.key_mismatch`: der Schlüssel oder die uuid eines Geräts passte nicht zu dem, mit dem es sich registriert hat. `reason` ist `key_mismatch`, `uuid_mismatch` oder `id_change_key_mismatch`.
+- `security.rate_limited`: eine Adresse hat die Grenze für Registrierungen überschritten. `reason` ist `registration`.
+- `security.relay_refused`: das Relay hat eine Verbindung abgelehnt; ein Relay-Knoten meldet die, die er von anderen Knoten abgelehnt hat, mit `node_id` und `count`, ohne Adresse. `reason` ist `no_server_key`, `connection_limit`, `unknown_session`, `node_no_ticket`, `node_wrong_key`, `node_rate_limited`, `node_handshake` oder `node_bad_frame`.
+- `security.new_device`: ein Gerät ist ohne Klick eines Admins hereingekommen. `reason` ist `new_device`.
+- `security.join_request_waiting`: eine Beitrittsanfrage wartet seit einer Stunde; `waiting_s` sagt, wie lange. `reason` ist `join_request`.
+- `security.device_token_refused`: eine Adresse hat immer wieder abgelehnte Gerätetokens geschickt; `count` sagt, wie viele. `reason` ist `limit_reached` oder `limit_reached_many_addresses`.
+
+Jedes Sicherheitsereignis hat `from_ip`, `reason` und `claimed_id`.
+`claimed_id` ist eine Geräte-ID, die die Anfrage genannt, aber niemand
+bewiesen hat, deshalb bleiben `event.device` und die Organisation dafür leer.
+Nur `security.new_device` hat ein Gerät.
+
+Ablehnungen können so schnell kommen, wie jemand Anfragen schickt, deshalb
+sendet jeder Server pro Typ, Grund und Adresse ein Ereignis in der Minute,
+eine IPv6-Adresse zählt mit ihrem /64, und insgesamt höchstens 600 in der
+Minute. Das nächste Ereignis derselben Art sagt in `suppressed`, wie viele
+ausgelassen wurden, und eine Art mit ausgelassenen Ereignissen und nichts
+danach schickt eine Zusammenfassung mit dieser Zahl, so geht keine Ablehnung
+ungezählt verloren. Neue Geräte und wartende Beitrittsanfragen sind je ein
+Ereignis und nicht begrenzt.
 
 ## Einschränkung {#scope}
 
@@ -189,7 +324,8 @@ Organisation** oder **Eine Gerätegruppe**. Mit einer Einschränkung werden
 Ereignisse ohne Gerät oder Organisation, etwa ein neues Ticket ohne Gerät,
 nicht gesendet. Eine Gerätegruppe braucht außerdem ein Gerät, deshalb
 erreichen Workflow-Alarme und -Nachrichten, die zu einer Organisation, aber zu
-keinem einzelnen Gerät gehören, sie nicht.
+keinem einzelnen Gerät gehören, sie nicht. Audit-Einträge und Anmeldungen
+gehen nur an Webhooks mit **Alle Geräte**.
 
 ## Eigene Header {#custom-headers}
 
