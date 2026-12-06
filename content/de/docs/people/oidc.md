@@ -90,7 +90,7 @@ Um eine einzelne Person von der Anmeldung per Single Sign-on abzuhalten, deaktiv
 
 ## Symbol auf dem Knopf {#button-icon}
 
-**Symbol auf dem Knopf** setzt ein Symbol vor den Text auf der Anmeldeschaltfläche. Wähl eine SVG-, PNG- oder WebP-Datei mit höchstens 64 kB. Die Schaltfläche zeigt es 18 Pixel hoch, ein quadratisches Bild passt also am besten. Die Zeile zeigt die Schaltfläche so, wie sie mit dem Symbol aussehen wird, und **Symbol entfernen** nimmt das Symbol wieder weg. Gespeichert wird es mit **Änderungen speichern**, wie die übrigen Einstellungen. Ohne Symbol zeigt die Schaltfläche nur ihren Text.
+**Symbol auf dem Knopf** setzt ein Symbol vor den Text auf der Anmeldeschaltfläche. Wähl eine SVG-, PNG- oder WebP-Datei mit höchstens 64 kB. Die Schaltfläche zeigt es 24 Pixel hoch, ein quadratisches Bild passt also am besten. Die Zeile zeigt die Schaltfläche so, wie sie mit dem Symbol aussehen wird, und **Symbol entfernen** nimmt das Symbol wieder weg. Gespeichert wird es mit **Änderungen speichern**, wie die übrigen Einstellungen. Ohne Symbol zeigt die Schaltfläche nur ihren Text.
 
 Die Konsole hält das Bild selbst, die Anmeldeseite lädt also nichts vom Anbieter. Sie prüft, was die Datei enthält, nicht ihren Namen: Alles, was keiner der drei Bildtypen ist, lehnt sie ab, ebenso ein SVG mit einem Skript oder einem Event-Handler. Das Symbol erscheint nur auf der Anmeldeseite der Konsole, nicht in NeoDesk Desktop. In der API heißt die Einstellung `button_icon`, eine `data:`-URL mit Base64-Daten; ein leerer Wert entfernt das Symbol.
 

@@ -91,7 +91,7 @@ To stop one person from signing in by single sign-on, disable their account on t
 
 ## Button icon
 
-**Button icon** puts an icon before the text on the sign-in button. Choose an SVG, PNG or WebP file of at most 64 kB. The button shows it 18 pixels high, so a square image works best. The row shows the button as it will look with the icon, and **Remove icon** takes the icon off again. The icon is saved with **Save changes**, like the other settings. Without one the button shows only its text.
+**Button icon** puts an icon before the text on the sign-in button. Choose an SVG, PNG or WebP file of at most 64 kB. The button shows it 24 pixels high, so a square image works best. The row shows the button as it will look with the icon, and **Remove icon** takes the icon off again. The icon is saved with **Save changes**, like the other settings. Without one the button shows only its text.
 
 The console keeps the image itself, so the sign-in page loads nothing from the provider. It checks what the file contains, not its name: anything that is not one of the three image types is refused, and so is an SVG with a script or an event handler. The icon only shows on the console's sign-in page, not in NeoDesk Desktop. In the API the setting is `button_icon`, a `data:` URL with base64 data; an empty value removes the icon.
 
