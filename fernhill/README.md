@@ -16,8 +16,7 @@ sends HSTS, because the docs screenshot tools open http://desk.fernhill-it.de
 mapped to a local console.
 
 Every page says at the bottom that the company doesn't exist and links to
-neode.sk. Texts are in English and German, side by side in the HTML as
-`lang="en"` and `lang="de"` elements; `assets/fernhill.js` picks one. Names of
+neode.sk. The site is German only and has one dark colour scheme. Names of
 people and customers come from the rename list the screenshots are made with,
 so keep them in step with the docs.
 
