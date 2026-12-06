@@ -175,7 +175,7 @@ bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard
   --password-file '<password-file>'
 ```
 
-Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Sobald die ersten NeoDesk-Alerts angekommen sind, öffnest du es unter **Dashboard Management › Index patterns** und wählst **Refresh field list**. Für anklickbare Konsolenlinks verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
+Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Sobald die ersten NeoDesk-Alerts angekommen sind, öffnest du es unter **Dashboard Management › Index patterns** und wählst **Refresh field list**. Für anklickbare Konsolenlinks in den Tabellen und in Discover verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
 
 ## Ereignisse senden {#send-events}
 
@@ -313,17 +313,19 @@ Um alle Korrelationsregeln abzuschalten, füge diese Zeile in `<ruleset>` in `os
 
 ### Dashboards {#dashboards}
 
-Öffne die Dashboards unter **Dashboard Management › Dashboards**. Die Zeitauswahl verwendet den Alert-Zeitstempel von Wazuh. Die Tabelle mit den letzten Sitzungen zeigt die Sitzungsdauer in Sekunden. Die Sicherheits-Panels zählen Alert-Datensätze. Einzelne Datensätze können mehrere Vorkommnisse zusammenfassen oder zeigen, wie viele Ereignisse ein Limit ausgelassen hat.
+Öffne die Dashboards unter **Dashboard Management › Dashboards**. Die Zeitauswahl verwendet den Alert-Zeitstempel von Wazuh. Die Dashboard-Beschriftungen sind auf Englisch. Wenn mehrere NeoDesk-Installationen ihre Ereignisse an Wazuh senden, kannst du die Übersicht unter **Alerts by installation** nach Installations-ID filtern. Die Tabelle mit den letzten Sitzungen zeigt die Sitzungsdauer in Sekunden. Die Sicherheits-Panels zählen Alert-Datensätze. Einzelne Datensätze können mehrere Vorkommnisse zusammenfassen oder zeigen, wie viele Ereignisse ein Limit ausgelassen hat.
 
 | Dashboard | Was es zeigt |
 |---|---|
-| NeoDesk overview | Ereigniskategorien, Stufen, häufige Regeln, Geräte und Benutzer sowie aktuelle Ereignisse mit Konsolenlinks |
+| NeoDesk overview | Ereignisse nach Kategorie und Stufe, Korrelationsalerts nach Regel und Zeit, aktuelle Korrelationsalerts mit Konsolenlinks, Alerts nach Installation, häufigste Regeln, Geräte und Akteure sowie letzte Ereignisse |
 | NeoDesk remote sessions | Sitzungsstarts, Ablehnungen, Dateiübertragungen, Alarme und letzte Aktivitäten |
-| NeoDesk sign-ins and accounts | Erfolgreiche und fehlgeschlagene Anmeldungen, Sperren, zweite Faktoren und Änderungen an Konten oder Rollen |
+| NeoDesk sign-ins and accounts | Erfolgreiche und fehlgeschlagene Anmeldungen, Brute-Force-Alerts, Fehlversuche nach Adresse und Konto, Sperren, zweite Faktoren sowie Konto- und Rollenänderungen |
 | NeoDesk administration and fleet | Audit-Vorgänge, Zugriffsänderungen, Sicherungen, Aufzeichnungen, Starts von Fleet-Aufgaben und Laufstatus |
 | NeoDesk security events | Sicherheitsmeldungen nach Typ, Grund und Adresse, Relay-Meldungen, abgelehnte Geräte-Token, wartende Beitrittsanfragen und Zusammenfassungen ausgelassener Ereignisse |
 
-![NeoDesk-Dashboard mit Beispielereignissen nach Kategorie, Stufe und Regel](shot:wazuh-dashboard-overview)
+![NeoDesk-Übersicht mit Beispielereignissen nach Kategorie, Stufe und Installation](shot:wazuh-dashboard-overview)
+
+![Korrelationsalerts im Zeitverlauf nach Regel-ID und die letzten Alerts mit Gerät, Konto, Adresse und Konsolenlinks](shot:wazuh-dashboard-correlation)
 
 ![NeoDesk-Sicherheits-Dashboard mit Beispielmeldungen nach Zeit, Typ und Grund](shot:wazuh-dashboard-security-events)
 
