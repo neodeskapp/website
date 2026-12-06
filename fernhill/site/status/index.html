@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en" data-title-en="Fernhill IT status" data-title-de="Fernhill IT Status">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fernhill IT status</title>
+<title>Fernhill IT Status</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/assets/fern-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/fernhill.css">
@@ -13,82 +13,73 @@
 <header class="top plain">
   <div class="wrap">
     <a class="brand" href="https://fernhill-it.de/"><img src="/assets/fern-mark.svg" alt="">Fernhill IT <small>Status</small></a>
-    <button class="lang" type="button"><span lang="en">Deutsch</span><span lang="de">English</span></button>
   </div>
 </header>
 
 <main>
   <div class="status-head">
     <div class="wrap">
-      <h1>
-        <span lang="en">Most systems are running, but the printer isn't.</span>
-        <span lang="de">Die meisten Systeme laufen, der Drucker aber nicht.</span>
-      </h1>
+      <h1>Die meisten Systeme laufen, der Drucker aber nicht.</h1>
     </div>
   </div>
 
   <section class="tight">
     <div class="wrap" id="components">
       <div class="row" data-bars="">
-        <h3>Service desk <small>desk.fernhill-it.de</small></h3>
-        <span class="state ok"><span lang="en">Online in every screenshot</span><span lang="de">In jedem Screenshot online</span></span>
+        <h3>Service Desk <small>desk.fernhill-it.de</small></h3>
+        <span class="state ok">In jedem Screenshot online</span>
       </div>
       <div class="row" data-bars="all-b">
-        <h3><span lang="en">Printer, room 2</span><span lang="de">Drucker, Raum 2</span> <small><span lang="en">Only the last 90 days are shown.</span><span lang="de">Gezeigt werden nur die letzten 90 Tage.</span></small></h3>
-        <span class="state bad"><span lang="en">Offline since 2026</span><span lang="de">Offline seit 2026</span></span>
+        <h3>Drucker, Raum 2 <small>Gezeigt werden nur die letzten 90 Tage.</small></h3>
+        <span class="state bad">Offline seit 2026</span>
       </div>
       <div class="row" data-bars="17w,18w,44w,45b,46w,71w">
-        <h3><span lang="en">Coffee machine</span><span lang="de">Kaffeemaschine</span></h3>
-        <span class="state warn"><span lang="en">Needs descaling</span><span lang="de">Muss entkalkt werden</span></span>
+        <h3>Kaffeemaschine</h3>
+        <span class="state warn">Muss entkalkt werden</span>
       </div>
       <div class="row" data-bars="62b">
-        <h3><span lang="en">Network cabinet</span><span lang="de">Netzwerkschrank</span></h3>
-        <span class="state ok"><span lang="en">Running, and the door is locked now</span><span lang="de">Läuft, und die Tür ist jetzt abgeschlossen</span></span>
+        <h3>Netzwerkschrank</h3>
+        <span class="state ok">Läuft, und die Tür ist jetzt abgeschlossen</span>
       </div>
       <div class="row" data-bars="">
-        <h3><span lang="en">Tom's permissions</span><span lang="de">Toms Berechtigungen</span></h3>
-        <span class="state ok"><span lang="en">View only, as intended</span><span lang="de">Nur ansehen, wie vorgesehen</span></span>
+        <h3>Toms Berechtigungen</h3>
+        <span class="state ok">Nur ansehen, wie vorgesehen</span>
       </div>
     </div>
   </section>
 
   <section class="tight">
     <div class="wrap">
-      <div class="sectionhead"><h2><span lang="en">Incidents</span><span lang="de">Vorfälle</span></h2></div>
+      <div class="sectionhead"><h2>Vorfälle</h2></div>
 
       <div class="incident">
-        <div class="when"><span class="state warn"><span lang="en">Planned</span><span lang="de">Geplant</span></span><span lang="en">Since <time data-days-ago="3"></time></span><span lang="de">Seit <time data-days-ago="3"></time></span></div>
-        <h3><span lang="en">Lena is on holiday</span><span lang="de">Lena ist im Urlaub</span></h3>
-        <p lang="en">Lena is the only one who may change settings. Until she is back, the settings stay as they are and tickets wait. They are used to it.</p>
-        <p lang="de">Nur Lena darf Einstellungen ändern. Bis sie zurück ist, bleiben die Einstellungen, wie sie sind, und Tickets warten. Sie kennen das.</p>
+        <div class="when"><span class="state warn">Geplant</span><span>Seit <time data-days-ago="3"></time></span></div>
+        <h3>Lena ist im Urlaub</h3>
+        <p>Nur Lena darf Einstellungen ändern. Bis sie zurück ist, bleiben die Einstellungen, wie sie sind, und Tickets warten. Sie kennen das.</p>
       </div>
 
       <div class="incident">
-        <div class="when"><span class="state warn"><span lang="en">Watching</span><span lang="de">Beobachtung</span></span><span lang="en">Since the docs were written</span><span lang="de">Seit die Doku geschrieben wurde</span></div>
-        <h3><span lang="en">Mara is still waiting for an answer</span><span lang="de">Mara wartet weiter auf eine Antwort</span></h3>
-        <p lang="en">The dialog asking whether Mara Jensen from Fernhill IT may see the screen is still open. Nobody has clicked Allow or Decline. Mara says she has time.</p>
-        <p lang="de">Der Dialog, der fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, ist noch offen. Niemand hat Erlauben oder Ablehnen geklickt. Mara sagt, sie habe Zeit.</p>
+        <div class="when"><span class="state warn">Beobachtung</span><span>Seit die Doku geschrieben wurde</span></div>
+        <h3>Mara wartet weiter auf eine Antwort</h3>
+        <p>Der Dialog, der fragt, ob Mara Jensen von Fernhill IT den Bildschirm sehen darf, ist noch offen. Niemand hat Erlauben oder Ablehnen geklickt. Mara sagt, sie habe Zeit.</p>
       </div>
 
       <div class="incident">
-        <div class="when"><span class="state ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span><span><time lang="en" data-days-ago="28"></time><time lang="de" data-days-ago="28"></time></span></div>
-        <h3><span lang="en">Tom unplugged the wrong cable</span><span lang="de">Tom hat das falsche Kabel gezogen</span></h3>
-        <p lang="en">Tom has view-only access to the console. We had not thought of applying that to cables. The network cabinet has a lock now.</p>
-        <p lang="de">Tom darf in der Konsole nur zusehen. An Kabel hatten wir dabei nicht gedacht. Der Netzwerkschrank hat jetzt ein Schloss.</p>
+        <div class="when"><span class="state ok">Behoben</span><span><time data-days-ago="28"></time></span></div>
+        <h3>Tom hat das falsche Kabel gezogen</h3>
+        <p>Tom darf in der Konsole nur zusehen. An Kabel hatten wir dabei nicht gedacht. Der Netzwerkschrank hat jetzt ein Schloss.</p>
       </div>
 
       <div class="incident">
-        <div class="when"><span class="state bad"><span lang="en">Open</span><span lang="de">Offen</span></span><span lang="en">Since 2026</span><span lang="de">Seit 2026</span></div>
-        <h3><span lang="en">Printer in room 2 is offline</span><span lang="de">Drucker in Raum 2 ist offline</span></h3>
-        <p lang="en">We turned it off and on again, and then we turned it off.</p>
-        <p lang="de">Wir haben ihn aus- und wieder eingeschaltet und dann ausgeschaltet.</p>
+        <div class="when"><span class="state bad">Offen</span><span>Seit 2026</span></div>
+        <h3>Drucker in Raum 2 ist offline</h3>
+        <p>Wir haben ihn aus- und wieder eingeschaltet und dann ausgeschaltet.</p>
       </div>
 
       <div class="incident">
-        <div class="when"><span class="state ok"><span lang="en">Resolved</span><span lang="de">Behoben</span></span><span lang="en">Before the first screenshot</span><span lang="de">Vor dem ersten Screenshot</span></div>
-        <h3><span lang="en">Everyone was renamed overnight</span><span lang="de">Über Nacht wurden alle umbenannt</span></h3>
-        <p lang="en">A script gave every employee and client a new name. Until then Jonas was demo_helpdesk and our biggest client was called Demo Northwind Clinic. We count this as an improvement and have closed the incident.</p>
-        <p lang="de">Ein Skript hat allen Mitarbeitern und Kunden neue Namen gegeben. Bis dahin hieß Jonas demo_helpdesk und unser größter Kunde Demo Northwind Clinic. Wir werten das als Verbesserung und haben den Vorfall geschlossen.</p>
+        <div class="when"><span class="state ok">Behoben</span><span>Vor dem ersten Screenshot</span></div>
+        <h3>Über Nacht wurden alle umbenannt</h3>
+        <p>Ein Skript hat allen Mitarbeitern und Kunden neue Namen gegeben. Bis dahin hieß Jonas demo_helpdesk und unser größter Kunde Demo Northwind Clinic. Wir werten das als Verbesserung und haben den Vorfall geschlossen.</p>
       </div>
     </div>
   </section>
@@ -97,9 +88,8 @@
 <footer class="plain">
   <div class="wrap">
     <div>
-      <p lang="en">Fernhill IT doesn't exist. It is the sample company in the screenshots of the <a href="https://neode.sk/">NeoDesk</a> documentation. NeoDesk's own status is at <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
-      <p lang="de">Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation. Den Status von NeoDesk selbst zeigt <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
-      <p class="legal"><a href="https://neode.sk/imprint/"><span lang="en">Imprint</span><span lang="de">Impressum</span></a></p>
+      <p>Fernhill IT gibt es nicht. Es ist die Beispielfirma aus den Screenshots der <a href="https://neode.sk/">NeoDesk</a>-Dokumentation. Den Status von NeoDesk selbst zeigt <a href="https://status.neode.sk/">status.neode.sk</a>.</p>
+      <p class="legal"><a href="https://neode.sk/imprint/">Impressum</a></p>
     </div>
   </div>
 </footer>
