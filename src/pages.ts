@@ -280,7 +280,7 @@ function en(c: SitePageContext): SitePage[] {
 					'If your browser sends Do Not Track or Global Privacy Control, nothing is recorded.'
 				]),
 				h2('log', 'The web server\'s log'),
-				p('The web server logs every request with the visitor\'s IP address, like most web servers, and deletes these logs after 14 days. Copies in our encrypted nightly backup are kept for up to four months.'),
+				p('The web server logs every request with the visitor\'s IP address, like most web servers, and deletes these logs after 90 days. Copies in our encrypted nightly backup are kept for up to four months.'),
 				h2('basis', 'Why we may do this'),
 				p('We keep the log to run the site and keep it safe, and the statistics to see which pages are used. The legal basis for both is our legitimate interest, Article 6(1)(f) of the GDPR.'),
 				h2('elsewhere', 'Links and downloads'),
@@ -509,7 +509,7 @@ function de(c: SitePageContext): SitePage[] {
 					'Sendet dein Browser Do Not Track oder Global Privacy Control, wird nichts aufgezeichnet.'
 				]),
 				h2('log', 'Das Log des Webservers'),
-				p('Der Webserver protokolliert jede Anfrage mit der IP-Adresse des Besuchers, wie die meisten Webserver, und löscht diese Logs nach 14 Tagen. Kopien in unserem verschlüsselten nächtlichen Backup bleiben bis zu vier Monate erhalten.'),
+				p('Der Webserver protokolliert jede Anfrage mit der IP-Adresse des Besuchers, wie die meisten Webserver, und löscht diese Logs nach 90 Tagen. Kopien in unserem verschlüsselten nächtlichen Backup bleiben bis zu vier Monate erhalten.'),
 				h2('basis', 'Warum wir das dürfen'),
 				p('Das Log brauchen wir, um die Website zu betreiben und zu schützen, die Statistik, um zu sehen, welche Seiten genutzt werden. Rechtsgrundlage für beides ist unser berechtigtes Interesse, Artikel 6 Absatz 1 Buchstabe f DSGVO.'),
 				h2('elsewhere', 'Links und Downloads'),
