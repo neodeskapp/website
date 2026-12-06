@@ -104,11 +104,14 @@ nicht mit diesen Rechten ausführen kann, siehst du den Grund im fehlgeschlagene
 
 - Unter Windows führt der installierte Companion-Dienst Aufgaben als
   LocalSystem aus. Registry-Aufgaben gibt es nur unter Windows.
-- Unter macOS laufen Skripte mit den Rechten der angemeldeten Person. Ein
-  verwalteter Companion braucht seinen
-  [Hintergrunddienst](/docs/console/companion#updates), um Aufgaben als root auszuführen.
-- Unter Linux laufen Skripte auf einem verwalteten Companion mit den Rechten
-  der angemeldeten Person. Für Aufgaben, die root brauchen, nutze NeoDesk Headless.
+- Unter macOS führt ein verwalteter Companion Skripte mit den Rechten der
+  angemeldeten Person aus und nimmt Compliance-Scans an. Installationen,
+  Aktualisierungen, Neustarts und das Kopieren von Dateien schlagen fehl.
+  Im Lauf siehst du, dass das Gerät keine Aufgaben mit Administratorrechten
+  ausführen kann.
+- Unter Linux läuft ein verwalteter Companion normalerweise mit den Rechten
+  der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
+  Headless als root und kann Aufgaben mit Administratorrechten ausführen.
 
 Ein `field:`-Eintrag kann nur ein Feld nennen, das du sehen kannst. Konten,
 die das Feld nicht sehen, etwa ein eingeschränktes, zeigt die Aufgabe den

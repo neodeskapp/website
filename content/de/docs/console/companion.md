@@ -54,11 +54,14 @@ Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
 Aufgaben an. Aktualisiere ältere verwaltete Companions, bevor du ihnen Aufgaben
 zuweist.
 
-Der Windows-Dienst führt Aufgaben als LocalSystem aus. Auf einem verwalteten
-Companion unter macOS laufen Skripte mit den Rechten der angemeldeten Person.
-Aufgaben mit Administratorrechten übernimmt der Hintergrunddienst als root.
-Ein verwalteter Companion unter Linux kann Skripte mit Benutzerrechten
-ausführen. Für Aufgaben, die root brauchen, nutze NeoDesk Headless.
+Der Windows-Dienst führt Aufgaben als LocalSystem aus. Ein verwalteter
+Companion unter macOS führt Skripte mit den Rechten der angemeldeten Person
+aus und nimmt Compliance-Scans an. Installationen, Aktualisierungen,
+Neustarts und das Kopieren von Dateien schlagen fehl. In der Aufgabenausgabe
+siehst du, dass das Gerät keine Aufgaben mit Administratorrechten ausführen
+kann. Ein verwalteter Companion unter Linux läuft normalerweise mit den
+Rechten der angemeldeten Person. Bei einer Standardinstallation läuft NeoDesk
+Headless als root.
 
 ## Verteilen {#deploy-it}
 

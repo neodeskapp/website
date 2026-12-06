@@ -51,10 +51,12 @@ server like NeoDesk Desktop. A Companion installed with the Windows rollout
 installer is managed. Generic incoming-only builds and Quick Support sessions
 cannot take tasks. Update an older managed Companion before assigning it work.
 
-The Windows service runs tasks as LocalSystem. On a managed macOS Companion,
-scripts run as the signed-in user and administrator tasks go through the root
-service. A managed Linux Companion can run user scripts. Tasks that need root
-on Linux require NeoDesk Headless.
+The Windows service runs tasks as LocalSystem. A managed macOS Companion runs
+scripts as the signed-in user and takes compliance scans. Install, update,
+restart and copy file tasks fail, and the task output says the device can't
+run tasks that need administrator rights. A managed Linux Companion normally
+runs as the signed-in user. NeoDesk Headless runs as root in a standard Linux
+installation.
 
 ## Deploy it
 

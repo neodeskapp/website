@@ -10,9 +10,10 @@ schreibst ihm und sagst Bescheid, wenn etwas nicht funktioniert. Einrichten
 musst du nichts.
 
 Wenn deine Firma diesen Computer über den Companion verwaltet, kann dein
-Support-Team [Flottenaufgaben](/docs/console/fleet-tasks) schicken, etwa
-Aktualisierungen oder Softwareinstallationen. Dafür braucht dein Support-Team
-keine Support-Sitzung zu öffnen.
+Support-Team [Flottenaufgaben](/docs/console/fleet-tasks) schicken, ohne eine
+Support-Sitzung zu öffnen. Auf einem Mac kann der Companion Skripte mit
+deinen Benutzerrechten ausführen und Compliance-Scans durchführen. Aufgaben
+mit Administratorrechten schlagen fehl und dein Support-Team sieht den Grund.
 
 ## Die App öffnen {#open-the-app}
 
