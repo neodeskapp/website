@@ -337,7 +337,7 @@ When a hash chain check finds a break in the audit log, `audit_chain_broken` rai
 
 These rules can take the place of the single-event alert. Wazuh tries the higher-level child rule first, and the first loaded rule breaks a tie. The manager keeps recent events in memory. It forgets them on restart and can process events in a burst out of order. Counting is per Wazuh agent and per NeoDesk installation. The count includes the current event. The timeframe is in seconds.
 
-Use `neodesk_correlation` to select these alerts in your own Wazuh rules and dashboards, regardless of the pack’s rule base. The shipped dashboards also match the original descriptions so that alerts indexed before the group was added still appear.
+Use `neodesk_correlation` to select these alerts in your own Wazuh rules and dashboards, regardless of the pack's rule base. The shipped dashboards also match the original descriptions so that alerts indexed before the group was added still appear.
 
 <!-- wazuh-correlation -->
 
