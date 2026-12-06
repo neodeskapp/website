@@ -47,6 +47,7 @@ A sign-in always starts at the console. A sign-in the provider starts by itself 
 | --- | --- |
 | **Sign in with SAML** | Turns SAML on. It can only be turned on with the provider's metadata imported. |
 | **Button name** | The sign-in page shows **Sign in with** and this name, such as your company. Without one it says **Sign in with SSO**. |
+| **Button icon** | An icon before the name on the button: an SVG, PNG or WebP file of at most 64 kB. It works as for OIDC, see [Button icon](/docs/people/oidc#button-icon). It is saved with **Save**. |
 | **Identity provider metadata** | **From an address**: the console fetches the metadata when you save. **From a file**: pick the metadata XML file. The console shows the provider's entity ID, its sign-in address and its signing certificates with their end dates. When the provider changes its certificate, save again (from an address) or import the new file. |
 | **Username attribute** | The attribute with the user name. Empty: the NameID. User names are kept in lower case. |
 | **Email attribute** | Default `email`. Stored with the account at every sign-in. |

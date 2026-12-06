@@ -38,6 +38,7 @@ Die Einstellungen liegen in der Datenbank des Servers und gelten ohne Neustart a
 | Einstellung | Bedeutung |
 | --- | --- |
 | **Text der Schaltfläche** | Der Name des Anbieters auf der Anmeldeschaltfläche. |
+| **Symbol auf dem Knopf** | Ein Symbol vor dem Text auf der Anmeldeschaltfläche, etwa das Logo des Anbieters. Siehe [Symbol auf dem Knopf](#button-icon). |
 | **Aussteller-URL** | Die Issuer-Adresse des Anbieters. Ist Automatische Discovery an, findet der Server daraus die übrigen Adressen. |
 | **Erlaubte private OIDC-Netzwerke** | Unter **Erweiterte Optionen**. Adressen oder Bereiche für einen Anbieter in einem privaten Netz, eine pro Zeile, etwa `10.20.0.0/16`; **Netz hinzufügen** fügt eine Zeile hinzu. Ohne sie kontaktiert der Server keine Anbieter unter privaten Adressen. Nur private Bereiche werden angenommen, und Anbieter auf dem Server selbst werden nie kontaktiert. |
 | **Client-ID**, **Client-Secret** | Vom Anbieter. Ein gespeichertes Secret erscheint als Punkte; lass sie stehen, um es zu behalten. |
@@ -86,6 +87,14 @@ Hinter einem Reverse Proxy sieht die Konsole die Adresse des Proxys, es sei denn
 **Single Sign-on bevorzugen** ändert nur die Anmeldeseite. Die Anmeldung mit Passwort funktioniert weiter.
 
 Um eine einzelne Person von der Anmeldung per Single Sign-on abzuhalten, deaktiviere ihr Konto auf der Seite Benutzer (siehe [Konto deaktivieren](/docs/people/users-and-roles#disable-an-account)). Löschen reicht nicht, solange **Benutzer automatisch erstellen** eingeschaltet ist, denn die nächste Anmeldung legt ein neues Konto an.
+
+## Symbol auf dem Knopf {#button-icon}
+
+**Symbol auf dem Knopf** setzt ein Symbol vor den Text auf der Anmeldeschaltfläche. Wähl eine SVG-, PNG- oder WebP-Datei mit höchstens 64 kB. Die Schaltfläche zeigt es 24 Pixel hoch, ein quadratisches Bild passt also am besten. Die Zeile zeigt die Schaltfläche so, wie sie mit dem Symbol aussehen wird, und **Symbol entfernen** nimmt das Symbol wieder weg. Gespeichert wird es mit **Änderungen speichern**, wie die übrigen Einstellungen. Ohne Symbol zeigt die Schaltfläche nur ihren Text.
+
+Die Konsole hält das Bild selbst, die Anmeldeseite lädt also nichts vom Anbieter. Sie prüft, was die Datei enthält, nicht ihren Namen: Alles, was keiner der drei Bildtypen ist, lehnt sie ab, ebenso ein SVG mit einem Skript oder einem Event-Handler. Das Symbol erscheint nur auf der Anmeldeseite der Konsole, nicht in NeoDesk Desktop. In der API heißt die Einstellung `button_icon`, eine `data:`-URL mit Base64-Daten; ein leerer Wert entfernt das Symbol.
+
+Der SAML-Knopf hat ein eigenes **Symbol auf dem Knopf**, in den SAML-Einstellungen.
 
 ## Single Sign-on im Client {#single-sign-on-in-the-client alias=single-sign-on-in-the-rustdesk-client}
 
