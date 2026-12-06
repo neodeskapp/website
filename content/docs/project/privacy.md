@@ -113,4 +113,4 @@ neode.sk counts its visits with [Umami](https://umami.is), an open-source analyt
 - If your browser sends Do Not Track or Global Privacy Control, nothing is recorded.
 - beta.neode.sk records nothing.
 
-The web server of neode.sk itself logs every request with the visitor's IP address, like most web servers, and deletes these logs after 14 days; copies in our encrypted nightly backup are kept for up to four months.
+The web server of neode.sk itself logs every request with the visitor's IP address, like most web servers, and deletes these logs after 90 days; copies in our encrypted nightly backup are kept for up to four months.
