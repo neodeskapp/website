@@ -47,6 +47,7 @@ Eine Anmeldung beginnt immer in der Konsole. Eine Anmeldung, die der Anbieter vo
 | --- | --- |
 | **Anmeldung mit SAML** | Schaltet SAML ein. Das geht nur mit importierten Metadaten des Anbieters. |
 | **Name auf dem Knopf** | Der Knopf auf der Anmeldeseite heißt **Mit** … **anmelden** mit diesem Namen, etwa deiner Firma. Ohne Namen heißt er **Mit SSO anmelden**. |
+| **Symbol auf dem Knopf** | Ein Symbol vor dem Namen auf dem Knopf: eine SVG-, PNG- oder WebP-Datei mit höchstens 64 kB. Es funktioniert wie bei OIDC, siehe [Symbol auf dem Knopf](/docs/people/oidc#button-icon). Gespeichert wird es mit **Speichern**. |
 | **Metadaten des Identitätsanbieters** | **Von einer Adresse**: Die Konsole lädt die Metadaten beim Speichern. **Aus einer Datei**: Wähl die Metadaten-XML-Datei. Die Konsole zeigt die Entity ID des Anbieters, seine Anmeldeadresse und seine Signaturzertifikate mit ihrem Ablaufdatum. Wechselt der Anbieter sein Zertifikat, speichere erneut (bei einer Adresse) oder importiere die neue Datei. |
 | **Attribut für den Benutzernamen** | Das Attribut mit dem Benutzernamen. Leer: die NameID. Benutzernamen werden kleingeschrieben gespeichert. |
 | **Attribut für die E-Mail-Adresse** | Standard `email`. Wird bei jeder Anmeldung am Konto gespeichert. |

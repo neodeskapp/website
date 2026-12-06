@@ -39,6 +39,7 @@ Open the console at that same address when you sign in. The browser carries a co
 | Setting | Meaning |
 | --- | --- |
 | **Button text** | The provider's name on the sign-in button. |
+| **Button icon** | An icon before the text on the sign-in button, such as the provider's logo. See [Button icon](#button-icon). |
 | **Issuer URL** | The provider's issuer address. With Auto-discovery the server finds the other addresses from it. |
 | **Allowed private OIDC networks** | Under **Advanced options**. Addresses or ranges for a provider on a private network, one per row, such as `10.20.0.0/16`; **Add a network** adds a row. Without them the server does not contact providers at private addresses. Only private ranges are accepted, and providers on the server itself are never contacted. |
 | **Client ID**, **Client Secret** | From the provider. A saved secret shows as dots; leave them to keep it. |
@@ -87,6 +88,14 @@ Behind a reverse proxy the console sees the proxy's address unless it is told to
 **Prefer single sign-on** only changes the sign-in page. Password sign-in keeps working.
 
 To stop one person from signing in by single sign-on, disable their account on the Users page (see [Disable an account](/docs/people/users-and-roles#disable-an-account)). Deleting it is not enough while **Auto-create users** is on, because the next sign-in makes a new account.
+
+## Button icon
+
+**Button icon** puts an icon before the text on the sign-in button. Choose an SVG, PNG or WebP file of at most 64 kB. The button shows it 18 pixels high, so a square image works best. The row shows the button as it will look with the icon, and **Remove icon** takes the icon off again. The icon is saved with **Save changes**, like the other settings. Without one the button shows only its text.
+
+The console keeps the image itself, so the sign-in page loads nothing from the provider. It checks what the file contains, not its name: anything that is not one of the three image types is refused, and so is an SVG with a script or an event handler. The icon only shows on the console's sign-in page, not in NeoDesk Desktop. In the API the setting is `button_icon`, a `data:` URL with base64 data; an empty value removes the icon.
+
+The SAML button has a **Button icon** of its own, in the SAML settings.
 
 ## Single sign-on in the client {alias=single-sign-on-in-the-rustdesk-client}
 

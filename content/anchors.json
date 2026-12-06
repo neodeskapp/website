@@ -2164,7 +2164,8 @@
 		"single-sign-on-in-the-rustdesk-client",
 		"example-with-a-generic-provider",
 		"test-it",
-		"single-sign-on-in-the-client"
+		"single-sign-on-in-the-client",
+		"button-icon"
 	],
 	"people/organizations": [
 		"what-membership-does-and-does-not-do",
