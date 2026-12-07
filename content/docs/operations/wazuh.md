@@ -202,19 +202,6 @@ Keep your child rules and overrides in a file loaded after the pack, such as `lo
 </group>
 ```
 
-### Install the dashboards
-
-In Wazuh, open **Dashboard Management › Saved objects › Import** and select `dashboards/neodesk-dashboards.ndjson`. Enable overwrite for an update. Or run the import script with a login that can write saved objects. Pass `--tenant <tenant>` for a named tenant and `--cacert` when the dashboard uses a private CA. Use the same command with `--remove` to remove the five dashboards and their panels.
-
-Use `<dashboard-address>` for the dashboard's host and port, `<dashboard-user>` for the saved-objects user, and `<password-file>` for a file containing its password.
-
-```bash
-bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard-user>' \
-  --password-file '<password-file>'
-```
-
-Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After the first NeoDesk alerts arrive, go to **Dashboard Management › Index patterns**, open that pattern and select **Refresh field list**. To make console links clickable in the tables and in Discover, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
-
 ## Send events
 
 Open the connection's **Events to Wazuh** section, choose a mode, turn on **Send events to Wazuh** and save.
@@ -276,6 +263,23 @@ Select **Send a test event**. NeoDesk queues an `integration.heartbeat` for this
 | Events arrive in Wazuh (`found`) | The heartbeat reached the alerts index. The displayed delay covers queueing, delivery and the search. |
 
 If other NeoDesk alerts are present but the heartbeat is missing, check that the manager loaded the current heartbeat rule, `log_alert_level` is at most 3 and clocks differ by less than five minutes. Other recent NeoDesk alerts may come from another target.
+
+## Install the dashboards
+
+Import the dashboards once the arrival check shows **Events arrive in Wazuh**. Until NeoDesk's first event has reached Wazuh, the charts and tables built on the fields every event carries show "Could not locate that index-pattern-field" instead of **No results found**. The import script says so when it finds no NeoDesk field. The panels recover once an event has arrived and the Wazuh app has been opened.
+
+In Wazuh, open **Dashboard Management › Saved objects › Import** and select `dashboards/neodesk-dashboards.ndjson`. Enable overwrite for an update. Or run the import script with a login that can write saved objects. Pass `--tenant <tenant>` for a named tenant and `--cacert` when the dashboard uses a private CA. Use the same command with `--remove` to remove the five dashboards and their panels.
+
+Use `<dashboard-address>` for the dashboard's host and port, `<dashboard-user>` for the saved-objects user, and `<password-file>` for a file containing its password.
+
+```bash
+bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard-user>' \
+  --password-file '<password-file>'
+```
+
+Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After that, panels for events Wazuh hasn't received yet show **No results found** until the first such event arrives. The tables show console links as text. To make them clickable in Discover, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
+
+The lists of values and the "Latest" tables can't filter the dashboard by a clicked value, sort by a column or download as CSV. Their **Alert time** is in the browser's time zone, not the one in the dashboard's advanced settings. Discover has all of that for the same alerts.
 
 ## What arrives in Wazuh
 
@@ -359,7 +363,7 @@ Open these under **Dashboard Management › Dashboards**. The time picker uses W
 
 | Dashboard | What it shows |
 |---|---|
-| NeoDesk overview | Event categories, alert levels highest first, correlation alerts by rule and time, recent correlation alerts with console links, alert counts and console URLs by installation, top rules, devices and accounts, and recent events |
+| NeoDesk overview | Event categories, alert levels highest first, correlation alerts by rule and time, recent correlation alerts with console links, alert counts by installation, top rules, devices and accounts, and recent events |
 | NeoDesk remote sessions | Session starts, refusals, file transfers, alarms and recent activity |
 | NeoDesk sign-ins and accounts | Successful and failed sign-ins, brute-force alerts, failures by address and account, lockouts, second factors, and account and role changes |
 | NeoDesk administration and fleet | Audit activity, access changes, backups, recordings, fleet task starts and run status |
