@@ -212,7 +212,7 @@ bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard
   --password-file '<password-file>'
 ```
 
-Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Sobald die ersten NeoDesk-Alerts angekommen sind, öffnest du es unter **Dashboard Management › Index patterns** und wählst **Refresh field list**. Für anklickbare Konsolenlinks in den Tabellen und in Discover verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
+Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Panels für Ereignisse, die Wazuh noch nicht erhalten hat, zeigen **No results found**, bis das erste solche Ereignis ankommt. Die Tabellen zeigen Konsolenlinks als Text. Für anklickbare Links in Discover verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
 
 ## Ereignisse senden {#send-events}
 

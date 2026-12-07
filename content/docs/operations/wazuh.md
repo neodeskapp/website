@@ -213,7 +213,7 @@ bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard
   --password-file '<password-file>'
 ```
 
-Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. After the first NeoDesk alerts arrive, go to **Dashboard Management › Index patterns**, open that pattern and select **Refresh field list**. To make console links clickable in the tables and in Discover, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
+Open the Wazuh home page in the target tenant to create its default index pattern. The dashboards reference the pattern with ID `wazuh-alerts-*`. Panels for events Wazuh hasn't received yet show **No results found** until the first such event arrives. The tables show console links as text. To make them clickable in Discover, use the import script's `--link-format` option or set `data.neodesk.link` to the **Url** format and **Link** type with `{{rawValue}}` as the URL template.
 
 ## Send events
 
