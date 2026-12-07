@@ -201,19 +201,6 @@ Lege eigene Unterregeln und Anpassungen in einer Datei ab, die Wazuh nach dem Pa
 </group>
 ```
 
-### Dashboards installieren {#install-the-dashboards}
-
-Öffne in Wazuh **Dashboard Management › Saved objects › Import** und wähle `dashboards/neodesk-dashboards.ndjson`. Erlaube beim Update das Überschreiben. Alternativ startest du das Importskript mit einem Benutzer, der gespeicherte Objekte schreiben kann. Mit `--tenant <tenant>` wählst du einen Mandanten. Mit `--cacert` gibst du die private CA des Dashboards an. Mit demselben Befehl und `--remove` entfernst du die fünf Dashboards samt ihren Panels.
-
-Setze für `<dashboard-address>` Host und Port des Dashboards ein, für `<dashboard-user>` den Benutzer zum Schreiben gespeicherter Objekte und für `<password-file>` die Datei mit seinem Passwort.
-
-```bash
-bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard-user>' \
-  --password-file '<password-file>'
-```
-
-Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Panels für Ereignisse, die Wazuh noch nicht erhalten hat, zeigen **No results found**, bis das erste solche Ereignis ankommt. Die Tabellen zeigen Konsolenlinks als Text. Für anklickbare Links in Discover verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
-
 ## Ereignisse senden {#send-events}
 
 Öffne in der Verbindung **Ereignisse an Wazuh**. Wähle eine Übertragungsart, schalte **Ereignisse an Wazuh senden** ein und speichere.
@@ -275,6 +262,23 @@ Wähle **Testereignis senden**. NeoDesk stellt ein `integration.heartbeat` für 
 | Ereignisse kommen in Wazuh an (`found`) | Der Heartbeat ist im Alert-Index angekommen. Die angezeigte Zeit umfasst Warteschlange, Zustellung und Suche. |
 
 Wenn andere NeoDesk-Alerts vorliegen, der Heartbeat aber fehlt, prüfe die geladene Heartbeat-Regel. Setze `log_alert_level` auf höchstens 3 und achte darauf, dass die Uhren weniger als fünf Minuten voneinander abweichen. Andere aktuelle NeoDesk-Alerts können von einem anderen Ziel stammen.
+
+## Dashboards installieren {#install-the-dashboards}
+
+Importiere die Dashboards, sobald die Ankunftsprüfung **Ereignisse kommen in Wazuh an** zeigt. Bis das erste NeoDesk-Ereignis in Wazuh angekommen ist, zeigen die Diagramme und Tabellen, die auf den Feldern jedes Ereignisses aufbauen, „Could not locate that index-pattern-field“ statt **No results found**. Das Importskript weist darauf hin, wenn es kein NeoDesk-Feld findet. Die Panels funktionieren, sobald ein Ereignis angekommen ist und jemand die Wazuh-App geöffnet hat.
+
+Öffne in Wazuh **Dashboard Management › Saved objects › Import** und wähle `dashboards/neodesk-dashboards.ndjson`. Erlaube beim Update das Überschreiben. Alternativ startest du das Importskript mit einem Benutzer, der gespeicherte Objekte schreiben kann. Mit `--tenant <tenant>` wählst du einen Mandanten. Mit `--cacert` gibst du die private CA des Dashboards an. Mit demselben Befehl und `--remove` entfernst du die fünf Dashboards samt ihren Panels.
+
+Setze für `<dashboard-address>` Host und Port des Dashboards ein, für `<dashboard-user>` den Benutzer zum Schreiben gespeicherter Objekte und für `<password-file>` die Datei mit seinem Passwort.
+
+```bash
+bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard-user>' \
+  --password-file '<password-file>'
+```
+
+Öffne die Wazuh-Startseite im Zielmandanten, um das Standard-Indexmuster anzulegen. Die Dashboards verwenden das Muster mit der ID `wazuh-alerts-*`. Danach zeigen Panels für Ereignisse, die Wazuh noch nicht erhalten hat, **No results found**, bis das erste solche Ereignis ankommt. Die Tabellen zeigen Konsolenlinks als Text. Für anklickbare Links in Discover verwendest du die Option `--link-format` des Importskripts oder setzt das Format von `data.neodesk.link` auf **Url**, den Typ auf **Link** und die URL-Vorlage auf `{{rawValue}}`.
+
+In den Wertelisten und den „Latest“-Tabellen kannst du nicht per Klick auf einen Wert filtern, nicht nach einer Spalte sortieren und nichts als CSV herunterladen. Ihre **Alert time** steht in der Zeitzone des Browsers, nicht in der aus den erweiterten Einstellungen des Dashboards. Discover bietet all das für dieselben Alerts.
 
 ## Was in Wazuh ankommt {#what-arrives-in-wazuh}
 
@@ -358,7 +362,7 @@ Um alle Korrelationsregeln abzuschalten, füge diese Zeile in `<ruleset>` in `os
 
 | Dashboard | Was es zeigt |
 |---|---|
-| NeoDesk overview | Ereignisse nach Kategorie, Alert-Stufen absteigend, Korrelationsalerts nach Regel und Zeit, aktuelle Korrelationsalerts mit Konsolenlinks, Alert-Anzahlen und Konsolenadressen je Installation, häufigste Regeln, Geräte und Konten sowie letzte Ereignisse |
+| NeoDesk overview | Ereignisse nach Kategorie, Alert-Stufen absteigend, Korrelationsalerts nach Regel und Zeit, aktuelle Korrelationsalerts mit Konsolenlinks, Alert-Anzahlen je Installation, häufigste Regeln, Geräte und Konten sowie letzte Ereignisse |
 | NeoDesk remote sessions | Sitzungsstarts, Ablehnungen, Dateiübertragungen, Alarme und letzte Aktivitäten |
 | NeoDesk sign-ins and accounts | Erfolgreiche und fehlgeschlagene Anmeldungen, Brute-Force-Alerts, Fehlversuche nach Adresse und Konto, Sperren, zweite Faktoren sowie Konto- und Rollenänderungen |
 | NeoDesk administration and fleet | Audit-Vorgänge, Zugriffsänderungen, Sicherungen, Aufzeichnungen, Starts von Fleet-Aufgaben und Laufstatus |
