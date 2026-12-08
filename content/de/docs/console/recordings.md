@@ -6,8 +6,8 @@ order: 8.2
 
 Der Server bewahrt Aufzeichnungen von Fernsitzungen auf: was der
 Browser-Viewer aufzeichnet, was die NeoDesk-App auf einem Computer
-aufzeichnet, und Terminalsitzungen als Text. **Aufzeichnungen** in der
-Seitenleiste (unter **Aktivität**) listet sie für Konten mit
+aufzeichnet, und Terminalsitzungen als Text. **Aufzeichnungen** unter
+**Sitzungen** listet sie für Konten mit
 **Aufzeichnungen ansehen**. Die Regeln und der Speicher stehen unter
 [Einstellungen, Aufzeichnungen](/docs/console/settings/recordings).
 

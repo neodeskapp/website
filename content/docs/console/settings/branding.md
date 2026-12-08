@@ -7,7 +7,7 @@ related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/
 ---
 
 **Settings**, **Look and brand**, **Branding** puts your name on what other people see: the
-console's sidebar and browser tab, the sign-in page, the download page, the
+console's menu and browser tab, the sign-in page, the download page, the
 background of NeoDesk Viewer, which runs in the browser, and NeoDesk Desktop and NeoDesk Companion on the computers you look
 after. Every account can open the tab. Changing it needs **Change appearance
 and branding**, which Super admin and Global admin accounts have by default.
@@ -22,9 +22,9 @@ until you click **Save changes**; see
 
 ## Name and logo
 
-- **Application name**: shown in the sidebar, the browser tab and on the
+- **Application name**: shown in the menu, the browser tab and on the
   sign-in page. Empty uses NeoDesk.
-- **Logo**: how the logo appears in the sidebar and on the sign-in page:
+- **Logo**: how the logo appears in the menu and on the sign-in page:
   - **NeoDesk logo**: the default.
   - **Text**: a **Logo text** and an optional **Second line**, in the heading
     font from [Appearance](/docs/console/settings/appearance#fonts).
@@ -40,9 +40,9 @@ The mails the console sends carry the name and logo too; see
 
 ## Footer
 
-**Footer text** is a line on the sign-in page and in the sidebar, for example a
+**Footer text** is a line on the sign-in page and in the menu, for example a
 copyright notice or your company name. **Show "NeoDesk" attribution** shows the
-NeoDesk name and version in the sign-in page footer and in the sidebar; it is
+NeoDesk name and version in the sign-in page footer and in the menu; it is
 on at first.
 
 ## Sign-in page

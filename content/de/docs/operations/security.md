@@ -20,7 +20,7 @@ add_header Strict-Transport-Security "max-age=31536000" always;
 
 ## Neue Geräte nur mit Freigabe zulassen {#admit-new-devices-only-with-approval}
 
-Im Beitrittsmodus `managed` wartet ein neues Gerät unter **Beitrittsanfragen**, bis jemand es freigibt; `locked` lässt nur Geräte mit gültigem Token zu. Die Installer und ein neues Docker-Volume starten in `managed`. Siehe [Beitrittsmodi](/docs/console/enrollment#enrollment-modes).
+Im Beitrittsmodus `managed` wartet ein neues Gerät unter **Warten auf Beitritt**, bis jemand es freigibt; `locked` lässt nur Geräte mit gültigem Token zu. Die Installer und ein neues Docker-Volume starten in `managed`. Siehe [Beitrittsmodi](/docs/console/enrollment#enrollment-modes).
 
 Nach dem ersten Start gewinnt der in der Konsole gewählte Modus gegen `ENROLLMENT_MODE`. Soll die Variable bei jedem Start gewinnen, sodass eine Änderung in der Konsole nur bis zum nächsten Neustart gilt, setze zusätzlich `ENROLLMENT_MODE_ENV_OVERRIDE=Y`.
 

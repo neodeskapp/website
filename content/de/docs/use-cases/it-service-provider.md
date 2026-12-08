@@ -116,7 +116,7 @@ und an einem RustDesk-Gerät hat der Gast volle Kontrolle. Siehe
 
 ## Den Überblick behalten und abrechnen {#keep-track-and-bill-the-work}
 
-Das **Audit-Protokoll** unter **Aktivität**
+Das **Audit-Protokoll** unter **Verwalten**, **Berichte und Protokoll**
 hält fest, wer sich angemeldet, etwas genehmigt, gesperrt oder geändert hat,
 mit Zeit und Adresse. Unter **Verwalten**, **Abrechnung** gibst du der Gerätegruppe jedes
 Kunden ein Supportpaket mit enthaltener Zeit pro Monat. Der Tab **Sitzungen**

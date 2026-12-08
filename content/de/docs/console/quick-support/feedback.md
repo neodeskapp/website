@@ -10,7 +10,7 @@ einmal ein, und die Antworten kommen unter **Anfragen**, **Rückmeldungen** an.
 
 ## Das Formular einrichten {#set-up-the-form}
 
-Öffne **Einstellungen**, Tab **Schnellhilfe**. Die Gruppe **Rückmeldung nach
+Öffne **Einstellungen**, **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular**. Die Gruppe **Rückmeldung nach
 der Schnellhilfe** enthält das Formular. Dafür brauchst du die Berechtigung
 **Servereinstellungen ändern**.
 

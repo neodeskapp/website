@@ -30,7 +30,7 @@ bringen, nimm sein MSI mit einem Rollout-Token; siehe
 Jeder Computer, der den Link öffnet, bekommt NeoDesk Desktop: unter Windows
 und macOS als Download, unter Linux als ein Befehl zum Einfügen. Er wird
 genehmigt aufgenommen, in dem Ordner, den du gewählt hast, ohne Zwischenstopp
-unter **Beitrittsanfragen**. **Offene Einladungen** im selben Seitenbereich
+unter **Warten auf Beitritt**. **Offene Einladungen** im selben Seitenbereich
 zeigt, wie viele Verwendungen noch übrig sind, und **Widerrufen** beendet eine
 Einladung vorzeitig. [Computer hinzufügen](/docs/console/add-a-computer)
 erklärt die Einladung im Detail.
@@ -122,12 +122,12 @@ Einstellungen läuft. Was dann passiert, hängt vom Beitrittsmodus ab:
   **Geräte**, dann **Alle Geräte**. Solange der Modus Offen ist, kann jeder
   RustDesk-Client beitreten, der deinen Server erreicht.
 - **Verwaltet**: Jeder Computer wartet unter **Geräte**, dann
-  **Beitrittsanfragen**, bis jemand ihn genehmigt. Beim Genehmigen werden
+  **Warten auf Beitritt**, bis jemand ihn genehmigt. Beim Genehmigen werden
   Name, Ordner, Tags und Gruppen festgelegt. Höchstens 1000 RustDesk-Clients
   können gleichzeitig warten; solange die Liste so voll ist, kommen neue erst
   hinein, wenn wieder Platz ist.
 - **Gesperrt**: Neue RustDesk-Clients werden abgewiesen, außer sie treten mit
-  einem Gerätetoken aus **Computer hinzufügen**, **Gerätetokens** bei.
+  einem Gerätetoken aus **Verwalten**, **Installieren**, **Gerätetokens** bei.
 
 Ein normaler RustDesk-Client, 1.5 oder neuer, tritt einem Server im Modus
 **Verwaltet** oder **Gesperrt** ohne Wartezeit bei, wenn das Skript für die

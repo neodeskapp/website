@@ -69,7 +69,7 @@ arbeiten weiter.
   [Organisationen](/docs/people/organizations) teilen ein gemeinsames
   Adressbuch mit ihren Mitgliedern.
 - **Freigabe vor dem Zugriff.** Im Modus **Verwaltet** wartet ein neues Gerät
-  unter **Beitrittsanfragen**, bis es jemand genehmigt; siehe
+  unter **Warten auf Beitritt**, bis es jemand genehmigt; siehe
   [Warten auf Beitritt](/docs/console/enrollment).
 - **Eine Konsole.** Die [Geräteliste](/docs/console/devices), Benutzer und
   Rollen, ein [Audit-Protokoll](/docs/console/activity),
@@ -105,7 +105,7 @@ beschreibt jeden Schritt, unter Linux, Windows und in Docker. Kurz gesagt:
    Installation, in Docker danach in den Container.
 3. Betreibe NeoDesk unter der alten Adresse, oder lass den alten DNS-Namen
    auf den neuen Server zeigen.
-4. Lass die Clients herein: Genehmige sie unter **Beitrittsanfragen**,
+4. Lass die Clients herein: Genehmige sie unter **Warten auf Beitritt**,
    oder schalte auf **Offen**, solange sie zurückkommen.
 
 Die Clients behalten ihre Einstellungen und ihre IDs. Die Geräteliste beginnt

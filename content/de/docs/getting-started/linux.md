@@ -299,7 +299,7 @@ sudo systemctl restart neodesk-server
 ```
 
 Eine neue Installation startet im Beitrittsmodus **Verwaltet**: Ein neuer
-RustDesk-Client wartet unter **Beitrittsanfragen**, bis jemand ihn
+RustDesk-Client wartet unter **Warten auf Beitritt**, bis jemand ihn
 genehmigt. Die env-Datei setzt das nur als ersten Modus; ein Modus, den du in
 der Konsole wählst, bleibt. Siehe
 [Warten auf Beitritt](/docs/console/enrollment).

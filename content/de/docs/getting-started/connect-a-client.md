@@ -371,7 +371,7 @@ Was dann passiert, hängt vom Beitrittsmodus des Servers ab:
 - **Offen**: Das Gerät wird sofort aufgenommen und erscheint unter **Geräte**,
   dann **Alle Geräte**.
 - **Verwaltet**: Das Gerät wartet unter **Geräte**, dann
-  **Beitrittsanfragen**. Es kann sich nicht verbinden, bis jemand
+  **Warten auf Beitritt**. Es kann sich nicht verbinden, bis jemand
   **Genehmigen** wählt und ihm einen Namen gibt. Der normale RustDesk-Client
   zeigt währenddessen **Bereit**. Die Anfrage zeigt seinen Namen, sobald der
   Client seine Systeminformationen an den API-Server geschickt hat; bis dahin
@@ -494,7 +494,7 @@ Geh diese Punkte der Reihe nach durch:
   „Diese ID existiert nicht.“). Siehe
   [Fehlersuche](/docs/operations/troubleshooting#clients-show-not-ready-or-cannot-connect).
 - **Genehmigung.** Schau im Modus **Verwaltet** unter
-  **Beitrittsanfragen** nach. Das Gerät kann sich nicht verbinden, bis
+  **Warten auf Beitritt** nach. Das Gerät kann sich nicht verbinden, bis
   jemand es genehmigt, auch wenn der RustDesk-Client **Bereit** zeigt.
 
 [Fehlersuche](/docs/operations/troubleshooting) hilft weiter.

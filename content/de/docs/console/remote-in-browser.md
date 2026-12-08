@@ -12,7 +12,7 @@ Die Konsole hat einen eigenen Remote-Desktop-Client, NeoDesk Viewer. Er läuft i
 Eine Sitzung öffnet sich in der Konsole, im Hauptbereich der Seite. Die Wege hinein:
 
 - Von einem Gerät aus: Klicke im [Seitenbereich des Geräts](/docs/console/device-details#connecting) auf **Verbinden** oder im Zeilenmenü der Geräteliste auf **Web-Remote**. Der Seitenbereich schließt sich, und an seiner Stelle öffnet sich die Sitzung. Hat das Gerät schon eine offene Sitzung, kommst du zu ihr zurück.
-- Aus der Seitenleiste: **Sitzungen**, **Aktuell offen**. Unter **Offene Sitzungen** listet die Seite die Sitzungen, die in dieser Konsole offen sind, jede mit ihrem Zustand, einem Link zurück und einer Schaltfläche zum Schließen. Darunter tippst du die ID eines Geräts in **Geräte-ID** und klickst auf **Verbinden**, oder du suchst das Gerät in der Liste. Die Liste hat Ordner, Gruppen, Tags, eine Suche, die Filter **Alle**, **Online** und **Offline** und eine Ansicht als **Liste** oder **Raster**. Sie aktualisiert sich alle 30 Sekunden.
+- Aus dem Menü: **Sitzungen**, **Aktuell offen**. Unter **Offene Sitzungen** listet die Seite die Sitzungen, die in dieser Konsole offen sind, jede mit ihrem Zustand, einem Link zurück und einer Schaltfläche zum Schließen. Darunter tippst du die ID eines Geräts in **Geräte-ID** und klickst auf **Verbinden**, oder du suchst das Gerät in der Liste. Die Liste hat Ordner, Gruppen, Tags, eine Suche, die Filter **Alle**, **Online** und **Offline** und eine Ansicht als **Liste** oder **Raster**. Sie aktualisiert sich alle 30 Sekunden.
 - Aus einer Schnellhilfe-Sitzung: Sobald die Person auf **Erlauben** geklickt hat, öffnet **Verbinden** ihren Computer im Viewer in einem neuen Browser-Tab, ohne Passwort. Siehe [Schnellhilfe](/docs/console/quick-support).
 - Über die Adresse: `/remote/session/` gefolgt von der ID eines Geräts öffnet seine Sitzung in der Konsole, sodass du sie als Lesezeichen speichern kannst. `/remote/` gefolgt von der ID führt auch dorthin.
 
@@ -26,7 +26,7 @@ Wer kein Konto in der Konsole hat, kann den Viewer über einen [Gastzugriff-Link
 
 Jedes Gerät ist ein Tab in der Leiste des Viewers, und **Neue Verbindung**, das + neben den Tabs, fügt einen weiteren hinzu. Öffnest du eine andere Seite der Konsole, bleiben die Sitzungen verbunden. Eine Leiste unter der oberen Leiste listet sie unter **Offene Sitzungen**: Klick auf eine, um zu ihr zurückzukehren, oder schließ sie mit ihrer Schaltfläche zum Schließen oder einem Klick mit der mittleren Maustaste. Solange eine Sitzung nicht zu sehen ist, bekommt sie von diesem Computer keine Tasten, keine Maus und keine Zwischenablage.
 
-Auf der Seite einer Sitzung klappt die Seitenleiste der Konsole weg, damit der Bildschirm mehr Platz hat. **Menü öffnen** am Anfang der oberen Leiste öffnet sie über dem Viewer. Zwei Steuerungen in der Leiste des Viewers ändern, wo die Sitzung erscheint:
+Auf der Seite einer Sitzung klappt das Menü der Konsole weg, damit der Bildschirm mehr Platz hat. **Menü öffnen** am Anfang der oberen Leiste öffnet sie über dem Viewer. Zwei Steuerungen in der Leiste des Viewers ändern, wo die Sitzung erscheint:
 
 - **In neuem Tab öffnen**, unter **Mehr**, solange eine Sitzung ihren Bildschirm zeigt, verschiebt die Sitzung in einen eigenen Browser-Tab: Sie verbindet sich dort neu und endet in der Konsole.
 - **Vollbild** oder F11, wobei auch die Leisten der Konsole Platz machen.

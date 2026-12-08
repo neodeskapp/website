@@ -75,7 +75,7 @@ MeshAgent-Geräte sowie RDP- und VNC-Hosts in einer Geräteliste haben willst.
   [RDP- und VNC-Hosts](/docs/console/remote-targets) stehen unter **Geräte**
   nebeneinander.
 - **Freigabe für jeden Agenten.** Ein neuer MeshAgent wartet immer unter
-  **Beitrittsanfragen**, bis ihn jemand genehmigt, egal in welchem
+  **Warten auf Beitritt**, bis ihn jemand genehmigt, egal in welchem
   [Beitrittsmodus](/docs/console/enrollment).
 - **Hilfe für einen Computer, der nicht eingerichtet ist.** Die
   [Schnellhilfe](/docs/console/quick-support) erstellt einen Link, der einmal
@@ -105,7 +105,7 @@ lässt ihn auf NeoDesk zeigen. Die Schritte stehen unter
    den Punkt **MeshAgent auf einem Gerät installieren** und lade die .msh-Datei
    herunter. Prüfe ihre Zeile `MeshServer=`.
 3. Installiere den MeshAgent auf jedem Gerät mit dieser .msh-Datei.
-4. Genehmige jeden Agenten unter **Beitrittsanfragen**.
+4. Genehmige jeden Agenten unter **Warten auf Beitritt**.
 
 NeoDesk übernimmt nichts aus MeshCentral: Benutzer, Gruppen und Anmeldung
 richtest du in der Konsole neu ein. Aufzeichnungen und Ereignisse bleiben bei

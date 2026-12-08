@@ -8,7 +8,7 @@ Ist Single Sign-on eingeschaltet, bekommt die Anmeldeseite eine Schaltfläche, d
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. In der Seitenleiste liegt die Seite im eingeklappten Teil von **Einstellungen**: Klicke dort auf **… weitere anzeigen** oder suche nach ihr. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
 
 Die Seite hat vier Teile, **Single Sign-on**, **Identitätsanbieter**, **Konten** und **Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
 

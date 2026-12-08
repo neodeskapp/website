@@ -8,7 +8,7 @@ Jedes Konto hat in den Apps sein eigenes Adressbuch: die Computer, die es
 gespeichert hat, mit ihren Tags, Namen und Passwörtern. Ein geteiltes
 Adressbuch ist ein weiteres Adressbuch, das mehrere Konten in ihren Apps
 sehen, zum Beispiel alle Computer eines Kunden für die Leute, die diesen
-Kunden betreuen. **Adressbücher** unter **Geräte** in der Seitenleiste legt
+Kunden betreuen. **Adressbücher** unter **Geräte** legt
 sie an und bestimmt, wer sie sehen und ändern darf.
 
 Die Apps zeigen die geteilten Adressbücher neben dem eigenen, sobald sich

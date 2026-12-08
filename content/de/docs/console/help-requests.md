@@ -5,7 +5,7 @@ order: 7.6
 ---
 
 Eine Hilfeanfrage ist ein Gerät, das dir mit einer kurzen Nachricht sagt,
-dass dort jemand Hilfe braucht. Du findest sie in der Seitenleiste unter
+dass dort jemand Hilfe braucht. Du findest sie unter
 **Anfragen**, **Hilfeanfragen**. Du nimmst eine Anfrage an, damit Kollegen
 sehen, dass du dich kümmerst, verbindest dich mit dem Gerät oder schreibst
 ihm und markierst die Anfrage als erledigt, wenn du fertig bist.
@@ -120,7 +120,7 @@ E-Mail pro Anfrage. Die E-Mail nennt das Gerät, seine ID, seinen Ordner und
 die Nachricht und hat einen Knopf, der **Hilfeanfragen** öffnet. Unten steht
 ein Link, der diese E-Mails für die Adresse abstellt.
 
-Diese E-Mails stellst du unter **Aktivität**,
+Diese E-Mails stellst du unter **Verwalten**,
 [Abrechnung](/docs/console/billing#billing-settings) ein, im zugeklappten Abschnitt
 **Abrechnungseinstellungen**, Gruppe **E-Mail-Benachrichtigungen**:
 
@@ -149,7 +149,7 @@ selbst anzuhaken; siehe
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
 | **Support-Chat beantworten** | Die Hilfeanfragen sehen, annehmen und erledigen und den Chat öffnen | Super-Admin, Globaler Administrator, Remote-Operator, Betrachter |
-| **Geräte anzeigen** | **Hilfeanfragen** in der Seitenleiste sehen und aus einer Zeile den Seitenbereich des Geräts öffnen | Super-Admin, Serveradministrator, Globaler Administrator, Remote-Operator, Betrachter, Gastlink-Aussteller |
+| **Geräte anzeigen** | **Hilfeanfragen** im Menü sehen und aus einer Zeile den Seitenbereich des Geräts öffnen | Super-Admin, Serveradministrator, Globaler Administrator, Remote-Operator, Betrachter, Gastlink-Aussteller |
 | **Mit Geräten verbinden** | **Verbinden**, **Schnellhilfe**, **Rückmeldungen** und **Deine Schnellhilfe-Sitzungen** | Super-Admin, Globaler Administrator, Remote-Operator |
 
 Ohne **Support-Chat beantworten** sagt die Seite statt der Liste

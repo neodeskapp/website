@@ -116,7 +116,7 @@ Die Geräteliste hat auch eine Spalte **Standort**. Sie ist ausgeblendet, bis du
 
 ## Einen Standort hinzufügen {#add-a-site}
 
-Standorte findest du in der Seitenleiste unter **Geräte**, **Standorte**. Konten, die Einstellungen ändern dürfen, können Standorte anlegen und ändern; Konten, die Geräte sehen dürfen, können sie lesen. Die Admins einer Organisation sehen nur die Standorte ihrer Organisation.
+Standorte findest du unter **Geräte**, **Standorte**. Konten, die Einstellungen ändern dürfen, können Standorte anlegen und ändern; Konten, die Geräte sehen dürfen, können sie lesen. Die Admins einer Organisation sehen nur die Standorte ihrer Organisation.
 
 1. Klicke auf **Standort hinzufügen**. Gib ihm einen **Namen**, zum Beispiel das Büro oder die Stadt, und wähle seine **Organisation**.
 2. Lass **VPN-Gruppe** leer, außer der Standort erreicht deine anderen Standorte über ein VPN; siehe [Standort zu Standort](#site-to-site).

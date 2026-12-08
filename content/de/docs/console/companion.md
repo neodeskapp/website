@@ -74,7 +74,7 @@ Der Tab braucht die Berechtigung **Beitritt verwalten**.
 
 Der Token lässt die Computer in jedem
 [Beitrittsmodus](/docs/console/enrollment#enrollment-modes) auf deinen
-Server, ohne Zwischenstopp unter **Beitrittsanfragen**. Den Befehl und den
+Server, ohne Zwischenstopp unter **Warten auf Beitritt**. Den Befehl und den
 Download zeigt der Tab, sobald ein Token eingetragen ist.
 
 Klicke auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
@@ -109,7 +109,7 @@ Ordner hat.
 **Installationsprogramm herunterladen** liefert ein Zip,
 `neodesk-companion-<server-address>.zip`, mit `neodesk-companion.msi` und
 `install.cmd`. Das MSI ist das Release von
-NeoDesk Companion, das dein Server auf dem Tab **NeoDesk Companion** importiert hat;
+NeoDesk Companion, das dein Server auf dem Tab **Companion** importiert hat;
 ohne eines sagt der Tab das und verlinkt dorthin. Unter **Prozessor** wählst
 du x64 oder ARM64, wenn das Release beides hat.
 
@@ -226,7 +226,7 @@ läuft.
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
-  **NeoDesk Companion**. Willst du Updates zurückhalten, schaltest du
+  **Companion**. Willst du Updates zurückhalten, schaltest du
   **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
   importieren geht dann weiterhin. `NEODESK_COMPANION_AUTO_IMPORT=off` in der
   Konfiguration des Servers hält den Import aus, und der Tab sagt das. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
@@ -243,7 +243,7 @@ läuft.
 
 ### Pilotgruppen {#pilot-groups}
 
-**Update-Gruppen für Companion** am Ende des Tabs **NeoDesk Companion** lässt
+**Update-Gruppen für Companion** am Ende des Tabs **Companion** lässt
 einige Computer ein Release testen, bevor die übrigen es bekommen.
 
 ![Update-Gruppen für Companion mit companion-v0.0.15 für die Pilotgruppe festgelegt, keiner Version für die Produktion und den Companions ohne Gruppe bei automatischen Updates](shot:companion-pilot) Ein

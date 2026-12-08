@@ -5,7 +5,7 @@ order: 2
 ---
 
 **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** bringt deinen Namen auf das, was andere sehen:
-die Seitenleiste und den Browser-Tab der Konsole, die Anmeldeseite, die
+das Menü und den Browser-Tab der Konsole, die Anmeldeseite, die
 Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und NeoDesk Desktop und NeoDesk Companion auf den
 Computern, die du betreust. Jedes Konto kann den Tab öffnen. Ändern braucht
 **Darstellung und Branding ändern**, das Konten mit den Rollen Super-Admin und
@@ -22,9 +22,9 @@ Konsole** und die Vorschau der Client-App neben dem Formular folgen deinen
 
 ## Name und Logo {#name-and-logo}
 
-- **Anwendungsname**: steht in der Seitenleiste, im Browser-Tab und auf der
+- **Anwendungsname**: steht im Menü, im Browser-Tab und auf der
   Anmeldeseite. Leer nimmt NeoDesk.
-- **Logo**: wie das Logo in der Seitenleiste und auf der Anmeldeseite erscheint:
+- **Logo**: wie das Logo im Menü und auf der Anmeldeseite erscheint:
   - **NeoDesk-Logo**: der Standard.
   - **Text**: ein **Logotext** und eine optionale **Zweite Zeile**, in der
     Schrift für Überschriften aus der [Darstellung](/docs/console/settings/appearance#fonts).
@@ -42,10 +42,10 @@ Auch die Mails der Konsole tragen Name und Logo; siehe
 
 ## Fußzeile {#footer}
 
-**Fußzeilentext** ist eine Zeile auf der Anmeldeseite und in der Seitenleiste,
+**Fußzeilentext** ist eine Zeile auf der Anmeldeseite und im Menü,
 zum Beispiel ein Copyright-Hinweis oder dein Firmenname. **NeoDesk-Zuschreibung
 anzeigen** zeigt Namen und Version von NeoDesk in der Fußzeile der Anmeldeseite
-und in der Seitenleiste; sie ist anfangs eingeschaltet.
+und im Menü; sie ist anfangs eingeschaltet.
 
 ## Anmeldeseite {#sign-in-page}
 

@@ -9,8 +9,8 @@ related: /docs/console/settings/notification-channels, /docs/console/alerts-and-
 A webhook sends the events you pick to an address of yours, as a JSON POST
 signed with a secret only the server and your receiver know. A script, a
 ticket system or an automation tool can then act on an alert, a new device or
-a help request. Webhooks are under **Settings**, **Integrations**, in the
-section **Webhooks**, above the
+a help request. Webhooks are under **Settings**, **Mail and notifications**,
+**Notification channels**, in the section **Webhooks**, above the
 [notification channels](/docs/console/settings/notification-channels). The tab
 needs **Change server settings**, which Super admin and Server admin accounts
 have by default.
