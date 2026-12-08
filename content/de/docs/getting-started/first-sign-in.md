@@ -52,7 +52,7 @@ Die Installation zeigt das Passwort nur einmal. Hast du es verloren, setze ein
 neues, wie es [Admin-Passwort vergessen](/docs/operations/troubleshooting#forgot-the-admin-password)
 beschreibt.
 
-Die Konsole öffnet sich auf **Übersicht**. Standardmäßig endet eine Sitzung
+Die Konsole öffnet sich auf **Start**. Standardmäßig endet eine Sitzung
 nach 30 Minuten ohne Aktivität und spätestens 24 Stunden nach der Anmeldung.
 Die Konsole warnt dich eine Minute, bevor sie dich wegen Inaktivität abmeldet.
 Ein Konto kann in bis zu 10 Browsern gleichzeitig angemeldet sein;
@@ -61,7 +61,7 @@ Ein Konto kann in bis zu 10 Browsern gleichzeitig angemeldet sein;
 **Eine Sitzung pro Konto**, und [Konfiguration](/docs/operations/configuration)
 erklärt, wie du die Grenzen änderst.
 
-Auf einer neuen Installation beginnt die Übersicht mit
+Auf einer neuen Installation beginnt **Start** mit
 **Diesen Server einrichten**, einer Checkliste der ersten Schritte, die sich
 selbst abhakt. Diese Seite beschreibt die ersten drei Schritte genauer;
 [Die Einrichtungsanleitung](/docs/getting-started/first-sign-in/setup-guide)
@@ -69,7 +69,7 @@ erklärt alle acht.
 
 ## Das Admin-Passwort ändern {#change-the-admin-password}
 
-1. Öffne das Kontomenü, deine Initialen ganz rechts in der oberen Leiste, und
+1. Öffne das Kontomenü, deine Initialen unten in der schmalen Leiste, und
    wähle **Dein Konto**.
 2. Fülle unter **Passwort** die Felder **Aktuelles Passwort**,
    **Neues Passwort** und **Neues Passwort wiederholen** aus. Das neue Passwort
@@ -104,7 +104,7 @@ unter [Zwei-Faktor-Anmeldung](/docs/people/two-factor).
 
 ## Die Adresse für die Clients festlegen {#set-the-address-clients-use}
 
-Die Werte, die ein RustDesk-Client braucht, stehen auf **Übersicht** unter
+Die Werte, die ein RustDesk-Client braucht, stehen auf **Start** unter
 **Client-Einrichtung**. Ohne gespeicherte Adresse ermittelt die Konsole die
 Adresse des Servers selbst und nimmt das Erste davon, das einen Wert hat:
 
@@ -122,7 +122,7 @@ Proxy, ein CDN oder ein Router dazwischen steht.
 
 So legst du die Adresse für alle Clients fest:
 
-1. Öffne **Einstellungen**, dann **Allgemein**.
+1. Öffne **Einstellungen**, **Server**, **Allgemein**.
 2. Trage unter **Öffentliche Client-Endpunkte** bei
    **Öffentlicher ID-Server** den Hostnamen oder die IP-Adresse des Servers
    ein, so wie Clients im Internet ihn erreichen.
@@ -136,77 +136,99 @@ Die Seitenspalte **Was Clients jetzt erhalten** zeigt das Ergebnis. Die neuen
 Adressen gelten sofort für die Werte der Client-Einrichtung, die QR-Codes und
 die Installationsbefehle. Geräte, die schon eingerichtet sind, behalten ihre
 alte Adresse, bis du sie neu einrichtest. Solange **Öffentlicher ID-Server**
-einen Wert hat, ist das Feld **Client-Serveradresse** auf **Übersicht**
+einen Wert hat, ist das Feld **Client-Serveradresse** auf **Start**
 gesperrt. **Öffentlicher Relay-Server** oder **Öffentliche API-URL** allein
 sperren es nicht: Das Feld ändert dann weiter ID-Server und Relay für diesen
 Tab, und die festen Werte bleiben, wie du sie gesetzt hast.
 
 ## Sich in der Konsole zurechtfinden {#find-your-way-around}
 
-### Die Seitenleiste {#the-sidebar}
+### Das Menü {#the-sidebar}
 
-Die Seitenleiste hat sieben Abschnitte. Jeder zeigt die meistgenutzten Seiten,
-der Rest liegt unter **N weitere anzeigen** am Ende des Abschnitts, wobei N
-die Zahl der ausgeblendeten Seiten ist; **Weniger anzeigen** klappt sie wieder
-ein. Blendet ein Abschnitt nur eine Seite aus, zeigt er sie gleich. Lange
-Seitennamen brechen in eine zweite Zeile um. So sieht es ein Super-Admin;
+Das Menü hat zwei Spalten. Die schmale Leiste links trägt die drei Bereiche
+**Support**, **Verwalten** und **Einstellungen**, darüber das NeoDesk-Logo und
+unten **Hilfe** und das Kontomenü. Neben der Leiste stehen die Einträge des
+Bereichs als eine Liste. Wählst du einen Eintrag, wird sein Name zum
+Seitentitel, darunter steht eine Reihe Tabs für seine Seiten. **Einstellungen**
+zeigt statt der Liste seine neun Abschnitte. So sieht es ein Super-Admin;
 andere Konten sehen die Seiten, die ihre Rolle erlaubt, siehe
-[Benutzer und Rollen](/docs/people/users-and-roles).
+[Benutzer und Rollen](/docs/people/users-and-roles). Ein Konto, das nur Seiten
+in einem Bereich hat, etwa ein Techniker, bekommt keine Bereichsschaltflächen.
 
-| Abschnitt | Zuerst gezeigte Seiten | Unter N weitere anzeigen |
-|-----------|------------------------|--------------------------|
-| Geräte | Übersicht, Alle Geräte, Beitrittsanfragen, Computer hinzufügen, Fernsitzungen | Inventar, Netzwerküberwachung, Flottenaufgaben, IoT-Geräte |
-| Support | Hilfeanfragen, Tickets, Chat, Netzwerk-Tools | |
-| Personen | Benutzer | Organisationen, Rollen und Berechtigungen |
-| Aktivität | Audit-Protokoll, Sicherheitsprüfungen, Berichte | App-Nutzung, Abrechnung |
-| Regeln | Richtlinien, Warnungen und Automatisierung | USB- und Laufwerkszugriff, Schutz vor Datenabfluss, Geräteidentität |
-| Server | Serverstatus, Relay-Server, Sicherungen, Updates | Konfigurationsdateien, Kapazitätstest |
-| Einstellungen | Allgemein, Anmeldung | Verzeichnis (LDAP), Single Sign-on, Beitritt, Darstellung, Branding, E-Mail, Zeit, MeshCentral, Übersetzungen, und unter Entwicklerwerkzeuge der Ablauf-Editor |
+| Bereich | Eintrag | Tabs |
+|---------|---------|------|
+| Support | Start | |
+| Support | Geräte | Alle Geräte, Warten auf Beitritt, Adressbücher, Standorte, Netzwerk-Tools |
+| Support | Anfragen | Hilfeanfragen, Tickets, Rückmeldungen |
+| Support | Chat | |
+| Support | Sitzungen | Aktuell offen, Aufzeichnungen |
+| Verwalten | Installieren | Installationslinks, Gerätetokens, Kopplungscodes, Companion, Stille Installation, Server, Manuelle Einrichtung, Beitrittsregeln |
+| Verwalten | Personen | Personen, Organisationen, Rollen |
+| Verwalten | Regeln | Richtlinien, Warnungen und Automatisierung, USB und Laufwerke, Datenschutz, Geräteprüfung, Geplante Aufgaben |
+| Verwalten | Überwachung | Inventar, Netzwerk, Sicherheitsprüfungen, App-Nutzung |
+| Verwalten | Berichte und Protokoll | Berichte, Audit-Protokoll, Server-Ereignisse |
+| Verwalten | Abrechnung | Pakete, Sitzungen, Berichte |
+| Einstellungen | Server | Allgemein, Zeit, Status |
+| Einstellungen | Relay-Server | |
+| Einstellungen | Anmeldung | Anmeldung, Verzeichnis, Single Sign-on |
+| Einstellungen | Erscheinungsbild und Marke | Branding, Darstellung, Übersetzungen |
+| Einstellungen | E-Mail und Benachrichtigungen | E-Mail, Benachrichtigungskanäle, Schnellhilfe-Formular |
+| Einstellungen | Geräteoptionen | Gerätefelder, IoT-Geräte, Ablauf-Editor |
+| Einstellungen | Aufzeichnung | |
+| Einstellungen | Sicherung und Updates | Sicherungen, Updates, Konfigurationsdateien, Kapazitätstest |
+| Einstellungen | Integrationen | MeshCentral, Wazuh, Protokoll-Weiterleitung |
 
-**Computer hinzufügen** sammelt alle Wege, auf denen ein Computer auf den
-Server kommt, als Tabs: **Einladungen und Installationslinks**,
-**Gerätetokens**, **Kopplungscodes**, **NeoDesk Companion**,
-**Stille Installation** und **Manuelle Einrichtung**. Jeder Tab erscheint nur für Konten, die ihn nutzen
-dürfen; **Manuelle Einrichtung** mit den Werten, die ein Client braucht,
-erscheint für alle. Siehe [Computer hinzufügen](/docs/console/add-a-computer).
+Die Zahl neben **Chat** sagt, wie viele Nachrichten du noch nicht gelesen hast.
+Die Zahl neben **Geräte** und seinem Tab **Warten auf Beitritt** sagt, wie
+viele Geräte auf eine Genehmigung warten.
+
+**Installieren** sammelt alle Wege, auf denen ein Computer auf den Server
+kommt, je einer pro Tab. Jeder Tab erscheint nur für Konten, die ihn nutzen
+dürfen. Siehe [Computer hinzufügen](/docs/console/add-a-computer).
 
 **Einstellungen** enthält nur die Einstellungen des Servers und der Konsole.
 Dein eigenes Passwort, die Zwei-Faktor-Anmeldung, die angemeldeten Geräte und
 die API-Tokens liegen auf [Dein Konto](/docs/people/your-account).
 
+Schmaler als 1100 Pixel öffnet die Menüschaltfläche am Anfang der oberen Leiste
+die Liste der Einträge über der Seite, oben mit den Bereichen. Auf dem Handy sind
+die Bereiche die Leiste am unteren Bildschirmrand, und der Name des Eintrags in
+der oberen Leiste öffnet die Einträge des Bereichs als Blatt, zusammen mit
+**Dein Konto** und **Hilfe**.
+
 ### Die obere Leiste {#the-top-bar}
 
 Von links nach rechts:
 
-- **Der Pfad**: der Abschnitt und die Seite, auf der du bist.
 - **Das Suchfeld**, siehe [Suche](#search) unten.
+- **Benachrichtigungen** listet neue Hilfeanfragen und Geräte, die beitreten
+  möchten.
 - **Schnellhilfe** erzeugt einen Link für eine einzelne Support-Sitzung, siehe
   [Schnellhilfe](/docs/console/quick-support). Die Schaltfläche erscheint für
   Konten, die sich mit Geräten verbinden dürfen.
-- **Chat** öffnet den Chat-Bereich über der Seite, auf der du bist, mit der
-  Zahl der ungelesenen Nachrichten, siehe [Chat](/docs/console/chat). Die
-  Schaltfläche erscheint für Konten mit der Berechtigung **Support-Chat beantworten** oder
-  **Team-Chat nutzen**.
-- **Benachrichtigungen** listet neue Hilfeanfragen und Geräte, die beitreten
-  möchten.
+
+Unten in der schmalen Leiste:
+
 - **Hilfe**, das Buch-Symbol, öffnet einen Bereich mit
   **Einrichtungsanleitung anzeigen** (für Konten, die die Anleitung sehen
   dürfen), **Tastenkürzel**, **Plattform-Unterstützung** und den Links
-  **Dokumentation**, **Community auf Discord** und **GitHub-Repository**. Auf
-  dem Handy steht Hilfe am Ende der Seitenleiste.
-- **Das Kontomenü**, deine Initialen ganz rechts. Es enthält **Mein Status**
+  **Dokumentation**, **Community auf Discord** und **GitHub-Repository**.
+- **Das Kontomenü**, deine Initialen. Es enthält **Mein Status**
   für den Chat, **Dein Konto**, **Angemeldete Geräte**, **API-Tokens** (für
   Konten, die welche erstellen dürfen), **Design** mit
   **Standard der Konsole**, **Hell** und **Dunkel** für diesen Browser,
   **Sprache**, **Barrierefreiheit** und **Abmelden**.
 
+Schmaler als 1100 Pixel rückt das Kontomenü ans Ende der oberen Leiste.
+**Hilfe** rückt mit; auf dem Handy steht es im Blatt mit den Einträgen.
+
 Eine Schaltfläche, um eine Seite neu zu laden, gibt es nicht. Seiten, die sich
 ändern, während du sie ansiehst, laden von selbst neu: das Audit-Protokoll,
-die Netzwerküberwachung, die Benutzer, die Organisationen, die Gerätetokens und
+die Netzwerküberwachung, die Personen, die Organisationen, die Gerätetokens und
 die abrechenbaren Sitzungen alle 30 Sekunden, solange sie auf dem Bildschirm
 sind.
 
-Ein Rechtsklick auf das NeoDesk-Logo oben in der Seitenleiste öffnet den
+Ein Rechtsklick auf das NeoDesk-Logo oben in der schmalen Leiste öffnet den
 [Brand Guide](https://neode.sk/brand) in einem neuen Tab. Ein eigenes Logo
 behält das Menü des Browsers.
 
@@ -215,15 +237,16 @@ behält das Menü des Browsers.
 Drück Strg+K (⌘K auf dem Mac) oder `/`, oder klick in das Suchfeld der oberen
 Leiste, und tipp los. Die Suche findet:
 
-- **Seiten**: jede Seite der Seitenleiste, auch unter anderen Wörtern und
-  früheren Namen.
+- **Seiten**: jede Seite des Menüs, auch unter anderen Wörtern und
+  früheren Namen, mit Bereich und Eintrag als Ort. „Beitrittsanfragen“ findet
+  **Warten auf Beitritt**.
 - **Aktionen**: **Schnellhilfe**, **Computer hinzufügen**,
   **Neues Gerätetoken**, **Benutzer hinzufügen**, **Neues API-Token**,
   **Chat-Einstellungen für diesen Server**, **Optionen für Barrierefreiheit**,
   **Zum dunklen Design wechseln** (oder zum hellen) und **Abmelden**. Jede
   erscheint nur für Konten, die ihre Schaltfläche in der Konsole sehen.
-- **Einstellungen**: jede Einstellung auf den Tabs von Einstellungen, auf den
-  Seiten unter Server und auf Dein Konto, mit dem Ort, an dem sie liegt. Wählst
+- **Einstellungen**: jede Einstellung auf den Seiten unter Einstellungen und
+  auf Dein Konto, mit dem Ort, an dem sie liegt. Wählst
   du eine, öffnet sich ihr Tab, die Seite scrollt zur Einstellung und hebt sie
   kurz hervor. Jedes Konto sieht nur die Einstellungen, die es öffnen darf.
 - **Geräte** und **Personen**, nach Name, ID oder Benutzername.
@@ -238,42 +261,42 @@ zeigt die Suche deine letzten Suchen in diesem Browser, mit
 
 ### Was wohin umgezogen ist {#where-things-moved}
 
-Die Seiten der Konsole sind in die Abschnitte oben einsortiert. Die alten
+Die Seiten der Konsole sind in das Menü oben einsortiert. Die alten
 Adressen führen zu den neuen Seiten, Lesezeichen und Links in Mails
 funktionieren also weiter.
 
 | Vorher | Jetzt |
 |--------|-------|
-| Einstellungen, Sicherung | Server, Sicherungen |
-| Einstellungen, Updates | Server, Updates; die Sicherungen vor Updates liegen unter Server, Sicherungen |
-| Einstellungen, Erweitert | Server, Konfigurationsdateien |
-| Einstellungen, Serverstatus | Server, Serverstatus |
-| Einstellungen, Relay-Server | Server, Relay-Server |
+| Einstellungen, Sicherung | Einstellungen, Sicherung und Updates, Sicherungen |
+| Einstellungen, Updates | Einstellungen, Sicherung und Updates, Updates; die Sicherungen vor Updates liegen auf seinem Tab Sicherungen |
+| Einstellungen, Erweitert | Einstellungen, Sicherung und Updates, Konfigurationsdateien |
+| Einstellungen, Serverstatus | Einstellungen, Server, Status |
+| Einstellungen, Relay-Server | Einstellungen, Relay-Server |
 | Einstellungen, Anmeldung: dein Passwort und die Zwei-Faktor-Anmeldung | Dein Konto |
-| Einstellungen, Anmeldung: LDAP und OIDC | Einstellungen, Verzeichnis (LDAP) und Einstellungen, Single Sign-on |
-| Einstellungen, Allgemein: Sichtbarkeit von Geräten und Verfügbarkeitsverlauf | Einstellungen, Beitritt |
-| Einstellungen, Allgemein: MeshCentral-Kompatibilität | Einstellungen, MeshCentral |
-| Einstellungen, Darstellung: Name, Logo, Anmeldeseite, Downloadseite und Fernzugriff im Browser | Einstellungen, Branding |
-| Branding der Client-App | Einstellungen, Branding, Client-App |
-| Client-Einrichtung, Gerätetokens, Kopplungscodes, Support-Agenten, NeoDesk-Agenten | Geräte, Computer hinzufügen, je ein Tab |
-| Registrierungsanfragen | Geräte, Beitrittsanfragen |
-| Sicherheit und Protokoll: Audit-Protokoll und Server-Ereignisse | Aktivität, Audit-Protokoll |
-| Sicherheit und Protokoll: Sicherheitsprüfungen und Härtung | Aktivität, Sicherheitsprüfungen |
+| Einstellungen, Anmeldung: LDAP und OIDC | Einstellungen, Anmeldung, Verzeichnis und Single Sign-on |
+| Einstellungen, Allgemein: Sichtbarkeit von Geräten und Verfügbarkeitsverlauf | Verwalten, Installieren, Beitrittsregeln |
+| Einstellungen, Allgemein: MeshCentral-Kompatibilität | Einstellungen, Integrationen, MeshCentral |
+| Einstellungen, Darstellung: Name, Logo, Anmeldeseite, Downloadseite und Fernzugriff im Browser | Einstellungen, Erscheinungsbild und Marke, Branding |
+| Branding der Client-App | Einstellungen, Erscheinungsbild und Marke, Branding, Client-App |
+| Client-Einrichtung, Gerätetokens, Kopplungscodes, Support-Agenten, NeoDesk-Agenten | Verwalten, Installieren, je ein Tab |
+| Registrierungsanfragen | Geräte, Warten auf Beitritt |
+| Sicherheit und Protokoll: Audit-Protokoll und Server-Ereignisse | Verwalten, Berichte und Protokoll |
+| Sicherheit und Protokoll: Sicherheitsprüfungen und Härtung | Verwalten, Überwachung, Sicherheitsprüfungen |
 | Sicherheit und Protokoll: Ihre Sitzungen | Dein Konto, Angemeldete Geräte |
 | API-Tokens | Dein Konto, API-Tokens |
-| Kommerzialisierung und Abrechenbare Sitzungen | Aktivität, Abrechnung |
-| Richtlinien, Warnungen und Automatisierung, USB- und Laufwerkszugriff, Schutz vor Datenabfluss, Geräteidentität | Regeln |
-| Plattform-Unterstützung | Hilfe in der oberen Leiste |
-| Die Schaltflächen für Design, Sprache und Barrierefreiheit in der oberen Leiste | Das Kontomenü |
-| Fernzugriff im Browser, in einem eigenen Tab | Geräte, Fernsitzungen, in der Konsole |
+| Kommerzialisierung und Abrechenbare Sitzungen | Verwalten, Abrechnung |
+| Richtlinien, Warnungen und Automatisierung, USB- und Laufwerkszugriff, Schutz vor Datenabfluss, Geräteidentität | Verwalten, Regeln |
+| Plattform-Unterstützung | Hilfe, unten in der schmalen Leiste |
+| Die Schaltflächen für Design, Sprache und Barrierefreiheit in der oberen Leiste | Das Kontomenü, unten in der schmalen Leiste |
+| Fernzugriff im Browser, in einem eigenen Tab | Sitzungen, Aktuell offen, in der Konsole |
 
 ## Nächste Schritte {#next-steps}
 
 - [Computer hinzufügen](/docs/console/add-a-computer) mit NeoDesk Desktop
   oder [einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client)
-- [Die Übersicht](/docs/console/overview) und
+- [Die Startseite](/docs/console/overview) und
   [die Geräteliste](/docs/console/devices)
-- [Beitrittsanfragen](/docs/console/enrollment), wenn neue Geräte auf
+- [Warten auf Beitritt](/docs/console/enrollment), wenn neue Geräte auf
   eine Genehmigung warten sollen
 - [Benutzer und Rollen](/docs/people/users-and-roles), um anderen Leuten
   eigene Konten zu geben
