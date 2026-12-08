@@ -19,7 +19,20 @@ The file is off by default. Two settings turn it on:
 | `nd-audit-file` | `Y` writes the file. |
 | `nd-audit-file-names` | `Y` adds the folder and the largest file's name to file transfers. Without it a transfer has its direction, the number of files and their size. File names are personal data, so this is off by default. |
 
-On the computer only an administrator can change them:
+From the console there are two ways to switch them, both off by default:
+
+- An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server.
+- A Wazuh connection under **Settings › Integrations › Wazuh** has **Device audit file on devices with an agent NeoDesk installed**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection. When NeoDesk installs the agent, it adds the file to the agent's configuration itself.
+
+An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting. macOS devices and Linux devices other than NeoDesk Headless don't get the two settings from the server yet; the console says so next to both switches.
+
+On a Windows device or NeoDesk Headless, an administrator can also set them on the device. On Windows, in PowerShell as Administrator, with Desktop in its default folder:
+
+```powershell
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--option', 'nd-audit-file', 'Y') -Wait -NoNewWindow
+```
+
+On NeoDesk Headless:
 
 ```sh
 sudo neodesk --option nd-audit-file Y
@@ -56,7 +69,7 @@ No line contains a password, key, token, one-time code, clipboard content, termi
 | macOS | `/Library/Logs/NeoDesk Audit/device-audit.json` |
 | Linux | `/var/lib/neodesk-audit/device-audit.json` |
 
-The folder is in a place where only administrators can create anything, and NeoDesk makes it itself. On Windows only SYSTEM and Administrators can open it. On macOS and Linux the folder belongs to root (0750) and the file can be read by root only (0640). The Wazuh agent runs as SYSTEM or root and can read it; other people on the computer can't read, change or delete it.
+The folder is in a place where only administrators can create anything, and NeoDesk makes it itself. On Windows only SYSTEM and Administrators can open it. On macOS and Linux the folder and the file belong to root and the group root, the folder with 0750 and the file with 0640, so root and members of the file's group can read it. The Wazuh agent runs as SYSTEM or root and can read it; other people on the computer can't read, change or delete it.
 
 If something else is already at that path, for example a folder someone created with other rights, NeoDesk doesn't use it and doesn't change it. It writes nothing, notes "audit file unavailable" with the reason in its log, and checks again every minute. Remove what is there and the file starts.
 
@@ -64,7 +77,7 @@ The file is rotated at 10 MB and keeps two older files (`device-audit.json.1`, `
 
 ## Let the Wazuh agent read it
 
-Add the file to the agent's configuration, or to the agent group's `agent.conf`, with the path of the computer's system:
+An agent NeoDesk installed reads the file already: NeoDesk's block in its configuration names it. For an agent you installed yourself, add the file to the agent's configuration, or to the agent group's `agent.conf`, with the path of the computer's system:
 
 ```xml
 <localfile>
@@ -74,7 +87,7 @@ Add the file to the agent's configuration, or to the agent group's `agent.conf`,
 </localfile>
 ```
 
-On the manager, the decoder `neodesk-device` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay without port, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Send events to Wazuh](/docs/operations/wazuh).
+On the manager, the decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below: without a scheme such as `https://`, port or trailing dot. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Send events to Wazuh](/docs/operations/wazuh). These rules take a line only when the agent read it from the device audit file at one of the paths above: the same line from another file or in a syslog frame raises none of them.
 
 ## Endpoint rules
 
@@ -84,14 +97,16 @@ These rules come in the file `1000-neodesk_endpoint.xml`. It loads after Wazuh's
 |---|---|---|
 | 117908 | 12 | A computer let in a session that came through an ID server not in `neodesk-servers` |
 | 117909 | 12 | A computer let in a relayed session whose relay isn't in `neodesk-servers` |
-| 117910 | 13 | A member was added to the local Administrators group of a Windows computer (Wazuh's rule 60154) within 30 minutes after the computer let in a session |
+| 117916 | 5 | A computer let in a direct session to its own port, through no ID server or relay |
+| 117917 | 10 | A computer let in a direct session while `neodesk-servers` is kept: the session came past every server in the list |
+| 117910 | 13 | A member was added to the local Administrators group of a Windows computer (event 4732, Wazuh's rule 60154) within 30 minutes after the computer let in a session |
 | 117911 | 13 | usermod added a user to the sudo, wheel or admin group of a Linux computer (Wazuh's rule 2946) within 30 minutes after a session; Wazuh 4.14 and later |
 | 117912 | 13 | A Windows event log was cleared (Wazuh's rules 63103 and 63104) within 30 minutes after a session |
 | 117913 | 13 | Defender's protection was switched off (Wazuh's rules 62152, 62157 and 62159) within 30 minutes after a session |
 | 117914 | 13 | The Windows firewall was switched off (Wazuh's rule 67005) within 30 minutes after a session |
 | 117915 | 13 | gpasswd added a user to the sudo, wheel or admin group of a Linux computer (Wazuh's rule 2960) within 30 minutes after a session |
 
-Wazuh counts per agent: a session on one computer and a change on another never add up. Rules 117910 to 117915 need the Wazuh rules they hang on, and those need the agent to read the right logs: the Windows Security channel with group management audited, the System channel, Defender's and the firewall's channels, and the authentication log on Linux. When your ruleset leaves out one of those Wazuh rules, Wazuh drops the endpoint rule that hangs on it with a warning and loads the others. Wazuh has no rules for a cleared log or switched-off protection on Linux and macOS, nor for a new administrator on macOS, so these rules don't cover them.
+"After a session" counts every session the computer let in: through your servers, through an unknown ID server or relay, or direct. Wazuh counts per agent: a session on one computer and a change on another never add up. A removal from the Administrators group (event 4733) raises none of them. Rules 117910 to 117915 need the Wazuh rules they hang on, and those need the agent to read the right logs: the Windows Security channel with group management audited, the System channel, Defender's and the firewall's channels, and the authentication log on Linux. When your ruleset leaves out one of those Wazuh rules, Wazuh drops the endpoint rule that hangs on it with a warning and loads the others. Wazuh has no rules for a cleared log or switched-off protection on Linux and macOS, nor for a new administrator on macOS, so these rules don't cover them.
 
 ### The list of your servers
 
@@ -104,11 +119,14 @@ relay-fra.example.com:relay
 "2001:db8::7":relay
 ```
 
-Then let Wazuh read the list again, for example with a reload of analysisd on Wazuh 4.13 and later or a restart of the manager. A direct session to the computer's own port names no server and raises neither rule; rule 117094 still shows it.
+Then let Wazuh read the list again, for example with a reload of analysisd on Wazuh 4.13 and later or a restart of the manager. A direct session to the computer's own port names no server and raises neither rule: it raises rule 117916, and rule 117917 once the list has the line `neodesk:maintained`.
+
+NeoDesk's own hosts are written in lower case, so keep the list in lower case. The decoder drops a trailing dot, a scheme and the port before the rules compare.
 
 ## Limits
 
 - The file is written only by an installed app. An app that runs without being installed writes nothing, also when it runs as an administrator.
 - On macOS and Linux, incoming sessions are handled by a process of the signed-in person. It hands every event to the NeoDesk service, which writes it and marks it as reported by that process. A person can end that process (the service starts it again): its open sessions are then written as ended, but events it hadn't handed over yet are lost.
 - Outgoing sessions from the computer are not written.
-- Lines that reach Wazuh in a syslog frame instead of from the file get no decoded server hosts, so rules 117908 and 117909 don't apply to them.
+- The rules trust only lines from the file's own path, but anyone with administrator rights on the computer can write lines into the file. The rules can't tell such a line from one NeoDesk wrote.
+- Lines that reach Wazuh in a syslog frame or from another file raise none of the rules for the file.

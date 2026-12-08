@@ -37,8 +37,8 @@ Choose **I created them myself** and enter the logins for your service users. **
 | `agent:id:*` | `agent:read`, `agent:delete`, `agent:modify_group`, `agent:upgrade`, `active-response:command`, `sca:read` |
 | `group:id:*` | `group:read`, `group:modify_assignments` |
 | `rule:file:*` | `rules:read` |
-| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml` | `rules:delete` |
-| `decoder:file:0011-neodesk_decoders.xml` | `decoders:read`, `decoders:delete` |
+| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml`, `rule:file:1000-neodesk_endpoint.xml` | `rules:delete` |
+| `decoder:file:0011-neodesk_decoders.xml`, `decoder:file:0005-neodesk_device_decoders.xml` | `decoders:read`, `decoders:delete` |
 | `list:file:neodesk-critical-devices`, `list:file:neodesk-device-agents`, `list:file:neodesk-operators`, `list:file:neodesk-servers`, `list:file:neodesk-work-hours` | `lists:read` |
 | `node:id:*` | `cluster:read` |
 | `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `cluster:status` |
@@ -88,6 +88,8 @@ NeoDesk writes its named rule and decoder files in `/var/ossec/etc/rules` and `/
 
 If Wazuh has undeclared lists that the rules need, NeoDesk skips those rule files or leaves existing copies as they are. In the console the pack shows as partly installed. Copy the displayed `<list>` lines into the manager's `<ruleset>` section in `/var/ossec/etc/ossec.conf`, reload the rules or restart the manager, then select **Install again**.
 
+A connection set up before the pack had all its files lacks Wazuh permissions for the newer ones. The install then stops before writing anything and asks you to use **Create Wazuh users** on the connection again. When Wazuh leaves out one of the pack's rules because a Wazuh rule it hangs on isn't on the manager, the result names the rule and the Wazuh rule it needs. That happens to the [endpoint rules](/docs/operations/device-audit-file#endpoint-rules) on rulesets without Wazuh's rules for Windows or Linux.
+
 NeoDesk validates the configuration and checks the rules with Wazuh logtest. From Wazuh 4.13 it reloads `analysisd` using `manager:restart`. On older managers the console asks you to restart the manager. Run the command it shows on the manager as an administrator. The console detects the restart automatically. NeoDesk never restarts the manager.
 
 ```bash
@@ -127,8 +129,8 @@ The script verifies the pack and manager version, installs the files, adds its m
 Copy the rules and decoder to the manager. Copy the lists once and keep any entries you already added. The following commands assume the pack is in `pack/` and that the list files do not exist yet.
 
 ```bash
-sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_rules.xml pack/0012-neodesk_correlation.xml /var/ossec/etc/rules/
-sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_decoders.xml /var/ossec/etc/decoders/
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_rules.xml pack/0012-neodesk_correlation.xml pack/1000-neodesk_endpoint.xml /var/ossec/etc/rules/
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_decoders.xml pack/0005-neodesk_device_decoders.xml /var/ossec/etc/decoders/
 sudo install -m 0660 -o wazuh -g wazuh pack/neodesk-* /var/ossec/etc/lists/
 ```
 

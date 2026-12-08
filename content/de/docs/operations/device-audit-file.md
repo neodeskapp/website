@@ -18,7 +18,20 @@ Die Datei ist standardmäßig aus. Zwei Einstellungen schalten sie ein:
 | `nd-audit-file` | `Y` schreibt die Datei. |
 | `nd-audit-file-names` | `Y` fügt Dateiübertragungen den Ordner und den Namen der größten Datei hinzu. Ohne sie hat eine Übertragung ihre Richtung, die Anzahl der Dateien und ihre Größe. Dateinamen sind personenbezogene Daten, deshalb ist diese Einstellung standardmäßig aus. |
 
-Auf dem Computer kann nur ein Administrator sie ändern:
+In der Konsole gibt es zwei Wege, sie zu schalten, beide standardmäßig aus:
+
+- Eine Zugriffsregel (**Zugriffsregeln** unter der Geräteliste) hat **Audit-Datei des Geräts für den Wazuh-Agenten** und **Dateinamen in der Audit-Datei des Geräts**. Geräte, auf die die Regel passt, bekommen die Einstellungen vom Server.
+- Eine Wazuh-Verbindung unter **Einstellungen › Integrationen › Wazuh** hat **Audit-Datei auf Geräten mit einem von NeoDesk installierten Agenten**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung installiert hat. Installiert NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
+
+Eine Zugriffsregel geht dem Schalter der Verbindung vor: Eine Regel, die die Datei ausschaltet, hält sie auf ihren Geräten aus. Solange der Server keins von beiden sendet, behält das Gerät seine eigene Einstellung. macOS-Geräte und Linux-Geräte außer NeoDesk Headless bekommen die beiden Einstellungen noch nicht vom Server; die Konsole sagt das neben beiden Schaltern.
+
+Auf einem Windows-Gerät oder auf NeoDesk Headless kann ein Administrator sie auch auf dem Gerät setzen. Unter Windows in PowerShell als Administrator, mit Desktop im Standardordner:
+
+```powershell
+Start-Process -FilePath "$env:ProgramFiles\NeoDesk Desktop\neodesk.exe" -ArgumentList @('--option', 'nd-audit-file', 'Y') -Wait -NoNewWindow
+```
+
+Auf NeoDesk Headless:
 
 ```sh
 sudo neodesk --option nd-audit-file Y
@@ -55,7 +68,7 @@ Keine Zeile enthält ein Passwort, einen Schlüssel, ein Token, einen Einmalcode
 | macOS | `/Library/Logs/NeoDesk Audit/device-audit.json` |
 | Linux | `/var/lib/neodesk-audit/device-audit.json` |
 
-Der Ordner liegt an einer Stelle, an der nur Administratoren etwas anlegen können, und NeoDesk legt ihn selbst an. Unter Windows können nur SYSTEM und Administratoren ihn öffnen. Unter macOS und Linux gehört der Ordner root (0750), und nur root kann die Datei lesen (0640). Der Wazuh-Agent läuft als SYSTEM oder root und kann sie lesen; andere Personen am Computer können sie weder lesen noch ändern oder löschen.
+Der Ordner liegt an einer Stelle, an der nur Administratoren etwas anlegen können, und NeoDesk legt ihn selbst an. Unter Windows können nur SYSTEM und Administratoren ihn öffnen. Unter macOS und Linux gehören Ordner und Datei root und der Gruppe root, der Ordner mit 0750 und die Datei mit 0640: root und Mitglieder der Gruppe der Datei können sie lesen. Der Wazuh-Agent läuft als SYSTEM oder root und kann sie lesen; andere Personen am Computer können sie weder lesen noch ändern oder löschen.
 
 Liegt an diesem Pfad schon etwas anderes, zum Beispiel ein Ordner, den jemand mit anderen Rechten angelegt hat, nutzt NeoDesk ihn nicht und ändert ihn nicht. Es schreibt nichts, vermerkt „audit file unavailable“ mit dem Grund in seinem Log und prüft jede Minute erneut. Entferne, was dort liegt, und die Datei beginnt.
 
@@ -63,7 +76,7 @@ Die Datei wird bei 10 MB rotiert und behält zwei ältere Dateien (`device-audit
 
 ## Den Wazuh-Agenten die Datei lesen lassen {#let-the-wazuh-agent-read-it}
 
-Trage die Datei in die Konfiguration des Agenten oder in die `agent.conf` der Agentengruppe ein, mit dem Pfad für das System des Computers:
+Ein Agent, den NeoDesk installiert hat, liest die Datei schon: NeoDesks Block in seiner Konfiguration nennt sie. Für einen Agenten, den du selbst installiert hast, trage die Datei in die Konfiguration des Agenten oder in die `agent.conf` der Agentengruppe ein, mit dem Pfad für das System des Computers:
 
 ```xml
 <localfile>
@@ -73,7 +86,7 @@ Trage die Datei in die Konfiguration des Agenten oder in die `agent.conf` der Ag
 </localfile>
 ```
 
-Auf dem Manager nimmt der Decoder `neodesk-device` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung ohne Port hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh).
+Auf dem Manager nimmt der Decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten: ohne Schema wie `https://`, Port und abschließenden Punkt. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh). Diese Regeln nehmen eine Zeile nur an, wenn der Agent sie aus der Audit-Datei an einem der Pfade oben gelesen hat: Dieselbe Zeile aus einer anderen Datei oder in einem Syslog-Rahmen löst keine davon aus.
 
 ## Regeln für Endgeräte {#endpoint-rules}
 
@@ -83,14 +96,16 @@ Diese Regeln stehen in der Datei `1000-neodesk_endpoint.xml`. Sie wird nach Wazu
 |---|---|---|
 | 117908 | 12 | Ein Computer hat eine Sitzung zugelassen, die über einen ID-Server kam, der nicht in `neodesk-servers` steht |
 | 117909 | 12 | Ein Computer hat eine Sitzung über ein Relay zugelassen, das nicht in `neodesk-servers` steht |
-| 117910 | 13 | Ein Mitglied wurde in die lokale Gruppe Administratoren eines Windows-Computers aufgenommen (Wazuhs Regel 60154), innerhalb von 30 Minuten, nachdem der Computer eine Sitzung zugelassen hat |
+| 117916 | 5 | Ein Computer hat eine direkte Sitzung zu seinem eigenen Port zugelassen, ohne ID-Server oder Relay |
+| 117917 | 10 | Ein Computer hat eine direkte Sitzung zugelassen, während `neodesk-servers` gepflegt wird: Die Sitzung kam an allen Servern der Liste vorbei |
+| 117910 | 13 | Ein Mitglied wurde in die lokale Gruppe Administratoren eines Windows-Computers aufgenommen (Ereignis 4732, Wazuhs Regel 60154), innerhalb von 30 Minuten, nachdem der Computer eine Sitzung zugelassen hat |
 | 117911 | 13 | usermod hat einen Benutzer in die Gruppe sudo, wheel oder admin eines Linux-Computers aufgenommen (Wazuhs Regel 2946), innerhalb von 30 Minuten nach einer Sitzung; ab Wazuh 4.14 |
 | 117912 | 13 | Ein Windows-Ereignisprotokoll wurde gelöscht (Wazuhs Regeln 63103 und 63104), innerhalb von 30 Minuten nach einer Sitzung |
 | 117913 | 13 | Der Schutz von Defender wurde abgeschaltet (Wazuhs Regeln 62152, 62157 und 62159), innerhalb von 30 Minuten nach einer Sitzung |
 | 117914 | 13 | Die Windows-Firewall wurde abgeschaltet (Wazuhs Regel 67005), innerhalb von 30 Minuten nach einer Sitzung |
 | 117915 | 13 | gpasswd hat einen Benutzer in die Gruppe sudo, wheel oder admin eines Linux-Computers aufgenommen (Wazuhs Regel 2960), innerhalb von 30 Minuten nach einer Sitzung |
 
-Wazuh zählt pro Agent: Eine Sitzung auf einem Computer und eine Änderung auf einem anderen gehören nie zusammen. Die Regeln 117910 bis 117915 brauchen die Wazuh-Regeln, an denen sie hängen, und diese brauchen einen Agenten, der die passenden Protokolle liest: den Windows-Kanal Security mit überwachter Gruppenverwaltung, den Kanal System, die Kanäle von Defender und der Firewall und unter Linux das Authentifizierungsprotokoll. Lässt dein Regelsatz eine dieser Wazuh-Regeln weg, verwirft Wazuh die Regel für Endgeräte, die daran hängt, mit einer Warnung und lädt die übrigen. Für ein gelöschtes Protokoll oder abgeschalteten Schutz unter Linux und macOS und für einen neuen Administrator unter macOS hat Wazuh keine Regeln, deshalb decken diese Regeln das nicht ab.
+„Nach einer Sitzung“ zählt jede Sitzung, die der Computer zugelassen hat: über deine Server, über einen unbekannten ID-Server oder ein unbekanntes Relay, oder direkt. Wazuh zählt pro Agent: Eine Sitzung auf einem Computer und eine Änderung auf einem anderen gehören nie zusammen. Das Entfernen aus der Gruppe Administratoren (Ereignis 4733) löst keine davon aus. Die Regeln 117910 bis 117915 brauchen die Wazuh-Regeln, an denen sie hängen, und diese brauchen einen Agenten, der die passenden Protokolle liest: den Windows-Kanal Security mit überwachter Gruppenverwaltung, den Kanal System, die Kanäle von Defender und der Firewall und unter Linux das Authentifizierungsprotokoll. Lässt dein Regelsatz eine dieser Wazuh-Regeln weg, verwirft Wazuh die Regel für Endgeräte, die daran hängt, mit einer Warnung und lädt die übrigen. Für ein gelöschtes Protokoll oder abgeschalteten Schutz unter Linux und macOS und für einen neuen Administrator unter macOS hat Wazuh keine Regeln, deshalb decken diese Regeln das nicht ab.
 
 ### Die Liste deiner Server {#the-list-of-your-servers}
 
@@ -103,11 +118,14 @@ relay-fra.example.com:relay
 "2001:db8::7":relay
 ```
 
-Lass Wazuh die Liste danach neu einlesen, zum Beispiel mit einem Neuladen von analysisd ab Wazuh 4.13 oder einem Neustart des Managers. Eine direkte Sitzung zum Port des Computers nennt keinen Server und löst keine der beiden Regeln aus; Regel 117094 zeigt sie trotzdem.
+Lass Wazuh die Liste danach neu einlesen, zum Beispiel mit einem Neuladen von analysisd ab Wazuh 4.13 oder einem Neustart des Managers. Eine direkte Sitzung zum Port des Computers nennt keinen Server und löst keine der beiden Regeln aus: Sie löst Regel 117916 aus, und Regel 117917, sobald die Liste die Zeile `neodesk:maintained` hat.
+
+NeoDesk schreibt seine eigenen Hosts kleingeschrieben, halte die Liste also kleingeschrieben. Der Decoder entfernt einen abschließenden Punkt, ein Schema und den Port, bevor die Regeln vergleichen.
 
 ## Grenzen {#limits}
 
 - Nur eine installierte App schreibt die Datei. Eine App, die ohne Installation läuft, schreibt nichts, auch wenn sie als Administrator läuft.
 - Unter macOS und Linux bearbeitet ein Prozess der angemeldeten Person eingehende Sitzungen. Er übergibt jedes Ereignis dem NeoDesk-Dienst, der es schreibt und als von diesem Prozess gemeldet kennzeichnet. Die Person kann diesen Prozess beenden (der Dienst startet ihn neu): Seine offenen Sitzungen werden dann als beendet geschrieben, aber Ereignisse, die er noch nicht übergeben hatte, gehen verloren.
 - Ausgehende Sitzungen des Computers werden nicht geschrieben.
-- Zeilen, die Wazuh in einem Syslog-Rahmen statt aus der Datei erreichen, bekommen keine dekodierten Server-Hosts, deshalb greifen die Regeln 117908 und 117909 für sie nicht.
+- Die Regeln trauen nur Zeilen vom eigenen Pfad der Datei, aber jeder mit Administratorrechten auf dem Computer kann Zeilen in die Datei schreiben. Die Regeln können eine solche Zeile nicht von einer unterscheiden, die NeoDesk geschrieben hat.
+- Zeilen, die Wazuh in einem Syslog-Rahmen oder aus einer anderen Datei erreichen, lösen keine der Regeln für die Datei aus.
