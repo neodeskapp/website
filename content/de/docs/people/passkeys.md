@@ -16,7 +16,7 @@ Ein Passkey gehört zu dem Hostnamen, unter dem er erstellt wurde. Hat ein Admin
 
 ## Einen Passkey hinzufügen {#add-a-passkey}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste, wähle **Dein Konto** und gehe zu **Passkeys und Sicherheitsschlüssel**. Siehe [Dein Konto](/docs/people/your-account).
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs, wähle **Dein Konto** und gehe zu **Passkeys und Sicherheitsschlüssel**. Siehe [Dein Konto](/docs/people/your-account).
 2. Klicke auf **Passkey hinzufügen**.
 3. Gib ihm einen **Namen**, an dem du ihn erkennst, etwa „Arbeitslaptop“ oder „YubiKey“.
 4. Gib dein **Passwort** ein und klicke auf **Passkey hinzufügen**.

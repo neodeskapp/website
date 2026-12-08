@@ -8,7 +8,7 @@ Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr:
 
 ## Einschalten {#turn-it-on}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste, wähle **Dein Konto** und gehe zu **Zwei-Faktor-Anmeldung**. Siehe [Dein Konto](/docs/people/your-account).
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs, wähle **Dein Konto** und gehe zu **Zwei-Faktor-Anmeldung**. Siehe [Dein Konto](/docs/people/your-account).
 2. Klicke auf **Zwei-Faktor-Anmeldung einrichten**.
 3. Installiere eine Authenticator-App auf deinem Handy, falls du noch keine hast.
 4. Scanne den QR-Code mit der App. Klappt das Scannen nicht, tippe stattdessen den Wert unter **Manueller Schlüssel** in die App ein.

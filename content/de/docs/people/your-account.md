@@ -5,7 +5,7 @@ order: 2.5
 related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/users-and-roles
 ---
 
-**Dein Konto** ist eine Seite mit allem, was dein eigenes Konto betrifft. Jedes Konto hat sie. Öffne das Kontomenü, dein Bild oder deine Initialen am Ende der oberen Leiste, und wähle **Dein Konto**.
+**Dein Konto** ist eine Seite mit allem, was dein eigenes Konto betrifft. Jedes Konto hat sie. Öffne das Kontomenü, dein Bild oder deine Initialen unten in der schmalen Leiste des Menüs, und wähle **Dein Konto**.
 
 ![Dein Konto mit den Links zu seinen Teilen oben, darunter Profil mit Mein Status und die E-Mail-Adresse](shot:account)
 

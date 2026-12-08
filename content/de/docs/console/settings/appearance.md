@@ -24,7 +24,7 @@ Hintergrund steht.
 ## Design {#theme}
 
 **Standard-Design** ist, was alle sehen, außer sie wählen für sich selbst Hell
-oder Dunkel in der oberen Leiste oder unter **Dein Konto** (siehe
+oder Dunkel im Kontomenü oder unter **Dein Konto** (siehe
 [Dein Konto](/docs/people/your-account)):
 
 - **System**: hell oder dunkel, je nach Einstellung des Geräts der Person.

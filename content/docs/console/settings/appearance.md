@@ -24,7 +24,7 @@ on a busy background with little darkening.
 ## Theme
 
 **Default theme** is what everyone sees, unless they pick light or dark for
-themselves in the top bar or under **Your account** (see
+themselves in the account menu or under **Your account** (see
 [Your account](/docs/people/your-account)):
 
 - **System**: light or dark, following each person's device setting.

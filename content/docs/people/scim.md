@@ -11,7 +11,7 @@ The console speaks SCIM 2.0 at `/scim/v2` on its address, for example `https://d
 
 ## Make a SCIM token
 
-1. Open the account menu at the end of the top bar and choose **API tokens**.
+1. Open the account menu at the bottom of the menu rail and choose **API tokens**.
 2. Choose **New token**.
 3. Under **Name**, say what the token is for, like "Entra ID provisioning".
 4. Under **Used for**, choose **SCIM provisioning**. Access and permissions go away: a SCIM token gets what provisioning needs and works only at `/scim/v2`.

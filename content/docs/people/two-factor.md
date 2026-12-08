@@ -9,7 +9,7 @@ With two-factor sign-in, a password alone no longer opens your account: after th
 
 ## Turn it on
 
-1. Open the account menu at the end of the top bar, choose **Your account** and go to **Two-factor sign-in**. See [Your account](/docs/people/your-account).
+1. Open the account menu at the bottom of the menu rail, choose **Your account** and go to **Two-factor sign-in**. See [Your account](/docs/people/your-account).
 2. Click **Set up two-factor sign-in**.
 3. Install an authenticator app on your phone if you have none.
 4. Scan the QR code with the app. If you cannot scan it, type the **Manual key** into the app instead.

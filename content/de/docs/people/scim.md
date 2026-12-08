@@ -11,7 +11,7 @@ Die Konsole spricht SCIM 2.0 unter `/scim/v2` auf ihrer Adresse, zum Beispiel `h
 
 ## Ein SCIM-Token erstellen {#make-a-scim-token}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste und wähle **API-Tokens**.
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs und wähle **API-Tokens**.
 2. Wähle **Neues Token**.
 3. Unter **Name** sagst du, wofür das Token ist, etwa „Entra-ID-Bereitstellung“.
 4. Unter **Wofür** wählst du **SCIM-Bereitstellung**. Zugriff und Berechtigungen verschwinden: Ein SCIM-Token bekommt, was die Bereitstellung braucht, und funktioniert nur unter `/scim/v2`.

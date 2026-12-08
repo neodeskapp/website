@@ -6,7 +6,7 @@ icon: person
 related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/users-and-roles
 ---
 
-**Your account** is one page with everything about your own account. Every account has it. Open the account menu, your picture or initials at the end of the top bar, and choose **Your account**.
+**Your account** is one page with everything about your own account. Every account has it. Open the account menu, your picture or initials at the bottom of the menu rail, and choose **Your account**.
 
 ![Your account with links to its parts at the top, then Profile with My status, and Email address](shot:account)
 

@@ -17,7 +17,7 @@ A passkey belongs to the host name it was made at. When an administrator has set
 
 ## Add a passkey
 
-1. Open the account menu at the end of the top bar, choose **Your account** and go to **Passkeys and security keys**. See [Your account](/docs/people/your-account).
+1. Open the account menu at the bottom of the menu rail, choose **Your account** and go to **Passkeys and security keys**. See [Your account](/docs/people/your-account).
 2. Click **Add passkey**.
 3. Give it a **Name** you will recognise, such as "Work laptop" or "YubiKey".
 4. Enter your **Password** and click **Add passkey**.
