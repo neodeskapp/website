@@ -21,7 +21,7 @@ Jedes Konto kann seine Übersicht ändern. Die Konsole speichert das Layout für
 1. Klicke über den Widgets auf **Anpassen**. Jedes Widget bekommt eine Leiste mit seinem Namen und seinen Schaltflächen.
 2. Verschiebe ein Widget mit **Nach vorne** und **Nach hinten** oder zieh es mit der Maus an seiner Leiste.
 3. Öffne das Menü in der Leiste, um die Breite festzulegen (**Ein Drittel**, **Halb**, **Zwei Drittel** oder **Volle Breite**), um **Einstellungen** zu öffnen oder um das Widget zu **entfernen**.
-4. Klicke auf **Widget hinzufügen**, um eins hinzuzufügen. Die Liste enthält die Widgets **Aus der Übersicht** und **Eigene**.
+4. Klicke auf **Widget hinzufügen**, um eins hinzuzufügen. Die Liste enthält die Widgets **Von Start** und **Eigene**.
 5. Klicke auf **Fertig**, um zu speichern. **Abbrechen** fragt nach, bevor es deine Änderungen verwirft.
 
 In den **Einstellungen** ersetzt **Titel** den Namen des Widgets; lass ihn leer, um den Namen zu behalten. Manche Widgets haben weitere Einstellungen, siehe unten. **Verlauf** ist zwei Drittel oder die ganze Zeile breit, weil seine Diagramme den Platz brauchen. Auf einem Handy stehen die Widgets in einer Spalte, egal wie breit sie eingestellt sind.
@@ -81,7 +81,7 @@ Dieser Abschnitt zeigt, wie viele Geräte der Server kennt, zum Beispiel „30 G
 
 Jede Zahl ist ein Link zur Geräteliste mit dem passenden Statusfilter. **Geräteliste öffnen** öffnet [die Geräteliste](/docs/console/devices) ohne Filter.
 
-Auf einem Server ohne Geräte sagt der Abschnitt statt des Balkens „Noch keine Geräte.“ Konten, die Geräte freigeben dürfen, bekommen darunter **Computer hinzufügen** und **Neue Computer unter Beitrittsanfragen freigeben**.
+Auf einem Server ohne Geräte sagt der Abschnitt statt des Balkens „Noch keine Geräte.“ Konten, die Geräte freigeben dürfen, bekommen darunter **Computer hinzufügen** und **Neue Computer unter Geräte, Warten auf Beitritt freigeben**.
 
 Konten, die keine Geräte sehen dürfen, bekommen diesen Abschnitt nicht.
 
@@ -132,4 +132,4 @@ Der letzte Abschnitt zeigt, ob die Teile des Servers laufen:
 
 **Ports** ist eingeklappt. Klappe es auf, um die Ports zu sehen, auf denen der Server lauscht: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** und **Client API (HTTP)**. Wofür jeder Port da ist, erklärt [Ports](/docs/operations/ports).
 
-Konten, die Servereinstellungen ändern dürfen, bekommen außerdem **Serverstatus öffnen**, das [Serverstatus](/docs/operations/server-status) unter **Einstellungen**, **Server** öffnet.
+Konten, die Servereinstellungen ändern dürfen, bekommen außerdem **Einstellungen, Server, Status öffnen**, das [Serverstatus](/docs/operations/server-status) unter **Einstellungen**, **Server** öffnet.

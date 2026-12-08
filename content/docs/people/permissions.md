@@ -99,7 +99,7 @@ Under every row the sheet says what applies now and where it comes from, for exa
 
 Section settings do not apply to Super admin and Administrator accounts: they always have full access everywhere, so they can repair anyone's access.
 
-The server refuses a save that would take away your own write access to **Users**, for your account or through one of your user groups, with "You can't take away your own write access to Users: you could no longer change panel access."
+The server refuses a save that would take away your own write access to **Users**, for your account or through one of your user groups, with "You can't take away your own write access to People: you could no longer change panel access."
 
 ## Client features
 

@@ -41,7 +41,7 @@ Bericht, den du brauchst, auf **Erstellen**:
 |---|---|
 | **Geräte** | Wie viele Geräte es gibt, wie viele online, offline oder gesperrt sind, und wie viele auf jeder Plattform laufen |
 | **App-Nutzung** | Geräte mit Aktivität, Tagesberichte, aktive Zeit und Leerlaufzeit und die meistgenutzten Apps mit ihrer Zeit und ihren App-Sitzungen, von Geräten mit Aktivitätserfassung |
-| **Sicherheit** | Ereignisse aus dem Schutz vor Datenabfluss (blockiert und nur protokolliert), die gesperrten Geräte mit ihrem Grund und die letzten Einträge im Audit-Protokoll |
+| **Sicherheit** | Datenschutz-Ereignisse (blockiert und nur protokolliert), die gesperrten Geräte mit ihrem Grund und die letzten Einträge im Audit-Protokoll |
 | **Tickets** | Tickets nach Status sowie nach Kategorie und Priorität |
 | **Netzwerkprüfungen** | Welche [überwachten Hosts](/docs/console/network-monitoring) erreichbar, nicht erreichbar oder noch nicht geprüft sind, mit Prüfung, Antwortzeit und letzter Prüfung |
 | **Inventar** | Geräte mit [Inventar](/docs/console/inventory), ihre Betriebssysteme und der durchschnittliche Arbeitsspeicher |

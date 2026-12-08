@@ -41,7 +41,7 @@ need:
 |---|---|
 | **Devices** | How many devices there are, how many are online, offline or banned, and how many run each platform |
 | **App usage** | Devices with activity, daily reports, active and idle time, and the most used apps with their time and app sessions, from devices with activity tracking |
-| **Security** | Data loss prevention events (blocked and logged only), the banned devices with their reason, and the latest audit log entries |
+| **Security** | Data protection events (blocked and logged only), the banned devices with their reason, and the latest audit log entries |
 | **Tickets** | Tickets by status, and by category and priority |
 | **Network checks** | Which [monitored hosts](/docs/console/network-monitoring) are up, down or not checked yet, with their check, response time and last check |
 | **Inventory** | Devices with an [inventory](/docs/console/inventory), their operating systems and average memory |
