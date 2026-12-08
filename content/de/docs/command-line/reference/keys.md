@@ -17,7 +17,7 @@ Show the console's API key, masked. API tokens never see it whole.
 neodesk keys api [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/api`.
+Needs server.config or an admin role; only reads. Calls `GET /api/keys/api`.
 
 ## neodesk keys public
 
@@ -27,7 +27,7 @@ Show the server's public key, which clients need.
 neodesk keys public [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/public`.
+Needs enrollment.approve or enrollment.manage; only reads. Calls `GET /api/keys/public`.
 
 ## neodesk keys public-download
 
@@ -37,7 +37,7 @@ Download the server's public key as id_ed25519.pub.
 neodesk keys public-download [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/public/download`.
+Needs enrollment.approve or enrollment.manage; only reads. Calls `GET /api/keys/public/download`.
 
 ## neodesk keys qr
 
@@ -51,7 +51,7 @@ neodesk keys qr [flags]
 |---|---|
 | `--host HOST` | the host to put in the code |
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/public/qr`.
+Needs enrollment.approve or enrollment.manage; only reads. Calls `GET /api/keys/public/qr`.
 
 ## neodesk keys qr-legacy
 
@@ -61,7 +61,7 @@ Show the client settings as a QR code (the older address of keys qr).
 neodesk keys qr-legacy [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/qr`.
+Needs enrollment.approve or enrollment.manage; only reads. Calls `GET /api/keys/qr`.
 
 ## neodesk keys server-info
 
@@ -71,4 +71,4 @@ Show the ID server, relay and API addresses clients get.
 neodesk keys server-info [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/keys/server-info`.
+Needs server.config or an admin role; only reads. Calls `GET /api/keys/server-info`.

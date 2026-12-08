@@ -46,7 +46,7 @@ Show whether the timed checks run.
 neodesk network monitor-status [flags]
 ```
 
-Needs device.view; only reads. Calls `GET /api/network/monitor/status`.
+Needs metrics.view; only reads. Calls `GET /api/network/monitor/status`.
 
 ## neodesk network monitor-stop
 
@@ -101,7 +101,7 @@ Show uptime and response times of the targets.
 neodesk network stats [flags]
 ```
 
-Needs device.view; only reads. Calls `GET /api/network/stats`.
+Needs metrics.view; only reads. Calls `GET /api/network/stats`.
 
 ## neodesk network target
 
@@ -115,7 +115,7 @@ neodesk network target <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs device.view; only reads. Calls `GET /api/network/targets/{id}`.
+Needs metrics.view; only reads. Calls `GET /api/network/targets/{id}`.
 
 ## neodesk network target-check
 
@@ -131,7 +131,7 @@ neodesk network target-check <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs device.connect; changes something: needs a token with read and write access. Calls `POST /api/network/targets/{id}/check`.
+Needs metrics.view and device.connect; changes something: needs a token with read and write access. Calls `POST /api/network/targets/{id}/check`.
 
 ## neodesk network target-create
 
@@ -180,7 +180,7 @@ neodesk network target-history <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs device.view; only reads. Calls `GET /api/network/targets/{id}/history`.
+Needs metrics.view; only reads. Calls `GET /api/network/targets/{id}/history`.
 
 ## neodesk network target-update
 
@@ -206,7 +206,7 @@ List targets. -q enabled=true lists the enabled ones.
 neodesk network targets [flags]
 ```
 
-Needs device.view; only reads. Calls `GET /api/network/targets`.
+Needs metrics.view; only reads. Calls `GET /api/network/targets`.
 
 ## neodesk network tcp
 

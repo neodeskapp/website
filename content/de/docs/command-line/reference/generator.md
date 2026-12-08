@@ -121,7 +121,7 @@ Show the settings the generator builds with.
 neodesk generator config [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/generator/config`.
+Needs enrollment.approve or enrollment.manage; only reads. Calls `GET /api/generator/config`.
 
 ## neodesk generator defaults
 
@@ -143,7 +143,7 @@ Give the request body with -f key=value (text), -F key=json (numbers, true or fa
 neodesk generator generate-config [flags]
 ```
 
-Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/generate-config`.
+Needs enrollment.approve or enrollment.manage; changes something: needs a token with read and write access. Calls `POST /api/generator/generate-config`.
 
 ## neodesk generator install
 
