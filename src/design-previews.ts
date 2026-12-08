@@ -88,7 +88,7 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Cancel',
 			confirm: 'Remove device'
 		},
-		frame: { sidebar: '--sidebar-w, 232 px', topbar: '--topbar-h, 48 px', page: '--page-pad, 24 px', measure: '--measure, 640 px' },
+		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	},
 	de: {
@@ -141,7 +141,7 @@ const STRINGS: Record<string, Strings> = {
 			cancel: 'Abbrechen',
 			confirm: 'Gerät entfernen'
 		},
-		frame: { sidebar: '--sidebar-w, 232 px', topbar: '--topbar-h, 48 px', page: '--page-pad, 24 px', measure: '--measure, 640 px' },
+		frame: { sidebar: '--rail-w and --nav-w, 76 px and 204 px', topbar: '--topbar-h, 52 px', page: '--page-pad, 40 px', measure: '--measure, 640 px' },
 		widths: { dialog: 'Dialog', sheet: 'Sheet', sizes: [['small', 400], ['default', 520], ['large', 760], ['', 560], ['wide', 720]] }
 	}
 };

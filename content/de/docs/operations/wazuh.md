@@ -15,7 +15,7 @@ NeoDesk sendet seine Ereignisse an Wazuh, darunter Fernsitzungen, Anmeldungen, A
 
 ## Verbindung einrichten {#connect}
 
-Öffne **Einstellungen › Integrationen › Wazuh** und wähle **Wazuh-Verbindung hinzufügen**. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Zum Verwalten brauchst du die Berechtigung `server.config`. Eine Organisationsverbindung sendet nur Ereignisse ihrer Organisation und schließt Audit-Einträge und Anmeldungen aus.
+Öffne **Einstellungen**, **Integrationen**, **Wazuh** und wähle **Wazuh-Verbindung hinzufügen**. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Zum Verwalten brauchst du die Berechtigung `server.config`. Eine Organisationsverbindung sendet nur Ereignisse ihrer Organisation und schließt Audit-Einträge und Anmeldungen aus.
 
 ![Wazuh-Verbindungen in der NeoDesk-Konsole mit aktivierter Zustellung per Datei](shot:wazuh-connections)
 
@@ -79,7 +79,7 @@ Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit 
 
 ### In der Konsole installieren {#install-from-the-console}
 
-Öffne unter **Einstellungen › Integrationen › Wazuh** die Verbindung, wähle **Verbindung testen** und dann im Abschnitt **Wazuh-Regelpaket** die Schaltfläche **Paket installieren**. Du brauchst in NeoDesk die Berechtigung `server.config`. Der Wazuh-API-Benutzer der Verbindung benötigt die [Berechtigungen aus der Tabelle oben](#create-the-users-yourself). Bei der Einrichtung vergibt die Konsole sie passend zur erkannten Version. Wenn du Wazuh auf 4.13 oder neuer aktualisierst, führe die Einrichtung erneut aus oder ergänze `manager:restart` in der selbst angelegten API-Rolle.
+Öffne unter **Einstellungen**, **Integrationen**, **Wazuh** die Verbindung, wähle **Verbindung testen** und dann im Abschnitt **Wazuh-Regelpaket** die Schaltfläche **Paket installieren**. Du brauchst in NeoDesk die Berechtigung `server.config`. Der Wazuh-API-Benutzer der Verbindung benötigt die [Berechtigungen aus der Tabelle oben](#create-the-users-yourself). Bei der Einrichtung vergibt die Konsole sie passend zur erkannten Version. Wenn du Wazuh auf 4.13 oder neuer aktualisierst, führe die Einrichtung erneut aus oder ergänze `manager:restart` in der selbst angelegten API-Rolle.
 
 ![Das Wazuh-Regelpaket in der NeoDesk-Konsole](shot:wazuh-pack)
 

@@ -22,7 +22,7 @@ The file is off by default. Two settings turn it on:
 From the console there are two ways to switch them, both off by default:
 
 - An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server. Changing **File names in the device audit file** also needs the permission **Change server settings**, because it decides which personal data the devices write.
-- A Wazuh connection under **Settings › Integrations › Wazuh** has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection, or took over with **Let NeoDesk manage it**. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
+- A Wazuh connection under **Settings**, **Integrations**, **Wazuh** has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection, or took over with **Let NeoDesk manage it**. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
 
 An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting. macOS devices and Linux devices other than NeoDesk Headless don't get the two settings from the server yet; the console says so next to both switches.
 
