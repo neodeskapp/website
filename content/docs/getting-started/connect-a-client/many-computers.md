@@ -37,7 +37,7 @@ detail.
 ### Check the address first
 
 The config string and the script are built from the address clients use. Set it
-before you copy anything, under **Settings**, **General**,
+before you copy anything, under **Settings**, **Server**, **General**,
 **Public client endpoints**, see
 [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 A computer set up with the wrong address has to be set up again.
@@ -51,9 +51,9 @@ open.
 The config string holds the ID server, relay server, API server and key in one
 line. Copy it from either place:
 
-- **Devices**, **Overview**: under **Client setup**, open **More** and choose
+- **Support**, **Home**: under **Client setup**, open **More** and choose
   **Copy deploy string**.
-- **Devices**, **Add computers**, **Manual setup**: the **Config string**
+- **Manage**, **Install**, **Manual setup**: the **Config string**
   field, with its **Copy** button.
 
 Both give the same string. On a single computer, import it in the RustDesk

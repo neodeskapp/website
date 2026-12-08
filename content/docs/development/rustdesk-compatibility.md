@@ -98,7 +98,7 @@ The console's own links that open a device in an app use `rustdesk://`; see [Lin
 A stock client registers, connects in both directions, runs the remote session itself (screen, input, file transfer, clipboard, chat in the session, audio, terminal, TCP tunnels), signs in with a console account and gets the address book. These need NeoDesk Desktop or NeoDesk Companion, because a stock client doesn't send what they are built on:
 
 - **Telemetry and hardware inventory**: NeoDesk's apps seal them into its heartbeat; the server ignores them in a plain one.
-- **Logo and colours** from **Client app** under **Settings**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's apps fetch them. A stock client gets only the `display-name` option.
+- **Logo and colours** from **Client app** under **Settings**, **Look and brand**, **Branding** (see [Branding settings](/docs/console/settings/branding#client-app)): only NeoDesk's apps fetch them. A stock client gets only the `display-name` option.
 - **Add a computer, Quick support and Pair with code**: they install or configure NeoDesk Desktop or the Companion. A stock client is set up by hand; see [Add a computer](/docs/console/add-a-computer) and [Quick support](/docs/console/quick-support).
 - **Connection mode**: switching a device to incoming-only.
 - **A device token**: the server issues one only when a device joins through one of NeoDesk's own steps, and an account's sign-in proves no device. Without it the device routes stay closed: help requests from the device, chat with an operator outside a session, remote commands, files sent from the console and data loss prevention policies.

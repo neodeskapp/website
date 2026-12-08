@@ -40,7 +40,7 @@ erklärt die Einladung im Detail.
 ### Zuerst die Adresse prüfen {#check-the-address-first}
 
 Die Konfigurationszeichenfolge und das Skript werden aus der Adresse gebaut,
-die die Clients nutzen. Lege sie unter **Einstellungen**, **Allgemein**,
+die die Clients nutzen. Lege sie unter **Einstellungen**, **Server**, **Allgemein**,
 **Öffentliche Client-Endpunkte** fest, bevor du etwas kopierst, siehe
 [Die Adresse für die Clients festlegen](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 Ein Computer, der mit der falschen Adresse eingerichtet wurde, muss neu
@@ -55,9 +55,9 @@ Browser-Tab offen bleibt.
 Die Konfigurationszeichenfolge enthält ID-Server, Relay-Server, API-Server und
 Schlüssel in einer Zeile. Kopiere sie von einer der beiden Stellen:
 
-- **Geräte**, **Übersicht**: Öffne unter **Client-Einrichtung** das Menü
+- **Support**, **Start**: Öffne unter **Client-Einrichtung** das Menü
   **Mehr** und wähle **Deploy-String kopieren**.
-- **Geräte**, **Computer hinzufügen**, **Manuelle Einrichtung**: das Feld
+- **Verwalten**, **Installieren**, **Manuelle Einrichtung**: das Feld
   **Konfigurationszeichenfolge** mit seiner Schaltfläche **Kopieren**.
 
 Beide liefern dieselbe Zeichenfolge. Auf einem einzelnen Computer importierst
@@ -107,7 +107,7 @@ sudo rustdesk --config '<config-string>'
 ```
 
 Für Skripte, die den Schlüssel des Servers aus einer Datei lesen, gibt es unter
-**Geräte**, **Computer hinzufügen**, **Manuelle Einrichtung** im Bereich
+**Verwalten**, **Installieren**, **Manuelle Einrichtung** im Bereich
 **Downloads** die
 Schaltfläche **Schlüsseldatei herunterladen**. Sie speichert den Schlüssel als
 `id_ed25519.pub`.

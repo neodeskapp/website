@@ -86,7 +86,7 @@ Each event is one POST with this JSON body:
 | `event.subject` | What it is about in a few words: the rule's name, the ticket's title. |
 | `event.link` | The alert, device, ticket or page in the console. It is there only when the server knows the console's public address, the one its mails link to (`PANEL_PUBLIC_URL`, see [Addresses and ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | The details of that type of event. |
-| `server` | The server's name, as **Settings**, **Branding** sets it, and its address. |
+| `server` | The server's name, as **Settings**, **Look and brand**, **Branding** sets it, and its address. |
 
 The request carries these headers:
 

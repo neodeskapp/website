@@ -27,7 +27,7 @@ the admin password and set the address clients use.
 
 ## One organization per customer
 
-Under **People**, **Organizations**, create one organization for each
+Under **Manage**, **People**, **Organizations**, create one organization for each
 customer. On its **Devices** tab you assign the customer's computers, and on
 its **Users** tab you add the people who work with them: your technicians'
 accounts, or a client sign-in for someone at the customer who uses NeoDesk
@@ -93,7 +93,7 @@ Then decide which devices they see:
 1. Keep each customer's computers in a folder of its own.
 2. Give the technician that folder under **Device access**, or put several
    technicians in a user group and allow the group on the folder.
-3. Under **Settings**, **Joining**, set **Device visibility default** to
+3. Under **Manage**, **Install**, **Joining rules**, set **Device visibility default** to
    **Restricted**, so people see only the devices they were given.
 
 [Users and roles](/docs/people/users-and-roles#example-an-operator-for-some-devices)
@@ -112,7 +112,7 @@ guest gets full control. See
 
 The **Audit log** under **Activity** records who
 signed in, approved, banned or changed what, with the time and the address.
-Under **Activity**, **Billing**, you give each customer's device group a
+Under **Manage**, **Billing**, you give each customer's device group a
 support package with included time per month. The **Sessions** tab lists the
 remote sessions that count against it, with a filter for each organization,
 and the **Reports** tab the sessions still waiting for a work report. See

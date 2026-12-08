@@ -7,7 +7,7 @@ order: 7.7
 Ein Ticket verfolgt ein Problem, bis es gelöst ist: Titel und Beschreibung,
 ein Status, eine Priorität mit Fälligkeit, eine Kategorie, wer sich kümmert,
 das Gerät, um das es geht, Kommentare und Dateien. Du findest sie in der
-Seitenleiste unter **Support**, **Tickets**. Dein Team eröffnet Tickets in der
+Seitenleiste unter **Anfragen**, **Tickets**. Dein Team eröffnet Tickets in der
 Konsole, und die Personen an Computern mit
 [NeoDesk Companion](/docs/console/companion) eröffnen sie unter **Meine
 Tickets**. Ist [Tickets per E-Mail](/docs/console/tickets-by-email)

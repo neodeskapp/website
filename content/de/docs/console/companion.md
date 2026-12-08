@@ -65,7 +65,7 @@ Headless als root.
 
 ## Verteilen {#deploy-it}
 
-Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Stille Installation**.
+Öffne **Verwalten**, **Installieren**, Tab **Stille Installation**.
 Der Tab braucht die Berechtigung **Beitritt verwalten**.
 
 ![Der Tab Silent install mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:silent-install)
@@ -363,7 +363,7 @@ und den Listen der Mitarbeiter, wenn es beigetreten ist und die Konsole
 Drei Stellen entscheiden, in dieser Reihenfolge:
 
 1. **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der Organisation des
-   Computers, unter **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
+   Computers, unter **Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
 2. Die eigene Zugriffsrichtlinie des Computers.
 3. **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den
    Richtlinien der Organisation, Gruppe **Sicherheit**, und **Zugelassene
@@ -442,7 +442,7 @@ in der Sitzung von jemandem, der angemeldet ist.
 
 ### Im Audit-Protokoll {#in-the-audit-log}
 
-Jede Sitzung ohne Nachfrage steht unter **Aktivität**, **Audit-Protokoll**:
+Jede Sitzung ohne Nachfrage steht unter **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll**:
 
 | Eintrag | Wann | Details |
 |---|---|---|
@@ -466,7 +466,7 @@ msiexec /x neodesk-companion.msi /qn
 
 Damit Leute die App nicht entfernen, schalte **Personen können die App
 entfernen** in den Richtlinien der Organisation der Computer aus, unter
-**Regeln**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
+**Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
 ihren Eintrag in **Installierte Apps** und in Programme und Features aus und
 nimmt ihre Verknüpfung zum Deinstallieren aus dem Startmenü. Ist der Schalter
 an oder nicht festgelegt, ist das Entfernen erlaubt. Ein Administrator kann
@@ -496,7 +496,7 @@ Es ist anfangs an und gilt für Sitzungen, die nach der Änderung beginnen.
 
 - **Nachrichten** in der App ist die Unterhaltung des Computers unter
   **Support**, **Chat**. Siehe [Chat](/docs/console/chat).
-- Ein Ticket aus der App erscheint unter **Support**, **Tickets**. Die
+- Ein Ticket aus der App erscheint unter **Anfragen**, **Tickets**. Die
   Auswahl neben der Priorität zeigt mit **Von Computern** nur diese Tickets.
 
 ![Die Ticketliste gefiltert auf From computers, mit zwei Tickets, die Personen an ihren Computern eröffnet haben](shot:tickets-from-computers)

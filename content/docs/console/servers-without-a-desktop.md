@@ -76,7 +76,7 @@ credentials.
 
 ## Join it to your server
 
-**Devices**, **Add computers**, **Server** shows the commands for this
+**Manage**, **Install**, **Server** shows the commands for this
 server. You need **Approve join requests** to see the tab.
 
 The browser and the server both have to reach NeoDesk over HTTPS: the
@@ -113,7 +113,7 @@ The link works once, for 24 hours.
 
 ### Many servers: a rollout token
 
-Make a token for many computers under **Devices**, **Add computers**,
+Make a token for many computers under **Manage**, **Install**,
 **Device tokens**, then run on each server. The **Server** tab shows the
 command with your server's address for `<server-address>` and its public key
 for `<key>`; put the token in for `<token>`:
@@ -191,7 +191,7 @@ neodesk devices shell-user <id> --shell-user deploy
 | **Open a shell on devices** | `device.shell` | Open a terminal and the files on devices without a desktop. |
 
 Admins and global admins have it; operators and viewers don't, until an
-admin ticks it under **People**, **Roles and permissions**. It is separate from
+admin ticks it under **Manage**, **People**, **Roles**. It is separate from
 **Connect to devices**: an account can have one without the other. An
 account with only **Open a shell on devices** opens terminals in the viewer
 and no screen sessions.

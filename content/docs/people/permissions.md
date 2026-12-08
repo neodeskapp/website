@@ -9,7 +9,7 @@ A role is a set of permissions that every account with that role has. Two places
 
 ## Roles and permissions
 
-Only Super admin and Administrator accounts see this page. Open **People**, then **Roles and permissions**.
+Only Super admin and Administrator accounts see this page. Open **Manage**, **People**, **Roles**.
 
 ![The Roles and permissions page with the Server admin role selected](shot:permissions)
 
@@ -73,7 +73,7 @@ Making, changing and deleting a role each writes an entry to the [audit log](/do
 
 Console access narrows what one person or one user group may do in each part of the console. It never gives more than the person's role allows.
 
-Open **People**, then **Users**. In the row menu of a person, or of a group under **User groups**, choose **Console access…**. The sheet lists the console's sections in groups (Core, Administration, Operations, Commercialization, Security and System) with a level for each:
+Open **Manage**, **People**. In the row menu of a person, or of a group under **User groups**, choose **Console access…**. The sheet lists the console's sections in groups (Core, Administration, Operations, Commercialization, Security and System) with a level for each:
 
 | Level | Effect |
 | --- | --- |
@@ -120,4 +120,4 @@ The person's own setting decides. Without one, their user groups decide: the fea
 
 They apply to sessions the person starts while signed in: from the RustDesk app signed in to their account, and from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. In the Viewer they also cover CDAP, MeshCentral and RDP or VNC sessions, and in the device panel the tools of the NeoDesk agent: a tool whose feature is off answers, for example, "The terminal is turned off for your account" before anything reaches the device. A RustDesk device follows them when it runs NeoDesk Desktop or RustDesk 1.4.5 or later, not on Android; **Privacy mode** needs NeoDesk Desktop or RustDesk 1.4.7 or later. A file transfer, terminal or tunnel session the person may not open is refused when it starts. Sessions opened through a [guest access link](/docs/console/device-details#guest-access-links) follow the client features of the account that made the link.
 
-A RustDesk app that is not signed in starts sessions without these limits. To close that gap, turn on **Only signed-in RustDesk apps can start sessions** under **Settings**, **General**.
+A RustDesk app that is not signed in starts sessions without these limits. To close that gap, turn on **Only signed-in RustDesk apps can start sessions** under **Settings**, **Server**, **General**.

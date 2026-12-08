@@ -32,12 +32,12 @@ do itself, so another admin can see fewer than eight.
 |---|---|---|
 | **Change the first password** | **Your account**, **Password** | The first admin's password is no longer the one the install made |
 | **Turn on two-factor sign-in** | **Your account**, **Two-factor sign-in** | Your account has two-factor sign-in on |
-| **Set the address clients use** | **Settings**, **General**, **Public client endpoints** | The address clients get is one other computers can reach |
+| **Set the address clients use** | **Settings**, **Server**, **General**, **Public client endpoints** | The address clients get is one other computers can reach |
 | **Put HTTPS in front of the console** | On Docker [HTTPS with Let's Encrypt on Docker](/docs/operations/reverse-proxy-tls#https-with-lets-encrypt-on-docker), on Linux and Windows [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy), in a new tab | You opened the console over HTTPS, or the console serves HTTPS itself |
 | **Add your first computer** | **Add a computer**, right on the overview | The server has a device |
 | **Open a remote session** | **All devices** | The server has seen a remote session |
 | **Add the people who help** | **Users** | Another account that is not disabled exists, or single sign-on or LDAP is on |
-| **Make a backup** | **Server**, **Backups**, **Create a backup** | A backup was made on **Backups**, or a scheduled backup succeeded |
+| **Make a backup** | **Settings**, **Backup and updates**, **Backups**, **Create a backup** | A backup was made on **Backups**, or a scheduled backup succeeded |
 
 The progress line above the list counts the steps, for example "3 of 8 done. A
 step ticks itself once the server sees it done." When every step is done it
@@ -109,7 +109,7 @@ back." The steps it noted stay as they are.
 To show it again, choose **Show the setup guide** in one of two places:
 
 - **Help** in the top bar, at the top of the panel
-- **Settings**, then **General**, at the end of the side column
+- **Settings**, **Server**, **General**, at the end of the side column
 
 Both open the overview with the guide. Hiding the guide or bringing it back
 changes it only for your account.

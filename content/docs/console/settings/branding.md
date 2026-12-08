@@ -6,7 +6,7 @@ icon: brush
 related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/development/rustdesk-compatibility
 ---
 
-**Settings**, **Branding** puts your name on what other people see: the
+**Settings**, **Look and brand**, **Branding** puts your name on what other people see: the
 console's sidebar and browser tab, the sign-in page, the download page, the
 background of NeoDesk Viewer, which runs in the browser, and NeoDesk Desktop and NeoDesk Companion on the computers you look
 after. Every account can open the tab. Changing it needs **Change appearance

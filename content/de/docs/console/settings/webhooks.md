@@ -86,7 +86,7 @@ Jedes Ereignis ist ein POST mit diesem JSON als Body:
 | `event.subject` | Worum es geht, in wenigen Worten: der Name der Regel, der Titel des Tickets. |
 | `event.link` | Der Alarm, das Gerät, das Ticket oder die Seite in der Konsole. Er ist nur dabei, wenn der Server die öffentliche Adresse der Konsole kennt, dieselbe, auf die ihre Mails verlinken (`PANEL_PUBLIC_URL`, siehe [Adressen und Ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | Die Einzelheiten dieser Art von Ereignis. |
-| `server` | Der Name des Servers, wie **Einstellungen**, **Branding** ihn setzt, und seine Adresse. |
+| `server` | Der Name des Servers, wie **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** ihn setzt, und seine Adresse. |
 
 Die Anfrage trägt diese Header:
 

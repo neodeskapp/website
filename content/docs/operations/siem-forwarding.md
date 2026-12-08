@@ -245,7 +245,7 @@ next message, and the message goes again on a new connection.
 
 ## In the console
 
-Open **Activity**, **Audit log**, then the **Forwarding** tab. It has three
+Open **Manage**, **Reports and log**, **Audit log**, then the **Forwarding** tab. It has three
 parts: **Retention** and **Hash chain**, which the
 [Activity page](/docs/console/activity#forwarding) explains, and
 **SIEM targets**.

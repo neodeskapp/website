@@ -11,7 +11,7 @@ haben. Du siehst die Werte auf der Geräteseite, zeigst sie als Spalten in der
 Geräteliste, filterst und sortierst danach und nutzt sie in Gruppen,
 Flottenaufgaben, Berichten und Alarmregeln.
 
-Die Felder legst du unter **Einstellungen**, **Gerätefelder** an. Die Suche in
+Die Felder legst du unter **Einstellungen**, **Geräteoptionen**, **Gerätefelder** an. Die Suche in
 der oberen Leiste findet die Seite auch, zum Beispiel über „custom fields“,
 „contract“ oder „warranty“.
 

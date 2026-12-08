@@ -17,7 +17,7 @@ What membership does give is the organization's shared address book. Members who
 
 ## Who can manage organizations
 
-The page is under **People**, **Organizations** for roles with **Create organizations**, **Edit organizations** or **Manage organization users**: Super admin, Administrator and Global admin by default.
+The page is under **Manage**, **People**, **Organizations** for roles with **Create organizations**, **Edit organizations** or **Manage organization users**: Super admin, Administrator and Global admin by default.
 
 | Action | Permission |
 | --- | --- |
@@ -31,7 +31,7 @@ The page is under **People**, **Organizations** for roles with **Create organiza
 
 ## Create an organization
 
-1. Open **People**, then **Organizations**, and click **Create organization**.
+1. Open **Manage**, **Manage**, **People**, **Organizations**, and click **Create organization**.
 2. Enter a **Name**.
 3. Enter a **Slug**: a unique short name of 3 to 64 lower-case letters, digits and hyphens, such as `example-clinic`.
 4. Optionally enter a **Logo URL**, the web address of an image.

@@ -179,7 +179,7 @@ Behind a reverse proxy without `TRUST_PROXY`, all people share the proxy's addre
 
 ## Clients show "not ready" or cannot connect
 
-- Compare the client's ID server and Key with **Client setup** on the **Overview**. **What clients get now** under **Settings**, **General** shows the same addresses, but not the key. See [Connect a client](/docs/getting-started/connect-a-client).
+- Compare the client's ID server and Key with **Client setup** on the **Overview**. **What clients get now** under **Settings**, **Server**, **General** shows the same addresses, but not the key. See [Connect a client](/docs/getting-started/connect-a-client).
 - Make sure the client's network reaches port 21116 over TCP and UDP, and 21115.
 - In the `managed` and `locked` join modes, a new device cannot register until someone approves it under **Join requests**. A new install starts in `managed`. The log shows `Rejected new peer <id> from <address> (enrollment policy)`. See [Waiting to join](/docs/console/enrollment).
 - `Rate limited RegisterPk for new peer` in the log means more than `SIGNAL_RATE_LIMIT_PER_IP` new devices (20 a minute) registered from one address. Raise it when many devices share a public address.
@@ -211,7 +211,7 @@ To make a new pair, stop the server, move both files away and start it again: wi
 
 When two devices cannot connect directly, the server tells both to meet at its relay. The address it gives them is the first of these that is set:
 
-1. **Public relay server** under **Settings**, **General**. The server takes a saved value at once, and its log says `Relay for devices: <address>, the public relay server of the console's settings` at start.
+1. **Public relay server** under **Settings**, **Server**, **General**. The server takes a saved value at once, and its log says `Relay for devices: <address>, the public relay server of the console's settings` at start.
 2. `RELAY_SERVERS`.
 3. The public address the server detected, else its LAN address.
 
@@ -252,7 +252,7 @@ Signed out right after signing in:
 - With `HTTPS_ENABLED=true` and a certificate, the plain port only redirects to the console's own HTTPS port, and a proxy that sends requests to the plain port gets no console. Behind a proxy, see [Secure cookies](/docs/operations/reverse-proxy-tls#secure-cookies).
 - A new session secret signs everyone out. Without `SESSION_SECRET` the console keeps it in its data folder, so a lost `neodesk-console-data` volume makes a new one.
 
-Client setup, QR codes or install commands show the wrong address: without settings of its own, the console takes the host from `PANEL_PUBLIC_HOST`, from its API address, or from the address the browser used. Enter the addresses under **Public client endpoints** in **Settings**, **General**; see [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
+Client setup, QR codes or install commands show the wrong address: without settings of its own, the console takes the host from `PANEL_PUBLIC_HOST`, from its API address, or from the address the browser used. Enter the addresses under **Public client endpoints** in **Settings**, **Server**, **General**; see [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
 
 ## Docker: the container does not stay up
 

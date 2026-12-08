@@ -139,7 +139,7 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 
 - **Mail addresses**: one or more addresses, separated by commas or line
   breaks. Each alert of the rule goes to each of them by mail, through the
-  mail server under **Settings**, **Email** (see
+  mail server under **Settings**, **Mail and notifications**, **Email** (see
   [Email settings](/docs/console/settings/email)), in the language and time
   zone of the recipient's account. Without a mail server, no mail goes out;
   **Open email settings** under the field leads there.

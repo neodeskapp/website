@@ -58,7 +58,7 @@ Das löscht den Schlüssel und die Wiederherstellungscodes und meldet die andere
 
 Hat jemand sowohl das Handy als auch die Wiederherstellungscodes verloren, nimmt ein Admin die Zwei-Faktor-Anmeldung von diesem Konto:
 
-1. Öffne **Personen**, dann **Benutzer**.
+1. Öffne **Verwalten**, **Personen**.
 2. Wähle im Menü der Zeile der Person unter **Anmeldesicherheit** den Eintrag, den es zeigt, und bestätige:
    - **Zwei-Faktor-Anmeldung ausschalten…**, wenn nichts die Zwei-Faktor-Anmeldung von der Person verlangt. Sie meldet sich nur mit dem Passwort an, bis sie die Zwei-Faktor-Anmeldung wieder einrichtet.
    - **Zwei-Faktor-Anmeldung zurücksetzen…**, wenn sie von ihr verlangt wird, für alle (siehe [Zur Pflicht machen](#make-it-mandatory)) oder für diese Person. Sie richtet sie bei ihrer nächsten Anmeldung an der Konsole mit dem neuen Handy wieder ein.

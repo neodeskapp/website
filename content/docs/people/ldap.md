@@ -9,7 +9,7 @@ With LDAP sign-in turned on, people from your directory sign in with their direc
 
 ## Where it is set
 
-Open **Settings**, **Directory (LDAP)**. In the sidebar the page is in the folded part of **Settings**: click **Show … more** there to reach it, or search for it. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Directory**. In the sidebar the page is in the folded part of **Settings**: click **Show … more** there to reach it, or search for it. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
 
 The page has four parts, **Directory sign-in**, **Server connection**, **How to find users** and **Groups and roles**, with links to them at the top and a filter for the settings.
 

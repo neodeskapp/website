@@ -259,7 +259,7 @@ Verbindung erneut.
 
 ## In der Konsole {#in-the-console}
 
-Öffne **Aktivität**, **Audit-Protokoll** und dann den Tab **Weiterleitung**. Er
+Öffne **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll** und dann den Tab **Weiterleitung**. Er
 hat drei Teile: **Aufbewahrung** und **Hash-Kette**, die die
 [Seite Aktivität](/docs/console/activity#forwarding) erklärt, und
 **SIEM-Ziele**.

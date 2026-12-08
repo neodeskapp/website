@@ -6,7 +6,7 @@ order: 7.6
 
 Eine Hilfeanfrage ist ein Gerät, das dir mit einer kurzen Nachricht sagt,
 dass dort jemand Hilfe braucht. Du findest sie in der Seitenleiste unter
-**Support**, **Hilfeanfragen**. Du nimmst eine Anfrage an, damit Kollegen
+**Anfragen**, **Hilfeanfragen**. Du nimmst eine Anfrage an, damit Kollegen
 sehen, dass du dich kümmerst, verbindest dich mit dem Gerät oder schreibst
 ihm und markierst die Anfrage als erledigt, wenn du fertig bist.
 
@@ -115,7 +115,7 @@ Die Konsole schickt außerdem für jede neue Hilfeanfrage eine E-Mail. Sie geht
 an die Konten, die auf den Ordner oder die Gerätegruppen des Geräts
 zugreifen dürfen, namentlich oder über eine Benutzergruppe, wenn sie eine
 E-Mail-Adresse haben. Passt niemand, geht sie an die Adressen unter
-**Warn-E-Mail** in **Einstellungen**, **E-Mail**. Jede Adresse bekommt eine
+**Warn-E-Mail** in **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**. Jede Adresse bekommt eine
 E-Mail pro Anfrage. Die E-Mail nennt das Gerät, seine ID, seinen Ordner und
 die Nachricht und hat einen Knopf, der **Hilfeanfragen** öffnet. Unten steht
 ein Link, der diese E-Mails für die Adresse abstellt.
@@ -133,7 +133,7 @@ Diese E-Mails stellst du unter **Aktivität**,
 
 Den Abschnitt sehen braucht **Abrechnung ansehen**, ihn ändern
 **Abrechnungspakete und Verträge verwalten**. Keine E-Mail geht raus, bevor
-unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
+unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
 [E-Mail-Einstellungen](/docs/console/settings/email).
 
 Derselbe Abschnitt hat **Benachrichtigungskanäle**, für Konten mit

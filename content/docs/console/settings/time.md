@@ -6,7 +6,7 @@ icon: schedule
 related: /docs/console/billing, /docs/project/privacy
 ---
 
-**Settings**, **Time** holds the server's time zone and how the server keeps
+**Settings**, **Server**, **Time** holds the server's time zone and how the server keeps
 its clock correct. The tab needs **Change server settings**, which Super admin
 and Server admin accounts have by default.
 

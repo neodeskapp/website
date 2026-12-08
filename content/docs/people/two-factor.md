@@ -59,7 +59,7 @@ This deletes the key and the recovery codes and signs out your account's other b
 
 If someone has lost both the phone and the recovery codes, an administrator takes two-factor sign-in off their account:
 
-1. Open **People**, then **Users**.
+1. Open **Manage**, **People**.
 2. In the person's row menu, under **Sign-in security**, choose the entry it shows and confirm:
    - **Turn off two-factor sign-in…** when nothing requires two-factor sign-in of the person. They sign in with the password alone until they set it up again.
    - **Reset two-factor sign-in…** when it is required of them, for everyone (see [Make it mandatory](#make-it-mandatory)) or for this person. They set it up again, with the new phone, at their next console sign-in.

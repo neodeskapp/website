@@ -16,7 +16,7 @@ Die Mitgliedschaft gibt dafür das gemeinsame Adressbuch der Organisation. Mitgl
 
 ## Wer Organisationen verwalten darf {#who-can-manage-organizations}
 
-Die Seite liegt unter **Personen**, **Organisationen**, für Rollen mit **Organisationen erstellen**, **Organisationen bearbeiten** oder **Organisationsbenutzer verwalten**: standardmäßig Super-Admin, Administrator und Globaler Administrator.
+Die Seite liegt unter **Verwalten**, **Personen**, **Organisationen**, für Rollen mit **Organisationen erstellen**, **Organisationen bearbeiten** oder **Organisationsbenutzer verwalten**: standardmäßig Super-Admin, Administrator und Globaler Administrator.
 
 | Aktion | Berechtigung |
 | --- | --- |
@@ -30,7 +30,7 @@ Die Seite liegt unter **Personen**, **Organisationen**, für Rollen mit **Organi
 
 ## Organisation anlegen {#create-an-organization}
 
-1. Öffne **Personen**, dann **Organisationen**, und klicke auf **Organisation anlegen**.
+1. Öffne **Verwalten**, **Verwalten**, **Personen**, **Organisationen**, und klicke auf **Organisation anlegen**.
 2. Trage unter **Name** einen Namen ein.
 3. Trage unter **Kurzname** einen eindeutigen Kurznamen aus 3 bis 64 Kleinbuchstaben, Ziffern und Bindestrichen ein, etwa `example-clinic`.
 4. Trage bei Bedarf unter **Logo-URL** die Webadresse eines Bildes ein.

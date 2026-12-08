@@ -17,7 +17,7 @@ The console's SAML addresses are built from its address: **Console address** und
 
 ## Where it is set
 
-Open **Settings**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
 
 ## Register the console at the provider
 
@@ -95,7 +95,7 @@ In NeoDesk Desktop, SAML accounts use **Sign in with NeoDesk**: it opens the con
 
 ## Turn off password sign-in
 
-Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
+Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Sign-in**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
 
 The button is open only when all of these are true:
 

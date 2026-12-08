@@ -192,7 +192,7 @@ The console marks its session and form cookies Secure when the request came over
 
 ## HTTPS for the client API
 
-The console's port serves the client API under `/client-api` as well, the same API as port 21121. A proxy that sends every path to the console, as in the examples above, carries it already. Enter `https://<server-address>/client-api` as **Public API URL** under **Settings**, **General**, and new clients get that address. The installer's **External reverse proxy** setting sets it for you, unless an API address was set before.
+The console's port serves the client API under `/client-api` as well, the same API as port 21121. A proxy that sends every path to the console, as in the examples above, carries it already. Enter `https://<server-address>/client-api` as **Public API URL** under **Settings**, **Server**, **General**, and new clients get that address. The installer's **External reverse proxy** setting sets it for you, unless an API address was set before.
 
 This needs the client API turned on (`API_ENABLED`, on by default). Clients set up with `http://<server-address>:21121` keep working on port 21121.
 
@@ -228,7 +228,7 @@ For Caddy, with the API's host name in place of `<api-address>`:
 }
 ```
 
-Then enter `https://<api-address>` as **Public API URL** under **Settings**, **General**, and set `TRUSTED_PROXIES` as described above, because the proxy sends these requests to the server's own port.
+Then enter `https://<api-address>` as **Public API URL** under **Settings**, **Server**, **General**, and set `TRUSTED_PROXIES` as described above, because the proxy sends these requests to the server's own port.
 
 The server can also serve TLS on its API port itself, with `TLS_API=Y`, `TLS_CERT` and `TLS_KEY`. The port then takes HTTPS only, and clients set up with an `http://` address fail. `TLS_SIGNAL=Y` and `TLS_RELAY=Y` are different: they add TLS to the ID server and relay ports and still take plain connections there.
 
@@ -244,7 +244,7 @@ The Linux and Windows installers set this up on a new install with a self-signed
 
 ## Check the addresses clients get
 
-Open **Settings**, **General**. Under **Public client endpoints**, enter the host name clients use for the ID server as **Public ID server**, and your API address as **Public API URL** if you proxied the API. **What clients get now** on the right shows the values the client setup, the QR codes and the install commands use.
+Open **Settings**, **Server**, **General**. Under **Public client endpoints**, enter the host name clients use for the ID server as **Public ID server**, and your API address as **Public API URL** if you proxied the API. **What clients get now** on the right shows the values the client setup, the QR codes and the install commands use.
 
 Without **Public ID server**, the console takes the host from `PANEL_PUBLIC_HOST`, then from the first address in `RELAY_SERVERS`, then from its API address, and last from the address the browser used. On Docker the installer writes the server's address into `RELAY_SERVERS`, so clients keep the address the installer printed, also behind Traefik with `--domain`. Without either variable, behind a proxy that is often the console's own host name. Clients then get that name for the ID server and relay, which works only when the name also leads straight to the server's ports 21115 to 21117. It doesn't when a CDN or a proxy on another machine answers for the name, or when the name has only an IPv6 address and clients come over IPv4. Then enter the server's own address, such as its public IP address, as **Public ID server**.
 

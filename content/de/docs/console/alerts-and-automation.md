@@ -145,7 +145,7 @@ Formular der Regel.
 
 - **E-Mail-Adressen**: eine oder mehrere Adressen, getrennt durch Kommas oder
   Zeilenumbrüche. Jede Warnung der Regel geht per E-Mail an jede davon, über
-  den Mailserver unter **Einstellungen**, **E-Mail** (siehe
+  den Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** (siehe
   [E-Mail-Einstellungen](/docs/console/settings/email)), in der Sprache und
   Zeitzone des Kontos jedes Empfängers. Ohne Mailserver geht keine E-Mail
   hinaus; **E-Mail-Einstellungen öffnen** unter dem Feld führt dorthin.

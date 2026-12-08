@@ -79,7 +79,7 @@ des Kontos fragen.
 
 ## Mit deinem Server verbinden {#join-it-to-your-server}
 
-**Geräte**, **Computer hinzufügen**, **Server** zeigt die Befehle für diesen
+**Verwalten**, **Installieren**, **Server** zeigt die Befehle für diesen
 Server. Für den Tab brauchst du **Beitrittsanfragen genehmigen**.
 
 Browser und Server müssen NeoDesk beide über HTTPS erreichen: Die Adresse
@@ -117,7 +117,7 @@ Der Link funktioniert einmal, 24 Stunden lang.
 
 ### Viele Server: ein Rollout-Token {#many-servers-a-rollout-token}
 
-Erstelle unter **Geräte**, **Computer hinzufügen**, **Gerätetokens** ein
+Erstelle unter **Verwalten**, **Installieren**, **Gerätetokens** ein
 Token für viele Computer und führe auf jedem Server aus. Der Tab **Server**
 zeigt den Befehl mit der Adresse deines Servers für `<server-address>` und
 seinem öffentlichen Schlüssel für `<key>`; setze das Token für `<token>` ein:
@@ -196,7 +196,7 @@ neodesk devices shell-user <id> --shell-user deploy
 | **Shell auf Geräten öffnen** | `device.shell` | Terminal und Dateien auf Geräten ohne Desktop öffnen. |
 
 Admins und globale Admins haben sie; Operatoren und Betrachter nicht, bis ein
-Admin sie unter **Personen**, **Rollen und Berechtigungen** ankreuzt. Sie ist von
+Admin sie unter **Verwalten**, **Personen**, **Rollen** ankreuzt. Sie ist von
 **Mit Geräten verbinden** getrennt: Ein Konto kann das eine ohne das andere
 haben. Ein Konto mit nur **Shell auf Geräten öffnen** öffnet im Viewer
 Terminals und keine Bildschirmsitzungen.

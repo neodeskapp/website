@@ -9,7 +9,7 @@ related: /docs/people/organizations, /docs/console/companion, /docs/operations/s
 A policy is a set of rules for every computer in one
 [organization](/docs/people/organizations): how a remote session starts, what
 an operator may use in it, password rules, which way connections take, and
-how the app updates. Open it under **Rules**, **Policies** in the sidebar.
+how the app updates. Open it under **Manage**, **Rules**, **Policies** in the sidebar.
 
 Policies belong to organizations only. There is no policy per folder, per
 group or per computer, and nothing inherits from another organization. A
@@ -89,7 +89,7 @@ rustdesk.com don't read the policy.
   [relay node](/docs/operations/sites-and-relay-nodes) whose address isn't in
   the list is skipped.
 - While **Always connect through a relay server** is not set, the row shows
-  the server's own connection strategy under **Settings**, **General**, with
+  the server's own connection strategy under **Settings**, **Server**, **General**, with
   a link there. Its first choice is **Server value** instead of **Not set**.
 - [NeoDesk Companion](/docs/console/companion#unattended-access) applies
   **Session approval**, **Staff who may connect without asking** and

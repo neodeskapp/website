@@ -17,7 +17,7 @@ Die SAML-Adressen der Konsole entstehen aus ihrer Adresse: **Konsolenadresse** i
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Single Sign-on**. SAML ist der Teil unter OIDC, danach folgt **Anmeldung mit Passwort**. Beides gibt es für Konten mit der Berechtigung **Servereinstellungen ändern**: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Single Sign-on**. SAML ist der Teil unter OIDC, danach folgt **Anmeldung mit Passwort**. Beides gibt es für Konten mit der Berechtigung **Servereinstellungen ändern**: standardmäßig Super-Admin, Administrator und Serveradministrator.
 
 ## Die Konsole beim Anbieter eintragen {#register-the-console-at-the-provider}
 
@@ -95,7 +95,7 @@ In NeoDesk Desktop nutzen SAML-Konten **Mit NeoDesk anmelden**: Das öffnet die 
 
 ## Anmeldung mit Passwort ausschalten {#turn-off-password-sign-in}
 
-Sobald Single Sign-on funktioniert, kann ein Super-Admin die Anmeldung mit Passwort für alle ausschalten, unter **Einstellungen**, **Single Sign-on**, **Anmeldung mit Passwort**. Dann meldet sich niemand mehr mit Passwort an, weder in der Konsole noch in NeoDesk Desktop noch über die Anmeldung der API. Verzeichniskonten (LDAP) gehören dazu, weil sie sich auch mit Passwort anmelden. Angemeldet wird über den Identitätsanbieter, mit SAML oder OIDC, oder mit einem [Passkey](/docs/people/passkeys), der weiter funktioniert, solange du Passkeys nicht eigens ausschaltest. Wer schon angemeldet ist, bleibt angemeldet, und API-Tokens funktionieren weiter.
+Sobald Single Sign-on funktioniert, kann ein Super-Admin die Anmeldung mit Passwort für alle ausschalten, unter **Einstellungen**, **Anmeldung**, **Single Sign-on**, **Anmeldung mit Passwort**. Dann meldet sich niemand mehr mit Passwort an, weder in der Konsole noch in NeoDesk Desktop noch über die Anmeldung der API. Verzeichniskonten (LDAP) gehören dazu, weil sie sich auch mit Passwort anmelden. Angemeldet wird über den Identitätsanbieter, mit SAML oder OIDC, oder mit einem [Passkey](/docs/people/passkeys), der weiter funktioniert, solange du Passkeys nicht eigens ausschaltest. Wer schon angemeldet ist, bleibt angemeldet, und API-Tokens funktionieren weiter.
 
 Der Knopf ist nur offen, wenn alles davon zutrifft:
 

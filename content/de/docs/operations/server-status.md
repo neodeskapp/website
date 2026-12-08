@@ -4,7 +4,7 @@ description: In der Konsole sehen, ob ID-Server und Relay laufen und wie ausgela
 order: 10
 ---
 
-**Serverstatus** zeigt, ob Clients den Server gerade erreichen und wie ausgelastet der Rechner ist, auf dem die Konsole läuft. Außerdem kannst du dort Dateien auf diesem Rechner lesen und die Systemdienste von NeoDesk starten oder stoppen. Öffne **Server**, dann **Serverstatus**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
+**Serverstatus** zeigt, ob Clients den Server gerade erreichen und wie ausgelastet der Rechner ist, auf dem die Konsole läuft. Außerdem kannst du dort Dateien auf diesem Rechner lesen und die Systemdienste von NeoDesk starten oder stoppen. Öffne **Einstellungen**, **Server**, **Status**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
 
 Die Seite hat drei Reiter: **Übersicht**, **Dateien** und **Dienste**.
 

@@ -6,7 +6,7 @@ order: 1
 
 Wenn eine [Schnellhilfe](/docs/console/quick-support)-Sitzung endet, kann die
 App der Person ein paar Fragen zur Hilfe stellen. Du richtest die Fragen
-einmal ein, und die Antworten kommen unter **Support**, **Rückmeldungen** an.
+einmal ein, und die Antworten kommen unter **Anfragen**, **Rückmeldungen** an.
 
 ## Das Formular einrichten {#set-up-the-form}
 
@@ -57,7 +57,7 @@ Wer die App bei der Rückmeldung schließt, überspringt auch dieses Angebot.
 
 ## Die Antworten lesen {#read-the-answers}
 
-Öffne **Support**, **Rückmeldungen**. Die Seite braucht die Berechtigung
+Öffne **Anfragen**, **Rückmeldungen**. Die Seite braucht die Berechtigung
 **Mit Geräten verbinden**, dieselbe wie die Schnellhilfe. Mit
 **Servereinstellungen ändern** führt **Formular einrichten** zum Formular.
 

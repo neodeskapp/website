@@ -188,7 +188,7 @@ an seinem Platz ist.
 
 Eine neue Installation startet im Beitrittsmodus **Verwaltet**. Für
 NeoDesk sind deine RustDesk-Clients neue Geräte, also wartet jedes unter
-**Geräte**, **Beitrittsanfragen**, bis jemand es genehmigt. Bis dahin kann
+**Geräte**, **Warten auf Beitritt**, bis jemand es genehmigt. Bis dahin kann
 es niemand erreichen, und es kann keine Sitzung starten.
 
 Genehmige jedes Gerät unter **Beitrittsanfragen**. Während er wartet, schickt

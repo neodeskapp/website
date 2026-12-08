@@ -178,7 +178,7 @@ Hinter einem Reverse Proxy ohne `TRUST_PROXY` teilen sich alle Menschen die Adre
 
 ## Clients zeigen „not ready“ oder bekommen keine Verbindung {#clients-show-not-ready-or-cannot-connect}
 
-- Vergleiche ID-Server und Schlüssel des Clients mit **Client-Einrichtung** auf der **Übersicht**. **Was Clients jetzt erhalten** unter **Einstellungen**, **Allgemein** zeigt dieselben Adressen, aber nicht den Schlüssel. Siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
+- Vergleiche ID-Server und Schlüssel des Clients mit **Client-Einrichtung** auf der **Übersicht**. **Was Clients jetzt erhalten** unter **Einstellungen**, **Server**, **Allgemein** zeigt dieselben Adressen, aber nicht den Schlüssel. Siehe [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
 - Stelle sicher, dass das Netz des Clients Port 21116 über TCP und UDP erreicht, und 21115.
 - In den Beitrittsmodi `managed` und `locked` kann sich ein neues Gerät erst registrieren, wenn jemand es unter **Beitrittsanfragen** freigibt. Eine neue Installation startet in `managed`. Das Log zeigt `Rejected new peer <id> from <address> (enrollment policy)`. Siehe [Warten auf Beitritt](/docs/console/enrollment).
 - `Rate limited RegisterPk for new peer` im Log heißt, dass sich mehr als `SIGNAL_RATE_LIMIT_PER_IP` neue Geräte (20 pro Minute) von einer Adresse registriert haben. Erhöhe den Wert, wenn sich viele Geräte eine öffentliche Adresse teilen.
@@ -210,7 +210,7 @@ Für ein neues Paar stoppst du den Server, verschiebst beide Dateien an einen an
 
 Können sich zwei Geräte nicht direkt verbinden, schickt der Server beide zu seinem Relay. Als Adresse gibt er ihnen die erste dieser drei, die gesetzt ist:
 
-1. **Öffentlicher Relay-Server** unter **Einstellungen**, **Allgemein**. Der Server übernimmt einen gespeicherten Wert sofort, und sein Log meldet beim Start `Relay for devices: <address>, the public relay server of the console's settings`.
+1. **Öffentlicher Relay-Server** unter **Einstellungen**, **Server**, **Allgemein**. Der Server übernimmt einen gespeicherten Wert sofort, und sein Log meldet beim Start `Relay for devices: <address>, the public relay server of the console's settings`.
 2. `RELAY_SERVERS`.
 3. Die öffentliche Adresse, die der Server erkannt hat, sonst seine LAN-Adresse.
 
@@ -251,7 +251,7 @@ Direkt nach der Anmeldung wieder abgemeldet:
 - Mit `HTTPS_ENABLED=true` und einem Zertifikat leitet der unverschlüsselte Port nur auf den eigenen HTTPS-Port der Konsole weiter, und ein Proxy, der Anfragen an den unverschlüsselten Port schickt, bekommt keine Konsole. Hinter einem Proxy siehe [Sichere Cookies](/docs/operations/reverse-proxy-tls#secure-cookies).
 - Ein neues Sitzungsgeheimnis meldet alle ab. Ohne `SESSION_SECRET` hält die Konsole es in ihrem Datenordner, ein verlorenes Volume `neodesk-console-data` erzeugt also ein neues.
 
-Client-Einrichtung, QR-Codes oder Installationsbefehle zeigen die falsche Adresse: Ohne eigene Einstellungen nimmt die Konsole den Host aus `PANEL_PUBLIC_HOST`, aus ihrer API-Adresse oder aus der Adresse, die der Browser genutzt hat. Trage die Adressen unter **Öffentliche Client-Endpunkte** in **Einstellungen**, **Allgemein** ein; siehe [Die Adressen prüfen, die Clients bekommen](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
+Client-Einrichtung, QR-Codes oder Installationsbefehle zeigen die falsche Adresse: Ohne eigene Einstellungen nimmt die Konsole den Host aus `PANEL_PUBLIC_HOST`, aus ihrer API-Adresse oder aus der Adresse, die der Browser genutzt hat. Trage die Adressen unter **Öffentliche Client-Endpunkte** in **Einstellungen**, **Server**, **Allgemein** ein; siehe [Die Adressen prüfen, die Clients bekommen](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
 
 ## Docker: Der Container bleibt nicht am Laufen {#docker-the-container-does-not-stay-up}
 

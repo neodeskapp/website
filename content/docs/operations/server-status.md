@@ -6,7 +6,7 @@ icon: dns
 related: /docs/operations/monitoring, /docs/operations/troubleshooting
 ---
 
-**Server status** shows whether clients can reach the server right now and how busy the machine that runs the console is. It also lets you read files on that machine and start or stop NeoDesk's system services. Open **Server**, then **Server status**. You need the **Change server settings** permission.
+**Server status** shows whether clients can reach the server right now and how busy the machine that runs the console is. It also lets you read files on that machine and start or stop NeoDesk's system services. Open **Settings**, **Server**, **Status**. You need the **Change server settings** permission.
 
 The page has three tabs: **Overview**, **Files** and **Services**.
 

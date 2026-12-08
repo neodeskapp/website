@@ -44,7 +44,7 @@ Jeder Metrik-Endpunkt antwortet:
 
 Alle anderen bekommen 401, und wer angemeldet ist, aber **Metriken anzeigen** nicht hat, bekommt 403. Dieselben Regeln schützen `/api/health/detail` und `/api/server/stats`.
 
-Gib einem Scraper `METRICS_TOKEN` oder trage ihn in `METRICS_IP_ALLOWLIST` ein. Der API-Schlüssel des Servers, den **Geräte**, **Computer hinzufügen**, **Manuelle Einrichtung** bei **Für Skripte** zeigt, kann den ganzen Server verwalten. Gib ihn deshalb nicht an Prometheus. Für einen Blick von Hand auf dem Server selbst, mit dem Token in `METRICS_TOKEN`:
+Gib einem Scraper `METRICS_TOKEN` oder trage ihn in `METRICS_IP_ALLOWLIST` ein. Der API-Schlüssel des Servers, den **Verwalten**, **Installieren**, **Manuelle Einrichtung** bei **Für Skripte** zeigt, kann den ganzen Server verwalten. Gib ihn deshalb nicht an Prometheus. Für einen Blick von Hand auf dem Server selbst, mit dem Token in `METRICS_TOKEN`:
 
 ```bash
 curl -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:21114/metrics
@@ -428,7 +428,7 @@ Konsole und Server führen getrennte Audit-Aufzeichnungen, beide in der Datenban
 - Das Audit-Protokoll der Konsole: was Menschen in der Konsole getan haben, etwa Anmeldungen, Freigaben und Änderungen an Geräten, Personen und Einstellungen.
 - Die Ereignisse des Servers: Anmeldungen an der API, fehlgeschlagene Anmeldungen, Sperren, blockierte Adressen, Konfigurationsänderungen und abgewiesene Verbindungen. Jedes davon geht außerdem als Zeile mit `[audit]` ins Log, wobei Passwörter, Geheimnisse, Token und Schlüssel in den Details verborgen sind.
 
-Beide erscheinen unter **Aktivität**, **Audit-Protokoll**; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#audit-log). Skripte lesen die Ereignisse des Servers von `/api/audit/events` auf dem API-Port, mit `limit`, `offset` und `action` in der Query. Das Konto oder der API-Schlüssel, mit dem sie das tun, braucht die Berechtigung, Audit-Protokolle zu sehen. Wie das Audit-Protokoll und jede Anmeldung gleich beim Schreiben an ein SIEM gehen, steht in [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
+Beide erscheinen unter **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll**; siehe [Aktivität und Audit-Protokoll](/docs/console/activity#audit-log). Skripte lesen die Ereignisse des Servers von `/api/audit/events` auf dem API-Port, mit `limit`, `offset` und `action` in der Query. Das Konto oder der API-Schlüssel, mit dem sie das tun, braucht die Berechtigung, Audit-Protokolle zu sehen. Wie das Audit-Protokoll und jede Anmeldung gleich beim Schreiben an ein SIEM gehen, steht in [Weiterleitung an ein SIEM](/docs/operations/siem-forwarding).
 
 Mit `AUDIT_LOG_FILE` hängt der Server außerdem jedes seiner Ereignisse an diese Datei an, ein JSON-Objekt pro Zeile mit `timestamp` (UTC mit Millisekunden, `2026-12-02T14:03:05.123Z`), `action`, `actor`, `target` und `details`. Nur das Konto, unter dem der Server läuft, darf die Datei lesen. Der Server hält die Datei offen und kürzt sie nie. Rotiere sie deshalb mit einem Werkzeug, das die Datei an Ort und Stelle kürzt, etwa mit `copytruncate` von logrotate.
 
@@ -445,6 +445,6 @@ Einmal pro Stunde löscht der Server, was älter ist als diese Grenzen:
 | Warnungsverlauf, Fernbefehle, App-Nutzung, Ereignisse der Data Loss Prevention und Netzwerkprüfungen | 90 Tage |
 | Gerätemetriken (CPU, Arbeitsspeicher, Datenträger) | 7 Tage |
 | Beitrittsanfragen, die niemand beantwortet hat | 30 Tage |
-| Verfügbarkeitsverlauf, wenn er eingeschaltet ist | 30 Tage, oder was **Verlauf aufbewahren (Tage)** unter **Einstellungen**, **Beitritt**, **Verfügbarkeitsverlauf** sagt |
+| Verfügbarkeitsverlauf, wenn er eingeschaltet ist | 30 Tage, oder was **Verlauf aufbewahren (Tage)** unter **Verwalten**, **Installieren**, **Beitrittsregeln**, **Verfügbarkeitsverlauf** sagt |
 
 Nur die Aufbewahrung des Audit-Protokolls samt den Ereignissen des Servers und die des Verfügbarkeitsverlaufs lassen sich ändern; siehe [Aufbewahrung](/docs/console/activity#retention). Das Log und die Datei aus `AUDIT_LOG_FILE` räumt der Server nicht auf.

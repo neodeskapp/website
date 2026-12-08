@@ -35,7 +35,7 @@ There are versions for computers and for phones.
 
 ## Get the four values
 
-In the console, open **Devices**, then **Overview**. The side column,
+In the console, open **Support**, **Home**. The side column,
 **Client setup**, holds the values:
 
 | Value | What it is |
@@ -56,7 +56,7 @@ and choose **Show values**. This changes only what you see in this browser tab.
 To set the address for every client, use **Public client endpoints** in the
 settings, see [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 
-**Devices**, **Add computers**, tab **Manual setup** shows the same values
+**Manage**, **Install**, tab **Manual setup** shows the same values
 on a page of their own; **Server key and QR code** on **Overview** opens it. It
 adds the **Config string**, which holds all four in one line (the same string
 that **Copy deploy string** copies on **Overview**), the QR code for
@@ -128,7 +128,7 @@ and is valid for 10 minutes. On the device, type the server address and the
 code. The client then gets the same values as a manual setup, and the join
 mode applies to the device as to any other.
 
-**Devices**, **Add computers**, tab **Pairing codes** lists the codes that
+**Manage**, **Install**, tab **Pairing codes** lists the codes that
 are still active and lets you revoke one. The
 **Pair with code** button only shows for accounts that may approve new devices.
 
@@ -349,7 +349,7 @@ What happens next depends on the server's join mode:
 
 - **Open**: the device joins right away and shows up under **Devices**, then
   **All devices**.
-- **Managed**: the device waits under **Devices**, then **Join requests**.
+- **Managed**: the device waits under **Devices**, **Waiting to join**.
   It can't connect until someone chooses **Approve** and gives it a name. The
   stock RustDesk client shows **Ready** while it waits. The request shows its
   name once the client has sent its system information to the API server;
@@ -362,7 +362,7 @@ What happens next depends on the server's join mode:
 
 While a stock client waits for approval or for a token, its log says "Server
 requires deployment." and asks you to run `rustdesk --deploy --token` with an
-"api_token". The token it means is a device token from **Devices**, **Add computers**, **Device tokens**,
+"api_token". The token it means is a device token from **Manage**, **Install**, **Device tokens**,
 not an API token of the console. The same command skips the wait in
 **Managed** mode.
 
@@ -409,7 +409,7 @@ account is disabled, or has to set up two-factor sign-in or choose a new
 password first, the page says so and the client is not signed in.
 
 The link in the browser points at the console's address: **Console address**
-under **Settings**, **Single sign-on** when it is set, otherwise
+under **Settings**, **Sign-in**, **Single sign-on** when it is set, otherwise
 `PANEL_PUBLIC_URL` or `PUBLIC_URL` (see
 [Configuration](/docs/operations/configuration)). Without any of these, the
 server uses the host name the client reached it at, with the console's port.

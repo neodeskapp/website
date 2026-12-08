@@ -45,7 +45,7 @@ Every metrics endpoint answers:
 
 Everyone else gets 401, and a signed-in caller without **View metrics** gets 403. The same rules guard `/api/health/detail` and `/api/server/stats`.
 
-For a scraper, use `METRICS_TOKEN` or `METRICS_IP_ALLOWLIST`. The server API key that **Devices**, **Add computers**, **Manual setup** shows under **For scripts** can manage the whole server, so don't give it to Prometheus. For a look by hand from the server itself, with the token in `METRICS_TOKEN`:
+For a scraper, use `METRICS_TOKEN` or `METRICS_IP_ALLOWLIST`. The server API key that **Manage**, **Install**, **Manual setup** shows under **For scripts** can manage the whole server, so don't give it to Prometheus. For a look by hand from the server itself, with the token in `METRICS_TOKEN`:
 
 ```bash
 curl -H "Authorization: Bearer $METRICS_TOKEN" http://127.0.0.1:21114/metrics
@@ -429,7 +429,7 @@ The console and the server keep separate audit records, both in the database:
 - The console's audit log: what people did in the console, such as sign-ins, approvals and changes to devices, people and settings.
 - The server's events: sign-ins to the API, failed sign-ins, bans, blocked addresses, configuration changes and refused connections. Each one also goes to the log as a line with `[audit]`, with passwords, secrets, tokens and keys in its details hidden.
 
-Both show under **Activity**, **Audit log**; see [Activity and audit log](/docs/console/activity#audit-log). Scripts read the server's events from `/api/audit/events` on the API port, with `limit`, `offset` and `action` in the query, as an account or API key that may view audit logs. To send the audit log and every sign-in to a SIEM as they happen, see [Forwarding to a SIEM](/docs/operations/siem-forwarding).
+Both show under **Manage**, **Reports and log**, **Audit log**; see [Activity and audit log](/docs/console/activity#audit-log). Scripts read the server's events from `/api/audit/events` on the API port, with `limit`, `offset` and `action` in the query, as an account or API key that may view audit logs. To send the audit log and every sign-in to a SIEM as they happen, see [Forwarding to a SIEM](/docs/operations/siem-forwarding).
 
 With `AUDIT_LOG_FILE`, the server also appends each of its events to that file, one JSON object per line with `timestamp` (UTC with milliseconds, `2026-12-02T14:03:05.123Z`), `action`, `actor`, `target` and `details`. Only the server's own account may read the file. The server keeps the file open and never shortens it, so rotate it with a tool that truncates in place, such as logrotate's `copytruncate`.
 
@@ -446,6 +446,6 @@ Once an hour the server deletes what is older than these limits:
 | Alert history, remote commands, app usage, data loss prevention events and network checks | 90 days |
 | Device metrics (CPU, memory, disk) | 7 days |
 | Join requests nobody answered | 30 days |
-| Availability history, when it is on | 30 days, or what **Keep history for (days)** under **Settings**, **Joining**, **Availability history** says |
+| Availability history, when it is on | 30 days, or what **Keep history for (days)** under **Manage**, **Install**, **Joining rules**, **Availability history** says |
 
 Only the audit log with the server's events and the availability history can be changed; see [Retention](/docs/console/activity#retention). The log and the `AUDIT_LOG_FILE` file are not pruned by the server.

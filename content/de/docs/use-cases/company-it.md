@@ -43,7 +43,7 @@ internen IT-Team:
 | Betrachter | Geräte und Aktivität sehen, ohne sich zu verbinden |
 | Gastlink-Aussteller | Gastlinks zu Geräten ausgeben, ohne sich zu verbinden |
 
-Ein Super-Admin ändert unter **Personen**, **Rollen und Berechtigungen**, was
+Ein Super-Admin ändert unter **Verwalten**, **Personen**, **Rollen**, was
 jede Rolle darf, und schränkt mit dem **Konsolenzugriff** einzelne Teile der
 Konsole für eine Person oder Gruppe ein. Siehe
 [Benutzer und Rollen](/docs/people/users-and-roles) und
@@ -67,7 +67,7 @@ aus wie gewohnt, etwa über Intune. Danach lässt du das Skript aus
 **Windows-Installationsskript (Intune)** laufen: Es gibt RustDesk die vier
 Werte deines Servers und kann auch ein permanentes Passwort für den
 unbeaufsichtigten Zugriff setzen. Für NeoDesk Desktop erstellst du unter
-**Geräte**, **Computer hinzufügen** einen Einladungslink, der mehrmals
+**Verwalten**, **Installieren** einen Einladungslink, der mehrmals
 funktioniert. Siehe
 [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers).
 
@@ -93,7 +93,7 @@ Stunde, und installiert wird nichts.
 
 ## Sehen, wer was getan hat {#see-who-did-what}
 
-Unter **Aktivität**, **Audit-Protokoll** liegt das Audit-Protokoll:
+Unter **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll** liegt das Audit-Protokoll:
 jede Anmeldung, Sperre, Genehmigung und Änderung an Geräten, Personen und
 Einstellungen, mit Konto, Zeit und Adresse. Filtere es nach Art, oder such
 nach einer Person oder einem Gerät. Der Server hält diese Einträge 90 Tage,

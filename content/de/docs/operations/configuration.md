@@ -39,7 +39,7 @@ Die Liste `environment:` in der Compose-Datei gewinnt gegen `.env`. Die meisten 
 
 ## Linux {#linux}
 
-Der Installer betreibt den Server als systemd-Dienst `neodesk-server`, definiert in `/etc/systemd/system/neodesk-server.service`. Die Unit setzt `NEODESK_ENV_FILE` auf die env-Datei der Konsole, standardmäßig `/opt/NeoDeskConsole/.env`, und diese Datei enthält die meisten Einstellungen. Die Konsole kann sie unter **Server**, **Konfigurationsdateien** ebenfalls bearbeiten; siehe [Konfigurationsdateien](/docs/operations/config-files).
+Der Installer betreibt den Server als systemd-Dienst `neodesk-server`, definiert in `/etc/systemd/system/neodesk-server.service`. Die Unit setzt `NEODESK_ENV_FILE` auf die env-Datei der Konsole, standardmäßig `/opt/NeoDeskConsole/.env`, und diese Datei enthält die meisten Einstellungen. Die Konsole kann sie unter **Einstellungen**, **Sicherung und Updates**, **Konfigurationsdateien** ebenfalls bearbeiten; siehe [Konfigurationsdateien](/docs/operations/config-files).
 
 Die Unit setzt außerdem selbst ein paar Variablen, und die gewinnen gegen die env-Datei: `GO_API_PORT=21114`, `MESH_ENABLED=Y` und die bei der Installation gewählte Verbindungsstrategie (`P2P_FIRST`, `ALWAYS_USE_RELAY`, `P2P_FALLBACK_MS` und `SAME_NAT_RELAY`). Ihre Kommandozeile übergibt die Relay-Adresse, die Schlüsseldatei, den API-Port, das Ratenlimit für Registrierungen und, wenn der Installer Zertifikate erzeugt hat, die TLS-Flags. Eine Variable in der env-Datei überschreibt das passende Flag, zum Beispiel überschreibt `RELAY_SERVERS` das Flag `-relay-servers`. Der Installer schreibt die Unit bei jedem Update und jeder Reparatur neu, mit den Argumenten und zusätzlichen Einstellungen, die sie vorher hatte.
 
@@ -83,7 +83,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `HOST` | `127.0.0.1` | | Adresse, auf der die Konsole lauscht. Docker und die Installer setzen `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | Unter Linux und Windows beantwortet die Konsole auch die Client-API von RustDesk auf `API_PORT`, reicht sie an die API des Servers weiter und gibt den Clients diesen Port in ihrer API-Server-Adresse. Docker setzt `API_ENABLED=false`, weil die API des Servers dort auf 21121 liegt. |
 | `RUSTDESK_API_TLS` | `auto` | | `false` hält den Port der Client-API bei unverschlüsseltem HTTP. Sonst liefert er HTTPS aus, wenn sich das Zertifikat der Konsole laden lässt. Die Installer setzen `false`, wenn sie ihr selbst signiertes Zertifikat erzeugen. |
-| `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | Die Adressen, die Clients bekommen, dieselben wie **Öffentliche Client-Endpunkte** unter **Einstellungen**, **Allgemein**. Ein dort gespeicherter Wert gewinnt, außer `PUBLIC_ENDPOINTS_ENV_OVERRIDE` ist eingeschaltet. |
+| `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | Die Adressen, die Clients bekommen, dieselben wie **Öffentliche Client-Endpunkte** unter **Einstellungen**, **Server**, **Allgemein**. Ein dort gespeicherter Wert gewinnt, außer `PUBLIC_ENDPOINTS_ENV_OVERRIDE` ist eingeschaltet. |
 | `PANEL_PUBLIC_HOST` | | | Hostname der Konsole. Die Konsole nutzt ihn für die Client-Einrichtung, wenn nichts Genaueres gesetzt ist, und als Ziel ihrer HTTPS-Weiterleitung. Die Installer setzen ihn auf die Adresse, die die Clients nutzen, außer die env-Datei enthält schon einen. |
 | `PANEL_PUBLIC_URL` | | | Adresse der Konsole in E-Mails. |
 
@@ -100,7 +100,7 @@ Siehe [PostgreSQL](/docs/operations/postgresql).
 
 ## Verbindungen {#connections}
 
-Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **Einstellungen**, **Allgemein**. Sobald du diesen Abschnitt speicherst, gewinnen die gespeicherten Werte.
+Die ersten sechs liefern die Anfangswerte für **Verbindungsstrategie** unter **Einstellungen**, **Server**, **Allgemein**. Sobald du diesen Abschnitt speicherst, gewinnen die gespeicherten Werte.
 
 | Variable | Standard | Flag | Was sie bewirkt |
 |---|---|---|---|
@@ -201,7 +201,7 @@ Die Prometheus-Metriken von Server, Konsole und Relay-Knoten. Jede Gruppe ist st
 
 ## E-Mail {#mail}
 
-Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail** kein Mailserver gespeichert ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). Sie liest sie bei jedem Versand.
+Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** kein Mailserver gespeichert ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). Sie liest sie bei jedem Versand.
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
@@ -218,14 +218,14 @@ Die Konsole nutzt diese Variablen nur, solange unter **Einstellungen**, **E-Mail
 
 Was die [Abrechnung](/docs/console/billing) zählt, und die Serveruhr, auf die
 sie sich verlässt. Die Einstellungen der Uhr und die Zeitzone lassen sich auch
-unter **Einstellungen**, **Zeit** setzen; siehe
+unter **Einstellungen**, **Server**, **Zeit** setzen; siehe
 [Zeiteinstellungen](/docs/console/settings/time).
 
 | Variable | Standard | Was sie bewirkt |
 |---|---|---|
 | `BILLING_REQUIRE_WORK_REPORT` | aus | Der erste Wert von **Arbeitsbericht erforderlich** unter Abrechnung, **Abrechnungseinstellungen**. An: Eine beendete abgerechnete Sitzung wartet auf einen Arbeitsbericht. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
 | `BILLING_ROUNDING_MINUTES` | `1` | Der erste Wert von **Rundung neuer Pakete** unter Abrechnung, **Abrechnungseinstellungen**: der Schritt, mit dem ein neues Paket startet. Sobald die Einstellung in der Konsole gespeichert ist, gilt der Wert der Konsole. |
-| `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Eine unter **Einstellungen**, **Zeit** gespeicherte Zone hat Vorrang. |
+| `SERVER_TIMEZONE` | `UTC` | Die Zeitzone des Servers, ein IANA-Name wie `Europe/Berlin`: Abrechnungsmonate, Wartungsfenster, geplante Berichte und Sicherungen, Alarm-Mails und Flottenpläne zählen in ihr. Ein unbekannter Name hält den Server beim Start an. Eine unter **Einstellungen**, **Server**, **Zeit** gespeicherte Zone hat Vorrang. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | Die Zeitserver, mit denen der Server seine Uhr vergleicht, durch Kommas getrennt. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | an | Sitzungen zu Geräten mit Supportpaket ablehnen, solange die Uhr nicht synchronisiert ist. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | Wie weit die Uhr abweichen darf, in Millisekunden, bevor sie als nicht synchronisiert gilt. |

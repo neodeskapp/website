@@ -190,7 +190,7 @@ Die Konsole markiert ihre Sitzungs- und Formular-Cookies als Secure, wenn die An
 
 ## HTTPS für die Client-API {#https-for-the-client-api}
 
-Der Port der Konsole liefert die Client-API auch unter `/client-api` aus, dieselbe API wie Port 21121. Ein Proxy, der jeden Pfad an die Konsole schickt, wie in den Beispielen oben, trägt sie schon. Trage `https://<server-address>/client-api` als **Öffentliche API-URL** unter **Einstellungen**, **Allgemein** ein, dann bekommen neue Clients diese Adresse. Die Einstellung **External reverse proxy** des Installers setzt sie für dich, wenn vorher keine API-Adresse gesetzt war.
+Der Port der Konsole liefert die Client-API auch unter `/client-api` aus, dieselbe API wie Port 21121. Ein Proxy, der jeden Pfad an die Konsole schickt, wie in den Beispielen oben, trägt sie schon. Trage `https://<server-address>/client-api` als **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein** ein, dann bekommen neue Clients diese Adresse. Die Einstellung **External reverse proxy** des Installers setzt sie für dich, wenn vorher keine API-Adresse gesetzt war.
 
 Dafür muss die Client-API an sein (`API_ENABLED`, standardmäßig an). Clients, die mit `http://<server-address>:21121` eingerichtet sind, laufen auf Port 21121 weiter.
 
@@ -226,7 +226,7 @@ Für Caddy setzt du für `<api-address>` ebenfalls den Hostnamen der API ein:
 }
 ```
 
-Trage dann `https://<api-address>` als **Öffentliche API-URL** unter **Einstellungen**, **Allgemein** ein, und setze `TRUSTED_PROXIES` wie oben beschrieben, weil der Proxy diese Anfragen an den eigenen Port des Servers schickt.
+Trage dann `https://<api-address>` als **Öffentliche API-URL** unter **Einstellungen**, **Server**, **Allgemein** ein, und setze `TRUSTED_PROXIES` wie oben beschrieben, weil der Proxy diese Anfragen an den eigenen Port des Servers schickt.
 
 Der Server kann TLS auf seinem API-Port auch selbst ausliefern, mit `TLS_API=Y`, `TLS_CERT` und `TLS_KEY`. Der Port nimmt dann nur noch HTTPS an, und Clients, die mit einer `http://`-Adresse eingerichtet sind, scheitern. `TLS_SIGNAL=Y` und `TLS_RELAY=Y` funktionieren anders: Sie fügen den Ports von ID-Server und Relay TLS hinzu und nehmen dort weiterhin unverschlüsselte Verbindungen an.
 
@@ -242,7 +242,7 @@ Die Installer für Linux und Windows richten das bei einer neuen Installation mi
 
 ## Die Adressen prüfen, die Clients bekommen {#check-the-addresses-clients-get}
 
-Öffne **Einstellungen**, **Allgemein**. Trage unter **Öffentliche Client-Endpunkte** den Hostnamen, den Clients für den ID-Server nutzen, als **Öffentlicher ID-Server** ein. Hast du die API über den Proxy geleitet, trage deine API-Adresse als **Öffentliche API-URL** ein. **Was Clients jetzt erhalten** rechts daneben zeigt die Werte, die die Client-Einrichtung, die QR-Codes und die Installationsbefehle nutzen.
+Öffne **Einstellungen**, **Server**, **Allgemein**. Trage unter **Öffentliche Client-Endpunkte** den Hostnamen, den Clients für den ID-Server nutzen, als **Öffentlicher ID-Server** ein. Hast du die API über den Proxy geleitet, trage deine API-Adresse als **Öffentliche API-URL** ein. **Was Clients jetzt erhalten** rechts daneben zeigt die Werte, die die Client-Einrichtung, die QR-Codes und die Installationsbefehle nutzen.
 
 Ohne **Öffentlicher ID-Server** nimmt die Konsole den Host aus `PANEL_PUBLIC_HOST`, dann aus der ersten Adresse in `RELAY_SERVERS`, dann aus ihrer API-Adresse und zuletzt aus der Adresse, die der Browser genutzt hat. Unter Docker schreibt der Installer die Adresse des Servers in `RELAY_SERVERS`, Clients behalten also die Adresse, die der Installer ausgegeben hat, auch hinter Traefik mit `--domain`. Ohne beide Variablen ist das hinter einem Proxy oft der eigene Hostname der Konsole. Clients bekommen diesen Namen dann für ID-Server und Relay, und das funktioniert nur, wenn der Name auch direkt zu den Ports 21115 bis 21117 des Servers führt. Das tut er nicht, wenn ein CDN oder ein Proxy auf einem anderen Rechner für den Namen antwortet, oder wenn der Name nur eine IPv6-Adresse hat und Clients über IPv4 kommen. Trage dann die eigene Adresse des Servers, etwa seine öffentliche IP-Adresse, als **Öffentlicher ID-Server** ein.
 

@@ -64,7 +64,7 @@ usually do, for example through Intune. Then run the script from **Overview**,
 **Client setup**, **More**, **Windows install script (Intune)**: it gives
 RustDesk your server's four values, and can also set a permanent password for
 unattended access. For NeoDesk Desktop, make one
-invite link under **Devices**, **Add computers**, **Add a computer** that works several times.
+invite link under **Manage**, **Install**, **Add a computer** that works several times.
 See [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers).
 
 New installs start in the **Managed** join mode: a new RustDesk client
@@ -88,7 +88,7 @@ for one hour, and nothing gets installed.
 
 ## See who did what
 
-**Activity**, **Audit log** has the audit log: every sign-in, ban,
+**Manage**, **Reports and log**, **Audit log** has the audit log: every sign-in, ban,
 approval and change to devices, people and settings, with the account, the
 time and the address. Filter it by kind, or search it for a person or a
 device. The server keeps these entries for 90 days unless you set another

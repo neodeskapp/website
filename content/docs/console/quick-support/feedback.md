@@ -8,7 +8,7 @@ icon: edit_note
 
 When a [quick support](/docs/console/quick-support) session ends, the app can
 ask the person a few questions about the help they got. You set the questions
-up once, and the answers come in under **Support**, **Feedback**.
+up once, and the answers come in under **Requests**, **Feedback**.
 
 ## Set up the form
 
@@ -55,7 +55,7 @@ Closing the app at the feedback skips that offer too.
 
 ## Read the answers
 
-Open **Support**, **Feedback**. The page needs the permission **Connect to
+Open **Requests**, **Feedback**. The page needs the permission **Connect to
 devices**, the one quick support needs. With **Change server settings**,
 **Set up the form** leads to the form.
 

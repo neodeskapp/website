@@ -27,7 +27,7 @@ Dann [meldest du dich zum ersten Mal an](/docs/getting-started/first-sign-in),
 
 ## Eine Organisation pro Kunde {#one-organization-per-customer}
 
-Lege unter **Personen**, **Organisationen** für jeden Kunden eine Organisation
+Lege unter **Verwalten**, **Personen**, **Organisationen** für jeden Kunden eine Organisation
 an. Im Tab **Geräte** ordnest du die Computer des Kunden zu, und im Tab
 **Benutzer** fügst du die Leute hinzu, die mit ihnen arbeiten: die Konten
 deiner Techniker oder eine Client-Anmeldung für jemanden beim Kunden, der
@@ -98,7 +98,7 @@ und keine Servereinstellungen. Dann legst du fest, welche Geräte er sieht:
 1. Leg die Computer jedes Kunden in einen eigenen Ordner.
 2. Gib dem Techniker diesen Ordner unter **Gerätezugriff**, oder nimm mehrere
    Techniker in eine Benutzergruppe und lass die Gruppe im Ordner zu.
-3. Setze unter **Einstellungen**, **Beitritt** die
+3. Setze unter **Verwalten**, **Installieren**, **Beitrittsregeln** die
    **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**, damit jeder nur
    die Geräte sieht, die ihm zugewiesen sind.
 
@@ -118,7 +118,7 @@ und an einem RustDesk-Gerät hat der Gast volle Kontrolle. Siehe
 
 Das **Audit-Protokoll** unter **Aktivität**
 hält fest, wer sich angemeldet, etwas genehmigt, gesperrt oder geändert hat,
-mit Zeit und Adresse. Unter **Aktivität**, **Abrechnung** gibst du der Gerätegruppe jedes
+mit Zeit und Adresse. Unter **Verwalten**, **Abrechnung** gibst du der Gerätegruppe jedes
 Kunden ein Supportpaket mit enthaltener Zeit pro Monat. Der Tab **Sitzungen**
 listet die Remote-Sitzungen, die darauf zählen, mit einem Filter pro
 Organisation, und der Tab **Berichte** die Sitzungen, die noch auf einen

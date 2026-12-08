@@ -8,7 +8,7 @@ Eine Rolle ist eine Reihe von Berechtigungen, die jedes Konto mit dieser Rolle h
 
 ## Rollen und Berechtigungen {#roles-and-permissions}
 
-Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffne **Personen**, dann **Rollen und Berechtigungen**.
+Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffne **Verwalten**, **Personen**, **Rollen**.
 
 ![Die Seite Rollen und Berechtigungen mit der ausgewählten Rolle Serveradministrator](shot:permissions)
 
@@ -72,7 +72,7 @@ Anlegen, Ändern und Löschen einer Rolle schreiben je einen Eintrag ins [Protok
 
 Der Konsolenzugriff schränkt ein, was eine Person oder eine Benutzergruppe in jedem Teil der Konsole tun darf. Er gibt nie mehr, als die Rolle der Person erlaubt.
 
-Öffne **Personen**, dann **Benutzer**. Wähle im Menü der Zeile einer Person, oder einer Gruppe unter **Benutzergruppen**, den Eintrag **Konsolenzugriff…**. Das Fenster listet die Bereiche der Konsole in Gruppen (Kern, Verwaltung, Betrieb, Kommerzialisierung, Sicherheit und System), mit einer Stufe für jeden Bereich:
+Öffne **Verwalten**, **Personen**. Wähle im Menü der Zeile einer Person, oder einer Gruppe unter **Benutzergruppen**, den Eintrag **Konsolenzugriff…**. Das Fenster listet die Bereiche der Konsole in Gruppen (Kern, Verwaltung, Betrieb, Kommerzialisierung, Sicherheit und System), mit einer Stufe für jeden Bereich:
 
 | Stufe | Wirkung |
 | --- | --- |
@@ -119,4 +119,4 @@ Die eigene Einstellung der Person entscheidet. Hat sie keine, entscheiden ihre B
 
 Sie gelten für Sitzungen, die die Person im angemeldeten Zustand startet: aus der RustDesk-App, die mit ihrem Konto angemeldet ist, und aus [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Im Viewer gelten sie auch für CDAP-, MeshCentral- und RDP- oder VNC-Sitzungen, und im Seitenbereich des Geräts für die Werkzeuge des NeoDesk-Agenten: Ein Werkzeug, dessen Funktion aus ist, antwortet zum Beispiel mit „The terminal is turned off for your account“, bevor etwas beim Gerät ankommt. Ein RustDesk-Gerät hält sich daran, wenn es NeoDesk Desktop oder RustDesk 1.4.5 oder neuer nutzt, nicht unter Android; **Datenschutzmodus** braucht NeoDesk Desktop oder RustDesk 1.4.7 oder neuer. Eine Dateiübertragungs-, Terminal- oder Tunnelsitzung, die die Person nicht öffnen darf, wird beim Start abgelehnt. Sitzungen über einen [Gastzugangslink](/docs/console/device-details#guest-access-links) folgen den Client-Funktionen des Kontos, das den Link erstellt hat.
 
-Eine RustDesk-App, die nicht angemeldet ist, startet Sitzungen ohne diese Grenzen. Um diese Lücke zu schließen, schalte **Nur angemeldete RustDesk-Apps können Sitzungen starten** unter **Einstellungen**, **Allgemein** ein.
+Eine RustDesk-App, die nicht angemeldet ist, startet Sitzungen ohne diese Grenzen. Um diese Lücke zu schließen, schalte **Nur angemeldete RustDesk-Apps können Sitzungen starten** unter **Einstellungen**, **Server**, **Allgemein** ein.
