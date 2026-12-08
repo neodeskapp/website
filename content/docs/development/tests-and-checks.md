@@ -159,7 +159,7 @@ go run ./cmd/repotool <command>
 |---------|----------------|
 | `bump-version --verify` | Every file that carries the product version names the one in `VERSION`. See [the product version](/docs/development/releasing#the-product-version). |
 | `i18n-check --system console` | The console's language files, see [Check your work](/docs/development/translations#check-your-work). |
-| `check-pairing-i18n` | Every language file has the keys of the pairing texts and the sidebar entry for them. |
+| `check-pairing-i18n` | Every language file has the keys of the pairing texts and the menu entry for them. |
 | `check-js` | No tracked JavaScript file outside `.github/javascript-allowlist.txt`. |
 | `check-port-docs` | No script, Go or Markdown file in `neodesk-server` or `scripts` presents port 21120 as a live port; that number never shipped. |
 | `check-provenance` | `THIRD_PARTY_NOTICES.md` keeps the short clean-room policy and the SBOM requirement, and `.github/go-server-context.md` makes no unverified provenance claim. See [Clean-room provenance](/docs/development/provenance#safeguards-in-the-repository). |

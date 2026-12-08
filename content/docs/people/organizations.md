@@ -31,7 +31,7 @@ The page is under **Manage**, **People**, **Organizations** for roles with **Cre
 
 ## Create an organization
 
-1. Open **Manage**, **Manage**, **People**, **Organizations**, and click **Create organization**.
+1. Open **Manage**, **People**, **Organizations**, and click **Create organization**.
 2. Enter a **Name**.
 3. Enter a **Slug**: a unique short name of 3 to 64 lower-case letters, digits and hyphens, such as `example-clinic`.
 4. Optionally enter a **Logo URL**, the web address of an image.

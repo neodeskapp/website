@@ -114,7 +114,7 @@ it, or a footer the keyboard covers.
 [Writing for the interface](/docs/development/design/writing) has the rules
 and the glossary. Four more for dialogs and pages:
 
-- **Name things by what they do.** "Single sign-on", "Join requests". Don't
+- **Name things by what they do.** "Single sign-on", "Waiting to join". Don't
   name them by how they are built ("OIDC / OAuth2 (SSO)", "registrations").
 - **Say what happened and what to do.** "Nothing matches "abc". Try fewer or
   other words." Don't write "No results." alone.

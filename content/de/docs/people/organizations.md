@@ -30,7 +30,7 @@ Die Seite liegt unter **Verwalten**, **Personen**, **Organisationen**, für Roll
 
 ## Organisation anlegen {#create-an-organization}
 
-1. Öffne **Verwalten**, **Verwalten**, **Personen**, **Organisationen**, und klicke auf **Organisation anlegen**.
+1. Öffne **Verwalten**, **Personen**, **Organisationen**, und klicke auf **Organisation anlegen**.
 2. Trage unter **Name** einen Namen ein.
 3. Trage unter **Kurzname** einen eindeutigen Kurznamen aus 3 bis 64 Kleinbuchstaben, Ziffern und Bindestrichen ein, etwa `example-clinic`.
 4. Trage bei Bedarf unter **Logo-URL** die Webadresse eines Bildes ein.

@@ -125,7 +125,7 @@ verdeckt.
 und das Glossar. Vier mehr für Dialoge und Seiten:
 
 - **Benenne Dinge nach dem, was sie tun.** „Single Sign-on“,
-  „Beitrittsanfragen“. Nicht danach, wie sie gebaut sind („OIDC / OAuth2
+  „Warten auf Beitritt“. Nicht danach, wie sie gebaut sind („OIDC / OAuth2
   (SSO)“, „Registrierungen“).
 - **Sag, was passiert ist und was zu tun ist.** „Nichts passt zu "abc".
   Weniger oder andere Wörter versuchen.“ Nicht nur „Keine Ergebnisse.“

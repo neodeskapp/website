@@ -158,7 +158,7 @@ Jede endet mit 0, wenn sie bestanden hat, mit 1, wenn sie etwas gefunden hat, un
 |---------|----------------|
 | `bump-version --verify` | Jede Datei, die die Produktversion trägt, nennt die aus `VERSION`. Siehe [die Produktversion](/docs/development/releasing#the-product-version). |
 | `i18n-check --system console` | Die Sprachdateien der Konsole, siehe [Deine Arbeit prüfen](/docs/development/translations#check-your-work). |
-| `check-pairing-i18n` | Jede Sprachdatei hat die Schlüssel der Kopplungstexte und den Eintrag der Seitenleiste dafür. |
+| `check-pairing-i18n` | Jede Sprachdatei hat die Schlüssel der Kopplungstexte und den Menüeintrag dafür. |
 | `check-js` | Keine eingecheckte JavaScript-Datei außerhalb von `.github/javascript-allowlist.txt`. |
 | `check-port-docs` | Kein Skript und keine Go- oder Markdown-Datei in `neodesk-server` oder `scripts` stellt Port 21120 als aktiven Port dar; diese Nummer wurde nie ausgeliefert. |
 | `check-provenance` | `THIRD_PARTY_NOTICES.md` enthält die Kurzfassung der Clean-Room-Richtlinie und die SBOM-Anforderung, und `.github/go-server-context.md` stellt keine ungeprüfte Behauptung zur Herkunft auf. Siehe [Clean-Room-Herkunftsnachweis](/docs/development/provenance#safeguards-in-the-repository). |
