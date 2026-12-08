@@ -77,7 +77,7 @@ and RDP or VNC hosts into the same device list.
   stock RustDesk client.
 - **Approval before access.** In the Managed mode a new device waits under
   **Join requests** until someone approves it; see
-  [Join requests](/docs/console/enrollment).
+  [Waiting to join](/docs/console/enrollment).
 - **Remote desktop in the browser** on every install, for desktop and tablet
   browsers; see [Remote desktop in the browser](/docs/console/remote-in-browser).
 - **Help without setup.** [Quick support](/docs/console/quick-support) makes a

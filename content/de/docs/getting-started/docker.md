@@ -576,7 +576,7 @@ Auf einem neuen Daten-Volume startet der Container im Beitrittsmodus
 **Verwaltet**. Ein RustDesk-Client, der sich zum ersten Mal verbindet, wartet
 unter **Beitrittsanfragen**, bis jemand ihn genehmigt. Du kannst den
 Modus in der Konsole ändern, siehe
-[Beitrittsanfragen](/docs/console/enrollment). Der Modus, den du dort
+[Warten auf Beitritt](/docs/console/enrollment). Der Modus, den du dort
 wählst, bleibt nach einem Neustart erhalten.
 
 `ENROLLMENT_MODE=open`, `managed` oder `locked` in `.env` legt nur den Modus

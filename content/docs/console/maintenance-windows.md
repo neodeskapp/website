@@ -24,7 +24,7 @@ how many alerts they held and who made them.
 
 - Seeing windows needs **View devices**. Making, changing, ending and deleting
   them needs **Manage organization devices**, the permission of
-  [fleet tasks](/docs/console/fleet-tasks).
+  [scheduled tasks](/docs/console/fleet-tasks).
 - A window for the whole server (`all`) also needs **Change server settings**.
 - A person whose [device scope](/docs/people/permissions) is limited sees and
   changes only windows whose devices all lie in that scope, and can't make a
@@ -83,7 +83,7 @@ opens its own window, whether it runs right away, once, on its schedule or
 through **Run now**. The window starts with the run and ends when its last
 device has reported, plus the grace time. A run while the window is still open
 adds its devices to it. It's ticked by default for update and restart tasks.
-See [Fleet tasks](/docs/console/fleet-tasks#tasks).
+See [Scheduled tasks](/docs/console/fleet-tasks#tasks).
 
 ## Held alerts
 

@@ -392,7 +392,7 @@ Eine neue Installation startet im Modus **Verwaltet**, mit Docker, unter Linux
 und unter Windows. Ein Computer, der mit einer Einladung aus
 **Computer hinzufügen** beitritt, überspringt das Warten in jedem Modus: Er
 wird gleich genehmigt aufgenommen.
-[Beitrittsanfragen](/docs/console/enrollment) erklärt die Modi und wie du
+[Warten auf Beitritt](/docs/console/enrollment) erklärt die Modi und wie du
 sie änderst. Mehr zur Geräteliste steht unter
 [Die Geräteliste](/docs/console/devices).
 

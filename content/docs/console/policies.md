@@ -31,7 +31,7 @@ Next to the picker, a line says how many devices are in the organization and
 that devices outside any organization get no policy. **Put devices into this
 organization** opens the organization's **Devices** tab. A computer also joins
 an organization when it enrolls with a token that names one under
-**Policies**; see [Join requests](/docs/console/enrollment).
+**Policies**; see [Waiting to join](/docs/console/enrollment).
 
 ## Set a rule
 

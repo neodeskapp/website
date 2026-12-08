@@ -27,7 +27,7 @@ At its first start the server makes an Ed25519 key pair: `id_ed25519` holds the 
 
 - When a client asks to connect to a device, the server signs the pair of that device's ID and public key (the `IdPk` message) with its key. The client checks the signature with the server's public key, and so knows the device's key came from this server.
 - A device ID is bound to the UUID and the public key it first registered with, in memory and in the database. A registration with another UUID is refused with `UUID_MISMATCH`, one with another key with `NOT_SUPPORT`, so an ID can't be taken over by another installation.
-- The join mode decides whether a new ID is admitted at all; see [Join requests](/docs/console/enrollment#enrollment-modes). A banned or deleted device can't register, and neither they nor a device that waits for approval can start a session.
+- The join mode decides whether a new ID is admitted at all; see [Waiting to join](/docs/console/enrollment#enrollment-modes). A banned or deleted device can't register, and neither they nor a device that waits for approval can start a session.
 
 ## The ID server connection
 
@@ -37,7 +37,7 @@ On TCP, the ID server begins with a key exchange that RustDesk clients from 1.2 
 2. The client checks the signature, encrypts a fresh symmetric key with NaCl box to the server's key, and sends it with its own public key.
 3. From then on every message is encrypted with NaCl secretbox (XSalsa20 and Poly1305). The nonce is a counter that goes up by one per message.
 
-With key exchange version 1, which the server offers and NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk clients from 1.5.0 pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Settings**, **Joining** refuses clients below a version; see [Join requests](/docs/console/enrollment).
+With key exchange version 1, which the server offers and NeoDesk Desktop from 1.6.0-rc.4, NeoDesk Companion from 0.0.18 and RustDesk clients from 1.5.0 pick, each direction has a key of its own, derived from the symmetric key and both connection keys with keyed BLAKE2b, so no key and nonce pair is used both ways. The server signs the version it offers, so nobody in between can talk a client down to the old scheme. A client that picks version 0 gets one key for both directions, as before. **Oldest key exchange** under **Settings**, **Joining** refuses clients below a version; see [Waiting to join](/docs/console/enrollment).
 
 Because the Curve25519 key belongs to the connection, a leaked `id_ed25519` doesn't open recorded connections. A client that sends anything other than the key exchange first is served without encryption. Messages over UDP are never encrypted.
 

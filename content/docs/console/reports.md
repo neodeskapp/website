@@ -12,7 +12,7 @@ monitored hosts, inventory and alerts. Generate one for a period, read it on the
 page, download it, or save a copy to read again later. A saved report can also
 go out by email on a schedule.
 
-Open **Activity**, then **Reports**.
+Open **Manage**, **Reports and log**, **Reports**.
 
 ![The Reports page with the seven reports under Create a report and four saved reports in the side column](shot:reports)
 
@@ -21,7 +21,8 @@ on the [Billing](/docs/console/billing#reports) page.
 
 ## Who can use it
 
-The page needs **View the audit log**, which every console role has by default.
+The page needs **View the audit log**, which Super admin, Server admin, Global
+admin and Viewer accounts have by default.
 Generating a report and its CSV download count as changes for
 [Console access](/docs/people/permissions#console-access): an account whose
 access to Reports is **Read** sees the page and the saved reports but can't
@@ -129,7 +130,7 @@ Below the reports, **Trends** shows two charts of the last 14 days: remote
 sessions per day, with the busiest day and the average length, and help
 requests opened and resolved. **Show the numbers** under each chart lists the
 values as a table. These are the same charts as the **Trends** widget on
-[the overview page](/docs/console/overview#trends).
+[the home page](/docs/console/overview#trends).
 
 ## From the command line
 

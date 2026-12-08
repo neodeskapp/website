@@ -369,7 +369,7 @@ not an API token of the console. The same command skips the wait in
 A new install starts in **Managed**, with Docker, on Linux and on Windows. A
 computer that joins with an invite from **Add a computer** skips the wait in
 every mode: it joins approved.
-[Join requests](/docs/console/enrollment) explains the modes and how to
+[Waiting to join](/docs/console/enrollment) explains the modes and how to
 change them, and [Devices](/docs/console/devices) covers the device list.
 
 ## Sign in from the client

@@ -6,9 +6,9 @@ icon: inventory_2
 related: /docs/console/device-details, /docs/console/fleet-tasks
 ---
 
-**Inventory**, under **Devices** in the sidebar, among the pages behind
-**Show N more**, lists the hardware that devices report. Everyone with
-**View devices** can open it and sees the devices their device access allows.
+**Inventory**, under **Manage**, **Monitoring**, lists the hardware that
+devices report. Everyone with **View devices** and **View metrics** can open it
+and sees the devices their device access allows.
 
 ![The Inventory page: devices with their system and memory use, and beside them the operating systems and the devices that are almost full](shot:inventory)
 

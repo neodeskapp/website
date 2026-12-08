@@ -70,7 +70,7 @@ arbeiten weiter.
   Adressbuch mit ihren Mitgliedern.
 - **Freigabe vor dem Zugriff.** Im Modus **Verwaltet** wartet ein neues Gerät
   unter **Beitrittsanfragen**, bis es jemand genehmigt; siehe
-  [Beitrittsanfragen](/docs/console/enrollment).
+  [Warten auf Beitritt](/docs/console/enrollment).
 - **Eine Konsole.** Die [Geräteliste](/docs/console/devices), Benutzer und
   Rollen, ein [Audit-Protokoll](/docs/console/activity),
   [Remote Desktop im Browser](/docs/console/remote-in-browser) und

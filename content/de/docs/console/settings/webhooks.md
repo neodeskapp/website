@@ -289,7 +289,7 @@ zählt die Ablehnungen, die seit dem letzten ausgelassen wurden.
 ### Flottenaufgaben {#fleet-tasks}
 
 `fleet.task_started` kommt, wenn ein Durchgang einer
-[Flottenaufgabe](/docs/console/fleet-tasks) beginnt, bevor eines ihrer Geräte
+[geplanten Aufgabe](/docs/console/fleet-tasks) beginnt, bevor eines ihrer Geräte
 antworten kann.
 
 | Feld | Was es enthält |

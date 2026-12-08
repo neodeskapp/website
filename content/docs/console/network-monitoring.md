@@ -6,18 +6,18 @@ icon: network_check
 related: /docs/console/network-tools, /docs/console/alerts-and-automation
 ---
 
-**Network monitoring**, under **Devices** in the sidebar, among the pages
-behind **Show N more**, watches hosts and ports you add, such as the office
+Network monitoring, **Network** under **Manage**, **Monitoring**, watches
+hosts and ports you add, such as the office
 router, a file server or a website. The server runs the checks, so a target
 must be reachable from the server, not from your computer.
 
-![The Network monitoring page with four targets that are up, down or paused, and beside them the automatic checks and the response times of one target](shot:network-monitoring)
+![Monitoring, Network with four targets that are up, down or paused, and beside them the automatic checks and the response times of one target](shot:network-monitoring)
 
 Who can do what:
 
-- **View devices**: see the targets, their history and whether monitoring
-  runs.
-- **Connect to devices**: **Check now**.
+- **View metrics**: open the page, see the targets, their history and whether
+  monitoring runs.
+- **Connect to devices**, together with **View metrics**: **Check now**.
 - **Change server settings**: add, edit and delete targets, and start and
   stop monitoring.
 

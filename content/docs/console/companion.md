@@ -46,7 +46,7 @@ background service runs; see [Updates](#updates).
 
 ## Fleet tasks
 
-A managed Companion takes [fleet tasks](/docs/console/fleet-tasks) from your
+A managed Companion takes [scheduled tasks](/docs/console/fleet-tasks) from your
 server like NeoDesk Desktop. A Companion installed with the Windows rollout
 installer is managed. Generic incoming-only builds and Quick Support sessions
 cannot take tasks. Update an older managed Companion before assigning it work.

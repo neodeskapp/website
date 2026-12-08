@@ -47,7 +47,7 @@ selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates).
 
 ## Flottenaufgaben {#fleet-tasks}
 
-Ein verwalteter Companion nimmt [Flottenaufgaben](/docs/console/fleet-tasks)
+Ein verwalteter Companion nimmt [geplante Aufgaben](/docs/console/fleet-tasks)
 von deinem Server an wie NeoDesk Desktop. Ein Companion, den du unter Windows
 mit dem Rollout-Installationspaket installierst, ist verwaltet. Allgemeine
 Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine

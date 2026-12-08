@@ -202,5 +202,5 @@ anzeigen** zeigt, was der Agent gemeldet hat.
 NeoDesk Desktop holt diese Befehle nicht ab, auf einem Computer mit
 Desktop bleiben sie also **Ausstehend**. Um ein Skript auf Computern mit
 Desktop auszuführen, nimm eine Aufgabe unter
-[Flottenaufgaben](/docs/console/fleet-tasks#tasks).
+[Geplante Aufgaben](/docs/console/fleet-tasks#tasks).
 :::

@@ -333,7 +333,7 @@ Stop-Process -Name neodesk-server -Force
 Die env-Datei setzt **Verwaltet** nur als ersten Beitrittsmodus. Ein
 Modus, den du in der Konsole wählst, bleibt nach einem Neustart erhalten. Was
 die Modi bewirken, steht unter
-[Beitrittsanfragen](/docs/console/enrollment).
+[Warten auf Beitritt](/docs/console/enrollment).
 
 ## Später: aktualisieren, Diagnose und deinstallieren {#later-update-and-uninstall}
 

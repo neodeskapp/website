@@ -107,7 +107,7 @@ console take the place of Guacamole's web application.
   **Devices**, with the same access rules.
 - **Approval before access.** In the Managed mode a new device waits under
   **Join requests** until someone approves it; see
-  [Join requests](/docs/console/enrollment).
+  [Waiting to join](/docs/console/enrollment).
 - **Remote desktop tools on RustDesk devices.** File transfer, several
   displays, chat and session settings in the
   [Viewer](/docs/console/remote-in-browser).

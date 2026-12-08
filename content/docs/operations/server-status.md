@@ -31,7 +31,7 @@ In Docker these numbers may be the Docker host's rather than the container's.
 
 **Technical details** folds out the host name, the platform, the kernel, the Go version and the process ID.
 
-The **Server status** widget on the [overview](/docs/console/overview#server-status) opens this tab.
+The **Server status** widget on the [home page](/docs/console/overview#server-status) opens this tab.
 
 ## Files
 

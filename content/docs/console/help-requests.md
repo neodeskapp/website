@@ -104,7 +104,7 @@ only and is gone when you have none.
 ## Notifications and mail
 
 The bell in the top bar lists new help requests for accounts with **Answer
-support chat**, and a click on one opens **Help requests**. The [overview page](/docs/console/overview) can count the
+support chat**, and a click on one opens **Help requests**. The [home page](/docs/console/overview) can count the
 open ones in a widget.
 
 The console also sends a mail for each new help request. It goes to the

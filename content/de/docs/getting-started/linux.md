@@ -302,7 +302,7 @@ Eine neue Installation startet im Beitrittsmodus **Verwaltet**: Ein neuer
 RustDesk-Client wartet unter **Beitrittsanfragen**, bis jemand ihn
 genehmigt. Die env-Datei setzt das nur als ersten Modus; ein Modus, den du in
 der Konsole wählst, bleibt. Siehe
-[Beitrittsanfragen](/docs/console/enrollment).
+[Warten auf Beitritt](/docs/console/enrollment).
 
 ## Später: neodesk-setup {#later-the-neodesk-command}
 

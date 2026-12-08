@@ -29,7 +29,7 @@ Unter Docker können diese Werte die des Docker-Hosts statt die des Containers s
 
 **Technische Angaben** klappt Hostname, Plattform, Kernel, Go-Version und Prozess-ID auf.
 
-Das Widget **Serverstatus** auf der [Übersicht](/docs/console/overview#server-status) öffnet diesen Reiter.
+Das Widget **Serverstatus** auf der [Startseite](/docs/console/overview#server-status) öffnet diesen Reiter.
 
 ## Dateien {#files}
 

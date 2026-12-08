@@ -206,7 +206,7 @@ beitritt, gleich mit Kunde oder Standort startet. Siehe
   Suche.
 - Eine [Gruppe](/docs/console/devices#groups) kann die Geräte aufnehmen, deren
   Felder zu Bedingungen passen.
-- [Flottenaufgaben](/docs/console/fleet-tasks#tasks) können auf den Geräten
+- [Geplante Aufgaben](/docs/console/fleet-tasks#tasks) können auf den Geräten
   laufen, deren Feld einen Wert hat.
 - [Berichte](/docs/console/reports#device-fields-in-reports) nehmen Felder als
   Spalten auf und gruppieren Geräte nach einem Feld.

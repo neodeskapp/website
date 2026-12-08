@@ -12,7 +12,7 @@ billed and what an hour beyond the included time costs. You assign the
 package to a device group, and every remote session on a device of that group
 counts against it. After a session, the operator can write a work report.
 
-Open **Activity**, then **Billing**; it sits under **Show 2 more**. The page
+Open **Manage**, **Billing**. The page
 has three tabs: **Packages**, **Sessions** and **Reports**. The console marks
 billing as an early feature that may still change.
 
@@ -22,7 +22,7 @@ billing as an early feature that may still change.
 
 | Permission | What it allows | Roles that have it by default |
 |---|---|---|
-| **View billing** | Open **Billing** and read packages, assignments and sessions | Super admin, Global admin, Remote operator |
+| **View billing** | Open **Billing** and read packages, assignments and sessions | Super admin, Global admin |
 | **Manage billing packages and contracts** | Create, edit and delete packages, assign them, suspend assignments, change the billing settings | Super admin, Global admin |
 | **Write work reports** | Write the work report of a session the account opened | Super admin, Global admin, Remote operator |
 | **Export billing data** | Download sessions and work reports as CSV or PDF | Super admin, Global admin |
@@ -59,7 +59,7 @@ You change the permissions of a role on the
 - **The month.** At midnight on the 1st, in the server's time zone, the
   included time of every assignment starts again at the package's amount. A
   session that runs over midnight is split between the two months. The time
-  zone is under **Settings**, **Time**; see [Time settings](/docs/console/settings/time).
+  zone is under **Settings**, **Server**, **Time**; see [Time settings](/docs/console/settings/time).
 - **After the session.** An ended session is **Closed**, or **Pending report**
   when **Work report required** is on under **Billing settings**. Saving its
   work report closes it.
@@ -157,7 +157,7 @@ packages** take their values from `BILLING_REQUIRE_WORK_REPORT` and
 |---|---|
 | **Send email for new help requests** | A mail goes out when a device asks for help. |
 | **Notify operators assigned to the device folder or group** | The mail goes to the operators who have the device's folder or group. |
-| **Use alert email when no operator address is available** | When no operator gets the mail, it goes to the **Alert email** under **Settings**, **Email**. |
+| **Use alert email when no operator address is available** | When no operator gets the mail, it goes to the **Alert email** under **Settings**, **Mail and notifications**, **Email**. |
 | **Include folder name in the email subject** | The subject names the device's folder, so mails can be sorted by it. |
 
 All four are on at first. No mail goes out until a mail server is set up; see

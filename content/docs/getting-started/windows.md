@@ -318,7 +318,7 @@ Stop-Process -Name neodesk-server -Force
 ```
 
 The env file sets **Managed** only as the first join mode. A mode you pick in
-the console stays after a restart. See [Join requests](/docs/console/enrollment) for
+the console stays after a restart. See [Waiting to join](/docs/console/enrollment) for
 what the modes do.
 
 ## Later: update, diagnostics and uninstall {#later-update-and-uninstall}

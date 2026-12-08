@@ -67,7 +67,7 @@ takes over their key, so your clients keep working.
   one address book with their members.
 - **Approval before access.** In the Managed mode a new device waits under
   **Join requests** until someone approves it; see
-  [Join requests](/docs/console/enrollment).
+  [Waiting to join](/docs/console/enrollment).
 - **A console.** The [device list](/docs/console/devices), users and roles, an
   [audit log](/docs/console/activity), [remote desktop in the browser](/docs/console/remote-in-browser)
   and [quick support links](/docs/console/quick-support).

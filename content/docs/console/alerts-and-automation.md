@@ -192,5 +192,5 @@ reported.
 ::: note
 NeoDesk Desktop doesn't fetch these commands, so on a computer with
 Desktop they stay **Pending**. To run a script on computers with Desktop, use
-a task under [Fleet tasks](/docs/console/fleet-tasks#tasks).
+a task under [Scheduled tasks](/docs/console/fleet-tasks#tasks).
 :::

@@ -5,15 +5,15 @@ order: 8
 icon: history
 ---
 
-The **Activity** section in the sidebar holds what the console and the server recorded: who did what, what the server logged itself, which security checks the server passes, reports you can generate and keep, which apps are used on devices, and billing. **Audit log**, **Security checks** and **Reports** are listed first; **App usage** and **Billing** sit under **Show 2 more**.
+This page covers what the console and the server recorded: who did what, what the server logged itself, which security checks the server passes, reports you can generate and keep, which apps are used on devices, and billing. They are under **Manage** in the menu: **Reports and log** has **Reports**, **Audit log** and **Server events**, **Monitoring** has **Security checks** and **App usage**, and **Billing** is an entry of its own.
 
 ## Who can see it
 
-**Audit log**, **Security checks**, **Reports** and **App usage** need permission to view the audit log. By default every console role has it: Super admin, Server admin, Global admin, Remote operator and Viewer. **Billing** needs permission to view billing, which Super admin, Global admin and Remote operator accounts have by default. An administrator can change both, and can hide whole sections from an account; see [Users and roles](/docs/people/users-and-roles).
+**Audit log**, **Security checks**, **Reports** and **App usage** need permission to view the audit log. By default Super admin, Server admin, Global admin and Viewer accounts have it; Remote operator accounts don't. **Billing** needs permission to view billing, which Super admin and Global admin accounts have by default. An administrator can change both, and can hide whole sections from an account; see [Users and roles](/docs/people/users-and-roles).
 
 ## Audit log {alias=security-and-audit,your-sessions}
 
-The page has three tabs: **Audit log**, **Server events** and **Forwarding**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
+The audit log has three tabs: **Audit log** and **Server events** under **Manage**, **Reports and log**, and **Log forwarding** under **Settings**, **Integrations**. Each tab loads when you first open it. The audit log loads again every 30 seconds while it is on screen, and **Refresh** on the first two tabs loads them at once.
 
 ![The audit log narrowed to Settings and server: new SIEM targets, the email settings and the longer retention, each with its time](shot:security-audit)
 
@@ -58,9 +58,9 @@ Your own sign-ins to the console are on [Your account](/docs/people/your-account
 
 ### Forwarding
 
-How long the audit log and the server events are kept, the check of the audit log's hash chain, and the SIEM targets that get a copy of every entry. **Retention** and **Hash chain** show for everyone who may view the audit log; changing the retention and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
+How long the audit log and the server events are kept, the check of the audit log's hash chain, and the SIEM targets that get a copy of every entry. The menu shows it as **Settings**, **Integrations**, **Log forwarding** to accounts that may view the audit log and change the server's configuration. **Retention** and **Hash chain** show for everyone who may view the audit log and opens the page's address; changing the retention and **SIEM targets** need permission to change the server's configuration, which Super admin and Server admin accounts have by default.
 
-![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
+![The Log forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 
 #### Retention
 
@@ -153,7 +153,7 @@ See [Console, sessions and logs](/docs/operations/configuration#console-sessions
 **Reports** generates summaries of devices, app usage, security, tickets,
 network checks, inventory and alerts for a period, offers them as JSON or CSV,
 and keeps saved copies. Below the reports are the same **Trends** charts as on
-[the overview page](/docs/console/overview#trends). See [Reports](/docs/console/reports).
+[the home page](/docs/console/overview#trends). See [Reports](/docs/console/reports).
 
 ## App usage
 

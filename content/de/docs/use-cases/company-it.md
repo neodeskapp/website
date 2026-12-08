@@ -75,7 +75,7 @@ Neue Installationen starten im Beitrittsmodus **Verwaltet**: Ein neuer
 RustDesk-Client wartet unter **Beitrittsanfragen**, bis ihn jemand aus der
 IT genehmigt. Ein Computer kommt also nicht schon deshalb herein, weil er die
 Adresse des Servers kennt. Computer, die über einen Einladungslink kommen,
-sind sofort genehmigt. Siehe [Beitrittsanfragen](/docs/console/enrollment).
+sind sofort genehmigt. Siehe [Warten auf Beitritt](/docs/console/enrollment).
 
 ![Beitrittsanfragen mit zehn wartenden Geräten und dem Beitrittsmodus rechts](shot:registrations)
 

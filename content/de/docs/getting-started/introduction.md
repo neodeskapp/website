@@ -149,7 +149,7 @@ erreichen, etwa eine öffentliche IP-Adresse oder einen Domainnamen.
    [Computer hinzufügen](/docs/console/add-a-computer) oder
    [indem du einen RustDesk-Client verbindest](/docs/getting-started/connect-a-client).
 4. Lerne die Konsole kennen, am besten mit der
-   [Übersicht](/docs/console/overview) und der
+   [Startseite](/docs/console/overview) und der
    [Geräteliste](/docs/console/devices).
 
 Bevor du die Konsole ins Internet stellst, setze einen Reverse Proxy mit TLS

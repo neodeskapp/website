@@ -279,7 +279,7 @@ process; `suppressed` counts the refusals left out since the last one.
 
 ### Fleet tasks
 
-`fleet.task_started` comes when a run of a [fleet task](/docs/console/fleet-tasks)
+`fleet.task_started` comes when a run of a [scheduled task](/docs/console/fleet-tasks)
 starts, before any of its devices can answer.
 
 | Field | What it holds |

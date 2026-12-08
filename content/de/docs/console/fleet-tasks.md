@@ -1,17 +1,16 @@
 ---
-title: Flottenaufgaben
+title: Geplante Aufgaben
 description: Skripte, Installationen und Updates auf vielen Computern ausführen, Drucker und Laufwerke verteilen, Workflows bauen und Computer auf Lücken prüfen.
 order: 16
 ---
 
-**Flottenaufgaben** unter **Geräte** in der Seitenleiste, bei den Seiten hinter
-**N weitere anzeigen**, erledigt Arbeit auf vielen Computern auf einmal. Die
+**Geplante Aufgaben** unter **Verwalten**, **Regeln** erledigt Arbeit auf
+vielen Computern auf einmal. Die
 Seite hat vier Tabs: **Ressourcen**, **Aufgaben**, **Workflows** und
 **Compliance**.
 
 Die Seite braucht **Organisationsgeräte verwalten**, das von Haus aus
-Globaler Administrator und Remote-Operator haben, neben Super-Admin und
-Administrator.
+Super-Admin, Administrator und Globaler Administrator haben.
 
 ## Wie die Arbeit zum Computer kommt {#how-the-work-reaches-a-computer}
 

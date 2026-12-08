@@ -4,15 +4,15 @@ description: Das Audit-Protokoll, die Ereignisse des Servers, die Sicherheitspr�
 order: 8
 ---
 
-Der Bereich **Aktivität** in der Seitenleiste enthält, was die Konsole und der Server aufgezeichnet haben: wer was getan hat, was der Server selbst protokolliert hat, welche Sicherheitsprüfungen der Server besteht, Berichte, die du erstellen und aufbewahren kannst, welche Apps auf Geräten genutzt werden, und die Abrechnung. **Audit-Protokoll**, **Sicherheitsprüfungen** und **Berichte** stehen oben; **App-Nutzung** und **Abrechnung** liegen unter **2 weitere anzeigen**.
+Diese Seite behandelt, was die Konsole und der Server aufgezeichnet haben: wer was getan hat, was der Server selbst protokolliert hat, welche Sicherheitsprüfungen der Server besteht, Berichte, die du erstellen und aufbewahren kannst, welche Apps auf Geräten genutzt werden, und die Abrechnung. Im Menü liegen sie unter **Verwalten**: **Berichte und Protokoll** hat **Berichte**, **Audit-Protokoll** und **Server-Ereignisse**, **Überwachung** hat **Sicherheitsprüfungen** und **App-Nutzung**, und **Abrechnung** ist ein eigener Eintrag.
 
 ## Wer es sehen darf {#who-can-see-it}
 
-**Audit-Protokoll**, **Sicherheitsprüfungen**, **Berichte** und **App-Nutzung** brauchen die Berechtigung, das Audit-Protokoll anzusehen. Standardmäßig hat jede Rolle der Konsole sie: Super-Admin, Serveradministrator, Globaler Administrator, Remote-Operator und Betrachter. **Abrechnung** braucht die Berechtigung, die Abrechnung anzusehen, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben. Ein Administrator kann beides ändern und einem Konto ganze Bereiche ausblenden; siehe [Benutzer und Rollen](/docs/people/users-and-roles).
+**Audit-Protokoll**, **Sicherheitsprüfungen**, **Berichte** und **App-Nutzung** brauchen die Berechtigung, das Audit-Protokoll anzusehen. Standardmäßig haben sie Konten mit den Rollen Super-Admin, Serveradministrator, Globaler Administrator und Betrachter; Konten mit der Rolle Remote-Operator nicht. **Abrechnung** braucht die Berechtigung, die Abrechnung anzusehen, die Konten mit den Rollen Super-Admin und Globaler Administrator standardmäßig haben. Ein Administrator kann beides ändern und einem Konto ganze Bereiche ausblenden; siehe [Benutzer und Rollen](/docs/people/users-and-roles).
 
 ## Audit-Protokoll {#audit-log alias=security-and-audit,your-sessions}
 
-Die Seite hat drei Tabs: **Audit-Protokoll**, **Server-Ereignisse** und **Weiterleitung**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
+Das Audit-Protokoll hat drei Tabs: **Audit-Protokoll** und **Server-Ereignisse** unter **Verwalten**, **Berichte und Protokoll**, und **Protokoll-Weiterleitung** unter **Einstellungen**, **Integrationen**. Jeder Tab lädt, wenn du ihn zum ersten Mal öffnest. Das Audit-Protokoll lädt alle 30 Sekunden neu, solange es auf dem Bildschirm ist, und **Aktualisieren** auf den ersten beiden Tabs lädt sie sofort.
 
 ![Das Audit-Protokoll, eingegrenzt auf Einstellungen und Server: neue SIEM-Ziele, die E-Mail-Einstellungen und die längere Aufbewahrung, jeweils mit Zeit](shot:security-audit)
 
@@ -57,9 +57,9 @@ Deine eigenen Anmeldungen an der Konsole stehen auf [Ihr Konto](/docs/people/you
 
 ### Weiterleitung {#forwarding}
 
-Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf; die Aufbewahrung ändern und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
+Wie lange das Audit-Protokoll und die Server-Ereignisse aufbewahrt werden, die Prüfung der Hash-Kette des Audit-Protokolls und die SIEM-Ziele, die jeden Eintrag als Kopie bekommen. Das Menü zeigt sie als **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** Konten, die das Audit-Protokoll ansehen und die Konfiguration des Servers ändern dürfen. **Aufbewahrung** und **Hash-Kette** sieht jeder, der das Audit-Protokoll ansehen darf und die Adresse der Seite öffnet; die Aufbewahrung ändern und **SIEM-Ziele** brauchen die Berechtigung, die Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig haben.
 
-![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
+![Der Tab Protokoll-Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
 
 #### Aufbewahrung {#retention}
 
@@ -153,7 +153,7 @@ Wie du sie änderst, steht in [Konsole, Sitzungen und Logs](/docs/operations/con
 Tickets, Netzwerkprüfungen, Inventar und Alarmen für einen Zeitraum, bietet sie
 als JSON oder CSV an und bewahrt gespeicherte Kopien auf. Unter den Berichten
 folgen dieselben Diagramme unter **Verlauf** wie auf
-[der Übersicht](/docs/console/overview#trends). Siehe [Berichte](/docs/console/reports).
+[der Startseite](/docs/console/overview#trends). Siehe [Berichte](/docs/console/reports).
 
 ## App-Nutzung {#app-usage}
 

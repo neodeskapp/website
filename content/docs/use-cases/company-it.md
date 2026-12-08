@@ -71,7 +71,7 @@ New installs start in the **Managed** join mode: a new RustDesk client
 waits under **Join requests** until someone in IT approves it, so a
 computer can't join just because it knows the server's address.
 Computers that join through an invite link are approved at once. See
-[Join requests](/docs/console/enrollment).
+[Waiting to join](/docs/console/enrollment).
 
 ![Join requests with ten devices waiting and the join mode on the right](shot:registrations)
 

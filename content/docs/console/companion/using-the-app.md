@@ -11,7 +11,7 @@ and tell them when something isn't working. You don't have to set anything
 up.
 
 If your company manages this computer through the Companion, your support
-team can send [fleet tasks](/docs/console/fleet-tasks) without opening a
+team can send [scheduled tasks](/docs/console/fleet-tasks) without opening a
 support session. On a Mac, the Companion can run scripts with your user
 rights and perform compliance scans. Tasks that need administrator rights
 fail and your support team sees the reason.

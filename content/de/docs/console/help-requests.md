@@ -108,7 +108,7 @@ Sitzungen und verschwindet, wenn du keine hast.
 ## Benachrichtigungen und E-Mail {#notifications-and-mail}
 
 Die Glocke in der oberen Leiste listet neue Hilfeanfragen für Konten mit
-**Support-Chat beantworten**, ein Klick auf eine öffnet **Hilfeanfragen**. Die [Übersicht](/docs/console/overview) kann
+**Support-Chat beantworten**, ein Klick auf eine öffnet **Hilfeanfragen**. Die [Startseite](/docs/console/overview) kann
 die offenen in einem Widget zählen.
 
 Die Konsole schickt außerdem für jede neue Hilfeanfrage eine E-Mail. Sie geht

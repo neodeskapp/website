@@ -34,7 +34,7 @@ Geräte ohne Organisation keine Richtlinie bekommen. **Geräte in diese
 Organisation aufnehmen** öffnet den Tab **Geräte** der Organisation. Ein
 Computer kommt auch in eine Organisation, wenn er mit einem Token beitritt,
 das unter **Richtlinien** eine nennt; siehe
-[Beitrittsanfragen](/docs/console/enrollment).
+[Warten auf Beitritt](/docs/console/enrollment).
 
 ## Regel festlegen {#set-a-rule}
 

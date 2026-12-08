@@ -194,7 +194,7 @@ starts with the customer or location filled in. See
   search.
 - A [group](/docs/console/devices#groups) can take in the devices whose fields
   match conditions.
-- [Fleet tasks](/docs/console/fleet-tasks#tasks) can run on the devices whose
+- [Scheduled tasks](/docs/console/fleet-tasks#tasks) can run on the devices whose
   field has a value.
 - [Reports](/docs/console/reports#device-fields-in-reports) add fields as
   columns and group devices by a field.

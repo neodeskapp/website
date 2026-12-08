@@ -1,17 +1,16 @@
 ---
-title: Fleet tasks
+title: Scheduled tasks
 description: Run scripts, installs and updates on many computers, hand out printers and drives, chain steps into workflows and scan computers for security gaps.
 order: 16
 icon: deployed_code
 related: /docs/console/alerts-and-automation, /docs/console/inventory, /docs/people/organizations
 ---
 
-**Fleet tasks**, under **Devices** in the sidebar, among the pages behind
-**Show N more**, does work on many computers at once. It has four tabs: **Resources**, **Tasks**,
+**Scheduled tasks**, under **Manage**, **Rules**, does work on many computers at once. It has four tabs: **Resources**, **Tasks**,
 **Workflows** and **Compliance**.
 
-The page needs **Manage organization devices**, which Global admin and Remote
-operator have by default, besides Super admin and Administrator.
+The page needs **Manage organization devices**, which Super admin, Administrator
+and Global admin have by default.
 
 ## How the work reaches a computer
 
