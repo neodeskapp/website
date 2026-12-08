@@ -13,7 +13,7 @@ The heading says how many devices there are and how many of them are online. Sta
 
 To get a client onto a new computer, click **Add a computer** above the list: it makes an invite link that installs the client and joins the computer to this server. See [Add a computer](/docs/console/add-a-computer).
 
-On a server without devices the list says "No devices yet." Accounts that may approve devices get two ways to the first one below it: **Add a computer**, and **Approve new computers under Join requests**, where RustDesk clients wait in the **Managed** join mode. The **Devices** section of **Overview** shows the same.
+On a server without devices the list says "No devices yet." Accounts that may approve devices get two ways to the first one below it: **Add a computer**, and **Approve new computers under Devices, Waiting to join**, where RustDesk clients wait in the **Managed** join mode. The **Devices** section of **Home** shows the same.
 
 ## Searching
 

@@ -22,7 +22,7 @@ Every account can change its overview. The console saves the layout on the serve
 1. Click **Customize** above the widgets. Each widget gets a bar with its name and its controls.
 2. Move a widget with **Move earlier** and **Move later**, or drag it by its bar with the mouse.
 3. Open the menu on the bar to set the width (**A third**, **Half**, **Two thirds** or **Full width**), to open **Settings**, or to **Remove** the widget.
-4. Click **Add widget** to add one. The list has the widgets **From the overview** and **Your own** ones.
+4. Click **Add widget** to add one. The list has the widgets **From Home** and **Your own** ones.
 5. Click **Done** to save. **Cancel** asks before it throws your changes away.
 
 In **Settings**, **Title** replaces the widget's name; leave it empty to keep the name. Some widgets have more settings, see below. **Trends** is two thirds or the whole row wide, since its charts need the space. On a phone the widgets sit in one column, whatever their width.
@@ -82,7 +82,7 @@ This section shows how many devices the server knows, for example "30 devices in
 
 Each number is a link to the device list with the matching status filter. **Open the device list** opens [the device list](/docs/console/devices) without a filter.
 
-On a server without devices the section says "No devices yet." instead of the bar. Accounts that may approve devices get **Add a computer** and **Approve new computers under Join requests** below it.
+On a server without devices the section says "No devices yet." instead of the bar. Accounts that may approve devices get **Add a computer** and **Approve new computers under Devices, Waiting to join** below it.
 
 Accounts that may not see devices don't get this section.
 
@@ -133,4 +133,4 @@ The last section shows whether the parts of the server run:
 
 **Ports** is folded. Open it to see the ports the server listens on: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** and **Client API (HTTP)**. What each port is for is explained in [Ports](/docs/operations/ports).
 
-Accounts that may change server settings also get **Open server status**, which opens [Server status](/docs/operations/server-status) under **Settings**, **Server**.
+Accounts that may change server settings also get **Open Settings, Server, Status**, which opens [Server status](/docs/operations/server-status) under **Settings**, **Server**.
