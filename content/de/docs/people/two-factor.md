@@ -8,7 +8,7 @@ Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr:
 
 ## Einschalten {#turn-it-on}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste, wähle **Dein Konto** und gehe zu **Zwei-Faktor-Anmeldung**. Siehe [Dein Konto](/docs/people/your-account).
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs, wähle **Dein Konto** und gehe zu **Zwei-Faktor-Anmeldung**. Siehe [Dein Konto](/docs/people/your-account).
 2. Klicke auf **Zwei-Faktor-Anmeldung einrichten**.
 3. Installiere eine Authenticator-App auf deinem Handy, falls du noch keine hast.
 4. Scanne den QR-Code mit der App. Klappt das Scannen nicht, tippe stattdessen den Wert unter **Manueller Schlüssel** in die App ein.
@@ -17,7 +17,7 @@ Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr:
 
 ![Zwei-Faktor-Anmeldung unter Dein Konto während der Einrichtung: die drei Schritte, der QR-Code und der manuelle Schlüssel (beide hier verdeckt), das Feld für den Code und Prüfen und einschalten](shot:two-factor-setup)
 
-Der Bereich zeigt jetzt **Zwei-Faktor-Anmeldung ist aktiv**. Admins sehen dasselbe in der Spalte **Zwei-Faktor-Anmeldung** auf der Seite **Benutzer**. Das Einschalten meldet die anderen Browser deines Kontos ab; der, den du benutzt hast, bleibt angemeldet.
+Der Bereich zeigt jetzt **Zwei-Faktor-Anmeldung ist aktiv**. Admins sehen dasselbe in der Spalte **Zwei-Faktor-Anmeldung** auf der Seite **Personen**. Das Einschalten meldet die anderen Browser deines Kontos ab; der, den du benutzt hast, bleibt angemeldet.
 
 In der App heißt der neue Eintrag NeoDesk, gefolgt von deinem Benutzernamen. Jede App für zeitbasierte Codes funktioniert: Die Codes haben sechs Ziffern und wechseln alle 30 Sekunden.
 
@@ -58,7 +58,7 @@ Das löscht den Schlüssel und die Wiederherstellungscodes und meldet die andere
 
 Hat jemand sowohl das Handy als auch die Wiederherstellungscodes verloren, nimmt ein Admin die Zwei-Faktor-Anmeldung von diesem Konto:
 
-1. Öffne **Personen**, dann **Benutzer**.
+1. Öffne **Verwalten**, **Personen**.
 2. Wähle im Menü der Zeile der Person unter **Anmeldesicherheit** den Eintrag, den es zeigt, und bestätige:
    - **Zwei-Faktor-Anmeldung ausschalten…**, wenn nichts die Zwei-Faktor-Anmeldung von der Person verlangt. Sie meldet sich nur mit dem Passwort an, bis sie die Zwei-Faktor-Anmeldung wieder einrichtet.
    - **Zwei-Faktor-Anmeldung zurücksetzen…**, wenn sie von ihr verlangt wird, für alle (siehe [Zur Pflicht machen](#make-it-mandatory)) oder für diese Person. Sie richtet sie bei ihrer nächsten Anmeldung an der Konsole mit dem neuen Handy wieder ein.
@@ -120,7 +120,7 @@ Ab dann richtet ein Passwortkonto ohne Zwei-Faktor-Anmeldung sie direkt nach dem
 
 Solange das Konto keine Zwei-Faktor-Anmeldung hat, lehnt der RustDesk-Client es mit „Two-factor sign-in is required for this account. Sign in to the web console once to set it up.“ ab. Personen können die Zwei-Faktor-Anmeldung für ihr eigenes Konto weiterhin ausschalten, und ihre nächste Anmeldung an der Konsole verlangt dann wieder die Einrichtung.
 
-Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Benutzer** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder der Einstellung für alle.
+Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Personen** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder der Einstellung für alle.
 
 Die Einstellung gilt nicht für Verzeichnis- und Single-Sign-on-Konten; die bleiben ihrem Verzeichnis oder Identitätsanbieter überlassen. Sie gilt auch nicht für Konten mit Pro-Lizenz: Diese können sich nicht an der Konsole anmelden, wo die Einrichtung stattfindet, und melden sich deshalb weiter mit ihrem Passwort im RustDesk-Client an.
 

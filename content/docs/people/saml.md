@@ -17,7 +17,7 @@ The console's SAML addresses are built from its address: **Console address** und
 
 ## Where it is set
 
-Open **Settings**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Single sign-on**. SAML is the part below OIDC, and **Password sign-in** follows it. Both are there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
 
 ## Register the console at the provider
 
@@ -77,7 +77,7 @@ When the test fails, it shows the reason the console refused the answer.
 
 ## What people see
 
-The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
+The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the People page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
 
 ![The sign-in page with the password form, Sign in with a passkey and, below it, the SAML button Sign in with Fernhill IT](shot:saml-sign-in)
 
@@ -89,13 +89,13 @@ The sign-in must finish within 10 minutes of the click, in the same browser.
 | You have no account in this console yet. Ask an administrator to add one, or to let single sign-on make accounts. | **Make an account at the first sign-in** is off and there is no SAML account of that name. |
 | Sign-in through your organisation is turned off on this server. | **Sign in with SAML** is off. |
 | This name belongs to an account that signs in with a password or through the directory, so single sign-on cannot sign you in. Ask an administrator. | A password, directory or OIDC account with the same name exists. SAML never takes over such an account. |
-| This account is disabled. Ask an administrator. | The account is disabled on the Users page. |
+| This account is disabled. Ask an administrator. | The account is disabled on the People page. |
 
 In NeoDesk Desktop, SAML accounts use **Sign in with NeoDesk**: it opens the console in the browser, the person signs in there through the provider and clicks **Allow**. See [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser). NeoDesk Desktop's own password form refuses SAML accounts.
 
 ## Turn off password sign-in
 
-Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
+Once single sign-on works, a super admin can turn password sign-in off for everyone, under **Settings**, **Sign-in**, **Single sign-on**, **Password sign-in**. Then nobody signs in with a password, in the console, in NeoDesk Desktop or through the API's sign-in. Directory (LDAP) accounts are included, since they sign in with a password too. People sign in through the identity provider, with SAML or OIDC, or with a [passkey](/docs/people/passkeys), which keeps working unless you turn passkeys off separately. People already signed in stay signed in, and API tokens keep working.
 
 The button is open only when all of these are true:
 
@@ -105,7 +105,7 @@ The button is open only when all of these are true:
 
 Otherwise the page says which one is missing. Before the switch, the page shows the way back in: the command below. The console asks before it turns password sign-in off and names that command again.
 
-![Settings, Password sign-in: the warning that only someone with a shell on the server gets everyone back in, the command neodesk-server password-sign-in on, and the button to turn password sign-in off](shot:settings-password-sign-in)
+![Settings, Sign-in, Single sign-on, Password sign-in: the warning that only someone with a shell on the server gets everyone back in, the command neodesk-server password-sign-in on, and the button to turn password sign-in off](shot:settings-password-sign-in)
 
 No account keeps a password sign-in while it is off; there is no break-glass account. Passwords stay stored, and work again when password sign-in is turned back on. `reset-password` still sets a password, but it only works for signing in once password sign-in is on again.
 

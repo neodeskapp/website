@@ -12,11 +12,11 @@ Ein Passkey kann in einem Passwortmanager oder im Konto deines Handys liegen (ei
 
 Browser bieten Passkeys nur auf einer sicheren Seite mit einem Hostnamen an. Die Konsole arbeitet mit ihnen, wenn du sie unter einem Hostnamen mit HTTPS öffnest, zum Beispiel `https://desk.example.com`. Unter einer IP-Adresse oder über einfaches HTTP an jeder Adresse außer `localhost` sagt die Konsole, dass Passkeys die Konsole unter einem Hostnamen mit HTTPS brauchen, und bietet keine an. Wie du die Konsole hinter HTTPS stellst, steht unter [Reverse-Proxy und TLS](/docs/operations/reverse-proxy-tls).
 
-Ein Passkey gehört zu dem Hostnamen, unter dem er erstellt wurde. Hat ein Admin die Adresse der Konsole gesetzt (**Konsolenadresse** unter **Einstellungen**, **Single Sign-on**, oder `PANEL_PUBLIC_URL`), werden Passkeys für diesen Hostnamen erstellt, und die Konsole lehnt Passkeys unter jeder anderen Adresse ab, unter der sie erreicht wird. Zieht die Konsole später auf einen anderen Hostnamen um, funktionieren die vorher erstellten Passkeys dort nicht mehr: Füge unter der neuen Adresse neue hinzu.
+Ein Passkey gehört zu dem Hostnamen, unter dem er erstellt wurde. Hat ein Admin die Adresse der Konsole gesetzt (**Konsolenadresse** unter **Einstellungen**, **Anmeldung**, **Single Sign-on**, oder `PANEL_PUBLIC_URL`), werden Passkeys für diesen Hostnamen erstellt, und die Konsole lehnt Passkeys unter jeder anderen Adresse ab, unter der sie erreicht wird. Zieht die Konsole später auf einen anderen Hostnamen um, funktionieren die vorher erstellten Passkeys dort nicht mehr: Füge unter der neuen Adresse neue hinzu.
 
 ## Einen Passkey hinzufügen {#add-a-passkey}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste, wähle **Dein Konto** und gehe zu **Passkeys und Sicherheitsschlüssel**. Siehe [Dein Konto](/docs/people/your-account).
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs, wähle **Dein Konto** und gehe zu **Passkeys und Sicherheitsschlüssel**. Siehe [Dein Konto](/docs/people/your-account).
 2. Klicke auf **Passkey hinzufügen**.
 3. Gib ihm einen **Namen**, an dem du ihn erkennst, etwa „Arbeitslaptop“ oder „YubiKey“.
 4. Gib dein **Passwort** ein und klicke auf **Passkey hinzufügen**.
@@ -58,7 +58,7 @@ Muss deine Rolle sich mit einem Passkey anmelden, behält die Konsole deinen let
 
 ## Wenn jemand seine Passkeys verloren hat {#when-someone-has-lost-their-passkeys}
 
-Ein Admin mit **Anmeldesicherheit von Benutzern verwalten** öffnet **Personen**, **Benutzer** und wählt im Menü der Zeile der Person unter **Anmeldesicherheit** **Zwei-Faktor-Anmeldung zurücksetzen…** oder **Zwei-Faktor-Anmeldung ausschalten…**. Beides entfernt die Passkeys der Person zusammen mit dem Schlüssel der Authenticator-App und den Wiederherstellungscodes, beendet ihre Konsolensitzungen und schickt ihr eine Mail. Die Seite der Person listet ihre Passkeys mit Namen und dem Zeitpunkt der letzten Nutzung.
+Ein Admin mit **Anmeldesicherheit von Benutzern verwalten** öffnet **Verwalten**, **Personen** und wählt im Menü der Zeile der Person unter **Anmeldesicherheit** **Zwei-Faktor-Anmeldung zurücksetzen…** oder **Zwei-Faktor-Anmeldung ausschalten…**. Beides entfernt die Passkeys der Person zusammen mit dem Schlüssel der Authenticator-App und den Wiederherstellungscodes, beendet ihre Konsolensitzungen und schickt ihr eine Mail. Die Seite der Person listet ihre Passkeys mit Namen und dem Zeitpunkt der letzten Nutzung.
 
 Für einen Admin, der aus jedem Konto ausgesperrt ist, entfernt der Befehl zum Zurücksetzen des Passworts auf dem Server mit `--reset-two-factor` auch die Passkeys des Kontos; siehe [Wenn der einzige Admin ausgesperrt ist](/docs/people/two-factor#if-the-only-admin-is-locked-out).
 

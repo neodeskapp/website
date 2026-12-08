@@ -6,9 +6,9 @@ order: 7.5
 
 Der Chat hat zwei Bereiche. **Support** hat eine Unterhaltung pro Computer, mit
 der Person, die daran sitzt. **Team** hat deine Unterhaltungen mit Kollegen. Du
-öffnest ihn in der Seitenleiste unter **Support**, **Chat**, oder über den
-Chat-Knopf in der oberen Leiste. Der öffnet denselben Chat als Bereich über der
-Seite, auf der du gerade bist.
+öffnest ihn unter **Support**, **Chat**. Der Knopf **Chat** eines Geräts und
+ein Klick auf eine Chat-Benachrichtigung öffnen denselben Chat als Bereich über
+der Seite, auf der du gerade bist.
 
 ![Die Chat-Seite mit Support: links der Posteingang mit den Filtern Offen, Meine und Abgeschlossen, rechts eine Unterhaltung mit einem Computer](shot:chat)
 
@@ -196,11 +196,10 @@ auf eine Nachricht, um ihre Unterhaltung an dieser Stelle zu öffnen.
 
 ## Der Chat-Bereich und Benachrichtigungen {#the-panel-and-notifications}
 
-Der Chat-Knopf in der oberen Leiste öffnet den Chat als Bereich über der Seite,
-auf der du bist, und **Chat-Seite öffnen** bringt dieselbe Stelle auf die
-Chat-Seite. Der Knopf zeigt, wie viele Nachrichten du noch nicht gelesen hast,
-ebenso **Chat** in der Seitenleiste, die Reiter **Support** und **Team** und der
-Titel des Browser-Tabs.
+Der Chat-Bereich öffnet sich über der Seite, auf der du bist, und
+**Chat-Seite öffnen** bringt dieselbe Stelle auf die Chat-Seite. **Chat** im
+Menü zeigt, wie viele Nachrichten du noch nicht gelesen hast, ebenso die Reiter
+**Support** und **Team** und der Titel des Browser-Tabs.
 
 Das Menü oben rechts auf der Chat-Seite und im Chat-Bereich,
 **Chat-Benachrichtigungen**, hat drei Schalter für dein Konto:
@@ -224,8 +223,7 @@ die Unterhaltung öffnet. Sie nutzt den Namen, das Logo und die Akzentfarbe
 deines Servers, und jede Person bekommt sie in der Sprache ihres Kontos. Pro
 Wartezeit gibt es eine Mail; eine Antwort aus der Konsole beendet das Warten.
 
-Die Konsole schickt sie über den Mailserver unter **Einstellungen**,
-**E-Mail**; siehe [E-Mail-Einstellungen](/docs/console/settings/email).
+Die Konsole schickt sie über den Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**; siehe [E-Mail-Einstellungen](/docs/console/settings/email).
 
 Die [Benachrichtigungskanäle](/docs/console/settings/notification-channels),
 die unter **Benachrichtigungskanäle** in den

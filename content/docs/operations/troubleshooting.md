@@ -179,14 +179,14 @@ Behind a reverse proxy without `TRUST_PROXY`, all people share the proxy's addre
 
 ## Clients show "not ready" or cannot connect
 
-- Compare the client's ID server and Key with **Client setup** on the **Overview**. **What clients get now** under **Settings**, **General** shows the same addresses, but not the key. See [Connect a client](/docs/getting-started/connect-a-client).
+- Compare the client's ID server and Key with **Client setup** on **Home**. **What clients get now** under **Settings**, **Server**, **General** shows the same addresses, but not the key. See [Connect a client](/docs/getting-started/connect-a-client).
 - Make sure the client's network reaches port 21116 over TCP and UDP, and 21115.
-- In the `managed` and `locked` join modes, a new device cannot register until someone approves it under **Join requests**. A new install starts in `managed`. The log shows `Rejected new peer <id> from <address> (enrollment policy)`. See [Join requests](/docs/console/enrollment).
+- In the `managed` and `locked` join modes, a new device cannot register until someone approves it under **Waiting to join**. A new install starts in `managed`. The log shows `Rejected new peer <id> from <address> (enrollment policy)`. See [Waiting to join](/docs/console/enrollment).
 - `Rate limited RegisterPk for new peer` in the log means more than `SIGNAL_RATE_LIMIT_PER_IP` new devices (20 a minute) registered from one address. Raise it when many devices share a public address.
 - If the server lost its key file, it made a new key, and clients with the old one cannot connect. Restore the old key file or give clients the new key; see [why the key file matters](/docs/operations/backup#why-the-key-file-matters).
 - A RustDesk client shows online in the console, but without host name, user or OS, or signing in from it fails: its **API server** names the wrong address or port. Set it to `http://<server-address>:21121` in the client's network settings. Left empty, the stock RustDesk client calls port 21114 on the ID server's address. Every install type answers there once the port is open: Docker publishes it, and the Linux and Windows installers open it in the firewall. An install made by an older installer opens it when you run the installer again, or add the rule for 21114/tcp by hand. See [the API port](/docs/operations/ports#the-api-port-on-linux-and-windows).
 - The first time a client registers after the server started, the log shows `[signal] New peer registered: <id> from <address>`.
-- `Rejected outbound from <address> (... reason=...)` names why the server refused to start a session for the computer that asked. `initiator_pending_enrollment`: it waits under **Join requests**. `initiator_not_registered`: no device registered with this server from that address. `initiator_banned`: the device is banned. `initiator_ambiguous_same_nat`: several devices share the public address of the computer that asked, as in an office behind one router, and the server can't tell which one it is. The client then shows "ID does not exist". Setting `ALLOW_SHARED_NAT_INITIATOR=Y` lets a computer at such an address start sessions anyway, without the server knowing which device asked; see [Configuration](/docs/operations/configuration).
+- `Rejected outbound from <address> (... reason=...)` names why the server refused to start a session for the computer that asked. `initiator_pending_enrollment`: it waits under **Waiting to join**. `initiator_not_registered`: no device registered with this server from that address. `initiator_banned`: the device is banned. `initiator_ambiguous_same_nat`: several devices share the public address of the computer that asked, as in an office behind one router, and the server can't tell which one it is. The client then shows "ID does not exist". Setting `ALLOW_SHARED_NAT_INITIATOR=Y` lets a computer at such an address start sessions anyway, without the server knowing which device asked; see [Configuration](/docs/operations/configuration).
 - A computer that was set up again or reset can come back with its old ID and a new key. The log shows `[signal] PK mismatch for <id>`, and the console shows the device offline with a **New key** notice on its **Overview** tab. Approve the new key or delete the device; see [A reinstalled or reset computer](/docs/console/add-a-computer#a-reinstalled-or-reset-computer).
 - After a move from a RustDesk server, see [Move from a RustDesk server](/docs/getting-started/migrate-from-rustdesk).
 
@@ -211,7 +211,7 @@ To make a new pair, stop the server, move both files away and start it again: wi
 
 When two devices cannot connect directly, the server tells both to meet at its relay. The address it gives them is the first of these that is set:
 
-1. **Public relay server** under **Settings**, **General**. The server takes a saved value at once, and its log says `Relay for devices: <address>, the public relay server of the console's settings` at start.
+1. **Public relay server** under **Settings**, **Server**, **General**. The server takes a saved value at once, and its log says `Relay for devices: <address>, the public relay server of the console's settings` at start.
 2. `RELAY_SERVERS`.
 3. The public address the server detected, else its LAN address.
 
@@ -252,7 +252,7 @@ Signed out right after signing in:
 - With `HTTPS_ENABLED=true` and a certificate, the plain port only redirects to the console's own HTTPS port, and a proxy that sends requests to the plain port gets no console. Behind a proxy, see [Secure cookies](/docs/operations/reverse-proxy-tls#secure-cookies).
 - A new session secret signs everyone out. Without `SESSION_SECRET` the console keeps it in its data folder, so a lost `neodesk-console-data` volume makes a new one.
 
-Client setup, QR codes or install commands show the wrong address: without settings of its own, the console takes the host from `PANEL_PUBLIC_HOST`, from its API address, or from the address the browser used. Enter the addresses under **Public client endpoints** in **Settings**, **General**; see [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
+Client setup, QR codes or install commands show the wrong address: without settings of its own, the console takes the host from `PANEL_PUBLIC_HOST`, from its API address, or from the address the browser used. Enter the addresses under **Public client endpoints** in **Settings**, **Server**, **General**; see [Check the addresses clients get](/docs/operations/reverse-proxy-tls#check-the-addresses-clients-get).
 
 ## Docker: the container does not stay up
 

@@ -13,11 +13,11 @@ A passkey can live in a password manager or your phone's account (a synced passk
 
 Browsers offer passkeys only on a secure page with a host name. The console works with them when you open it at a host name over HTTPS, for example `https://desk.example.com`. At an IP address, or over plain HTTP at any address but `localhost`, the console says that passkeys need the console at a host name over HTTPS, and offers none. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls) to put the console behind HTTPS.
 
-A passkey belongs to the host name it was made at. When an administrator has set the console's address (**Console address** under **Settings**, **Single sign-on**, or `PANEL_PUBLIC_URL`), passkeys are made for that host name, and the console refuses passkeys at any other address it is reached at. If the console moves to another host name later, the passkeys made before stop working there: add new ones at the new address.
+A passkey belongs to the host name it was made at. When an administrator has set the console's address (**Console address** under **Settings**, **Sign-in**, **Single sign-on**, or `PANEL_PUBLIC_URL`), passkeys are made for that host name, and the console refuses passkeys at any other address it is reached at. If the console moves to another host name later, the passkeys made before stop working there: add new ones at the new address.
 
 ## Add a passkey
 
-1. Open the account menu at the end of the top bar, choose **Your account** and go to **Passkeys and security keys**. See [Your account](/docs/people/your-account).
+1. Open the account menu at the bottom of the menu rail, choose **Your account** and go to **Passkeys and security keys**. See [Your account](/docs/people/your-account).
 2. Click **Add passkey**.
 3. Give it a **Name** you will recognise, such as "Work laptop" or "YubiKey".
 4. Enter your **Password** and click **Add passkey**.
@@ -59,7 +59,7 @@ When your role must sign in with a passkey, the console keeps your last one: add
 
 ## When someone has lost their passkeys
 
-An administrator with **Manage sign-in security of users** opens **People**, **Users**, and in the person's row menu, under **Sign-in security**, chooses **Reset two-factor sign-in…** or **Turn off two-factor sign-in…**. Both remove the person's passkeys together with the authenticator app's key and the recovery codes, end their console sessions, and mail them. The person's page lists their passkeys by name, with when each was last used.
+An administrator with **Manage sign-in security of users** opens **Manage**, **People**, and in the person's row menu, under **Sign-in security**, chooses **Reset two-factor sign-in…** or **Turn off two-factor sign-in…**. Both remove the person's passkeys together with the authenticator app's key and the recovery codes, end their console sessions, and mail them. The person's page lists their passkeys by name, with when each was last used.
 
 For an administrator locked out of every account, the server's password reset command with `--reset-two-factor` also removes the account's passkeys; see [If the only admin is locked out](/docs/people/two-factor#if-the-only-admin-is-locked-out).
 

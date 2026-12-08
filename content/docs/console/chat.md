@@ -7,8 +7,8 @@ icon: chat
 
 The chat has two sections. **Support** holds one conversation per computer,
 with the person who sits at it. **Team** holds your conversations with
-colleagues. Open it under **Support**, **Chat** in the sidebar, or from the chat
-button in the top bar, which opens the same chat in a panel over the page you
+colleagues. Open it under **Support**, **Chat**. The **Chat** button of a device and a
+click on a chat notification open the same chat in a panel over the page you
 are on.
 
 ![The chat page with Support open: the inbox with the filters Open, Mine and Closed on the left, and a conversation with a computer on the right](shot:chat)
@@ -185,10 +185,10 @@ conversation at that message.
 
 ## The panel and notifications
 
-The chat button in the top bar opens the chat in a panel over the page you are
-on, and **Open the chat page** takes the same place to the chat page. The button
-shows how many messages you haven't read, and so do **Chat** in the sidebar, the
-**Support** and **Team** tabs and the browser tab's title.
+The chat panel opens over the page you are on, and **Open the chat page** takes
+the same place to the chat page. **Chat** in the menu shows how many messages
+you haven't read, and so do the **Support** and **Team** tabs and the browser
+tab's title.
 
 The menu at the top right of the chat page and the panel, **Chat
 notifications**, has three switches for your account:
@@ -211,7 +211,7 @@ button to open the conversation. It uses your server's name, logo and accent
 colour, and each recipient gets it in the language of their account. There is
 one mail per wait; an answer from the console ends the wait.
 
-The console sends it through the mail server under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
+The console sends it through the mail server under **Settings**, **Mail and notifications**, **Email**; see [Email settings](/docs/console/settings/email).
 
 The [notification channels](/docs/console/settings/notification-channels)
 ticked under **Notification channels** in the

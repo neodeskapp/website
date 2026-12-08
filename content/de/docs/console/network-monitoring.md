@@ -4,19 +4,20 @@ description: Den Server Hosts anpingen, Ports testen und Webadressen abrufen las
 order: 18
 ---
 
-**Netzwerküberwachung** unter **Geräte** in der Seitenleiste, bei den Seiten
-hinter **N weitere anzeigen**, beobachtet Hosts und Ports, die du hinzufügst,
+Die Netzwerküberwachung, **Netzwerk** unter **Verwalten**, **Überwachung**,
+beobachtet Hosts und Ports, die du hinzufügst,
 etwa den Router im Büro, einen Dateiserver oder eine Website. Die Prüfungen
 laufen auf dem Server. Ein Ziel muss also vom Server aus erreichbar sein, nicht
 von deinem Computer aus.
 
-![Die Seite Netzwerküberwachung mit vier Zielen, die erreichbar, nicht erreichbar oder pausiert sind, daneben die automatischen Prüfungen und die Antwortzeiten eines Ziels](shot:network-monitoring)
+![Überwachung, Netzwerk mit vier Zielen, die erreichbar, nicht erreichbar oder pausiert sind, daneben die automatischen Prüfungen und die Antwortzeiten eines Ziels](shot:network-monitoring)
 
 Wer was darf:
 
-- **Geräte anzeigen**: die Ziele, ihren Verlauf und den Stand der Überwachung
-  sehen.
-- **Mit Geräten verbinden**: **Jetzt prüfen**.
+- **Metriken anzeigen**: die Seite öffnen, die Ziele, ihren Verlauf und den
+  Stand der Überwachung sehen.
+- **Mit Geräten verbinden**, zusammen mit **Metriken anzeigen**:
+  **Jetzt prüfen**.
 - **Servereinstellungen ändern**: Ziele hinzufügen, bearbeiten und löschen und
   die Überwachung starten und beenden.
 

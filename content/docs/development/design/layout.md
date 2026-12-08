@@ -5,16 +5,18 @@ order: 4
 icon: view_quilt
 ---
 
-The console has a sidebar, a top bar and the page beside them. The sizes are
+The console has a menu of two columns, a top bar and the page beside them. The sizes are
 tokens in `web-ui/src/lib/styles/tokens.css`.
 
 ## The frame
 
 | Token | Value | What it is |
 |---|---|---|
-| `--sidebar-w` | 232 px | The sidebar |
-| `--topbar-h` | 48 px | The top bar |
-| `--page-pad` | 24 px, 16 px up to 640 px | The space around a page's content |
+| `--rail-w` | 76 px | The rail with the areas |
+| `--nav-w` | 204 px | The entry list beside the rail |
+| `--topbar-h` | 52 px | The top bar |
+| `--bottom-nav-h` | 58 px | The bar with the areas at the bottom of a phone screen |
+| `--page-pad` | 40 px, 24 px up to 1099 px, 16 px up to 767 px | The space around a page's content |
 | `--measure` | 640 px | The width of running text |
 | `--content-max` | 1600 px | The widest a page's content gets |
 | `--side-w` | 360 px | A side column beside the content |
@@ -112,7 +114,7 @@ it, or a footer the keyboard covers.
 [Writing for the interface](/docs/development/design/writing) has the rules
 and the glossary. Four more for dialogs and pages:
 
-- **Name things by what they do.** "Single sign-on", "Join requests". Don't
+- **Name things by what they do.** "Single sign-on", "Waiting to join". Don't
   name them by how they are built ("OIDC / OAuth2 (SSO)", "registrations").
 - **Say what happened and what to do.** "Nothing matches "abc". Try fewer or
   other words." Don't write "No results." alone.

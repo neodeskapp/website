@@ -75,7 +75,7 @@ own; [Privacy](/docs/project/privacy) lists every host NeoDesk contacts.
 ## NeoDesk and RustDesk
 
 NeoDesk works with the stock RustDesk client from RustDesk's own release
-page. You don't build a custom client. The console's Overview page shows the
+page. You don't build a custom client. The console's home page shows the
 four values a client needs: ID server, relay server, API server and key.
 
 NeoDesk Desktop needs none of them typed in. **Add a computer** on the
@@ -134,7 +134,7 @@ there, such as a public IP address or a domain name.
 3. Add your computers: with NeoDesk Desktop through
    [Add a computer](/docs/console/add-a-computer), or
    [connect a RustDesk client](/docs/getting-started/connect-a-client).
-4. Learn the console, starting with the [Overview page](/docs/console/overview)
+4. Learn the console, starting with the [home page](/docs/console/overview)
    and the [device list](/docs/console/devices).
 
 Before you open the console to the internet, put it behind a reverse proxy with

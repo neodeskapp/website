@@ -8,8 +8,7 @@ icon: confirmation_number
 
 A ticket tracks an issue until it is solved: a title and description, a
 status, a priority with a due time, a category, who handles it, the device it
-is about, comments and files. You find them under **Support**, **Tickets** in
-the sidebar. Your team opens tickets in the console, and the people at
+is about, comments and files. You find them under **Requests**, **Tickets**. Your team opens tickets in the console, and the people at
 computers with [NeoDesk Companion](/docs/console/companion) open them under
 **My tickets**. With [Tickets by email](/docs/console/tickets-by-email) set
 up, a mail to your support address opens one too.

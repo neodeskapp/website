@@ -4,16 +4,19 @@ description: Der Rahmen der Konsole und seine Größen, Abstände zwischen Dinge
 order: 4
 ---
 
-Die Konsole hat eine Seitenleiste, eine obere Leiste und die Seite daneben.
+Die Konsole hat ein Menü aus zwei Spalten, eine obere Leiste und die Seite
+daneben.
 Die Größen sind Tokens in `web-ui/src/lib/styles/tokens.css`.
 
 ## Der Rahmen {#the-frame}
 
 | Token | Wert | Was es ist |
 |---|---|---|
-| `--sidebar-w` | 232 px | Die Seitenleiste |
-| `--topbar-h` | 48 px | Die obere Leiste |
-| `--page-pad` | 24 px, 16 px bis 640 px | Der Raum um den Inhalt einer Seite |
+| `--rail-w` | 76 px | Die schmale Leiste mit den Bereichen |
+| `--nav-w` | 204 px | Die Liste der Einträge neben der schmalen Leiste |
+| `--topbar-h` | 52 px | Die obere Leiste |
+| `--bottom-nav-h` | 58 px | Die Leiste mit den Bereichen unten auf dem Handy |
+| `--page-pad` | 40 px, 24 px bis 1099 px, 16 px bis 767 px | Der Raum um den Inhalt einer Seite |
 | `--measure` | 640 px | Die Breite von Fließtext |
 | `--content-max` | 1600 px | Die größte Breite des Inhalts einer Seite |
 | `--side-w` | 360 px | Eine Seitenspalte neben dem Inhalt |
@@ -122,7 +125,7 @@ verdeckt.
 und das Glossar. Vier mehr für Dialoge und Seiten:
 
 - **Benenne Dinge nach dem, was sie tun.** „Single Sign-on“,
-  „Beitrittsanfragen“. Nicht danach, wie sie gebaut sind („OIDC / OAuth2
+  „Warten auf Beitritt“. Nicht danach, wie sie gebaut sind („OIDC / OAuth2
   (SSO)“, „Registrierungen“).
 - **Sag, was passiert ist und was zu tun ist.** „Nichts passt zu "abc".
   Weniger oder andere Wörter versuchen.“ Nicht nur „Keine Ergebnisse.“

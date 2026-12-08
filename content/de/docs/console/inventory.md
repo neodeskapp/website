@@ -4,10 +4,9 @@ description: Hardware und System jedes Geräts mit Inventarbericht, welche Syste
 order: 17
 ---
 
-**Inventar** unter **Geräte** in der Seitenleiste, bei den Seiten hinter
-**N weitere anzeigen**, listet die Hardware, die Geräte melden. Alle mit
-**Geräte anzeigen** können die Seite öffnen und sehen die Geräte, die ihr
-Gerätezugriff erlaubt.
+**Inventar** unter **Verwalten**, **Überwachung** listet die Hardware, die
+Geräte melden. Alle mit **Geräte anzeigen** und **Metriken anzeigen** können
+die Seite öffnen und sehen die Geräte, die ihr Gerätezugriff erlaubt.
 
 ![Die Seite Inventar: Geräte mit ihrem System und der Auslastung des Arbeitsspeichers, daneben die Betriebssysteme und die Geräte, die fast voll sind](shot:inventory)
 

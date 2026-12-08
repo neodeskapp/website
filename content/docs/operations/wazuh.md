@@ -16,7 +16,7 @@ NeoDesk sends its events to Wazuh, including remote sessions, sign-ins, audit en
 
 ## Connect
 
-Open **Settings › Integrations › Wazuh** and select **Add Wazuh connection**. Choose the whole server or one organization as the scope. You set the scope when you add the connection. You need the `server.config` permission to manage it. An organization connection only sends events for that organization and excludes audit entries and sign-ins.
+Open **Settings**, **Integrations**, **Wazuh** and select **Add Wazuh connection**. Choose the whole server or one organization as the scope. You set the scope when you add the connection. You need the `server.config` permission to manage it. An organization connection only sends events for that organization and excludes audit entries and sign-ins.
 
 ![Wazuh connections in the NeoDesk console, with a file target enabled](shot:wazuh-connections)
 
@@ -80,7 +80,7 @@ To remove a connection yourself, open it and select **Delete**. With the adminis
 
 ### Install from the console
 
-Open the connection under **Settings › Integrations › Wazuh**, run **Test connection**, then select **Install pack** in **Wazuh content pack**. You need NeoDesk's `server.config` permission. The connection's Wazuh API user needs the [permissions above](#create-the-users-yourself). The setup in the console grants them for the manager version it detects. If you upgrade Wazuh to 4.13 or later, run setup again or add `manager:restart` to the API role you created.
+Open the connection under **Settings**, **Integrations**, **Wazuh**, run **Test connection**, then select **Install pack** in **Wazuh content pack**. You need NeoDesk's `server.config` permission. The connection's Wazuh API user needs the [permissions above](#create-the-users-yourself). The setup in the console grants them for the manager version it detects. If you upgrade Wazuh to 4.13 or later, run setup again or add `manager:restart` to the API role you created.
 
 ![The Wazuh content pack in the NeoDesk console](shot:wazuh-pack)
 

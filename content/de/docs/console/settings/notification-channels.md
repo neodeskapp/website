@@ -7,13 +7,13 @@ order: 6
 Ein Benachrichtigungskanal schickt eine kurze Nachricht an einen Chat- oder
 Push-Dienst, wenn auf dem Server etwas passiert: ein Alarm, eine Hilfeanfrage,
 eine Person, die im Chat wartet, ein Gerät, das offline geht. Die Kanäle
-findest du unter **Einstellungen**, **Integrationen**, im Abschnitt
-**Benachrichtigungskanäle** unter den
+findest du unter **Einstellungen**, **E-Mail und Benachrichtigungen**,
+**Benachrichtigungskanäle**, unter den
 [Webhooks](/docs/console/settings/webhooks). Der Tab braucht
 **Servereinstellungen ändern**, das Konten mit den Rollen Super-Admin und
 Serveradministrator standardmäßig haben.
 
-![Der Tab Integrationen mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover](shot:settings-integrations)
+![Benachrichtigungskanäle mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover](shot:settings-integrations)
 
 Jede Zeile zeigt Name und Dienst des Kanals, die Ereignisse, die er bekommt,
 seinen Status und wann zuletzt eine Nachricht durchging oder fehlschlug. Das

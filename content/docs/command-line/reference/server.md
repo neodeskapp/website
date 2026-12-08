@@ -18,7 +18,7 @@ Show the addresses the server gives clients.
 neodesk server addresses [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/server-info`.
+Needs server.config or an admin role; only reads. Calls `GET /api/settings/server-info`.
 
 ## neodesk server containers
 
@@ -100,7 +100,7 @@ Show the versions, the server's status and its paths.
 neodesk server info [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/info`.
+Needs server.config or an admin role; only reads. Calls `GET /api/settings/info`.
 
 ## neodesk server logs
 

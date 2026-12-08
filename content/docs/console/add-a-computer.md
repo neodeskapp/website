@@ -14,7 +14,7 @@ stays open in the console and walks you through the computer's first steps as
 soon as it joins.
 
 You need the **Approve join requests** permission. For a stock RustDesk client,
-use the values under **Devices**, **Add computers**, **Manual setup** instead;
+use the values under **Manage**, **Install**, **Manual setup** instead;
 see [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 
 ## Make an invite
@@ -23,19 +23,19 @@ Open **Add a computer** from one of these places:
 
 - **Devices**, then **All devices**: the **Add a computer** button above the
   list.
-- **Devices**, then **Add computers**, tab **Invites and install links**: the
-  **Add a computer** button.
+- **Manage**, **Install**, tab **Install links**: the **Add a computer**
+  button.
 - The search in the top bar (Ctrl+K): type "add computer" and pick the action
   **Add a computer**.
-- The setup guide on the overview of a new install: the step
+- The setup guide on **Home** of a new install: the step
   **Add your first computer**.
 
 ![The device list with the Add a computer button marked](shot:add-computer-start)
 
-**Add computers** gathers every way a computer gets onto the server, each as a
-tab for the accounts that may use it: **Invites and install links**,
-**Device tokens**, **Pairing codes**, **NeoDesk Companion**, **Silent install** and
-**Manual setup**. **Silent install** installs NeoDesk Companion, the app for the
+**Install** gathers every way a computer gets onto the server, each as a
+tab for the accounts that may use it: **Install links**,
+**Device tokens**, **Pairing codes**, **Companion**, **Silent install**,
+**Server**, **Manual setup** and **Joining rules**. **Silent install** installs NeoDesk Companion, the app for the
 person at the computer, silently on many Windows computers; see
 [NeoDesk Companion](/docs/console/companion).
 
@@ -45,7 +45,7 @@ Every field of the invite is optional:
 |---|---|
 | Name | The name the computer gets in Devices. Empty uses the computer's own name. |
 | Folder | The folder it joins. **Unassigned** puts it in none. |
-| Send to | An email address that gets the link. Shown only when email is set up under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)). |
+| Send to | An email address that gets the link. Shown only when email is set up under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). |
 | Works for | 1 day, 7 days (the default) or 30 days. |
 | Can be used | **Once** (the default), **5 times**, **25 times** or **Until it expires**. Use more than once to set up several computers with one link; leave **Name** empty then. |
 
@@ -82,7 +82,7 @@ says who invited the person and to which server, for example "Sam invited
 you to Acme IT", and has:
 
 - The server's logo at the top, in the server's accent colour. The logo shows
-  when **Settings**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
+  when **Settings**, **Look and brand**, **Branding** ([Branding settings](/docs/console/settings/branding#name-and-logo)) has an image logo that is a PNG, JPEG or GIF
   and the mail can load it over HTTPS. Otherwise the mail shows the server's
   name.
 - One button, **Set up NeoDesk**, in the accent colour.
@@ -193,7 +193,7 @@ This computer's ID is already enrolled on this server. Update NeoDesk on this co
 
 Update NeoDesk on the computer and open the invite again, or delete the device
 for good (see below). The refused join uses up nothing of the invite. It shows
-under **Activity**, **Audit log** as "Join refused: no proof of the computer's
+under **Manage**, **Reports and log**, **Audit log** as "Join refused: no proof of the computer's
 key", with the device and the address. A computer that keeps trying gets one
 entry a minute, which counts the refusals since the last one.
 

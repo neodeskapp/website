@@ -4,7 +4,7 @@ description: Die Zeitzone des Servers für Abrechnung, Wartungsfenster, Berichte
 order: 4
 ---
 
-**Einstellungen**, **Zeit** enthält die Zeitzone des Servers und wie der
+**Einstellungen**, **Server**, **Zeit** enthält die Zeitzone des Servers und wie der
 Server seine Uhr richtig hält. Der Tab braucht **Servereinstellungen ändern**,
 das Konten mit den Rollen Super-Admin und Serveradministrator standardmäßig
 haben.

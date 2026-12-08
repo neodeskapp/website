@@ -6,7 +6,7 @@ icon: video_settings
 related: /docs/console/recordings, /docs/operations/backup
 ---
 
-**Settings**, **Recordings** has two parts: **Who is recorded** for
+**Settings**, **Recording** has two parts: **Who is recorded** for
 accounts with **Set recording rules**, and **Storage** for accounts with
 **Change server settings**. What the recordings are and how to play them is
 on [Session recordings](/docs/console/recordings).
@@ -76,8 +76,8 @@ Desktop and the recordings it makes don't show it.
 
 **In use** shows how many recordings there are and how much they take,
 against the cap. **Check now** writes, reads and removes a small file with
-the saved settings and says what went wrong. Server status, under
-**Recordings**, shows the same usage.
+the saved settings and says what went wrong. **Settings**, **Server**, **Status**,
+under **Recordings**, shows the same usage.
 
 ## The recordings key
 

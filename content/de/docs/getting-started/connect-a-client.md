@@ -1,13 +1,13 @@
 ---
 title: Einen RustDesk-Client verbinden
-description: Trage deinen Server mit den vier Werten von der Seite Übersicht in einen RustDesk-Client ein.
+description: Trage deinen Server mit den vier Werten von der Startseite der Konsole in einen RustDesk-Client ein.
 order: 6
 seoTitle: RustDesk-Client mit deinem NeoDesk-Server verbinden
 ---
 
 Ein RustDesk-Client verbindet sich mit deinem Server, sobald er vier Werte
 kennt: den ID-Server, den Relay-Server, den API-Server und den Schlüssel des
-Servers. Die Konsole zeigt alle vier auf der Seite **Übersicht**. Diese Seite
+Servers. Die Konsole zeigt alle vier auf **Start**. Diese Seite
 erklärt, wo die Werte im Client hingehören und was passiert, wenn der Client
 verbunden ist.
 
@@ -30,12 +30,12 @@ normaler RustDesk-Client ohne eingetragenen ID-Server nutzt dagegen den
 ## Den RustDesk-Client installieren {#install-the-rustdesk-client}
 
 NeoDesk funktioniert mit dem normalen RustDesk-Client. Du bekommst ihn auf der
-Release-Seite von RustDesk auf GitHub; **Übersicht** verlinkt sie unter
+Release-Seite von RustDesk auf GitHub; **Start** verlinkt sie unter
 **RustDesk herunterladen**. Es gibt Versionen für Computer und für Handys.
 
 ## Die vier Werte holen {#get-the-four-values}
 
-Öffne in der Konsole **Geräte**, dann **Übersicht**. Die Seitenspalte
+Öffne in der Konsole **Support**, **Start**. Die Seitenspalte
 **Client-Einrichtung** enthält die Werte:
 
 | Wert | Was es ist |
@@ -45,7 +45,7 @@ Release-Seite von RustDesk auf GitHub; **Übersicht** verlinkt sie unter
 | API-Server | Die vollständige Adresse der API, mit `http://` oder `https://` und dem Port 21121 |
 | Schlüssel | Der öffentliche Schlüssel des Servers. **Anzeigen** blendet ihn ein. |
 
-![Die Seite Übersicht mit der markierten Spalte Client-Einrichtung](shot:client-setup)
+![Die Startseite mit der markierten Spalte Client-Einrichtung](shot:client-setup)
 
 Über den Werten zeigt **Client-Serveradresse** die Adresse, für die sie gebaut
 sind. Prüfe, ob deine Geräte diese Adresse erreichen. Steht dort `localhost`,
@@ -58,11 +58,11 @@ du in diesem Browser-Tab siehst. Die Adresse für alle Clients legst du in den
 Einstellungen unter **Öffentliche Client-Endpunkte** fest, siehe
 [Die Adresse für die Clients festlegen](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 
-**Geräte**, **Computer hinzufügen**, Tab **Manuelle Einrichtung** zeigt
+**Verwalten**, **Installieren**, Tab **Manuelle Einrichtung** zeigt
 dieselben Werte auf einer eigenen Seite; **Serverschlüssel und QR-Code** auf
-**Übersicht** öffnet sie. Dazu kommen die **Konfigurationszeichenfolge**, die alle vier in
+**Start** öffnet sie. Dazu kommen die **Konfigurationszeichenfolge**, die alle vier in
 einer Zeile enthält (dieselbe Zeichenfolge, die **Deploy-String kopieren** auf
-**Übersicht** kopiert), der QR-Code für Handys unter **Handy einrichten** und der
+**Start** kopiert), der QR-Code für Handys unter **Handy einrichten** und der
 Schlüssel als Datei `id_ed25519.pub` unter **Downloads**.
 
 ## Die Werte im Client eintragen {#enter-the-values-in-the-client}
@@ -127,7 +127,7 @@ normale RustDesk-Client hat kein Feld für einen Code, nutze für ihn also die
 vier Werte von oben.
 
 1. Wähle **Mit Code koppeln**. **Serveradresse** ist mit der Client-Adresse aus
-   **Übersicht** ausgefüllt: ein Domainname oder eine IP-Adresse, ohne Port.
+   **Start** ausgefüllt: ein Domainname oder eine IP-Adresse, ohne Port.
 2. Gib dem Code bei Bedarf eine **Bezeichnung**, etwa den Namen des Laptops.
 3. Wähle **Code erstellen**.
 
@@ -137,7 +137,7 @@ und den Code ein. Der Client bekommt dann dieselben Werte wie bei der
 Einrichtung von Hand, und für das Gerät gilt der Beitrittsmodus wie für jedes
 andere.
 
-**Geräte**, **Computer hinzufügen**, Tab **Kopplungscodes** listet die Codes,
+**Verwalten**, **Installieren**, Tab **Kopplungscodes** listet die Codes,
 die noch aktiv sind, und lässt dich einen davon
 widerrufen. Die Schaltfläche **Mit Code koppeln** erscheint nur bei Konten, die
 neue Geräte genehmigen dürfen.
@@ -371,7 +371,7 @@ Was dann passiert, hängt vom Beitrittsmodus des Servers ab:
 - **Offen**: Das Gerät wird sofort aufgenommen und erscheint unter **Geräte**,
   dann **Alle Geräte**.
 - **Verwaltet**: Das Gerät wartet unter **Geräte**, dann
-  **Beitrittsanfragen**. Es kann sich nicht verbinden, bis jemand
+  **Warten auf Beitritt**. Es kann sich nicht verbinden, bis jemand
   **Genehmigen** wählt und ihm einen Namen gibt. Der normale RustDesk-Client
   zeigt währenddessen **Bereit**. Die Anfrage zeigt seinen Namen, sobald der
   Client seine Systeminformationen an den API-Server geschickt hat; bis dahin
@@ -385,14 +385,14 @@ Solange ein normaler Client auf eine Genehmigung oder ein Token wartet, steht
 in seinem Log „Server requires deployment.“, mit der Bitte,
 `rustdesk --deploy --token` mit einem „api_token“ auszuführen. Gemeint ist ein
 Gerätetoken aus
-**Geräte**, **Computer hinzufügen**, **Gerätetokens**, kein API-Token der
+**Verwalten**, **Installieren**, **Gerätetokens**, kein API-Token der
 Konsole. Derselbe Befehl erspart auch im Modus **Verwaltet** das Warten.
 
 Eine neue Installation startet im Modus **Verwaltet**, mit Docker, unter Linux
 und unter Windows. Ein Computer, der mit einer Einladung aus
 **Computer hinzufügen** beitritt, überspringt das Warten in jedem Modus: Er
 wird gleich genehmigt aufgenommen.
-[Beitrittsanfragen](/docs/console/enrollment) erklärt die Modi und wie du
+[Warten auf Beitritt](/docs/console/enrollment) erklärt die Modi und wie du
 sie änderst. Mehr zur Geräteliste steht unter
 [Die Geräteliste](/docs/console/devices).
 
@@ -434,7 +434,7 @@ Zwei-Faktor-Anmeldung einrichten oder ein neues Passwort wählen, sagt die
 Seite das, und der Client wird nicht angemeldet.
 
 Der Link im Browser führt zur Adresse der Konsole: **Konsolenadresse** unter
-**Einstellungen**, **Single Sign-on**, wenn sie gesetzt ist, sonst
+**Einstellungen**, **Anmeldung**, **Single Sign-on**, wenn sie gesetzt ist, sonst
 `PANEL_PUBLIC_URL` oder `PUBLIC_URL` (siehe
 [Konfiguration](/docs/operations/configuration)). Fehlt all das, nimmt der
 Server den Hostnamen, unter dem der Client ihn erreicht hat, mit dem Port der
@@ -476,7 +476,7 @@ Geh diese Punkte der Reihe nach durch:
   Schlüsselpaar des Servers gelöscht, hat der Server ein neues erzeugt, und
   jeder Client braucht den neuen Schlüssel.
 - **API-Server.** Er beginnt mit `http://` oder `https://` und endet mit dem
-  Port, den **Übersicht** zeigt, also 21121. Der eigene Port der Konsole, 3375
+  Port, den **Start** zeigt, also 21121. Der eigene Port der Konsole, 3375
   (5000 bei älteren Installationen), ist der falsche. Bleibt das Feld leer,
   nutzt der Client 21114, und das muss auf dem Server und in jeder Firewall
   davor offen sein. Verbindet sich das Gerät, zeigt in der Konsole aber keinen
@@ -494,7 +494,7 @@ Geh diese Punkte der Reihe nach durch:
   „Diese ID existiert nicht.“). Siehe
   [Fehlersuche](/docs/operations/troubleshooting#clients-show-not-ready-or-cannot-connect).
 - **Genehmigung.** Schau im Modus **Verwaltet** unter
-  **Beitrittsanfragen** nach. Das Gerät kann sich nicht verbinden, bis
+  **Warten auf Beitritt** nach. Das Gerät kann sich nicht verbinden, bis
   jemand es genehmigt, auch wenn der RustDesk-Client **Bereit** zeigt.
 
 [Fehlersuche](/docs/operations/troubleshooting) hilft weiter.

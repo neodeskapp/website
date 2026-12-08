@@ -46,7 +46,7 @@ background service runs; see [Updates](#updates).
 
 ## Fleet tasks
 
-A managed Companion takes [fleet tasks](/docs/console/fleet-tasks) from your
+A managed Companion takes [scheduled tasks](/docs/console/fleet-tasks) from your
 server like NeoDesk Desktop. A Companion installed with the Windows rollout
 installer is managed. Generic incoming-only builds and Quick Support sessions
 cannot take tasks. Update an older managed Companion before assigning it work.
@@ -60,7 +60,7 @@ installation.
 
 ## Deploy it
 
-Open **Devices**, then **Add computers**, tab **Silent install**. The tab needs
+Open **Manage**, **Install**, tab **Silent install**. The tab needs
 the permission **Manage joining**.
 
 ![The Silent install tab with a rollout token filled in, the MSI properties on the right and the silent install command at the bottom](shot:silent-install)
@@ -69,7 +69,7 @@ the permission **Manage joining**.
 
 The token admits the computers to your server in every
 [join mode](/docs/console/enrollment#enrollment-modes), without a stop under
-**Join requests**. The tab shows the command and the download once a token is
+**Waiting to join**. The tab shows the command and the download once a token is
 filled in.
 
 Click **Create rollout token** for a token that many computers join with:
@@ -101,7 +101,7 @@ of its own.
 
 **Download installer** gives a zip, `neodesk-companion-<server-address>.zip`,
 with `neodesk-companion.msi` and `install.cmd`. The MSI is the NeoDesk Companion release your server
-imported on the **NeoDesk Companion** tab; without one, the tab says so and
+imported on the **Companion** tab; without one, the tab says so and
 links there. Under **Processor** you pick x64 or ARM64 when the release has
 both.
 
@@ -209,7 +209,7 @@ waits while a session is open.
 
 - **Your server imports new releases by itself.** It looks for a new
   Companion release on GitHub every six hours, checks its signature and keeps
-  it, as **Import latest release** on the **NeoDesk Companion** tab does. To
+  it, as **Import latest release** on the **Companion** tab does. To
   hold updates back, turn off **Import new releases automatically** on that
   tab; importing by hand still works then. `NEODESK_COMPANION_AUTO_IMPORT=off`
   in the server's configuration keeps the import off, and the tab says so. The tab shows the last check and its
@@ -226,7 +226,7 @@ waits while a session is open.
 
 ### Pilot groups
 
-**Companion update groups** at the end of the **NeoDesk Companion** tab lets
+**Companion update groups** at the end of the **Companion** tab lets
 a few computers test a release before the rest get it.
 
 ![Companion update groups with companion-v0.0.15 pinned for Pilot, no release pinned for Production, and the unassigned Companions on automatic updates](shot:companion-pilot) A Companion is in one
@@ -335,7 +335,7 @@ staff too, when it is enrolled and the console is on HTTPS. See
 Three places decide, in this order:
 
 1. **Session approval** in the [policies](/docs/console/policies) of the computer's organization,
-   under **Rules**, **Policies**, group **Connection**.
+   under **Manage**, **Rules**, **Policies**, group **Connection**.
 2. The computer's own access policy.
 3. **Staff who may connect without asking** in the organization's policies,
    group **Security**, and **Allowed operators** in the computer's access
@@ -404,7 +404,7 @@ the notification appears only in the session of someone who is signed in.
 
 ### In the audit log
 
-Each unattended session shows under **Activity**, **Audit log**:
+Each unattended session shows under **Manage**, **Reports and log**, **Audit log**:
 
 | Entry | When | Details |
 |---|---|---|
@@ -427,7 +427,7 @@ msiexec /x neodesk-companion.msi /qn
 ```
 
 To keep people from removing it, turn off **People can remove the app** in
-the policies of the computers' organization, under **Rules**, **Policies**,
+the policies of the computers' organization, under **Manage**, **Rules**, **Policies**,
 group **Security**. The app then hides its entry from **Installed apps** and
 from Programs and Features and takes its uninstall shortcut out of the Start
 menu. When the switch is on or not set, removing is allowed. An administrator
@@ -447,7 +447,7 @@ one-time admission that is valid for 24 hours, for this one computer, also
 on a **Managed** or **Locked** server. The computer lands in no folder.
 
 The Companion doesn't ask on a computer that has NeoDesk already, and asks only on
-Windows. Turn the offer off under **Settings**, **Quick support**, with
+Windows. Turn the offer off under **Settings**, **Mail and notifications**, **Quick support form**, with
 **Offer to install after quick support**. It is on by default and applies to
 sessions that start after the change.
 
@@ -455,7 +455,7 @@ sessions that start after the change.
 
 - **Messages** in the app is the computer's conversation under **Support**,
   **Chat**. See [Chat](/docs/console/chat).
-- A ticket from the app shows under **Support**, **Tickets**. The picker next
+- A ticket from the app shows under **Requests**, **Tickets**. The picker next
   to the priority, set to **From computers**, lists only these tickets.
 
 ![The tickets list filtered to From computers, with two tickets opened by people at their computers](shot:tickets-from-computers)

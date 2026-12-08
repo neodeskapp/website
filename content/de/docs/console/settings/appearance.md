@@ -4,9 +4,10 @@ description: Standard-Design und Farben der Konsole, Schriften und Hintergrund, 
 order: 1
 ---
 
-**Einstellungen**, **Darstellung** legt fest, wie die Konsole für alle aussieht:
+**Einstellungen**, **Erscheinungsbild und Marke**, **Darstellung** legt fest, wie die Konsole für alle aussieht:
 das Design und seine Farben, die Schriften, der Hintergrund hinter den Seiten
-und eigenes CSS. Jedes Konto kann den Tab öffnen. Ändern braucht **Darstellung
+und eigenes CSS. Konten mit **Servereinstellungen ändern** oder **Darstellung
+und Branding ändern** können den Tab öffnen. Ändern braucht **Darstellung
 und Branding ändern**, das Konten mit den Rollen Super-Admin und Globaler
 Administrator standardmäßig haben.
 
@@ -23,7 +24,7 @@ Hintergrund steht.
 ## Design {#theme}
 
 **Standard-Design** ist, was alle sehen, außer sie wählen für sich selbst Hell
-oder Dunkel in der oberen Leiste oder unter **Dein Konto** (siehe
+oder Dunkel im Kontomenü oder unter **Dein Konto** (siehe
 [Dein Konto](/docs/people/your-account)):
 
 - **System**: hell oder dunkel, je nach Einstellung des Geräts der Person.

@@ -5,7 +5,7 @@ order: 2.5
 related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/users-and-roles
 ---
 
-**Dein Konto** ist eine Seite mit allem, was dein eigenes Konto betrifft. Jedes Konto hat sie. Öffne das Kontomenü, dein Bild oder deine Initialen am Ende der oberen Leiste, und wähle **Dein Konto**.
+**Dein Konto** ist eine Seite mit allem, was dein eigenes Konto betrifft. Jedes Konto hat sie. Öffne das Kontomenü, dein Bild oder deine Initialen unten in der schmalen Leiste des Menüs, und wähle **Dein Konto**.
 
 ![Dein Konto mit den Links zu seinen Teilen oben, darunter Profil mit Mein Status und die E-Mail-Adresse](shot:account)
 
@@ -19,7 +19,7 @@ Die Seite hat diese Teile, und die Links oben springen zu jedem davon:
 - **Angemeldete Geräte**: die Browser und Geräte, auf denen dein Konto angemeldet ist, unten beschrieben.
 - **Letzte Anmeldungen und Sicherheitsereignisse**: die Anmeldungen deines Kontos, Änderungen an Passwort und Zwei-Faktor-Anmeldung und jedes Mal, wenn ein Admin NeoDesk mit deinem Konto angesehen hat, die letzten 50, das Neueste zuerst.
 - **API-Tokens**: deine Tokens für Skripte, die Kommandozeile und KI-Agenten. Diesen Teil haben nur Konten mit der Rolle Super-Admin, Administrator, Globaler Administrator oder Serveradministrator. Siehe [API-Tokens](/docs/command-line/api-tokens).
-- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), dann **Sprache**, **Formate**, **Uhr** und **Zeitzone**, die für dein Konto auf jedem Gerät gelten (siehe [Formate, Uhr und Zeitzone](#formats-clock-and-time-zone)), und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#theme)).
+- **Persönliche Einstellungen**: **Design für diesen Browser** (**Standard der Konsole**, **Hell** oder **Dunkel**), dann **Sprache**, **Formate**, **Uhr** und **Zeitzone**, die für dein Konto auf jedem Gerät gelten (siehe [Formate, Uhr und Zeitzone](#formats-clock-and-time-zone)), und **Barrierefreiheit einstellen** für Kontrast, Textgröße, Bewegung und Farbfilter in diesem Browser. **Standard der Konsole** folgt dem Design unter **Einstellungen**, **Erscheinungsbild und Marke**, **Darstellung** (siehe [Darstellungs-Einstellungen](/docs/console/settings/appearance#theme)).
 
 Das Kontomenü bietet kurze Wege zu einigen davon: **Angemeldete Geräte** öffnet die Liste in einem Seitenfenster, **API-Tokens** öffnet diesen Teil der Seite, und **Design**, **Sprache** und **Barrierefreiheit** ändern dieselben Einstellungen.
 
@@ -53,7 +53,7 @@ Unter der Liste steht, wie viele Sitzungen der Server pro Konto erlaubt. Das Aud
 
 ### Für Admins {#for-administrators}
 
-Ein Konto mit **Benutzer bearbeiten** findet **Angemeldete Geräte…** im Zeilenmenü einer Person auf der Seite **Benutzer**. Es öffnet dieselbe Liste für diese Person, mit **Abmelden** für jeden Eintrag und **Überall abmelden**. Die Anmeldeseite des betroffenen Browsers sagt dann: „Ein Administrator hat dich abgemeldet. Bitte melde dich erneut an.“ Den Eintrag gibt es nur für Konten, deren Rolle du ändern darfst (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Das Audit-Protokoll hält „Sitzung von einem Administrator beendet“ fest und nennt, wer welche Sitzung beendet hat.
+Ein Konto mit **Benutzer bearbeiten** findet **Angemeldete Geräte…** im Zeilenmenü einer Person auf der Seite **Personen**. Es öffnet dieselbe Liste für diese Person, mit **Abmelden** für jeden Eintrag und **Überall abmelden**. Die Anmeldeseite des betroffenen Browsers sagt dann: „Ein Administrator hat dich abgemeldet. Bitte melde dich erneut an.“ Den Eintrag gibt es nur für Konten, deren Rolle du ändern darfst (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Das Audit-Protokoll hält „Sitzung von einem Administrator beendet“ fest und nennt, wer welche Sitzung beendet hat.
 
 ## Wie viele Sitzungen ein Konto haben darf {#how-many-sessions-an-account-may-have}
 

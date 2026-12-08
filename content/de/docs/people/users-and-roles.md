@@ -4,17 +4,17 @@ description: Konten der Konsole anlegen, ändern, deaktivieren und löschen, jed
 order: 1
 ---
 
-Jede Person, die sich an der Web-Konsole anmeldet, hat ein Konto auf der Seite **Benutzer** unter **Personen** in der Seitenleiste. Die Rolle des Kontos legt fest, was die Person tun darf. Der Gerätezugriff legt fest, welche Geräte sie sieht.
+Jede Person, die sich an der Web-Konsole anmeldet, hat ein Konto auf der Seite **Personen** unter **Verwalten**, **Personen**. Die Rolle des Kontos legt fest, was die Person tun darf. Der Gerätezugriff legt fest, welche Geräte sie sieht.
 
-![Die Seite Benutzer mit Rolle, Geräten, Organisationen und Zwei-Faktor-Anmeldung jedes Kontos](shot:users)
+![Die Seite Personen mit Rolle, Geräten, Organisationen und Zwei-Faktor-Anmeldung jedes Kontos](shot:users)
 
 ## Benutzer hinzufügen {#add-a-user}
 
 Dafür brauchst du eine Rolle, die Konten anlegen darf: Super-Admin, Administrator oder Globaler Administrator, sofern niemand die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) geändert hat.
 
-1. Öffne **Personen**, dann **Benutzer**, und klicke auf **Benutzer hinzufügen**.
+1. Öffne **Verwalten**, **Personen**, und klicke auf **Benutzer hinzufügen**.
 2. Wähle, wie die Person zu einem Passwort kommt:
-   - **Einladung per E-Mail senden**: Die Person bekommt einen Link und wählt ihr Passwort selbst. Der Link gilt 7 Tage. Trage die **E-Mail** ein, an die die Einladung geht. Der **Benutzername** ist freiwillig; bleibt er leer, wird es der Teil der Adresse vor dem @. Kann die Konsole E-Mails senden, beginnt das Fenster mit dieser Auswahl. Ohne Mailserver unter **Einstellungen**, **E-Mail** (siehe [E-Mail-Einstellungen](/docs/console/settings/email)) lässt sie sich nicht wählen.
+   - **Einladung per E-Mail senden**: Die Person bekommt einen Link und wählt ihr Passwort selbst. Der Link gilt 7 Tage. Trage die **E-Mail** ein, an die die Einladung geht. Der **Benutzername** ist freiwillig; bleibt er leer, wird es der Teil der Adresse vor dem @. Kann die Konsole E-Mails senden, beginnt das Fenster mit dieser Auswahl. Ohne Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** (siehe [E-Mail-Einstellungen](/docs/console/settings/email)) lässt sie sich nicht wählen.
    - **Passwort jetzt festlegen**: Trage unter **Benutzername** einen Namen mit 3 bis 64 Zeichen ein (Buchstaben, Ziffern, Punkt, Unterstrich, At-Zeichen oder Bindestrich) und unter **Passwort** ein Passwort, das die [Passwortregeln](#password-rules) erfüllt, und gib das Passwort selbst weiter. Eine **E-Mail** ist freiwillig.
 
    Ein Benutzername, der sich von dem eines anderen Kontos nur in Groß- und Kleinschreibung unterscheidet, etwa `Anna` neben `anna`, wird abgelehnt, auch wenn LDAP, OIDC, SAML oder SCIM das Konto anlegen oder umbenennen. Paare, die es schon vorher gab, funktionieren weiter, und der Server nennt sie bei jedem Start im Log, damit du eins umbenennen kannst.
@@ -115,7 +115,7 @@ Dein eigenes Konto und das letzte Konto mit der Rolle Super-Admin oder Administr
 | Administrator | `admin` | Der ältere Name für Super-Admin, mit denselben Berechtigungen. |
 | Serveradministrator | `server_admin` | Servereinstellungen, die Sperrliste und Registrierungstokens; listet und löscht API-Schlüssel. Sieht Benutzer und Geräte, kann sich nicht mit Geräten verbinden und keine Benutzer ändern. Sieht den API-Schlüssel des Servers nicht ganz und kann keine vollständigen Sicherungen herunterladen, wiederherstellen oder planen. |
 | Globaler Administrator | `global_admin` | Benutzer, Organisationen und Geräte, auch Sperren, Abrechnung sowie Terminal und Dateien der NeoDesk-Agenten. Keine Servereinstellungen. |
-| Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht Benutzer und Abrechnung, kann aber keine Benutzer ändern. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
+| Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht nur die Support-Seiten: keine Personen, keine Abrechnung, keine Protokolle und keine Überwachung. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
 | Betrachter | `viewer` | Geräte, Aktivitätsprotokolle und Metriken sehen, Chat. Kann sich nicht verbinden und nichts ändern. |
 | Gastlink-Aussteller | `guest_issuer` | Geräte sehen und Gastlinks zu ihnen erstellen. Kann sich nicht mit Geräten verbinden und nichts ändern. |
 | Pro-Lizenz (nur Client-API) | `pro` | RustDesk-Pro-Funktionen im RustDesk-Client freischalten. Kann sich nicht an der Konsole anmelden. |
@@ -126,7 +126,7 @@ Ein Super-Admin kann [eigene Rollen](/docs/people/permissions#custom-roles) mit 
 
 ### Was jede Rolle darf {#what-each-role-can-do}
 
-Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. Die Rolle Gastlink-Aussteller hat nur **Geräte anzeigen** und **Gastzugangslinks erstellen**. Die Rolle Pro-Lizenz hat keine und kann nie eine Berechtigung für Geräte, für RDP- und VNC-Ziele oder für Organisationsgeräte bekommen. Ein Super-Admin kann die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) ändern.
+Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. Die Rolle Gastlink-Aussteller hat nur **Geräte anzeigen** und **Gastzugangslinks erstellen**. Die Rolle Pro-Lizenz hat keine und kann nie eine Berechtigung für Geräte, für RDP- und VNC-Ziele oder für Organisationsgeräte bekommen. Ein Super-Admin kann die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) ändern. Mit den Standardwerten sieht ein Remote-Operator im Menü nur den Bereich **Support**, ein Betrachter sieht **Support** und, nur lesend, **Verwalten**, **Überwachung** und **Berichte und Protokoll**.
 
 | Berechtigung | Serveradministrator | Globaler Administrator | Remote-Operator | Betrachter |
 | --- | --- | --- | --- | --- |
@@ -150,31 +150,32 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | RDP- und VNC-Ziele hinzufügen und bearbeiten | Nein | Ja | Nein | Nein |
 | RDP- und VNC-Ziele löschen | Nein | Ja | Nein | Nein |
 | RDP- und VNC-Ziele testen | Nein | Ja | Ja | Nein |
-| Benutzer anzeigen | Ja | Ja | Ja | Nein |
+| Benutzer anzeigen | Ja | Ja | Nein | Nein |
 | Benutzer erstellen, Benutzer bearbeiten, Benutzer löschen | Nein | Ja | Nein | Nein |
 | Anmeldesicherheit von Benutzern verwalten | Nein | Ja | Nein | Nein |
 | Die Konsole als anderer Benutzer ansehen | Nein | Nein | Nein | Nein |
 | Personenbezogene Daten exportieren und löschen | Nein | Nein | Nein | Nein |
 | Organisationen erstellen, Organisationen bearbeiten, Organisationen löschen | Nein | Ja | Nein | Nein |
 | Organisationsbenutzer verwalten | Nein | Ja | Nein | Nein |
-| Organisationsgeräte verwalten | Nein | Ja | Ja | Nein |
+| Organisationsgeräte verwalten | Nein | Ja | Nein | Nein |
 | Beitritt verwalten | Ja | Ja | Nein | Nein |
 | Beitrittsanfragen genehmigen | Nein | Ja | Nein | Nein |
 | Support-Chat beantworten, Team-Chat nutzen | Nein | Ja | Ja | Ja |
 | Unterhaltungen zuweisen | Nein | Ja | Ja | Nein |
 | Textbausteine verwalten, Teams verwalten | Nein | Ja | Nein | Nein |
-| Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Ja | Ja |
+| Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Nein | Ja |
 | Sperrliste bearbeiten | Ja | Nein | Nein | Nein |
 | Servereinstellungen ändern | Ja | Nein | Nein | Nein |
 | API-Schlüssel des Servers verwalten | Ja | Nein | Nein | Nein |
 | Kapazitätstests ausführen | Ja | Nein | Nein | Nein |
 | Darstellung und Branding ändern | Nein | Ja | Nein | Nein |
-| Abrechnung ansehen, Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
+| Abrechnung ansehen | Nein | Ja | Nein | Nein |
+| Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
 | Abrechnungspakete und Verträge verwalten, Abrechnungsdaten exportieren | Nein | Ja | Nein | Nein |
 | Aufzeichnungen ansehen, Aufzeichnungen herunterladen, Aufzeichnungen löschen, Aufzeichnungsregeln festlegen | Nein | Ja | Nein | Nein |
 | Aufzeichnungen sperren (Legal Hold) | Nein | Nein | Nein | Nein |
-| CDAP-Geräte ansehen | Nein | Ja | Ja | Ja |
-| Befehle an CDAP-Geräte senden | Nein | Ja | Ja | Nein |
+| CDAP-Geräte ansehen | Nein | Ja | Nein | Nein |
+| Befehle an CDAP-Geräte senden | Nein | Ja | Nein | Nein |
 | Terminal auf CDAP-Geräten, Dateien auf CDAP-Geräten | Nein | Ja | Nein | Nein |
 | Ein- und Ausschalten auf MeshCentral-Agenten | Nein | Ja | Ja | Nein |
 | Terminal auf MeshCentral-Agenten, Dateien auf MeshCentral-Agenten | Nein | Ja | Nein | Nein |
@@ -200,7 +201,7 @@ Die [Client-Funktionen](/docs/people/permissions#client-features) der Person gel
 - Alle anderen Rollen vergeben keine Rollen, auch die eigenen Rollen nicht. Daran ändert sich nichts, wenn du die Berechtigungen einer Rolle änderst.
 - Niemand vergibt mehr, als er selbst hat. Eine Rolle lässt sich nur vergeben, wenn jede ihrer Berechtigungen, mit den Änderungen auf der Seite [Berechtigungen](/docs/people/permissions), auch die Rolle dessen hat, der sie vergibt. Gibt ein Super-Admin der Rolle Remote-Operator eine Berechtigung, die der Globale Administrator nicht hat, kann ein Globaler Administrator Remote-Operator nicht mehr vergeben und Remote-Operator-Konten nicht mehr ändern. Dasselbe gilt für eine eigene Rolle mit einer Berechtigung, die der Globale Administrator nicht hat, etwa **Servereinstellungen ändern**. Die Regel gilt in der Konsole, am API-Port und für die Rolle eines neuen API-Schlüssels.
 - Jede Person mit einem Passwortkonto darf ihr eigenes Passwort unter [Dein Konto](/docs/people/your-account) ändern. Ein Super-Admin kann seinem eigenen Konto die Rolle Super-Admin nicht wegnehmen.
-- Ein Konto mit **Benutzer bearbeiten** darf auf der Seite Benutzer sein eigenes Passwort und seine E-Mail-Adresse ändern. Seine eigenen **Einzelne Geräte**, seinen **Ordnerzugriff** und seine **Benutzergruppen** kann nur ein Konto ändern, das seine eigene Rolle vergeben darf, also in der Praxis Super-Admin und Administrator. Alle anderen bekommen „You cannot change your own device access“.
+- Ein Konto mit **Benutzer bearbeiten** darf auf der Seite Personen sein eigenes Passwort und seine E-Mail-Adresse ändern. Seine eigenen **Einzelne Geräte**, seinen **Ordnerzugriff** und seine **Benutzergruppen** kann nur ein Konto ändern, das seine eigene Rolle vergeben darf, also in der Praxis Super-Admin und Administrator. Alle anderen bekommen „You cannot change your own device access“.
 
 ## Welche Geräte ein Benutzer sieht {#which-devices-a-user-sees}
 
@@ -210,17 +211,17 @@ Super-Admin, Administrator, Serveradministrator und Globaler Administrator sehen
 - **Ordnerzugriff**: Ordner, deren Geräte die Person sieht. Ein Ordner, der für irgendjemanden ausgewählt ist, ist vor anderen Operatoren und Betrachtern verborgen, denen er nicht zugewiesen ist.
 - **Einzelne Geräte**: Geräte, die die Person unabhängig von ihren Ordnern und Gruppen sieht, eine Geräte-ID pro Zeile; **Gerät hinzufügen** fügt eine Zeile hinzu.
 
-Die **Standard-Sichtbarkeit von Geräten** unter **Einstellungen**, **Allgemein** legt fest, was darüber hinaus gilt. Mit **Offen** sehen Personen jedes Gerät außer denen in einem Ordner oder einer Gerätegruppe, deren Zugriffsliste sie nicht enthält. Mit **Eingeschränkt** sehen sie nur die Geräte, die ihnen zugewiesen sind, und wer nichts zugewiesen bekommen hat, sieht eine leere Geräteliste. Unter Offen verbirgt ein zugewiesener Ordner diesen Ordner zwar vor anderen, schränkt aber die Sicht der Person selbst nicht ein. Willst du Personen auf bestimmte Geräte beschränken, nimm deshalb Eingeschränkt. Die Spalte **Geräte** auf der Seite Benutzer zeigt das Ergebnis für jedes Konto.
+Die **Standard-Sichtbarkeit von Geräten** unter **Verwalten**, **Installieren**, **Beitrittsregeln** legt fest, was darüber hinaus gilt. Mit **Offen** sehen Personen jedes Gerät außer denen in einem Ordner oder einer Gerätegruppe, deren Zugriffsliste sie nicht enthält. Mit **Eingeschränkt** sehen sie nur die Geräte, die ihnen zugewiesen sind, und wer nichts zugewiesen bekommen hat, sieht eine leere Geräteliste. Unter Offen verbirgt ein zugewiesener Ordner diesen Ordner zwar vor anderen, schränkt aber die Sicht der Person selbst nicht ein. Willst du Personen auf bestimmte Geräte beschränken, nimm deshalb Eingeschränkt. Die Spalte **Geräte** auf der Seite Personen zeigt das Ergebnis für jedes Konto.
 
-Für eine Benutzergruppe klickst du im Bereich **Benutzergruppen** der Seite Benutzer auf **Gruppe erstellen**. Personen nimmst du in die Gruppe auf, wenn du sie bearbeitest. Löschst du eine Gruppe, verlieren ihre Mitglieder den Gerätezugriff, den sie über die Gruppe hatten. Dafür brauchst du eine Rolle, die jedes Mitglied der Gruppe ändern darf, und die Grenzen beim [Konsolenzugriff](/docs/people/permissions#console-access), die die Gruppe ihren Mitgliedern gesetzt hat, bleiben bei ihnen als eigene Einstellungen.
+Für eine Benutzergruppe klickst du im Bereich **Benutzergruppen** der Seite Personen auf **Gruppe erstellen**. Personen nimmst du in die Gruppe auf, wenn du sie bearbeitest. Löschst du eine Gruppe, verlieren ihre Mitglieder den Gerätezugriff, den sie über die Gruppe hatten. Dafür brauchst du eine Rolle, die jedes Mitglied der Gruppe ändern darf, und die Grenzen beim [Konsolenzugriff](/docs/people/permissions#console-access), die die Gruppe ihren Mitgliedern gesetzt hat, bleiben bei ihnen als eigene Einstellungen.
 
 ## Beispiel: ein Operator für einige Geräte {#example-an-operator-for-some-devices}
 
 Wer sich mit ein paar Geräten verbinden und sonst nichts sehen soll, bekommt die Rolle Remote-Operator und einen Ordner:
 
 1. Lege die Geräte unter **Geräte** in einen Ordner (siehe [Ordner](/docs/console/devices#folders)).
-2. Füge die Person auf der Seite Benutzer mit der Rolle **Remote-Operator** hinzu. Wähle unter **Gerätezugriff** den Ordner in **Ordnerzugriff**. Für ein Team legst du stattdessen eine Benutzergruppe an, wählst sie im Ordner unter **Zugelassene Benutzergruppen** aus und nimmst die Personen in die Gruppe auf.
-3. Setze unter **Einstellungen**, **Allgemein** die **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**. Unter **Offen** würde die Person auch jedes Gerät sehen, das in keinem Ordner und keiner Gruppe mit Zugriffsliste liegt.
+2. Füge die Person auf der Seite Personen mit der Rolle **Remote-Operator** hinzu. Wähle unter **Gerätezugriff** den Ordner in **Ordnerzugriff**. Für ein Team legst du stattdessen eine Benutzergruppe an, wählst sie im Ordner unter **Zugelassene Benutzergruppen** aus und nimmst die Personen in die Gruppe auf.
+3. Setze unter **Verwalten**, **Installieren**, **Beitrittsregeln** die **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**. Unter **Offen** würde die Person auch jedes Gerät sehen, das in keinem Ordner und keiner Gruppe mit Zugriffsliste liegt.
 
 Danach kann sich die Person über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, oder die RustDesk-App verbinden und ihr eigenes Passwort unter **Dein Konto** ändern. Der Gerätezugriff entscheidet nur, welche Geräte sie sieht: Beim Verbinden fragt das Gerät weiterhin nach seinem RustDesk-Passwort oder nach einer Bestätigung auf seinem Bildschirm. Willst du auch Teile der Konsole vor ihr verbergen, nutze den [Konsolenzugriff](/docs/people/permissions#console-access).
 
@@ -228,7 +229,7 @@ Für jemanden, der kurz ein Gerät braucht und kein Konto, reicht ein [Gastzugan
 
 ## Passwortregeln {#password-rules}
 
-Ein neues Passwort braucht 8 bis 128 Zeichen, sonst wird nichts daran geprüft. Dieselbe Regel gilt auf der Seite Benutzer, wenn Personen ihr eigenes Passwort unter **Dein Konto**, **Passwort** ändern, für die Konten einer [Organisation](/docs/people/organizations) und für den Befehl zum Zurücksetzen weiter unten. Die Stärkeanzeige unter dem Passwortfeld ist nur ein Hinweis. Speicherst du ein neues eigenes Passwort, enden deine anderen Konsolensitzungen.
+Ein neues Passwort braucht 8 bis 128 Zeichen, sonst wird nichts daran geprüft. Dieselbe Regel gilt auf der Seite Personen, wenn Personen ihr eigenes Passwort unter **Dein Konto**, **Passwort** ändern, für die Konten einer [Organisation](/docs/people/organizations) und für den Befehl zum Zurücksetzen weiter unten. Die Stärkeanzeige unter dem Passwortfeld ist nur ein Hinweis. Speicherst du ein neues eigenes Passwort, enden deine anderen Konsolensitzungen.
 
 Kann sich niemand mehr als Admin anmelden, führe den Befehl zum Zurücksetzen auf dem Server aus. Nimm dafür den Benutzer und die Umgebung, mit denen der Dienst läuft, damit der Befehl dieselbe Datenbank öffnet. Er liest das neue Passwort von der Standardeingabe und legt ein Konto mit der Rolle Administrator und diesem Namen an, wenn es noch keines gibt:
 

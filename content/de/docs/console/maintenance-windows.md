@@ -24,7 +24,7 @@ viele Alarme sie zurückgehalten haben und wer sie angelegt hat.
 
 - Fenster sehen braucht **Geräte anzeigen**. Fenster anlegen, ändern, beenden
   und löschen braucht **Organisationsgeräte verwalten**, das Recht der
-  [Fleet-Aufgaben](/docs/console/fleet-tasks).
+  [geplanten Aufgaben](/docs/console/fleet-tasks).
 - Ein Fenster für den ganzen Server (`all`) braucht zusätzlich
   **Servereinstellungen ändern**.
 - Wer einen eingeschränkten [Gerätebereich](/docs/people/permissions) hat,
@@ -92,7 +92,7 @@ sein eigenes Fenster, ob sofort, einmal, nach ihrem Zeitplan oder über
 sein letztes Gerät gemeldet hat, plus die Karenzzeit. Ein Lauf, während das
 Fenster noch offen ist, fügt ihm seine Geräte hinzu. Bei Aktualisierungen und
 Neustarts ist es schon angekreuzt. Siehe
-[Fleet-Aufgaben](/docs/console/fleet-tasks#tasks).
+[Geplante Aufgaben](/docs/console/fleet-tasks#tasks).
 
 ## Zurückgehaltene Alarme
 

@@ -81,8 +81,8 @@ VNC-Hosts in derselben Geräteliste.
   sind immer dabei. Verzeichnis- und Single-Sign-on-Konten melden sich auch im
   normalen RustDesk-Client an.
 - **Freigabe vor dem Zugriff.** Im Modus **Verwaltet** wartet ein neues Gerät
-  unter **Beitrittsanfragen**, bis es jemand genehmigt; siehe
-  [Beitrittsanfragen](/docs/console/enrollment).
+  unter **Warten auf Beitritt**, bis es jemand genehmigt; siehe
+  [Warten auf Beitritt](/docs/console/enrollment).
 - **Remote Desktop im Browser** in jeder Installation, für Browser auf
   Desktop und Tablet; siehe [Remote Desktop im Browser](/docs/console/remote-in-browser).
 - **Hilfe ohne Einrichtung.** Die [Schnellhilfe](/docs/console/quick-support)

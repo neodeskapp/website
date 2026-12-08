@@ -47,7 +47,7 @@ selbst, sobald sein Hintergrunddienst läuft; siehe [Updates](#updates).
 
 ## Flottenaufgaben {#fleet-tasks}
 
-Ein verwalteter Companion nimmt [Flottenaufgaben](/docs/console/fleet-tasks)
+Ein verwalteter Companion nimmt [geplante Aufgaben](/docs/console/fleet-tasks)
 von deinem Server an wie NeoDesk Desktop. Ein Companion, den du unter Windows
 mit dem Rollout-Installationspaket installierst, ist verwaltet. Allgemeine
 Builds für eingehende Verbindungen und Schnellhilfe-Sitzungen nehmen keine
@@ -65,7 +65,7 @@ Headless als root.
 
 ## Verteilen {#deploy-it}
 
-Öffne **Geräte**, dann **Computer hinzufügen**, Tab **Stille Installation**.
+Öffne **Verwalten**, **Installieren**, Tab **Stille Installation**.
 Der Tab braucht die Berechtigung **Beitritt verwalten**.
 
 ![Der Tab Silent install mit eingetragenem Rollout-Token, den MSI-Eigenschaften rechts und dem Befehl für die stille Installation unten](shot:silent-install)
@@ -74,7 +74,7 @@ Der Tab braucht die Berechtigung **Beitritt verwalten**.
 
 Der Token lässt die Computer in jedem
 [Beitrittsmodus](/docs/console/enrollment#enrollment-modes) auf deinen
-Server, ohne Zwischenstopp unter **Beitrittsanfragen**. Den Befehl und den
+Server, ohne Zwischenstopp unter **Warten auf Beitritt**. Den Befehl und den
 Download zeigt der Tab, sobald ein Token eingetragen ist.
 
 Klicke auf **Rollout-Token erstellen** für einen Token, mit dem viele Computer
@@ -109,7 +109,7 @@ Ordner hat.
 **Installationsprogramm herunterladen** liefert ein Zip,
 `neodesk-companion-<server-address>.zip`, mit `neodesk-companion.msi` und
 `install.cmd`. Das MSI ist das Release von
-NeoDesk Companion, das dein Server auf dem Tab **NeoDesk Companion** importiert hat;
+NeoDesk Companion, das dein Server auf dem Tab **Companion** importiert hat;
 ohne eines sagt der Tab das und verlinkt dorthin. Unter **Prozessor** wählst
 du x64 oder ARM64, wenn das Release beides hat.
 
@@ -226,7 +226,7 @@ läuft.
 - **Dein Server importiert neue Releases selbst.** Er sucht alle sechs
   Stunden auf GitHub nach einem neuen Companion-Release, prüft seine Signatur
   und legt es ab, so wie **Neueste Version importieren** auf dem Tab
-  **NeoDesk Companion**. Willst du Updates zurückhalten, schaltest du
+  **Companion**. Willst du Updates zurückhalten, schaltest du
   **Neue Versionen automatisch importieren** auf diesem Tab aus; von Hand
   importieren geht dann weiterhin. `NEODESK_COMPANION_AUTO_IMPORT=off` in der
   Konfiguration des Servers hält den Import aus, und der Tab sagt das. Der Tab zeigt die letzte Prüfung und ihr Ergebnis, das
@@ -243,7 +243,7 @@ läuft.
 
 ### Pilotgruppen {#pilot-groups}
 
-**Update-Gruppen für Companion** am Ende des Tabs **NeoDesk Companion** lässt
+**Update-Gruppen für Companion** am Ende des Tabs **Companion** lässt
 einige Computer ein Release testen, bevor die übrigen es bekommen.
 
 ![Update-Gruppen für Companion mit companion-v0.0.15 für die Pilotgruppe festgelegt, keiner Version für die Produktion und den Companions ohne Gruppe bei automatischen Updates](shot:companion-pilot) Ein
@@ -363,7 +363,7 @@ und den Listen der Mitarbeiter, wenn es beigetreten ist und die Konsole
 Drei Stellen entscheiden, in dieser Reihenfolge:
 
 1. **Freigabe von Sitzungen** in den [Richtlinien](/docs/console/policies) der Organisation des
-   Computers, unter **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
+   Computers, unter **Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Verbindung**.
 2. Die eigene Zugriffsrichtlinie des Computers.
 3. **Mitarbeiter, die sich ohne Nachfrage verbinden dürfen** in den
    Richtlinien der Organisation, Gruppe **Sicherheit**, und **Zugelassene
@@ -442,7 +442,7 @@ in der Sitzung von jemandem, der angemeldet ist.
 
 ### Im Audit-Protokoll {#in-the-audit-log}
 
-Jede Sitzung ohne Nachfrage steht unter **Aktivität**, **Audit-Protokoll**:
+Jede Sitzung ohne Nachfrage steht unter **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll**:
 
 | Eintrag | Wann | Details |
 |---|---|---|
@@ -466,7 +466,7 @@ msiexec /x neodesk-companion.msi /qn
 
 Damit Leute die App nicht entfernen, schalte **Personen können die App
 entfernen** in den Richtlinien der Organisation der Computer aus, unter
-**Regeln**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
+**Verwalten**, **Regeln**, **Richtlinien**, Gruppe **Sicherheit**. Die App blendet dann
 ihren Eintrag in **Installierte Apps** und in Programme und Features aus und
 nimmt ihre Verknüpfung zum Deinstallieren aus dem Startmenü. Ist der Schalter
 an oder nicht festgelegt, ist das Entfernen erlaubt. Ein Administrator kann
@@ -488,15 +488,14 @@ genau diesen Computer, auch auf einem Server im Modus **Verwaltet** oder
 **Gesperrt**. Der Computer kommt in keinen Ordner.
 
 Auf einem Computer, der schon NeoDesk hat, fragt der Companion nicht, und er
-fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**,
-**Schnellhilfe** mit **Nach der Schnellhilfe die Installation anbieten** aus.
+fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular** mit **Nach der Schnellhilfe die Installation anbieten** aus.
 Es ist anfangs an und gilt für Sitzungen, die nach der Änderung beginnen.
 
 ## Wo du antwortest {#where-you-answer}
 
 - **Nachrichten** in der App ist die Unterhaltung des Computers unter
   **Support**, **Chat**. Siehe [Chat](/docs/console/chat).
-- Ein Ticket aus der App erscheint unter **Support**, **Tickets**. Die
+- Ein Ticket aus der App erscheint unter **Anfragen**, **Tickets**. Die
   Auswahl neben der Priorität zeigt mit **Von Computern** nur diese Tickets.
 
 ![Die Ticketliste gefiltert auf From computers, mit zwei Tickets, die Personen an ihren Computern eröffnet haben](shot:tickets-from-computers)

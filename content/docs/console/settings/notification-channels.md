@@ -8,12 +8,12 @@ related: /docs/console/settings/webhooks, /docs/console/alerts-and-automation, /
 
 A notification channel posts a short message to a chat or push service when
 something happens on the server: an alert, a help request, a person waiting in
-the chat, a device going offline. The channels are under **Settings**,
-**Integrations**, in the section **Notification channels**, below the
+the chat, a device going offline. The channels are on **Settings**,
+**Mail and notifications**, **Notification channels**, below the
 [webhooks](/docs/console/settings/webhooks). The tab needs **Change server
 settings**, which Super admin and Server admin accounts have by default.
 
-![The Integrations tab with three webhooks, one of them switched off by the server, and six notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover](shot:settings-integrations)
+![Notification channels with three webhooks, one of them switched off by the server, and six notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover](shot:settings-integrations)
 
 Each row shows the channel's name and service, the events it takes, its
 status and when a message last went through or failed. The menu at the end of

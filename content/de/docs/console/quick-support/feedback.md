@@ -6,15 +6,15 @@ order: 1
 
 Wenn eine [Schnellhilfe](/docs/console/quick-support)-Sitzung endet, kann die
 App der Person ein paar Fragen zur Hilfe stellen. Du richtest die Fragen
-einmal ein, und die Antworten kommen unter **Support**, **Rückmeldungen** an.
+einmal ein, und die Antworten kommen unter **Anfragen**, **Rückmeldungen** an.
 
 ## Das Formular einrichten {#set-up-the-form}
 
-Öffne **Einstellungen**, Tab **Schnellhilfe**. Die Gruppe **Rückmeldung nach
+Öffne **Einstellungen**, **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular**. Die Gruppe **Rückmeldung nach
 der Schnellhilfe** enthält das Formular. Dafür brauchst du die Berechtigung
 **Servereinstellungen ändern**.
 
-![Einstellungen, Schnellhilfe, mit Ask for feedback an und drei Fragen: Sterne, eine Ja-oder-nein-Frage und ein langer Text](shot:quick-support-feedback-form)
+![Einstellungen, E-Mail und Benachrichtigungen, Schnellhilfe-Formular, mit Ask for feedback an und drei Fragen: Sterne, eine Ja-oder-nein-Frage und ein langer Text](shot:quick-support-feedback-form)
 
 Schalte **Um Rückmeldung bitten** ein. Ein Formular ohne Fragen beginnt mit
 zweien: eine Frage nach Sternen, wie die Hilfe war, und eine nach einem
@@ -57,7 +57,7 @@ Wer die App bei der Rückmeldung schließt, überspringt auch dieses Angebot.
 
 ## Die Antworten lesen {#read-the-answers}
 
-Öffne **Support**, **Rückmeldungen**. Die Seite braucht die Berechtigung
+Öffne **Anfragen**, **Rückmeldungen**. Die Seite braucht die Berechtigung
 **Mit Geräten verbinden**, dieselbe wie die Schnellhilfe. Mit
 **Servereinstellungen ändern** führt **Formular einrichten** zum Formular.
 

@@ -15,7 +15,7 @@ can do only what you picked for it, and never more than your account can.
 
 Accounts with the role Super admin, Administrator, Global admin or Server admin
 find **API tokens** on [Your account](/docs/people/your-account), which the
-account menu at the end of the top bar opens. The account menu also has an
+account menu at the bottom of the menu rail opens. The account menu also has an
 **API tokens** entry that leads there. Other accounts don't have this part.
 
 Tokens are made in the console only, in a browser session. A token can't make
@@ -23,7 +23,7 @@ another token. An account can have at most 50 active tokens.
 
 ## Make a token
 
-1. Open the account menu at the end of the top bar and choose **API tokens**.
+1. Open the account menu at the bottom of the menu rail and choose **API tokens**.
    This opens **Your account** at its **API tokens** part.
 2. Choose **New token**.
 3. Under **Name**, say what the token is for, like "Backup script". The name

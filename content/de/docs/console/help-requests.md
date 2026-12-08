@@ -5,8 +5,8 @@ order: 7.6
 ---
 
 Eine Hilfeanfrage ist ein Gerät, das dir mit einer kurzen Nachricht sagt,
-dass dort jemand Hilfe braucht. Du findest sie in der Seitenleiste unter
-**Support**, **Hilfeanfragen**. Du nimmst eine Anfrage an, damit Kollegen
+dass dort jemand Hilfe braucht. Du findest sie unter
+**Anfragen**, **Hilfeanfragen**. Du nimmst eine Anfrage an, damit Kollegen
 sehen, dass du dich kümmerst, verbindest dich mit dem Gerät oder schreibst
 ihm und markierst die Anfrage als erledigt, wenn du fertig bist.
 
@@ -108,19 +108,19 @@ Sitzungen und verschwindet, wenn du keine hast.
 ## Benachrichtigungen und E-Mail {#notifications-and-mail}
 
 Die Glocke in der oberen Leiste listet neue Hilfeanfragen für Konten mit
-**Support-Chat beantworten**, ein Klick auf eine öffnet **Hilfeanfragen**. Die [Übersicht](/docs/console/overview) kann
+**Support-Chat beantworten**, ein Klick auf eine öffnet **Hilfeanfragen**. Die [Startseite](/docs/console/overview) kann
 die offenen in einem Widget zählen.
 
 Die Konsole schickt außerdem für jede neue Hilfeanfrage eine E-Mail. Sie geht
 an die Konten, die auf den Ordner oder die Gerätegruppen des Geräts
 zugreifen dürfen, namentlich oder über eine Benutzergruppe, wenn sie eine
 E-Mail-Adresse haben. Passt niemand, geht sie an die Adressen unter
-**Warn-E-Mail** in **Einstellungen**, **E-Mail**. Jede Adresse bekommt eine
+**Warn-E-Mail** in **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**. Jede Adresse bekommt eine
 E-Mail pro Anfrage. Die E-Mail nennt das Gerät, seine ID, seinen Ordner und
 die Nachricht und hat einen Knopf, der **Hilfeanfragen** öffnet. Unten steht
 ein Link, der diese E-Mails für die Adresse abstellt.
 
-Diese E-Mails stellst du unter **Aktivität**,
+Diese E-Mails stellst du unter **Verwalten**,
 [Abrechnung](/docs/console/billing#billing-settings) ein, im zugeklappten Abschnitt
 **Abrechnungseinstellungen**, Gruppe **E-Mail-Benachrichtigungen**:
 
@@ -133,7 +133,7 @@ Diese E-Mails stellst du unter **Aktivität**,
 
 Den Abschnitt sehen braucht **Abrechnung ansehen**, ihn ändern
 **Abrechnungspakete und Verträge verwalten**. Keine E-Mail geht raus, bevor
-unter **Einstellungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
+unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** ein Mailserver eingerichtet ist; siehe
 [E-Mail-Einstellungen](/docs/console/settings/email).
 
 Derselbe Abschnitt hat **Benachrichtigungskanäle**, für Konten mit
@@ -149,7 +149,7 @@ selbst anzuhaken; siehe
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
 | **Support-Chat beantworten** | Die Hilfeanfragen sehen, annehmen und erledigen und den Chat öffnen | Super-Admin, Globaler Administrator, Remote-Operator, Betrachter |
-| **Geräte anzeigen** | **Hilfeanfragen** in der Seitenleiste sehen und aus einer Zeile den Seitenbereich des Geräts öffnen | Super-Admin, Serveradministrator, Globaler Administrator, Remote-Operator, Betrachter, Gastlink-Aussteller |
+| **Geräte anzeigen** | **Hilfeanfragen** im Menü sehen und aus einer Zeile den Seitenbereich des Geräts öffnen | Super-Admin, Serveradministrator, Globaler Administrator, Remote-Operator, Betrachter, Gastlink-Aussteller |
 | **Mit Geräten verbinden** | **Verbinden**, **Schnellhilfe**, **Rückmeldungen** und **Deine Schnellhilfe-Sitzungen** | Super-Admin, Globaler Administrator, Remote-Operator |
 
 Ohne **Support-Chat beantworten** sagt die Seite statt der Liste

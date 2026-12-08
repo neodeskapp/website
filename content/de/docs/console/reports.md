@@ -11,7 +11,7 @@ Erstelle einen Bericht für einen Zeitraum, lies ihn auf der Seite, lade ihn
 herunter oder speichere eine Kopie, um ihn später wieder zu lesen. Ein
 gespeicherter Bericht kann auch nach Zeitplan per E-Mail rausgehen.
 
-Öffne **Aktivität**, dann **Berichte**.
+Öffne **Verwalten**, **Berichte und Protokoll**, **Berichte**.
 
 ![Die Seite Berichte mit den sieben Berichten unter Bericht erstellen und vier gespeicherten Berichten in der Seitenspalte](shot:reports)
 
@@ -20,8 +20,9 @@ stehen nicht hier, sondern auf der Seite [Abrechnung](/docs/console/billing#repo
 
 ## Wer sie nutzen darf {#who-can-use-it}
 
-Die Seite braucht **Audit-Protokoll ansehen**, das jede Rolle der Konsole
-standardmäßig hat. Einen Bericht erstellen und ihn als CSV herunterladen zählen
+Die Seite braucht **Audit-Protokoll ansehen**, das Konten mit den Rollen
+Super-Admin, Serveradministrator, Globaler Administrator und Betrachter
+standardmäßig haben. Einen Bericht erstellen und ihn als CSV herunterladen zählen
 für den [Konsolenzugriff](/docs/people/permissions#console-access) als
 Änderungen: Ein Konto, dessen Zugriff auf Berichte **Lesen** ist, sieht die
 Seite und die gespeicherten Berichte, kann aber keinen Bericht erstellen. Kopien
@@ -138,7 +139,7 @@ Fernsitzungen pro Tag, mit dem Tag mit den meisten Sitzungen und der
 durchschnittlichen Dauer, und eingegangene und erledigte Hilfeanfragen.
 **Zahlen anzeigen** unter jedem Diagramm listet die Werte als Tabelle. Es sind
 dieselben Diagramme wie im Widget **Verlauf** auf
-[der Übersicht](/docs/console/overview#trends).
+[der Startseite](/docs/console/overview#trends).
 
 ## Über die Kommandozeile {#from-the-command-line}
 

@@ -10,7 +10,7 @@ Every account has its own address book in the apps: the computers it saved,
 with their tags, names and passwords. A shared address book is one more book
 that several accounts see in their apps, for example all computers of a
 customer for the people who look after that customer. **Address books**, under
-**Devices** in the sidebar, makes them and decides who may see and change
+**Devices**, makes them and decides who may see and change
 them.
 
 The apps show the shared books next to the account's own once someone signs

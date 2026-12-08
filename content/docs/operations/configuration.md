@@ -40,7 +40,7 @@ The `environment:` list in the compose file wins over `.env`. Most of its entrie
 
 ## Linux
 
-The installer runs the server as the systemd service `neodesk-server`, defined in `/etc/systemd/system/neodesk-server.service`. The unit sets `NEODESK_ENV_FILE` to the console's env file, by default `/opt/NeoDeskConsole/.env`, and that file holds most settings. The console can edit it too, under **Server**, **Configuration files**; see [Configuration files](/docs/operations/config-files).
+The installer runs the server as the systemd service `neodesk-server`, defined in `/etc/systemd/system/neodesk-server.service`. The unit sets `NEODESK_ENV_FILE` to the console's env file, by default `/opt/NeoDeskConsole/.env`, and that file holds most settings. The console can edit it too, under **Settings**, **Backup and updates**, **Configuration files**; see [Configuration files](/docs/operations/config-files).
 
 The unit also sets a few variables itself, and those win over the env file: `GO_API_PORT=21114`, `MESH_ENABLED=Y`, and the connection strategy chosen at install (`P2P_FIRST`, `ALWAYS_USE_RELAY`, `P2P_FALLBACK_MS` and `SAME_NAT_RELAY`). Its command line passes the relay address, the key file, the API port, the registration rate limit and, when the installer made certificates, the TLS flags. A variable in the env file overrides the matching flag, for example `RELAY_SERVERS` overrides `-relay-servers`. The installer writes the unit again on every update and repair, with the arguments and extra settings the unit had.
 
@@ -84,7 +84,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\NeoDesk\neodesk.ps1 -SetC
 | `HOST` | `127.0.0.1` | | Address the console listens on. Docker and the installers set `0.0.0.0`. |
 | `API_ENABLED`, `API_PORT`, `API_HOST` | `true`, `21121`, `0.0.0.0` | | On Linux and Windows the console also answers the RustDesk client API on `API_PORT`, passes it to the server's API, and gives clients this port in their API server address. Docker sets `API_ENABLED=false`, because the server's API is on 21121 there. |
 | `RUSTDESK_API_TLS` | `auto` | | `false` keeps the client API port on plain HTTP. Otherwise it serves HTTPS when the console's certificate loads. The installers set `false` when they make their self-signed certificate. |
-| `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | The addresses clients get, the same as **Public client endpoints** in **Settings**, **General**. A value saved there wins, unless `PUBLIC_ENDPOINTS_ENV_OVERRIDE` is on. |
+| `PUBLIC_SERVER_ID`, `PUBLIC_RELAY_SERVER`, `PUBLIC_API_URL` | | | The addresses clients get, the same as **Public client endpoints** in **Settings**, **Server**, **General**. A value saved there wins, unless `PUBLIC_ENDPOINTS_ENV_OVERRIDE` is on. |
 | `PANEL_PUBLIC_HOST` | | | Host name of the console. The console uses it for client setup when nothing more specific is set, and as the target of its HTTPS redirect. The installers set it to the address clients use, unless the env file has one. |
 | `PANEL_PUBLIC_URL` | | | Address of the console in mails. |
 
@@ -101,7 +101,7 @@ See [PostgreSQL](/docs/operations/postgresql).
 
 ## Connections
 
-The first six are the first defaults of **Connection strategy** under **Settings**, **General**. Once you save that section, the saved values win.
+The first six are the first defaults of **Connection strategy** under **Settings**, **Server**, **General**. Once you save that section, the saved values win.
 
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
@@ -146,7 +146,7 @@ The first six are the first defaults of **Connection strategy** under **Settings
 
 | Variable | Default | Flag | What it does |
 |---|---|---|---|
-| `ENROLLMENT_MODE` | `managed` | | `open`, `managed` or `locked`, the mode of the first start. Without it a new install starts in `managed`; an install that had accounts, devices or a key pair before the upgrade stays `open`. After that the mode chosen in the console wins, unless `ENROLLMENT_MODE_ENV_OVERRIDE` is on. See [Join requests](/docs/console/enrollment). |
+| `ENROLLMENT_MODE` | `managed` | | `open`, `managed` or `locked`, the mode of the first start. Without it a new install starts in `managed`; an install that had accounts, devices or a key pair before the upgrade stays `open`. After that the mode chosen in the console wins, unless `ENROLLMENT_MODE_ENV_OVERRIDE` is on. See [Waiting to join](/docs/console/enrollment). |
 | `TRUST_PROXY`, `TRUSTED_PROXIES` | off | `-trust-proxy`, `-trusted-proxies` | Trust a reverse proxy's forwarded headers. The console needs only `TRUST_PROXY`. `TRUSTED_PROXIES` is for a proxy in front of the server's API and WebSocket ports, and for a proxy in front of a console that NeoDesk Companion uses as its API address; without it the server's API ignores forwarded headers, and the server says so at start. See [Reverse proxy and TLS](/docs/operations/reverse-proxy-tls#trusting-the-proxy). |
 | `HTTPS_ENABLED`, `HTTPS_PORT`, `SSL_CERT_PATH`, `SSL_KEY_PATH` | off, `5443` | | HTTPS served by the console itself. See [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy). |
 | `TLS_CERT`, `TLS_KEY`, `TLS_SIGNAL`, `TLS_RELAY`, `TLS_API` | off | `-tls-cert`, `-tls-key`, `-tls-signal`, `-tls-relay`, `-tls-api` | TLS on the server's own ports. Signal and relay then take plain and TLS connections on the same port, and their WebSocket ports TLS only; `TLS_API` makes the API port HTTPS only. |
@@ -202,7 +202,7 @@ The Prometheus metrics of the server, the console and relay nodes. Every group i
 
 ## Mail
 
-The console uses these only while no mail server is saved under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)). It reads them at every send.
+The console uses these only while no mail server is saved under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)). It reads them at every send.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -218,14 +218,13 @@ The console uses these only while no mail server is saved under **Settings**, **
 ## Billing and time
 
 What [Billing](/docs/console/billing) counts, and the server clock it relies
-on. The clock settings and the time zone can also be set under **Settings**,
-**Time**; see [Time settings](/docs/console/settings/time).
+on. The clock settings and the time zone can also be set under **Settings**, **Server**, **Time**; see [Time settings](/docs/console/settings/time).
 
 | Variable | Default | What it does |
 |---|---|---|
 | `BILLING_REQUIRE_WORK_REPORT` | off | The first value of **Work report required** under Billing, **Billing settings**. On: an ended billed session waits for a work report. Once the setting is saved in the console, the console's value counts. |
 | `BILLING_ROUNDING_MINUTES` | `1` | The first value of **Rounding of new packages** under Billing, **Billing settings**: the step a new package starts with. Once the setting is saved in the console, the console's value counts. |
-| `SERVER_TIMEZONE` | `UTC` | The server's time zone, an IANA name such as `Europe/Berlin`: billing months, maintenance windows, scheduled reports and backups, alert mails and fleet schedules count in it. An unknown name stops the server at start. A zone saved under **Settings**, **Time** wins over it. |
+| `SERVER_TIMEZONE` | `UTC` | The server's time zone, an IANA name such as `Europe/Berlin`: billing months, maintenance windows, scheduled reports and backups, alert mails and fleet schedules count in it. An unknown name stops the server at start. A zone saved under **Settings**, **Server**, **Time** wins over it. |
 | `NTP_SERVERS` | `pool.ntp.org,time.google.com,time.cloudflare.com` | The time servers the server checks its clock against, comma-separated. |
 | `BILLING_REQUIRE_SYNCED_CLOCK` | on | Refuse sessions to devices with a support package while the clock is not synchronized. |
 | `BILLING_MAX_CLOCK_SKEW_MS` | `2000` | How far the clock may be off, in milliseconds, before it counts as not synchronized. |

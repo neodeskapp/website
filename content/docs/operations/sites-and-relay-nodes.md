@@ -118,7 +118,7 @@ The device list has a **Site** column too, hidden until you turn it on under **C
 
 ## Add a site
 
-Sites are under **Devices**, **Sites** in the sidebar. Accounts that may change settings can add and change sites; accounts that may see devices can read them. An organization's admins see their organization's sites only.
+Sites are under **Devices**, **Sites**. Accounts that may change settings can add and change sites; accounts that may see devices can read them. An organization's admins see their organization's sites only.
 
 1. Click **Add site**. Give it a **Name**, for example the office or the city, and pick its **Organization**.
 2. Leave **VPN group** empty unless the site reaches your other sites over a VPN; see [Site to site](#site-to-site).
@@ -342,7 +342,7 @@ The site's summary on the Sites page shows it: "Its relay node is offline. Sessi
 - The node keeps its key in `node.key` and its enrollment in `node.json`, readable by the node's account only. Neither shows in a log.
 - A node sends Wake-on-LAN packets only when the central server asks for them, and only for devices at its own site, see [Wake-on-LAN at a site](#wake-on-lan-at-a-site).
 - A stolen node key gets only the sessions the central server sends to that node, which are those of its site. Revoke the node in the console: **Revoke** on its row. It gets no new sessions and is disconnected. Sessions it relays at that moment run until they end, and the node can't join again. Deleting a site does the same for all of its nodes.
-- **Activity**, **Audit log** records what accounts do in the console: creating enrollment strings, renaming and revoking nodes, and changes to sites and their networks. **Server events** records what the central server sees from the nodes, with the node as the target: nodes that join, refused joins, revoked nodes, the sessions each node was sent, refused connections between nodes, and refused forwarded connections.
+- **Manage**, **Reports and log**, **Audit log** records what accounts do in the console: creating enrollment strings, renaming and revoking nodes, and changes to sites and their networks. **Server events** records what the central server sees from the nodes, with the node as the target: nodes that join, refused joins, revoked nodes, the sessions each node was sent, refused connections between nodes, and refused forwarded connections.
 - The central server keeps its control certificate in `node_control.crt` and `node_control.key` in its key folder, next to the server's key pair. A full backup includes both, and restoring it puts them back. Without them every node has to join again.
 
 ## Troubleshooting
@@ -417,6 +417,6 @@ Newer stock RustDesk clients check the relay address in a relay request against 
 
 ## Without a relay node: the central server on your VPN
 
-If your sites are already connected by a VPN, you can keep sessions off the internet without any relay node. Put the central server on the VPN, and give the computers its private address as their ID server and relay: under **Settings**, **General**, **Public client endpoints**, set **Public ID server** and **Public relay server** to that address, and set up the clients with it. Signalling and relayed sessions then run over your VPN, and nothing needs to be installed at the sites. Computers that aren't on the VPN can't reach that address, so this suits setups where every computer is.
+If your sites are already connected by a VPN, you can keep sessions off the internet without any relay node. Put the central server on the VPN, and give the computers its private address as their ID server and relay: under **Settings**, **Server**, **General**, **Public client endpoints**, set **Public ID server** and **Public relay server** to that address, and set up the clients with it. Signalling and relayed sessions then run over your VPN, and nothing needs to be installed at the sites. Computers that aren't on the VPN can't reach that address, so this suits setups where every computer is.
 
 The difference is where the traffic goes. Every relayed session runs through the central server, also between two computers in the same office, so the VPN links to the central server carry all of it. With a relay node, a session between two computers at a site stays on that site's network.

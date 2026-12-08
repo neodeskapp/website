@@ -6,7 +6,7 @@ icon: notifications_active
 related: /docs/console/fleet-tasks, /docs/console/network-monitoring
 ---
 
-**Alerts and automation**, under **Rules** in the sidebar, has four tabs:
+**Alerts and automation**, under **Manage**, **Rules**, has four tabs:
 **Alert rules**, **Alert history**, **Remote commands** and **Maintenance**
 (see [Maintenance windows](/docs/console/maintenance-windows)). A rule watches a
 value that devices report and raises an alert when it crosses the limit you
@@ -139,7 +139,7 @@ A rule's alerts go to the recipients under **Recipients** in the rule form.
 
 - **Mail addresses**: one or more addresses, separated by commas or line
   breaks. Each alert of the rule goes to each of them by mail, through the
-  mail server under **Settings**, **Email** (see
+  mail server under **Settings**, **Mail and notifications**, **Email** (see
   [Email settings](/docs/console/settings/email)), in the language and time
   zone of the recipient's account. Without a mail server, no mail goes out;
   **Open email settings** under the field leads there.
@@ -159,8 +159,8 @@ command line, `neodesk automation rule-update` sets `notify_emails` and
 
 Three alerts need no rule and are always on:
 
-- **New devices**: a device registered without an admin approving it, for example in **Open** mode or with a token. Quick support's temporary devices and devices approved under **Join requests** are left out.
-- **Join requests**: a device is waiting under **Join requests**.
+- **New devices**: a device registered without an admin approving it, for example in **Open** mode or with a token. Quick support's temporary devices and devices approved under **Waiting to join** are left out.
+- **Join requests**: a device is waiting under **Waiting to join**.
 - **Repeated failed sign-ins**: an account reached 10 failed sign-ins, or one address 30, within 15 minutes.
 
 They appear in **Alert history** and go by mail to every admin account that has an address, or to the alert address of the mail settings when none has one. Mails are collected: the first goes out two minutes after the first event and lists everything since, and while events keep coming the next ones follow after 1, 3, 6 and 12 hours. A rollout of 50 devices on one day sends a handful of mails, each listing its devices. The link in the mail that turns off alert mails covers these too.
@@ -192,5 +192,5 @@ reported.
 ::: note
 NeoDesk Desktop doesn't fetch these commands, so on a computer with
 Desktop they stay **Pending**. To run a script on computers with Desktop, use
-a task under [Fleet tasks](/docs/console/fleet-tasks#tasks).
+a task under [Scheduled tasks](/docs/console/fleet-tasks#tasks).
 :::

@@ -1,6 +1,6 @@
 ---
 title: Connect a RustDesk client
-description: Point a RustDesk client at your server with the four values from the Overview page.
+description: Point a RustDesk client at your server with the four values from the console's home page.
 order: 6
 seoTitle: Connect a RustDesk client to your NeoDesk server
 related: /docs/console/add-a-computer, /docs/console/unattended-access, /docs/operations/troubleshooting
@@ -10,7 +10,7 @@ icon: link
 
 A RustDesk client connects to your server once it knows four values: the ID
 server, the relay server, the API server and the server's key. The console shows
-all four on the Overview page. This page explains where they go in the client
+all four on the console's home page. This page explains where they go in the client
 and what happens after the client connects.
 
 NeoDesk Desktop needs none of this typed in: an invite link from
@@ -30,12 +30,12 @@ RustDesk's public server instead.
 ## Install the RustDesk client
 
 NeoDesk works with the standard RustDesk client. Get it from RustDesk's
-release page on GitHub; **Overview** links to it under **Download RustDesk**.
+release page on GitHub; **Home** links to it under **Download RustDesk**.
 There are versions for computers and for phones.
 
 ## Get the four values
 
-In the console, open **Devices**, then **Overview**. The side column,
+In the console, open **Support**, **Home**. The side column,
 **Client setup**, holds the values:
 
 | Value | What it is |
@@ -45,7 +45,7 @@ In the console, open **Devices**, then **Overview**. The side column,
 | API server | The full address of the API, with `http://` or `https://` and the port, 21121 |
 | Key | The server's public key. **Show** reveals it. |
 
-![The Overview page with the Client setup column marked](shot:client-setup)
+![The home page with the Client setup column marked](shot:client-setup)
 
 Above the values, **Client server address** shows the address they are built
 for. Check that it is an address your devices can reach. If it says `localhost`,
@@ -56,10 +56,10 @@ and choose **Show values**. This changes only what you see in this browser tab.
 To set the address for every client, use **Public client endpoints** in the
 settings, see [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 
-**Devices**, **Add computers**, tab **Manual setup** shows the same values
-on a page of their own; **Server key and QR code** on **Overview** opens it. It
+**Manage**, **Install**, tab **Manual setup** shows the same values
+on a page of their own; **Server key and QR code** on **Home** opens it. It
 adds the **Config string**, which holds all four in one line (the same string
-that **Copy deploy string** copies on **Overview**), the QR code for
+that **Copy deploy string** copies on **Home**), the QR code for
 phones under **Set up a phone**, and the key as the file `id_ed25519.pub` under
 **Downloads**.
 
@@ -119,7 +119,7 @@ explains these.
 has no field for a code, so use the four values above for it.
 
 1. Choose **Pair with code**. **Server address** is filled in with the client
-   address from **Overview**: a domain name or IP address, without a port.
+   address from **Home**: a domain name or IP address, without a port.
 2. Optionally give the code a **Label**, such as the name of the laptop.
 3. Choose **Create code**.
 
@@ -128,7 +128,7 @@ and is valid for 10 minutes. On the device, type the server address and the
 code. The client then gets the same values as a manual setup, and the join
 mode applies to the device as to any other.
 
-**Devices**, **Add computers**, tab **Pairing codes** lists the codes that
+**Manage**, **Install**, tab **Pairing codes** lists the codes that
 are still active and lets you revoke one. The
 **Pair with code** button only shows for accounts that may approve new devices.
 
@@ -349,7 +349,7 @@ What happens next depends on the server's join mode:
 
 - **Open**: the device joins right away and shows up under **Devices**, then
   **All devices**.
-- **Managed**: the device waits under **Devices**, then **Join requests**.
+- **Managed**: the device waits under **Devices**, **Waiting to join**.
   It can't connect until someone chooses **Approve** and gives it a name. The
   stock RustDesk client shows **Ready** while it waits. The request shows its
   name once the client has sent its system information to the API server;
@@ -362,14 +362,14 @@ What happens next depends on the server's join mode:
 
 While a stock client waits for approval or for a token, its log says "Server
 requires deployment." and asks you to run `rustdesk --deploy --token` with an
-"api_token". The token it means is a device token from **Devices**, **Add computers**, **Device tokens**,
+"api_token". The token it means is a device token from **Manage**, **Install**, **Device tokens**,
 not an API token of the console. The same command skips the wait in
 **Managed** mode.
 
 A new install starts in **Managed**, with Docker, on Linux and on Windows. A
 computer that joins with an invite from **Add a computer** skips the wait in
 every mode: it joins approved.
-[Join requests](/docs/console/enrollment) explains the modes and how to
+[Waiting to join](/docs/console/enrollment) explains the modes and how to
 change them, and [Devices](/docs/console/devices) covers the device list.
 
 ## Sign in from the client
@@ -409,7 +409,7 @@ account is disabled, or has to set up two-factor sign-in or choose a new
 password first, the page says so and the client is not signed in.
 
 The link in the browser points at the console's address: **Console address**
-under **Settings**, **Single sign-on** when it is set, otherwise
+under **Settings**, **Sign-in**, **Single sign-on** when it is set, otherwise
 `PANEL_PUBLIC_URL` or `PUBLIC_URL` (see
 [Configuration](/docs/operations/configuration)). Without any of these, the
 server uses the host name the client reached it at, with the console's port.
@@ -447,7 +447,7 @@ Go through these in order:
 - **Key.** Paste the key again with **Copy**. If the server's key pair was
   deleted, the server made a new one and every client needs the new key.
 - **API server.** Starting with `http://` or `https://` and ending with the
-  port that **Overview** shows, 21121. The console's own port, 3375 (5000 on
+  port that **Home** shows, 21121. The console's own port, 3375 (5000 on
   older installs), is the wrong one. Left empty, the client uses 21114, which
   has to be open on the server and in any firewall in front of it. When the
   device connects but shows no name or operating system in the console, the
@@ -461,7 +461,7 @@ Go through these in order:
   server through the same public address, a session started from one of them
   can fail with "ID does not exist". See
   [Troubleshooting](/docs/operations/troubleshooting#clients-show-not-ready-or-cannot-connect).
-- **Approval.** In **Managed** mode, look under **Join requests**. The
+- **Approval.** In **Managed** mode, look under **Waiting to join**. The
   device can't connect until someone approves it, even though the RustDesk
   client shows **Ready**.
 

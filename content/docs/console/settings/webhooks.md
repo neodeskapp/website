@@ -9,13 +9,13 @@ related: /docs/console/settings/notification-channels, /docs/console/alerts-and-
 A webhook sends the events you pick to an address of yours, as a JSON POST
 signed with a secret only the server and your receiver know. A script, a
 ticket system or an automation tool can then act on an alert, a new device or
-a help request. Webhooks are under **Settings**, **Integrations**, in the
-section **Webhooks**, above the
+a help request. Webhooks are under **Settings**, **Mail and notifications**,
+**Notification channels**, in the section **Webhooks**, above the
 [notification channels](/docs/console/settings/notification-channels). The tab
 needs **Change server settings**, which Super admin and Server admin accounts
 have by default.
 
-![The Integrations tab with three webhooks, one of them switched off by the server, and six notification channels](shot:settings-integrations)
+![Notification channels with three webhooks, one of them switched off by the server, and six notification channels](shot:settings-integrations)
 
 ## Add a webhook
 
@@ -86,7 +86,7 @@ Each event is one POST with this JSON body:
 | `event.subject` | What it is about in a few words: the rule's name, the ticket's title. |
 | `event.link` | The alert, device, ticket or page in the console. It is there only when the server knows the console's public address, the one its mails link to (`PANEL_PUBLIC_URL`, see [Addresses and ports](/docs/operations/configuration#addresses-and-ports)). |
 | `event.data` | The details of that type of event. |
-| `server` | The server's name, as **Settings**, **Branding** sets it, and its address. |
+| `server` | The server's name, as **Settings**, **Look and brand**, **Branding** sets it, and its address. |
 
 The request carries these headers:
 
@@ -279,7 +279,7 @@ process; `suppressed` counts the refusals left out since the last one.
 
 ### Fleet tasks
 
-`fleet.task_started` comes when a run of a [fleet task](/docs/console/fleet-tasks)
+`fleet.task_started` comes when a run of a [scheduled task](/docs/console/fleet-tasks)
 starts, before any of its devices can answer.
 
 | Field | What it holds |

@@ -4,7 +4,7 @@ description: In der Konsole sehen, ob ID-Server und Relay laufen und wie ausgela
 order: 10
 ---
 
-**Serverstatus** zeigt, ob Clients den Server gerade erreichen und wie ausgelastet der Rechner ist, auf dem die Konsole läuft. Außerdem kannst du dort Dateien auf diesem Rechner lesen und die Systemdienste von NeoDesk starten oder stoppen. Öffne **Server**, dann **Serverstatus**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
+**Serverstatus** zeigt, ob Clients den Server gerade erreichen und wie ausgelastet der Rechner ist, auf dem die Konsole läuft. Außerdem kannst du dort Dateien auf diesem Rechner lesen und die Systemdienste von NeoDesk starten oder stoppen. Öffne **Einstellungen**, **Server**, **Status**. Du brauchst die Berechtigung **Servereinstellungen ändern**.
 
 Die Seite hat drei Reiter: **Übersicht**, **Dateien** und **Dienste**.
 
@@ -29,7 +29,7 @@ Unter Docker können diese Werte die des Docker-Hosts statt die des Containers s
 
 **Technische Angaben** klappt Hostname, Plattform, Kernel, Go-Version und Prozess-ID auf.
 
-Das Widget **Serverstatus** auf der [Übersicht](/docs/console/overview#server-status) öffnet diesen Reiter.
+Das Widget **Serverstatus** auf der [Startseite](/docs/console/overview#server-status) öffnet diesen Reiter.
 
 ## Dateien {#files}
 

@@ -14,7 +14,7 @@ als dein Konto.
 
 Konten mit der Rolle Super-Admin, Administrator, Globaler Administrator oder
 Serveradministrator finden **API-Tokens** auf der Seite [Dein Konto](/docs/people/your-account),
-die das Kontomenü am Ende der oberen Leiste öffnet. Das Kontomenü hat auch einen
+die das Kontomenü unten in der schmalen Leiste des Menüs öffnet. Das Kontomenü hat auch einen
 Eintrag **API-Tokens**, der dorthin führt. Andere Konten haben diesen Teil nicht.
 
 Tokens entstehen nur in der Konsole, in einer Browsersitzung. Ein Token kann
@@ -23,7 +23,7 @@ haben.
 
 ## Ein Token erstellen {#make-a-token}
 
-1. Öffne das Kontomenü am Ende der oberen Leiste und wähle **API-Tokens**.
+1. Öffne das Kontomenü unten in der schmalen Leiste des Menüs und wähle **API-Tokens**.
    Das öffnet **Dein Konto** beim Teil **API-Tokens**.
 2. Wähle **Neues Token**.
 3. Schreib unter **Name**, wofür das Token ist, zum Beispiel „Backup-Skript“.

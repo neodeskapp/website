@@ -32,7 +32,7 @@ installiert sein muss:
   [OIDC](/docs/people/oidc) und [Zwei-Faktor-Anmeldung](/docs/people/two-factor),
   mit [Rollen und Berechtigungen](/docs/people/users-and-roles) für jede Person.
 - **Freigabe vor dem Zugriff.** Im Modus „Verwaltet“ wartet ein neuer Client
-  unter [Beitrittsanfragen](/docs/console/enrollment), bis ihn jemand genehmigt.
+  unter [Warten auf Beitritt](/docs/console/enrollment), bis ihn jemand genehmigt.
 - **Ein Audit-Protokoll.** Was Leute in der Konsole tun, und die Verbindungs-
   und Dateiübertragungsprotokolle, die die Clients schicken. Mehr unter
   [Aktivität und Audit-Protokoll](/docs/console/activity).
@@ -55,7 +55,7 @@ nennt, was ihn braucht und warum.
    [unter Linux](/docs/getting-started/linux) und [unter Windows](/docs/getting-started/windows).
 2. Öffne die Konsole und melde dich an. Mehr unter [Die erste Anmeldung](/docs/getting-started/first-sign-in).
 3. Kopiere ID-Server, Relay-Server, API-Server und Schlüssel aus
-   **Client-Einrichtung** auf der [Übersicht](/docs/console/overview) der
+   **Client-Einrichtung** auf der [Startseite](/docs/console/overview) der
    Konsole in die Netzwerkeinstellungen jedes RustDesk-Clients, oder scanne
    **QR anzeigen** mit einem Handy. Mehr unter
    [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).

@@ -1,13 +1,13 @@
 ---
-title: The overview page
+title: The home page
 description: What the first page after sign-in shows, how to arrange its widgets, keep several dashboards and share them with other accounts.
 order: 1
 icon: dashboard
 ---
 
-**Overview** is the first page you see after you sign in. It shows what needs your attention, how your devices are doing, the last two weeks of remote sessions and help requests, and the values a RustDesk client needs to connect. To come back to it, open **Devices**, then **Overview**.
+**Home** is the first page you see after you sign in. It shows what needs your attention, how your devices are doing, the last two weeks of remote sessions and help requests, and the values a RustDesk client needs to connect. To come back to it, open **Support**, **Home**.
 
-![The overview page with Needs attention, Devices, Trends and Client setup](shot:overview)
+![The home page with Needs attention, Devices, Trends and Client setup](shot:overview)
 
 The page loads its numbers again every 30 seconds while the browser tab is visible. Some parts only show for accounts that may use them; each section below says which.
 
@@ -69,9 +69,9 @@ Other accounts can't change a shared dashboard. They can hide it, unless it can'
 
 This list shows what needs someone right now. Each line appears only while there is something to do, and a click on it opens the page where you deal with it.
 
-- **Server status**: the ID server or the relay server is not running. The line says which one and what fails because of it, for example "The relay server is not running. Connections that need the relay will fail." It also shows "Unknown" when the console could not ask the server. The click opens **Server status** under **Server**, for accounts that may change server settings.
-- **Join requests**: how many devices wait for approval. It opens [Join requests](/docs/console/enrollment). Only accounts that may approve devices see this line.
-- **Help requests**: how many help requests are open. It opens [Help requests](/docs/console/help-requests) under **Support**. It needs the permissions to see devices and to use chat.
+- **Server status**: the ID server or the relay server is not running. The line says which one and what fails because of it, for example "The relay server is not running. Connections that need the relay will fail." It also shows "Unknown" when the console could not ask the server. The click opens **Settings**, **Server**, **Status**, for accounts that may change server settings.
+- **Join requests**: how many devices wait for approval. It opens [Waiting to join](/docs/console/enrollment). Only accounts that may approve devices see this line.
+- **Help requests**: how many help requests are open. It opens [Help requests](/docs/console/help-requests) under **Requests**. It needs the permissions to see devices and to use chat.
 - **Banned devices**: how many devices are banned. It opens the device list with the **Banned** filter on.
 
 When nothing is waiting, the list says "Nothing needs attention. The ID and relay servers are running."
@@ -88,7 +88,7 @@ Accounts that may not see devices don't get this section.
 
 ## Trends
 
-Two charts cover the last 14 days. They are the same charts as at the bottom of [Reports](/docs/console/reports#trends) under **Activity**.
+Two charts cover the last 14 days. They are the same charts as at the bottom of [Reports](/docs/console/reports#trends) under **Manage**, **Reports and log**.
 
 - **Remote sessions per day**: the remote sessions the server recorded per day. The sentence above the chart gives the total, the busiest day and the average length of a session.
 - **Help requests opened and resolved**: how many help requests were opened and how many were resolved each day, and how many are still open. A help request counts as resolved on the day it was last changed.
@@ -97,13 +97,13 @@ Under each chart, **Show the numbers** opens the same data as a table.
 
 The server counts the sessions of at most 500 devices. On a larger server the sentence says how many devices it covered, for example "This covers the first 500 of 800 devices." The server keeps the counted result for five minutes, so a session that ended a moment ago can take that long to appear.
 
-Trends show for accounts that can open the pages under **Activity**. See [Activity and audit log](/docs/console/activity).
+Trends show for accounts with the permission **View the audit log**. See [Activity and audit log](/docs/console/activity).
 
 ## Client setup
 
 The side column holds the four values a RustDesk client needs: **ID server**, **Relay server**, **API server** and **Key**. Each has a **Copy** button. The key stays hidden until you click **Show**.
 
-**Client server address** is the address the values are built from. Type another address and click **Show values** to get the values for that address, for example when clients reach the server under a different name. This changes only what the page shows; the server's own setting is in **Settings**, **General**, **Public client endpoints**. Without a setting there, the values use the address the installer saved in `RELAY_SERVERS` before the address you opened the console with, see [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use). When **Public ID server** is set, the field is locked and the hint says "The ID server is set in Settings, Public client endpoints."; **Public relay server** or **Public API URL** alone leave the field open.
+**Client server address** is the address the values are built from. Type another address and click **Show values** to get the values for that address, for example when clients reach the server under a different name. This changes only what the page shows; the server's own setting is in **Settings**, **Server**, **General**, **Public client endpoints**. Without a setting there, the values use the address the installer saved in `RELAY_SERVERS` before the address you opened the console with, see [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use). When **Public ID server** is set, the field is locked and the hint says "The ID server is set in Settings, Public client endpoints."; **Public relay server** or **Public API URL** alone leave the field open.
 
 If the values point at this computer only (localhost), a warning says that other computers and phones can't reach them.
 
@@ -116,7 +116,7 @@ The buttons under the values:
 - **Show QR** shows a QR code that the RustDesk app on a phone can scan to fill in the server settings.
 - **More** has **Copy deploy string** and **Windows install script (Intune)**.
 
-Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **NeoDesk Companion** for the admin roles, and to **Server key and QR code**. The last two open their tabs of [Add computers](/docs/console/add-a-computer), under **Devices**.
+Below the buttons are links to **Download RustDesk**, the official release page on GitHub, to **NeoDesk Companion** for the admin roles, and to **Server key and QR code**. The last two open their tabs of **Install**, under **Manage**, see [Add a computer](/docs/console/add-a-computer).
 
 How to put these values into a client is explained in [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 
@@ -133,4 +133,4 @@ The last section shows whether the parts of the server run:
 
 **Ports** is folded. Open it to see the ports the server listens on: **Signal (TCP/UDP)**, **NAT test (TCP)**, **WebSocket signal**, **REST API (HTTP)**, **Relay (TCP)**, **WebSocket relay**, **Console (HTTP)** and **Client API (HTTP)**. What each port is for is explained in [Ports](/docs/operations/ports).
 
-Accounts that may change server settings also get **Open server status**, which opens [Server status](/docs/operations/server-status) under **Server**.
+Accounts that may change server settings also get **Open server status**, which opens [Server status](/docs/operations/server-status) under **Settings**, **Server**.

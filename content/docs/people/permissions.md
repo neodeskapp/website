@@ -5,13 +5,13 @@ order: 2
 icon: admin_panel_settings
 ---
 
-A role is a set of permissions that every account with that role has. Two places change what people may do: the **Roles and permissions** page changes a role for everyone who has it, and **Console access** on the Users page narrows single parts of the console, and the client features of remote sessions, for one person or one user group.
+A role is a set of permissions that every account with that role has. Two places change what people may do: the **Roles** page changes a role for everyone who has it, and **Console access** on the People page narrows single parts of the console, and the client features of remote sessions, for one person or one user group.
 
-## Roles and permissions
+## Roles {#roles-and-permissions}
 
-Only Super admin and Administrator accounts see this page. Open **People**, then **Roles and permissions**.
+Only Super admin and Administrator accounts see this page. Open **Manage**, **People**, **Roles**.
 
-![The Roles and permissions page with the Server admin role selected](shot:permissions)
+![The Roles page with the Server admin role selected](shot:permissions)
 
 Pick a role under **Role to change**. Next to it you see what the role can do and a line such as "Allowed: 10 of 61 permissions. Changed from the default: 0." The permissions are grouped: Devices, RDP and VNC targets, Users, Organizations, Enrollment, Chat, Audit and monitoring, Server, Appearance, Billing, IoT devices (CDAP), MeshCentral agents and NeoDesk agents. Each row shows the permission's name and, under it, its code name, such as `device.view`.
 
@@ -39,8 +39,8 @@ Next to the eight built-in roles you can make your own, for example a Helpdesk r
 
 ### Make a role
 
-1. On **Roles and permissions**, click **New role…** under the list of roles.
-2. Enter a **Name** and, if you like, a **Description**. The description shows next to the role here and on the Users page.
+1. On **Roles**, click **New role…** under the list of roles.
+2. Enter a **Name** and, if you like, a **Description**. The description shows next to the role here and on the People page.
 3. Under **Start from**, choose **No permissions**, or **A copy of a role** and pick the role in **Role to copy**. The new role gets the permissions that role has now. Later changes to one of them leave the other as it is.
 4. Click **Create role**. The page selects the new role, and you tick its permissions as for any role.
 
@@ -52,7 +52,7 @@ Every role you give needs only permissions your own account has. A Super admin h
 
 Pick the custom role under **Role to change**. Next to it you see its description, its name in role maps and the API (such as `custom_helpdesk`), and **Rename…** and **Copy…**.
 
-![The Roles and permissions page with the custom role Helpdesk selected](shot:permissions-custom-role)
+![The Roles page with the custom role Helpdesk selected](shot:permissions-custom-role)
 
 - **Rename…** changes the name and the description. The name in role maps and the API stays, so role maps, API keys and scripts keep working.
 - Ticking and clearing permissions works as for the built-in roles, but a custom role has no defaults, so there is no **Reset**. Saving signs out every account with the role, as giving an account a new role does. They sign in again with the new permissions.
@@ -73,7 +73,7 @@ Making, changing and deleting a role each writes an entry to the [audit log](/do
 
 Console access narrows what one person or one user group may do in each part of the console. It never gives more than the person's role allows.
 
-Open **People**, then **Users**. In the row menu of a person, or of a group under **User groups**, choose **Console access…**. The sheet lists the console's sections in groups (Core, Administration, Operations, Commercialization, Security and System) with a level for each:
+Open **Manage**, **People**. In the row menu of a person, or of a group under **User groups**, choose **Console access…**. The sheet lists the console's sections in groups (Core, Administration, Operations, Commercialization, Security and System) with a level for each:
 
 | Level | Effect |
 | --- | --- |
@@ -120,4 +120,4 @@ The person's own setting decides. Without one, their user groups decide: the fea
 
 They apply to sessions the person starts while signed in: from the RustDesk app signed in to their account, and from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser. In the Viewer they also cover CDAP, MeshCentral and RDP or VNC sessions, and in the device panel the tools of the NeoDesk agent: a tool whose feature is off answers, for example, "The terminal is turned off for your account" before anything reaches the device. A RustDesk device follows them when it runs NeoDesk Desktop or RustDesk 1.4.5 or later, not on Android; **Privacy mode** needs NeoDesk Desktop or RustDesk 1.4.7 or later. A file transfer, terminal or tunnel session the person may not open is refused when it starts. Sessions opened through a [guest access link](/docs/console/device-details#guest-access-links) follow the client features of the account that made the link.
 
-A RustDesk app that is not signed in starts sessions without these limits. To close that gap, turn on **Only signed-in RustDesk apps can start sessions** under **Settings**, **General**.
+A RustDesk app that is not signed in starts sessions without these limits. To close that gap, turn on **Only signed-in RustDesk apps can start sessions** under **Settings**, **Server**, **General**.

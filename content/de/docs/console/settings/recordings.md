@@ -4,7 +4,7 @@ description: Wer aufgezeichnet wird, das Wasserzeichen, wie lange Aufzeichnungen
 order: 5
 ---
 
-**Einstellungen**, **Aufzeichnungen** hat zwei Teile: **Wer aufgezeichnet
+**Einstellungen**, **Aufzeichnung** hat zwei Teile: **Wer aufgezeichnet
 wird** für Konten mit **Aufzeichnungsregeln festlegen**, und **Speicher**
 für Konten mit **Servereinstellungen ändern**. Was die Aufzeichnungen sind
 und wie man sie abspielt, steht unter
@@ -78,8 +78,8 @@ Desktop und die Aufzeichnungen, die es macht, zeigen es nicht.
 **Belegt** zeigt, wie viele Aufzeichnungen es gibt und wie viel sie
 belegen, gemessen an der Grenze. **Jetzt prüfen** schreibt, liest und
 entfernt eine kleine Datei mit den gespeicherten Einstellungen und sagt,
-was schiefging. Der Serverstatus zeigt unter **Aufzeichnungen** dieselbe
-Belegung.
+was schiefging. **Einstellungen**, **Server**, **Status** zeigt unter **Aufzeichnungen**
+dieselbe Belegung.
 
 ## Der Schlüssel für Aufzeichnungen
 

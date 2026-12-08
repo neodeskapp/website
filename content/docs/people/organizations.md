@@ -17,7 +17,7 @@ What membership does give is the organization's shared address book. Members who
 
 ## Who can manage organizations
 
-The page is under **People**, **Organizations** for roles with **Create organizations**, **Edit organizations** or **Manage organization users**: Super admin, Administrator and Global admin by default.
+The page is under **Manage**, **People**, **Organizations** for roles with **Create organizations**, **Edit organizations** or **Manage organization users**: Super admin, Administrator and Global admin by default.
 
 | Action | Permission |
 | --- | --- |
@@ -31,7 +31,7 @@ The page is under **People**, **Organizations** for roles with **Create organiza
 
 ## Create an organization
 
-1. Open **People**, then **Organizations**, and click **Create organization**.
+1. Open **Manage**, **People**, **Organizations**, and click **Create organization**.
 2. Enter a **Name**.
 3. Enter a **Slug**: a unique short name of 3 to 64 lower-case letters, digits and hyphens, such as `example-clinic`.
 4. Optionally enter a **Logo URL**, the web address of an image.
@@ -46,13 +46,13 @@ Open the organization, go to the **Users** tab and click **Add user**. The dialo
 - **New account**: a **Username** and a **Password** of at least 8 characters. This makes a [client sign-in](#client-sign-ins) that exists only in this organization.
 - **Existing server user**: pick a console account under **Select user**. The person keeps signing in with their own account.
 
-You can also add a console account from the **Users** page: choose **Organizations…** in its row menu, pick the **Organization** and click **Add to organization**. The same sheet lists where the person is a member and takes them out with **Remove**. The **Organizations** column of the Users page shows where each person is a member.
+You can also add a console account from the **People** page: choose **Organizations…** in its row menu, pick the **Organization** and click **Add to organization**. The same sheet lists where the person is a member and takes them out with **Remove**. The **Organizations** column of the People page shows where each person is a member.
 
 **Remove from organization** in a member's row menu deletes an account that was made only for this organization. A server account stays and only leaves the organization.
 
 ## Client sign-ins
 
-An account made in the organization, with **New account** or by an [invitation](#invitations), has the tag **Client sign-in** in the member list. It is a sign-in for NeoDesk Desktop: the person signs in there to the organization, by its slug, with that username and password, and the client shows the organization's shared address book. It cannot sign in to the console or to the standard RustDesk client, and it is not on the Users page.
+An account made in the organization, with **New account** or by an [invitation](#invitations), has the tag **Client sign-in** in the member list. It is a sign-in for NeoDesk Desktop: the person signs in there to the organization, by its slug, with that username and password, and the client shows the organization's shared address book. It cannot sign in to the console or to the standard RustDesk client, and it is not on the People page.
 
 Besides the shared address book, a client sign-in can read only the organization's name, slug and logo. It cannot read the members, invitations, assigned devices, settings or policies.
 

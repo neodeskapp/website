@@ -7,8 +7,7 @@ icon: help
 ---
 
 A help request is a device telling you that someone there needs help, with a
-short message. You find them under **Support**, **Help requests** in the
-sidebar. You accept a request so colleagues know you have it, connect to the
+short message. You find them under **Requests**, **Help requests**. You accept a request so colleagues know you have it, connect to the
 device or write to it, and mark the request resolved when you are done.
 
 ![The Help requests page with three open requests, each with Accept, Connect, Chat and Mark resolved, and the requests by status and per day on the right](shot:help-requests)
@@ -104,18 +103,18 @@ only and is gone when you have none.
 ## Notifications and mail
 
 The bell in the top bar lists new help requests for accounts with **Answer
-support chat**, and a click on one opens **Help requests**. The [overview page](/docs/console/overview) can count the
+support chat**, and a click on one opens **Help requests**. The [home page](/docs/console/overview) can count the
 open ones in a widget.
 
 The console also sends a mail for each new help request. It goes to the
 accounts that are allowed on the device's folder or device groups, by name or
 through a user group, when they have an email address. When nobody fits, it
-goes to the **Alert email** addresses under **Settings**, **Email**. Each
+goes to the **Alert email** addresses under **Settings**, **Mail and notifications**, **Email**. Each
 address gets one mail per request. The mail names the device, its ID, its
 folder and the message, and has a button that opens **Help requests**. Its
 footer has a link that turns these mails off for that address.
 
-You set these mails under **Activity**, [Billing](/docs/console/billing#billing-settings), in the closed section
+You set these mails under **Manage**, [Billing](/docs/console/billing#billing-settings), in the closed section
 **Billing settings**, group **Email notifications**:
 
 | Setting | Default | What it does |
@@ -127,7 +126,7 @@ You set these mails under **Activity**, [Billing](/docs/console/billing#billing-
 
 Seeing the section needs **View billing**, changing it **Manage billing
 packages and contracts**. No mail goes out until a mail server is set up
-under **Settings**, **Email**; see [Email settings](/docs/console/settings/email).
+under **Settings**, **Mail and notifications**, **Email**; see [Email settings](/docs/console/settings/email).
 
 The same section has **Notification channels**, for accounts with **Change
 server settings**. Each ticked channel gets a message in Slack, Teams or
@@ -141,7 +140,7 @@ ticking **Help request opened** in the channel itself; see
 | Permission | What it allows | Roles that have it by default |
 |---|---|---|
 | **Answer support chat** | See the help requests, accept and resolve them, and open the chat | Super admin, Global admin, Remote operator, Viewer |
-| **View devices** | See **Help requests** in the sidebar and open a device's panel from a row | Super admin, Server admin, Global admin, Remote operator, Viewer, Guest link issuer |
+| **View devices** | See **Help requests** in the menu and open a device's panel from a row | Super admin, Server admin, Global admin, Remote operator, Viewer, Guest link issuer |
 | **Connect to devices** | **Connect**, **Quick support**, **Feedback** and **Your quick support sessions** | Super admin, Global admin, Remote operator |
 
 Without **Answer support chat** the page says "Help requests are shown to

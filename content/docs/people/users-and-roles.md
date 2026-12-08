@@ -5,17 +5,17 @@ order: 1
 icon: group
 ---
 
-Everyone who signs in to the web console has an account on the **Users** page, under **People** in the sidebar. The account's role decides what the person can do. Its device access decides which devices they see.
+Everyone who signs in to the web console has an account on the **People** page, under **Manage**, **People**. The account's role decides what the person can do. Its device access decides which devices they see.
 
-![The Users page with each account's role, devices, organizations and two-factor sign-in](shot:users)
+![The People page with each account's role, devices, organizations and two-factor sign-in](shot:users)
 
 ## Add a user
 
 You need a role that may create accounts: Super admin, Administrator or Global admin, unless the defaults were changed on the [Permissions](/docs/people/permissions) page.
 
-1. Open **People**, then **Users**, and click **Add user**.
+1. Open **Manage**, **People**, and click **Add user**.
 2. Choose how the person gets a password:
-   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
+   - **Send an invite by email**: the person gets a link and chooses their own password. The link works for 7 days. Enter the **Email** the invite goes to. The **Username** is optional; left empty, it is the part of the address before the @. The sheet starts with this choice when the console can send email. Without a mail server under **Settings**, **Mail and notifications**, **Email** (see [Email settings](/docs/console/settings/email)) it can't be chosen.
    - **Set a password now**: enter a **Username** of 3 to 64 characters (letters, digits, dot, underscore, at sign or hyphen) and a **Password** that meets the [password rules](#password-rules), and pass the password on yourself. Optionally enter an **Email**.
 
    A username that differs from another account's only in letter case, such as `Anna` next to `anna`, is refused, also when LDAP, OIDC, SAML or SCIM make or rename the account. Pairs that exist from before keep working, and the server names them in its log at every start so you can rename one.
@@ -116,7 +116,7 @@ You can't erase your own account or the last account with the Super admin or Adm
 | Administrator | `admin` | The older name of Super admin, with the same permissions. |
 | Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Cannot see the whole server API key or download, restore or schedule full backups. |
 | Global admin | `global_admin` | Users, organizations and devices, including bans, billing and the terminal and files of NeoDesk agents. No server settings. |
-| Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees users and billing but cannot change users. No terminal or files on NeoDesk agents. |
+| Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees the support pages only: no users, billing, logs or monitoring. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |
 | Guest link issuer | `guest_issuer` | Seeing devices and creating guest links to them. Cannot connect to devices or change anything. |
 | Pro license (client API only) | `pro` | Activating RustDesk Pro features in the RustDesk client. Cannot sign in to the console. |
@@ -127,7 +127,7 @@ A Super admin can add [custom roles](/docs/people/permissions#custom-roles) with
 
 ### What each role can do
 
-These are the default permissions. Super admin and Administrator have all of them. Guest link issuer has only **View devices** and **Create guest access links**. Pro license has none and can never get a device, RDP and VNC target or organization device permission. A super admin can change the defaults on the [Permissions](/docs/people/permissions) page.
+These are the default permissions. Super admin and Administrator have all of them. Guest link issuer has only **View devices** and **Create guest access links**. Pro license has none and can never get a device, RDP and VNC target or organization device permission. A super admin can change the defaults on the [Permissions](/docs/people/permissions) page. With the defaults, a Remote operator sees only the **Support** area of the menu, and a Viewer sees **Support** and, read-only, **Manage**, **Monitoring** and **Reports and log**.
 
 | Permission | Server admin | Global admin | Remote operator | Viewer |
 | --- | --- | --- | --- | --- |
@@ -151,31 +151,32 @@ These are the default permissions. Super admin and Administrator have all of the
 | Add and edit RDP and VNC targets | No | Yes | No | No |
 | Delete RDP and VNC targets | No | Yes | No | No |
 | Test RDP and VNC targets | No | Yes | Yes | No |
-| View users | Yes | Yes | Yes | No |
+| View users | Yes | Yes | No | No |
 | Create users, Edit users, Delete users | No | Yes | No | No |
 | Manage sign-in security of users | No | Yes | No | No |
 | View the console as another user | No | No | No | No |
 | Export and erase personal data | No | No | No | No |
 | Create organizations, Edit organizations, Delete organizations | No | Yes | No | No |
 | Manage organization users | No | Yes | No | No |
-| Manage organization devices | No | Yes | Yes | No |
+| Manage organization devices | No | Yes | No | No |
 | Manage joining | Yes | Yes | No | No |
 | Approve join requests | No | Yes | No | No |
 | Answer support chat, Use team chat | No | Yes | Yes | Yes |
 | Assign conversations | No | Yes | Yes | No |
 | Manage canned replies, Manage teams | No | Yes | No | No |
-| View the audit log, View metrics | Yes | Yes | Yes | Yes |
+| View the audit log, View metrics | Yes | Yes | No | Yes |
 | Edit blocklist | Yes | No | No | No |
 | Change server settings | Yes | No | No | No |
 | Manage server API keys | Yes | No | No | No |
 | Run capacity tests | Yes | No | No | No |
 | Change appearance and branding | No | Yes | No | No |
-| View billing, Write work reports | No | Yes | Yes | No |
+| View billing | No | Yes | No | No |
+| Write work reports | No | Yes | Yes | No |
 | Manage billing packages and contracts, Export billing data | No | Yes | No | No |
 | Watch recordings, Download recordings, Delete recordings, Set recording rules | No | Yes | No | No |
 | Put recordings on legal hold | No | No | No | No |
-| View CDAP devices | No | Yes | Yes | Yes |
-| Send commands to CDAP devices | No | Yes | Yes | No |
+| View CDAP devices | No | Yes | No | No |
+| Send commands to CDAP devices | No | Yes | No | No |
 | Terminal on CDAP devices, Files on CDAP devices | No | Yes | No | No |
 | Power actions on MeshCentral agents | No | Yes | Yes | No |
 | Terminal on MeshCentral agents, Files on MeshCentral agents | No | Yes | No | No |
@@ -201,7 +202,7 @@ The person's [client features](/docs/people/permissions#client-features) apply t
 - Every other role gives no roles, custom roles included. Changing a role's permissions does not change this.
 - Nobody gives more than they have. A role can be given only when every permission it has, with the changes on the [Permissions](/docs/people/permissions) page, is one the giver's role has too. When a super admin gives Remote operator a permission that Global admin lacks, a Global admin can no longer give Remote operator or change Remote operator accounts. The same goes for a custom role with a permission Global admin lacks, such as **Change server settings**. The rule holds in the console, on the API port and for the role of a new API key.
 - Everyone with a password account may change their own password under [Your account](/docs/people/your-account). A super admin cannot take the super admin role away from their own account.
-- An account with **Edit users** may change its own password and email on the Users page. Only an account that may give its own role, in practice Super admin and Administrator, can change its own **Direct devices**, **Folder access** and **User groups**. Anyone else gets "You cannot change your own device access".
+- An account with **Edit users** may change its own password and email on the People page. Only an account that may give its own role, in practice Super admin and Administrator, can change its own **Direct devices**, **Folder access** and **User groups**. Anyone else gets "You cannot change your own device access".
 
 ## Which devices a user sees
 
@@ -211,17 +212,17 @@ Super admin, Administrator, Server admin and Global admin always see every devic
 - **Folder access**: folders whose devices the person sees. A folder chosen for anyone is hidden from other operators and viewers who are not given it.
 - **Direct devices**: devices the person sees whatever their folders and groups, one device ID per row; **Add a device** adds a row.
 
-The **Device visibility default** under **Settings**, **General** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the Users page shows the result for each account.
+The **Device visibility default** under **Manage**, **Install**, **Joining rules** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the People page shows the result for each account.
 
-To make a user group, click **Create group** in the **User groups** section of the Users page, then add people to it when you edit them. Deleting a group takes away the device access its members had through it. It needs a role that may change every member of the group, and the [console access](/docs/people/permissions#console-access) limits the group put on its members stay with them as their own settings.
+To make a user group, click **Create group** in the **User groups** section of the People page, then add people to it when you edit them. Deleting a group takes away the device access its members had through it. It needs a role that may change every member of the group, and the [console access](/docs/people/permissions#console-access) limits the group put on its members stay with them as their own settings.
 
 ## Example: an operator for some devices
 
 Someone who should connect to a few devices and see nothing else gets the Remote operator role and a folder:
 
 1. Under **Devices**, put the devices in a folder (see [Folders](/docs/console/devices#folders)).
-2. On the Users page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
-3. Under **Settings**, **General**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
+2. On the People page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
+3. Under **Manage**, **Install**, **Joining rules**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
 
 The person can then connect from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, or from the RustDesk app and change their own password under **Your account**. Device access decides only which devices they see: when they connect, the device still asks for its RustDesk password or for approval on its screen. To hide parts of the console from them as well, use [console access](/docs/people/permissions#console-access).
 
@@ -229,7 +230,7 @@ For someone who needs a device for a short time and no account, a [guest access 
 
 ## Password rules
 
-A new password needs 8 to 128 characters, and nothing else about it is checked. The same rule applies on the Users page, when people change their own password under **Your account**, **Password**, to the accounts of an [organization](/docs/people/organizations), and to the reset command below. The strength line under the password field is only a hint. Saving your own new password ends your other console sessions.
+A new password needs 8 to 128 characters, and nothing else about it is checked. The same rule applies on the People page, when people change their own password under **Your account**, **Password**, to the accounts of an [organization](/docs/people/organizations), and to the reset command below. The strength line under the password field is only a hint. Saving your own new password ends your other console sessions.
 
 If nobody can sign in as an administrator any more, run the server's reset command on the server, as the user and with the environment the service runs with, so it opens the same database. It reads the new password from standard input and makes an Administrator account of that name if none exists:
 

@@ -100,16 +100,16 @@ Für einmalige Hilfe schickst du stattdessen einen
 Stunde, die Person klickt in einer kleinen App auf **Erlauben**, und
 installiert wird nichts.
 
-Für dein Handy öffnest du **Übersicht** und klickst unter
+Für dein Handy öffnest du **Start** und klickst unter
 **Client-Einrichtung** auf **QR anzeigen**. Die RustDesk-App auf dem Handy
 scannt den Code und füllt die Servereinstellungen aus.
 
-![Die Seite Übersicht mit der markierten Spalte Client-Einrichtung](shot:client-setup)
+![Die Startseite mit der markierten Spalte Client-Einrichtung](shot:client-setup)
 
 ## Einen Computer zu Hause aufwecken {#wake-a-computer-at-home}
 
 Der Server kann einen Computer in seinem eigenen Netz per Wake-on-LAN
-aufwecken: Öffne **Support**, **Netzwerk-Tools**, dann **Wake-on-LAN**, und
+aufwecken: Öffne **Geräte**, **Netzwerk-Tools**, dann **Wake-on-LAN**, und
 gib die MAC-Adresse des Computers ein. Das Paket geht vom Server aus, das
 klappt also für Computer im selben Netz wie der Server. Siehe
 [Unbeaufsichtigter Zugriff und Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).

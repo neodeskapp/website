@@ -4,7 +4,7 @@ description: Eine Warnung bekommen, wenn ein Gerät eine Grenze überschreitet, 
 order: 15
 ---
 
-**Warnungen und Automatisierung** unter **Regeln** in der Seitenleiste hat vier
+**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat vier
 Tabs: **Alarmregeln**, **Alarmverlauf**, **Remote-Befehle** und **Wartung**
 (siehe [Wartungsfenster](/docs/console/maintenance-windows)). Eine Regel
 beobachtet einen Wert, den Geräte melden, und löst eine Warnung aus, wenn er
@@ -145,7 +145,7 @@ Formular der Regel.
 
 - **E-Mail-Adressen**: eine oder mehrere Adressen, getrennt durch Kommas oder
   Zeilenumbrüche. Jede Warnung der Regel geht per E-Mail an jede davon, über
-  den Mailserver unter **Einstellungen**, **E-Mail** (siehe
+  den Mailserver unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** (siehe
   [E-Mail-Einstellungen](/docs/console/settings/email)), in der Sprache und
   Zeitzone des Kontos jedes Empfängers. Ohne Mailserver geht keine E-Mail
   hinaus; **E-Mail-Einstellungen öffnen** unter dem Feld führt dorthin.
@@ -166,8 +166,8 @@ die [Befehlsreferenz](/docs/command-line/reference/integrations).
 
 Drei Warnungen brauchen keine Regel und sind immer eingeschaltet:
 
-- **Neue Geräte**: Ein Gerät hat sich registriert, ohne dass ein Admin es genehmigt hat, zum Beispiel im Modus **Offen** oder mit einem Token. Die temporären Geräte der Schnellhilfe und Geräte, die unter **Beitrittsanfragen** genehmigt wurden, zählen nicht.
-- **Beitrittsanfragen**: Ein Gerät wartet unter **Beitrittsanfragen**.
+- **Neue Geräte**: Ein Gerät hat sich registriert, ohne dass ein Admin es genehmigt hat, zum Beispiel im Modus **Offen** oder mit einem Token. Die temporären Geräte der Schnellhilfe und Geräte, die unter **Warten auf Beitritt** genehmigt wurden, zählen nicht.
+- **Beitrittsanfragen**: Ein Gerät wartet unter **Warten auf Beitritt**.
 - **Wiederholt fehlgeschlagene Anmeldungen**: Ein Konto hat 10 fehlgeschlagene Anmeldungen erreicht oder eine Adresse 30, innerhalb von 15 Minuten.
 
 Sie erscheinen im **Alarmverlauf** und gehen per E-Mail an jedes Admin-Konto mit einer Adresse, oder an die Warnadresse der E-Mail-Einstellungen, wenn keines eine hat. Die Mails werden gesammelt: Die erste geht zwei Minuten nach dem ersten Ereignis raus und listet alles seitdem, und solange weitere Ereignisse kommen, folgen die nächsten nach 1, 3, 6 und 12 Stunden. Ein Rollout von 50 Geräten an einem Tag schickt eine Handvoll Mails, jede mit ihren Geräten. Der Link in der Mail, der Warn-Mails abschaltet, gilt auch für diese.
@@ -202,5 +202,5 @@ anzeigen** zeigt, was der Agent gemeldet hat.
 NeoDesk Desktop holt diese Befehle nicht ab, auf einem Computer mit
 Desktop bleiben sie also **Ausstehend**. Um ein Skript auf Computern mit
 Desktop auszuführen, nimm eine Aufgabe unter
-[Flottenaufgaben](/docs/console/fleet-tasks#tasks).
+[Geplante Aufgaben](/docs/console/fleet-tasks#tasks).
 :::

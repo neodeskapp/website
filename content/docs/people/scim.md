@@ -11,7 +11,7 @@ The console speaks SCIM 2.0 at `/scim/v2` on its address, for example `https://d
 
 ## Make a SCIM token
 
-1. Open the account menu at the end of the top bar and choose **API tokens**.
+1. Open the account menu at the bottom of the menu rail and choose **API tokens**.
 2. Choose **New token**.
 3. Under **Name**, say what the token is for, like "Entra ID provisioning".
 4. Under **Used for**, choose **SCIM provisioning**. Access and permissions go away: a SCIM token gets what provisioning needs and works only at `/scim/v2`.
@@ -21,7 +21,7 @@ The console speaks SCIM 2.0 at `/scim/v2` on its address, for example `https://d
 
 **SCIM provisioning** next to the list shows the SCIM address to give the provider, with a copy button.
 
-The token acts as your account. Your account needs the permissions to see, make, change and delete accounts (**View users**, **Create users**, **Edit users**, **Delete users**), which Super admin, Administrator and Global admin have by default. The token changes only accounts whose role your account may give, as on the Users page: a Global admin's SCIM token can't deactivate a Server admin. Every change it makes is in the audit log under your account.
+The token acts as your account. Your account needs the permissions to see, make, change and delete accounts (**View users**, **Create users**, **Edit users**, **Delete users**), which Super admin, Administrator and Global admin have by default. The token changes only accounts whose role your account may give, as on the People page: a Global admin's SCIM token can't deactivate a Server admin. Every change it makes is in the audit log under your account.
 
 A SCIM token reaches nothing but `/scim/v2`, and no other token reaches `/scim/v2`. If your account is disabled or deleted, its tokens stop working, and provisioning with them.
 
@@ -45,9 +45,9 @@ SCIM sees single sign-on accounts only: accounts made by SAML, by OIDC or by SCI
 | --- | --- |
 | makes a user | makes an account with that user name in lower case, the address and the name, the **SSO** tag and no password. Its role is the SAML **Default role** when SAML is set up, else Viewer; a group map of the sign-in sets it from then on. |
 | changes a user | stores the new address, name and external ID. The user name can't change: the account's name is its key at sign-in and in the history, so a rename is refused. |
-| deactivates a user | disables the account as **Disable account…** on the Users page does: its console sessions and NeoDesk Desktop sign-ins end at once, and its API tokens are revoked. |
+| deactivates a user | disables the account as **Disable account…** on the People page does: its console sessions and NeoDesk Desktop sign-ins end at once, and its API tokens are revoked. |
 | reactivates a user | enables the account again. Revoked tokens stay revoked. |
-| deletes a user | deletes the account as **Delete…** on the Users page does, without handing anything over. |
+| deletes a user | deletes the account as **Delete…** on the People page does, without handing anything over. |
 | makes a group | makes a user group with that name and the note "Provisioned by SCIM". |
 | changes a group's members | adds and removes members; only single sign-on accounts can be members through SCIM. Members an administrator added who aren't single sign-on accounts stay. |
 | renames or deletes a group | renames it, or deletes it with its memberships and its panel access rules. |

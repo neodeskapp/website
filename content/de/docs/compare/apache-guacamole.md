@@ -118,8 +118,8 @@ Browser läuft, und die Konsole treten an die Stelle der Webanwendung von Guacam
   [RDP- und VNC-Hosts](/docs/console/remote-targets) stehen unter **Geräte**
   nebeneinander, mit denselben Zugriffsregeln.
 - **Freigabe vor dem Zugriff.** Im Modus **Verwaltet** wartet ein neues Gerät
-  unter **Beitrittsanfragen**, bis es jemand genehmigt; siehe
-  [Beitrittsanfragen](/docs/console/enrollment).
+  unter **Warten auf Beitritt**, bis es jemand genehmigt; siehe
+  [Warten auf Beitritt](/docs/console/enrollment).
 - **Werkzeuge für RustDesk-Geräte.** Dateiübertragung, mehrere Bildschirme,
   Chat und Einstellungen der Sitzung im
   [Viewer](/docs/console/remote-in-browser).

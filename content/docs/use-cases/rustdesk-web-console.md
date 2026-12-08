@@ -32,7 +32,7 @@ These work with the stock RustDesk client, with nothing else installed:
   [OIDC](/docs/people/oidc) and [two-factor sign-in](/docs/people/two-factor),
   with [roles and permissions](/docs/people/users-and-roles) for each person.
 - **Approval before access.** In the Managed mode a new client waits under
-  [Join requests](/docs/console/enrollment) until someone approves it.
+  [Waiting to join](/docs/console/enrollment) until someone approves it.
 - **An audit log.** What people do in the console, and the connection and file
   transfer records the clients send. See [Activity](/docs/console/activity).
 
@@ -55,7 +55,7 @@ lists what needs it and why.
    without Docker.
 2. Open the console and sign in. See [First sign-in](/docs/getting-started/first-sign-in).
 3. Copy the ID server, relay server, API server and key from **Client setup**
-   on the console's [overview page](/docs/console/overview) into each RustDesk
+   on the console's [home page](/docs/console/overview) into each RustDesk
    client's network settings, or scan **Show QR** on a phone. See
    [Connect a RustDesk client](/docs/getting-started/connect-a-client).
 

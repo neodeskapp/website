@@ -42,7 +42,7 @@ The console's **Windows install script (Intune)** doesn't reach NeoDesk Desktop:
 
 ### In stock RustDesk
 
-Set the password in RustDesk on the device, or set it during the rollout with the Windows install script. On **Overview**, under **Client setup**, open **More** and choose **Windows install script (Intune)**. The script ends with two lines that are commented out:
+Set the password in RustDesk on the device, or set it during the rollout with the Windows install script. On **Home**, under **Client setup**, open **More** and choose **Windows install script (Intune)**. The script ends with two lines that are commented out:
 
 ```powershell quoted
 # Optional unattended password:
@@ -92,6 +92,6 @@ The console then says where the packet left from:
 - The relay node of the computer's site sent it. This happens when a device you may see reported the MAC address in its inventory, and that device is at a site with a relay node online. The **Broadcast address** isn't used then: the node sends into every network it is in.
 - The server sent it to UDP port 9 of the broadcast address. The console gives the reason: no computer at a site has this address, the computer belongs to no site, the site has no relay node, or its node is offline or needs an update.
 
-The tool needs the permission **Connect to devices**, which Super admin, Global admin and Remote operator accounts have by default. Every packet is in **Activity**, **Audit log** with the address, the device, your account and the node that sent it.
+The tool needs the permission **Connect to devices**, which Super admin, Global admin and Remote operator accounts have by default. Every packet is in **Manage**, **Reports and log**, **Audit log** with the address, the device, your account and the node that sent it.
 
 A device that connects through a MeshAgent has **Wake** in its **Actions** tab. While the agent is offline, a Wake-on-LAN packet goes out when the server knows the device's MAC address: from the relay node of the device's site, or from the server when the device has no site or the node can't send it. The console says which. **Wake** needs the permission **Power actions on MeshCentral agents**, and each one is in **Server events** with the device, your account and the node.

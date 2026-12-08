@@ -14,7 +14,7 @@ and the hash of the entry before it. The copy in the SIEM is out of reach of
 anyone who can change NeoDesk's database, so it is the witness when an entry
 in NeoDesk was rewritten.
 
-You set it up on the **Forwarding** tab of the audit log, or with the
+You set it up under **Settings**, **Integrations**, **Log forwarding**, or with the
 `neodesk` command line. Both need permission to change the server's
 configuration, which Super admin and Server admin accounts have by default.
 
@@ -233,7 +233,7 @@ missed, in order. An event that couldn't be delivered for 30 days is given up,
 and the next one goes.
 
 A syslog target isn't switched off when deliveries fail. Its state on the
-**Forwarding** tab says since when it fails, and the delivery log lists each
+**Log forwarding** tab says since when it fails, and the delivery log lists each
 message with its result. With newline framing, NeoDesk ends each message
 with LF and records a permanent failure for a message over 65,000 bytes,
 including the header and excluding the final LF. Over UDP, the limit is
@@ -245,12 +245,12 @@ next message, and the message goes again on a new connection.
 
 ## In the console
 
-Open **Activity**, **Audit log**, then the **Forwarding** tab. It has three
+Open **Settings**, **Integrations**, **Log forwarding**. It has three
 parts: **Retention** and **Hash chain**, which the
 [Activity page](/docs/console/activity#forwarding) explains, and
 **SIEM targets**.
 
-![The Forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
+![The Log forwarding tab: the audit log kept for 365 days, a whole hash chain with the last entry's number and hash, and SIEM targets over TLS, TCP and UDP](shot:audit-forwarding)
 
 **SIEM targets** lists each target with **Name**, **Address**, **Format** and
 **State**. **Add target** opens the form:
@@ -364,7 +364,7 @@ sudo systemctl restart rsyslog
 
 ### In NeoDesk
 
-On the **Forwarding** tab, **Add target**: **TLS (encrypted)**, the
+On the **Log forwarding** tab, **Add target**: **TLS (encrypted)**, the
 receiver's host name, port 6514, **JSON (the whole event)**, and under
 **More**, the content of `ca.pem` in **CA certificates**. Then **Test**.
 
@@ -464,6 +464,6 @@ The chain numbers in the file follow each other without a gap. When rsyslog
 was stopped in the same run, NeoDesk kept the events that came in meanwhile
 and sent them, in order, within 20 seconds of rsyslog coming back.
 
-When nothing arrives, the delivery log on the **Forwarding** tab, or
+When nothing arrives, the delivery log on the **Log forwarding** tab, or
 `neodesk integrations deliveries <id>`, shows the error of the last attempt,
 such as a refused connection or a certificate NeoDesk doesn't trust.

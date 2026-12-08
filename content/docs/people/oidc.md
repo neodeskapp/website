@@ -9,11 +9,11 @@ With single sign-on turned on, the sign-in page gets a button that sends people 
 
 ## Where it is set
 
-Open **Settings**, **Single sign-on**. In the sidebar the page is in the folded part of **Settings**: click **Show … more** there to reach it, or search for it. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
+Open **Settings**, **Sign-in**, **Single sign-on**. It is there for accounts with the **Change server settings** permission: Super admin, Administrator and Server admin by default.
 
 The page has four parts, **Single sign-on**, **Identity provider**, **Accounts** and **Roles**, with links to them at the top and a filter for the settings.
 
-![Settings, Single sign-on, with the switch at the top, the note that single sign-on is off, and the first fields of the identity provider](shot:settings-sso)
+![Settings, Sign-in, Single sign-on, with the switch at the top, the note that single sign-on is off, and the first fields of the identity provider](shot:settings-sso)
 
 The settings are saved in the server's database and apply to the next sign-in without a restart. People who are already signed in stay signed in.
 
@@ -51,7 +51,7 @@ Open the console at that same address when you sign in. The browser carries a co
 | **Auto-create users** | On by default: the first sign-in makes an account. Off: only people who already have a single sign-on account here can sign in. |
 | **Prefer single sign-on** | The sign-in page goes straight to the provider (see below). Off by default. |
 | **User name claim** | Under **Claims**. The claim that becomes the account name. Default `preferred_username`. |
-| **Email claim** | Default `email`. Stored with the account at every sign-in and shown in the **Email** column of the Users page. Used for the account name, the part before the @, only when the provider sends no user name claim and says the address is verified. |
+| **Email claim** | Default `email`. Stored with the account at every sign-in and shown in the **Email** column of the People page. Used for the account name, the part before the @, only when the provider sends no user name claim and says the address is verified. |
 | **Display name claim** | Default `name`. Stored with the account at every sign-in. |
 | **Groups claim** | The claim with the person's groups. Default `groups`. |
 | **Default role** | Under **Roles**. The choice lists every role of the server, from **Super admin** to **Pro license (client API only)**; see the [roles table](/docs/people/users-and-roles#roles). |
@@ -71,11 +71,11 @@ The role starts at the **Default role**, and a group in the map can only raise i
 
 The server stores the map as text, `group=role` entries separated by `|`, with the role's name from the [roles table](/docs/people/users-and-roles#roles). That is the form the API takes.
 
-With a map filled in, the role is set again at every sign-in. Someone whose groups match none of the map gets the **Default role**, so a person removed from a group at the provider loses that group's role at the next sign-in. A role you choose on the **Users** page lasts only until then. Without a map, the **Default role** is only for new accounts, and a role you choose on the Users page stays.
+With a map filled in, the role is set again at every sign-in. Someone whose groups match none of the map gets the **Default role**, so a person removed from a group at the provider loses that group's role at the next sign-in. A role you choose on the **Users** page lasts only until then. Without a map, the **Default role** is only for new accounts, and a role you choose on the People page stays.
 
 ## What people see
 
-The sign-in page shows the password form, then "or" and a button **Sign in with** followed by the **Button text**, or **Sign in with SSO** without one. After the provider, people land on the page they wanted to open, signed in. Accounts made this way carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a [two-factor code](/docs/people/two-factor).
+The sign-in page shows the password form, then "or" and a button **Sign in with** followed by the **Button text**, or **Sign in with SSO** without one. After the provider, people land on the page they wanted to open, signed in. Accounts made this way carry the **SSO** tag on the People page and cannot sign in with a password. The console does not ask them for a [two-factor code](/docs/people/two-factor).
 
 With **Prefer single sign-on**, the sign-in page says "Opening single sign-on…" and goes to the provider by itself, except:
 
@@ -87,7 +87,7 @@ Behind a reverse proxy the console sees the proxy's address unless it is told to
 
 **Prefer single sign-on** only changes the sign-in page. Password sign-in keeps working.
 
-To stop one person from signing in by single sign-on, disable their account on the Users page (see [Disable an account](/docs/people/users-and-roles#disable-an-account)). Deleting it is not enough while **Auto-create users** is on, because the next sign-in makes a new account.
+To stop one person from signing in by single sign-on, disable their account on the People page (see [Disable an account](/docs/people/users-and-roles#disable-an-account)). Deleting it is not enough while **Auto-create users** is on, because the next sign-in makes a new account.
 
 ## Button icon
 
@@ -144,6 +144,6 @@ A refused sign-in shows "Sign-in failed" in the browser with the reason, such as
 | Invalid OIDC callback. Please try again. | The callback does not belong to a sign-in this browser started, or the sign-in at the provider took more than 10 minutes. |
 | Single sign-on failed with an error. | The server could not start or finish the sign-in, for example because it cannot reach the provider. |
 | This name belongs to an account that signs in with a password or through the directory, so single sign-on cannot sign you in. Ask an administrator. | A password or directory account with the same name already exists. Single sign-on never takes over such an account. |
-| This account is disabled. Ask an administrator. | The account is disabled on the Users page. |
+| This account is disabled. Ask an administrator. | The account is disabled on the People page. |
 
 When the provider sends the browser back, the console waits up to 30 seconds for the server to finish the sign-in with the provider. With no answer in that time, the browser shows a page that says only "OIDC callback proxy failed". Try again; when it keeps happening, the provider answers too slowly.

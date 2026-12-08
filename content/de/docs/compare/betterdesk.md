@@ -151,7 +151,7 @@ Rechne mit einer frischen Installation und beachte Folgendes:
 - **Adresse und Ports.** NeoDesk braucht für die Clients dieselben Ports,
   halte BetterDesk also vorher an. Die Konsole zieht von Port 5000 auf 3375
   um, unter Linux und Windows dazu 5443 für HTTPS. Vergleich die vier Werte auf
-  der Übersicht der Konsole (ID-Server, Relay-Server, API-Server und Schlüssel)
+  der Startseite der Konsole (ID-Server, Relay-Server, API-Server und Schlüssel)
   mit dem, was deine Clients eingetragen haben.
 - **Alles andere fängt leer an.** Benutzer, Rollen, Organisationen,
   Adressbücher, Richtlinien und die Anmeldung richtest du in der Konsole neu

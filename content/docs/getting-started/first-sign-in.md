@@ -51,7 +51,7 @@ The install shows the password only once. If you lost it, set a new one as
 [Forgot the admin password](/docs/operations/troubleshooting#forgot-the-admin-password)
 describes.
 
-The console opens on **Overview**. By default a session ends after 30 minutes
+The console opens on **Home**. By default a session ends after 30 minutes
 without activity, and 24 hours after you signed in at the latest. The console
 warns you a minute before it signs you out for inactivity. An account can be
 signed in on up to 10 browsers at once; **Signed-in devices** in the account
@@ -60,14 +60,14 @@ and the setting **One session per account**, and
 [Configuration](/docs/operations/configuration) explains how to change the
 limits.
 
-On a new install the overview starts with **Set up this server**, a checklist
+On a new install **Home** starts with **Set up this server**, a checklist
 of the first steps that ticks itself as you go. This page covers its first
 three steps in detail; [The setup guide](/docs/getting-started/first-sign-in/setup-guide)
 explains all eight.
 
 ## Change the admin password
 
-1. Open the account menu, your initials at the end of the top bar, and choose
+1. Open the account menu, your initials at the bottom of the rail, and choose
    **Your account**.
 2. Under **Password**, fill in **Current password**, **New password** and
    **New password again**. The new password needs at least 8 characters.
@@ -98,7 +98,7 @@ offers **Use a recovery code instead**. More in
 
 ## Set the address clients use
 
-The values a RustDesk client needs are on **Overview**, under **Client setup**.
+The values a RustDesk client needs are on **Home**, under **Client setup**.
 Without a saved address, the console works out the server's address by itself,
 taking the first of these that has a value:
 
@@ -116,7 +116,7 @@ in between.
 
 To set the address for every client:
 
-1. Open **Settings**, then **General**.
+1. Open **Settings**, **Server**, **General**.
 2. Under **Public client endpoints**, fill in **Public ID server**: the host name
    or IP address of the server as clients on the internet reach it.
 3. Leave **Public relay server** empty to use the same address for the relay.
@@ -128,69 +128,93 @@ The side column, **What clients get now**, shows the result. The new addresses
 apply right away to the client setup values, QR codes and install commands.
 Devices that are already set up keep their old address until you set them up
 again. While **Public ID server** has a value, the **Client server address**
-field on **Overview** is locked. **Public relay server** or **Public API URL**
+field on **Home** is locked. **Public relay server** or **Public API URL**
 alone don't lock it: the field still changes the ID server and the relay for
 that tab, and the fixed values stay as you set them.
 
 ## Find your way around
 
-### The sidebar
+### The menu {#the-sidebar}
 
-The sidebar has seven sections. Each shows the pages used most, and the rest
-sit under **Show N more** at the end of the section, where N is the number of
-hidden pages; **Show fewer** folds them again. A section that hides only one
-page shows it right away. Long page names wrap onto a second line. This is
-what a super admin sees; other accounts see the pages their role allows, see
-[Users and roles](/docs/people/users-and-roles).
+The menu has two columns. The slim rail on the left holds the three areas,
+**Support**, **Manage** and **Settings**, with the NeoDesk logo above them and
+**Help** and the account menu at the bottom. Beside the rail, the area's
+entries are one list. Pick an entry and its name becomes the page title, with
+one row of tabs under it for its pages. **Settings** shows its nine sections in
+place of the entry list. This is what a super admin sees; other accounts see the
+pages their role allows, see [Users and roles](/docs/people/users-and-roles).
+An account with pages in one area only, like a technician, gets no area buttons.
 
-| Section | Pages shown at first | Under Show N more |
-|---------|----------------------|-------------------|
-| Devices | Overview, All devices, Join requests, Add computers, Remote sessions | Inventory, Network monitoring, Fleet tasks, IoT devices |
-| Support | Help requests, Tickets, Chat, Network tools | |
-| People | Users | Organizations, Roles and permissions |
-| Activity | Audit log, Security checks, Reports | App usage, Billing |
-| Rules | Policies, Alerts and automation | USB and drive access, Data loss prevention, Device identity |
-| Server | Server status, Relay servers, Backups, Updates | Configuration files, Capacity test |
-| Settings | General, Sign-in | Directory (LDAP), Single sign-on, Joining, Appearance, Branding, Email, Time, MeshCentral, Translations, and under Developer tools, Flow builder |
+| Area | Entry | Tabs |
+|------|-------|------|
+| Support | Home | |
+| Support | Devices | All devices, Waiting to join, Address books, Sites, Network tools |
+| Support | Requests | Help requests, Tickets, Feedback |
+| Support | Chat | |
+| Support | Sessions | Open now, Recordings |
+| Manage | Install | Install links, Device tokens, Pairing codes, Companion, Silent install, Server, Manual setup, Joining rules |
+| Manage | People | People, Organizations, Roles |
+| Manage | Rules | Policies, Alerts and automation, USB and drives, Data protection, Device verification, Scheduled tasks |
+| Manage | Monitoring | Inventory, Network, Security checks, App usage |
+| Manage | Reports and log | Reports, Audit log, Server events |
+| Manage | Billing | Packages, Sessions, Reports |
+| Settings | Server | General, Time, Status |
+| Settings | Relay servers | |
+| Settings | Sign-in | Sign-in, Directory, Single sign-on |
+| Settings | Look and brand | Branding, Appearance, Translations |
+| Settings | Mail and notifications | Email, Notification channels, Quick support form |
+| Settings | Device options | Device fields, IoT devices, Flow builder |
+| Settings | Recording | |
+| Settings | Backup and updates | Backups, Updates, Configuration files, Capacity test |
+| Settings | Integrations | MeshCentral, Wazuh, Log forwarding |
 
-**Add computers** gathers every way a computer gets onto the server, as tabs:
-**Invites and install links**, **Device tokens**, **Pairing codes**,
-**NeoDesk Companion**, **Silent install** and **Manual setup**. Each tab shows only for accounts that
-may use it; **Manual setup**, with the values a client needs, shows for
-everyone. See [Add a computer](/docs/console/add-a-computer).
+The number next to **Chat** is how many messages you haven't read. The number
+next to **Devices** and its tab **Waiting to join** is how many devices wait for
+approval.
+
+**Install** gathers every way a computer gets onto the server, one tab each.
+Each tab shows only for accounts that may use it. See
+[Add a computer](/docs/console/add-a-computer).
 
 **Settings** holds only the settings of the server and the console. Your own
 password, two-factor sign-in, signed-in devices and API tokens are on
 [Your account](/docs/people/your-account).
 
-### The top bar
+Narrower than 1100 pixels, the menu button at the start of the top bar opens
+the entry list as a panel, with the areas at its top. On a phone the areas are
+the bar at the bottom of the screen, and the entry's name in the top bar opens
+the area's entries as a sheet, together with **Your account** and **Help**.
+
+### The top bar {#the-top-bar}
 
 From left to right:
 
-- **The breadcrumb**: the section and the page you are on.
 - **The search field**, see [Search](#search) below.
+- **Notifications** lists new help requests and devices that ask to join.
 - **Quick support** makes a link for one support session, see
   [Quick support](/docs/console/quick-support). It shows for accounts that may
   connect to devices.
-- **Chat** opens the chat panel over the page you are on, with the number of
-  unread messages, see [Chat](/docs/console/chat). It shows for accounts with
-  the permission **Answer support chat** or **Use team chat**.
-- **Notifications** lists new help requests and devices that ask to join.
+
+At the bottom of the rail:
+
 - **Help**, the book icon, opens a panel with **Show the setup guide** (for
   accounts that may see the guide), **Keyboard shortcuts**, **Platform
   support**, and the links **Documentation**, **Community on Discord** and
-  **GitHub repository**. On a phone, Help is at the end of the sidebar.
-- **The account menu**, your initials at the end. It has **My status** for the
+  **GitHub repository**.
+- **The account menu**, your initials. It has **My status** for the
   chat, **Your account**, **Signed-in devices**, **API tokens** (for accounts
   that may make them), **Theme** with **Console default**, **Light** and
   **Dark** for this browser, **Language**, **Accessibility** and **Sign out**.
 
+Narrower than 1100 pixels, the account menu moves to the end of the top bar.
+**Help** moves there too; on a phone it is in the sheet of entries.
+
 There is no button to load a page again. Pages that change while you look at
-them load again by themselves: the audit log, network monitoring, users,
+them load again by themselves: the audit log, network monitoring, people,
 organizations, device tokens and the billing sessions every 30 seconds while
 they are on screen.
 
-A right-click on the NeoDesk logo at the top of the sidebar opens the
+A right-click on the NeoDesk logo at the top of the rail opens the
 [brand guide](https://neode.sk/brand) in a new tab. A logo of your own keeps the
 browser's menu.
 
@@ -199,14 +223,15 @@ browser's menu.
 Press Ctrl+K (⌘K on a Mac) or `/`, or click the search field in the top bar,
 and type. The search finds:
 
-- **Pages**: any page in the sidebar, also by other words and former names.
+- **Pages**: any page in the menu, also by other words and former names, with
+  its area and entry as its place. "join requests" finds **Waiting to join**.
 - **Actions**: **Quick support**, **Add a computer**, **New device token**,
   **Add user**, **New API token**, **Chat settings for this server**,
   **Accessibility options**, **Switch to the dark theme** (or the light one)
   and **Sign out**. Each shows only for accounts that see its button in the
   console.
-- **Settings**: every setting on the Settings tabs, on the Server pages and on
-  Your account, with where it lives. Picking one opens its tab, scrolls to the
+- **Settings**: every setting on the pages under Settings and on Your account,
+  with where it lives. Picking one opens its tab, scrolls to the
   setting and outlines it for a moment. Accounts see only the settings they
   may open.
 - **Devices** and **People**, by name, ID or user name.
@@ -220,38 +245,38 @@ search shows your recent searches in this browser, with
 
 ### Where things moved
 
-The console's pages were sorted into the sections above. The old addresses
+The console's pages were sorted into the menu above. The old addresses
 lead to the new pages, so bookmarks and links in mails keep working.
 
 | Before | Now |
 |--------|-----|
-| Settings, Backup | Server, Backups |
-| Settings, Updates | Server, Updates; the backups made before updates are on Server, Backups |
-| Settings, Advanced | Server, Configuration files |
-| Settings, Server status | Server, Server status |
-| Settings, Relay servers | Server, Relay servers |
+| Settings, Backup | Settings, Backup and updates, Backups |
+| Settings, Updates | Settings, Backup and updates, Updates; the backups made before updates are on its Backups tab |
+| Settings, Advanced | Settings, Backup and updates, Configuration files |
+| Settings, Server status | Settings, Server, Status |
+| Settings, Relay servers | Settings, Relay servers |
 | Settings, Sign-in: your password and two-factor sign-in | Your account |
-| Settings, Sign-in: LDAP and OIDC | Settings, Directory (LDAP) and Settings, Single sign-on |
-| Settings, General: device visibility and availability history | Settings, Joining |
-| Settings, General: MeshCentral compatibility | Settings, MeshCentral |
-| Settings, Appearance: name, logo, sign-in page, download page and remote viewer | Settings, Branding |
-| Client app branding | Settings, Branding, Client app |
-| Client setup, Device tokens, Pairing codes, Support agents, NeoDesk Agents | Devices, Add computers, one tab each |
-| Enrollment requests | Devices, Join requests |
-| Security and audit: Audit log and Server events | Activity, Audit log |
-| Security and audit: Security checks and Hardening | Activity, Security checks |
+| Settings, Sign-in: LDAP and OIDC | Settings, Sign-in, Directory and Single sign-on |
+| Settings, General: device visibility and availability history | Manage, Install, Joining rules |
+| Settings, General: MeshCentral compatibility | Settings, Integrations, MeshCentral |
+| Settings, Appearance: name, logo, sign-in page, download page and remote viewer | Settings, Look and brand, Branding |
+| Client app branding | Settings, Look and brand, Branding, Client app |
+| Client setup, Device tokens, Pairing codes, Support agents, NeoDesk Agents | Manage, Install, one tab each |
+| Enrollment requests | Devices, Waiting to join |
+| Security and audit: Audit log and Server events | Manage, Reports and log |
+| Security and audit: Security checks and Hardening | Manage, Monitoring, Security checks |
 | Security and audit: Your sessions | Your account, Signed-in devices |
 | API tokens | Your account, API tokens |
-| Commercialization and Billable sessions | Activity, Billing |
-| Policies, Alerts and automation, USB and drive access, Data loss prevention, Device identity | Rules |
-| Platform support | Help, in the top bar |
-| Theme, language and accessibility buttons in the top bar | The account menu |
-| Remote desktop in browser, in a tab of its own | Devices, Remote sessions, inside the console |
+| Commercialization and Billable sessions | Manage, Billing |
+| Policies, Alerts and automation, USB and drive access, Data loss prevention, Device identity | Manage, Rules |
+| Platform support | Help, at the bottom of the rail |
+| Theme, language and accessibility buttons in the top bar | The account menu, at the bottom of the rail |
+| Remote desktop in browser, in a tab of its own | Sessions, Open now, inside the console |
 
 ## Next steps
 
 - [Add a computer](/docs/console/add-a-computer) with NeoDesk Desktop, or
   [connect a RustDesk client](/docs/getting-started/connect-a-client)
-- [The Overview page](/docs/console/overview) and [the device list](/docs/console/devices)
-- [Join requests](/docs/console/enrollment), if new devices should wait for approval
+- [The home page](/docs/console/overview) and [the device list](/docs/console/devices)
+- [Waiting to join](/docs/console/enrollment), if new devices should wait for approval
 - [Users and roles](/docs/people/users-and-roles), to give other people their own accounts

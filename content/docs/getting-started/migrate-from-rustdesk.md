@@ -167,17 +167,17 @@ docker exec -u neodesk neodesk cat /opt/neodesk/data/id_ed25519.pub
 ```
 
 Clients that reach the server between the install and the restart already
-show up under **Join requests**. That does no harm: they stay there, and you
+show up under **Waiting to join**. That does no harm: they stay there, and you
 approve them as described below once the old key is in place.
 
 ## Let the clients back in
 
 A new install starts in the **Managed** join mode. To NeoDesk, your
 RustDesk clients are new devices, so each one waits under **Devices**,
-**Join requests** until someone approves it. Until then nobody can reach
+**Waiting to join** until someone approves it. Until then nobody can reach
 it, and it cannot start a session.
 
-Approve each one under **Join requests**. While it waits, a stock RustDesk
+Approve each one under **Waiting to join**. While it waits, a stock RustDesk
 client sends its system information to its API server, and the request then
 shows the computer's name, system and version. Until that arrives, or when the
 client's API address doesn't answer, the request shows **No name sent**, its
@@ -231,7 +231,7 @@ known: it registers again without approval in every mode, and shows under
 
 On Docker and on SQLite installs there is no way to copy the device list into
 the running server. The devices come back as they connect, and each one waits
-under **Join requests** as described above.
+under **Waiting to join** as described above.
 
 1. Start the installer. On Linux:
 

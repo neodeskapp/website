@@ -32,4 +32,4 @@ List the inventory of every device.
 neodesk inventory list [flags]
 ```
 
-Needs device.view; only reads. Calls `GET /api/inventory`.
+Needs metrics.view; only reads. Calls `GET /api/inventory`.

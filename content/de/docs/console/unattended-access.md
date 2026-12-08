@@ -40,7 +40,7 @@ Das **Windows-Installationsskript (Intune)** der Konsole erreicht NeoDesk Deskto
 
 ### Im normalen RustDesk {#in-stock-rustdesk}
 
-Setze das Passwort in RustDesk auf dem Gerät, oder setze es beim Ausrollen mit dem Windows-Installationsskript. Öffne dazu auf **Übersicht** unter **Client-Einrichtung** das Menü **Mehr** und wähle **Windows-Installationsskript (Intune)**. Das Skript endet mit zwei auskommentierten Zeilen:
+Setze das Passwort in RustDesk auf dem Gerät, oder setze es beim Ausrollen mit dem Windows-Installationsskript. Öffne dazu auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und wähle **Windows-Installationsskript (Intune)**. Das Skript endet mit zwei auskommentierten Zeilen:
 
 ```powershell quoted
 # Optional unattended password:
@@ -90,6 +90,6 @@ Die Konsole zeigt danach, von wo das Paket ausging:
 - Der Relay-Knoten am Standort des Computers hat es gesendet. Das passiert, wenn ein Gerät, das du sehen darfst, die MAC-Adresse in seinem Inventar gemeldet hat und an einem Standort steht, dessen Relay-Knoten online ist. Die **Broadcast-Adresse** wird dann nicht benutzt: Der Knoten sendet in jedes Netzwerk, in dem er ist.
 - Der Server hat es an UDP-Port 9 der Broadcast-Adresse gesendet. Die Konsole nennt den Grund: Kein Computer an einem Standort hat diese Adresse, der Computer gehört zu keinem Standort, der Standort hat keinen Relay-Knoten, oder sein Knoten ist offline oder braucht ein Update.
 
-Das Werkzeug braucht die Berechtigung **Mit Geräten verbinden**, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben. Jedes Paket steht unter **Aktivität**, **Audit-Protokoll**, mit der Adresse, dem Gerät, deinem Konto und dem Knoten, der es gesendet hat.
+Das Werkzeug braucht die Berechtigung **Mit Geräten verbinden**, die Konten mit den Rollen Super-Admin, Globaler Administrator und Remote-Operator standardmäßig haben. Jedes Paket steht unter **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll**, mit der Adresse, dem Gerät, deinem Konto und dem Knoten, der es gesendet hat.
 
 Ein Gerät, das sich über einen MeshAgent verbindet, hat **Wake** in seinem Tab **Aktionen**. Solange der Agent offline ist, geht ein Wake-on-LAN-Paket hinaus, wenn der Server die MAC-Adresse des Geräts kennt: vom Relay-Knoten am Standort des Geräts, oder vom Server, wenn das Gerät keinen Standort hat oder der Knoten es nicht senden kann. Die Konsole zeigt, wer es gesendet hat. **Wake** braucht die Berechtigung **Ein-/Ausschalten von MeshCentral-Agenten**, und jedes steht unter **Server-Ereignisse**, mit dem Gerät, deinem Konto und dem Knoten.

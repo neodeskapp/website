@@ -8,11 +8,11 @@ Ist die LDAP-Anmeldung eingeschaltet, melden sich Personen aus deinem Verzeichni
 
 ## Wo du es einstellst {#where-it-is-set}
 
-Öffne **Einstellungen**, **Verzeichnis (LDAP)**. In der Seitenleiste liegt die Seite im eingeklappten Teil von **Einstellungen**: Klicke dort auf **… weitere anzeigen** oder suche nach ihr. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
+Öffne **Einstellungen**, **Anmeldung**, **Verzeichnis**. Sie ist für Konten mit der Berechtigung **Servereinstellungen ändern** da: standardmäßig Super-Admin, Administrator und Serveradministrator.
 
 Die Seite hat vier Teile, **Anmeldung mit dem Verzeichnis**, **Serververbindung**, **Wie Benutzer gefunden werden** und **Gruppen und Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
 
-![Einstellungen, Verzeichnis (LDAP), oben mit dem Schalter, dem Hinweis, dass die LDAP-Anmeldung aus ist, und den Feldern der Serververbindung](shot:settings-ldap)
+![Einstellungen, Anmeldung, Verzeichnis, oben mit dem Schalter, dem Hinweis, dass die LDAP-Anmeldung aus ist, und den Feldern der Serververbindung](shot:settings-ldap)
 
 Die Einstellungen liegen in der Datenbank des Servers. Es gibt keine Umgebungsvariablen dafür, und nach dem Speichern gelten sie ohne Neustart ab der nächsten Anmeldung. Wer schon angemeldet ist, bleibt angemeldet.
 
@@ -35,7 +35,7 @@ Die Einstellungen liegen in der Datenbank des Servers. Es gibt keine Umgebungsva
 | **Benutzerfilter** | Die Suche nach dem Benutzer, mit `{{username}}` für den Namen, der bei der Anmeldung eingegeben wurde. Standard `(sAMAccountName={{username}})`. |
 | **DN-Vorlage für direkten Bind** | Bei Direktem Bind: der DN des Benutzers mit `{{username}}`, etwa `uid={{username}},ou=users,dc=example,dc=com`. |
 | **Benutzernamen-Attribut** | Unter **Benutzerattribute**. Sein Wert wird in Kleinbuchstaben zum Kontonamen. Standard `sAMAccountName`. |
-| **E-Mail-Attribut**, **Anzeigenamen-Attribut** | Standard `mail` und `displayName`. Ihre Werte werden bei jeder Anmeldung mit dem Konto gespeichert; die E-Mail-Adresse erscheint in der Spalte **E-Mail** der Seite Benutzer. |
+| **E-Mail-Attribut**, **Anzeigenamen-Attribut** | Standard `mail` und `displayName`. Ihre Werte werden bei jeder Anmeldung mit dem Konto gespeichert; die E-Mail-Adresse erscheint in der Spalte **E-Mail** der Seite Personen. |
 | **Basis-DN für Gruppen** | Wo eine Gruppensuche beginnt. Leer heißt: beim Basis-DN. |
 | **Gruppenfilter** | Die Gruppensuche, mit `{{dn}}` für den DN des Benutzers und `{{username}}` für den Kontonamen. Standard `(member={{dn}})`. |
 | **Gruppennamen-Attribut** | Das Attribut, das die Gruppensuche abfragt. Standard `cn`. |
@@ -62,7 +62,7 @@ Was du über Verzeichniskonten wissen solltest:
 - Das Verzeichnis prüft das Passwort bei jeder Anmeldung. Die Konsole speichert für diese Konten kein nutzbares Passwort und hat kein Passwortfeld für sie.
 - Personen können ihren Benutzernamen in beliebiger Groß- und Kleinschreibung eingeben. Der Kontoname ist immer kleingeschrieben, und jede Schreibweise meldet sich am selben Konto an.
 - Gibt es schon ein Passwortkonto mit demselben Namen, wird die Anmeldung über das Verzeichnis mit „Ein lokales Konto mit diesem Benutzernamen existiert bereits. Melde dich mit deinem lokalen Passwort an, oder bitte einen Administrator, das kollidierende Konto umzubenennen oder zu entfernen.“ abgelehnt. Soll sich die Person über das Verzeichnis anmelden, lösche zuerst das Passwortkonto.
-- Solange **Benutzer automatisch anlegen** eingeschaltet ist, hält das Löschen eines Verzeichniskontos auf der Seite Benutzer die Person nicht auf: Ihre nächste Anmeldung legt ein neues Konto an. Um jemanden auszusperren, wähle stattdessen **Konto deaktivieren…** im Menü der Zeile (siehe [Konto deaktivieren](/docs/people/users-and-roles#disable-an-account)). Ein deaktiviertes Verzeichniskonto bleibt deaktiviert, wenn sich die Person erneut anmeldet.
+- Solange **Benutzer automatisch anlegen** eingeschaltet ist, hält das Löschen eines Verzeichniskontos auf der Seite Personen die Person nicht auf: Ihre nächste Anmeldung legt ein neues Konto an. Um jemanden auszusperren, wähle stattdessen **Konto deaktivieren…** im Menü der Zeile (siehe [Konto deaktivieren](/docs/people/users-and-roles#disable-an-account)). Ein deaktiviertes Verzeichniskonto bleibt deaktiviert, wenn sich die Person erneut anmeldet.
 
 ## Der RustDesk-Client {#the-rustdesk-client}
 
@@ -70,7 +70,7 @@ Verzeichniskonten melden sich im RustDesk-Client mit demselben Benutzernamen und
 
 ## Rollen aus Verzeichnisgruppen {#roles-from-directory-groups}
 
-Die Rolle wird bei jeder Anmeldung neu gesetzt, deshalb kannst du sie auf der Seite Benutzer nicht ändern. Der Server liest die Gruppen aus dem Attribut `memberOf` des Benutzers. Nur wenn der Eintrag keines hat, sucht er mit **Basis-DN für Gruppen** und **Gruppenfilter**.
+Die Rolle wird bei jeder Anmeldung neu gesetzt, deshalb kannst du sie auf der Seite Personen nicht ändern. Der Server liest die Gruppen aus dem Attribut `memberOf` des Benutzers. Nur wenn der Eintrag keines hat, sucht er mit **Basis-DN für Gruppen** und **Gruppenfilter**.
 
 Klicke unter **Zuordnung Gruppe zu Rolle** für jede Verzeichnisgruppe auf **Gruppe hinzufügen**. Trage die Gruppe in das Feld der neuen Zeile ein (**Gruppe 1**, **Gruppe 2** und so weiter) und wähle daneben die Rolle, die ihre Mitglieder bekommen (**Rolle für Gruppe 1**, **Rolle für Gruppe 2** und so weiter). Zur Wahl stehen dieselben Rollen wie unter **Standardrolle**. Eine Zeile entfernst du mit ihrer Schaltfläche zum Entfernen. Klicke dann auf **Änderungen speichern**.
 
@@ -119,6 +119,6 @@ Hat das Verzeichnis in dieser Zeit nicht geantwortet, zeigt die Anmeldeseite der
 1. Fülle die Einstellungen aus und klicke auf **Verbindung testen**. Der Test prüft, ob der Server das Verzeichnis mit den gewählten TLS-Einstellungen erreicht und ob **Bind-DN** und **Bind-Passwort** funktionieren. Er sucht keinen Benutzer.
 2. Klicke auf **Änderungen speichern** und bestätige.
 3. Bleib angemeldet und melde dich in einem privaten Browserfenster mit einem Verzeichniskonto an.
-4. Auf der Seite **Benutzer** erscheint das Konto mit dem Tag **LDAP/AD** und seiner Rolle.
+4. Auf der Seite **Personen** erscheint das Konto mit dem Tag **LDAP/AD** und seiner Rolle.
 
 Zeigt die Anmeldung „Ungültiger Benutzername oder Passwort.“, obwohl das Passwort stimmt, prüfe **Basis-DN** und **Benutzerfilter**. Zeigt sie „Der Verzeichnisserver hat zu lange für die Antwort gebraucht. Versuche es gleich noch einmal.“, hat das Verzeichnis länger als 30 Sekunden gebraucht; siehe [Wie lange eine Anmeldung wartet](#how-long-a-sign-in-waits). Ist die Rolle falsch, prüfe die Zuordnung. Ist die Zuordnung ausgefüllt und die Person in irgendeiner Gruppe, steht im Log des Servers eine Zeile, die mit `[LDAP] User` beginnt und die gefundenen Gruppen und die gewählte Rolle nennt. Wo das Log liegt, steht unter [Fehlersuche](/docs/operations/troubleshooting).

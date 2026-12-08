@@ -8,14 +8,14 @@ icon: edit_note
 
 When a [quick support](/docs/console/quick-support) session ends, the app can
 ask the person a few questions about the help they got. You set the questions
-up once, and the answers come in under **Support**, **Feedback**.
+up once, and the answers come in under **Requests**, **Feedback**.
 
 ## Set up the form
 
-Open **Settings**, tab **Quick support**. The group **Feedback after quick
+Open **Settings**, **Mail and notifications**, **Quick support form**. The group **Feedback after quick
 support** holds the form. It needs the permission **Change server settings**.
 
-![Settings, Quick support, with Ask for feedback on and three questions: a star rating, a yes or no question and a long text](shot:quick-support-feedback-form)
+![Settings, Mail and notifications, Quick support form, with Ask for feedback on and three questions: a star rating, a yes or no question and a long text](shot:quick-support-feedback-form)
 
 Turn on **Ask for feedback**. A form without questions starts with two: "How
 was the help?" with stars and "Anything else you want to tell us?" as a long
@@ -55,7 +55,7 @@ Closing the app at the feedback skips that offer too.
 
 ## Read the answers
 
-Open **Support**, **Feedback**. The page needs the permission **Connect to
+Open **Requests**, **Feedback**. The page needs the permission **Connect to
 devices**, the one quick support needs. With **Change server settings**,
 **Set up the form** leads to the form.
 

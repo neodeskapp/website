@@ -1,16 +1,16 @@
 ---
 title: Die Einrichtungsanleitung
-description: Die Checkliste, die eine neue Installation ihrem ersten Admin auf der Übersicht zeigt: die acht Schritte, wann sie sich abhaken, wie du sie ausblendest.
+description: Die Checkliste, die eine neue Installation ihrem ersten Admin auf der Startseite zeigt: die acht Schritte, wann sie sich abhaken, wie du sie ausblendest.
 order: 1
 ---
 
-Eine neue Installation öffnet die Übersicht mit einer Einrichtungsanleitung für
+Eine neue Installation öffnet die Startseite mit einer Einrichtungsanleitung für
 ihren ersten Admin. Sie ist eine Checkliste, **Diesen Server einrichten**, mit
 acht Schritten in der Reihenfolge, in der ein neuer Admin sie braucht. Jeder
 Schritt führt an die Stelle, wo du ihn erledigst, und hakt sich selbst ab,
 sobald der Server ihn erledigt sieht. Von Hand abhaken lässt sich kein Schritt.
 
-![Die Übersicht mit der Einrichtungsanleitung: 7 von 8 Schritten erledigt, HTTPS vor die Konsole setzen ist noch offen](shot:setup-guide)
+![Die Startseite mit der Einrichtungsanleitung: 7 von 8 Schritten erledigt, HTTPS vor die Konsole setzen ist noch offen](shot:setup-guide)
 
 ## Wer sie sieht {#who-sees-it}
 
@@ -35,12 +35,12 @@ eventuell weniger als acht.
 |---|---|---|
 | **Erstes Passwort ändern** | **Dein Konto**, **Passwort** | Das Passwort des ersten Admins nicht mehr das ist, das die Installation erzeugt hat |
 | **Zwei-Faktor-Anmeldung einschalten** | **Dein Konto**, **Zwei-Faktor-Anmeldung** | Dein Konto die Zwei-Faktor-Anmeldung eingeschaltet hat |
-| **Adresse für Clients festlegen** | **Einstellungen**, **Allgemein**, **Öffentliche Client-Endpunkte** | Die Adresse, die Clients bekommen, für andere Computer erreichbar ist |
+| **Adresse für Clients festlegen** | **Einstellungen**, **Server**, **Allgemein**, **Öffentliche Client-Endpunkte** | Die Adresse, die Clients bekommen, für andere Computer erreichbar ist |
 | **HTTPS vor die Konsole setzen** | Unter Docker [HTTPS mit Let's Encrypt unter Docker](/docs/operations/reverse-proxy-tls#https-with-lets-encrypt-on-docker), unter Linux und Windows [HTTPS ohne Proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy), in einem neuen Tab | Du die Konsole über HTTPS geöffnet hast oder die Konsole selbst HTTPS anbietet |
-| **Ersten Computer hinzufügen** | **Computer hinzufügen**, direkt auf der Übersicht | Der Server ein Gerät hat |
+| **Ersten Computer hinzufügen** | **Computer hinzufügen**, direkt auf der Startseite | Der Server ein Gerät hat |
 | **Eine Fernsitzung öffnen** | **Alle Geräte** | Der Server eine Fernsitzung gesehen hat |
-| **Weitere Personen hinzufügen** | **Benutzer** | Es ein weiteres Konto gibt, das nicht deaktiviert ist, oder Single Sign-on oder LDAP eingeschaltet ist |
-| **Sicherung erstellen** | **Server**, **Sicherungen**, **Sicherung erstellen** | Eine Sicherung auf **Sicherungen** erstellt wurde oder eine geplante Sicherung geklappt hat |
+| **Weitere Personen hinzufügen** | **Verwalten**, **Personen** | Es ein weiteres Konto gibt, das nicht deaktiviert ist, oder Single Sign-on oder LDAP eingeschaltet ist |
+| **Sicherung erstellen** | **Einstellungen**, **Sicherung und Updates**, **Sicherungen**, **Sicherung erstellen** | Eine Sicherung auf **Sicherungen** erstellt wurde oder eine geplante Sicherung geklappt hat |
 
 Die Fortschrittszeile über der Liste zählt die Schritte, zum Beispiel „3 von 8
 erledigt. Ein Schritt hakt sich selbst ab, sobald der Server ihn erledigt
@@ -85,7 +85,7 @@ Server aufgebaut hat, im Browser oder in einer App, oder eine, die ein Client
 gemeldet hat.
 
 **Sicherung erstellen** zählt die Sicherungen, die die Konsole erstellt: eine
-unter **Server**, **Sicherungen**, von Hand oder nach Zeitplan. Der Hinweis des
+unter **Einstellungen**, **Sicherung und Updates**, **Sicherungen**, von Hand oder nach Zeitplan. Der Hinweis des
 Schritts in der Anleitung sagt dasselbe. Die Sicherungen des Docker-Skripts (`neodesk-docker.sh backup`
 und die, die es vor einem Update anlegt) und des Linux-Installers haken den
 Schritt nicht ab.
@@ -98,15 +98,15 @@ den Protokollen verschwunden ist.
 
 Klick auf einen Schritt. Die meisten Schritte öffnen eine Seite der Konsole mit
 einer Zeile darüber: **Zurück zur Einrichtungsanleitung** und der Name des
-Schritts nach „Schritt:“. Die Zeile bringt dich zurück zur Übersicht.
+Schritts nach „Schritt:“. Die Zeile bringt dich zurück zur Startseite.
 **Ersten Computer hinzufügen** öffnet
-[Computer hinzufügen](/docs/console/add-a-computer) direkt auf der Übersicht,
+[Computer hinzufügen](/docs/console/add-a-computer) direkt auf der Startseite,
 und **HTTPS vor die Konsole setzen** öffnet die Doku in einem neuen Tab, weil
 HTTPS außerhalb der Konsole eingerichtet wird: bei einer Docker-Installation
 den Abschnitt zu `--domain` des Installationsskripts, unter Linux und Windows
 den zum eigenen HTTPS der Konsole.
 
-Die Übersicht prüft die Schritte alle 30 Sekunden, solange ihr Tab offen ist,
+Die Startseite prüft die Schritte alle 30 Sekunden, solange ihr Tab offen ist,
 und wenn **Computer hinzufügen** sich schließt.
 
 ## Ausblenden und zurückholen {#hide-it-and-bring-it-back}
@@ -120,9 +120,9 @@ Um sie wieder anzuzeigen, wähl an einer von zwei Stellen
 **Einrichtungsanleitung anzeigen**:
 
 - **Hilfe** in der oberen Leiste, ganz oben im Bereich
-- **Einstellungen**, dann **Allgemein**, am Ende der Seitenspalte
+- **Einstellungen**, **Server**, **Allgemein**, am Ende der Seitenspalte
 
-Beides öffnet die Übersicht mit der Anleitung. Ausblenden und Zurückholen
+Beides öffnet die Startseite mit der Anleitung. Ausblenden und Zurückholen
 ändern die Anleitung nur für dein Konto.
 
 ## Auf der Kommandozeile {#on-the-command-line}

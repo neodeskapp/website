@@ -94,16 +94,16 @@ For a one-off, send a [quick support](/docs/console/quick-support) link
 instead. It works once for one hour, the person clicks **Allow** in a small
 app, and nothing gets installed.
 
-For your phone, open **Overview** and click **Show QR** under
+For your phone, open **Home** and click **Show QR** under
 **Client setup**. The RustDesk app on the phone scans the code and fills in
 the server settings.
 
-![The Overview page with the Client setup column marked](shot:client-setup)
+![The home page with the Client setup column marked](shot:client-setup)
 
 ## Wake a computer at home
 
 The server can wake a computer in its own network with Wake-on-LAN: open
-**Support**, **Network tools**, then **Wake-on-LAN**, and enter the
+**Devices**, **Network tools**, then **Wake-on-LAN**, and enter the
 computer's MAC address. The packet leaves from the server, so this works for
 computers in the same network as the server. See
 [Unattended access and Wake-on-LAN](/docs/console/unattended-access#wake-on-lan).

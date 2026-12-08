@@ -547,9 +547,9 @@ the first start takes up to a minute..." and then how long it took.
 ## Join mode {#enrollment-mode}
 
 On a new data volume the container starts in the **Managed** join mode. A
-RustDesk client that connects for the first time waits under **Join
-requests** until someone approves it. You can change the mode in the console, see
-[Join requests](/docs/console/enrollment). The mode you pick there stays after a
+RustDesk client that connects for the first time waits under **Waiting to
+join** until someone approves it. You can change the mode in the console, see
+[Waiting to join](/docs/console/enrollment). The mode you pick there stays after a
 restart.
 
 `ENROLLMENT_MODE=open`, `managed` or `locked` in `.env` only sets the mode the

@@ -6,7 +6,7 @@ icon: person
 related: /docs/people/two-factor, /docs/command-line/api-tokens, /docs/people/users-and-roles
 ---
 
-**Your account** is one page with everything about your own account. Every account has it. Open the account menu, your picture or initials at the end of the top bar, and choose **Your account**.
+**Your account** is one page with everything about your own account. Every account has it. Open the account menu, your picture or initials at the bottom of the menu rail, and choose **Your account**.
 
 ![Your account with links to its parts at the top, then Profile with My status, and Email address](shot:account)
 
@@ -20,7 +20,7 @@ The page has these parts, and the links at the top jump to each:
 - **Signed-in devices**: the browsers and devices where your account is signed in, described below.
 - **Recent sign-ins and security events**: the sign-ins of your account, changes to its password and two-factor sign-in, and each time an administrator viewed NeoDesk as you, the last 50 with the newest first.
 - **API tokens**: your tokens for scripts, the command line and AI agents. Only Super admin, Administrator, Global admin and Server admin accounts have this part. See [API tokens](/docs/command-line/api-tokens).
-- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), then **Language**, **Formats**, **Clock** and **Time zone**, which go with your account to every device (see [Formats, clock and time zone](#formats-clock-and-time-zone)), and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#theme)).
+- **Preferences**: **Theme for this browser** (**Console default**, **Light** or **Dark**), then **Language**, **Formats**, **Clock** and **Time zone**, which go with your account to every device (see [Formats, clock and time zone](#formats-clock-and-time-zone)), and **Accessibility settings** for contrast, text size, motion and colour filters in this browser. **Console default** follows the theme set under **Settings**, **Look and brand**, **Appearance** (see [Appearance settings](/docs/console/settings/appearance#theme)).
 
 The account menu has short ways to some of these: **Signed-in devices** opens the list in a sheet, **API tokens** opens that part of the page, and **Theme**, **Language** and **Accessibility** change the same preferences.
 
@@ -54,7 +54,7 @@ Under the list, a line says how many sessions the server allows per account. The
 
 ### For administrators
 
-An account with **Edit users** finds **Signed-in devices…** in a person's row menu on the **Users** page. It opens the same list for that person, with **Sign out** for each entry and **Sign out everywhere**. That browser's sign-in page then says "An administrator signed you out. Please sign in again." The entry is there only for accounts whose role you may change (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). The audit log records "Session ended by an administrator", with who ended which session.
+An account with **Edit users** finds **Signed-in devices…** in a person's row menu on the **People** page. It opens the same list for that person, with **Sign out** for each entry and **Sign out everywhere**. That browser's sign-in page then says "An administrator signed you out. Please sign in again." The entry is there only for accounts whose role you may change (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). The audit log records "Session ended by an administrator", with who ended which session.
 
 ## How many sessions an account may have
 

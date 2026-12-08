@@ -4,13 +4,13 @@ description: Ändern, was eine Rolle darf, eigene Rollen anlegen, Konsolenbereic
 order: 2
 ---
 
-Eine Rolle ist eine Reihe von Berechtigungen, die jedes Konto mit dieser Rolle hat. An zwei Stellen änderst du, was Personen dürfen: Die Seite **Rollen und Berechtigungen** ändert eine Rolle für alle, die sie haben. Der **Konsolenzugriff** auf der Seite Benutzer schränkt einzelne Teile der Konsole und die Client-Funktionen von Remote-Sitzungen für eine Person oder eine Benutzergruppe ein.
+Eine Rolle ist eine Reihe von Berechtigungen, die jedes Konto mit dieser Rolle hat. An zwei Stellen änderst du, was Personen dürfen: Die Seite **Rollen** ändert eine Rolle für alle, die sie haben. Der **Konsolenzugriff** auf der Seite Personen schränkt einzelne Teile der Konsole und die Client-Funktionen von Remote-Sitzungen für eine Person oder eine Benutzergruppe ein.
 
-## Rollen und Berechtigungen {#roles-and-permissions}
+## Rollen {#roles-and-permissions}
 
-Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffne **Personen**, dann **Rollen und Berechtigungen**.
+Nur Konten mit der Rolle Super-Admin oder Administrator sehen diese Seite. Öffne **Verwalten**, **Personen**, **Rollen**.
 
-![Die Seite Rollen und Berechtigungen mit der ausgewählten Rolle Serveradministrator](shot:permissions)
+![Die Seite Rollen mit der ausgewählten Rolle Serveradministrator](shot:permissions)
 
 Wähle unter **Rolle, die du änderst** eine Rolle aus. Daneben siehst du, was die Rolle darf, und eine Zeile wie „Erlaubt: 10 von 61 Berechtigungen. Vom Standard geändert: 0.“ Die Berechtigungen sind in Gruppen eingeteilt: Geräte, RDP- und VNC-Ziele, Benutzer, Organisationen, Registrierung, Chat, Protokoll und Überwachung, Serververwaltung, Erscheinungsbild, Abrechnung, IoT-Geräte (CDAP), MeshCentral-Agenten und NeoDesk-Agenten. Jede Zeile zeigt den Namen der Berechtigung und darunter ihren Codenamen, etwa `device.view`.
 
@@ -38,8 +38,8 @@ Neben den acht eingebauten Rollen kannst du eigene anlegen, etwa eine Rolle Help
 
 ### Rolle anlegen {#make-a-role}
 
-1. Klicke auf **Rollen und Berechtigungen** unter der Liste der Rollen auf **Neue Rolle…**.
-2. Gib einen **Namen** und bei Bedarf eine **Beschreibung** ein. Die Beschreibung steht hier und auf der Seite Benutzer neben der Rolle.
+1. Klicke auf **Rollen** unter der Liste der Rollen auf **Neue Rolle…**.
+2. Gib einen **Namen** und bei Bedarf eine **Beschreibung** ein. Die Beschreibung steht hier und auf der Seite Personen neben der Rolle.
 3. Wähle unter **Ausgangspunkt** entweder **Keine Berechtigungen** oder **Kopie einer Rolle** und unter **Zu kopierende Rolle** die Rolle. Die neue Rolle bekommt die Berechtigungen, die diese Rolle jetzt hat. Spätere Änderungen an einer der beiden lassen die andere, wie sie ist.
 4. Klicke auf **Rolle erstellen**. Die Seite wählt die neue Rolle aus, und du setzt ihre Haken wie bei jeder Rolle.
 
@@ -51,7 +51,7 @@ Eine Rolle darf nur Berechtigungen enthalten, die dein eigenes Konto hat. Ein Su
 
 Wähle die eigene Rolle unter **Rolle, die du änderst** aus. Daneben siehst du ihre Beschreibung, ihren Namen in Rollenzuordnungen und der API (etwa `custom_helpdesk`) sowie **Umbenennen…** und **Kopieren…**.
 
-![Die Seite Rollen und Berechtigungen mit der ausgewählten eigenen Rolle Helpdesk](shot:permissions-custom-role)
+![Die Seite Rollen mit der ausgewählten eigenen Rolle Helpdesk](shot:permissions-custom-role)
 
 - **Umbenennen…** ändert den Namen und die Beschreibung. Der Name in Rollenzuordnungen und der API bleibt, damit Rollenzuordnungen, API-Schlüssel und Skripte weiter funktionieren.
 - Haken setzt und entfernst du wie bei den eingebauten Rollen. Eine eigene Rolle hat aber keinen Standard, daher gibt es kein **Zurücksetzen**. Beim Speichern werden alle Konten mit dieser Rolle abgemeldet, so wie wenn ein Konto eine neue Rolle bekommt. Bei der nächsten Anmeldung haben sie die neuen Berechtigungen.
@@ -72,7 +72,7 @@ Anlegen, Ändern und Löschen einer Rolle schreiben je einen Eintrag ins [Protok
 
 Der Konsolenzugriff schränkt ein, was eine Person oder eine Benutzergruppe in jedem Teil der Konsole tun darf. Er gibt nie mehr, als die Rolle der Person erlaubt.
 
-Öffne **Personen**, dann **Benutzer**. Wähle im Menü der Zeile einer Person, oder einer Gruppe unter **Benutzergruppen**, den Eintrag **Konsolenzugriff…**. Das Fenster listet die Bereiche der Konsole in Gruppen (Kern, Verwaltung, Betrieb, Kommerzialisierung, Sicherheit und System), mit einer Stufe für jeden Bereich:
+Öffne **Verwalten**, **Personen**. Wähle im Menü der Zeile einer Person, oder einer Gruppe unter **Benutzergruppen**, den Eintrag **Konsolenzugriff…**. Das Fenster listet die Bereiche der Konsole in Gruppen (Kern, Verwaltung, Betrieb, Kommerzialisierung, Sicherheit und System), mit einer Stufe für jeden Bereich:
 
 | Stufe | Wirkung |
 | --- | --- |
@@ -119,4 +119,4 @@ Die eigene Einstellung der Person entscheidet. Hat sie keine, entscheiden ihre B
 
 Sie gelten für Sitzungen, die die Person im angemeldeten Zustand startet: aus der RustDesk-App, die mit ihrem Konto angemeldet ist, und aus [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft. Im Viewer gelten sie auch für CDAP-, MeshCentral- und RDP- oder VNC-Sitzungen, und im Seitenbereich des Geräts für die Werkzeuge des NeoDesk-Agenten: Ein Werkzeug, dessen Funktion aus ist, antwortet zum Beispiel mit „The terminal is turned off for your account“, bevor etwas beim Gerät ankommt. Ein RustDesk-Gerät hält sich daran, wenn es NeoDesk Desktop oder RustDesk 1.4.5 oder neuer nutzt, nicht unter Android; **Datenschutzmodus** braucht NeoDesk Desktop oder RustDesk 1.4.7 oder neuer. Eine Dateiübertragungs-, Terminal- oder Tunnelsitzung, die die Person nicht öffnen darf, wird beim Start abgelehnt. Sitzungen über einen [Gastzugangslink](/docs/console/device-details#guest-access-links) folgen den Client-Funktionen des Kontos, das den Link erstellt hat.
 
-Eine RustDesk-App, die nicht angemeldet ist, startet Sitzungen ohne diese Grenzen. Um diese Lücke zu schließen, schalte **Nur angemeldete RustDesk-Apps können Sitzungen starten** unter **Einstellungen**, **Allgemein** ein.
+Eine RustDesk-App, die nicht angemeldet ist, startet Sitzungen ohne diese Grenzen. Um diese Lücke zu schließen, schalte **Nur angemeldete RustDesk-Apps können Sitzungen starten** unter **Einstellungen**, **Server**, **Allgemein** ein.

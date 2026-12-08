@@ -30,7 +30,7 @@ bringen, nimm sein MSI mit einem Rollout-Token; siehe
 Jeder Computer, der den Link öffnet, bekommt NeoDesk Desktop: unter Windows
 und macOS als Download, unter Linux als ein Befehl zum Einfügen. Er wird
 genehmigt aufgenommen, in dem Ordner, den du gewählt hast, ohne Zwischenstopp
-unter **Beitrittsanfragen**. **Offene Einladungen** im selben Seitenbereich
+unter **Warten auf Beitritt**. **Offene Einladungen** im selben Seitenbereich
 zeigt, wie viele Verwendungen noch übrig sind, und **Widerrufen** beendet eine
 Einladung vorzeitig. [Computer hinzufügen](/docs/console/add-a-computer)
 erklärt die Einladung im Detail.
@@ -40,13 +40,13 @@ erklärt die Einladung im Detail.
 ### Zuerst die Adresse prüfen {#check-the-address-first}
 
 Die Konfigurationszeichenfolge und das Skript werden aus der Adresse gebaut,
-die die Clients nutzen. Lege sie unter **Einstellungen**, **Allgemein**,
+die die Clients nutzen. Lege sie unter **Einstellungen**, **Server**, **Allgemein**,
 **Öffentliche Client-Endpunkte** fest, bevor du etwas kopierst, siehe
 [Die Adresse für die Clients festlegen](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 Ein Computer, der mit der falschen Adresse eingerichtet wurde, muss neu
 eingerichtet werden.
 
-Hast du auf **Übersicht** eine andere Adresse in **Client-Serveradresse**
+Hast du auf **Start** eine andere Adresse in **Client-Serveradresse**
 eingegeben, nutzen Zeichenfolge und Skript diese Adresse, solange der
 Browser-Tab offen bleibt.
 
@@ -55,9 +55,9 @@ Browser-Tab offen bleibt.
 Die Konfigurationszeichenfolge enthält ID-Server, Relay-Server, API-Server und
 Schlüssel in einer Zeile. Kopiere sie von einer der beiden Stellen:
 
-- **Geräte**, **Übersicht**: Öffne unter **Client-Einrichtung** das Menü
+- **Support**, **Start**: Öffne unter **Client-Einrichtung** das Menü
   **Mehr** und wähle **Deploy-String kopieren**.
-- **Geräte**, **Computer hinzufügen**, **Manuelle Einrichtung**: das Feld
+- **Verwalten**, **Installieren**, **Manuelle Einrichtung**: das Feld
   **Konfigurationszeichenfolge** mit seiner Schaltfläche **Kopieren**.
 
 Beide liefern dieselbe Zeichenfolge. Auf einem einzelnen Computer importierst
@@ -73,7 +73,7 @@ genau das in PowerShell.
 
 ### Windows: das Installationsskript {#windows-the-install-script}
 
-Öffne auf **Übersicht** unter **Client-Einrichtung** das Menü **Mehr** und
+Öffne auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und
 wähle **Windows-Installationsskript (Intune)**. Ein Seitenpanel zeigt ein
 PowerShell-Skript, `install-rustdesk-config.ps1`, mit den Werten dieses
 Servers. Der Codeblock hat eine Schaltfläche zum Kopieren.
@@ -107,7 +107,7 @@ sudo rustdesk --config '<config-string>'
 ```
 
 Für Skripte, die den Schlüssel des Servers aus einer Datei lesen, gibt es unter
-**Geräte**, **Computer hinzufügen**, **Manuelle Einrichtung** im Bereich
+**Verwalten**, **Installieren**, **Manuelle Einrichtung** im Bereich
 **Downloads** die
 Schaltfläche **Schlüsseldatei herunterladen**. Sie speichert den Schlüssel als
 `id_ed25519.pub`.
@@ -122,12 +122,12 @@ Einstellungen läuft. Was dann passiert, hängt vom Beitrittsmodus ab:
   **Geräte**, dann **Alle Geräte**. Solange der Modus Offen ist, kann jeder
   RustDesk-Client beitreten, der deinen Server erreicht.
 - **Verwaltet**: Jeder Computer wartet unter **Geräte**, dann
-  **Beitrittsanfragen**, bis jemand ihn genehmigt. Beim Genehmigen werden
+  **Warten auf Beitritt**, bis jemand ihn genehmigt. Beim Genehmigen werden
   Name, Ordner, Tags und Gruppen festgelegt. Höchstens 1000 RustDesk-Clients
   können gleichzeitig warten; solange die Liste so voll ist, kommen neue erst
   hinein, wenn wieder Platz ist.
 - **Gesperrt**: Neue RustDesk-Clients werden abgewiesen, außer sie treten mit
-  einem Gerätetoken aus **Computer hinzufügen**, **Gerätetokens** bei.
+  einem Gerätetoken aus **Verwalten**, **Installieren**, **Gerätetokens** bei.
 
 Ein normaler RustDesk-Client, 1.5 oder neuer, tritt einem Server im Modus
 **Verwaltet** oder **Gesperrt** ohne Wartezeit bei, wenn das Skript für die

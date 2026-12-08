@@ -31,7 +31,7 @@ List the background pictures.
 neodesk branding backgrounds [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/branding/backgrounds`.
+Needs server.config or branding.edit; only reads. Calls `GET /api/settings/branding/backgrounds`.
 
 ## neodesk branding export
 
@@ -80,7 +80,7 @@ List the fonts the console can use.
 neodesk branding fonts [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/fonts`.
+Needs server.config or branding.edit; only reads. Calls `GET /api/settings/fonts`.
 
 ## neodesk branding fonts-local
 
@@ -90,7 +90,7 @@ List the fonts installed on this server.
 neodesk branding fonts-local [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/fonts/local`.
+Needs server.config or branding.edit; only reads. Calls `GET /api/settings/fonts/local`.
 
 ## neodesk branding import
 
@@ -196,7 +196,7 @@ List saved branding profiles.
 neodesk branding profiles [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/branding/profiles`.
+Needs server.config or branding.edit; only reads. Calls `GET /api/settings/branding/profiles`.
 
 ## neodesk branding reset
 
@@ -230,7 +230,7 @@ Show the console's branding settings.
 neodesk branding show [flags]
 ```
 
-Needs a signed-in account; only reads. Calls `GET /api/settings/branding`.
+Needs server.config or branding.edit; only reads. Calls `GET /api/settings/branding`.
 
 ## neodesk branding theme-apply
 

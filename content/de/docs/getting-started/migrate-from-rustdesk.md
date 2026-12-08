@@ -180,7 +180,7 @@ docker exec -u neodesk neodesk cat /opt/neodesk/data/id_ed25519.pub
 ```
 
 Clients, die den Server zwischen Installation und Neustart erreichen,
-erscheinen schon unter **Beitrittsanfragen**. Das schadet nicht: Sie bleiben
+erscheinen schon unter **Warten auf Beitritt**. Das schadet nicht: Sie bleiben
 dort, und du genehmigst sie wie unten beschrieben, sobald der alte Schlüssel
 an seinem Platz ist.
 
@@ -188,10 +188,10 @@ an seinem Platz ist.
 
 Eine neue Installation startet im Beitrittsmodus **Verwaltet**. Für
 NeoDesk sind deine RustDesk-Clients neue Geräte, also wartet jedes unter
-**Geräte**, **Beitrittsanfragen**, bis jemand es genehmigt. Bis dahin kann
+**Geräte**, **Warten auf Beitritt**, bis jemand es genehmigt. Bis dahin kann
 es niemand erreichen, und es kann keine Sitzung starten.
 
-Genehmige jedes Gerät unter **Beitrittsanfragen**. Während er wartet, schickt
+Genehmige jedes Gerät unter **Warten auf Beitritt**. Während er wartet, schickt
 ein normaler RustDesk-Client seine Systeminformationen an seinen API-Server,
 und die Anfrage zeigt dann Namen, System und Version des Rechners. Bis sie
 ankommen, oder wenn die API-Adresse des Clients nicht antwortet, zeigt die
@@ -251,7 +251,7 @@ verbindet.
 Bei Docker und bei Installationen auf SQLite gibt es keinen Weg, die
 Geräteliste in den laufenden Server zu kopieren. Die Geräte kommen zurück,
 wenn sie sich verbinden, und jedes wartet wie oben beschrieben unter
-**Beitrittsanfragen**.
+**Warten auf Beitritt**.
 
 1. Starte den Installer. Unter Linux:
 

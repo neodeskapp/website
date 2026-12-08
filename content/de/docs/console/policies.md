@@ -7,8 +7,8 @@ order: 14
 Eine Richtlinie ist eine Reihe von Regeln für alle Computer einer
 [Organisation](/docs/people/organizations): wie eine Remote-Sitzung beginnt,
 was ein Operator darin nutzen darf, Passwortregeln, welchen Weg Verbindungen
-nehmen und wie sich die App aktualisiert. Du öffnest sie in der Seitenleiste
-unter **Regeln**, **Richtlinien**.
+nehmen und wie sich die App aktualisiert. Du öffnest sie unter
+**Verwalten**, **Regeln**, **Richtlinien**.
 
 Richtlinien gehören nur zu Organisationen. Es gibt keine Richtlinie pro
 Ordner, Gruppe oder Computer, und nichts wird von einer anderen Organisation
@@ -34,7 +34,7 @@ Geräte ohne Organisation keine Richtlinie bekommen. **Geräte in diese
 Organisation aufnehmen** öffnet den Tab **Geräte** der Organisation. Ein
 Computer kommt auch in eine Organisation, wenn er mit einem Token beitritt,
 das unter **Richtlinien** eine nennt; siehe
-[Beitrittsanfragen](/docs/console/enrollment).
+[Warten auf Beitritt](/docs/console/enrollment).
 
 ## Regel festlegen {#set-a-rule}
 
@@ -97,7 +97,7 @@ Version, und dass RustDesk-Apps von rustdesk.com die Richtlinie nicht lesen.
   in der Liste steht, wird übersprungen.
 - Solange **Immer über einen Relay-Server verbinden** nicht festgelegt ist,
   zeigt die Zeile die Verbindungsstrategie des Servers unter
-  **Einstellungen**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
+  **Einstellungen**, **Server**, **Allgemein**, mit einem Link dorthin. Ihre erste Wahl ist
   **Wert des Servers** statt **Nicht festgelegt**.
 - [NeoDesk Companion](/docs/console/companion#unattended-access) wendet
   **Freigabe von Sitzungen**, **Mitarbeiter, die sich ohne Nachfrage

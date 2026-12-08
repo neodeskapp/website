@@ -1,10 +1,10 @@
 ---
-title: USB- und Laufwerkszugriff
+title: USB und Laufwerke
 description: USB- und Disc-Laufwerke sperren oder protokollieren, Bildschirme, Festplatten und Nutzung begrenzen und sehen, welches System was einhält.
 order: 14.5
 ---
 
-**USB- und Laufwerkszugriff** unter **Regeln** in der Seitenleiste hält die
+**USB und Laufwerke** unter **Verwalten**, **Regeln** hält die
 Regeln dafür, was ein Gerät nutzen darf: USB-Laufwerke, optische Laufwerke,
 Monitore, Festplatten und Nutzungsgrenzen. NeoDesk auf dem Gerät holt seine
 Regeln alle fünf Minuten ab, setzt um, was sein System kann, und meldet für
@@ -87,8 +87,7 @@ als **teilweise eingehalten**.
 Mit **USB-Speicher protokollieren** meldet ein Gerät jedes USB-Laufwerk, das
 eingesteckt wird, mit **Nutzung von Disc-Laufwerken protokollieren** jede
 Disc, die in ein Disc-Laufwerk kommt. Jede Meldung sagt, ob die Regel das
-Laufwerk nutzen lässt. Die Meldungen stehen unter **Aktivität**,
-**Audit-Protokoll** im Tab **Server-Ereignisse** als **USB-Laufwerk
+Laufwerk nutzen lässt. Die Meldungen stehen unter **Verwalten**, **Berichte und Protokoll**, **Server-Ereignisse** als **USB-Laufwerk
 angeschlossen** und **Disc-Laufwerk genutzt**, mit dem Namen des Laufwerks
 und seiner Hersteller- und Produkt-ID in den Details.
 

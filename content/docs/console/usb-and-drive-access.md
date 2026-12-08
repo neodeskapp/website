@@ -1,12 +1,12 @@
 ---
-title: USB and drive access
+title: USB and drives
 description: Block or log USB storage and disc drives, limit screens, make disks read-only, limit what each user may use, and see which system follows which rule.
 order: 14.5
 icon: usb
 related: /docs/console/policies, /docs/console/fleet-tasks, /docs/command-line/reference/resource-control
 ---
 
-**USB and drive access**, under **Rules** in the sidebar, keeps the rules for
+**USB and drives**, under **Manage**, **Rules**, keeps the rules for
 what a device may use: USB drives, optical drives, monitors, disks and usage
 limits. NeoDesk on the device fetches its rules every five minutes, applies
 what its system can, and reports for each kind of rule whether it follows it.
@@ -84,7 +84,7 @@ it can't is reported as **partly followed**.
 With **Log USB storage** on, a device reports each USB drive that is plugged
 in; with **Log disc drive use** on, each disc put into a disc drive. Each
 report says whether the rule lets the drive be used. The reports are under
-**Activity**, **Audit log**, on the **Server events** tab, as **USB drive
+**Manage**, **Reports and log**, **Server events**, as **USB drive
 plugged in** and **Disc drive used**, with the drive's name and its vendor and
 product ID in the details.
 

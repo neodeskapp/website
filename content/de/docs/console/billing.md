@@ -11,8 +11,7 @@ kostet. Du weist das Paket einer Gerätegruppe zu, und jede Remote-Sitzung auf
 einem Gerät dieser Gruppe zählt darauf. Nach einer Sitzung kann der Operator
 einen Arbeitsbericht schreiben.
 
-Öffne **Aktivität**, dann **Abrechnung**; der Eintrag liegt unter **2 weitere
-anzeigen**. Die Seite hat drei Tabs: **Pakete**, **Sitzungen** und
+Öffne **Verwalten**, **Abrechnung**. Die Seite hat drei Tabs: **Pakete**, **Sitzungen** und
 **Berichte**. Die Konsole kennzeichnet die Abrechnung als frühe Funktion, die
 sich noch ändern kann.
 
@@ -22,7 +21,7 @@ sich noch ändern kann.
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie standardmäßig haben |
 |---|---|---|
-| **Abrechnung ansehen** | **Abrechnung** öffnen und Pakete, Zuweisungen und Sitzungen lesen | Super-Admin, Globaler Administrator, Remote-Operator |
+| **Abrechnung ansehen** | **Abrechnung** öffnen und Pakete, Zuweisungen und Sitzungen lesen | Super-Admin, Globaler Administrator |
 | **Abrechnungspakete und Verträge verwalten** | Pakete anlegen, ändern und löschen, sie zuweisen, Zuweisungen aussetzen, die Abrechnungseinstellungen ändern | Super-Admin, Globaler Administrator |
 | **Arbeitsberichte schreiben** | Den Arbeitsbericht einer Sitzung schreiben, die das Konto geöffnet hat | Super-Admin, Globaler Administrator, Remote-Operator |
 | **Abrechnungsdaten exportieren** | Sitzungen und Arbeitsberichte als CSV oder PDF herunterladen | Super-Admin, Globaler Administrator |
@@ -62,7 +61,7 @@ Für den Arbeitsbericht der Sitzung eines anderen Kontos braucht es zusätzlich
 - **Der Monat.** Um Mitternacht am 1. in der Zeitzone des Servers
   beginnt die enthaltene Zeit jeder Zuweisung wieder mit dem Wert des Pakets.
   Eine Sitzung über Mitternacht wird auf beide Monate aufgeteilt. Die Zeitzone
-  liegt unter **Einstellungen**, **Zeit**; siehe
+  liegt unter **Einstellungen**, **Server**, **Zeit**; siehe
   [Zeiteinstellungen](/docs/console/settings/time).
 - **Nach der Sitzung.** Eine beendete Sitzung ist **Abgeschlossen**, oder
   **Bericht fehlt**, wenn unter **Abrechnungseinstellungen** **Arbeitsbericht
@@ -166,7 +165,7 @@ Bis zum ersten Speichern hier nehmen **Arbeitsbericht erforderlich** und
 |---|---|
 | **E-Mail bei neuen Hilfeanfragen senden** | Eine Mail geht raus, wenn ein Gerät um Hilfe bittet. |
 | **Zugewiesene Operatoren des Geräteordners oder der Gruppe benachrichtigen** | Die Mail geht an die Operatoren, die den Ordner oder die Gruppe des Geräts haben. |
-| **Warn-E-Mail verwenden, wenn keine Operator-Adresse verfügbar ist** | Bekommt kein Operator die Mail, geht sie an die **Warn-E-Mail** unter **Einstellungen**, **E-Mail**. |
+| **Warn-E-Mail verwenden, wenn keine Operator-Adresse verfügbar ist** | Bekommt kein Operator die Mail, geht sie an die **Warn-E-Mail** unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail**. |
 | **Ordnernamen in den E-Mail-Betreff aufnehmen** | Der Betreff nennt den Ordner des Geräts, damit sich Mails danach sortieren lassen. |
 
 Alle vier sind anfangs eingeschaltet. Keine Mail geht raus, bevor ein
