@@ -8,7 +8,8 @@ related: /docs/console/settings/branding, /docs/people/your-account
 
 **Settings**, **Look and brand**, **Appearance** sets how the console looks for everyone: the
 theme and its colours, the fonts, the background behind the pages and custom
-CSS. Every account can open the tab. Changing it needs **Change appearance and
+CSS. Accounts with **Change server settings** or **Change appearance and
+branding** can open the tab. Changing it needs **Change appearance and
 branding**, which Super admin and Global admin accounts have by default.
 
 ![The Appearance tab with the default theme, the built-in themes, the fonts and the console background, and a preview beside them](shot:settings-appearance)

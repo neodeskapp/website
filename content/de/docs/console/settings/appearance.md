@@ -6,7 +6,8 @@ order: 1
 
 **Einstellungen**, **Erscheinungsbild und Marke**, **Darstellung** legt fest, wie die Konsole für alle aussieht:
 das Design und seine Farben, die Schriften, der Hintergrund hinter den Seiten
-und eigenes CSS. Jedes Konto kann den Tab öffnen. Ändern braucht **Darstellung
+und eigenes CSS. Konten mit **Servereinstellungen ändern** oder **Darstellung
+und Branding ändern** können den Tab öffnen. Ändern braucht **Darstellung
 und Branding ändern**, das Konten mit den Rollen Super-Admin und Globaler
 Administrator standardmäßig haben.
 

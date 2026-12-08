@@ -116,7 +116,7 @@ You can't erase your own account or the last account with the Super admin or Adm
 | Administrator | `admin` | The older name of Super admin, with the same permissions. |
 | Server admin | `server_admin` | Server settings, the blocklist and enrollment tokens; lists and deletes API keys. Sees users and devices, cannot connect to devices or change users. Cannot see the whole server API key or download, restore or schedule full backups. |
 | Global admin | `global_admin` | Users, organizations and devices, including bans, billing and the terminal and files of NeoDesk agents. No server settings. |
-| Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees users and billing but cannot change users. No terminal or files on NeoDesk agents. |
+| Remote operator | `operator` | Connecting to devices, editing device details, creating guest links, chat and work reports. Sees the support pages only: no users, billing, logs or monitoring. No terminal or files on NeoDesk agents. |
 | Viewer | `viewer` | Seeing devices, activity logs and metrics, and chat. Cannot connect or change anything. |
 | Guest link issuer | `guest_issuer` | Seeing devices and creating guest links to them. Cannot connect to devices or change anything. |
 | Pro license (client API only) | `pro` | Activating RustDesk Pro features in the RustDesk client. Cannot sign in to the console. |
@@ -127,7 +127,7 @@ A Super admin can add [custom roles](/docs/people/permissions#custom-roles) with
 
 ### What each role can do
 
-These are the default permissions. Super admin and Administrator have all of them. Guest link issuer has only **View devices** and **Create guest access links**. Pro license has none and can never get a device, RDP and VNC target or organization device permission. A super admin can change the defaults on the [Permissions](/docs/people/permissions) page.
+These are the default permissions. Super admin and Administrator have all of them. Guest link issuer has only **View devices** and **Create guest access links**. Pro license has none and can never get a device, RDP and VNC target or organization device permission. A super admin can change the defaults on the [Permissions](/docs/people/permissions) page. With the defaults, a Remote operator sees only the **Support** area of the menu, and a Viewer sees **Support** and, read-only, **Manage**, **Monitoring** and **Reports and log**.
 
 | Permission | Server admin | Global admin | Remote operator | Viewer |
 | --- | --- | --- | --- | --- |
@@ -151,31 +151,32 @@ These are the default permissions. Super admin and Administrator have all of the
 | Add and edit RDP and VNC targets | No | Yes | No | No |
 | Delete RDP and VNC targets | No | Yes | No | No |
 | Test RDP and VNC targets | No | Yes | Yes | No |
-| View users | Yes | Yes | Yes | No |
+| View users | Yes | Yes | No | No |
 | Create users, Edit users, Delete users | No | Yes | No | No |
 | Manage sign-in security of users | No | Yes | No | No |
 | View the console as another user | No | No | No | No |
 | Export and erase personal data | No | No | No | No |
 | Create organizations, Edit organizations, Delete organizations | No | Yes | No | No |
 | Manage organization users | No | Yes | No | No |
-| Manage organization devices | No | Yes | Yes | No |
+| Manage organization devices | No | Yes | No | No |
 | Manage joining | Yes | Yes | No | No |
 | Approve join requests | No | Yes | No | No |
 | Answer support chat, Use team chat | No | Yes | Yes | Yes |
 | Assign conversations | No | Yes | Yes | No |
 | Manage canned replies, Manage teams | No | Yes | No | No |
-| View the audit log, View metrics | Yes | Yes | Yes | Yes |
+| View the audit log, View metrics | Yes | Yes | No | Yes |
 | Edit blocklist | Yes | No | No | No |
 | Change server settings | Yes | No | No | No |
 | Manage server API keys | Yes | No | No | No |
 | Run capacity tests | Yes | No | No | No |
 | Change appearance and branding | No | Yes | No | No |
-| View billing, Write work reports | No | Yes | Yes | No |
+| View billing | No | Yes | No | No |
+| Write work reports | No | Yes | Yes | No |
 | Manage billing packages and contracts, Export billing data | No | Yes | No | No |
 | Watch recordings, Download recordings, Delete recordings, Set recording rules | No | Yes | No | No |
 | Put recordings on legal hold | No | No | No | No |
-| View CDAP devices | No | Yes | Yes | Yes |
-| Send commands to CDAP devices | No | Yes | Yes | No |
+| View CDAP devices | No | Yes | No | No |
+| Send commands to CDAP devices | No | Yes | No | No |
 | Terminal on CDAP devices, Files on CDAP devices | No | Yes | No | No |
 | Power actions on MeshCentral agents | No | Yes | Yes | No |
 | Terminal on MeshCentral agents, Files on MeshCentral agents | No | Yes | No | No |

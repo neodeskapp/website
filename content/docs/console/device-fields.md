@@ -24,16 +24,16 @@ Two permissions decide what an account can do with fields:
 
 | Permission | What it allows | Roles that have it by default |
 |---|---|---|
-| **Edit device fields** | Set and clear values, on one device or many. With a server-level role, or as an owner or admin of an organization, also define its fields. | Super admin, Administrator, Global admin, Remote operator |
+| **Edit device fields** | Set and clear values, on one device or many. With a server-level role or **Change server settings**, also define fields, for the server and for organizations. | Super admin, Administrator, Global admin, Remote operator |
 | **See restricted device fields** | See the fields marked restricted and their values | Super admin, Administrator, Global admin |
 
 Everyone who may see a device sees its values of the fields they may see.
-Server fields are defined by server-level roles (Super admin, Administrator,
-Server admin and Global admin) that have **Edit device fields**; with the
-default permissions that leaves out Server admin. An organization's fields are
-defined by its owners and admins with **Edit device fields**. So a Remote
-operator sets values, and defines fields only for an organization it owns or
-administers. You change the permissions of a role on the
+Fields, of the server and of organizations, are defined by accounts with
+**Edit device fields** and either a server-level role (Super admin,
+Administrator, Server admin and Global admin) or **Change server settings**;
+with the default permissions that leaves out Server admin. Owners and admins of
+an organization without such a role define no fields. So a Remote operator
+sets values but defines no fields. You change the permissions of a role on the
 [Permissions](/docs/people/permissions) page.
 
 ## Server fields and organization fields

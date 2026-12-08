@@ -7,7 +7,8 @@ order: 2
 **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** bringt deinen Namen auf das, was andere sehen:
 das Menü und den Browser-Tab der Konsole, die Anmeldeseite, die
 Downloadseite, den Hintergrund von NeoDesk Viewer, der im Browser läuft, und NeoDesk Desktop und NeoDesk Companion auf den
-Computern, die du betreust. Jedes Konto kann den Tab öffnen. Ändern braucht
+Computern, die du betreust. Konten mit **Servereinstellungen ändern** oder **Darstellung und
+Branding ändern** können den Tab öffnen. Ändern braucht
 **Darstellung und Branding ändern**, das Konten mit den Rollen Super-Admin und
 Globaler Administrator standardmäßig haben. Ohne diese Berechtigung fehlt der
 Abschnitt **Client-App**.

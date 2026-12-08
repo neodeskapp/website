@@ -23,17 +23,17 @@ Zwei Berechtigungen bestimmen, was ein Konto mit Feldern darf:
 
 | Berechtigung | Was sie erlaubt | Rollen, die sie von Anfang an haben |
 |---|---|---|
-| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder als Inhaber oder Admin einer Organisation auch deren Felder anlegen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
+| **Gerätefelder bearbeiten** | Werte setzen und leeren, für ein Gerät oder viele. Mit einer Rolle auf Serverebene oder **Servereinstellungen ändern** auch Felder anlegen, für den Server und für Organisationen. | Super-Admin, Administrator, Globaler Administrator, Remote-Operator |
 | **Eingeschränkte Gerätefelder sehen** | Die als eingeschränkt markierten Felder und ihre Werte sehen | Super-Admin, Administrator, Globaler Administrator |
 
 Wer ein Gerät sehen darf, sieht seine Werte der Felder, die er sehen darf.
-Serverfelder legen Rollen auf Serverebene an (Super-Admin, Administrator,
-Serveradministrator und Globaler Administrator), die **Gerätefelder
-bearbeiten** haben; mit den Standardberechtigungen fällt der
-Serveradministrator damit heraus. Die Felder einer Organisation legen ihre
-Inhaber und Admins mit **Gerätefelder bearbeiten** an. Ein Remote-Operator
-setzt also Werte und legt Felder nur für eine Organisation an, deren Inhaber
-oder Admin er ist. Die Berechtigungen einer Rolle änderst du auf der Seite
+Felder, die des Servers und die von Organisationen, legen Konten mit
+**Gerätefelder bearbeiten** an, die dazu eine Rolle auf Serverebene haben
+(Super-Admin, Administrator, Serveradministrator und Globaler Administrator)
+oder **Servereinstellungen ändern**; mit den Standardberechtigungen fällt der
+Serveradministrator damit heraus. Inhaber und Admins einer Organisation ohne
+eine solche Rolle legen keine Felder an. Ein Remote-Operator setzt also Werte,
+legt aber keine Felder an. Die Berechtigungen einer Rolle änderst du auf der Seite
 [Berechtigungen](/docs/people/permissions).
 
 ## Serverfelder und Felder einer Organisation {#server-fields-and-organization-fields}

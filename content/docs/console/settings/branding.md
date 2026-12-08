@@ -9,7 +9,8 @@ related: /docs/console/settings/appearance, /docs/console/settings/email, /docs/
 **Settings**, **Look and brand**, **Branding** puts your name on what other people see: the
 console's menu and browser tab, the sign-in page, the download page, the
 background of NeoDesk Viewer, which runs in the browser, and NeoDesk Desktop and NeoDesk Companion on the computers you look
-after. Every account can open the tab. Changing it needs **Change appearance
+after. Accounts with **Change server settings** or **Change appearance and
+branding** can open the tab. Changing it needs **Change appearance
 and branding**, which Super admin and Global admin accounts have by default.
 Without it, the **Client app** section is left out.
 

@@ -115,7 +115,7 @@ Dein eigenes Konto und das letzte Konto mit der Rolle Super-Admin oder Administr
 | Administrator | `admin` | Der ältere Name für Super-Admin, mit denselben Berechtigungen. |
 | Serveradministrator | `server_admin` | Servereinstellungen, die Sperrliste und Registrierungstokens; listet und löscht API-Schlüssel. Sieht Benutzer und Geräte, kann sich nicht mit Geräten verbinden und keine Benutzer ändern. Sieht den API-Schlüssel des Servers nicht ganz und kann keine vollständigen Sicherungen herunterladen, wiederherstellen oder planen. |
 | Globaler Administrator | `global_admin` | Benutzer, Organisationen und Geräte, auch Sperren, Abrechnung sowie Terminal und Dateien der NeoDesk-Agenten. Keine Servereinstellungen. |
-| Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht Benutzer und Abrechnung, kann aber keine Benutzer ändern. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
+| Remote-Operator | `operator` | Mit Geräten verbinden, Gerätedetails bearbeiten, Gastlinks erstellen, Chat und Arbeitsberichte. Sieht nur die Support-Seiten: keine Personen, keine Abrechnung, keine Protokolle und keine Überwachung. Kein Terminal und keine Dateien auf NeoDesk-Agenten. |
 | Betrachter | `viewer` | Geräte, Aktivitätsprotokolle und Metriken sehen, Chat. Kann sich nicht verbinden und nichts ändern. |
 | Gastlink-Aussteller | `guest_issuer` | Geräte sehen und Gastlinks zu ihnen erstellen. Kann sich nicht mit Geräten verbinden und nichts ändern. |
 | Pro-Lizenz (nur Client-API) | `pro` | RustDesk-Pro-Funktionen im RustDesk-Client freischalten. Kann sich nicht an der Konsole anmelden. |
@@ -126,7 +126,7 @@ Ein Super-Admin kann [eigene Rollen](/docs/people/permissions#custom-roles) mit 
 
 ### Was jede Rolle darf {#what-each-role-can-do}
 
-Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. Die Rolle Gastlink-Aussteller hat nur **Geräte anzeigen** und **Gastzugangslinks erstellen**. Die Rolle Pro-Lizenz hat keine und kann nie eine Berechtigung für Geräte, für RDP- und VNC-Ziele oder für Organisationsgeräte bekommen. Ein Super-Admin kann die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) ändern.
+Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. Die Rolle Gastlink-Aussteller hat nur **Geräte anzeigen** und **Gastzugangslinks erstellen**. Die Rolle Pro-Lizenz hat keine und kann nie eine Berechtigung für Geräte, für RDP- und VNC-Ziele oder für Organisationsgeräte bekommen. Ein Super-Admin kann die Standardwerte auf der Seite [Berechtigungen](/docs/people/permissions) ändern. Mit den Standardwerten sieht ein Remote-Operator im Menü nur den Bereich **Support**, ein Betrachter sieht **Support** und, nur lesend, **Verwalten**, **Überwachung** und **Berichte und Protokoll**.
 
 | Berechtigung | Serveradministrator | Globaler Administrator | Remote-Operator | Betrachter |
 | --- | --- | --- | --- | --- |
@@ -150,31 +150,32 @@ Das sind die Standardberechtigungen. Super-Admin und Administrator haben alle. D
 | RDP- und VNC-Ziele hinzufügen und bearbeiten | Nein | Ja | Nein | Nein |
 | RDP- und VNC-Ziele löschen | Nein | Ja | Nein | Nein |
 | RDP- und VNC-Ziele testen | Nein | Ja | Ja | Nein |
-| Benutzer anzeigen | Ja | Ja | Ja | Nein |
+| Benutzer anzeigen | Ja | Ja | Nein | Nein |
 | Benutzer erstellen, Benutzer bearbeiten, Benutzer löschen | Nein | Ja | Nein | Nein |
 | Anmeldesicherheit von Benutzern verwalten | Nein | Ja | Nein | Nein |
 | Die Konsole als anderer Benutzer ansehen | Nein | Nein | Nein | Nein |
 | Personenbezogene Daten exportieren und löschen | Nein | Nein | Nein | Nein |
 | Organisationen erstellen, Organisationen bearbeiten, Organisationen löschen | Nein | Ja | Nein | Nein |
 | Organisationsbenutzer verwalten | Nein | Ja | Nein | Nein |
-| Organisationsgeräte verwalten | Nein | Ja | Ja | Nein |
+| Organisationsgeräte verwalten | Nein | Ja | Nein | Nein |
 | Beitritt verwalten | Ja | Ja | Nein | Nein |
 | Beitrittsanfragen genehmigen | Nein | Ja | Nein | Nein |
 | Support-Chat beantworten, Team-Chat nutzen | Nein | Ja | Ja | Ja |
 | Unterhaltungen zuweisen | Nein | Ja | Ja | Nein |
 | Textbausteine verwalten, Teams verwalten | Nein | Ja | Nein | Nein |
-| Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Ja | Ja |
+| Audit-Protokoll ansehen, Metriken anzeigen | Ja | Ja | Nein | Ja |
 | Sperrliste bearbeiten | Ja | Nein | Nein | Nein |
 | Servereinstellungen ändern | Ja | Nein | Nein | Nein |
 | API-Schlüssel des Servers verwalten | Ja | Nein | Nein | Nein |
 | Kapazitätstests ausführen | Ja | Nein | Nein | Nein |
 | Darstellung und Branding ändern | Nein | Ja | Nein | Nein |
-| Abrechnung ansehen, Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
+| Abrechnung ansehen | Nein | Ja | Nein | Nein |
+| Arbeitsberichte schreiben | Nein | Ja | Ja | Nein |
 | Abrechnungspakete und Verträge verwalten, Abrechnungsdaten exportieren | Nein | Ja | Nein | Nein |
 | Aufzeichnungen ansehen, Aufzeichnungen herunterladen, Aufzeichnungen löschen, Aufzeichnungsregeln festlegen | Nein | Ja | Nein | Nein |
 | Aufzeichnungen sperren (Legal Hold) | Nein | Nein | Nein | Nein |
-| CDAP-Geräte ansehen | Nein | Ja | Ja | Ja |
-| Befehle an CDAP-Geräte senden | Nein | Ja | Ja | Nein |
+| CDAP-Geräte ansehen | Nein | Ja | Nein | Nein |
+| Befehle an CDAP-Geräte senden | Nein | Ja | Nein | Nein |
 | Terminal auf CDAP-Geräten, Dateien auf CDAP-Geräten | Nein | Ja | Nein | Nein |
 | Ein- und Ausschalten auf MeshCentral-Agenten | Nein | Ja | Ja | Nein |
 | Terminal auf MeshCentral-Agenten, Dateien auf MeshCentral-Agenten | Nein | Ja | Nein | Nein |
