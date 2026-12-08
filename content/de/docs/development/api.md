@@ -82,7 +82,7 @@ Der Server lehnt eine Anmeldung so ab: mit 401 bei falschen Angaben oder einem S
 
 ### Was die Zugangsdaten dürfen {#what-a-credential-may-do}
 
-Jede Route verlangt eine Berechtigung, und die wird wie in der Konsole entschieden: die Standardwerte der Rolle mit den Änderungen, die unter **Rollen und Berechtigungen** gespeichert sind (siehe [Rollen und Berechtigungen](/docs/people/permissions#roles-and-permissions)). Super-Admins bestehen jede Prüfung. Die Tabellen unten nennen die Berechtigung jeder Route mit ihrem Namen in der Konsole.
+Jede Route verlangt eine Berechtigung, und die wird wie in der Konsole entschieden: die Standardwerte der Rolle mit den Änderungen, die unter **Verwalten**, **Personen**, **Rollen** gespeichert sind (siehe [Rollen](/docs/people/permissions#roles-and-permissions)). Super-Admins bestehen jede Prüfung. Die Tabellen unten nennen die Berechtigung jeder Route mit ihrem Namen in der Konsole.
 
 Routen für ein einzelnes Gerät prüfen außerdem, ob das Konto dieses Gerät sieht, nach seinen Ordnern und seiner Organisation; siehe [Welche Geräte ein Benutzer sieht](/docs/people/users-and-roles#which-devices-a-user-sees).
 

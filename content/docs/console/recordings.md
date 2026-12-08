@@ -8,7 +8,7 @@ related: /docs/console/settings/recordings, /docs/console/remote-in-browser, /do
 
 The server keeps recordings of remote sessions: what the browser viewer
 records, what the NeoDesk app on a computer records, and terminal sessions
-as text. **Recordings** in the sidebar (under **Activity**) lists them for
+as text. **Recordings**, under **Sessions**, lists them for
 accounts with **Watch recordings**. The rules and the storage are in
 [Settings, Recordings](/docs/console/settings/recordings).
 

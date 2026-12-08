@@ -45,13 +45,13 @@ Die Liste zeigt für jede Organisation Namen und Kurznamen, die Zahl ihrer Benut
 - **Neues Konto**: ein **Benutzername** und ein **Passwort** mit mindestens 8 Zeichen. Das legt eine [Client-Anmeldung](#client-sign-ins) an, die es nur in dieser Organisation gibt.
 - **Vorhandener Serverbenutzer**: Wähle unter **Benutzer auswählen** ein Konto der Konsole. Die Person meldet sich weiter mit ihrem eigenen Konto an.
 
-Du kannst ein Konto der Konsole auch auf der Seite **Benutzer** hinzufügen: Wähle **Organisationen…** im Menü seiner Zeile, wähle die **Organisation** und klicke auf **Zur Organisation hinzufügen**. Dasselbe Fenster listet, wo die Person Mitglied ist, und nimmt sie mit **Entfernen** wieder heraus. Die Spalte **Organisationen** der Seite Benutzer zeigt, wo jede Person Mitglied ist.
+Du kannst ein Konto der Konsole auch auf der Seite **Personen** hinzufügen: Wähle **Organisationen…** im Menü seiner Zeile, wähle die **Organisation** und klicke auf **Zur Organisation hinzufügen**. Dasselbe Fenster listet, wo die Person Mitglied ist, und nimmt sie mit **Entfernen** wieder heraus. Die Spalte **Organisationen** der Seite Personen zeigt, wo jede Person Mitglied ist.
 
 **Aus der Organisation entfernen** im Menü der Zeile eines Mitglieds löscht ein Konto, das nur für diese Organisation angelegt wurde. Ein Serverkonto bleibt bestehen und verlässt nur die Organisation.
 
 ## Client-Anmeldungen {#client-sign-ins}
 
-Ein Konto, das in der Organisation angelegt wurde, mit **Neues Konto** oder über eine [Einladung](#invitations), hat in der Mitgliederliste den Tag **Client-Anmeldung**. Es ist eine Anmeldung für NeoDesk Desktop: Die Person meldet sich dort über den Kurznamen der Organisation mit diesem Benutzernamen und Passwort bei der Organisation an, und der Client zeigt das gemeinsame Adressbuch der Organisation. An der Konsole oder am normalen RustDesk-Client kann sie sich damit nicht anmelden, und das Konto steht nicht auf der Seite Benutzer.
+Ein Konto, das in der Organisation angelegt wurde, mit **Neues Konto** oder über eine [Einladung](#invitations), hat in der Mitgliederliste den Tag **Client-Anmeldung**. Es ist eine Anmeldung für NeoDesk Desktop: Die Person meldet sich dort über den Kurznamen der Organisation mit diesem Benutzernamen und Passwort bei der Organisation an, und der Client zeigt das gemeinsame Adressbuch der Organisation. An der Konsole oder am normalen RustDesk-Client kann sie sich damit nicht anmelden, und das Konto steht nicht auf der Seite Personen.
 
 Außer dem gemeinsamen Adressbuch kann eine Client-Anmeldung nur Name, Kurzname und Logo der Organisation lesen. Mitglieder, Einladungen, zugeordnete Geräte, Einstellungen und Richtlinien kann sie nicht lesen.
 

@@ -50,7 +50,7 @@ Die Einstellungen liegen in der Datenbank des Servers und gelten ohne Neustart a
 | **Benutzer automatisch erstellen** | Standardmäßig an: Die erste Anmeldung legt ein Konto an. Aus: Nur wer hier schon ein Single-Sign-on-Konto hat, kann sich anmelden. |
 | **Single Sign-on bevorzugen** | Die Anmeldeseite geht direkt zum Anbieter (siehe unten). Standardmäßig aus. |
 | **Benutzername-Claim** | Unter **Claims**. Der Claim, der zum Kontonamen wird. Standard `preferred_username`. |
-| **E-Mail-Claim** | Standard `email`. Wird bei jeder Anmeldung mit dem Konto gespeichert und in der Spalte **E-Mail** der Seite Benutzer angezeigt. Der Teil vor dem @ dient nur dann als Kontoname, wenn der Anbieter keinen Benutzername-Claim schickt und die Adresse als bestätigt meldet. |
+| **E-Mail-Claim** | Standard `email`. Wird bei jeder Anmeldung mit dem Konto gespeichert und in der Spalte **E-Mail** der Seite Personen angezeigt. Der Teil vor dem @ dient nur dann als Kontoname, wenn der Anbieter keinen Benutzername-Claim schickt und die Adresse als bestätigt meldet. |
 | **Anzeigename-Claim** | Standard `name`. Wird bei jeder Anmeldung mit dem Konto gespeichert. |
 | **Gruppen-Claim** | Der Claim mit den Gruppen der Person. Standard `groups`. |
 | **Standardrolle** | Unter **Rollen**. Zur Wahl stehen alle Rollen des Servers, von **Super-Admin** bis **Pro-Lizenz (nur Client-API)**; siehe die [Rollentabelle](/docs/people/users-and-roles#roles). |
@@ -70,11 +70,11 @@ Die Rolle beginnt bei der **Standardrolle**, und eine Gruppe in der Zuordnung ka
 
 Der Server speichert die Zuordnung als Text, als Einträge `group=role`, getrennt durch `|`, mit dem Namen der Rolle aus der [Rollentabelle](/docs/people/users-and-roles#roles). In dieser Form nimmt die API sie an.
 
-Ist eine Zuordnung ausgefüllt, wird die Rolle bei jeder Anmeldung neu gesetzt. Wessen Gruppen zu keinem Eintrag der Zuordnung passen, bekommt die **Standardrolle**. Wer beim Anbieter aus einer Gruppe entfernt wird, verliert deshalb bei der nächsten Anmeldung die Rolle dieser Gruppe. Eine Rolle, die du auf der Seite **Benutzer** wählst, gilt nur bis dahin. Ohne Zuordnung gilt die **Standardrolle** nur für neue Konten, und eine Rolle, die du auf der Seite Benutzer wählst, bleibt.
+Ist eine Zuordnung ausgefüllt, wird die Rolle bei jeder Anmeldung neu gesetzt. Wessen Gruppen zu keinem Eintrag der Zuordnung passen, bekommt die **Standardrolle**. Wer beim Anbieter aus einer Gruppe entfernt wird, verliert deshalb bei der nächsten Anmeldung die Rolle dieser Gruppe. Eine Rolle, die du auf der Seite **Personen** wählst, gilt nur bis dahin. Ohne Zuordnung gilt die **Standardrolle** nur für neue Konten, und eine Rolle, die du auf der Seite Personen wählst, bleibt.
 
 ## Was Personen sehen {#what-people-see}
 
-Die Anmeldeseite zeigt das Passwortformular, dann „oder“ und eine Schaltfläche **Mit … anmelden**, in der statt der Punkte der **Text der Schaltfläche** steht; ohne ihn heißt sie **Mit SSO anmelden**. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. Konten, die so entstehen, haben auf der Seite Benutzer den Tag **SSO** und können sich nicht mit einem Passwort anmelden. Die Konsole fragt sie nicht nach einem [Zwei-Faktor-Code](/docs/people/two-factor).
+Die Anmeldeseite zeigt das Passwortformular, dann „oder“ und eine Schaltfläche **Mit … anmelden**, in der statt der Punkte der **Text der Schaltfläche** steht; ohne ihn heißt sie **Mit SSO anmelden**. Nach dem Anbieter landen Personen angemeldet auf der Seite, die sie öffnen wollten. Konten, die so entstehen, haben auf der Seite Personen den Tag **SSO** und können sich nicht mit einem Passwort anmelden. Die Konsole fragt sie nicht nach einem [Zwei-Faktor-Code](/docs/people/two-factor).
 
 Mit **Single Sign-on bevorzugen** zeigt die Anmeldeseite „Single Sign-on wird geöffnet…“ und geht von selbst zum Anbieter, außer:
 
@@ -86,7 +86,7 @@ Hinter einem Reverse Proxy sieht die Konsole die Adresse des Proxys, es sei denn
 
 **Single Sign-on bevorzugen** ändert nur die Anmeldeseite. Die Anmeldung mit Passwort funktioniert weiter.
 
-Um eine einzelne Person von der Anmeldung per Single Sign-on abzuhalten, deaktiviere ihr Konto auf der Seite Benutzer (siehe [Konto deaktivieren](/docs/people/users-and-roles#disable-an-account)). Löschen reicht nicht, solange **Benutzer automatisch erstellen** eingeschaltet ist, denn die nächste Anmeldung legt ein neues Konto an.
+Um eine einzelne Person von der Anmeldung per Single Sign-on abzuhalten, deaktiviere ihr Konto auf der Seite Personen (siehe [Konto deaktivieren](/docs/people/users-and-roles#disable-an-account)). Löschen reicht nicht, solange **Benutzer automatisch erstellen** eingeschaltet ist, denn die nächste Anmeldung legt ein neues Konto an.
 
 ## Symbol auf dem Knopf {#button-icon}
 
@@ -143,6 +143,6 @@ Eine abgelehnte Anmeldung zeigt im Browser „Sign-in failed“ mit dem Grund, e
 | Ungültiger OIDC-Rückruf. Bitte versuche es erneut. | Der Callback gehört nicht zu einer Anmeldung, die dieser Browser begonnen hat, oder die Anmeldung beim Anbieter hat länger als 10 Minuten gedauert. |
 | Bei der Anmeldung per Single Sign-on ist ein Fehler aufgetreten. | Der Server konnte die Anmeldung nicht beginnen oder nicht abschließen, zum Beispiel weil er den Anbieter nicht erreicht. |
 | Dieser Name gehört zu einem Konto, das sich mit einem Passwort oder über das Verzeichnis anmeldet, daher kann Single Sign-On Sie nicht anmelden. Wenden Sie sich an einen Administrator. | Es gibt schon ein Passwort- oder Verzeichniskonto mit demselben Namen. Single Sign-on übernimmt ein solches Konto nie. |
-| Dieses Konto ist deaktiviert. Wenden Sie sich an einen Administrator. | Das Konto ist auf der Seite Benutzer deaktiviert. |
+| Dieses Konto ist deaktiviert. Wenden Sie sich an einen Administrator. | Das Konto ist auf der Seite Personen deaktiviert. |
 
 Schickt der Anbieter den Browser zurück, wartet die Konsole bis zu 30 Sekunden, bis der Server die Anmeldung beim Anbieter abgeschlossen hat. Kommt in dieser Zeit keine Antwort, zeigt der Browser eine Seite, auf der nur „OIDC callback proxy failed“ steht. Versuch es noch einmal; passiert das immer wieder, antwortet der Anbieter zu langsam.

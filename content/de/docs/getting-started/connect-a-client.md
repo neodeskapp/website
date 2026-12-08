@@ -1,13 +1,13 @@
 ---
 title: Einen RustDesk-Client verbinden
-description: Trage deinen Server mit den vier Werten von der Seite Übersicht in einen RustDesk-Client ein.
+description: Trage deinen Server mit den vier Werten von der Startseite der Konsole in einen RustDesk-Client ein.
 order: 6
 seoTitle: RustDesk-Client mit deinem NeoDesk-Server verbinden
 ---
 
 Ein RustDesk-Client verbindet sich mit deinem Server, sobald er vier Werte
 kennt: den ID-Server, den Relay-Server, den API-Server und den Schlüssel des
-Servers. Die Konsole zeigt alle vier auf der Seite **Übersicht**. Diese Seite
+Servers. Die Konsole zeigt alle vier auf **Start**. Diese Seite
 erklärt, wo die Werte im Client hingehören und was passiert, wenn der Client
 verbunden ist.
 
@@ -30,7 +30,7 @@ normaler RustDesk-Client ohne eingetragenen ID-Server nutzt dagegen den
 ## Den RustDesk-Client installieren {#install-the-rustdesk-client}
 
 NeoDesk funktioniert mit dem normalen RustDesk-Client. Du bekommst ihn auf der
-Release-Seite von RustDesk auf GitHub; **Übersicht** verlinkt sie unter
+Release-Seite von RustDesk auf GitHub; **Start** verlinkt sie unter
 **RustDesk herunterladen**. Es gibt Versionen für Computer und für Handys.
 
 ## Die vier Werte holen {#get-the-four-values}
@@ -45,7 +45,7 @@ Release-Seite von RustDesk auf GitHub; **Übersicht** verlinkt sie unter
 | API-Server | Die vollständige Adresse der API, mit `http://` oder `https://` und dem Port 21121 |
 | Schlüssel | Der öffentliche Schlüssel des Servers. **Anzeigen** blendet ihn ein. |
 
-![Die Seite Übersicht mit der markierten Spalte Client-Einrichtung](shot:client-setup)
+![Die Startseite mit der markierten Spalte Client-Einrichtung](shot:client-setup)
 
 Über den Werten zeigt **Client-Serveradresse** die Adresse, für die sie gebaut
 sind. Prüfe, ob deine Geräte diese Adresse erreichen. Steht dort `localhost`,
@@ -60,9 +60,9 @@ Einstellungen unter **Öffentliche Client-Endpunkte** fest, siehe
 
 **Verwalten**, **Installieren**, Tab **Manuelle Einrichtung** zeigt
 dieselben Werte auf einer eigenen Seite; **Serverschlüssel und QR-Code** auf
-**Übersicht** öffnet sie. Dazu kommen die **Konfigurationszeichenfolge**, die alle vier in
+**Start** öffnet sie. Dazu kommen die **Konfigurationszeichenfolge**, die alle vier in
 einer Zeile enthält (dieselbe Zeichenfolge, die **Deploy-String kopieren** auf
-**Übersicht** kopiert), der QR-Code für Handys unter **Handy einrichten** und der
+**Start** kopiert), der QR-Code für Handys unter **Handy einrichten** und der
 Schlüssel als Datei `id_ed25519.pub` unter **Downloads**.
 
 ## Die Werte im Client eintragen {#enter-the-values-in-the-client}
@@ -127,7 +127,7 @@ normale RustDesk-Client hat kein Feld für einen Code, nutze für ihn also die
 vier Werte von oben.
 
 1. Wähle **Mit Code koppeln**. **Serveradresse** ist mit der Client-Adresse aus
-   **Übersicht** ausgefüllt: ein Domainname oder eine IP-Adresse, ohne Port.
+   **Start** ausgefüllt: ein Domainname oder eine IP-Adresse, ohne Port.
 2. Gib dem Code bei Bedarf eine **Bezeichnung**, etwa den Namen des Laptops.
 3. Wähle **Code erstellen**.
 
@@ -476,7 +476,7 @@ Geh diese Punkte der Reihe nach durch:
   Schlüsselpaar des Servers gelöscht, hat der Server ein neues erzeugt, und
   jeder Client braucht den neuen Schlüssel.
 - **API-Server.** Er beginnt mit `http://` oder `https://` und endet mit dem
-  Port, den **Übersicht** zeigt, also 21121. Der eigene Port der Konsole, 3375
+  Port, den **Start** zeigt, also 21121. Der eigene Port der Konsole, 3375
   (5000 bei älteren Installationen), ist der falsche. Bleibt das Feld leer,
   nutzt der Client 21114, und das muss auf dem Server und in jeder Firewall
   davor offen sein. Verbindet sich das Gerät, zeigt in der Konsole aber keinen

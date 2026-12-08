@@ -17,7 +17,7 @@ Mit der Zwei-Faktor-Anmeldung öffnet ein Passwort allein dein Konto nicht mehr:
 
 ![Zwei-Faktor-Anmeldung unter Dein Konto während der Einrichtung: die drei Schritte, der QR-Code und der manuelle Schlüssel (beide hier verdeckt), das Feld für den Code und Prüfen und einschalten](shot:two-factor-setup)
 
-Der Bereich zeigt jetzt **Zwei-Faktor-Anmeldung ist aktiv**. Admins sehen dasselbe in der Spalte **Zwei-Faktor-Anmeldung** auf der Seite **Benutzer**. Das Einschalten meldet die anderen Browser deines Kontos ab; der, den du benutzt hast, bleibt angemeldet.
+Der Bereich zeigt jetzt **Zwei-Faktor-Anmeldung ist aktiv**. Admins sehen dasselbe in der Spalte **Zwei-Faktor-Anmeldung** auf der Seite **Personen**. Das Einschalten meldet die anderen Browser deines Kontos ab; der, den du benutzt hast, bleibt angemeldet.
 
 In der App heißt der neue Eintrag NeoDesk, gefolgt von deinem Benutzernamen. Jede App für zeitbasierte Codes funktioniert: Die Codes haben sechs Ziffern und wechseln alle 30 Sekunden.
 
@@ -120,7 +120,7 @@ Ab dann richtet ein Passwortkonto ohne Zwei-Faktor-Anmeldung sie direkt nach dem
 
 Solange das Konto keine Zwei-Faktor-Anmeldung hat, lehnt der RustDesk-Client es mit „Two-factor sign-in is required for this account. Sign in to the web console once to set it up.“ ab. Personen können die Zwei-Faktor-Anmeldung für ihr eigenes Konto weiterhin ausschalten, und ihre nächste Anmeldung an der Konsole verlangt dann wieder die Einrichtung.
 
-Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Benutzer** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder der Einstellung für alle.
+Um sie nur von einer Person zu verlangen, wähle im Menü ihrer Zeile auf der Seite **Personen** unter **Anmeldesicherheit** den Eintrag **Zwei-Faktor-Anmeldung verlangen**. Den gibt es bei Passwortkonten, für Personen mit **Anmeldesicherheit von Benutzern verwalten**. Mit **Zwei-Faktor-Anmeldung nicht mehr verlangen** an derselben Stelle folgt die Person wieder der Einstellung für alle.
 
 Die Einstellung gilt nicht für Verzeichnis- und Single-Sign-on-Konten; die bleiben ihrem Verzeichnis oder Identitätsanbieter überlassen. Sie gilt auch nicht für Konten mit Pro-Lizenz: Diese können sich nicht an der Konsole anmelden, wo die Einrichtung stattfindet, und melden sich deshalb weiter mit ihrem Passwort im RustDesk-Client an.
 

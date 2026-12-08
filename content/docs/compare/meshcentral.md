@@ -67,7 +67,7 @@ MeshAgent devices and RDP or VNC hosts in one device list.
   and [RDP and VNC hosts](/docs/console/remote-targets) sit side by side under
   **Devices**.
 - **Approval for every agent.** A new MeshAgent always waits under
-  **Join requests** until someone approves it, whatever the
+  **Waiting to join** until someone approves it, whatever the
   [join mode](/docs/console/enrollment).
 - **Help for a computer that isn't set up.** [Quick support](/docs/console/quick-support)
   makes a link that works once for one hour. The person downloads a small app,
@@ -94,7 +94,7 @@ NeoDesk. [MeshAgent devices](/docs/console/meshagent) has the steps:
    **Install MeshAgent on a device** and download the .msh file. Check its
    `MeshServer=` line.
 3. Install MeshAgent on each device with that .msh file.
-4. Approve each agent under **Join requests**.
+4. Approve each agent under **Waiting to join**.
 
 NeoDesk imports nothing from MeshCentral: set up users, groups and sign-in
 again in the console. Recordings and events stay with MeshCentral.

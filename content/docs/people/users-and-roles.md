@@ -5,9 +5,9 @@ order: 1
 icon: group
 ---
 
-Everyone who signs in to the web console has an account on the **Users** page, under **People** in the sidebar. The account's role decides what the person can do. Its device access decides which devices they see.
+Everyone who signs in to the web console has an account on the **People** page, under **Manage**, **People**. The account's role decides what the person can do. Its device access decides which devices they see.
 
-![The Users page with each account's role, devices, organizations and two-factor sign-in](shot:users)
+![The People page with each account's role, devices, organizations and two-factor sign-in](shot:users)
 
 ## Add a user
 
@@ -201,7 +201,7 @@ The person's [client features](/docs/people/permissions#client-features) apply t
 - Every other role gives no roles, custom roles included. Changing a role's permissions does not change this.
 - Nobody gives more than they have. A role can be given only when every permission it has, with the changes on the [Permissions](/docs/people/permissions) page, is one the giver's role has too. When a super admin gives Remote operator a permission that Global admin lacks, a Global admin can no longer give Remote operator or change Remote operator accounts. The same goes for a custom role with a permission Global admin lacks, such as **Change server settings**. The rule holds in the console, on the API port and for the role of a new API key.
 - Everyone with a password account may change their own password under [Your account](/docs/people/your-account). A super admin cannot take the super admin role away from their own account.
-- An account with **Edit users** may change its own password and email on the Users page. Only an account that may give its own role, in practice Super admin and Administrator, can change its own **Direct devices**, **Folder access** and **User groups**. Anyone else gets "You cannot change your own device access".
+- An account with **Edit users** may change its own password and email on the People page. Only an account that may give its own role, in practice Super admin and Administrator, can change its own **Direct devices**, **Folder access** and **User groups**. Anyone else gets "You cannot change your own device access".
 
 ## Which devices a user sees
 
@@ -211,16 +211,16 @@ Super admin, Administrator, Server admin and Global admin always see every devic
 - **Folder access**: folders whose devices the person sees. A folder chosen for anyone is hidden from other operators and viewers who are not given it.
 - **Direct devices**: devices the person sees whatever their folders and groups, one device ID per row; **Add a device** adds a row.
 
-The **Device visibility default** under **Manage**, **Install**, **Joining rules** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the Users page shows the result for each account.
+The **Device visibility default** under **Manage**, **Install**, **Joining rules** sets what happens around that. With **Open**, people see every device except those in a folder or device group whose access list leaves them out. With **Restricted**, they see only the devices they were given, and someone given nothing sees an empty device list. Under Open, giving a person a folder hides that folder from others but does not narrow the person's own view, so use Restricted to limit people to certain devices. The **Devices** column on the People page shows the result for each account.
 
-To make a user group, click **Create group** in the **User groups** section of the Users page, then add people to it when you edit them. Deleting a group takes away the device access its members had through it. It needs a role that may change every member of the group, and the [console access](/docs/people/permissions#console-access) limits the group put on its members stay with them as their own settings.
+To make a user group, click **Create group** in the **User groups** section of the People page, then add people to it when you edit them. Deleting a group takes away the device access its members had through it. It needs a role that may change every member of the group, and the [console access](/docs/people/permissions#console-access) limits the group put on its members stay with them as their own settings.
 
 ## Example: an operator for some devices
 
 Someone who should connect to a few devices and see nothing else gets the Remote operator role and a folder:
 
 1. Under **Devices**, put the devices in a folder (see [Folders](/docs/console/devices#folders)).
-2. On the Users page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
+2. On the People page, add the person with the role **Remote operator**. Under **Device access**, choose the folder in **Folder access**. For a team, make a user group instead, choose it in the folder's **Allowed user groups**, and put the people in the group.
 3. Under **Manage**, **Install**, **Joining rules**, set **Device visibility default** to **Restricted**. Under **Open** the person would also see every device that is in no folder or group with an access list.
 
 The person can then connect from [NeoDesk Viewer](/docs/console/remote-in-browser), which runs in the browser, or from the RustDesk app and change their own password under **Your account**. Device access decides only which devices they see: when they connect, the device still asks for its RustDesk password or for approval on its screen. To hide parts of the console from them as well, use [console access](/docs/people/permissions#console-access).
@@ -229,7 +229,7 @@ For someone who needs a device for a short time and no account, a [guest access 
 
 ## Password rules
 
-A new password needs 8 to 128 characters, and nothing else about it is checked. The same rule applies on the Users page, when people change their own password under **Your account**, **Password**, to the accounts of an [organization](/docs/people/organizations), and to the reset command below. The strength line under the password field is only a hint. Saving your own new password ends your other console sessions.
+A new password needs 8 to 128 characters, and nothing else about it is checked. The same rule applies on the People page, when people change their own password under **Your account**, **Password**, to the accounts of an [organization](/docs/people/organizations), and to the reset command below. The strength line under the password field is only a hint. Saving your own new password ends your other console sessions.
 
 If nobody can sign in as an administrator any more, run the server's reset command on the server, as the user and with the environment the service runs with, so it opens the same database. It reads the new password from standard input and makes an Administrator account of that name if none exists:
 

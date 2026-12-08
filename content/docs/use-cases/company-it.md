@@ -15,9 +15,9 @@ each step.
 
 ## Sign in with the company's accounts
 
-**Settings** has two tabs to connect your directory:
+**Settings**, **Sign-in** has two tabs to connect your directory:
 
-- **Directory (LDAP)**: people sign in with their directory user name
+- **Directory**: people sign in with their directory user name
   and password. Their account is made at the first sign-in, and their role
   comes from their directory groups at every sign-in. See
   [LDAP and Active Directory](/docs/people/ldap).
@@ -43,10 +43,9 @@ person may do at their next sign-in. The roles that fit an internal IT team:
 | Viewer | Seeing devices and activity, without connecting |
 | Guest link issuer | Handing out guest links to devices, without connecting |
 
-A super admin can change what each role may do under **People**, **Roles and
-permissions**, and narrow single parts of the console for one person or group
+A super admin can change what each role may do under **Manage**, **People**, **Roles**, and narrow single parts of the console for one person or group
 with **Panel access**. See [Users and roles](/docs/people/users-and-roles) and
-[Roles and permissions](/docs/people/permissions).
+[Permissions](/docs/people/permissions).
 
 ## Require a second factor
 
@@ -60,7 +59,7 @@ single sign-on accounts use the second factor of your identity provider. See
 ## Roll the client out
 
 For the stock RustDesk client on Windows, roll out RustDesk's MSI as you
-usually do, for example through Intune. Then run the script from **Overview**,
+usually do, for example through Intune. Then run the script from **Home**,
 **Client setup**, **More**, **Windows install script (Intune)**: it gives
 RustDesk your server's four values, and can also set a permanent password for
 unattended access. For NeoDesk Desktop, make one
@@ -68,7 +67,7 @@ invite link under **Manage**, **Install**, **Add a computer** that works several
 See [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers).
 
 New installs start in the **Managed** join mode: a new RustDesk client
-waits under **Join requests** until someone in IT approves it, so a
+waits under **Waiting to join** until someone in IT approves it, so a
 computer can't join just because it knows the server's address.
 Computers that join through an invite link are approved at once. See
 [Waiting to join](/docs/console/enrollment).
@@ -100,7 +99,7 @@ each one to your SIEM as it is written; see
 
 ## When someone leaves
 
-Choose **Disable account** in the person's row on the **Users** page. They can
+Choose **Disable account** in the person's row on the **People** page. They can
 no longer sign in to the console or the RustDesk client, and their open
 sessions end. Disable directory and single sign-on accounts rather than
 deleting them: while **Auto-create users** is on, their next sign-in would

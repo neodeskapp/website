@@ -53,7 +53,7 @@ Unter der Liste steht, wie viele Sitzungen der Server pro Konto erlaubt. Das Aud
 
 ### Für Admins {#for-administrators}
 
-Ein Konto mit **Benutzer bearbeiten** findet **Angemeldete Geräte…** im Zeilenmenü einer Person auf der Seite **Benutzer**. Es öffnet dieselbe Liste für diese Person, mit **Abmelden** für jeden Eintrag und **Überall abmelden**. Die Anmeldeseite des betroffenen Browsers sagt dann: „Ein Administrator hat dich abgemeldet. Bitte melde dich erneut an.“ Den Eintrag gibt es nur für Konten, deren Rolle du ändern darfst (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Das Audit-Protokoll hält „Sitzung von einem Administrator beendet“ fest und nennt, wer welche Sitzung beendet hat.
+Ein Konto mit **Benutzer bearbeiten** findet **Angemeldete Geräte…** im Zeilenmenü einer Person auf der Seite **Personen**. Es öffnet dieselbe Liste für diese Person, mit **Abmelden** für jeden Eintrag und **Überall abmelden**. Die Anmeldeseite des betroffenen Browsers sagt dann: „Ein Administrator hat dich abgemeldet. Bitte melde dich erneut an.“ Den Eintrag gibt es nur für Konten, deren Rolle du ändern darfst (siehe [wer welche Rolle vergeben darf](/docs/people/users-and-roles#who-can-give-which-role)). Das Audit-Protokoll hält „Sitzung von einem Administrator beendet“ fest und nennt, wer welche Sitzung beendet hat.
 
 ## Wie viele Sitzungen ein Konto haben darf {#how-many-sessions-an-account-may-have}
 

@@ -99,7 +99,7 @@ SAML answers are checked with the [crewjam/saml](https://github.com/crewjam/saml
 
 ### SCIM tokens {#scim}
 
-A SCIM token is an API token of the scope SCIM. It reaches `/scim/v2` and nothing else, no other token reaches `/scim/v2`, and it acts as the account that made it, with the Users page's rule for which accounts that account may change.
+A SCIM token is an API token of the scope SCIM. It reaches `/scim/v2` and nothing else, no other token reaches `/scim/v2`, and it acts as the account that made it, with the People page's rule for which accounts that account may change.
 
 What someone who stole a SCIM token can do, until it is revoked or expires:
 

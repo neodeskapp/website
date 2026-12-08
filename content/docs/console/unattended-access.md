@@ -42,7 +42,7 @@ The console's **Windows install script (Intune)** doesn't reach NeoDesk Desktop:
 
 ### In stock RustDesk
 
-Set the password in RustDesk on the device, or set it during the rollout with the Windows install script. On **Overview**, under **Client setup**, open **More** and choose **Windows install script (Intune)**. The script ends with two lines that are commented out:
+Set the password in RustDesk on the device, or set it during the rollout with the Windows install script. On **Home**, under **Client setup**, open **More** and choose **Windows install script (Intune)**. The script ends with two lines that are commented out:
 
 ```powershell quoted
 # Optional unattended password:

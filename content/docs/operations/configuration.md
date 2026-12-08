@@ -218,8 +218,7 @@ The console uses these only while no mail server is saved under **Settings**, **
 ## Billing and time
 
 What [Billing](/docs/console/billing) counts, and the server clock it relies
-on. The clock settings and the time zone can also be set under **Settings**,
-**Time**; see [Time settings](/docs/console/settings/time).
+on. The clock settings and the time zone can also be set under **Settings**, **Server**, **Time**; see [Time settings](/docs/console/settings/time).
 
 | Variable | Default | What it does |
 |---|---|---|

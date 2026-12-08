@@ -6,7 +6,7 @@ order: 1
 
 **Start** ist die erste Seite, die du nach der Anmeldung siehst. Sie zeigt, was deine Aufmerksamkeit braucht, wie es deinen Geräten geht, die Remote-Sitzungen und Hilfeanfragen der letzten zwei Wochen und die Werte, die ein RustDesk-Client zum Verbinden braucht. Um zu ihr zurückzukehren, öffne **Support**, **Start**.
 
-![Die Übersicht mit den Abschnitten Benötigt Aufmerksamkeit, Geräte, Verlauf und Client-Einrichtung](shot:overview)
+![Die Startseite mit den Abschnitten Benötigt Aufmerksamkeit, Geräte, Verlauf und Client-Einrichtung](shot:overview)
 
 Die Seite lädt ihre Zahlen alle 30 Sekunden neu, solange der Browser-Tab sichtbar ist. Manche Teile erscheinen nur für Konten, die sie nutzen dürfen; bei jedem Abschnitt unten steht, für welche.
 

@@ -83,7 +83,7 @@ The ID server decides for each `PunchHoleRequest` and `RequestRelay` which devic
 6. Exactly one live device has this public address.
 7. `ALLOW_LEGACY_OUTBOUND` is on and the join mode is Open: an app that never registered gets a temporary identity and is sent through the relay.
 
-Several live devices at one public address and no better match refuse the session (`initiator_ambiguous_same_nat`), unless `ALLOW_SHARED_NAT_INITIATOR` is on. This hits offices where several clients share one public address, also when all of them are approved: a client often sends its request on a new TCP port, so sources 4 and 5 miss, and the session is refused. `ALLOW_SHARED_NAT_INITIATOR` lets such requests through without naming the device that asks. With **Only signed-in RustDesk apps can start sessions** on, only sources 2 and 3 count. In Managed and Locked mode the device must also be approved; a device that still waits for approval can't start a session. In Managed mode, a client that sends a valid sign-in token for a device the server doesn't know is put under **Join requests**, so phones that only control others can be approved too.
+Several live devices at one public address and no better match refuse the session (`initiator_ambiguous_same_nat`), unless `ALLOW_SHARED_NAT_INITIATOR` is on. This hits offices where several clients share one public address, also when all of them are approved: a client often sends its request on a new TCP port, so sources 4 and 5 miss, and the session is refused. `ALLOW_SHARED_NAT_INITIATOR` lets such requests through without naming the device that asks. With **Only signed-in RustDesk apps can start sessions** on, only sources 2 and 3 count. In Managed and Locked mode the device must also be approved; a device that still waits for approval can't start a session. In Managed mode, a client that sends a valid sign-in token for a device the server doesn't know is put under **Waiting to join**, so phones that only control others can be approved too.
 
 A refused `PunchHoleRequest` gets a `PunchHoleResponse` with the failure `ID_NOT_EXIST`, so the stock client says the ID does not exist. That often means the computer that asked isn't allowed, not that the remote ID is missing. The server's log names the reason. [Hardening](/docs/operations/security#limit-who-can-start-sessions) explains the switches for operators.
 
@@ -125,7 +125,7 @@ Run this when the upstream watch opens an issue, or when you notice a new releas
 
 ### 1. Client settings
 
-- The config string, the QR code and the four values under **Client setup** on the console's overview, and on the **Manual setup** tab of **Add computers**, still give the new client its ID server, relay (`host:port`), API server (`http://<server-address>:21121`) and key.
+- The config string, the QR code and the four values under **Client setup** on the console's **Home**, and on the **Manual setup** tab of **Install**, still give the new client its ID server, relay (`host:port`), API server (`http://<server-address>:21121`) and key.
 - On phones, the setting `allow-deep-link-server-settings`, or importing the config string, still works.
 - A client with wrong settings stays offline and doesn't fall back to RustDesk's public servers.
 - Check whether the client still applies a `ConfigUpdate` from the NAT test, and note it when it doesn't.

@@ -69,7 +69,7 @@ the permission **Manage joining**.
 
 The token admits the computers to your server in every
 [join mode](/docs/console/enrollment#enrollment-modes), without a stop under
-**Join requests**. The tab shows the command and the download once a token is
+**Waiting to join**. The tab shows the command and the download once a token is
 filled in.
 
 Click **Create rollout token** for a token that many computers join with:
@@ -101,7 +101,7 @@ of its own.
 
 **Download installer** gives a zip, `neodesk-companion-<server-address>.zip`,
 with `neodesk-companion.msi` and `install.cmd`. The MSI is the NeoDesk Companion release your server
-imported on the **NeoDesk Companion** tab; without one, the tab says so and
+imported on the **Companion** tab; without one, the tab says so and
 links there. Under **Processor** you pick x64 or ARM64 when the release has
 both.
 
@@ -209,7 +209,7 @@ waits while a session is open.
 
 - **Your server imports new releases by itself.** It looks for a new
   Companion release on GitHub every six hours, checks its signature and keeps
-  it, as **Import latest release** on the **NeoDesk Companion** tab does. To
+  it, as **Import latest release** on the **Companion** tab does. To
   hold updates back, turn off **Import new releases automatically** on that
   tab; importing by hand still works then. `NEODESK_COMPANION_AUTO_IMPORT=off`
   in the server's configuration keeps the import off, and the tab says so. The tab shows the last check and its
@@ -226,7 +226,7 @@ waits while a session is open.
 
 ### Pilot groups
 
-**Companion update groups** at the end of the **NeoDesk Companion** tab lets
+**Companion update groups** at the end of the **Companion** tab lets
 a few computers test a release before the rest get it.
 
 ![Companion update groups with companion-v0.0.15 pinned for Pilot, no release pinned for Production, and the unassigned Companions on automatic updates](shot:companion-pilot) A Companion is in one

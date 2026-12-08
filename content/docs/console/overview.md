@@ -7,7 +7,7 @@ icon: dashboard
 
 **Home** is the first page you see after you sign in. It shows what needs your attention, how your devices are doing, the last two weeks of remote sessions and help requests, and the values a RustDesk client needs to connect. To come back to it, open **Support**, **Home**.
 
-![The overview page with Needs attention, Devices, Trends and Client setup](shot:overview)
+![The home page with Needs attention, Devices, Trends and Client setup](shot:overview)
 
 The page loads its numbers again every 30 seconds while the browser tab is visible. Some parts only show for accounts that may use them; each section below says which.
 

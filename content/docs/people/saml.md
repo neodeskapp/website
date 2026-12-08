@@ -77,7 +77,7 @@ When the test fails, it shows the reason the console refused the answer.
 
 ## What people see
 
-The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the Users page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
+The sign-in page shows "or" and **Sign in with** and the button name below the password form. After the provider, people land on the page they wanted to open, signed in. SAML accounts carry the **SSO** tag on the People page and cannot sign in with a password. The console does not ask them for a two-factor code: the provider is in charge of that.
 
 ![The sign-in page with the password form, Sign in with a passkey and, below it, the SAML button Sign in with Fernhill IT](shot:saml-sign-in)
 
@@ -89,7 +89,7 @@ The sign-in must finish within 10 minutes of the click, in the same browser.
 | You have no account in this console yet. Ask an administrator to add one, or to let single sign-on make accounts. | **Make an account at the first sign-in** is off and there is no SAML account of that name. |
 | Sign-in through your organisation is turned off on this server. | **Sign in with SAML** is off. |
 | This name belongs to an account that signs in with a password or through the directory, so single sign-on cannot sign you in. Ask an administrator. | A password, directory or OIDC account with the same name exists. SAML never takes over such an account. |
-| This account is disabled. Ask an administrator. | The account is disabled on the Users page. |
+| This account is disabled. Ask an administrator. | The account is disabled on the People page. |
 
 In NeoDesk Desktop, SAML accounts use **Sign in with NeoDesk**: it opens the console in the browser, the person signs in there through the provider and clicks **Allow**. See [Sign in through the browser](/docs/getting-started/connect-a-client#sign-in-through-the-browser). NeoDesk Desktop's own password form refuses SAML accounts.
 

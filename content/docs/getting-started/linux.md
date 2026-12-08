@@ -293,7 +293,7 @@ sudo systemctl restart neodesk-server
 ```
 
 A new install starts in the **Managed** join mode: a new RustDesk client
-waits under **Join requests** until someone approves it. The env file sets
+waits under **Waiting to join** until someone approves it. The env file sets
 this only as the first mode; a mode you pick in the console stays. See
 [Waiting to join](/docs/console/enrollment).
 

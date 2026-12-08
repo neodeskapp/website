@@ -87,8 +87,7 @@ als **teilweise eingehalten**.
 Mit **USB-Speicher protokollieren** meldet ein Gerät jedes USB-Laufwerk, das
 eingesteckt wird, mit **Nutzung von Disc-Laufwerken protokollieren** jede
 Disc, die in ein Disc-Laufwerk kommt. Jede Meldung sagt, ob die Regel das
-Laufwerk nutzen lässt. Die Meldungen stehen unter **Aktivität**,
-**Audit-Protokoll** im Tab **Server-Ereignisse** als **USB-Laufwerk
+Laufwerk nutzen lässt. Die Meldungen stehen unter **Verwalten**, **Berichte und Protokoll**, **Server-Ereignisse** als **USB-Laufwerk
 angeschlossen** und **Disc-Laufwerk genutzt**, mit dem Namen des Laufwerks
 und seiner Hersteller- und Produkt-ID in den Details.
 

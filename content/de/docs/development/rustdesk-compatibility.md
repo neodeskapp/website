@@ -124,7 +124,7 @@ Arbeite sie ab, wenn die Upstream-Überwachung ein Issue öffnet oder wenn du se
 
 ### 1. Client-Einstellungen {#1-client-settings}
 
-- Der Konfigurations-String, der QR-Code und die vier Werte unter **Client-Einrichtung** auf der Übersicht der Konsole und auf dem Tab **Manuelle Einrichtung** von **Computer hinzufügen** geben dem neuen Client weiterhin seinen ID-Server, das Relay (`host:port`), den API-Server (`http://<server-address>:21121`) und den Schlüssel.
+- Der Konfigurations-String, der QR-Code und die vier Werte unter **Client-Einrichtung** auf der Startseite der Konsole und auf dem Tab **Manuelle Einrichtung** von **Installieren** geben dem neuen Client weiterhin seinen ID-Server, das Relay (`host:port`), den API-Server (`http://<server-address>:21121`) und den Schlüssel.
 - Auf Handys funktionieren die Einstellung `allow-deep-link-server-settings` oder der Import des Konfigurations-Strings weiterhin.
 - Ein Client mit falschen Einstellungen bleibt offline und weicht nicht auf die öffentlichen Server von RustDesk aus.
 - Prüfe, ob der Client ein `ConfigUpdate` aus dem NAT-Test noch übernimmt, und notiere es, wenn nicht.

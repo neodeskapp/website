@@ -54,7 +54,7 @@ whole office, let one link be used **25 times** and leave the name empty.
 ![The invite with its link, code and QR code](shot:add-computer)
 
 Computers that keep the stock RustDesk client get the four values from
-**Client setup** on the **Overview** page, as one config string or through the
+**Client setup** on **Home**, as one config string or through the
 Windows install script for Intune. See
 [Set up many computers at once](/docs/getting-started/connect-a-client/many-computers).
 
@@ -110,7 +110,7 @@ guest gets full control. See
 
 ## Keep track and bill the work
 
-The **Audit log** under **Activity** records who
+The **Audit log** under **Manage**, **Reports and log** records who
 signed in, approved, banned or changed what, with the time and the address.
 Under **Manage**, **Billing**, you give each customer's device group a
 support package with included time per month. The **Sessions** tab lists the

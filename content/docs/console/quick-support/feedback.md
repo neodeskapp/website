@@ -12,7 +12,7 @@ up once, and the answers come in under **Requests**, **Feedback**.
 
 ## Set up the form
 
-Open **Settings**, tab **Quick support**. The group **Feedback after quick
+Open **Settings**, **Mail and notifications**, **Quick support form**. The group **Feedback after quick
 support** holds the form. It needs the permission **Change server settings**.
 
 ![Settings, Quick support, with Ask for feedback on and three questions: a star rating, a yes or no question and a long text](shot:quick-support-feedback-form)

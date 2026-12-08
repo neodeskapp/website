@@ -46,7 +46,7 @@ die die Clients nutzen. Lege sie unter **Einstellungen**, **Server**, **Allgemei
 Ein Computer, der mit der falschen Adresse eingerichtet wurde, muss neu
 eingerichtet werden.
 
-Hast du auf **Übersicht** eine andere Adresse in **Client-Serveradresse**
+Hast du auf **Start** eine andere Adresse in **Client-Serveradresse**
 eingegeben, nutzen Zeichenfolge und Skript diese Adresse, solange der
 Browser-Tab offen bleibt.
 
@@ -73,7 +73,7 @@ genau das in PowerShell.
 
 ### Windows: das Installationsskript {#windows-the-install-script}
 
-Öffne auf **Übersicht** unter **Client-Einrichtung** das Menü **Mehr** und
+Öffne auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und
 wähle **Windows-Installationsskript (Intune)**. Ein Seitenpanel zeigt ein
 PowerShell-Skript, `install-rustdesk-config.ps1`, mit den Werten dieses
 Servers. Der Codeblock hat eine Schaltfläche zum Kopieren.

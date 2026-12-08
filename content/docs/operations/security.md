@@ -21,7 +21,7 @@ add_header Strict-Transport-Security "max-age=31536000" always;
 
 ## Admit new devices only with approval
 
-In the `managed` join mode a new device waits under **Join requests** until someone approves it; `locked` admits only devices with a valid token. The installers and a new Docker volume start in `managed`. See [Join modes](/docs/console/enrollment#enrollment-modes).
+In the `managed` join mode a new device waits under **Waiting to join** until someone approves it; `locked` admits only devices with a valid token. The installers and a new Docker volume start in `managed`. See [Join modes](/docs/console/enrollment#enrollment-modes).
 
 The mode chosen in the console wins over `ENROLLMENT_MODE` after the first start. To have the variable win at every start, so that a change in the console lasts only until the next restart, set `ENROLLMENT_MODE_ENV_OVERRIDE=Y` with it.
 

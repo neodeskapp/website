@@ -27,7 +27,7 @@ one rollout token; see [Install it silently](/docs/console/companion#install-it-
 
 Each computer that opens the link gets NeoDesk Desktop: a download on
 Windows and macOS, one command to paste on Linux. It joins approved, in the
-folder you chose, without a stop under **Join requests**. **Open invites**
+folder you chose, without a stop under **Waiting to join**. **Open invites**
 in the same sheet shows how many uses are left, and **Revoke** ends an invite
 early. [Add a computer](/docs/console/add-a-computer) explains the invite in
 detail.
@@ -42,7 +42,7 @@ before you copy anything, under **Settings**, **Server**, **General**,
 [Set the address clients use](/docs/getting-started/first-sign-in#set-the-address-clients-use).
 A computer set up with the wrong address has to be set up again.
 
-If you typed another address into **Client server address** on **Overview**,
+If you typed another address into **Client server address** on **Home**,
 the string and the script use that address as long as the browser tab stays
 open.
 
@@ -67,7 +67,7 @@ The Windows install script below does exactly this in PowerShell.
 
 ### Windows: the install script
 
-On **Overview**, under **Client setup**, open **More** and choose
+On **Home**, under **Client setup**, open **More** and choose
 **Windows install script (Intune)**. A side sheet shows a PowerShell script,
 `install-rustdesk-config.ps1`, with this server's values filled in. The code
 block has a copy button.
@@ -99,7 +99,7 @@ sudo rustdesk --config '<config-string>'
 ```
 
 For scripts that read the server's key from a file, **Devices**,
-**Add computers**, **Manual setup** has **Download key file** under
+**Manage**, **Install**, **Manual setup** has **Download key file** under
 **Downloads**. It saves the key as `id_ed25519.pub`.
 
 ## When the new devices join
@@ -112,12 +112,12 @@ happens then depends on the join mode:
   **All devices**. While the mode is Open, any RustDesk client that reaches
   your server can join.
 - **Managed**: every computer waits under **Devices**, then
-  **Join requests**, until someone approves it. Approving sets its name,
+  **Waiting to join**, until someone approves it. Approving sets its name,
   folder, tags and groups. At most 1000 RustDesk clients can wait at a time;
   while the list is that full, new ones don't get into it until there is room
   again.
 - **Locked**: new RustDesk clients are turned away, unless they join with a
-  device token from **Add computers**, **Device tokens**.
+  device token from **Manage**, **Install**, **Device tokens**.
 
 A stock RustDesk client, 1.5 or newer, joins a **Managed** or **Locked** server
 without waiting when the rollout script runs

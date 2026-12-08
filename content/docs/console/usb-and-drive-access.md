@@ -84,7 +84,7 @@ it can't is reported as **partly followed**.
 With **Log USB storage** on, a device reports each USB drive that is plugged
 in; with **Log disc drive use** on, each disc put into a disc drive. Each
 report says whether the rule lets the drive be used. The reports are under
-**Manage**, **Reports and log**, **Audit log**, on the **Server events** tab, as **USB drive
+**Manage**, **Reports and log**, **Server events**, as **USB drive
 plugged in** and **Disc drive used**, with the drive's name and its vendor and
 product ID in the details.
 

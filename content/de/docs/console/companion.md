@@ -488,8 +488,7 @@ genau diesen Computer, auch auf einem Server im Modus **Verwaltet** oder
 **Gesperrt**. Der Computer kommt in keinen Ordner.
 
 Auf einem Computer, der schon NeoDesk hat, fragt der Companion nicht, und er
-fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**,
-**Schnellhilfe** mit **Nach der Schnellhilfe die Installation anbieten** aus.
+fragt nur unter Windows. Schalte das Angebot unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Schnellhilfe-Formular** mit **Nach der Schnellhilfe die Installation anbieten** aus.
 Es ist anfangs an und gilt für Sitzungen, die nach der Änderung beginnen.
 
 ## Wo du antwortest {#where-you-answer}

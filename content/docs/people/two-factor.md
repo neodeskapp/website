@@ -18,7 +18,7 @@ With two-factor sign-in, a password alone no longer opens your account: after th
 
 ![Two-factor sign-in on Your account during set-up: the three steps, the QR code and the manual key (both hidden here), the code field and Verify and turn on](shot:two-factor-setup)
 
-The section now says **Two-factor sign-in is on**. Administrators see the same in the **Two-factor sign-in** column on the **Users** page. Turning it on signs out your account's other browsers; the one you used stays signed in.
+The section now says **Two-factor sign-in is on**. Administrators see the same in the **Two-factor sign-in** column on the **People** page. Turning it on signs out your account's other browsers; the one you used stays signed in.
 
 In the app, the new entry is called NeoDesk followed by your username. Any app for time-based codes works: the codes have six digits and change every 30 seconds.
 
@@ -121,7 +121,7 @@ From then on, a password account without two-factor sign-in that signs in to the
 
 Until the account has two-factor sign-in, the RustDesk client refuses it with "Two-factor sign-in is required for this account. Sign in to the web console once to set it up." People can still turn it off for their own account, and their next console sign-in asks for the set-up again.
 
-To require it of one person only, choose **Require two-factor sign-in** in their row menu on the **Users** page, under **Sign-in security**. It is offered for password accounts, to people with **Manage sign-in security of users**. **Don't require two-factor sign-in** in the same place lets the person follow the server-wide switch again.
+To require it of one person only, choose **Require two-factor sign-in** in their row menu on the **People** page, under **Sign-in security**. It is offered for password accounts, to people with **Manage sign-in security of users**. **Don't require two-factor sign-in** in the same place lets the person follow the server-wide switch again.
 
 The switch does not apply to directory and single sign-on accounts, which are left to their directory or identity provider. It does not apply to Pro license accounts either: they cannot sign in to the console, where the set-up happens, so they keep signing in to the RustDesk client with their password.
 

@@ -40,7 +40,7 @@ Das **Windows-Installationsskript (Intune)** der Konsole erreicht NeoDesk Deskto
 
 ### Im normalen RustDesk {#in-stock-rustdesk}
 
-Setze das Passwort in RustDesk auf dem Gerät, oder setze es beim Ausrollen mit dem Windows-Installationsskript. Öffne dazu auf **Übersicht** unter **Client-Einrichtung** das Menü **Mehr** und wähle **Windows-Installationsskript (Intune)**. Das Skript endet mit zwei auskommentierten Zeilen:
+Setze das Passwort in RustDesk auf dem Gerät, oder setze es beim Ausrollen mit dem Windows-Installationsskript. Öffne dazu auf **Start** unter **Client-Einrichtung** das Menü **Mehr** und wähle **Windows-Installationsskript (Intune)**. Das Skript endet mit zwei auskommentierten Zeilen:
 
 ```powershell quoted
 # Optional unattended password:

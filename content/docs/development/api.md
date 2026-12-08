@@ -83,7 +83,7 @@ The server refuses a sign-in with 401 for wrong details or a single sign-on acco
 
 ### What a credential may do
 
-Each route asks for a permission, decided as in the console: the role's defaults with the changes saved under **Roles and permissions** (see [Roles and permissions](/docs/people/permissions#roles-and-permissions)). Super admins pass every check. The tables below give each route's permission by its name in the console.
+Each route asks for a permission, decided as in the console: the role's defaults with the changes saved under **Manage**, **People**, **Roles** (see [Roles](/docs/people/permissions#roles-and-permissions)). Super admins pass every check. The tables below give each route's permission by its name in the console.
 
 Routes for one device also check that the device is one the account sees, by its folders and organization; see [Which devices a user sees](/docs/people/users-and-roles#which-devices-a-user-sees).
 

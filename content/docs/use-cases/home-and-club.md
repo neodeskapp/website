@@ -94,11 +94,11 @@ For a one-off, send a [quick support](/docs/console/quick-support) link
 instead. It works once for one hour, the person clicks **Allow** in a small
 app, and nothing gets installed.
 
-For your phone, open **Overview** and click **Show QR** under
+For your phone, open **Home** and click **Show QR** under
 **Client setup**. The RustDesk app on the phone scans the code and fills in
 the server settings.
 
-![The Overview page with the Client setup column marked](shot:client-setup)
+![The home page with the Client setup column marked](shot:client-setup)
 
 ## Wake a computer at home
 

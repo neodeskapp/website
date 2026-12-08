@@ -76,8 +76,8 @@ Desktop and the recordings it makes don't show it.
 
 **In use** shows how many recordings there are and how much they take,
 against the cap. **Check now** writes, reads and removes a small file with
-the saved settings and says what went wrong. Server status, under
-**Recordings**, shows the same usage.
+the saved settings and says what went wrong. **Settings**, **Server**, **Status**,
+under **Recordings**, shows the same usage.
 
 ## The recordings key
 

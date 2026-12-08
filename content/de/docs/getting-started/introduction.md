@@ -84,7 +84,7 @@ listet jeden Host, den NeoDesk kontaktiert.
 ## NeoDesk und RustDesk {#neodesk-and-rustdesk}
 
 NeoDesk funktioniert mit dem normalen RustDesk-Client von der Release-Seite
-von RustDesk. Du baust keinen eigenen Client. Die Seite **Übersicht** der
+von RustDesk. Du baust keinen eigenen Client. Die Startseite der
 Konsole zeigt die vier Werte, die ein Client braucht: ID-Server, Relay-Server,
 API-Server und Schlüssel.
 

@@ -138,7 +138,7 @@ Plan for a fresh install and keep these points in mind:
   client needs the new one; see [why the key file matters](/docs/operations/backup#why-the-key-file-matters).
 - **The address and ports.** NeoDesk needs the same ports for clients, so stop
   BetterDesk first. The console moves from port 5000 to 3375, and 5443 for
-  HTTPS on Linux and Windows. Check the four values on the console's Overview
+  HTTPS on Linux and Windows. Check the four values on the console's home
   page (ID server, relay server, API server and key) against what your
   clients have.
 - **Everything else starts empty.** Set up users, roles, organizations,

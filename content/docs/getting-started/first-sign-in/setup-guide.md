@@ -1,16 +1,16 @@
 ---
 title: The setup guide
-description: The checklist a new install shows its first admin on the overview, its eight steps in order, when each step ticks itself, and how to hide it.
+description: The checklist a new install shows its first admin on the home page, its eight steps in order, when each step ticks itself, and how to hide it.
 order: 1
 icon: checklist
 ---
 
-A new install opens the overview with a setup guide for its first admin. It is
+A new install opens the home page with a setup guide for its first admin. It is
 a checklist, **Set up this server**, with eight steps in the order a new admin
 needs them. Each step leads to the place where you do it, and ticks itself once
 the server sees it done. There is no way to tick a step by hand.
 
-![The overview with the setup guide: 7 of 8 steps done, Put HTTPS in front of the console still open](shot:setup-guide)
+![The home page with the setup guide: 7 of 8 steps done, Put HTTPS in front of the console still open](shot:setup-guide)
 
 ## Who sees it
 
@@ -34,9 +34,9 @@ do itself, so another admin can see fewer than eight.
 | **Turn on two-factor sign-in** | **Your account**, **Two-factor sign-in** | Your account has two-factor sign-in on |
 | **Set the address clients use** | **Settings**, **Server**, **General**, **Public client endpoints** | The address clients get is one other computers can reach |
 | **Put HTTPS in front of the console** | On Docker [HTTPS with Let's Encrypt on Docker](/docs/operations/reverse-proxy-tls#https-with-lets-encrypt-on-docker), on Linux and Windows [HTTPS without a proxy](/docs/operations/reverse-proxy-tls#https-without-a-proxy), in a new tab | You opened the console over HTTPS, or the console serves HTTPS itself |
-| **Add your first computer** | **Add a computer**, right on the overview | The server has a device |
+| **Add your first computer** | **Add a computer**, right on **Home** | The server has a device |
 | **Open a remote session** | **All devices** | The server has seen a remote session |
-| **Add the people who help** | **Users** | Another account that is not disabled exists, or single sign-on or LDAP is on |
+| **Add the people who help** | **Manage**, **People** | Another account that is not disabled exists, or single sign-on or LDAP is on |
 | **Make a backup** | **Settings**, **Backup and updates**, **Backups**, **Create a backup** | A backup was made on **Backups**, or a scheduled backup succeeded |
 
 The progress line above the list counts the steps, for example "3 of 8 done. A
@@ -78,8 +78,7 @@ Linux and Windows scripts set it up on 5443.
 **Open a remote session** counts any session to any device: one the server
 set up, in the browser or in an app, or one a client reported.
 
-**Make a backup** counts the backups the console makes: one under **Server**,
-**Backups**, made by hand or on a schedule. The step's hint in the guide says
+**Make a backup** counts the backups the console makes: one under **Settings**, **Backup and updates**, **Backups**, made by hand or on a schedule. The step's hint in the guide says
 the same. The backups of the Docker script (`neodesk-docker.sh backup`, and the
 one it makes before an update) and of the Linux installer don't tick it.
 
@@ -90,14 +89,14 @@ seen them, even after their trace has left the logs.
 
 Click a step. Most steps open a page of the console with a line above it:
 **Back to the setup guide**, and the step's name after "Step:". The line takes
-you back to the overview. **Add your first computer** opens
-[Add a computer](/docs/console/add-a-computer) on the overview itself, and
+you back to the home page. **Add your first computer** opens
+[Add a computer](/docs/console/add-a-computer) on the home page itself, and
 **Put HTTPS in front of the console** opens the docs in a new tab, because
 HTTPS is set up outside the console: on a Docker install the section on the
 install script's `--domain`, on Linux and Windows the one on the console's own
 HTTPS.
 
-The overview checks the steps every 30 seconds while its tab is open, and when
+The home page checks the steps every 30 seconds while its tab is open, and when
 **Add a computer** closes.
 
 ## Hide it and bring it back
@@ -111,7 +110,7 @@ To show it again, choose **Show the setup guide** in one of two places:
 - **Help** in the top bar, at the top of the panel
 - **Settings**, **Server**, **General**, at the end of the side column
 
-Both open the overview with the guide. Hiding the guide or bringing it back
+Both open the home page with the guide. Hiding the guide or bringing it back
 changes it only for your account.
 
 ## On the command line

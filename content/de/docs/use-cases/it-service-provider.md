@@ -55,7 +55,7 @@ genehmigt. Für ein ganzes Büro stellst du **Kann benutzt werden** auf
 ![Die Einladung mit Link, Code und QR-Code](shot:add-computer)
 
 Computer, die beim normalen RustDesk-Client bleiben, bekommen die vier Werte
-aus **Client-Einrichtung** auf der Seite **Übersicht**, als eine
+aus **Client-Einrichtung** auf **Start**, als eine
 Konfigurationszeichenkette oder über das Windows-Installationsskript für
 Intune. Siehe
 [Viele Computer auf einmal einrichten](/docs/getting-started/connect-a-client/many-computers).

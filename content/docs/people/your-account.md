@@ -54,7 +54,7 @@ Under the list, a line says how many sessions the server allows per account. The
 
 ### For administrators
 
-An account with **Edit users** finds **Signed-in devices…** in a person's row menu on the **Users** page. It opens the same list for that person, with **Sign out** for each entry and **Sign out everywhere**. That browser's sign-in page then says "An administrator signed you out. Please sign in again." The entry is there only for accounts whose role you may change (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). The audit log records "Session ended by an administrator", with who ended which session.
+An account with **Edit users** finds **Signed-in devices…** in a person's row menu on the **People** page. It opens the same list for that person, with **Sign out** for each entry and **Sign out everywhere**. That browser's sign-in page then says "An administrator signed you out. Please sign in again." The entry is there only for accounts whose role you may change (see [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)). The audit log records "Session ended by an administrator", with who ended which session.
 
 ## How many sessions an account may have
 

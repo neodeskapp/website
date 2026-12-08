@@ -14,9 +14,9 @@ geht die Einrichtung durch, mit einem Link in die Doku für jeden Schritt.
 
 ## Mit den Konten der Firma anmelden {#sign-in-with-the-companys-accounts}
 
-**Einstellungen** hat zwei Tabs, um dein Verzeichnis anzubinden:
+**Einstellungen**, **Anmeldung** hat zwei Tabs, um dein Verzeichnis anzubinden:
 
-- **Verzeichnis (LDAP)**: Die Leute melden sich mit Benutzernamen und
+- **Verzeichnis**: Die Leute melden sich mit Benutzernamen und
   Passwort aus dem Verzeichnis an. Ihr Konto entsteht bei der ersten
   Anmeldung, und ihre Rolle kommt bei jeder Anmeldung aus ihren
   Verzeichnisgruppen. Siehe [LDAP und Active Directory](/docs/people/ldap).
@@ -47,7 +47,7 @@ Ein Super-Admin ändert unter **Verwalten**, **Personen**, **Rollen**, was
 jede Rolle darf, und schränkt mit dem **Konsolenzugriff** einzelne Teile der
 Konsole für eine Person oder Gruppe ein. Siehe
 [Benutzer und Rollen](/docs/people/users-and-roles) und
-[Rollen und Berechtigungen](/docs/people/permissions).
+[Berechtigungen](/docs/people/permissions).
 
 ## Einen zweiten Faktor verlangen {#require-a-second-factor}
 
@@ -63,7 +63,7 @@ Siehe [Zwei-Faktor-Anmeldung](/docs/people/two-factor).
 
 Für den normalen RustDesk-Client unter Windows rollst du das MSI von RustDesk
 aus wie gewohnt, etwa über Intune. Danach lässt du das Skript aus
-**Übersicht**, **Client-Einrichtung**, **Mehr**,
+**Start**, **Client-Einrichtung**, **Mehr**,
 **Windows-Installationsskript (Intune)** laufen: Es gibt RustDesk die vier
 Werte deines Servers und kann auch ein permanentes Passwort für den
 unbeaufsichtigten Zugriff setzen. Für NeoDesk Desktop erstellst du unter
@@ -106,7 +106,7 @@ dein SIEM senden; siehe
 
 ## Wenn jemand die Firma verlässt {#when-someone-leaves}
 
-Wähle in der Zeile der Person auf der Seite **Benutzer** den Eintrag
+Wähle in der Zeile der Person auf der Seite **Personen** den Eintrag
 **Konto deaktivieren**. Sie kann sich dann weder an der Konsole noch im
 RustDesk-Client anmelden, und ihre offenen Sitzungen enden. Verzeichnis- und
 Single-Sign-on-Konten deaktivierst du, statt sie zu löschen: Solange sie

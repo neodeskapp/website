@@ -4,9 +4,9 @@ description: Konten der Konsole anlegen, ändern, deaktivieren und löschen, jed
 order: 1
 ---
 
-Jede Person, die sich an der Web-Konsole anmeldet, hat ein Konto auf der Seite **Benutzer** unter **Personen** in der Seitenleiste. Die Rolle des Kontos legt fest, was die Person tun darf. Der Gerätezugriff legt fest, welche Geräte sie sieht.
+Jede Person, die sich an der Web-Konsole anmeldet, hat ein Konto auf der Seite **Personen** unter **Verwalten**, **Personen**. Die Rolle des Kontos legt fest, was die Person tun darf. Der Gerätezugriff legt fest, welche Geräte sie sieht.
 
-![Die Seite Benutzer mit Rolle, Geräten, Organisationen und Zwei-Faktor-Anmeldung jedes Kontos](shot:users)
+![Die Seite Personen mit Rolle, Geräten, Organisationen und Zwei-Faktor-Anmeldung jedes Kontos](shot:users)
 
 ## Benutzer hinzufügen {#add-a-user}
 
@@ -200,7 +200,7 @@ Die [Client-Funktionen](/docs/people/permissions#client-features) der Person gel
 - Alle anderen Rollen vergeben keine Rollen, auch die eigenen Rollen nicht. Daran ändert sich nichts, wenn du die Berechtigungen einer Rolle änderst.
 - Niemand vergibt mehr, als er selbst hat. Eine Rolle lässt sich nur vergeben, wenn jede ihrer Berechtigungen, mit den Änderungen auf der Seite [Berechtigungen](/docs/people/permissions), auch die Rolle dessen hat, der sie vergibt. Gibt ein Super-Admin der Rolle Remote-Operator eine Berechtigung, die der Globale Administrator nicht hat, kann ein Globaler Administrator Remote-Operator nicht mehr vergeben und Remote-Operator-Konten nicht mehr ändern. Dasselbe gilt für eine eigene Rolle mit einer Berechtigung, die der Globale Administrator nicht hat, etwa **Servereinstellungen ändern**. Die Regel gilt in der Konsole, am API-Port und für die Rolle eines neuen API-Schlüssels.
 - Jede Person mit einem Passwortkonto darf ihr eigenes Passwort unter [Dein Konto](/docs/people/your-account) ändern. Ein Super-Admin kann seinem eigenen Konto die Rolle Super-Admin nicht wegnehmen.
-- Ein Konto mit **Benutzer bearbeiten** darf auf der Seite Benutzer sein eigenes Passwort und seine E-Mail-Adresse ändern. Seine eigenen **Einzelne Geräte**, seinen **Ordnerzugriff** und seine **Benutzergruppen** kann nur ein Konto ändern, das seine eigene Rolle vergeben darf, also in der Praxis Super-Admin und Administrator. Alle anderen bekommen „You cannot change your own device access“.
+- Ein Konto mit **Benutzer bearbeiten** darf auf der Seite Personen sein eigenes Passwort und seine E-Mail-Adresse ändern. Seine eigenen **Einzelne Geräte**, seinen **Ordnerzugriff** und seine **Benutzergruppen** kann nur ein Konto ändern, das seine eigene Rolle vergeben darf, also in der Praxis Super-Admin und Administrator. Alle anderen bekommen „You cannot change your own device access“.
 
 ## Welche Geräte ein Benutzer sieht {#which-devices-a-user-sees}
 
@@ -210,16 +210,16 @@ Super-Admin, Administrator, Serveradministrator und Globaler Administrator sehen
 - **Ordnerzugriff**: Ordner, deren Geräte die Person sieht. Ein Ordner, der für irgendjemanden ausgewählt ist, ist vor anderen Operatoren und Betrachtern verborgen, denen er nicht zugewiesen ist.
 - **Einzelne Geräte**: Geräte, die die Person unabhängig von ihren Ordnern und Gruppen sieht, eine Geräte-ID pro Zeile; **Gerät hinzufügen** fügt eine Zeile hinzu.
 
-Die **Standard-Sichtbarkeit von Geräten** unter **Verwalten**, **Installieren**, **Beitrittsregeln** legt fest, was darüber hinaus gilt. Mit **Offen** sehen Personen jedes Gerät außer denen in einem Ordner oder einer Gerätegruppe, deren Zugriffsliste sie nicht enthält. Mit **Eingeschränkt** sehen sie nur die Geräte, die ihnen zugewiesen sind, und wer nichts zugewiesen bekommen hat, sieht eine leere Geräteliste. Unter Offen verbirgt ein zugewiesener Ordner diesen Ordner zwar vor anderen, schränkt aber die Sicht der Person selbst nicht ein. Willst du Personen auf bestimmte Geräte beschränken, nimm deshalb Eingeschränkt. Die Spalte **Geräte** auf der Seite Benutzer zeigt das Ergebnis für jedes Konto.
+Die **Standard-Sichtbarkeit von Geräten** unter **Verwalten**, **Installieren**, **Beitrittsregeln** legt fest, was darüber hinaus gilt. Mit **Offen** sehen Personen jedes Gerät außer denen in einem Ordner oder einer Gerätegruppe, deren Zugriffsliste sie nicht enthält. Mit **Eingeschränkt** sehen sie nur die Geräte, die ihnen zugewiesen sind, und wer nichts zugewiesen bekommen hat, sieht eine leere Geräteliste. Unter Offen verbirgt ein zugewiesener Ordner diesen Ordner zwar vor anderen, schränkt aber die Sicht der Person selbst nicht ein. Willst du Personen auf bestimmte Geräte beschränken, nimm deshalb Eingeschränkt. Die Spalte **Geräte** auf der Seite Personen zeigt das Ergebnis für jedes Konto.
 
-Für eine Benutzergruppe klickst du im Bereich **Benutzergruppen** der Seite Benutzer auf **Gruppe erstellen**. Personen nimmst du in die Gruppe auf, wenn du sie bearbeitest. Löschst du eine Gruppe, verlieren ihre Mitglieder den Gerätezugriff, den sie über die Gruppe hatten. Dafür brauchst du eine Rolle, die jedes Mitglied der Gruppe ändern darf, und die Grenzen beim [Konsolenzugriff](/docs/people/permissions#console-access), die die Gruppe ihren Mitgliedern gesetzt hat, bleiben bei ihnen als eigene Einstellungen.
+Für eine Benutzergruppe klickst du im Bereich **Benutzergruppen** der Seite Personen auf **Gruppe erstellen**. Personen nimmst du in die Gruppe auf, wenn du sie bearbeitest. Löschst du eine Gruppe, verlieren ihre Mitglieder den Gerätezugriff, den sie über die Gruppe hatten. Dafür brauchst du eine Rolle, die jedes Mitglied der Gruppe ändern darf, und die Grenzen beim [Konsolenzugriff](/docs/people/permissions#console-access), die die Gruppe ihren Mitgliedern gesetzt hat, bleiben bei ihnen als eigene Einstellungen.
 
 ## Beispiel: ein Operator für einige Geräte {#example-an-operator-for-some-devices}
 
 Wer sich mit ein paar Geräten verbinden und sonst nichts sehen soll, bekommt die Rolle Remote-Operator und einen Ordner:
 
 1. Lege die Geräte unter **Geräte** in einen Ordner (siehe [Ordner](/docs/console/devices#folders)).
-2. Füge die Person auf der Seite Benutzer mit der Rolle **Remote-Operator** hinzu. Wähle unter **Gerätezugriff** den Ordner in **Ordnerzugriff**. Für ein Team legst du stattdessen eine Benutzergruppe an, wählst sie im Ordner unter **Zugelassene Benutzergruppen** aus und nimmst die Personen in die Gruppe auf.
+2. Füge die Person auf der Seite Personen mit der Rolle **Remote-Operator** hinzu. Wähle unter **Gerätezugriff** den Ordner in **Ordnerzugriff**. Für ein Team legst du stattdessen eine Benutzergruppe an, wählst sie im Ordner unter **Zugelassene Benutzergruppen** aus und nimmst die Personen in die Gruppe auf.
 3. Setze unter **Verwalten**, **Installieren**, **Beitrittsregeln** die **Standard-Sichtbarkeit von Geräten** auf **Eingeschränkt**. Unter **Offen** würde die Person auch jedes Gerät sehen, das in keinem Ordner und keiner Gruppe mit Zugriffsliste liegt.
 
 Danach kann sich die Person über [NeoDesk Viewer](/docs/console/remote-in-browser), der im Browser läuft, oder die RustDesk-App verbinden und ihr eigenes Passwort unter **Dein Konto** ändern. Der Gerätezugriff entscheidet nur, welche Geräte sie sieht: Beim Verbinden fragt das Gerät weiterhin nach seinem RustDesk-Passwort oder nach einer Bestätigung auf seinem Bildschirm. Willst du auch Teile der Konsole vor ihr verbergen, nutze den [Konsolenzugriff](/docs/people/permissions#console-access).
@@ -228,7 +228,7 @@ Für jemanden, der kurz ein Gerät braucht und kein Konto, reicht ein [Gastzugan
 
 ## Passwortregeln {#password-rules}
 
-Ein neues Passwort braucht 8 bis 128 Zeichen, sonst wird nichts daran geprüft. Dieselbe Regel gilt auf der Seite Benutzer, wenn Personen ihr eigenes Passwort unter **Dein Konto**, **Passwort** ändern, für die Konten einer [Organisation](/docs/people/organizations) und für den Befehl zum Zurücksetzen weiter unten. Die Stärkeanzeige unter dem Passwortfeld ist nur ein Hinweis. Speicherst du ein neues eigenes Passwort, enden deine anderen Konsolensitzungen.
+Ein neues Passwort braucht 8 bis 128 Zeichen, sonst wird nichts daran geprüft. Dieselbe Regel gilt auf der Seite Personen, wenn Personen ihr eigenes Passwort unter **Dein Konto**, **Passwort** ändern, für die Konten einer [Organisation](/docs/people/organizations) und für den Befehl zum Zurücksetzen weiter unten. Die Stärkeanzeige unter dem Passwortfeld ist nur ein Hinweis. Speicherst du ein neues eigenes Passwort, enden deine anderen Konsolensitzungen.
 
 Kann sich niemand mehr als Admin anmelden, führe den Befehl zum Zurücksetzen auf dem Server aus. Nimm dafür den Benutzer und die Umgebung, mit denen der Dienst läuft, damit der Befehl dieselbe Datenbank öffnet. Er liest das neue Passwort von der Standardeingabe und legt ein Konto mit der Rolle Administrator und diesem Namen an, wenn es noch keines gibt:
 

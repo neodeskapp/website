@@ -118,7 +118,7 @@ The device list has a **Site** column too, hidden until you turn it on under **C
 
 ## Add a site
 
-Sites are under **Devices**, **Sites** in the sidebar. Accounts that may change settings can add and change sites; accounts that may see devices can read them. An organization's admins see their organization's sites only.
+Sites are under **Devices**, **Sites**. Accounts that may change settings can add and change sites; accounts that may see devices can read them. An organization's admins see their organization's sites only.
 
 1. Click **Add site**. Give it a **Name**, for example the office or the city, and pick its **Organization**.
 2. Leave **VPN group** empty unless the site reaches your other sites over a VPN; see [Site to site](#site-to-site).
