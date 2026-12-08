@@ -56,7 +56,7 @@ records the session itself and refuses a session it can't record. An older
 app doesn't know the rule, so its sessions are not recorded. The browser
 viewer enforces the rule for every computer.
 
-![Settings, Recordings: rules for the whole server, an organization and a device, and the form that adds or changes a rule](shot:settings-recordings)
+![Settings, Recording: rules for the whole server, an organization and a device, and the form that adds or changes a rule](shot:settings-recordings)
 
 ## Guest links
 
@@ -151,8 +151,8 @@ deletion of the others.
 
 Only Super admin and Administrator have **Put recordings on legal hold** by
 default. A Super admin can tick it for another role, or for a
-[custom role](/docs/people/permissions#custom-roles), on **Roles and
-permissions**. While Global admin doesn't have it, a Global admin can't
+[custom role](/docs/people/permissions#custom-roles), on **Manage**, **People**,
+**Roles**. While Global admin doesn't have it, a Global admin can't
 give a role that does (see
 [who can give which role](/docs/people/users-and-roles#who-can-give-which-role)).
 

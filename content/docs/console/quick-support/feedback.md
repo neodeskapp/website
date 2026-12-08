@@ -15,7 +15,7 @@ up once, and the answers come in under **Requests**, **Feedback**.
 Open **Settings**, **Mail and notifications**, **Quick support form**. The group **Feedback after quick
 support** holds the form. It needs the permission **Change server settings**.
 
-![Settings, Quick support, with Ask for feedback on and three questions: a star rating, a yes or no question and a long text](shot:quick-support-feedback-form)
+![Settings, Mail and notifications, Quick support form, with Ask for feedback on and three questions: a star rating, a yes or no question and a long text](shot:quick-support-feedback-form)
 
 Turn on **Ask for feedback**. A form without questions starts with two: "How
 was the help?" with stars and "Anything else you want to tell us?" as a long

@@ -13,7 +13,7 @@ Open **Settings**, **Sign-in**, **Directory**. It is there for accounts with the
 
 The page has four parts, **Directory sign-in**, **Server connection**, **How to find users** and **Groups and roles**, with links to them at the top and a filter for the settings.
 
-![Settings, Directory (LDAP), with the switch at the top, the note that LDAP sign-in is off, and the server connection fields](shot:settings-ldap)
+![Settings, Sign-in, Directory, with the switch at the top, the note that LDAP sign-in is off, and the server connection fields](shot:settings-ldap)
 
 The settings are saved in the server's database. There are no environment variables for them, and saving applies them to the next sign-in without a restart. People who are already signed in stay signed in.
 

@@ -15,7 +15,7 @@ a help request. Webhooks are under **Settings**, **Mail and notifications**,
 needs **Change server settings**, which Super admin and Server admin accounts
 have by default.
 
-![The Integrations tab with three webhooks, one of them switched off by the server, and six notification channels](shot:settings-integrations)
+![Notification channels with three webhooks, one of them switched off by the server, and six notification channels](shot:settings-integrations)
 
 ## Add a webhook
 

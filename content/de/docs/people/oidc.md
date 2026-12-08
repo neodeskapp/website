@@ -12,7 +12,7 @@ Ist Single Sign-on eingeschaltet, bekommt die Anmeldeseite eine Schaltfläche, d
 
 Die Seite hat vier Teile, **Single Sign-on**, **Identitätsanbieter**, **Konten** und **Rollen**, mit Links zu ihnen oben und einem Filter für die Einstellungen.
 
-![Einstellungen, Single Sign-on, oben mit dem Schalter, dem Hinweis, dass Single Sign-on aus ist, und den ersten Feldern des Identitätsanbieters](shot:settings-sso)
+![Einstellungen, Anmeldung, Single Sign-on, oben mit dem Schalter, dem Hinweis, dass Single Sign-on aus ist, und den ersten Feldern des Identitätsanbieters](shot:settings-sso)
 
 Die Einstellungen liegen in der Datenbank des Servers und gelten ohne Neustart ab der nächsten Anmeldung. Wer schon angemeldet ist, bleibt angemeldet.
 

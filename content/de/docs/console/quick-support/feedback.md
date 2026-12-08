@@ -14,7 +14,7 @@ einmal ein, und die Antworten kommen unter **Anfragen**, **Rückmeldungen** an.
 der Schnellhilfe** enthält das Formular. Dafür brauchst du die Berechtigung
 **Servereinstellungen ändern**.
 
-![Einstellungen, Schnellhilfe, mit Ask for feedback an und drei Fragen: Sterne, eine Ja-oder-nein-Frage und ein langer Text](shot:quick-support-feedback-form)
+![Einstellungen, E-Mail und Benachrichtigungen, Schnellhilfe-Formular, mit Ask for feedback an und drei Fragen: Sterne, eine Ja-oder-nein-Frage und ein langer Text](shot:quick-support-feedback-form)
 
 Schalte **Um Rückmeldung bitten** ein. Ein Formular ohne Fragen beginnt mit
 zweien: eine Frage nach Sternen, wie die Hilfe war, und eine nach einem

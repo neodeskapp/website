@@ -16,7 +16,7 @@ reports and alert rules.
 Fields are defined under **Settings**, **Device options**, **Device fields**. The top bar search
 finds the page too, for example by "custom fields", "contract" or "warranty".
 
-![Settings, Device fields: the server fields Customer, Contract end, Location, Asset number, Warranty until, Managed backup and a restricted Contract price, with buttons to move, change and delete each](shot:device-fields)
+![Settings, Device options, Device fields: the server fields Customer, Contract end, Location, Asset number, Warranty until, Managed backup and a restricted Contract price, with buttons to move, change and delete each](shot:device-fields)
 
 ## Who can use them
 

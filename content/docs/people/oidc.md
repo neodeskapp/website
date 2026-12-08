@@ -13,7 +13,7 @@ Open **Settings**, **Sign-in**, **Single sign-on**. It is there for accounts wit
 
 The page has four parts, **Single sign-on**, **Identity provider**, **Accounts** and **Roles**, with links to them at the top and a filter for the settings.
 
-![Settings, Single sign-on, with the switch at the top, the note that single sign-on is off, and the first fields of the identity provider](shot:settings-sso)
+![Settings, Sign-in, Single sign-on, with the switch at the top, the note that single sign-on is off, and the first fields of the identity provider](shot:settings-sso)
 
 The settings are saved in the server's database and apply to the next sign-in without a restart. People who are already signed in stay signed in.
 

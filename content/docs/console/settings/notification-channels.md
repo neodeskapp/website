@@ -13,7 +13,7 @@ the chat, a device going offline. The channels are on **Settings**,
 [webhooks](/docs/console/settings/webhooks). The tab needs **Change server
 settings**, which Super admin and Server admin accounts have by default.
 
-![The Integrations tab with three webhooks, one of them switched off by the server, and six notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover](shot:settings-integrations)
+![Notification channels with three webhooks, one of them switched off by the server, and six notification channels for Slack, Microsoft Teams, Discord, ntfy, Gotify and Pushover](shot:settings-integrations)
 
 Each row shows the channel's name and service, the events it takes, its
 status and when a message last went through or failed. The menu at the end of

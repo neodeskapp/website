@@ -15,7 +15,7 @@ Die Felder legst du unter **Einstellungen**, **Geräteoptionen**, **Gerätefelde
 der oberen Leiste findet die Seite auch, zum Beispiel über „custom fields“,
 „contract“ oder „warranty“.
 
-![Einstellungen, Gerätefelder: die Serverfelder Customer, Contract end, Location, Asset number, Warranty until, Managed backup und ein eingeschränktes Contract price, jedes mit Schaltflächen zum Verschieben, Ändern und Löschen](shot:device-fields)
+![Einstellungen, Geräteoptionen, Gerätefelder: die Serverfelder Customer, Contract end, Location, Asset number, Warranty until, Managed backup und ein eingeschränktes Contract price, jedes mit Schaltflächen zum Verschieben, Ändern und Löschen](shot:device-fields)
 
 ## Wer sie nutzen kann {#who-can-use-them}
 

@@ -105,7 +105,7 @@ The button is open only when all of these are true:
 
 Otherwise the page says which one is missing. Before the switch, the page shows the way back in: the command below. The console asks before it turns password sign-in off and names that command again.
 
-![Settings, Password sign-in: the warning that only someone with a shell on the server gets everyone back in, the command neodesk-server password-sign-in on, and the button to turn password sign-in off](shot:settings-password-sign-in)
+![Settings, Sign-in, Single sign-on, Password sign-in: the warning that only someone with a shell on the server gets everyone back in, the command neodesk-server password-sign-in on, and the button to turn password sign-in off](shot:settings-password-sign-in)
 
 No account keeps a password sign-in while it is off; there is no break-glass account. Passwords stay stored, and work again when password sign-in is turned back on. `reset-password` still sets a password, but it only works for signing in once password sign-in is on again.
 

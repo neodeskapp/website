@@ -14,7 +14,7 @@ Webhooks findest du unter **Einstellungen**, **E-Mail und Benachrichtigungen**,
 Tab braucht **Servereinstellungen ändern**, das Konten mit den Rollen
 Super-Admin und Serveradministrator standardmäßig haben.
 
-![Der Tab Integrationen mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen](shot:settings-integrations)
+![Benachrichtigungskanäle mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen](shot:settings-integrations)
 
 ## Einen Webhook hinzufügen {#add-a-webhook}
 

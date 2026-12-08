@@ -439,7 +439,7 @@ Once an hour the server deletes what is older than these limits:
 
 | Record | Kept for |
 |---|---|
-| The console's audit log | 90 days, or what **Keep the audit log and server events for** on the audit log's **Forwarding** tab says |
+| The console's audit log | 90 days, or what **Keep the audit log and server events for** under **Settings**, **Integrations**, **Log forwarding** says |
 | The server's events | The same as the audit log |
 | Connection, file transfer and alarm records that clients send | 90 days |
 | Connection sessions | 90 days |

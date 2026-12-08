@@ -72,7 +72,7 @@ computer can't join just because it knows the server's address.
 Computers that join through an invite link are approved at once. See
 [Waiting to join](/docs/console/enrollment).
 
-![Join requests with ten devices waiting and the join mode on the right](shot:registrations)
+![Waiting to join with ten devices waiting and the join mode on the right](shot:registrations)
 
 ## Help a colleague
 

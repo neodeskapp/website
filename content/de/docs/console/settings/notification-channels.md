@@ -13,7 +13,7 @@ findest du unter **Einstellungen**, **E-Mail und Benachrichtigungen**,
 **Servereinstellungen ändern**, das Konten mit den Rollen Super-Admin und
 Serveradministrator standardmäßig haben.
 
-![Der Tab Integrationen mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover](shot:settings-integrations)
+![Benachrichtigungskanäle mit drei Webhooks, von denen der Server einen ausgeschaltet hat, und sechs Benachrichtigungskanälen für Slack, Microsoft Teams, Discord, ntfy, Gotify und Pushover](shot:settings-integrations)
 
 Jede Zeile zeigt Name und Dienst des Kanals, die Ereignisse, die er bekommt,
 seinen Status und wann zuletzt eine Nachricht durchging oder fehlschlug. Das

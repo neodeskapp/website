@@ -77,7 +77,7 @@ IT genehmigt. Ein Computer kommt also nicht schon deshalb herein, weil er die
 Adresse des Servers kennt. Computer, die über einen Einladungslink kommen,
 sind sofort genehmigt. Siehe [Warten auf Beitritt](/docs/console/enrollment).
 
-![Beitrittsanfragen mit zehn wartenden Geräten und dem Beitrittsmodus rechts](shot:registrations)
+![Warten auf Beitritt mit zehn wartenden Geräten und dem Beitrittsmodus rechts](shot:registrations)
 
 ## Einem Kollegen helfen {#help-a-colleague}
 

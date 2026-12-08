@@ -438,7 +438,7 @@ Einmal pro Stunde löscht der Server, was älter ist als diese Grenzen:
 
 | Einträge | Aufbewahrt für |
 |---|---|
-| Das Audit-Protokoll der Konsole | 90 Tage, oder was **Audit-Protokoll und Server-Ereignisse aufbewahren für** auf dem Tab **Weiterleitung** des Audit-Protokolls sagt |
+| Das Audit-Protokoll der Konsole | 90 Tage, oder was **Audit-Protokoll und Server-Ereignisse aufbewahren für** unter **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** sagt |
 | Die Ereignisse des Servers | So lange wie das Audit-Protokoll |
 | Verbindungs-, Dateiübertragungs- und Alarmeinträge, die Clients senden | 90 Tage |
 | Verbindungssitzungen | 90 Tage |

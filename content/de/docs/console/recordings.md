@@ -60,7 +60,7 @@ aufzeichnen kann. Eine ältere App kennt die Regel nicht, ihre Sitzungen
 werden also nicht aufgezeichnet. Der Browser-Viewer setzt die Regel für
 jeden Computer durch.
 
-![Einstellungen, Aufzeichnungen: Regeln für den ganzen Server, eine Organisation und ein Gerät, und das Formular, das eine Regel hinzufügt oder ändert](shot:settings-recordings)
+![Einstellungen, Aufzeichnung: Regeln für den ganzen Server, eine Organisation und ein Gerät, und das Formular, das eine Regel hinzufügt oder ändert](shot:settings-recordings)
 
 ## Gastlinks {#guest-links}
 
@@ -162,8 +162,8 @@ der anderen nicht auf.
 | **Aufzeichnungen sperren (Legal Hold)** (`recording.hold`) | Sperren, Begründung ändern und Sperre aufheben (braucht Aufzeichnungen ansehen) | Super-Admin |
 
 **Aufzeichnungen sperren (Legal Hold)** haben standardmäßig nur Super-Admin
-und Administrator. Ein Super-Admin kann sie unter **Rollen und
-Berechtigungen** einer anderen Rolle oder einer
+und Administrator. Ein Super-Admin kann sie unter **Verwalten**,
+**Personen**, **Rollen** einer anderen Rolle oder einer
 [eigenen Rolle](/docs/people/permissions#custom-roles) geben. Solange
 Globaler Administrator sie nicht hat, kann ein Globaler Administrator keine
 Rolle vergeben, die sie hat (siehe

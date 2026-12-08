@@ -13,7 +13,7 @@ im SIEM liegt außerhalb der Reichweite von allen, die die Datenbank von
 NeoDesk ändern können. Sie ist deshalb der Zeuge, wenn ein Eintrag in NeoDesk
 umgeschrieben wurde.
 
-Eingerichtet wird das auf dem Tab **Weiterleitung** des Audit-Protokolls oder
+Eingerichtet wird das unter **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung** oder
 mit der Kommandozeile `neodesk`. Beides braucht die Berechtigung, die
 Konfiguration des Servers zu ändern, die Konten mit den Rollen Super-Admin und
 Serveradministrator standardmäßig haben.
@@ -245,7 +245,7 @@ richtigen Reihenfolge. Ein Ereignis, das sich 30 Tage lang nicht zustellen
 ließ, wird aufgegeben, und das nächste geht.
 
 Ein syslog-Ziel wird nicht ausgeschaltet, wenn Zustellungen fehlschlagen. Sein
-Zustand auf dem Tab **Weiterleitung** sagt, seit wann es Störungen hat, und das
+Zustand auf dem Tab **Protokoll-Weiterleitung** sagt, seit wann es Störungen hat, und das
 Zustellprotokoll listet jede Nachricht mit ihrem Ergebnis. Bei
 Zeilenumbruch beendet NeoDesk jede Nachricht mit LF. Eine Nachricht mit
 mehr als 65.000 Byte einschließlich Header und ohne das abschließende LF
@@ -259,12 +259,12 @@ Verbindung erneut.
 
 ## In der Konsole {#in-the-console}
 
-Öffne **Verwalten**, **Berichte und Protokoll**, **Audit-Protokoll** und dann den Tab **Weiterleitung**. Er
+Öffne **Einstellungen**, **Integrationen**, **Protokoll-Weiterleitung**. Er
 hat drei Teile: **Aufbewahrung** und **Hash-Kette**, die die
 [Seite Aktivität](/docs/console/activity#forwarding) erklärt, und
 **SIEM-Ziele**.
 
-![Der Tab Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
+![Der Tab Protokoll-Weiterleitung: das Audit-Protokoll 365 Tage aufbewahrt, eine vollständige Hash-Kette mit Nummer und Hash des letzten Eintrags und SIEM-Ziele über TLS, TCP und UDP](shot:audit-forwarding)
 
 **SIEM-Ziele** listet jedes Ziel mit **Name**, **Adresse**, **Format** und
 **Zustand**. **Ziel hinzufügen** öffnet das Formular:
@@ -382,7 +382,7 @@ sudo systemctl restart rsyslog
 
 ### In NeoDesk {#in-neodesk}
 
-Auf dem Tab **Weiterleitung** **Ziel hinzufügen**: **TLS (verschlüsselt)**,
+Auf dem Tab **Protokoll-Weiterleitung** **Ziel hinzufügen**: **TLS (verschlüsselt)**,
 der Hostname des Empfängers, Port 6514, **JSON (das ganze Ereignis)**, und
 unter **Mehr** der Inhalt von `ca.pem` in **CA-Zertifikate**. Dann **Testen**.
 
@@ -484,6 +484,6 @@ selben Lauf gestoppt war, hielt NeoDesk die Ereignisse, die in der Zeit kamen,
 zurück und sendete sie in der richtigen Reihenfolge, keine 20 Sekunden
 nachdem rsyslog wieder lief.
 
-Kommt nichts an, zeigt das Zustellprotokoll auf dem Tab **Weiterleitung** oder
+Kommt nichts an, zeigt das Zustellprotokoll auf dem Tab **Protokoll-Weiterleitung** oder
 `neodesk integrations deliveries <id>` den Fehler des letzten Versuchs, etwa
 eine abgewiesene Verbindung oder ein Zertifikat, dem NeoDesk nicht vertraut.
