@@ -282,6 +282,8 @@ In den Wertelisten und den „Latest“-Tabellen kannst du nicht per Klick auf e
 
 ## Was in Wazuh ankommt {#what-arrives-in-wazuh}
 
+NeoDesk Desktop, der Companion und NeoDesk Headless können ihre eigenen Ereignisse auch in eine Datei schreiben, die der Wazuh-Agent des Geräts liest, mit eigenen Regeln: siehe [Audit-Datei des Geräts](/docs/operations/device-audit-file).
+
 Jedes Ereignis besteht aus einem JSON-Objekt. Der äußere Wert `integration` wählt die Regeln für NeoDesk-Ereignisse aus. Bei Datei und API verarbeitet der JSON-Decoder von Wazuh das Ereignis. Bei Syslog prüft der Decoder des Pakets zuerst den Programmnamen `neodesk` und liest dann das JSON. Die JSON-Zeile bleibt vor der Übertragung unter 60 kB. NeoDesk kann Text kürzen oder Felder auslassen, um unter diesem Limit zu bleiben. Im Beispiel steht `<console-address>` für den öffentlichen Hostnamen der NeoDesk-Konsole.
 
 ```json

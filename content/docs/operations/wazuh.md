@@ -283,6 +283,8 @@ The lists of values and the "Latest" tables can't filter the dashboard by a clic
 
 ## What arrives in Wazuh
 
+NeoDesk Desktop, the Companion and NeoDesk Headless can also write their own events to a file that the device's Wazuh agent reads, with rules of their own: see [Device audit file](/docs/operations/device-audit-file).
+
 Each event is one JSON object. The outer `integration` value selects the rules for NeoDesk events. Wazuh's JSON decoder handles file and API delivery. For syslog, the pack's decoder selects the `neodesk` program tag before parsing the JSON. The JSON line is under 60 kB before framing. NeoDesk can shorten text or omit fields to keep the event within that limit. In the example, `<console-address>` is the public hostname of the NeoDesk console.
 
 ```json
