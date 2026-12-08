@@ -13,8 +13,8 @@ in der Konsole offen und führt dich durch die ersten Schritte des Computers,
 sobald er beitritt.
 
 Du brauchst die Berechtigung **Beitrittsanfragen genehmigen**. Für einen normalen
-RustDesk-Client nimmst du stattdessen die Werte unter **Geräte**,
-**Computer hinzufügen**, **Manuelle Einrichtung**; siehe
+RustDesk-Client nimmst du stattdessen die Werte unter **Verwalten**,
+**Installieren**, **Manuelle Einrichtung**; siehe
 [Einen RustDesk-Client verbinden](/docs/getting-started/connect-a-client).
 
 ## Eine Einladung erstellen {#make-an-invite}
@@ -23,20 +23,20 @@ RustDesk-Client nimmst du stattdessen die Werte unter **Geräte**,
 
 - **Geräte**, dann **Alle Geräte**: die Schaltfläche **Computer hinzufügen**
   über der Liste.
-- **Geräte**, dann **Computer hinzufügen**, Tab
-  **Einladungen und Installationslinks**: die Schaltfläche
-  **Computer hinzufügen**.
+- **Verwalten**, **Installieren**, Tab **Installationslinks**: die
+  Schaltfläche **Computer hinzufügen**.
 - Die Suche in der oberen Leiste (Strg+K): Tippe „Computer hinzufügen“ und wähle
   die Aktion **Computer hinzufügen**.
-- Der Einrichtungsleitfaden auf der Übersicht einer neuen Installation: der
+- Der Einrichtungsleitfaden auf **Start** einer neuen Installation: der
   Schritt **Ersten Computer hinzufügen**.
 
 ![Die Geräteliste mit markierter Schaltfläche Computer hinzufügen](shot:add-computer-start)
 
-**Computer hinzufügen** sammelt alle Wege, auf denen ein Computer auf den Server
+**Installieren** sammelt alle Wege, auf denen ein Computer auf den Server
 kommt, jeden als Tab für die Konten, die ihn nutzen dürfen:
-**Einladungen und Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
-**NeoDesk Companion**, **Stille Installation** und **Manuelle Einrichtung**.
+**Installationslinks**, **Gerätetokens**, **Kopplungscodes**,
+**Companion**, **Stille Installation**, **Server**, **Manuelle Einrichtung**
+und **Beitrittsregeln**.
 **Stille Installation** installiert NeoDesk Companion, die App für die Person
 am Computer, still auf vielen Windows-Computern; siehe
 [NeoDesk Companion](/docs/console/companion).
@@ -47,7 +47,7 @@ Jedes Feld der Einladung ist optional:
 |---|---|
 | Name | Der Name, den der Computer unter Geräte bekommt. Bleibt das Feld leer, gilt der eigene Name des Computers. |
 | Ordner | Der Ordner, in den er kommt. **Nicht zugeordnet** legt ihn in keinen. |
-| Senden an | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
+| Senden an | Eine E-Mail-Adresse, die den Link bekommt. Erscheint nur, wenn E-Mail unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **E-Mail** eingerichtet ist (siehe [E-Mail-Einstellungen](/docs/console/settings/email)). |
 | Gilt für | 1 Tag, 7 Tage (Standard) oder 30 Tage. |
 | Kann benutzt werden | **Einmal** (Standard), **5-mal**, **25-mal** oder **Bis zum Ablauf**. Mit mehreren Nutzungen richtest du mehrere Computer mit einem Link ein; lass **Name** dann leer. |
 
@@ -86,7 +86,7 @@ Mail. Die Mail sagt, wer die Person zu welchem Server eingeladen hat, etwa „Sa
 hat dich zu Acme IT eingeladen“, und enthält:
 
 - Oben das Logo des Servers, in der Akzentfarbe des Servers. Das Logo erscheint,
-  wenn unter **Einstellungen**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
+  wenn unter **Einstellungen**, **Erscheinungsbild und Marke**, **Branding** ([Branding-Einstellungen](/docs/console/settings/branding#name-and-logo)) ein Bild-Logo als PNG, JPEG oder
   GIF eingestellt ist und die Mail es über HTTPS laden kann. Sonst zeigt die
   Mail den Namen des Servers.
 - Eine Schaltfläche, **NeoDesk einrichten**, in der Akzentfarbe.
@@ -210,8 +210,8 @@ This computer's ID is already enrolled on this server. Update NeoDesk on this co
 
 Aktualisiere NeoDesk auf dem Computer und öffne die Einladung erneut, oder
 lösche das Gerät dauerhaft (siehe unten). Der abgelehnte Beitritt verbraucht
-nichts von der Einladung. Er erscheint unter **Aktivität**,
-**Audit-Protokoll** als „Beitritt abgelehnt: ohne Nachweis des
+nichts von der Einladung. Er erscheint unter **Verwalten**,
+**Berichte und Protokoll**, **Audit-Protokoll** als „Beitritt abgelehnt: ohne Nachweis des
 Computerschlüssels“, mit dem Gerät und der Adresse. Ein Computer, der es immer
 wieder versucht, bekommt einen Eintrag pro Minute, der die Ablehnungen seit dem
 letzten mitzählt.
