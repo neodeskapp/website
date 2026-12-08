@@ -28,7 +28,7 @@ Eine neue Verbindung sendet und liest nichts, bis du ihre Teile einschaltest. Er
 
 ## Verbindung einrichten {#connect}
 
-Öffne **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** und wähle im Abschnitt **Wazuh** die Schaltfläche **Wazuh-Verbindung hinzufügen**. Von dort öffnen sich die Einstellungen der Verbindung, ihr Test und jeder Block auf dieser und den folgenden Seiten. **Einstellungen**, **Integrationen**, **Wazuh** enthält die Agenten und die importierten Alarme. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Zum Verwalten brauchst du die Berechtigung `server.config`. Eine Organisationsverbindung sendet nur Ereignisse ihrer Organisation und schließt Audit-Einträge und Anmeldungen aus.
+Öffne **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** und wähle im Abschnitt **Wazuh** die Schaltfläche **Wazuh-Verbindung hinzufügen**. Von dort öffnen sich die Einstellungen der Verbindung, ihr Test und jeder Block auf dieser und den folgenden Seiten. **Einstellungen**, **Integrationen**, **Wazuh** enthält die Agenten und die importierten Alarme. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Eine Verbindung des ganzen Servers braucht die Berechtigung `server.config`, die einer Organisation `server.config` oder `wazuh.manage` (siehe [Verbindungen einer Organisation](#connections-of-an-organization)). Eine Organisationsverbindung sendet nur Ereignisse und Audit-Einträge ihrer Organisation und schließt Anmeldungen und alles aus, was den ganzen Server betrifft.
 
 ![Wazuh-Verbindungen in der NeoDesk-Konsole mit aktivierter Zustellung per Datei](shot:wazuh-connections)
 
@@ -87,6 +87,35 @@ Das Standardbudget beträgt 30 Anfragen pro Minute. Du kannst einen Wert von 1 b
 Wenn die Organisation fehlt, sperrt NeoDesk die Verbindung sofort. Fehlt sie 24 Stunden am Stück, löscht NeoDesk die Verbindung. Konten und Rollen, die in Wazuh bleiben, entfernst du dort selbst.
 
 Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit den Administratorzugängen entfernt NeoDesk die Objekte, die es angelegt und gespeichert hat. Wenn die Bereinigung fehlschlägt, bleibt die Verbindung erhalten und das Ergebnis zeigt die verbliebenen Objekte. Ohne Administratorzugänge löscht NeoDesk die Verbindung und listet die Objekte auf, die in Wazuh bleiben. Benutzer und Rollen, die du selbst angelegt hast, verwaltest du in Wazuh.
+
+## Verbindungen einer Organisation {#connections-of-an-organization}
+
+Die Verbindung einer Organisation sehen und nutzen nur Konten, die diese Organisation erreichen: die Rollen des Servers und die Mitglieder der Organisation. Eine Verbindung des ganzen Servers sehen nur die Rollen des Servers. Alle anderen bekommen „nicht gefunden“, wie bei einer Verbindung, die es nicht gibt.
+
+Damit eine Rolle die Verbindungen ihrer Organisationen ohne alle Servereinstellungen verwalten kann, gib ihr **Wazuh-Verbindungen verwalten** (`wazuh.manage`). Wer sie hat, sieht unter **Einstellungen**, **Integrationen** nur den Bereich Wazuh und die Wazuh-Seiten der Verbindungen seiner Organisationen. Eine Verbindung des ganzen Servers braucht weiterhin `server.config`.
+
+### Eine Agentengruppe oder der ganze Wazuh {#one-agent-group-or-the-whole-wazuh}
+
+Die Verbindung einer Organisation liest eine Wazuh-Agentengruppe, standardmäßig `neodesk-<organisations-id>`. Nutze das, wenn sich mehrere Organisationen einen Wazuh teilen: Die Verbindung listet, verknüpft und installiert nur Agenten dieser Gruppe. Eine andere Gruppe nennt nur ein Konto des ganzen Servers.
+
+Wenn ein Wazuh nur dieser Organisation dient, kann ein Konto des ganzen Servers stattdessen **Den ganzen Wazuh** wählen. Die Verbindung liest dann alle Agenten mit der vollen Rolle, und keine andere Verbindung darf diesen Wazuh lesen.
+
+Auf einem Wazuh-Manager lesen keine zwei Verbindungen dieselbe Gruppe, eine Verbindung des ganzen Servers und die einer Organisation teilen sich keinen Manager, und ein ganzer Wazuh gehört keiner anderen Verbindung. Wenn zwei Verbindungen kollidieren, hört die neuere auf zu lesen und sagt warum, die ältere läuft weiter. NeoDesk zählt eine Verbindung auf einem Manager erst, wenn sie sich dort mit ihrem eigenen Login angemeldet hat, und erkennt einen Manager unter einer anderen Adresse am Hostnamen, den seine API meldet, und an seinem API-Zertifikat.
+
+### Die Rolle einer Organisationsverbindung {#the-role-of-an-organizations-connection}
+
+Auf einem geteilten Wazuh ist die API-Rolle der Verbindung auf ihre Gruppe beschränkt: Die Aktionen auf `agent:id:*` wirken auf `agent:group:<gruppe>`, die auf `group:id:*` auf `group:id:<gruppe>`. Die Rolle hat keine Aktionen für Regeln, Decoder oder Listen und kein `logtest:run`, `manager:restart`, `event:ingest`, `manager:read` oder `cluster:read`. Die Einrichtung legt diese Rolle an, und **Rollen zum Anlegen in Wazuh** zeigt sie für die geöffnete Verbindung. Für eine solche Verbindung zeigt NeoDesk keinen Clusternamen.
+
+Drei Aktionen kann Wazuh nicht auf eine Gruppe beschränken:
+
+- `agent:create` und `group:create` bleiben auf `*:*:*`: Die Rolle kann Agenten registrieren und jede Gruppe anlegen, auch eine, die nach einer anderen Organisation benannt ist.
+- `agent:modify_group` auf `agent:group:default` verschiebt einen Agenten aus der Standardgruppe in die Gruppe der Organisation. Ein neuer Agent ist bis zu seiner ersten Verbindung in keiner Gruppe. Dann legt Wazuh ihn in `default`, wo ihn die eigenen Wazuh-Benutzer des Anbieters sehen können. NeoDesk verschiebt nur einen Agenten, den es für ein Gerät registriert hat, nach dessen erster Verbindung, und prüft danach, dass es diesen Agenten verschoben hat. Bis dahin zeigt das Gerät den Agenten als in Installation.
+
+Auf einem geteilten Wazuh sind das Inhaltspaket, der API-Modus für Ereignisse und der Indexer-Login Sache eines Kontos des ganzen Servers. Der Indexer kann Organisationen nicht trennen, deshalb bleibt sein Login beim Anbieter. Als Admin einer Organisation sendest du Ereignisse im Dateimodus.
+
+### Verschobene Geräte {#moved-devices}
+
+Ein Gerät, das in eine andere Organisation wechselt, verliert die Verknüpfungen, Zustände, offenen Vorschläge, den Platz in der Verteilung und die Installation der Verbindungen der alten Organisation. Eine wirksame Sperre oder Isolation wird aufgehoben, mit einem Audit-Eintrag, der den Wechsel nennt. Ein Gerät in mehreren Organisationen bedient die Verbindung jeder dieser Organisationen.
 
 ## Regeln und Decoder installieren {#install-the-rules-and-decoder}
 
@@ -257,7 +286,7 @@ udp://manager.example.com:514
 
 ### Ereignisse auswählen und Zustellungen prüfen {#choose-events-and-inspect-deliveries}
 
-Eine leere Ereignisauswahl sendet alle zulässigen Typen. Unter **Ereignisse** kannst du einzelne Typen auswählen. Eine Organisationsverbindung erhält nur Ereignisse ihrer Organisation. Audit-Einträge und Anmeldungen fehlen in ihrer Auswahl.
+Eine leere Ereignisauswahl sendet alle zulässigen Typen. Unter **Ereignisse** kannst du einzelne Typen auswählen. Eine Organisationsverbindung erhält nur Ereignisse und Audit-Einträge ihrer Organisation. Anmeldungen und was den ganzen Server betrifft, fehlen in ihrer Auswahl.
 
 Benutzerdefinierte Gerätefelder und Dateinamen sind ausgeschaltet. Wenn du benutzerdefinierte Felder einschaltest, sendet NeoDesk für bekannte Geräte bis zu 50 Felder in der Reihenfolge ihrer Schlüssel. Felder mit Zugriffsbeschränkung bleiben ausgeblendet. Eine Organisationsverbindung kann unbeschränkte Serverfelder und die Felder der eigenen Organisation senden. Wenn du Dateinamen einschaltest, kann eine Dateiübertragung den gemeldeten Namen und Pfad enthalten. Anzahl und Größe können auch ohne Namen mitkommen.
 

@@ -29,7 +29,7 @@ A new connection sends and reads nothing until you switch its parts on. The even
 
 ## Connect
 
-Open **Settings**, **Mail and notifications**, **Notification channels** and select **Add Wazuh connection** in the section **Wazuh**. The connection's settings, its test and every block on this and the following pages open from there. **Settings**, **Integrations**, **Wazuh** holds the agents and the imported alerts. Choose the whole server or one organization as the scope. You set the scope when you add the connection. You need the `server.config` permission to manage it. An organization connection only sends events for that organization and excludes audit entries and sign-ins.
+Open **Settings**, **Mail and notifications**, **Notification channels** and select **Add Wazuh connection** in the section **Wazuh**. The connection's settings, its test and every block on this and the following pages open from there. **Settings**, **Integrations**, **Wazuh** holds the agents and the imported alerts. Choose the whole server or one organization as the scope. You set the scope when you add the connection. A connection of the whole server needs the `server.config` permission, an organization's connection `server.config` or `wazuh.manage` (see [Connections of an organization](#connections-of-an-organization)). An organization connection only sends its organization's events and audit entries, and excludes sign-ins and what concerns the whole server.
 
 ![Wazuh connections in the NeoDesk console, with a file target enabled](shot:wazuh-connections)
 
@@ -88,6 +88,35 @@ The connection budget defaults to 30 requests per minute and can be set from 1 t
 If its organization goes missing, NeoDesk stops using the connection immediately. After 24 continuous hours it deletes the connection from NeoDesk. Remove any accounts and roles left in Wazuh yourself.
 
 To remove a connection yourself, open it and select **Delete**. With the administrator logins, NeoDesk removes the recorded objects it created. If cleanup fails, the connection stays and the result lists what remains. Without the logins NeoDesk deletes the connection and lists the objects left in Wazuh. Manage users and roles you created yourself in Wazuh.
+
+## Connections of an organization
+
+A connection of an organization is seen and used only by accounts that reach that organization: the server-level roles and the organization's members. A connection of the whole server is seen only by server-level roles. Anyone else gets "not found", as for a connection that doesn't exist.
+
+To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders see **Settings**, **Integrations** with the Wazuh section only, and the Wazuh pages of their organizations' connections. A connection of the whole server still needs `server.config`.
+
+### One agent group or the whole Wazuh
+
+An organization's connection reads one Wazuh agent group, `neodesk-<organization-id>` by default. Use this when several organizations share one Wazuh: the connection lists, links and installs only agents of that group. Only an account of the whole server names another group.
+
+When a Wazuh serves only this organization, an account of the whole server can choose **The whole Wazuh** instead. The connection then reads every agent with the full role, and no other connection may read that Wazuh.
+
+On one Wazuh manager no two connections read the same group, a connection of the whole server and an organization's connection don't share the manager, and a whole Wazuh is no other connection's. When two connections clash, the newer one stops reading and says why, and the older one goes on. NeoDesk counts a connection on a manager only after it signed in there with its own login, and recognizes a manager under another address by the host name its API answers and its API certificate.
+
+### The role of an organization's connection
+
+On a shared Wazuh the connection's API role is limited to its group: the actions on `agent:id:*` act on `agent:group:<group>`, and those on `group:id:*` on `group:id:<group>`. The role has no rule, decoder or list actions, no `logtest:run`, `manager:restart`, `event:ingest`, `manager:read` or `cluster:read`. Setup creates this role, and **Roles to create in Wazuh** shows it for the open connection. NeoDesk shows no cluster name for such a connection.
+
+Wazuh can't limit three actions to a group:
+
+- `agent:create` and `group:create` stay on `*:*:*`: the role can register agents and create any group, also one named for another organization.
+- `agent:modify_group` on `agent:group:default` moves an agent that is in the default group into the organization's group. A new agent is in no group until it first connects. Then Wazuh puts it into `default`, where the provider's own Wazuh users can see it. NeoDesk moves only an agent it registered for a device, after that agent's first connection, and checks afterwards that it moved that agent. Until then the device shows the agent as being installed.
+
+On a shared Wazuh the content pack, the API event mode and the indexer login are for an account of the whole server. The indexer can't keep organizations apart, so its login stays with the provider. An organization's admin sends events in file mode.
+
+### Moved devices
+
+A device that moves to another organization loses the links, state, open suggestions, rollout place and install of the old organization's connections. A block or an isolation in force is lifted, with an audit entry that names the move. A device in several organizations is served by the connection of each.
 
 ## Install the rules and decoder
 
@@ -258,7 +287,7 @@ udp://manager.example.com:514
 
 ### Choose events and inspect deliveries
 
-An empty event selection sends all eligible types. You can also choose specific types under **Events**. Organization connections receive only events assigned to their organization. The list excludes audit entries and sign-ins for those connections.
+An empty event selection sends all eligible types. You can also choose specific types under **Events**. Organization connections receive only events and audit entries assigned to their organization. The list excludes sign-ins and what concerns the whole server for those connections.
 
 Custom device fields and file names are off by default. If you enable custom fields, NeoDesk sends up to 50 fields by key for devices it knows, excluding restricted fields. An organization connection can send unrestricted server fields and its own organization's fields. Turning on file names can send a reported file name and path in a file-transfer event. File counts and sizes can be present without names.
 

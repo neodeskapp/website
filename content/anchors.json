@@ -2154,7 +2154,11 @@
 		"limits",
 		"metrics",
 		"install-from-the-console",
-		"install-with-the-script"
+		"install-with-the-script",
+		"connections-of-an-organization",
+		"one-agent-group-or-the-whole-wazuh",
+		"the-role-of-an-organizations-connection",
+		"moved-devices"
 	],
 	"operations/wazuh/agents": [
 		"read-the-agents",
