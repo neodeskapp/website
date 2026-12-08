@@ -20,8 +20,8 @@ Die Datei ist standardmäßig aus. Zwei Einstellungen schalten sie ein:
 
 In der Konsole gibt es zwei Wege, sie zu schalten, beide standardmäßig aus:
 
-- Eine Zugriffsregel (**Zugriffsregeln** unter der Geräteliste) hat **Audit-Datei des Geräts für den Wazuh-Agenten** und **Dateinamen in der Audit-Datei des Geräts**. Geräte, auf die die Regel passt, bekommen die Einstellungen vom Server.
-- Eine Wazuh-Verbindung unter **Einstellungen › Integrationen › Wazuh** hat **Audit-Datei auf Geräten mit einem von NeoDesk installierten Agenten**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung installiert hat. Installiert NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
+- Eine Zugriffsregel (**Zugriffsregeln** unter der Geräteliste) hat **Audit-Datei des Geräts für den Wazuh-Agenten** und **Dateinamen in der Audit-Datei des Geräts**. Geräte, auf die die Regel passt, bekommen die Einstellungen vom Server. **Dateinamen in der Audit-Datei des Geräts** zu ändern braucht zusätzlich die Berechtigung **Servereinstellungen ändern**, weil es entscheidet, welche personenbezogenen Daten die Geräte schreiben.
+- Eine Wazuh-Verbindung unter **Einstellungen › Integrationen › Wazuh** hat **Audit-Datei auf Geräten mit einem Agenten, den NeoDesk verwaltet**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung installiert oder mit **Von NeoDesk verwalten lassen** übernommen hat. Installiert oder übernimmt NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
 
 Eine Zugriffsregel geht dem Schalter der Verbindung vor: Eine Regel, die die Datei ausschaltet, hält sie auf ihren Geräten aus. Solange der Server keins von beiden sendet, behält das Gerät seine eigene Einstellung. macOS-Geräte und Linux-Geräte außer NeoDesk Headless bekommen die beiden Einstellungen noch nicht vom Server; die Konsole sagt das neben beiden Schaltern.
 
@@ -76,7 +76,7 @@ Die Datei wird bei 10 MB rotiert und behält zwei ältere Dateien (`device-audit
 
 ## Den Wazuh-Agenten die Datei lesen lassen {#let-the-wazuh-agent-read-it}
 
-Ein Agent, den NeoDesk installiert hat, liest die Datei schon: NeoDesks Block in seiner Konfiguration nennt sie. Für einen Agenten, den du selbst installiert hast, trage die Datei in die Konfiguration des Agenten oder in die `agent.conf` der Agentengruppe ein, mit dem Pfad für das System des Computers:
+Ein Agent, den NeoDesk installiert oder übernommen hat, liest die Datei schon: NeoDesks Block in seiner Konfiguration nennt sie. Für einen Agenten, den du selbst installiert hast, trage die Datei in die Konfiguration des Agenten oder in die `agent.conf` der Agentengruppe ein, mit dem Pfad für das System des Computers:
 
 ```xml
 <localfile>
@@ -86,7 +86,7 @@ Ein Agent, den NeoDesk installiert hat, liest die Datei schon: NeoDesks Block in
 </localfile>
 ```
 
-Auf dem Manager nimmt der Decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten: ohne Schema wie `https://`, Port und abschließenden Punkt. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh). Diese Regeln nehmen eine Zeile nur an, wenn der Agent sie aus der Audit-Datei an einem der Pfade oben gelesen hat: Dieselbe Zeile aus einer anderen Datei oder in einem Syslog-Rahmen löst keine davon aus.
+Auf dem Manager nimmt der Decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten: ohne Schema wie `https://`, Port und abschließenden Punkt. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh). Diese Regeln nehmen eine Zeile nur an, wenn der Agent sie aus der Audit-Datei an einem der Pfade oben gelesen hat: Dieselbe Zeile aus einer anderen Datei oder in einem Syslog-Rahmen löst keine davon aus. Unter Windows darf der Pfad in der Konfiguration des Agenten jeden Laufwerksbuchstaben, jede Groß- und Kleinschreibung und `\` oder `/` verwenden.
 
 ## Regeln für Endgeräte {#endpoint-rules}
 
@@ -109,7 +109,7 @@ Diese Regeln stehen in der Datei `1000-neodesk_endpoint.xml`. Sie wird nach Wazu
 
 ### Die Liste deiner Server {#the-list-of-your-servers}
 
-Die Regeln 117908 und 117909 vergleichen die Server der Sitzung mit der Liste `neodesk-servers` auf dem Wazuh-Manager. Die Liste wird mit einer Platzhalterzeile ausgeliefert. Solange sie nur den Platzhalter oder Hosts ohne die Zeile `neodesk:maintained` enthält, sähe jede Sitzung wie eine über einen unbekannten Server aus, deshalb bleiben die beiden Regeln still. Trage jeden ID-Server und jedes Relay ein, das deine Computer nutzen, so wie die Computer sie eingestellt haben, ohne Port und kleingeschrieben, IPv6-Adressen in doppelten Anführungszeichen und ohne eckige Klammern:
+Die Regeln 117908 und 117909 vergleichen die Server der Sitzung mit der Liste `neodesk-servers` auf dem Wazuh-Manager. Die Liste wird mit einer Platzhalterzeile ausgeliefert. Solange sie nur den Platzhalter oder Hosts ohne die Zeile `neodesk:maintained` enthält, sähe jede Sitzung wie eine über einen unbekannten Server aus, deshalb bleiben die beiden Regeln still. Trage jeden ID-Server und jedes Relay ein, das deine Computer nutzen, so wie die Computer sie eingestellt haben, ohne Port und kleingeschrieben, IPv6-Adressen in ihrer Kurzform (`2001:db8::7`), in doppelten Anführungszeichen und ohne eckige Klammern:
 
 ```text
 neodesk:maintained
@@ -120,7 +120,7 @@ relay-fra.example.com:relay
 
 Lass Wazuh die Liste danach neu einlesen, zum Beispiel mit einem Neuladen von analysisd ab Wazuh 4.13 oder einem Neustart des Managers. Eine direkte Sitzung zum Port des Computers nennt keinen Server und löst keine der beiden Regeln aus: Sie löst Regel 117916 aus, und Regel 117917, sobald die Liste die Zeile `neodesk:maintained` hat.
 
-NeoDesk schreibt seine eigenen Hosts kleingeschrieben, halte die Liste also kleingeschrieben. Der Decoder entfernt einen abschließenden Punkt, ein Schema und den Port, bevor die Regeln vergleichen.
+NeoDesk schreibt seine eigenen Hosts kleingeschrieben, halte die Liste also kleingeschrieben. Der Decoder entfernt einen abschließenden Punkt, ein Schema und den Port, bevor die Regeln vergleichen. Ein Eintrag mit einem Großbuchstaben oder eine IPv6-Adresse, die nicht in ihrer Kurzform steht, passt nie: Die Installation des Pakets, aus der Konsole oder mit `install.sh`, nennt jeden solchen Eintrag mit der Form, die du schreiben solltest, und installiert das Paket trotzdem.
 
 ## Grenzen {#limits}
 

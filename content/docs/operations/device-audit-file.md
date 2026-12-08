@@ -21,8 +21,8 @@ The file is off by default. Two settings turn it on:
 
 From the console there are two ways to switch them, both off by default:
 
-- An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server.
-- A Wazuh connection under **Settings › Integrations › Wazuh** has **Device audit file on devices with an agent NeoDesk installed**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection. When NeoDesk installs the agent, it adds the file to the agent's configuration itself.
+- An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server. Changing **File names in the device audit file** also needs the permission **Change server settings**, because it decides which personal data the devices write.
+- A Wazuh connection under **Settings › Integrations › Wazuh** has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection, or took over with **Let NeoDesk manage it**. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
 
 An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting. macOS devices and Linux devices other than NeoDesk Headless don't get the two settings from the server yet; the console says so next to both switches.
 
@@ -77,7 +77,7 @@ The file is rotated at 10 MB and keeps two older files (`device-audit.json.1`, `
 
 ## Let the Wazuh agent read it
 
-An agent NeoDesk installed reads the file already: NeoDesk's block in its configuration names it. For an agent you installed yourself, add the file to the agent's configuration, or to the agent group's `agent.conf`, with the path of the computer's system:
+An agent NeoDesk installed or took over reads the file already: NeoDesk's block in its configuration names it. For an agent you installed yourself, add the file to the agent's configuration, or to the agent group's `agent.conf`, with the path of the computer's system:
 
 ```xml
 <localfile>
@@ -87,7 +87,7 @@ An agent NeoDesk installed reads the file already: NeoDesk's block in its config
 </localfile>
 ```
 
-On the manager, the decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below: without a scheme such as `https://`, port or trailing dot. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Send events to Wazuh](/docs/operations/wazuh). These rules take a line only when the agent read it from the device audit file at one of the paths above: the same line from another file or in a syslog frame raises none of them.
+On the manager, the decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below: without a scheme such as `https://`, port or trailing dot. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Send events to Wazuh](/docs/operations/wazuh). These rules take a line only when the agent read it from the device audit file at one of the paths above: the same line from another file or in a syslog frame raises none of them. On Windows the path in the agent's configuration may use any drive letter, any case and `\` or `/`.
 
 ## Endpoint rules
 
@@ -110,7 +110,7 @@ These rules come in the file `1000-neodesk_endpoint.xml`. It loads after Wazuh's
 
 ### The list of your servers
 
-Rules 117908 and 117909 compare the session's servers with the list `neodesk-servers` on the Wazuh manager. The list ships with one placeholder line. While the list holds only its placeholder, or hosts without the line `neodesk:maintained`, every session would look like one through an unknown server, so the two rules stay quiet. Fill it with every ID server and relay your computers use, the way the computers have them set, without port and in lower case, with IPv6 addresses in double quotes and without brackets:
+Rules 117908 and 117909 compare the session's servers with the list `neodesk-servers` on the Wazuh manager. The list ships with one placeholder line. While the list holds only its placeholder, or hosts without the line `neodesk:maintained`, every session would look like one through an unknown server, so the two rules stay quiet. Fill it with every ID server and relay your computers use, the way the computers have them set, without port and in lower case, with IPv6 addresses in their short form (`2001:db8::7`), in double quotes and without brackets:
 
 ```text
 neodesk:maintained
@@ -121,7 +121,7 @@ relay-fra.example.com:relay
 
 Then let Wazuh read the list again, for example with a reload of analysisd on Wazuh 4.13 and later or a restart of the manager. A direct session to the computer's own port names no server and raises neither rule: it raises rule 117916, and rule 117917 once the list has the line `neodesk:maintained`.
 
-NeoDesk's own hosts are written in lower case, so keep the list in lower case. The decoder drops a trailing dot, a scheme and the port before the rules compare.
+NeoDesk's own hosts are written in lower case, so keep the list in lower case. The decoder drops a trailing dot, a scheme and the port before the rules compare. An entry with an upper-case letter, or an IPv6 address not in its short form, never matches: the pack's install, from the console or with `install.sh`, names each such entry with the form to write and installs the pack anyway.
 
 ## Limits
 
