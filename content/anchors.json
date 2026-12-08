@@ -1960,6 +1960,15 @@
 		"billing-and-time",
 		"metrics"
 	],
+	"operations/device-audit-file": [
+		"switch-it-on",
+		"what-is-written",
+		"where-the-file-is",
+		"let-the-wazuh-agent-read-it",
+		"endpoint-rules",
+		"the-list-of-your-servers",
+		"limits"
+	],
 	"operations/monitoring": [
 		"health-checks",
 		"prometheus-metrics",

@@ -36,8 +36,8 @@ Wähle **Ich habe sie selbst angelegt** und gib die Zugangsdaten deiner Dienstbe
 | `agent:id:*` | `agent:read`, `agent:delete`, `agent:modify_group`, `agent:upgrade`, `active-response:command`, `sca:read` |
 | `group:id:*` | `group:read`, `group:modify_assignments` |
 | `rule:file:*` | `rules:read` |
-| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml` | `rules:delete` |
-| `decoder:file:0011-neodesk_decoders.xml` | `decoders:read`, `decoders:delete` |
+| `rule:file:0011-neodesk_rules.xml`, `rule:file:0012-neodesk_correlation.xml`, `rule:file:1000-neodesk_endpoint.xml` | `rules:delete` |
+| `decoder:file:0011-neodesk_decoders.xml`, `decoder:file:0005-neodesk_device_decoders.xml` | `decoders:read`, `decoders:delete` |
 | `list:file:neodesk-critical-devices`, `list:file:neodesk-device-agents`, `list:file:neodesk-operators`, `list:file:neodesk-servers`, `list:file:neodesk-work-hours` | `lists:read` |
 | `node:id:*` | `cluster:read` |
 | `*:*:*` | `agent:create`, `group:create`, `rules:update`, `decoders:update`, `lists:update`, `logtest:run`, `event:ingest`, `manager:read`, `cluster:status` |
@@ -87,6 +87,8 @@ NeoDesk schreibt seine Regel- und Decoderdateien unter den Namen des Pakets nach
 
 Wenn Wazuh benötigte Listen noch nicht deklariert, überspringt NeoDesk die betroffenen Regeldateien oder lässt vorhandene Dateien unverändert. In der Konsole erscheint das Paket als teilweise installiert. Kopiere die angezeigten `<list>`-Zeilen auf dem Manager in den Abschnitt `<ruleset>` in `/var/ossec/etc/ossec.conf`. Lade die Regeln neu oder starte den Manager neu. Wähle anschließend **Erneut installieren**.
 
+Einer Verbindung, die eingerichtet wurde, bevor das Paket alle seine Dateien hatte, fehlen in Wazuh Rechte für die neueren. Die Installation hält dann an, bevor sie etwas schreibt, und bittet dich, bei der Verbindung noch einmal **Wazuh-Benutzer anlegen** zu nutzen. Lässt Wazuh eine Regel des Pakets aus, weil eine Wazuh-Regel, an der sie hängt, auf dem Manager fehlt, nennt das Ergebnis die Regel und die Wazuh-Regel, die sie braucht. Das betrifft die [Regeln für Endgeräte](/docs/operations/device-audit-file#endpoint-rules) bei Regelsätzen ohne Wazuhs Regeln für Windows oder Linux.
+
 NeoDesk prüft die Konfiguration und testet die Regeln mit Wazuh logtest. Ab Wazuh 4.13 lädt NeoDesk `analysisd` mit der Berechtigung `manager:restart` neu. Bei älteren Managern fordert dich die Konsole auf, den Manager neu zu starten. Führe den angezeigten Befehl als Administrator auf dem Manager aus. Die Konsole erkennt den Neustart automatisch. NeoDesk startet den Manager nie neu.
 
 ```bash
@@ -126,8 +128,8 @@ Das Skript prüft das Paket und die Manager-Version, kopiert die Dateien, trägt
 Kopiere die Regeln und den Decoder auf den Manager. Kopiere die Listen beim ersten Einrichten und behalte bereits eingetragene Werte. Die folgenden Befehle setzen voraus, dass das Paket in `pack/` liegt und die Listen noch fehlen.
 
 ```bash
-sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_rules.xml pack/0012-neodesk_correlation.xml /var/ossec/etc/rules/
-sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_decoders.xml /var/ossec/etc/decoders/
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_rules.xml pack/0012-neodesk_correlation.xml pack/1000-neodesk_endpoint.xml /var/ossec/etc/rules/
+sudo install -m 0660 -o wazuh -g wazuh pack/0011-neodesk_decoders.xml pack/0005-neodesk_device_decoders.xml /var/ossec/etc/decoders/
 sudo install -m 0660 -o wazuh -g wazuh pack/neodesk-* /var/ossec/etc/lists/
 ```
 
@@ -281,6 +283,8 @@ bash dashboards/import.sh --url 'https://<dashboard-address>' --user '<dashboard
 In den Wertelisten und den „Latest“-Tabellen kannst du nicht per Klick auf einen Wert filtern, nicht nach einer Spalte sortieren und nichts als CSV herunterladen. Ihre **Alert time** steht in der Zeitzone des Browsers, nicht in der aus den erweiterten Einstellungen des Dashboards. Discover bietet all das für dieselben Alerts.
 
 ## Was in Wazuh ankommt {#what-arrives-in-wazuh}
+
+NeoDesk Desktop, der Companion und NeoDesk Headless können ihre eigenen Ereignisse auch in eine Datei schreiben, die der Wazuh-Agent des Geräts liest, mit eigenen Regeln: siehe [Audit-Datei des Geräts](/docs/operations/device-audit-file).
 
 Jedes Ereignis besteht aus einem JSON-Objekt. Der äußere Wert `integration` wählt die Regeln für NeoDesk-Ereignisse aus. Bei Datei und API verarbeitet der JSON-Decoder von Wazuh das Ereignis. Bei Syslog prüft der Decoder des Pakets zuerst den Programmnamen `neodesk` und liest dann das JSON. Die JSON-Zeile bleibt vor der Übertragung unter 60 kB. NeoDesk kann Text kürzen oder Felder auslassen, um unter diesem Limit zu bleiben. Im Beispiel steht `<console-address>` für den öffentlichen Hostnamen der NeoDesk-Konsole.
 
