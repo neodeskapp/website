@@ -44,8 +44,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/appearance`
 - `GET /api/nd/branding`
 - `GET /api/nd/chat/history`
-- `GET /api/nd/commands`
-- `GET /api/nd/commands/{id}`
 - `GET /api/nd/device-policy`
 - `GET /api/nd/dlp-policies`
 - `GET /api/nd/file-transfer/{id}`
@@ -75,7 +73,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/tickets/nd/{id}/read`
 - `PATCH /api/nd/rules/{id}`
 - `POST /api/activity/activity`
-- `POST /api/automation/commands/{id}/result`
 - `POST /api/dataguard/dlp-events`
 - `POST /api/files/file-transfer`
 - `POST /api/inventory/inventory`
@@ -84,8 +81,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/alerts/{id}/ack`
 - `POST /api/nd/attestation`
 - `POST /api/nd/chat/send`
-- `POST /api/nd/commands`
-- `POST /api/nd/commands/{id}/result`
 - `POST /api/nd/connect`
 - `POST /api/nd/dlp-events`
 - `POST /api/nd/enroll`

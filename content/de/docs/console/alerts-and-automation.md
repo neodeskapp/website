@@ -1,6 +1,6 @@
 ---
 title: Warnungen und Automatisierung
-description: Eine Warnung bekommen, wenn ein Gerät eine Grenze überschreitet, Warnungen durchsehen und bestätigen und Befehle an den Agenten eines Geräts senden.
+description: Warnungen bekommen, wenn ein Gerät eine Grenze überschreitet, sie bestätigen und auf einem Gerät ein Skript ausführen oder es neu starten.
 order: 15
 ---
 
@@ -187,20 +187,32 @@ von** und ihrem Fenster.
 
 ## Remote-Befehle {#remote-commands}
 
-Ein Remote-Befehl ist ein Shell- oder PowerShell-Befehl, ein Skript, ein
-Dienstneustart oder ein Neustart des Computers für ein Gerät. Klicke auf
-**Befehl senden**, gib die **Geräte-ID** ein, wähle den **Befehlstyp** und
-schreibe **Befehl oder Skript**. Einen gesendeten Befehl kannst du nicht
-zurücknehmen.
+Ein Remote-Befehl führt ein Skript auf einem Gerät aus oder startet es neu.
+Klicke auf **Befehl senden**, gib die **Geräte-ID** ein und wähle den
+**Befehlstyp**:
 
-Der Befehl wartet auf dem Server, bis ein Agent auf dem Gerät ihn abholt,
-ausführt und das Ergebnis meldet. Bis dahin zeigt die Tabelle **Ausstehend**,
-danach **Läuft**, **Abgeschlossen** oder **Fehlgeschlagen**; **Ergebnis
-anzeigen** zeigt, was der Agent gemeldet hat.
+- **Shell**: Schreib das Skript in **Befehl oder Skript**. Es läuft unter
+  Windows in PowerShell und unter macOS und Linux in sh.
+- **Gerät neu starten**: Das Gerät startet 60 Sekunden, nachdem seine App den
+  Befehl übernommen hat, neu.
 
-::: note
-NeoDesk Desktop holt diese Befehle nicht ab, auf einem Computer mit
-Desktop bleiben sie also **Ausstehend**. Um ein Skript auf Computern mit
-Desktop auszuführen, nimm eine Aufgabe unter
-[Geplante Aufgaben](/docs/console/fleet-tasks#tasks).
-:::
+Der Befehl geht als Aufgabe unter
+[Geplante Aufgaben](/docs/console/fleet-tasks#tasks) an das Gerät und läuft,
+sobald sich NeoDesk Desktop oder der Companion auf dem Gerät das nächste Mal
+meldet. Hier kannst du ihn nicht zurücknehmen; eine Aufgabe, die noch nicht
+gelaufen ist, kannst du unter **Geplante Aufgaben** abbrechen. Ein Gerät,
+dessen App keine Aufgaben annimmt, etwa ein älterer Companion, wird mit dem
+Grund abgelehnt.
+
+Bis das Gerät den Befehl übernimmt, zeigt die Tabelle **Ausstehend**, danach
+**Läuft**, **Abgeschlossen** oder **Fehlgeschlagen**. **Die App dieses Geräts
+kann das nicht ausführen** heißt, dass die App auf dem Gerät den Befehl nicht
+kennt. **Ergebnis anzeigen** zeigt, was das Gerät ausgegeben hat oder warum
+der Befehl fehlgeschlagen ist. Befehle von vor dieser Version, die keine App
+abgeholt hat, zeigen **Nicht zugestellt**.
+
+Befehle senden und lesen braucht außerdem, was geplante Aufgaben brauchen:
+**Organisationsgeräte verwalten** und Zugriff auf **Geplante Aufgaben** im
+[Konsolenzugriff](/docs/people/permissions#console-access) einer Person (Lesen,
+um die Befehle zu sehen, Schreiben, um einen zu senden). Ohne sie sagt der Tab
+das, und **Befehl senden** ist aus.
