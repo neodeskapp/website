@@ -205,11 +205,23 @@ dessen App keine Aufgaben annimmt, etwa ein älterer Companion, wird mit dem
 Grund abgelehnt.
 
 Bis das Gerät den Befehl übernimmt, zeigt die Tabelle **Ausstehend**, danach
-**Läuft**, **Abgeschlossen** oder **Fehlgeschlagen**. **Die App dieses Geräts
-kann das nicht ausführen** heißt, dass die App auf dem Gerät den Befehl nicht
-kennt. **Ergebnis anzeigen** zeigt, was das Gerät ausgegeben hat oder warum
-der Befehl fehlgeschlagen ist. Befehle von vor dieser Version, die keine App
-abgeholt hat, zeigen **Nicht zugestellt**.
+**Läuft**, **Abgeschlossen** oder **Fehlgeschlagen**. **Ergebnis anzeigen**
+zeigt, was das Gerät ausgegeben hat oder warum der Befehl fehlgeschlagen ist.
+Weitere Zustände:
+
+- **Die App dieses Geräts kann das nicht ausführen**: Die App auf dem Gerät
+  kennt den Befehl nicht.
+- **Zeit abgelaufen**: Das Gerät hat den Befehl nicht innerhalb von sieben
+  Tagen übernommen, oder er lief länger als das Zeitlimit der Aufgabe.
+- **Nicht ausgeführt**: Die Aufgabe hat das Gerät ausgelassen, etwa weil es
+  nicht mehr in deinem Gerätebereich liegt. **Ergebnis anzeigen** nennt den
+  Grund.
+- **Abgebrochen**: Jemand hat die Aufgabe unter **Geplante Aufgaben**
+  abgebrochen.
+- **Nicht zugestellt**: Der Befehl kann nicht mehr fertig werden. Seine
+  Aufgabe wurde gelöscht, sein Gerät endgültig gelöscht, oder er wurde vor
+  mehr als acht Tagen gesendet. Befehle von vor dieser Version, die keine App
+  abgeholt hat, zeigen das auch.
 
 Befehle senden und lesen braucht außerdem, was geplante Aufgaben brauchen:
 **Organisationsgeräte verwalten** und Zugriff auf **Geplante Aufgaben** im

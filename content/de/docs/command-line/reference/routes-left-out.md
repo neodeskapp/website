@@ -35,13 +35,11 @@ An upload for the web console's editor (pictures, fonts, chat files); use the co
 Called by NeoDesk agents and clients with a device token, not by people.
 
 - `DELETE /api/nd/help-requests/{id}`
-- `DELETE /api/nd/rules/{id}`
 - `DELETE /api/nd/session/{id}`
 - `GET /api/dataguard/dlp-policies`
 - `GET /api/files/file-transfer/{id}`
 - `GET /api/inventory/inventory/{id}`
 - `GET /api/nd`
-- `GET /api/nd/alerts`
 - `GET /api/nd/appearance`
 - `GET /api/nd/branding`
 - `GET /api/nd/chat/history`
@@ -59,11 +57,8 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/nd/recording-rule`
 - `GET /api/nd/register-status`
 - `GET /api/nd/resource-policy`
-- `GET /api/nd/rules`
-- `GET /api/nd/rules/{id}`
 - `GET /api/nd/server-info`
 - `GET /api/nd/session/{id}`
-- `GET /api/nd/smtp`
 - `GET /api/nd/{id}`
 - `GET /api/nd/{id}/top`
 - `GET /api/tickets/nd`
@@ -72,14 +67,12 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/tickets/nd/{id}/comments`
 - `GET /api/tickets/nd/{id}/attachments/{aid}`
 - `POST /api/tickets/nd/{id}/read`
-- `PATCH /api/nd/rules/{id}`
 - `POST /api/activity/activity`
 - `POST /api/dataguard/dlp-events`
 - `POST /api/files/file-transfer`
 - `POST /api/inventory/inventory`
 - `POST /api/inventory/telemetry`
 - `POST /api/nd/activity`
-- `POST /api/nd/alerts/{id}/ack`
 - `POST /api/nd/attestation`
 - `POST /api/nd/chat/send`
 - `POST /api/nd/connect`
@@ -100,9 +93,7 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/register`
 - `POST /api/nd/register-request`
 - `POST /api/nd/remote-agent-token`
-- `POST /api/nd/rules`
 - `POST /api/nd/scaling/relay-heartbeat`
-- `POST /api/nd/smtp/test`
 - `POST /api/nd/telemetry`
 - `POST /api/nd/unattended/caller`
 - `POST /api/nd/session/caller`
@@ -110,15 +101,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `POST /api/nd/resource-policy/report`
 - `POST /api/nd/resource-policy/events`
 - `POST /api/tickets/nd`
-- `PUT /api/nd/smtp`
-- `POST /api/nd/rules/{id}/pause`
-- `DELETE /api/nd/rules/{id}/pause`
-- `POST /api/nd/rules/{id}/mute`
-- `DELETE /api/nd/rules/{id}/mute`
-- `GET /api/nd/snoozes`
-- `GET /api/nd/rules/{id}/quiet-hours`
-- `PUT /api/nd/rules/{id}/quiet-hours`
-- `DELETE /api/nd/rules/{id}/quiet-hours`
 
 Called by the browser viewer of a guest link, which has no console account.
 

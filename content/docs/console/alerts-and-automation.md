@@ -195,10 +195,19 @@ whose app takes no fleet work, such as an older Companion, is refused with the
 reason.
 
 The table shows **Pending** until the device takes the command, then
-**Running**, **Completed** or **Failed**. **This device's app can't run this**
-means the app on the device doesn't support the command. **View result**
-shows what the device printed or why the command failed. Commands sent before
-this version, which no app fetched, show **Not delivered**.
+**Running**, **Completed** or **Failed**. **View result** shows what the
+device printed or why the command failed. Other states:
+
+- **This device's app can't run this**: the app on the device doesn't
+  support the command.
+- **Timed out**: the device didn't take the command within seven days, or it
+  ran longer than the task's time limit.
+- **Not run**: the task left the device out, for example because it is no
+  longer in your device scope. **View result** says why.
+- **Cancelled**: someone cancelled the task under **Scheduled tasks**.
+- **Not delivered**: the command can't finish any more. Its task was deleted,
+  its device was deleted for good, or it was sent more than eight days ago.
+  Commands sent before this version, which no app fetched, show it too.
 
 Sending and reading commands also needs what scheduled tasks need: **Manage
 organization devices** and access to **Scheduled tasks** in a person's
