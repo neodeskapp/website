@@ -17,19 +17,19 @@ Tokens geben ihnen einfache Namen.
 
 | Token | Schlüssel der Palette | Hell | Dunkel | Wofür |
 |---|---|---|---|---|
-| `--bg` | `bgPrimary` | `#ffffff` | `#141616` | Die Seite |
-| `--bg-subtle` | `bgSecondary` | `#f3f4f4` | `#1b1e1e` | Ruhige Flächen |
-| `--hover` | `bgTertiary` | `#e8ebeb` | `#262a2a` | Eine Zeile unter dem Mauszeiger |
-| `--bg-float` | `bgElevated` | `#ffffff` | `#1f2323` | Menüs, Dialoge, Sheets |
-| `--text` | `textPrimary` | `#1b1e1f` | `#e4e7e7` | Text |
-| `--text-muted` | `textSecondary` | `#566064` | `#a3abad` | Hinweise, Nebentext |
-| `--border` | `borderPrimary` | `#7e888b` | `#6a7474` | Umrisse von Feldern und Bedienelementen, 3:1 auf jeder Fläche |
-| `--rule` | `borderSecondary` | `#dde1e2` | `#2c3131` | Linien zwischen Zeilen und Abschnitten |
-| `--accent` | `accentBlue` | `#1b62cf` | `#58a6ff` | Hauptschaltflächen, Links, Fokus |
-| `--success` | `accentGreen` | `#1c7a3b` | `#72c98c` | Erledigt, online |
-| `--danger` | `accentRed` | `#b3261e` | `#ff8f80` | Fehler, zerstörende Aktionen |
-| `--warning` | `accentYellow` | `#875b00` | `#e3b85a` | Braucht Aufmerksamkeit |
-| `--info` | `accentPurple` | `#4a5a62` | `#a9bcc4` | Neutrale Information |
+| `--bg` | `bg_primary` | `#ffffff` | `#141616` | Die Seite |
+| `--bg-subtle` | `bg_secondary` | `#f3f4f4` | `#1b1e1e` | Ruhige Flächen |
+| `--hover` | `bg_tertiary` | `#e8ebeb` | `#262a2a` | Eine Zeile unter dem Mauszeiger |
+| `--bg-float` | `bg_elevated` | `#ffffff` | `#1f2323` | Menüs, Dialoge, Sheets |
+| `--text` | `text_primary` | `#1b1e1f` | `#e4e7e7` | Text |
+| `--text-muted` | `text_secondary` | `#566064` | `#a3abad` | Hinweise, Nebentext |
+| `--border` | `border_primary` | `#7e888b` | `#6a7474` | Umrisse von Feldern und Bedienelementen, 3:1 auf jeder Fläche |
+| `--rule` | `border_secondary` | `#dde1e2` | `#2c3131` | Linien zwischen Zeilen und Abschnitten |
+| `--accent` | `accent_blue` | `#1b62cf` | `#58a6ff` | Hauptschaltflächen, Links, Fokus |
+| `--success` | `accent_green` | `#1c7a3b` | `#72c98c` | Erledigt, online |
+| `--danger` | `accent_red` | `#b3261e` | `#ff8f80` | Fehler, zerstörende Aktionen |
+| `--warning` | `accent_yellow` | `#875b00` | `#e3b85a` | Braucht Aufmerksamkeit |
+| `--info` | `accent_purple` | `#4a5a62` | `#a9bcc4` | Neutrale Information |
 
 Der Akzent ist das Blau des Logos. Im hellen Modus ist er eine Stufe dunkler
 als das `#1f6feb` des Logos, weil `#1f6feb` als Text auf `--bg-subtle` nur
