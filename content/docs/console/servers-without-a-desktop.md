@@ -25,13 +25,9 @@ never root (SYSTEM on Windows) unless you set it to that yourself.
 ## Install it
 
 Download the package for your system from the
-[NeoDesk release page](https://github.com/neodeskapp/neodesk-client/releases)
-and install it. The service starts at once and at every boot.
-
-NeoDesk Headless has no release yet: the releases of NeoDesk Desktop and
-NeoDesk Companion don't carry its packages. Until the first one is out, the
-console's side described here works, but there is nothing to install on the
-server.
+[download page](/download/#headless) and install it. Each release of NeoDesk
+Desktop carries NeoDesk Headless of the same version, in its signed
+`SHA256SUMS`. The service starts at once and at every boot.
 
 ```sh
 # Debian, Ubuntu
@@ -53,7 +49,7 @@ can't be installed on the same computer.
 
 NeoDesk Headless runs on Windows Server 2019 and later, Server Core
 included. Download `neodesk-headless-<version>-windows-x86_64.zip` from the
-release page, open an elevated PowerShell in the folder of the download and
+[download page](/download/#headless), open an elevated PowerShell in the folder of the download and
 run:
 
 ```powershell

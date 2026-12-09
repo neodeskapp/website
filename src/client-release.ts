@@ -44,6 +44,8 @@ export interface ClientRelease {
 	/** The SHA256SUMS file of the release, when it has one */
 	sums: string;
 	files: ClientFile[];
+	/** NeoDesk Headless, whose packages Desktop's releases carry from 1.6.0 on; missing on the Companion's and older releases */
+	headless?: ClientFile[];
 }
 
 /** What the download page offers of one app: the release, and a newer release candidate as a preview when the release is final */
@@ -128,6 +130,27 @@ const DESKTOP_FILE = /^neodesk-(?!(?:support|companion)-generic-).+-(windows|mac
 const COMPANION_GENERIC = /^neodesk-(?:companion|support)-generic-(windows|macos|linux)-(x86_64|aarch64)\.(exe|msi|zip|tar\.gz|dmg|deb|rpm)$/;
 const COMPANION_VERSIONED = /^NeoDesk-(?:Companion|Support)-\d+\.\d+\.\d+(?:-(?!macOS-|Linux-)[0-9A-Za-z.]+)?-(macOS-|Linux-)?(x64|arm64)\.(exe|msi|zip|tar\.gz|dmg|deb|rpm)$/;
 
+/**
+ * NeoDesk Headless's files on Desktop's release: neodesk-headless_1.6.0_amd64.deb,
+ * neodesk-headless-1.6.0.x86_64.rpm, neodesk-headless-1.6.0-linux-x86_64.tar.gz and
+ * neodesk-headless-1.6.0-windows-x86_64.zip. The tar.gz and the zip are its portable kind.
+ */
+const HEADLESS_FILES: [RegExp, ClientOs, FileKind][] = [
+	[/^neodesk-headless_[0-9][^_]*_(amd64|arm64)\.deb$/, 'linux', 'deb'],
+	[/^neodesk-headless-[0-9].*\.(x86_64|aarch64)\.rpm$/, 'linux', 'rpm'],
+	[/^neodesk-headless-[0-9].*-linux-(x86_64|aarch64)\.tar\.gz$/, 'linux', 'portable'],
+	[/^neodesk-headless-[0-9].*-windows-(x86_64|aarch64)\.zip$/, 'windows', 'portable']
+];
+
+/** What a NeoDesk Headless file is, from its name, or null */
+export function headlessFileOf(name: string): Pick<ClientFile, 'os' | 'arch' | 'kind'> | null {
+	for (const [pattern, os, kind] of HEADLESS_FILES) {
+		const m = name.match(pattern);
+		if (m) return { os, arch: m[1] === 'aarch64' || m[1] === 'arm64' ? 'arm64' : 'x64', kind };
+	}
+	return null;
+}
+
 /** The kind of a file from its system and extension, or null for one the page doesn't offer */
 function kindOf(os: ClientOs, ext: string, flavour?: string): FileKind | null {
 	if (flavour === 'portable') return 'portable';
@@ -192,6 +215,17 @@ export function toClientRelease(r: GitHubRelease, sums: Map<string, string>, pro
 		if (sha256 && digest && sha256 !== digest) problems.push(`${r.tag_name}: ${a.name} has ${sha256} in SHA256SUMS, but GitHub computed ${digest}`);
 		files.push({ name: a.name, ...what, size: a.size, url: a.browser_download_url, sha256 });
 	}
+	const headless: ClientFile[] = [];
+	if (product === 'desktop') {
+		for (const a of r.assets) {
+			const what = headlessFileOf(a.name);
+			if (!what) continue;
+			const sha256 = sums.get(a.name) ?? '';
+			const digest = a.digest?.replace(/^sha256:/, '').toLowerCase();
+			if (sha256 && digest && sha256 !== digest) problems.push(`${r.tag_name}: ${a.name} has ${sha256} in SHA256SUMS, but GitHub computed ${digest}`);
+			headless.push({ name: a.name, ...what, size: a.size, url: a.browser_download_url, sha256 });
+		}
+	}
 	const sumsAsset = r.assets.find((a) => a.name === 'SHA256SUMS');
 	return {
 		tag: r.tag_name,
@@ -200,6 +234,7 @@ export function toClientRelease(r: GitHubRelease, sums: Map<string, string>, pro
 		published: r.published_at ?? '',
 		page: r.html_url,
 		sums: sumsAsset?.browser_download_url ?? '',
-		files
+		files,
+		...(headless.length ? { headless } : {})
 	};
 }

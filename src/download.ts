@@ -88,6 +88,12 @@ export interface DownloadStrings {
 	companionAlt: string;
 	/** HTML; {sums} is the address of the Companion's SHA256SUMS */
 	companionCheck: string;
+	/** NeoDesk Headless's section, from the packages on Desktop's release: heading, what it is, where the docs are (HTML; {docs}) */
+	headlessTitle: string;
+	headlessLead: string;
+	headlessHow: string;
+	/** What each of its files is: deb, rpm, linuxPortable (tar.gz) and portable (the Windows zip) */
+	headlessKinds: Pick<Kinds, 'deb' | 'rpm' | 'linuxPortable' | 'portable'>;
 
 	repoTitle: string;
 	repoText: string;
@@ -194,6 +200,15 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		companionNone: 'There is no published release of NeoDesk Companion yet.',
 		companionAlt: 'NeoDesk Companion with Get help open: a field for the code or link from the support team, and Messages and My tickets at the top',
 		companionCheck: 'Each file\'s SHA-256 is under its row and in the Companion\'s <a href="{sums}" rel="noopener">SHA256SUMS</a>.',
+		headlessTitle: 'NeoDesk Headless',
+		headlessLead: 'NeoDesk for servers without a desktop, on Linux and Windows Server. It runs as a service and takes terminal and file sessions from the web console. Each release of NeoDesk Desktop carries it, in the same SHA256SUMS.',
+		headlessHow: 'How to install and join it: <a href="{docs}">Servers without a desktop</a>.',
+		headlessKinds: {
+			deb: { title: 'Debian package', text: 'For Debian and Ubuntu. The service starts at once and at every boot.' },
+			rpm: { title: 'RPM package', text: 'For RHEL, Fedora, Rocky Linux and AlmaLinux.' },
+			linuxPortable: { title: 'Archive', text: 'For any other Linux with systemd: unpack it and run its install.sh as root.' },
+			portable: { title: 'Zip', text: 'For Windows Server 2019 and later, Server Core included: unpack it and run its install.ps1 as an administrator.' }
+		},
 		repoTitle: 'Package repository',
 		repoText: 'On Linux, the signed repository at pkg.neode.sk keeps NeoDesk up to date with your system\'s updates, for x64 and ARM64.',
 		repoTesting: 'Its stable suite stays empty until the client\'s first final release. Until then the commands below use the testing suite, which has the release candidates.',
@@ -303,6 +318,15 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 		companionNone: 'Von NeoDesk Companion gibt es noch kein veröffentlichtes Release.',
 		companionAlt: 'NeoDesk Companion mit geöffnetem Get help: ein Feld für den Code oder Link vom Support-Team, oben Messages und My tickets',
 		companionCheck: 'Die SHA-256 jeder Datei steht unter ihrer Zeile und in den <a href="{sums}" rel="noopener">SHA256SUMS</a> des Companions.',
+		headlessTitle: 'NeoDesk Headless',
+		headlessLead: 'NeoDesk für Server ohne Desktop, unter Linux und Windows Server. Es läuft als Dienst und nimmt Terminal- und Dateisitzungen aus der Web-Konsole an. Jedes Release von NeoDesk Desktop enthält es, in denselben SHA256SUMS.',
+		headlessHow: 'Wie du es installierst und hinzufügst: <a href="{docs}">Server ohne Desktop</a>.',
+		headlessKinds: {
+			deb: { title: 'Debian-Paket', text: 'Für Debian und Ubuntu. Der Dienst startet sofort und bei jedem Hochfahren.' },
+			rpm: { title: 'RPM-Paket', text: 'Für RHEL, Fedora, Rocky Linux und AlmaLinux.' },
+			linuxPortable: { title: 'Archiv', text: 'Für jedes andere Linux mit systemd: entpacken und das install.sh darin als root ausführen.' },
+			portable: { title: 'Zip', text: 'Für Windows Server 2019 und neuer, auch Server Core: entpacken und das install.ps1 darin als Administrator ausführen.' }
+		},
 		repoTitle: 'Paket-Repository',
 		repoText: 'Unter Linux hält das signierte Repository auf pkg.neode.sk NeoDesk mit den normalen Updates deines Systems aktuell, für x64 und ARM64.',
 		repoTesting: 'Seine Suite stable bleibt bis zum ersten finalen Release des Clients leer. Bis dahin nehmen die Befehle unten die Suite testing, die die Release Candidates hat.',
@@ -595,7 +619,7 @@ ${(['deb', 'rpm', 'suse'] as const).map((fam) => `        <details class="dl-cmd
         <div>
           <h2 id="all-title">${esc(d.allTitle)}</h2>
           <p class="dl-lead">${esc(fill(d.allLead, { version: r.version }))}</p>
-          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}<a href="#companion">${esc(d.companionTitle)}</a></nav>
+          <nav class="dl-jump" aria-label="${esc(d.jump)}">${(['windows', 'macos', 'linux'] as const).map((os) => `<a href="#${os}">${esc(d.os[os])}</a>`).join('')}<a href="#repository">${esc(d.repoTitle)}</a>${check ? `<a href="#check">${esc(d.checkTitle)}</a>` : ''}${r.headless?.length ? `<a href="#headless">${esc(d.headlessTitle)}</a>` : ''}<a href="#companion">${esc(d.companionTitle)}</a></nav>
         </div>
       </div>
 ${fileList(r, '')}
@@ -611,6 +635,20 @@ ${check}
       <details class="dl-preview-files"><summary>${esc(d.previewFiles)}</summary>
 ${fileList(p, 'preview-', d.kinds, d.osNote, `${d.previewTitle} ${p.version}`)}
       </details>
+    </section>`
+		: '';
+
+	/* ---- NeoDesk Headless: the packages on Desktop's release ---- */
+	const headless = r?.headless?.length
+		? `  <section class="dl-all dl-headless" id="headless" aria-labelledby="headless-title">
+      <div class="dl-all-head">
+        <div>
+          <h2 id="headless-title">${esc(d.headlessTitle)}</h2>
+          <p class="dl-lead">${esc(d.headlessLead)}</p>
+          <p>${fill(d.headlessHow, { docs: links.docs('/docs/console/servers-without-a-desktop#install-it') })}</p>
+        </div>
+      </div>
+${fileList({ ...r, files: r.headless }, 'headless-', { ...d.kinds, ...d.headlessKinds }, {}, d.headlessTitle)}
     </section>`
 		: '';
 
@@ -687,6 +725,7 @@ ${r ? recommendScript() : ''}
 ${scam}
 ${all}
 ${preview}
+${headless}
 ${companion}
 ${info}
     </div>`;
