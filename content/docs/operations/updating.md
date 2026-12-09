@@ -11,17 +11,18 @@ How you update depends on how you installed. A Docker install pulls a newer imag
 
 ## Releases so far
 
-The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release candidates before it, 3.6.0-rc.1 to 3.6.0-rc.7, were pre-releases. The newest release is {{VERSION}}. The Stable channel installs the newest stable release, and so does the `latest` image in Docker.
+The first stable release of NeoDesk is 3.6.0, from 29 November 2026. The release candidates before it, 3.6.0-rc.1 to 3.6.0-rc.7, were pre-releases. 4.0.0 is the first stable release of NeoDesk 4; its release candidates 4.0.0-rc.1 to 4.0.0-rc.3 were pre-releases too. The newest release is {{VERSION}}. The Stable channel installs the newest stable release, and so does the `latest` image in Docker.
 
 ## Update from 3.6.0 or 3.7.0-rc.1
 
-4.0.0-rc.1 changes interfaces that scripts and apps rely on, and 4.0.0-rc.2
-finishes that work. Update as below, then check these points; the release
-notes of [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1),
+4.0 changes interfaces that scripts and apps rely on. Update as below, then
+check these points; the release notes of
+[4.0.0](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0) and of its
+candidates [4.0.0-rc.1](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.1),
 [4.0.0-rc.2](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.2)
 and [4.0.0-rc.3](https://github.com/neodeskapp/neodesk/releases/tag/v4.0.0-rc.3)
-have the full list. NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18
-go with 4.0.0-rc.3.
+have the full list. NeoDesk Desktop 1.6.0, NeoDesk Companion 1.0.0 and
+NeoDesk Headless 1.6.0 go with 4.0.0.
 
 - **Update the apps.** Chat, network traffic, file sizes and downloads,
   connection modes and script time limits need NeoDesk Desktop 1.6.0-rc.2 or

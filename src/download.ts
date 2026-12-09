@@ -225,7 +225,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			{ title: 'It needs a NeoDesk server', text: 'NeoDesk Desktop has no server built in and never falls back to a public one. It connects to your IT team\'s NeoDesk server, or to one you <a href="{server}">install yourself</a>.' },
 			{ title: 'An invite does it for you', text: 'An invite link from <a href="{invite}">Add a computer</a> offers the right file and joins the computer to the server by itself.' },
 			{ title: 'RustDesk clients work too', text: 'A NeoDesk server also works with the stock RustDesk client. See <a href="{rustdesk}">Connect a RustDesk client</a>.' },
-			{ title: 'Windows 10 or newer', text: 'From NeoDesk Desktop 1.6.0-rc.4 and NeoDesk Companion 0.0.18 on, the apps need Windows 10 or 11, or Windows Server 2016 or newer. For Windows 7 and 8, <a href="{windows7}" rel="noopener">NeoDesk Client 1.5.0</a> is the last version of Desktop, and NeoDesk Companion 0.0.17 the last of the Companion.' }
+			{ title: 'Windows 10 or newer', text: 'From NeoDesk Desktop 1.6.0 and NeoDesk Companion 0.0.18 on, the apps need Windows 10 or 11, or Windows Server 2016 or newer. For Windows 7 and 8, <a href="{windows7}" rel="noopener">NeoDesk Client 1.5.0</a> is the last version of Desktop, and NeoDesk Companion 0.0.17 the last of the Companion.' }
 		],
 		adminTitle: 'For administrators',
 		admin: [
@@ -343,7 +343,7 @@ export const DOWNLOAD: Record<string, DownloadStrings> = {
 			{ title: 'Er braucht einen NeoDesk-Server', text: 'NeoDesk Desktop hat keinen eingebauten Server und weicht nie auf einen öffentlichen aus. Er verbindet sich mit dem NeoDesk-Server deiner IT oder mit einem, den du <a href="{server}">selbst installierst</a>.' },
 			{ title: 'Eine Einladung erledigt das', text: 'Ein Einladungslink aus <a href="{invite}">Computer hinzufügen</a> bietet die passende Datei an und lässt den Computer von selbst dem Server beitreten.' },
 			{ title: 'RustDesk-Clients gehen auch', text: 'Ein NeoDesk-Server funktioniert auch mit dem normalen RustDesk-Client. Siehe <a href="{rustdesk}">Einen RustDesk-Client verbinden</a>.' },
-			{ title: 'Windows 10 oder neuer', text: 'Ab NeoDesk Desktop 1.6.0-rc.4 und NeoDesk Companion 0.0.18 brauchen die Apps Windows 10 oder 11 oder Windows Server 2016 und neuer. Für Windows 7 und 8 ist <a href="{windows7}" rel="noopener">NeoDesk Client 1.5.0</a> die letzte Version von Desktop und NeoDesk Companion 0.0.17 die letzte des Companion.' }
+			{ title: 'Windows 10 oder neuer', text: 'Ab NeoDesk Desktop 1.6.0 und NeoDesk Companion 0.0.18 brauchen die Apps Windows 10 oder 11 oder Windows Server 2016 und neuer. Für Windows 7 und 8 ist <a href="{windows7}" rel="noopener">NeoDesk Client 1.5.0</a> die letzte Version von Desktop und NeoDesk Companion 0.0.17 die letzte des Companion.' }
 		],
 		adminTitle: 'Für Administratoren',
 		admin: [
