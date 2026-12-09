@@ -15,6 +15,7 @@ NeoDesk verbindet sich über die API des Managers und, zum Lesen von Daten, übe
 | Lässt Wazuh prüfen, dass die NeoDesk-App auf jedem Gerät deine Server und Einstellungen nutzt | [Prüfung des NeoDesk-Clients](/docs/operations/wazuh/client-checks) |
 | Beendet Sitzungen, sperrt, schickt Nachrichten oder isoliert ein Gerät, von Hand oder per Regel und Workflow, führt Wazuhs aktive Reaktion aus und sperrt Adressen nach vielen fehlgeschlagenen Anmeldungen | [Reaktionen](/docs/operations/wazuh/response) |
 | Lässt die NeoDesk-App auf einem Gerät ihre eigenen Ereignisse für den Wazuh-Agenten des Geräts schreiben | [Audit-Datei des Geräts](/docs/operations/device-audit-file) |
+| Dient einer Organisation: Ihr Admin verwaltet sie mit **Wazuh-Verbindungen verwalten**, und auf einem geteilten Wazuh liest sie eine Agentengruppe | [Verbindungen einer Organisation](#connections-of-an-organization) |
 
 Eine neue Verbindung sendet und liest nichts, bis du ihre Teile einschaltest. Ereignisse, Agenten-Synchronisierung, Alarm-Import, Verteilung des Agenten und Client-Prüfung sind anfangs aus, und Gerätedaten werden nur gelesen, solange die Agenten-Synchronisierung läuft.
 

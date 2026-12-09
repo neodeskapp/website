@@ -75,7 +75,7 @@ Die Geräteliste markiert gesperrte und isolierte Geräte und hat den Filter **I
 
 ### Automatische Isolierung und ihre Obergrenzen {#automatic-isolation-and-its-caps}
 
-**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll.
+**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll. Der Tab gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn, auch wenn der Admin einer Organisation **Servereinstellungen ändern** hat.
 
 ![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-513181f8.png "1840x1952")
 
@@ -91,7 +91,7 @@ Das Protokoll führt jede automatische Aktion mit Gerät, Regel oder Workflow, K
 
 Eine [Regel vom Typ Wazuh-Alarm](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts) hat einen Abschnitt **Reaktionen** mit bis zu vier Aktionen: **Sitzungen beenden**, **Neue Sitzungen sperren**, **Bildschirm sperren** und **Vom Netzwerk isolieren**. Jede hat einen Schalter **Probelauf**, der festhält, was passieren würde, und nichts sendet; eine Sperre und eine Isolierung enden nach den Stunden, die du einstellst. Die Aktionen gehen an das Gerät des Alarms, einmal je Alarm, wenn die Regel auslöst.
 
-Die Aktionen laufen unter dem Konto, das die Regel zuletzt gespeichert hat, mit dessen Berechtigungen und Gerätebereich im Moment des Auslösens. Wer bei einer Regel mit Aktionen ändert, worauf sie passt, ihre Stufe, Abklingzeit oder Filter, oder sie einschaltet oder fortsetzt, braucht die Berechtigungen der Aktionen; umbenennen oder ausschalten geht ohne. Abklingzeit und Bremse der Regel begrenzen ihre Aktionen, bevor es die Obergrenzen tun.
+Die Aktionen laufen unter dem Konto, das die Regel zuletzt gespeichert hat, mit dessen Berechtigungen und Gerätebereich im Moment des Auslösens. Wer bei einer Regel mit Aktionen ändert, worauf sie passt, ihre Stufe, Abklingzeit oder Filter, oder sie einschaltet oder fortsetzt, braucht die Berechtigungen der Aktionen; umbenennen oder ausschalten geht ohne. Abklingzeit und Bremse der Regel begrenzen ihre Aktionen, bevor es die Obergrenzen tun. Eine Regel einer Organisationsverbindung zu Wazuh handelt nur auf Geräten, die beim Ausführen in dieser Organisation sind; andere werden übersprungen und protokolliert.
 
 ### Workflows {#workflows}
 
@@ -106,7 +106,7 @@ Die Schritte für Reaktionen sind **Sitzungen beenden**, **Neue Sitzungen sperre
 
 ## Wazuhs aktive Reaktion {#wazuhs-active-response}
 
-Konten mit **Geräte vom Netzwerk isolieren** und **Sicherheitsdaten von Geräten sehen** finden **Aktive Reaktion von Wazuh** im Tab **Sicherheit** eines Geräts. Dort stehen die Standardbefehle, die der Manager des Agenten anbietet, mit dem Programm, das jeder ausführt, und dem Feld, das er liest, und einer läuft nach einer Rückfrage, die Befehl und Agent nennt:
+Konten mit **Geräte vom Netzwerk isolieren** und **Sicherheitsdaten von Geräten sehen** finden **Aktive Reaktion von Wazuh** im Tab **Sicherheit** eines Geräts, für einen Agenten einer Verbindung, die sie nutzen dürfen: einer ihrer Organisationen oder, für ein Konto des ganzen Servers, jeder. Dort stehen die Standardbefehle, die der Manager des Agenten anbietet, mit dem Programm, das jeder ausführt, und dem Feld, das er liest, und einer läuft nach einer Rückfrage, die Befehl und Agent nennt:
 
 | Befehl | Liest |
 |---|---|

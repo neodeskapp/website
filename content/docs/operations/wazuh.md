@@ -16,6 +16,7 @@ NeoDesk connects to a Wazuh server through the manager's API and, for reading da
 | Has Wazuh check that the NeoDesk app on each device uses your servers and settings | [NeoDesk client checks](/docs/operations/wazuh/client-checks) |
 | Ends sessions, blocks, locks, messages or isolates a device, by hand or from rules and workflows, runs Wazuh's active response and bans addresses after many failed sign-ins | [Response actions](/docs/operations/wazuh/response) |
 | Lets the NeoDesk app on a device write its own events for the device's Wazuh agent | [Device audit file](/docs/operations/device-audit-file) |
+| Serves one organization: its admin manages it with **Manage Wazuh connections**, and on a shared Wazuh it reads one agent group | [Connections of an organization](#connections-of-an-organization) |
 
 A new connection sends and reads nothing until you switch its parts on. The events, the agent sync, the alert import, the agent rollout and the client check are each off at first, and device data is read only while the agent sync is on.
 

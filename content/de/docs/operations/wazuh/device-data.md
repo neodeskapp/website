@@ -43,7 +43,7 @@ Der Leser läuft alle 15 Sekunden und liest nur den eigenen Manager der Verbindu
 
 Der Block sagt in einem Satz, was der Leser tut: aus, kein Indexer, wartet auf die Agenten-Synchronisierung, aktuell, im Rückstand (das Anfragebudget der Verbindung reicht nicht für die eingehenden Alarme), liest verspätet nach, oder angehalten mit dem Grund. **Jetzt lesen** liest sofort. **Importierte Alarme anzeigen** öffnet **Einstellungen**, **Integrationen**, **Wazuh**, **Importierte Wazuh-Alarme**: alle Alarme, die NeoDesk aus Wazuh gelesen hat, auch die von Agenten ohne verknüpftes Gerät, mit Filtern. Diese Seite braucht **Servereinstellungen ändern**.
 
-Eine Verbindung einer Organisation importiert nur die Alarme ihrer eigenen Agenten. Sie braucht die Agenten-Synchronisierung und eine Wazuh-Agentengruppe und liest nichts, bevor eine Agenten-Synchronisierung fertig ist.
+Eine Verbindung einer Organisation importiert nur die Alarme ihrer eigenen Agenten. Sie braucht die Agenten-Synchronisierung und ihre Agentengruppe (oder **Den ganzen Wazuh**, siehe [Verbindungen einer Organisation](/docs/operations/wazuh#connections-of-an-organization)) und liest nichts, bevor eine Agenten-Synchronisierung fertig ist.
 
 ### Alarme zu NeoDesks eigenen Ereignissen {#alerts-about-neodesks-own-events}
 
