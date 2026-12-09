@@ -115,6 +115,8 @@ Die Einrichtung legt den Login mit dieser Rolle nur für NeoDesk an und zeigt ih
 
 Auf einem geteilten Wazuh sind das Inhaltspaket, der API-Modus für Ereignisse und der Indexer-Login Sache eines Kontos des ganzen Servers. Der Indexer kann Organisationen nicht trennen, deshalb bleibt sein Login beim Anbieter. Als Admin einer Organisation sendest du Ereignisse im Dateimodus.
 
+Eine Regel vom Typ **Wazuh-Alarm** einer Organisationsverbindung führt ihre automatischen Aktionen nur auf Geräten aus, die beim Ausführen in dieser Organisation sind; andere werden als übersprungen protokolliert. Wazuhs Active Response auf einem Gerät läuft nur über eine Verbindung, die das Konto nutzen darf. Der Tab **Reaktionen** unter **Warnungen und Automatisierung** (das Protokoll der automatischen Reaktionen, die automatische Isolierung und die Adresssperre) gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn.
+
 ### Verschobene Geräte {#moved-devices}
 
 Ein Gerät, das in eine andere Organisation wechselt, verliert die Verknüpfungen, Zustände, offenen Vorschläge, den Platz in der Verteilung und die Installation der Verbindungen der alten Organisation. Ein Gerät, das eine von mehreren Organisationen verlässt, verliert nur, was die Verbindungen dieser Organisation hielten. Ein Gerät in mehreren Organisationen bedient die Verbindung jeder dieser Organisationen.

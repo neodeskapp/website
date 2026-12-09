@@ -116,6 +116,8 @@ Setup makes the login with this role for NeoDesk alone and shows it to nobody. I
 
 On a shared Wazuh the content pack, the API event mode and the indexer login are for an account of the whole server. The indexer can't keep organizations apart, so its login stays with the provider. An organization's admin sends events in file mode.
 
+A **Wazuh alert** rule of an organization's connection takes its automatic actions only on devices that are in that organization when the action runs; others are logged as skipped. Wazuh's active response on a device goes only through a connection the account may use. The **Responses** tab under **Alerts and automation** (the log of automatic responses, automatic isolation and the address ban) is the whole server's: only an account of the whole server sees and changes it.
+
 ### Moved devices
 
 A device that moves to another organization loses the links, state, open suggestions, rollout place and install of the old organization's connections. A device that leaves one of several organizations loses only what that organization's connections held. A device in several organizations is served by the connection of each.
