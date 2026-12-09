@@ -10,7 +10,7 @@ Once a Wazuh agent is [linked to a device](/docs/operations/wazuh/agents#links-b
 
 ## The Security tab
 
-![The Security tab of a device: the linked agent with its state, version, groups and link, then vulnerabilities by severity, the configuration check score and the inventory](https://img.rath.li/neodeskapp/website/docs-wazuh/security-light-6eeccd21.png "560x1180")
+![The Security tab of a device: the agent through its connection with Remove agent, the linked agent's details and Wazuh active response, alerts by level, vulnerabilities, the configuration check score with the note that the NeoDesk client check's results follow at the agent's next scan, and the inventory](https://img.rath.li/neodeskapp/website/docs-wazuh/security-tab-light-922e4c37.png "1120x3280")
 
 For each linked agent the tab shows:
 
@@ -30,7 +30,7 @@ The widgets **Most vulnerable devices**, **Wazuh alerts by level** and **Wazuh c
 
 ## Import alerts
 
-Alerts come from Wazuh's indexer. Open the connection, enter the indexer address and login, and switch on **Import alerts** in **Alerts from Wazuh**. It is off on a new connection.
+Alerts come from Wazuh's indexer. Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh**, enter the indexer address and login, and switch on **Import alerts** in **Alerts from Wazuh**. It is off on a new connection.
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -41,7 +41,7 @@ Alerts come from Wazuh's indexer. Open the connection, enter the indexer address
 
 The reader runs every 15 seconds and reads only the connection's own manager. An alert that reaches the indexer later than the reread window after its own time is missed. Repeated alerts of one Wazuh rule on one agent, at most 60 seconds apart, become one row for up to ten minutes; only the first one can raise a NeoDesk alert.
 
-The block says in one sentence what the reader does: off, no indexer, waiting for the agent sync, up to date, behind (the connection's request budget is too small for the alerts coming in), rereading late, or stopped with the reason. **Read now** reads at once. **Show imported alerts** opens every alert NeoDesk read from Wazuh, also those of agents linked to no device, with filters. That page needs **Change server settings**.
+The block says in one sentence what the reader does: off, no indexer, waiting for the agent sync, up to date, behind (the connection's request budget is too small for the alerts coming in), rereading late, or stopped with the reason. **Read now** reads at once. **Show imported alerts** opens **Settings**, **Integrations**, **Wazuh**, **Imported Wazuh alerts**: every alert NeoDesk read from Wazuh, also those of agents linked to no device, with filters. That page needs **Change server settings**.
 
 A connection of one organization imports only its own agents' alerts. It needs the agent sync and a Wazuh agent group, and reads nothing until one agent sync has finished.
 

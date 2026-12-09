@@ -10,7 +10,7 @@ NeoDesk reads the agents of a [Wazuh connection](/docs/operations/wazuh) and lin
 
 ## Read the agents
 
-Open the connection under **Settings**, **Integrations**, **Wazuh** and switch on **Sync agents from Wazuh** in the **Wazuh agents** block. It is off on a new connection. The sync reads the manager's agents every 5 minutes, or from one agent group when you enter it under **Wazuh agent group**. An agent that two complete syncs no longer found is marked removed and kept for 7 days with its link. The manager's own agent (000) is never linked to a device.
+Open the connection under **Settings**, **Mail and notifications**, **Notification channels**, section **Wazuh** and switch on **Sync agents from Wazuh** in the **Wazuh agents** block. It is off on a new connection. The sync reads the manager's agents every 5 minutes, or from one agent group when you enter it under **Wazuh agent group**. An agent that two complete syncs no longer found is marked removed and kept for 7 days with its link. The manager's own agent (000) is never linked to a device.
 
 Seeing a device's agent, in its **Security** tab, needs the permission **See security data of devices**. Super admin, Administrator and Server admin have it by default, operators don't.
 
@@ -21,7 +21,7 @@ NeoDesk links an agent to a device by itself only on a proof:
 - **Registered by NeoDesk**: NeoDesk registered the agent for that device when it installed it, and Wazuh still has the agent under that ID with that registration time.
 - **Reported by the device**: the device's signed report names the agent and the fingerprint of its key, and both are those NeoDesk issued for that device.
 
-Everything else is a suggestion that a person confirms or rejects under **Link suggestions**, one by one or several at once. Each suggestion lists every reason that matched, strongest first:
+Everything else is a suggestion that a person confirms or rejects under **Settings**, **Integrations**, **Wazuh**, **Link suggestions**, one by one or several at once. Each suggestion lists every reason that matched, strongest first:
 
 | Reason | What matched |
 |---|---|
@@ -33,13 +33,13 @@ Everything else is a suggestion that a person confirms or rejects under **Link s
 
 A suggestion never links across organizations. **Unlink** ends a link: NeoDesk stops suggesting that pair and refuses the same proof until the proof changes. When a device is deleted, renamed or moved to another organization, its links follow in the same step: a deleted device's links end, a new ID keeps them, and a move ends them.
 
-**Devices without an agent** lists the devices of the connection's scope that no agent is linked to.
+On the same page, **Wazuh agents** lists every agent with its link, and **Devices without an agent** lists the devices of the connection's scope that no agent is linked to.
 
 ## Device fields the connection keeps
 
-**Keep the agent's state and version in device fields** makes the connection write **Wazuh agent** (with **No agent** as a value) and **Wazuh agent version** as [device fields](/docs/console/device-fields). Under **Device fields kept by this connection** you can add **Critical vulnerabilities**, **High vulnerabilities**, **Configuration check score** and **Serial number** from the [device data](/docs/operations/wazuh/device-data). Before it saves them, the console asks, because everyone who can see a device then sees these values on it.
+Under **Device fields kept by this connection**, tick what the connection writes as [device fields](/docs/console/device-fields) and select **Save**. **Wazuh agent status and version** makes the fields **Wazuh agent** (with **No agent** as a value) and **Wazuh agent version**. **Critical vulnerabilities**, **High vulnerabilities**, **Configuration check score** and **Serial number** come from the [device data](/docs/operations/wazuh/device-data). Before it saves them, the console asks, because everyone who can see a device then sees these values on it.
 
-Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. **Release fields**, or deleting the connection, clears the values and turns the fields into ordinary fields.
+Nobody can edit or delete a kept field while the connection keeps it. Device groups, list columns, alert rules and webhook payloads use them like any field, and the devices list gets the presets **No Wazuh agent**, **Wazuh agent disconnected** and **Critical vulnerabilities**. Switching the agent sync off clears the values and keeps the fields. Unticking a field and saving, or deleting the connection, clears its values and turns it into an ordinary field.
 
 ## Install the agent on a device
 

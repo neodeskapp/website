@@ -10,7 +10,7 @@ NeoDesk liest die Agenten einer [Wazuh-Verbindung](/docs/operations/wazuh) und v
 
 ## Agenten lesen {#read-the-agents}
 
-Öffne die Verbindung unter **Einstellungen**, **Integrationen**, **Wazuh** und schalte im Block **Wazuh-Agenten** den Schalter **Agenten aus Wazuh synchronisieren** ein. Bei einer neuen Verbindung ist er aus. Die Synchronisierung liest alle 5 Minuten die Agenten des Managers, oder nur die einer Agentengruppe, wenn du sie unter **Wazuh-Agentengruppe** einträgst. Ein Agent, den zwei vollständige Synchronisierungen nicht mehr gefunden haben, gilt als entfernt und bleibt mit seiner Verknüpfung noch 7 Tage gespeichert. Der eigene Agent des Managers (000) wird nie mit einem Gerät verknüpft.
+Öffne die Verbindung unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** und schalte im Block **Wazuh-Agenten** den Schalter **Agenten aus Wazuh synchronisieren** ein. Bei einer neuen Verbindung ist er aus. Die Synchronisierung liest alle 5 Minuten die Agenten des Managers, oder nur die einer Agentengruppe, wenn du sie unter **Wazuh-Agentengruppe** einträgst. Ein Agent, den zwei vollständige Synchronisierungen nicht mehr gefunden haben, gilt als entfernt und bleibt mit seiner Verknüpfung noch 7 Tage gespeichert. Der eigene Agent des Managers (000) wird nie mit einem Gerät verknüpft.
 
 Um den Agenten eines Geräts im Tab **Sicherheit** zu sehen, brauchst du die Berechtigung **Sicherheitsdaten von Geräten sehen**. Super-Admin, Administrator und Serveradministrator haben sie von Anfang an, Operatoren nicht.
 
@@ -21,7 +21,7 @@ Von sich aus verknüpft NeoDesk einen Agenten nur mit einem Nachweis:
 - **Von NeoDesk registriert**: NeoDesk hat den Agenten beim Installieren für dieses Gerät registriert, und Wazuh führt den Agenten noch unter dieser ID mit dieser Registrierungszeit.
 - **Vom Gerät gemeldet**: Die signierte Meldung des Geräts nennt den Agenten und den Fingerabdruck seines Schlüssels, und beide sind die, die NeoDesk für dieses Gerät ausgegeben hat.
 
-Alles andere ist ein Vorschlag, den eine Person unter **Verknüpfungsvorschläge** bestätigt oder ablehnt, einzeln oder mehrere auf einmal. Jeder Vorschlag nennt alle Gründe, die zutreffen, den stärksten zuerst:
+Alles andere ist ein Vorschlag, den eine Person unter **Einstellungen**, **Integrationen**, **Wazuh**, **Verknüpfungsvorschläge** bestätigt oder ablehnt, einzeln oder mehrere auf einmal. Jeder Vorschlag nennt alle Gründe, die zutreffen, den stärksten zuerst:
 
 | Grund | Was übereinstimmt |
 |---|---|
@@ -33,13 +33,13 @@ Alles andere ist ein Vorschlag, den eine Person unter **Verknüpfungsvorschläge
 
 Ein Vorschlag verknüpft nie über Organisationsgrenzen hinweg. **Verknüpfung aufheben** beendet eine Verknüpfung: NeoDesk schlägt dieses Paar nicht mehr vor und lehnt denselben Nachweis ab, bis er sich ändert. Wird ein Gerät gelöscht, umbenannt oder in eine andere Organisation verschoben, folgen seine Verknüpfungen im selben Schritt: Beim Löschen enden sie, eine neue ID behält sie, ein Umzug beendet sie.
 
-**Geräte ohne Agent** listet die Geräte im Bereich der Verbindung, mit denen kein Agent verknüpft ist.
+Auf derselben Seite listet **Wazuh-Agenten** jeden Agenten mit seiner Verknüpfung, und **Geräte ohne Agent** listet die Geräte im Bereich der Verbindung, mit denen kein Agent verknüpft ist.
 
 ## Gerätefelder, die die Verbindung pflegt {#device-fields-the-connection-keeps}
 
-**Agentenstatus und Version in Gerätefeldern pflegen** lässt die Verbindung **Wazuh-Agent** (mit **Kein Agent** als Wert) und **Wazuh-Agentenversion** als [Gerätefelder](/docs/console/device-fields) schreiben. Unter **Von dieser Verbindung gepflegte Gerätefelder** kannst du **Kritische Schwachstellen**, **Schwachstellen mit hohem Schweregrad**, **Punktzahl der Konfigurationsprüfung** und **Seriennummer** aus den [Gerätedaten](/docs/operations/wazuh/device-data) dazunehmen. Vor dem Speichern fragt die Konsole nach, weil dann alle, die ein Gerät sehen, diese Werte an ihm sehen.
+Kreuze unter **Von dieser Verbindung gepflegte Gerätefelder** an, was die Verbindung als [Gerätefelder](/docs/console/device-fields) schreibt, und wähle **Speichern**. **Status und Version des Wazuh-Agenten** legt die Felder **Wazuh-Agent** (mit **Kein Agent** als Wert) und **Wazuh-Agentenversion** an. **Kritische Schwachstellen**, **Schwachstellen mit hohem Schweregrad**, **Punktzahl der Konfigurationsprüfung** und **Seriennummer** kommen aus den [Gerätedaten](/docs/operations/wazuh/device-data). Vor dem Speichern fragt die Konsole nach, weil dann alle, die ein Gerät sehen, diese Werte an ihm sehen.
 
-Solange die Verbindung ein Feld pflegt, kann niemand es bearbeiten oder löschen. Gerätegruppen, Listenspalten, Alarmregeln und Webhook-Inhalte nutzen die Felder wie jedes andere, und die Geräteliste bekommt die Vorauswahlen **Kein Wazuh-Agent**, **Wazuh-Agent getrennt** und **Kritische Schwachstellen**. Schaltest du die Agenten-Synchronisierung aus, werden die Werte geleert und die Felder bleiben. **Felder freigeben** oder das Löschen der Verbindung leert die Werte und macht die Felder zu gewöhnlichen Feldern.
+Solange die Verbindung ein Feld pflegt, kann niemand es bearbeiten oder löschen. Gerätegruppen, Listenspalten, Alarmregeln und Webhook-Inhalte nutzen die Felder wie jedes andere, und die Geräteliste bekommt die Vorauswahlen **Kein Wazuh-Agent**, **Wazuh-Agent getrennt** und **Kritische Schwachstellen**. Schaltest du die Agenten-Synchronisierung aus, werden die Werte geleert und die Felder bleiben. Nimmst du das Häkchen weg und speicherst, oder löschst du die Verbindung, werden die Werte geleert und das Feld wird ein gewöhnliches Feld.
 
 ## Den Agenten auf einem Gerät installieren {#install-the-agent-on-a-device}
 
