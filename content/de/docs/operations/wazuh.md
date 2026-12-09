@@ -93,7 +93,7 @@ Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit 
 
 Die Verbindung einer Organisation sehen und nutzen nur Konten, die diese Organisation erreichen: die Rollen des Servers und die Mitglieder der Organisation. Eine Verbindung des ganzen Servers sehen nur die Rollen des Servers. Ein Konto mit der Berechtigung, das die Verbindung nicht erreicht, bekommt „nicht gefunden“, wie bei einer Verbindung, die es nicht gibt. Ein Konto ohne `server.config` oder `wazuh.manage` wird abgewiesen.
 
-Damit eine Rolle die Verbindungen ihrer Organisationen ohne alle Servereinstellungen verwalten kann, gib ihr **Wazuh-Verbindungen verwalten** (`wazuh.manage`). Wer sie hat, findet im Menü unter **Einstellungen**, **Integrationen** den Eintrag **Wazuh** mit den Wazuh-Seiten der Verbindungen seiner Organisationen, und unter **E-Mail und Benachrichtigungen** die **Benachrichtigungskanäle** nur mit dem Bereich Wazuh. Eine Verbindung des ganzen Servers braucht weiterhin `server.config`.
+Damit eine Rolle die Verbindungen ihrer Organisationen ohne alle Servereinstellungen verwalten kann, gib ihr **Wazuh-Verbindungen verwalten** (`wazuh.manage`). Wer sie hat, findet die Verbindungen seiner Organisationen unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, wo dann nur der Abschnitt **Wazuh** steht, und die Agenten und importierten Alarme dieser Verbindungen unter **Einstellungen**, **Integrationen**, **Wazuh**. Eine Verbindung des ganzen Servers braucht weiterhin `server.config`.
 
 ### Eine Agentengruppe oder der ganze Wazuh {#one-agent-group-or-the-whole-wazuh}
 

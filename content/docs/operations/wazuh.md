@@ -94,7 +94,7 @@ To remove a connection yourself, open it and select **Delete**. With the adminis
 
 A connection of an organization is seen and used only by accounts that reach that organization: the server-level roles and the organization's members. A connection of the whole server is seen only by server-level roles. An account that holds the permission but doesn't reach the connection gets "not found", as for a connection that doesn't exist. An account without `server.config` or `wazuh.manage` is refused.
 
-To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders find **Wazuh** under **Settings**, **Integrations** in the menu, with the Wazuh pages of their organizations' connections, and **Notification channels** under **Mail and notifications** with the Wazuh section only. A connection of the whole server still needs `server.config`.
+To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders find their organizations' connections under **Settings**, **Mail and notifications**, **Notification channels**, which then shows only the section **Wazuh**, and the agents and imported alerts of those connections under **Settings**, **Integrations**, **Wazuh**. A connection of the whole server still needs `server.config`.
 
 ### One agent group or the whole Wazuh
 
