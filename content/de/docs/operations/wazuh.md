@@ -90,9 +90,9 @@ Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit 
 
 ## Verbindungen einer Organisation {#connections-of-an-organization}
 
-Die Verbindung einer Organisation sehen und nutzen nur Konten, die diese Organisation erreichen: die Rollen des Servers und die Mitglieder der Organisation. Eine Verbindung des ganzen Servers sehen nur die Rollen des Servers. Alle anderen bekommen „nicht gefunden“, wie bei einer Verbindung, die es nicht gibt.
+Die Verbindung einer Organisation sehen und nutzen nur Konten, die diese Organisation erreichen: die Rollen des Servers und die Mitglieder der Organisation. Eine Verbindung des ganzen Servers sehen nur die Rollen des Servers. Ein Konto mit der Berechtigung, das die Verbindung nicht erreicht, bekommt „nicht gefunden“, wie bei einer Verbindung, die es nicht gibt. Ein Konto ohne `server.config` oder `wazuh.manage` wird abgewiesen.
 
-Damit eine Rolle die Verbindungen ihrer Organisationen ohne alle Servereinstellungen verwalten kann, gib ihr **Wazuh-Verbindungen verwalten** (`wazuh.manage`). Wer sie hat, sieht unter **Einstellungen**, **Integrationen** nur den Bereich Wazuh und die Wazuh-Seiten der Verbindungen seiner Organisationen. Eine Verbindung des ganzen Servers braucht weiterhin `server.config`.
+Damit eine Rolle die Verbindungen ihrer Organisationen ohne alle Servereinstellungen verwalten kann, gib ihr **Wazuh-Verbindungen verwalten** (`wazuh.manage`). Wer sie hat, findet im Menü unter **Einstellungen**, **Integrationen** den Eintrag **Wazuh** mit den Wazuh-Seiten der Verbindungen seiner Organisationen, und unter **E-Mail und Benachrichtigungen** die **Benachrichtigungskanäle** nur mit dem Bereich Wazuh. Eine Verbindung des ganzen Servers braucht weiterhin `server.config`.
 
 ### Eine Agentengruppe oder der ganze Wazuh {#one-agent-group-or-the-whole-wazuh}
 
@@ -109,13 +109,17 @@ Auf einem geteilten Wazuh ist die API-Rolle der Verbindung auf ihre Gruppe besch
 Drei Aktionen kann Wazuh nicht auf eine Gruppe beschränken:
 
 - `agent:create` und `group:create` bleiben auf `*:*:*`: Die Rolle kann Agenten registrieren und jede Gruppe anlegen, auch eine, die nach einer anderen Organisation benannt ist.
-- `agent:modify_group` auf `agent:group:default` verschiebt einen Agenten aus der Standardgruppe in die Gruppe der Organisation. Ein neuer Agent ist bis zu seiner ersten Verbindung in keiner Gruppe. Dann legt Wazuh ihn in `default`, wo ihn die eigenen Wazuh-Benutzer des Anbieters sehen können. NeoDesk verschiebt nur einen Agenten, den es für ein Gerät registriert hat, nach dessen erster Verbindung, und prüft danach, dass es diesen Agenten verschoben hat. Bis dahin zeigt das Gerät den Agenten als in Installation.
+- `agent:modify_group` auf `agent:group:default` verschiebt einen Agenten aus der Standardgruppe in die Gruppe der Organisation. Ein neuer Agent ist bis zu seiner ersten Verbindung in keiner Gruppe. Dann legt Wazuh ihn in `default`, wo ihn die eigenen Wazuh-Benutzer des Anbieters sehen können. NeoDesk verschiebt nur einen Agenten, den es für ein Gerät registriert hat, nach dessen erster Verbindung, und prüft danach, dass es diesen Agenten verschoben hat. Bis dahin zeigt das Gerät den Agenten als in Installation. NeoDesk wartet nicht mehr, wenn die Installation fehlschlug oder ersetzt wurde, das Gerät die Organisation verlassen hat oder 7 Tage vergangen sind, und führt die Registrierung zum Entfernen auf.
+
+Die Einrichtung legt den Login mit dieser Rolle nur für NeoDesk an und zeigt ihn niemandem. Gibst du einer Organisation einen Wazuh-Login mit dieser Rolle, kann sie jeden Agenten nehmen, der noch in der Standardgruppe ist, auch den einer anderen Organisation.
 
 Auf einem geteilten Wazuh sind das Inhaltspaket, der API-Modus für Ereignisse und der Indexer-Login Sache eines Kontos des ganzen Servers. Der Indexer kann Organisationen nicht trennen, deshalb bleibt sein Login beim Anbieter. Als Admin einer Organisation sendest du Ereignisse im Dateimodus.
 
 ### Verschobene Geräte {#moved-devices}
 
-Ein Gerät, das in eine andere Organisation wechselt, verliert die Verknüpfungen, Zustände, offenen Vorschläge, den Platz in der Verteilung und die Installation der Verbindungen der alten Organisation. Eine wirksame Sperre oder Isolation wird aufgehoben, mit einem Audit-Eintrag, der den Wechsel nennt. Ein Gerät in mehreren Organisationen bedient die Verbindung jeder dieser Organisationen.
+Ein Gerät, das in eine andere Organisation wechselt, verliert die Verknüpfungen, Zustände, offenen Vorschläge, den Platz in der Verteilung und die Installation der Verbindungen der alten Organisation. Ein Gerät, das eine von mehreren Organisationen verlässt, verliert nur, was die Verbindungen dieser Organisation hielten. Ein Gerät in mehreren Organisationen bedient die Verbindung jeder dieser Organisationen.
+
+Ein Wechsel hebt nichts auf: Eine wirksame Sperre neuer Sitzungen oder eine Isolation bleibt, wenn das Gerät einer Organisation beitritt oder sie verlässt. Die Admins seiner neuen Organisation sehen, dass sie vor dem Beitritt gesetzt wurde, aber nicht, von wem, und heben sie auf wie jede andere.
 
 ## Regeln und Decoder installieren {#install-the-rules-and-decoder}
 

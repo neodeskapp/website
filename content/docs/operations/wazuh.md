@@ -91,9 +91,9 @@ To remove a connection yourself, open it and select **Delete**. With the adminis
 
 ## Connections of an organization
 
-A connection of an organization is seen and used only by accounts that reach that organization: the server-level roles and the organization's members. A connection of the whole server is seen only by server-level roles. Anyone else gets "not found", as for a connection that doesn't exist.
+A connection of an organization is seen and used only by accounts that reach that organization: the server-level roles and the organization's members. A connection of the whole server is seen only by server-level roles. An account that holds the permission but doesn't reach the connection gets "not found", as for a connection that doesn't exist. An account without `server.config` or `wazuh.manage` is refused.
 
-To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders see **Settings**, **Integrations** with the Wazuh section only, and the Wazuh pages of their organizations' connections. A connection of the whole server still needs `server.config`.
+To let a role manage its organizations' connections without every server setting, give it **Manage Wazuh connections** (`wazuh.manage`). Its holders find **Wazuh** under **Settings**, **Integrations** in the menu, with the Wazuh pages of their organizations' connections, and **Notification channels** under **Mail and notifications** with the Wazuh section only. A connection of the whole server still needs `server.config`.
 
 ### One agent group or the whole Wazuh
 
@@ -110,13 +110,17 @@ On a shared Wazuh the connection's API role is limited to its group: the actions
 Wazuh can't limit three actions to a group:
 
 - `agent:create` and `group:create` stay on `*:*:*`: the role can register agents and create any group, also one named for another organization.
-- `agent:modify_group` on `agent:group:default` moves an agent that is in the default group into the organization's group. A new agent is in no group until it first connects. Then Wazuh puts it into `default`, where the provider's own Wazuh users can see it. NeoDesk moves only an agent it registered for a device, after that agent's first connection, and checks afterwards that it moved that agent. Until then the device shows the agent as being installed.
+- `agent:modify_group` on `agent:group:default` moves an agent that is in the default group into the organization's group. A new agent is in no group until it first connects. Then Wazuh puts it into `default`, where the provider's own Wazuh users can see it. NeoDesk moves only an agent it registered for a device, after that agent's first connection, and checks afterwards that it moved that agent. Until then the device shows the agent as being installed. NeoDesk stops waiting when the install failed or was replaced, the device left the organization, or 7 days passed, and lists the registration for removal.
+
+Setup makes the login with this role for NeoDesk alone and shows it to nobody. If you hand an organization a Wazuh login with this role, it can take any agent that is still in the default group, also another organization's.
 
 On a shared Wazuh the content pack, the API event mode and the indexer login are for an account of the whole server. The indexer can't keep organizations apart, so its login stays with the provider. An organization's admin sends events in file mode.
 
 ### Moved devices
 
-A device that moves to another organization loses the links, state, open suggestions, rollout place and install of the old organization's connections. A block or an isolation in force is lifted, with an audit entry that names the move. A device in several organizations is served by the connection of each.
+A device that moves to another organization loses the links, state, open suggestions, rollout place and install of the old organization's connections. A device that leaves one of several organizations loses only what that organization's connections held. A device in several organizations is served by the connection of each.
+
+A move lifts nothing: a block of new sessions or an isolation in force stays when the device joins or leaves an organization. The admins of its new organization see that it was set before the device joined, not who set it, and lift it like any other.
 
 ## Install the rules and decoder
 
