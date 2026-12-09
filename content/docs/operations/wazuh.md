@@ -107,12 +107,12 @@ On one Wazuh manager no two connections read the same group, a connection of the
 
 On a shared Wazuh the connection's API role is limited to its group: the actions on `agent:id:*` act on `agent:group:<group>`, and those on `group:id:*` on `group:id:<group>`. The role has no rule, decoder or list actions, no `logtest:run`, `manager:restart`, `event:ingest`, `manager:read` or `cluster:read`. Setup creates this role, and **Roles to create in Wazuh** shows it for the open connection. NeoDesk shows no cluster name for such a connection.
 
-Wazuh can't limit three actions to a group:
+Wazuh can't limit these actions to a group:
 
 - `agent:create` and `group:create` stay on `*:*:*`: the role can register agents and create any group, also one named for another organization.
-- `agent:modify_group` on `agent:group:default` moves an agent that is in the default group into the organization's group. A new agent is in no group until it first connects. Then Wazuh puts it into `default`, where the provider's own Wazuh users can see it. NeoDesk moves only an agent it registered for a device, after that agent's first connection, and checks afterwards that it moved that agent. Until then the device shows the agent as being installed. NeoDesk stops waiting when the install failed or was replaced, the device left the organization, or 7 days passed, and lists the registration for removal.
+- `agent:modify_group` on `agent:group:default` and `group:modify_assignments` on `group:id:default` put an agent that is in the default group into the organization's group and take it out of `default`, so it is in that group only. A new agent is in no group until it first connects. Then Wazuh puts it into `default`, where the provider's own Wazuh users can see it. NeoDesk moves only an agent it registered for a device, after that agent's first connection, and checks that it is that agent before it takes it out of `default`. Until then the device shows the agent as being installed. NeoDesk stops waiting when the install failed or was replaced, the device left the organization, or 7 days passed, and lists the registration for removal.
 
-Setup makes the login with this role for NeoDesk alone and shows it to nobody. If you hand an organization a Wazuh login with this role, it can take any agent that is still in the default group, also another organization's.
+Setup makes the login with this role for NeoDesk alone and shows it to nobody. If you hand an organization a Wazuh login with this role, it can take any agent that is still in the default group, also another organization's, and take a provider's agent that is in `default` and another group out of `default`.
 
 On a shared Wazuh the content pack, the API event mode and the indexer login are for an account of the whole server. The indexer can't keep organizations apart, so its login stays with the provider. An organization's admin sends events in file mode.
 
