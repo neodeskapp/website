@@ -38,7 +38,7 @@ Needs server.config; only reads. Calls `GET /api/automation/alerts`.
 
 ## neodesk automation command
 
-Show one queued device command and its result.
+Show one command sent to a device, with its state and output.
 
 ```text quoted
 neodesk automation command <id> [flags]
@@ -48,11 +48,11 @@ neodesk automation command <id> [flags]
 |---|---|
 | `<id>` | The ID |
 
-Needs device.connect and server.config; only reads. Calls `GET /api/automation/commands/{id}`.
+Needs device.connect and org.manage_devices and server.config; only reads. Calls `GET /api/automation/commands/{id}`.
 
 ## neodesk automation command-create
 
-Queue a command for a device's agent.
+Send a command to a device as a fleet task: a script in its shell (PowerShell on Windows, sh elsewhere) or a restart.
 
 ```text quoted
 neodesk automation command-create --device DEVICE --type TYPE [flags]
@@ -61,20 +61,20 @@ neodesk automation command-create --device DEVICE --type TYPE [flags]
 | Flag | What it is |
 |---|---|
 | `--device DEVICE` | the device ID (required) |
-| `--type TYPE` | the kind of command (required) |
-| `--payload JSON` | its data |
+| `--type TYPE` | shell or reboot (required) |
+| `--payload PAYLOAD` | the script of a shell command |
 
-Needs device.connect and server.config; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/automation/commands`.
+Needs device.connect and org.manage_devices and server.config; changes something: needs a token with read and write access; runs something on a device or the server. Calls `POST /api/automation/commands`.
 
 ## neodesk automation commands
 
-List commands queued for devices.
+List the commands sent to devices, with their state.
 
 ```text quoted
 neodesk automation commands [flags]
 ```
 
-Needs device.connect and server.config; only reads. Calls `GET /api/automation/commands`.
+Needs device.connect and org.manage_devices and server.config; only reads. Calls `GET /api/automation/commands`.
 
 ## neodesk automation rule
 

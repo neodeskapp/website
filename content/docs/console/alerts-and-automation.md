@@ -1,6 +1,6 @@
 ---
 title: Alerts and automation
-description: Get an alert when a device crosses a limit, look through and acknowledge the alerts, and send a command to a device's agent.
+description: Get an alert when a device crosses a limit, look through and acknowledge the alerts, and run a script on a device or restart it.
 order: 15
 icon: notifications_active
 related: /docs/console/fleet-tasks, /docs/console/network-monitoring
@@ -179,18 +179,38 @@ window.
 
 ## Remote commands
 
-A remote command is a shell or PowerShell command, a script, a service
-restart or a restart of the computer for one device. Click **Send command**,
-enter the **Device ID**, pick the **Command type** and write the
-**Command or script**. You can't take a command back once it is sent.
+A remote command runs a script on one device, or restarts it. Click **Send
+command**, enter the **Device ID** and pick the **Command type**:
 
-The command waits on the server until an agent on the device fetches it, runs
-it and reports back. The table shows **Pending** until then, then
-**Running**, **Completed** or **Failed**; **View result** shows what the agent
-reported.
+- **Shell**: write the script in **Command or script**. It runs in
+  PowerShell on Windows and in sh on macOS and Linux.
+- **Restart the device**: the device restarts 60 seconds after its app takes
+  the command.
 
-::: note
-NeoDesk Desktop doesn't fetch these commands, so on a computer with
-Desktop they stay **Pending**. To run a script on computers with Desktop, use
-a task under [Scheduled tasks](/docs/console/fleet-tasks#tasks).
-:::
+The command goes to the device as a task under
+[Scheduled tasks](/docs/console/fleet-tasks#tasks) and runs when the device's
+NeoDesk Desktop or Companion next checks in. You can't take it back here; a
+task that hasn't run yet can be cancelled under **Scheduled tasks**. A device
+whose app takes no fleet work, such as an older Companion, is refused with the
+reason.
+
+The table shows **Pending** until the device takes the command, then
+**Running**, **Completed** or **Failed**. **View result** shows what the
+device printed or why the command failed. Other states:
+
+- **This device's app can't run this**: the app on the device doesn't
+  support the command.
+- **Timed out**: the device didn't take the command within seven days, or it
+  ran longer than the task's time limit.
+- **Not run**: the task left the device out, for example because it is no
+  longer in your device scope. **View result** says why.
+- **Cancelled**: someone cancelled the task under **Scheduled tasks**.
+- **Not delivered**: the command can't finish any more. Its task was deleted,
+  its device was deleted for good, or it was sent more than eight days ago.
+  Commands sent before this version, which no app fetched, show it too.
+
+Sending and reading commands also needs what scheduled tasks need: **Manage
+organization devices** and access to **Scheduled tasks** in a person's
+[console access](/docs/people/permissions#console-access) (read to see the
+commands, write to send one). Without them the tab says so and **Send
+command** is off.
