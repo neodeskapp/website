@@ -8,7 +8,7 @@ related: /docs/operations/wazuh, /docs/operations/siem-forwarding
 
 NeoDesk Desktop, the Companion and NeoDesk Headless can write what happens on the computer to a local file, one JSON event per line. A Wazuh agent on the same computer reads it, so sessions show up on that computer's agent even when they never went through your NeoDesk server: a direct connection to the computer's port, or a session through another ID server.
 
-The lines have the same form as the events NeoDesk Server sends to Wazuh, with `neodesk.event.origin` set to `device` and event types that start with `client.`. The rules and decoders for them come with the rules for NeoDesk's events, see [Send events to Wazuh](/docs/operations/wazuh).
+The lines have the same form as the events NeoDesk Server sends to Wazuh, with `neodesk.event.origin` set to `device` and event types that start with `client.`. The rules and decoders for them come with the rules for NeoDesk's events, see [Wazuh integration](/docs/operations/wazuh#install-the-rules-and-decoder).
 
 ## Switch it on
 
@@ -22,7 +22,7 @@ The file is off by default. Two settings turn it on:
 From the console there are two ways to switch them, both off by default:
 
 - An access rule (**Access rules** under the device list) has **Device audit file for the Wazuh agent** and **File names in the device audit file**. Devices that match the rule get the settings from the server. Changing **File names in the device audit file** also needs the permission **Change server settings**, because it decides which personal data the devices write.
-- A Wazuh connection under **Settings**, **Integrations**, **Wazuh** has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk installed through that connection, or took over with **Let NeoDesk manage it**. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
+- A Wazuh connection under **Settings**, **Integrations**, **Wazuh** has **Device audit file on devices with an agent NeoDesk manages**. It switches the file on for every device whose Wazuh agent NeoDesk [installed](/docs/operations/wazuh/agents#install-the-agent-on-a-device) through that connection, or [took over](/docs/operations/wazuh/agents#take-over-an-agent-someone-else-installed) with **Let NeoDesk manage it**. It never switches on file names. When NeoDesk installs or takes over the agent, it adds the file to the agent's configuration itself.
 
 An access rule wins over the connection's switch: a rule that switches the file off keeps it off on its devices. While the server sends neither, the device keeps its own setting. macOS devices and Linux devices other than NeoDesk Headless don't get the two settings from the server yet; the console says so next to both switches.
 
@@ -87,7 +87,7 @@ An agent NeoDesk installed or took over reads the file already: NeoDesk's block 
 </localfile>
 ```
 
-On the manager, the decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below: without a scheme such as `https://`, port or trailing dot. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Send events to Wazuh](/docs/operations/wazuh). These rules take a line only when the agent read it from the device audit file at one of the paths above: the same line from another file or in a syslog frame raises none of them. On Windows the path in the agent's configuration may use any drive letter, any case and `\` or `/`.
+On the manager, the decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` takes these lines before Wazuh's own JSON decoder. It decodes the line and adds the host of the session's ID server and relay, as `neodesk_hosts.rendezvous` and `neodesk_hosts.relay`, for the rules below: without a scheme such as `https://`, port or trailing dot. Each event raises its own rule, 117094 to 117107 at the default base; the rule table is on [Wazuh integration](/docs/operations/wazuh#rules-levels-and-tags). These rules take a line only when the agent read it from the device audit file at one of the paths above: the same line from another file or in a syslog frame raises none of them. On Windows the path in the agent's configuration may use any drive letter, any case and `\` or `/`.
 
 ## Endpoint rules
 
@@ -107,6 +107,8 @@ These rules come in the file `1000-neodesk_endpoint.xml`. It loads after Wazuh's
 | 117915 | 13 | gpasswd added a user to the sudo, wheel or admin group of a Linux computer (Wazuh's rule 2960) within 30 minutes after a session |
 
 "After a session" counts every session the computer let in: through your servers, through an unknown ID server or relay, or direct. Wazuh counts per agent: a session on one computer and a change on another never add up. A removal from the Administrators group (event 4733) raises none of them. Rules 117910 to 117915 need the Wazuh rules they hang on, and those need the agent to read the right logs: the Windows Security channel with group management audited, the System channel, Defender's and the firewall's channels, and the authentication log on Linux. When your ruleset leaves out one of those Wazuh rules, Wazuh drops the endpoint rule that hangs on it with a warning and loads the others. Wazuh has no rules for a cleared log or switched-off protection on Linux and macOS, nor for a new administrator on macOS, so these rules don't cover them.
+
+With the [alert import](/docs/operations/wazuh/device-data#import-alerts) on, these alerts can raise NeoDesk alerts like any Wazuh alert: the rule **Wazuh alert of level 12 or higher** that NeoDesk makes takes those of level 12 and up, and a "Wazuh alert" rule can take [response actions](/docs/operations/wazuh/response#actions-on-a-wazuh-alert-rule) on the device.
 
 ### The list of your servers
 

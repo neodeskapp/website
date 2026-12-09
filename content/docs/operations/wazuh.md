@@ -1,18 +1,31 @@
 ---
-title: Send events to Wazuh
-description: Connect a Wazuh server, install rules and a decoder for NeoDesk events, and verify delivery through a file, the API or syslog.
+title: Wazuh integration
+description: Connect NeoDesk to a Wazuh server to send NeoDesk's events, read agents, alerts and device data, install Wazuh agents and respond on devices.
 order: 9.6
 icon: receipt_long
-related: /docs/operations/siem-forwarding, /docs/operations/monitoring, /docs/console/settings/webhooks
+related: /docs/operations/siem-forwarding, /docs/operations/device-audit-file, /docs/operations/monitoring
 ---
 
-NeoDesk sends its events to Wazuh, including remote sessions, sign-ins, audit entries, fleet tasks and security reports. The rules and decoder for NeoDesk's events turn them into alerts in Wazuh. With an indexer login, NeoDesk can check whether a test event reached the alerts index.
+NeoDesk connects to a Wazuh server through the manager's API and, for reading data, its indexer. One connection does all of this:
+
+| What | Where |
+|---|---|
+| Sends NeoDesk's events to Wazuh: remote sessions, sign-ins, audit entries, fleet tasks and security reports, with rules, a decoder and dashboards for them | This page |
+| Reads the Wazuh agents, links them to devices, installs the agent on devices, upgrades, removes or takes over agents | [Agents and rollout](/docs/operations/wazuh/agents) |
+| Shows a device's alerts, vulnerabilities, configuration checks and inventory from Wazuh, and raises NeoDesk alerts and tickets from Wazuh alerts | [Wazuh data on a device](/docs/operations/wazuh/device-data) |
+| Has Wazuh check that the NeoDesk app on each device uses your servers and settings | [NeoDesk client checks](/docs/operations/wazuh/client-checks) |
+| Ends sessions, blocks, locks, messages or isolates a device, by hand or from rules and workflows, runs Wazuh's active response and bans addresses after many failed sign-ins | [Response actions](/docs/operations/wazuh/response) |
+| Lets the NeoDesk app on a device write its own events for the device's Wazuh agent | [Device audit file](/docs/operations/device-audit-file) |
+
+A new connection sends and reads nothing until you switch its parts on. The events, the agent sync, the alert import, the agent rollout and the client check are each off at first, and device data is read only while the agent sync is on.
 
 ## What you need
 
-- A Wazuh manager on version 4.10 or later in the 4.x series. The pack is tested on 4.10.5 and 4.14.11. The connection test accepts 4.8 and 4.9 with a warning. The pack installer requires 4.10 or later.
-- An API user for the connection. For the arrival check, also provide a read-only indexer user.
+- A Wazuh manager on version 4.10 or later in the 4.x series. NeoDesk is tested on 4.10.5 and 4.14.11. The connection test accepts 4.8 and 4.9 with a warning. The pack installer requires 4.10 or later. Wazuh 5 isn't supported yet: on a 5.x manager NeoDesk signs in, reads the version and makes no other call.
+- An API user for the connection, with the [role below](#create-the-users-yourself). NeoDesk can create it.
+- A read-only indexer user for everything NeoDesk reads from the indexer: the arrival check of the events, the alert import, vulnerabilities and inventory. The agents and the configuration checks come through the API.
 - For file delivery, a Wazuh agent on each NeoDesk host that can write the event file.
+- For the agent install, the response actions and the device audit file, the NeoDesk app on the device in a version that has them. Each page says what it needs.
 
 ## Connect
 
@@ -404,3 +417,15 @@ NeoDesk exposes these metrics alongside the other [Prometheus metrics](/docs/ope
 | `neodesk_wazuh_rate_limited_total` | HTTP 429 responses per connection. |
 | `neodesk_wazuh_budget_wait_seconds_total` | Total time requests waited for the connection budget. |
 | `neodesk_wazuh_budget_waiting_requests` | Requests currently waiting for the connection budget. |
+| `neodesk_wazuh_agents` | Agents NeoDesk keeps, by connection and state. |
+| `neodesk_wazuh_agent_links` | Agents linked to a device, by connection and how they were linked. |
+| `neodesk_wazuh_link_suggestions_open` | Link suggestions waiting for a person, per connection. |
+| `neodesk_wazuh_agent_sync_duration_seconds`, `neodesk_wazuh_agent_sync_failures_total`, `neodesk_wazuh_agent_sync_last_success_timestamp_seconds` | How long the last agent sync took, how many failed, and when the last one ended without an error. |
+| `neodesk_wazuh_alerts_imported_total` | Alerts NeoDesk read and kept, per connection. |
+| `neodesk_wazuh_alerts_collapsed_total`, `neodesk_wazuh_alerts_late_total`, `neodesk_wazuh_alerts_about_neodesk_total` | Alerts that joined a repeated alert's row, that the reread found late, and that are about NeoDesk's own events. |
+| `neodesk_wazuh_alerts_skipped_total` | Alerts passed by, by reason: unreadable, of an agent an organization's connection doesn't have, or timestamped in the future. |
+| `neodesk_wazuh_alert_lag_seconds`, `neodesk_wazuh_alert_reread_lag_seconds` | Time since the alert import last read everything, and how long the current reread has run. |
+| `neodesk_wazuh_alert_poll_errors_total` | Alert reads that ended with an error. |
+| `neodesk_wazuh_state_devices`, `neodesk_wazuh_state_lag_seconds`, `neodesk_wazuh_state_sync_errors_total` | Devices with device data, the age of the oldest, and the failed reads, by connection and kind. |
+| `neodesk_wazuh_vulnerability_findings` | Vulnerability findings by connection and severity. |
+| `neodesk_wazuh_pack_runs_total` | Runs of the pack installer by operation and result. |

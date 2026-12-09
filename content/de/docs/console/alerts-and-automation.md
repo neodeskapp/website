@@ -4,9 +4,10 @@ description: Eine Warnung bekommen, wenn ein Gerät eine Grenze überschreitet, 
 order: 15
 ---
 
-**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat vier
-Tabs: **Alarmregeln**, **Alarmverlauf**, **Remote-Befehle** und **Wartung**
-(siehe [Wartungsfenster](/docs/console/maintenance-windows)). Eine Regel
+**Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat fünf
+Tabs: **Alarmregeln**, **Alarmverlauf**, **Remote-Befehle**, **Wartung**
+(siehe [Wartungsfenster](/docs/console/maintenance-windows)) und **Reaktionen**
+(siehe [Reaktionen](/docs/operations/wazuh/response#rules-and-workflows)). Eine Regel
 beobachtet einen Wert, den Geräte melden, und löst eine Warnung aus, wenn er
 die Grenze überschreitet, die du festlegst.
 
@@ -46,6 +47,7 @@ Klicke auf **Regel erstellen** und fülle aus:
 | **Leerlaufdauer (Sekunden)** | Mit jedem Aktivitätsbericht, den der Agent eines Geräts sendet |
 | **Datumsfeld** | Einmal am Tag und direkt nachdem die Regel gespeichert wurde. Siehe [Datumsfelder](#date-fields). |
 | **Benutzerdefiniert** | Nie. Eine benutzerdefinierte Regel hat keinen Wert, den der Server messen kann, und löst daher von selbst keine Warnungen aus. |
+| **Wazuh-Alarm** | Jedes Mal, wenn NeoDesk Alarme aus Wazuh liest. Siehe [NeoDesk-Alarme aus Wazuh-Alarmen](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
 Die Auslastungs-, Inventar- und Aktivitätsberichte kommen von einem Agenten,
 der sie an die Konsole sendet. NeoDesk Desktop sendet seine Auslastung
