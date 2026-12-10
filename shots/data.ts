@@ -13,6 +13,7 @@
 // out. Run it once on a fresh instance: it does not look for what is
 // already there.
 import fs from 'node:fs';
+import net from 'node:net';
 import path from 'node:path';
 
 const BASE = (process.env.ND_URL || 'http://127.0.0.1:25080').replace(/\/$/, '');
@@ -52,9 +53,9 @@ const api = (method: string, p: string, body?: unknown) => call(method, p, body)
 const unwrap = (d: any) => (d && typeof d === 'object' && 'data' in d ? d.data : d);
 
 async function signIn() {
-	csrf = (await call('GET', '/api/auth/login-page')).csrfToken;
+	csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
 	const r = await call('POST', '/api/auth/login', { username: process.env.ND_ADMIN_USER || 'admin', password: PASSWORD });
-	csrf = r.csrfToken || (await call('GET', '/api/auth/login-page')).csrfToken;
+	csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
 }
 
 const MIN = 60_000;
@@ -73,8 +74,9 @@ function berlin(dayOffset: number, hh: number, mm = 0): number {
 // A time as the API takes it since 4.0.0-rc.1: RFC 3339 in UTC
 const iso = (ms: number) => new Date(ms).toISOString();
 
-const steps: [string, () => Promise<void>][] = [];
-const step = (name: string, fn: () => Promise<void>) => steps.push([name, fn]);
+// A late step runs only when named: its data would show in pictures taken before it
+const steps: [string, () => Promise<void>, boolean][] = [];
+const step = (name: string, fn: () => Promise<void>, late = false) => steps.push([name, fn, late]);
 
 step('server time zone and public address', async () => {
 	await api('PUT', '/api/panel/billing/clock/settings', {
@@ -91,8 +93,19 @@ step('formats of the admin account', async () => {
 	await api('PUT', '/api/users/me/profile', { formats: 'en-GB', clock: '24h', time_zone: 'Europe/Berlin' });
 });
 
+// A slow download from GitHub ends the request with 502 while the import goes on, so the step
+// waits until the release shows up
 step('NeoDesk Companion release', async () => {
-	await api('POST', '/api/companion-releases/sync');
+	try {
+		await api('POST', '/api/companion-releases/sync');
+	} catch (err) {
+		if (!/: 502 /.test((err as Error).message)) throw err;
+		for (let i = 0; i < 60; i++) {
+			if (((await api('GET', '/api/companion-releases/rollout')).releases ?? []).length) return;
+			await new Promise((r) => setTimeout(r, 5000));
+		}
+		throw err;
+	}
 });
 
 const channels: Record<string, string> = {};
@@ -232,7 +245,7 @@ step('custom role', async () => {
 step('email settings', async () => {
 	await api('PUT', '/api/settings/email/smtp', {
 		host: 'smtp.fernhill-it.de', port: 587, secure: false, user: 'desk@fernhill-it.de', pass: 'not-a-real-password',
-		from: 'NeoDesk <desk@fernhill-it.de>', alert_email: 'it@fernhill-it.de', tlsVerify: true
+		from: 'NeoDesk <desk@fernhill-it.de>', alert_email: 'it@fernhill-it.de', tls_verify: true
 	});
 });
 
@@ -292,12 +305,13 @@ step('SIEM forwarding', async () => {
 	}
 });
 
+// lab-win-vm records nothing and shows no watermark: the remote viewer shots connect to it
 step('recording rules', async () => {
 	const orgs = unwrap(await api('GET', '/api/panel/org'));
 	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
 	await api('PUT', '/api/recordings/rules', { scope: 'server', scope_id: '', mode: 'on_request', watermark: 'on', retention_days: 90 });
 	await api('PUT', '/api/recordings/rules', { scope: 'org', scope_id: org('Pineapple Dental Clinic'), mode: 'always', watermark: 'on', retention_days: 365 });
-	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: '' });
+	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: 'off' });
 });
 
 step('saved report', async () => {
@@ -318,6 +332,61 @@ step('quick support feedback form', async () => {
 			{ kind: 'text', label: 'Anything you want to tell us?', required: false, long: true }
 		]
 	});
+});
+
+// Answers to the feedback form: quick support sessions of admin and mara.jensen (the
+// demo's only other account that may connect), each played through the app's routes
+// (redeem, device, Allow, end) from computers new to the server and answered as NeoDesk
+// Companion does. mara.jensen gets a password of this run to sign in with.
+step('quick support feedback', async () => {
+	const users = unwrap(await api('GET', '/api/users'));
+	const list: any[] = Array.isArray(users) ? users : users.users;
+	const own = { jar: [...jar], csrf };
+	const helpers: Record<string, { jar: [string, string][]; csrf: string }> = { admin: own };
+	for (const username of ['mara.jensen']) {
+		const u = list.find((x) => x.username === username);
+		if (!u) throw new Error(`no account ${username}`);
+		const password = `Shots-${crypto.randomUUID()}!x`;
+		jar.clear();
+		for (const [k, v] of own.jar) jar.set(k, v);
+		csrf = own.csrf;
+		await api('PATCH', `/api/users/${u.id}`, { password });
+		jar.clear();
+		csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
+		const r = await call('POST', '/api/auth/login', { username, password });
+		csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
+		helpers[username] = { jar: [...jar], csrf };
+	}
+	const app = (token: string, method: string, p: string, body?: unknown) => call(method, p, body, { Authorization: `Bearer ${token}` });
+	const sessions: [string, string, string, string, number, boolean, string][] = [
+		['admin', 'Paul Richter', '438120557', 'warehouse-pc', 5, true, ''],
+		['mara.jensen', 'Sofia Brandt', '438120562', 'design-imac', 4, false, 'VPN connects now, but the shared drive is still slow.'],
+		['admin', 'Jonas Keller', '438120571', 'accounts-02', 4, true, ''],
+		['mara.jensen', 'Anna Weber', '438120583', 'reception-01', 5, true, 'The printer works again. Thank you for the quick help!']
+	];
+	try {
+		for (const [helper, person, deviceId, hostname, stars, solved, text] of sessions) {
+			jar.clear();
+			for (const [k, v] of helpers[helper].jar) jar.set(k, v);
+			csrf = helpers[helper].csrf;
+			const email = person.toLowerCase().replace(' ', '.') + '@example.com';
+			const made = await api('POST', '/api/support/sessions', { name: person, email });
+			const token = (await call('POST', '/api/support/redeem', { code: made.code })).session_token;
+			await app(token, 'POST', '/api/support/session/device', { device_id: deviceId, uuid: crypto.randomUUID(), hostname, platform: 'Windows', version: '1.6.0' });
+			await app(token, 'POST', '/api/support/session/consent', { allowed: true });
+			await app(token, 'POST', '/api/support/session/end', {});
+			const form = (await app(token, 'GET', '/api/support/session/feedback')).form.questions as { id: string; kind: string }[];
+			const answers: Record<string, unknown> = {};
+			for (const q of form) answers[q.id] = q.kind === 'rating' ? stars : q.kind === 'yesno' ? solved : text || null;
+			await app(token, 'POST', '/api/support/session/feedback', { answers });
+		}
+	} finally {
+		jar.clear();
+		for (const [k, v] of own.jar) jar.set(k, v);
+		csrf = own.csrf;
+	}
+	// The computers joined the device list with their sessions; the answers stay without them
+	for (const [, , deviceId] of sessions) await api('DELETE', `/api/devices/${deviceId}?hard=true`);
 });
 
 // Tickets that computers opened, with the client API and their device tokens
@@ -352,6 +421,77 @@ step('tickets from computers', async () => {
 	await api('POST', `/api/tickets/${scannerId}/comments`, { body: 'Vendor driver 3.2 fixes E-42 on this model. Added it to the evening task for reception.', is_internal: true, internal: true });
 	await asComputer('900100001', 'POST', `/api/tickets/nd/${scannerId}/comments`, { body: 'Okay, I will leave it on tonight. Thank you!' });
 });
+
+// Hands a mail to the sample company's mail server (ndshots-mail, SMTP on ND_MAIL_SMTP,
+// default 127.0.0.1:25587), which the console reads over IMAP like any mailbox
+async function deliver(from: string, to: string, subject: string, text: string, opts: { headers?: string[]; png?: [string, string] } = {}) {
+	const [host, port] = (process.env.ND_MAIL_SMTP || '127.0.0.1:25587').split(':');
+	const boundary = 'nd-' + crypto.randomUUID();
+	const head = [`From: ${from}`, `To: ${to}`, `Subject: ${subject}`, `Date: ${new Date().toUTCString()}`, `Message-ID: <${crypto.randomUUID()}@${from.split('@')[1].replace('>', '')}>`, 'MIME-Version: 1.0', ...(opts.headers ?? [])];
+	const body = opts.png
+		? [`Content-Type: multipart/mixed; boundary="${boundary}"`, '', `--${boundary}`, 'Content-Type: text/plain; charset=utf-8', '', text, `--${boundary}`,
+			`Content-Type: image/png; name="${opts.png[0]}"`, 'Content-Transfer-Encoding: base64', `Content-Disposition: attachment; filename="${opts.png[0]}"`, '', opts.png[1], `--${boundary}--`]
+		: ['Content-Type: text/plain; charset=utf-8', '', text];
+	const data = [...head, ...body].join('\r\n').replace(/\r\n\./g, '\r\n..');
+	const sock = net.connect(Number(port), host);
+	let buf = '';
+	const reply = () => new Promise<string>((resolve, reject) => {
+		const check = () => {
+			const m = buf.match(/(^|\r\n)(\d{3}) [^\r\n]*\r\n$/);
+			if (m) { const r = buf; buf = ''; sock.off('data', on); resolve(r); }
+		};
+		const on = (d: Buffer) => { buf += d.toString(); check(); };
+		sock.on('data', on);
+		sock.once('error', reject);
+		check();
+	});
+	const send = async (line: string, want: string) => {
+		sock.write(line + '\r\n');
+		const r = await reply();
+		if (!r.startsWith(want)) throw new Error(`SMTP ${line.split(' ')[0]}: ${r.trim()}`);
+	};
+	await reply();
+	await send('HELO shots', '250');
+	await send(`MAIL FROM:<${from.replace(/.*</, '').replace('>', '')}>`, '250');
+	await send(`RCPT TO:<${to}>`, '250');
+	await send('DATA', '354');
+	await send(data + '\r\n.', '250');
+	await send('QUIT', '221');
+	sock.end();
+}
+
+// Tickets by email: the mailbox Support, a mail that opens a ticket with a photo, the staff
+// answer and a note, the sender's reply and an out-of-office mail that is left alone. Late:
+// the ticket would show in the ticket list pictures.
+step('tickets by mail', async () => {
+	const box = unwrap(await api('POST', '/api/integrations/mail-intake/mailboxes', {
+		name: 'Support', address: 'support@fernhill.example.org', host: 'mail.fernhill.example.org', port: 3993, security: 'tls', tls_verify: false,
+		username: 'support@fernhill.example.org', password: crypto.randomUUID(), folder: 'INBOX', enabled: true, confirm: true, priority: 'medium', category: 'general'
+	}));
+	const id = box.id ?? box.mailbox?.id;
+	const read = () => api('POST', `/api/integrations/mail-intake/mailboxes/${id}/run`);
+	// The first read only notes where the folder stands: mail that is there already stays
+	await read();
+	const sofia = 'Sofia Brandt <sofia.brandt@pineapple-dental.example.org>';
+	const title = 'X-ray viewer in treatment room 3 shows a black screen';
+	const photo = 'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAACv5IkSAAAAAXNSR0IArs4c6QAAAG5JREFUWIXt0rENACEQBMHlE6AACqAA+i+DAiiAAiiAAiiAAiiAAsjQA0+wkh2NNAjzfQIAAAAAAAAAAACA/2vZW+7pnqOzvXvv0W/H2tF71rfK/R5+Ewf2z6pqxQ4AAAAAAAAAAAAAAADgB3kA5gUFHpGqRaEAAAAASUVORK5CYII=';
+	await deliver(sofia, 'support@fernhill.example.org', title,
+		'Hello,\r\n\r\nsince this morning the X-ray viewer in treatment room 3 only shows a black screen after the logo. Restarting the computer did not help. I attached a photo of the screen.\r\n\r\nCould someone look at it before 2 pm? We have patients booked in that room all afternoon.\r\n\r\nThanks,\r\nSofia Brandt\r\nPineapple Dental Clinic',
+		{ png: ['room-3-screen.png', photo] });
+	await read();
+	const list = unwrap(await api('GET', '/api/tickets?search=' + encodeURIComponent('X-ray viewer')));
+	const ticket = (Array.isArray(list) ? list : list.tickets).find((t: any) => t.title === title);
+	if (!ticket) throw new Error('the mail opened no ticket');
+	await api('PATCH', `/api/tickets/${ticket.id}`, { status: 'in_progress', assigned_to: 'mara.jensen' });
+	const answer = unwrap(await api('POST', `/api/tickets/${ticket.id}/comments`, { body: "Hi Sofia, last night's update window put a new graphics driver on that computer. I'm rolling it back remotely." }));
+	const cid = answer.comment?.id ?? answer.id;
+	await api('PATCH', `/api/tickets/${ticket.id}/comments/${cid}`, { body: "Hi Sofia, last night's update window put a new graphics driver on that computer. I'm rolling it back remotely, so the viewer should start normally again. Could you open an X-ray and tell me whether the images show?" });
+	await api('POST', `/api/tickets/${ticket.id}/comments`, { body: 'Graphics driver 31.0.15 from the update window breaks the viewer. Held it back for room 3 until the vendor confirms a fix.', is_internal: true });
+	await deliver('Kai Lindqvist <kai.lindqvist@kestrel-freight.example.org>', 'support@fernhill.example.org', 'Out of office: back on Monday',
+		'I am out of the office until Monday and will answer your mail then.', { headers: ['Auto-Submitted: auto-replied'] });
+	await deliver(sofia, 'support@fernhill.example.org', `Re: [#${ticket.id}] ${title}`, "The images show again, thank you! I'll tell you if it happens again.\r\n\r\nSofia");
+	await read();
+}, true);
 
 step('saml', async () => {
 	// A made-up identity provider (shots/saml-idp.xml, a public certificate only), so the
@@ -388,8 +528,8 @@ step('companion pilot', async () => {
 await signIn();
 const only = process.argv.slice(2);
 let failed = 0;
-for (const [name, fn] of steps) {
-	if (only.length && !only.includes(name)) continue;
+for (const [name, fn, late] of steps) {
+	if (only.length ? !only.includes(name) : late) continue;
 	try {
 		await fn();
 		console.log('done', name);

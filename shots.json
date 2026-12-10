@@ -1,5 +1,5 @@
 {
-	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page, such as an enrollment string). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then, for the shots console behind its own HTTPS proxy (shots/README.md). The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
+	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page, such as an enrollment string). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default, and a script (init) that runs in the page before the page's own scripts. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then, for the shots console behind its own HTTPS proxy (shots/README.md). The remote-viewer shots use the viewer's dev mock of the shots console (shots/README.md).",
 	"base": "https://desk.fernhill-it.de",
 	"viewport": {
 		"width": 1280,
@@ -36,7 +36,11 @@
 					"POST",
 					"/api/setup-guide/hide"
 				]
-			]
+			],
+			"viewport": {
+				"width": 1440,
+				"height": 800
+			}
 		},
 		{
 			"name": "setup-guide",
@@ -420,11 +424,8 @@
 		},
 		{
 			"name": "silent-install",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=silent-install",
 			"steps": [
-				{
-					"click": "role=tab[name=\"Silent install\"]"
-				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
 				},
@@ -450,9 +451,6 @@
 					"waitFor": "role=button[name=\"Download installer\"]"
 				},
 				{
-					"scroll": "role=tablist"
-				},
-				{
 					"wait": 800
 				}
 			],
@@ -466,11 +464,8 @@
 		},
 		{
 			"name": "silent-install-rollout-token",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=silent-install",
 			"steps": [
-				{
-					"click": "role=tab[name=\"Silent install\"]"
-				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
 				},
@@ -490,15 +485,12 @@
 		},
 		{
 			"name": "companion-updates",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=companion",
 			"viewport": {
 				"width": 1280,
 				"height": 1000
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"NeoDesk Companion\"]"
-				},
 				{
 					"waitFor": "text=Automatic updates"
 				},
@@ -1078,26 +1070,8 @@
 		},
 		{
 			"name": "remote-viewer",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1112,30 +1086,13 @@
 					"label": "Session controls",
 					"side": "below"
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
 			"name": "remote-viewer-settings",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1148,34 +1105,17 @@
 				{
 					"wait": 800
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
 			"name": "remote-viewer-narrow-more",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"viewport": {
 				"width": 720,
 				"height": 800
 			},
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1188,7 +1128,49 @@
 				{
 					"wait": 800
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
+		},
+		{
+			"name": "quick-support-chat-viewer",
+			"path": "/remote/900100026",
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}",
+			"scale": 1.25,
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Disconnect\"]"
+				},
+				{
+					"wait": 6500
+				},
+				{
+					"click": "role=button[name=/^Chat/]"
+				},
+				{
+					"waitFor": "role=textbox[name=\"Type a message\"]"
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Type a message\"]",
+						"Hi, I can see your screen now. Which program shows the error?"
+					]
+				},
+				{
+					"press": [
+						"role=textbox[name=\"Type a message\"]",
+						"Enter"
+					]
+				},
+				{
+					"wait": 1200
+				}
+			],
+			"clip": {
+				"x": 640,
+				"y": 52,
+				"width": 640,
+				"height": 368
+			}
 		},
 		{
 			"name": "account",
@@ -1901,7 +1883,7 @@
 			"name": "devices-fields",
 			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31&sortBy=field.contract_end&sortOrder=asc",
 			"viewport": {
-				"width": 1440,
+				"width": 1600,
 				"height": 800
 			},
 			"steps": [
@@ -1912,10 +1894,10 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=true]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=true]"
 				},
 				{
 					"press": [
@@ -1932,7 +1914,7 @@
 			"name": "devices-fields-filter",
 			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31",
 			"viewport": {
-				"width": 1440,
+				"width": 1600,
 				"height": 800
 			},
 			"steps": [
@@ -1943,10 +1925,10 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=true]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=true]"
 				},
 				{
 					"press": [
@@ -1972,6 +1954,24 @@
 			"name": "devices-set-field",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2016,6 +2016,24 @@
 			},
 			"steps": [
 				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
 					"waitFor": "tbody tr"
 				},
 				{
@@ -2046,15 +2064,12 @@
 		},
 		{
 			"name": "enrollment-token-presets",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=tokens",
 			"viewport": {
 				"width": 1280,
 				"height": 900
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"Device tokens\"]"
-				},
 				{
 					"click": "role=button[name=\"Create token\"]"
 				},
@@ -2109,6 +2124,24 @@
 			"name": "devices-field-group",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2258,6 +2291,24 @@
 			"name": "maintenance-windows-start",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2415,7 +2466,7 @@
 				"x": 0,
 				"y": 0,
 				"width": 1440,
-				"height": 462
+				"height": 566
 			}
 		},
 		{
@@ -2461,10 +2512,10 @@
 			},
 			"steps": [
 				{
-					"waitFor": "text=No site"
+					"waitFor": ".dp-site >> role=button[name=\"Change…\"]"
 				},
 				{
-					"click": "text=No site >> xpath=.. >> role=button[name=\"Change…\"]"
+					"click": ".dp-site >> role=button[name=\"Change…\"]"
 				},
 				{
 					"waitFor": "role=dialog >> text=Site of"
@@ -2491,6 +2542,24 @@
 			},
 			"steps": [
 				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
 					"waitFor": "tbody tr"
 				},
 				{
@@ -2500,7 +2569,7 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Site\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Site\"][checked=false]"
 				},
 				{
 					"press": [
@@ -2537,15 +2606,12 @@
 		},
 		{
 			"name": "companion-pilot",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=companion",
 			"viewport": {
 				"width": 1280,
 				"height": 1400
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"NeoDesk Companion\"]"
-				},
 				{
 					"waitFor": "text=Companion update groups"
 				},
@@ -2585,8 +2651,12 @@
 			"name": "wazuh-connections",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "waitFor": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "scroll": "#wazuh-section" }
+				{
+					"waitFor": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"scroll": "#wazuh-section"
+				}
 			],
 			"clip": "#wazuh-section",
 			"pad": 12
@@ -2595,11 +2665,21 @@
 			"name": "wazuh-connection-test",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "click": "#wazuh-test button:has-text(\"Test connection\")" },
-				{ "waitFor": ".test-report" },
-				{ "click": ".test-report summary" },
-				{ "scroll": "#wazuh-test" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"click": "#wazuh-test button:has-text(\"Test connection\")"
+				},
+				{
+					"waitFor": ".test-report"
+				},
+				{
+					"click": ".test-report summary"
+				},
+				{
+					"scroll": "#wazuh-test"
+				}
 			],
 			"clip": "#wazuh-test",
 			"pad": 12
@@ -2608,9 +2688,15 @@
 			"name": "wazuh-pack",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "waitFor": "#wazuh-pack button:has-text(\"Remove pack\")" },
-				{ "scroll": "#wazuh-pack" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"waitFor": "#wazuh-pack button:has-text(\"Remove pack\")"
+				},
+				{
+					"scroll": "#wazuh-pack"
+				}
 			],
 			"clip": "#wazuh-pack",
 			"pad": 12
@@ -2618,12 +2704,26 @@
 		{
 			"name": "wazuh-event-settings",
 			"path": "/settings?tab=integrations#wazuh-section",
-			"viewport": { "width": 1280, "height": 1700 },
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			},
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "waitFor": "#wazuh-events pre" },
-				{ "replaceText": ["(?:/[^/\\s<>\\x22]+)+/wazuh/neodesk\\.json", "/var/lib/neodesk/wazuh/neodesk.json"] },
-				{ "scroll": "#wazuh-events" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"waitFor": "#wazuh-events pre"
+				},
+				{
+					"replaceText": [
+						"(?:/[^/\\s<>\\x22]+)+/wazuh/neodesk\\.json",
+						"/var/lib/neodesk/wazuh/neodesk.json"
+					]
+				},
+				{
+					"scroll": "#wazuh-events"
+				}
 			],
 			"clip": "#wazuh-events",
 			"pad": 12

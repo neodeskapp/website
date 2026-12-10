@@ -100,7 +100,7 @@ Regelliste sagt, für wie viele Geräte sie stummgeschaltet ist.
 **Stummschaltung aufheben** im Abschnitt **Für ein Gerät stummgeschaltet**
 unter der Liste beendet eine Stummschaltung früher.
 
-![Der Tab Alarmregeln mit Disk almost full, pausiert bis morgen 08:00, CPU running hot mit Ruhezeiten montags bis freitags von 22:00 bis 07:00, Computer offline für ein Gerät stummgeschaltet und diesem Gerät unter Für ein Gerät stummgeschaltet](shot:automation-snooze)
+![Der Tab Alarmregeln mit Lab server offline, pausiert bis morgen 08:00, und CPU running hot mit Ruhezeiten montags bis freitags von 22:00 bis 07:00](shot:automation-snooze)
 
 Regeln, die seit mehr als 30 Tagen aus sind, stehen in einem Hinweis über den
 Regeln, damit eine Regel, die jemand während eines Updates ausgeschaltet hat,

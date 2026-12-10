@@ -96,7 +96,7 @@ alerting for every other device; the rules list says for how many devices it
 is muted, and **Unmute** under **Muted for one device** below the list ends
 a mute early.
 
-![The Alert rules tab with Disk almost full paused until 08:00 tomorrow, CPU running hot with quiet hours from Monday to Friday, 22:00 to 07:00, Computer offline muted for one device, and that device listed under Muted for one device](shot:automation-snooze)
+![The Alert rules tab with Lab server offline paused until 08:00 tomorrow and CPU running hot with quiet hours from Monday to Friday, 22:00 to 07:00](shot:automation-snooze)
 
 Rules that have been off for more than 30 days are listed in a hint above the
 rules, so a rule someone turned off during an update doesn't stay off

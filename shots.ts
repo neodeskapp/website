@@ -47,6 +47,8 @@ interface Shot {
 	/** Only this element goes into the picture, with pad CSS pixels around it, or this box of the page */
 	clip?: string | Box;
 	pad?: number;
+	/** A script that runs in the page before its own, such as the demo devices the viewer's mock draws */
+	init?: string;
 }
 interface ShotsConfig {
 	base: string;
@@ -197,7 +199,7 @@ async function callApi(context: Context, calls: [string, string, unknown?][]) {
 	const page = await context.newPage();
 	await page.goto(BASE + '/api/auth/login-page');
 	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-		const { csrfToken } = await (await fetch('/api/auth/login-page')).json();
+		const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
 		for (const [method, p, body] of calls) {
 			const res = await fetch(p, {
 				method,
@@ -217,6 +219,7 @@ async function take(contexts: Record<number, Context>, shot: Shot, theme: string
 	if (shot.api?.length) await callApi(context, shot.api);
 	const page = await context.newPage();
 	if (shot.viewport) await page.setViewportSize(shot.viewport);
+	if (shot.init) await page.addInitScript(shot.init);
 	await page.goto(BASE + shot.path);
 	await page.waitForLoadState('load');
 	await page.waitForTimeout(1200);

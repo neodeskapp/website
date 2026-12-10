@@ -229,7 +229,7 @@ waits while a session is open.
 **Companion update groups** at the end of the **Companion** tab lets
 a few computers test a release before the rest get it.
 
-![Companion update groups with companion-v0.0.15 pinned for Pilot, no release pinned for Production, and the unassigned Companions on automatic updates](shot:companion-pilot) A Companion is in one
+![Companion update groups with companion-v0.0.18 pinned for Pilot, no release pinned for Production, and the unassigned Companions on automatic updates](shot:companion-pilot) A Companion is in one
 of three groups:
 
 - **Unassigned**, where every Companion starts: it takes the newest release

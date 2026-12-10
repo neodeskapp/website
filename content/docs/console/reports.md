@@ -50,7 +50,7 @@ need:
 The report shows below the list, with a line that says when it was generated
 and for which period. It is not kept until you save it.
 
-![A generated Devices report: 31 devices, how many are online, offline and banned, and a table of platforms](shot:reports-devices)
+![A generated Devices report: 30 devices, how many are online, offline and banned, and a table of platforms](shot:reports-devices)
 
 **Raw data (JSON)** under the report opens the data as the server sent it.
 

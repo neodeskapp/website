@@ -8,10 +8,15 @@ company Fernhill IT. To take them all again:
 
 ```sh
 shots/console.sh up ../neodesk            # build and start the console
-ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password \
-  ND_DEVICE_TOKENS=~/.cache/neodesk-shots/devices node shots/data.ts
-ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password node shots.ts $(node -e 'console.log(require("./shots.json").shots.map(s=>s.name).join(" "))')
-ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password node shots/home.ts
+export ND_ADMIN_PASSWORD_FILE=~/.cache/neodesk-shots/admin_password
+ND_DEVICE_TOKENS=~/.cache/neodesk-shots/devices node shots/data.ts
+late="settings-email-tickets mailbox mailbox-log ticket-by-mail ticket-comment-menu cdap-devices cdap-device"
+node shots.ts $(node -e 'const m=process.argv[1].split(" ");console.log(require("./shots.json").shots.map(s=>s.name).filter(n=>!m.includes(n)).join(" "))' "$late")
+# After the others: the mail's ticket would show in their lists, the IoT devices in Home's count
+node shots/data.ts 'tickets by mail'
+docker exec -d ndshots sh -c 'node /nd/cdap.cjs /stack/secrets/admin_password >/stack/logs/cdap.log 2>&1'
+node shots.ts $late
+node shots/home.ts
 shots/console.sh down
 ```
 
@@ -29,7 +34,14 @@ list, and some pictures of the docs are not in it (see below).
   runs Caddy with `Caddyfile` in the same network, so the console answers as
   `https://desk.fernhill-it.de` on 127.0.0.1:25443. `shots.json` maps that
   name there (`resolve`), so pages and links show the sample company's
-  address and nothing warns about HTTP.
+  address and nothing warns about HTTP. Two more hold the sample company's
+  mail: `ndshots-mail` (GreenMail) the mailbox the console reads over IMAP,
+  `ndshots-smtp` (Mailpit) the server it sends through, with STARTTLS and a
+  certificate of a CA made for this run that only the console trusts.
+  The console runs with `ND_DEV_MOCK_REMOTE=1`, so the browser viewer draws a
+  desktop for a seeded computer and the remote viewer shots need no client
+  (their `init` names the computer as the public demo does, for a Windows
+  desktop).
 - `data.ts` adds what the shots show through the console's API: the admin
   account's Formats (en-GB) and Clock (24-hour), so every shot reads as the
   docs' Formats rules ask whatever the browser's language, settings (time
@@ -37,11 +49,16 @@ list, and some pictures of the docs are not in it (see below).
   release, notification channels, webhooks, alert rules, network targets,
   fleet tasks, maintenance windows, device fields and their values, a custom
   role, sites, SIEM targets, recording rules, a saved report, the feedback
-  form, tickets that computers opened through the client API with their
+  form and four answers to it (quick support sessions played through the
+  app's routes), tickets that computers opened through the client API with their
   device tokens, SAML with a made-up identity provider (`saml-idp.xml`, a
   public certificate only), two shared address books and a Pilot pin of the
   imported Companion release. Run it once on a fresh console;
-  `node shots/data.ts <step> ...` runs only the named steps.
+  `node shots/data.ts <step> ...` runs only the named steps. The step
+  `tickets by mail` (the mailbox Support, a ticket opened by mail with
+  answers both ways) runs only when named, after the other shots.
+- `cdap.cjs` runs in the console's container and keeps two IoT devices of
+  Kestrel Freight on its IoT gateway, for the IoT device shots.
 - `home.ts` takes the console pictures of the home page.
 
 Every picture comes in light and dark from the same data and size. Look at
@@ -65,14 +82,8 @@ each new picture before you commit it.
   account named Sam Keller connects from the browser viewer, and the
   notification is cut out of a screen capture along its edge, once with
   Windows in light mode and once in dark mode.
-- The remote viewer shots need a NeoDesk client connected to the console
-  with the device ID in `shots.json` and its password in
-  `ND_DEVICE_PASSWORD`.
-- The IoT device shots need devices on the console's IoT gateway, the
-  tickets-by-mail shots a mailbox the console reads, the workflow shot a
-  saved workflow, and the quick support feedback shot answers from
-  NeoDesk Companion. The Sites shots other than `sites-list` need relay nodes.
-  These are not in `data.ts` yet.
+- The Sites shots other than `sites-list` and `sites-add-relay-node` need
+  relay nodes, which `data.ts` doesn't start yet.
 
 ## Wazuh screenshots
 

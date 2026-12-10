@@ -359,7 +359,7 @@ attempts, HTTP status, time and duration, kept for 30 days. A click on a row
 shows the body as sent, the receiver's answer, the error and the next attempt,
 and **Redeliver** sends it again within a few seconds.
 
-![The delivery log of a webhook with a delivered test and a failed delivery of Ticket created, answered with 410](shot:settings-integrations-log)
+![The delivery log of a webhook with six deliveries of Ticket created and Ticket commented waiting for the next attempt, and two failed tests](shot:settings-integrations-log)
 
 ## Retries and switching off
 

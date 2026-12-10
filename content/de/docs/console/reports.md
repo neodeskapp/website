@@ -50,7 +50,7 @@ Bericht, den du brauchst, auf **Erstellen**:
 Der Bericht erscheint unter der Liste, mit einer Zeile, wann er erstellt wurde
 und für welchen Zeitraum. Er wird erst aufbewahrt, wenn du ihn speicherst.
 
-![Ein erstellter Bericht zu Geräten: 31 Geräte, wie viele online, offline und gesperrt sind, und eine Tabelle der Plattformen](shot:reports-devices)
+![Ein erstellter Bericht zu Geräten: 30 Geräte, wie viele online, offline und gesperrt sind, und eine Tabelle der Plattformen](shot:reports-devices)
 
 **Rohdaten (JSON)** unter dem Bericht zeigt die Daten so, wie der Server sie
 geschickt hat.

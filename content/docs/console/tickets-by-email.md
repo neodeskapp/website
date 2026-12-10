@@ -162,7 +162,7 @@ none of the checks caught.
 mailbox read and the mails sent to the people who wrote in: when, the subject
 with who sent or got it, the result with a link to its ticket, and details.
 
-![The Recent mails log of the mailbox: a reply added as a comment, an out-of-office mail left alone, three mails sent about ticket 10 and the mail that opened it](shot:mailbox-log)
+![The Recent mails log of the mailbox: a reply added as a comment, an out-of-office mail left alone, three mails sent about ticket 13 and the mail that opened it](shot:mailbox-log)
 
 | Result | What it means |
 |---|---|

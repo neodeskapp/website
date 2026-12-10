@@ -375,7 +375,7 @@ eine Zeile zeigt den gesendeten Inhalt, die Antwort des Empfängers, den Fehler
 und den nächsten Versuch, und **Erneut zustellen** schickt die Zustellung in
 wenigen Sekunden noch einmal.
 
-![Das Zustellprotokoll eines Webhooks mit einem zugestellten Test und einer fehlgeschlagenen Zustellung von Ticket erstellt, beantwortet mit 410](shot:settings-integrations-log)
+![Das Zustellprotokoll eines Webhooks mit sechs Zustellungen von Ticket erstellt und Ticket kommentiert, die auf den nächsten Versuch warten, und zwei fehlgeschlagenen Tests](shot:settings-integrations-log)
 
 ## Wiederholungen und Ausschalten {#retries-and-switching-off}
 
