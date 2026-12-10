@@ -57,7 +57,7 @@ A server that can't reach packages.wazuh.com names its packages itself in `<data
 
 The **Agent rollout** block on the connection page keeps an agent on every device that should have one. It is off until you switch it on.
 
-![The agent rollout block of a Wazuh connection: on, its last run, the devices not in the rollout, and the settings for devices, version, groups and the manager address](https://img.rath.li/neodeskapp/website/docs-wazuh/rollout-light-834b4440.png "1342x1532")
+![The agent rollout block of a Wazuh connection: on, its last run, the devices not in the rollout, and the settings for devices, version, groups and the manager address](https://img.rath.li/neodeskapp/website/docs-wazuh/rollout-light-76719bb7.png "1342x1532")
 
 | Setting | What it does |
 |---|---|
