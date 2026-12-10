@@ -338,7 +338,7 @@ sudo -u postgres dropuser neodesk
 Willst du eigene Änderungen betreiben, baue den Server aus einem Checkout:
 
 ```bash
-git clone https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
 cd neodesk
 sudo ./install/neodesk.sh --from-source
 ```
@@ -346,6 +346,13 @@ sudo ./install/neodesk.sh --from-source
 Wähle im Menü **Fresh installation** oder ergänze `--auto`. `--from-source`
 baut die Web-App mit npm, baut sie in den Server ein und kompiliert den Server
 mit Go. Siehe die Voraussetzungen oben.
+
+Der Checkout enthält das gemeinsame UI-Kit, das Submodul `web-ui/kit`. Nach
+einem `git pull` holst du es nach, bevor du wieder baust:
+
+```bash
+git submodule update --init web-ui/kit
+```
 
 ## Nächste Schritte {#next-steps}
 
