@@ -49,7 +49,7 @@ Eine Änderung gilt ab dem nächsten Ereignis; nichts startet neu. Das Einschalt
 | `client.file_transfer` | Eine Dateiübertragung endete: fertig, fehlgeschlagen oder abgebrochen, mit den Dateien und Bytes, die der Computer selbst gelesen oder geschrieben hat. |
 | `client.terminal.opened`, `client.terminal.closed` | Ein Terminal wurde geöffnet oder geschlossen. |
 | `client.elevation` | Der Anrufer hat verlangt, die App mit Administratorrechten auszuführen. |
-| `client.unattended_changed` | Das dauerhafte Passwort wurde gesetzt, geändert oder entfernt (nie das Passwort selbst), oder es hat sich geändert, wie der Computer Sitzungen annimmt. |
+| `client.unattended_changed` | Das dauerhafte Passwort wurde gesetzt, geändert oder entfernt (nie das Passwort selbst), oder es hat sich geändert, wie der Computer Sitzungen annimmt. Auch wenn ein Administrator die Entscheidung des Servers zum Zugriff ohne Nachfrage mit `neodesk --clear-unattended-access` aufhebt, steht das hier, als `server_decision` entfernt. |
 | `client.server_changed` | Der ID-, Relay- oder API-Server des Computers hat sich geändert, mit dem alten und dem neuen Server. |
 | `client.audit_changed` | Eine der beiden Einstellungen oben hat sich geändert. |
 | `client.service.started`, `client.service.stopped` | Der NeoDesk-Dienst wurde gestartet oder beendet, mit der Version der App. |

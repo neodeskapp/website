@@ -50,7 +50,7 @@ A change applies to the next event; nothing restarts. Switching the file on is i
 | `client.file_transfer` | A file transfer ended: done, failed or cancelled, with the files and bytes the computer itself read or wrote. |
 | `client.terminal.opened`, `client.terminal.closed` | A terminal was opened or closed. |
 | `client.elevation` | The caller asked to run the app with administrator rights. |
-| `client.unattended_changed` | The permanent password was set, changed or removed (never the password itself), or how the computer accepts sessions changed. |
+| `client.unattended_changed` | The permanent password was set, changed or removed (never the password itself), or how the computer accepts sessions changed. An administrator clearing the server's unattended access decision with `neodesk --clear-unattended-access` is written here too, as `server_decision` removed. |
 | `client.server_changed` | The ID, relay or API server the computer uses changed, with the old and the new server. |
 | `client.audit_changed` | One of the two settings above changed. |
 | `client.service.started`, `client.service.stopped` | The NeoDesk service started or stopped, with the app's version. |
