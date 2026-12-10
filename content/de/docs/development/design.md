@@ -31,11 +31,14 @@ Das Logo, seine Farben und der Ton stehen auf der Seite
   Großbuchstaben mit Sperrung.
 - Keine Pillen, Badges oder Chips, und keine Karten in Karten. Schlichter Text
   auf dem Hintergrund, Linien zwischen Zeilen.
-- Keine Verläufe, keine Unschärfe, kein Leuchten und keine Schatten zur Zierde.
-  Nur was schwebt, etwa Menüs und Dialoge, wirft einen Schatten.
-- Ecken von 2 bis 4 px, auch bei Schaltflächen.
-- Eine Hauptaktion pro Ansicht. Alles andere ist eine schlichte Schaltfläche
-  oder ein Link.
+- Keine Verläufe, keine Unschärfe, kein Leuchten und keine Schatten. Was über
+  der Seite schwebt, etwa Menüs und Dialoge, hat eine dünne Linie drumherum.
+- Eine Eckengröße, 4 px, für alles, was Ecken hat.
+- Eine Hauptaktion pro Ansicht, gefüllt. Jede andere Aktion ist eine
+  Textschaltfläche in der Akzentfarbe oder ein Link.
+- Ein Feldstil für jedes Eingabefeld, jede Auswahlliste und jedes Suchfeld.
+- Beschriftungen, Zeilentitel und Tabellenköpfe sind medium, Titel und
+  Abschnittsüberschriften halbfett.
 - Festbreitenschrift nur für das, was man kopiert: Befehle, IDs, Adressen.
 - Eine Spalte, eine linke Kante.
 - Keine nachgebaute Oberfläche und keine Füllbilder. Zeig die Konsole mit

@@ -1,6 +1,6 @@
 ---
 title: Design-Tokens
-description: Die Farben der Konsole in hell und dunkel, Schriftgrößen, die Abstandsstufen, Ecken, Schatten, Bewegung, Ebenen und die Größen von Bedienelementen.
+description: Die Farben der Konsole in hell und dunkel, Schriftgrößen, die Abstandsstufen, Ecken, Linien, Bewegung, Ebenen und die Größen von Bedienelementen.
 order: 1
 ---
 
@@ -80,10 +80,14 @@ Abstände gibt es in Stufen von 4 px:
 
 ::: preview space
 
-## Form, Schatten und Bewegung {#shape-shadow-and-motion}
+## Ecken, Linien und Bewegung {#shape-shadow-and-motion}
 
-- `--radius` ist 4 px, `--radius-sm` 3 px.
-- Nur was schwebt, wirft einen Schatten: `--shadow-float`.
+- `--radius` ist 4 px, die eine Ecke für Bedienelemente, Zeilen, Tags, Menüs,
+  Dialoge und Sheets. Was rund ist, etwa Statuspunkte, bleibt rund.
+- Nichts wirft einen Schatten. Ein Menü, Dialog, Sheet oder Toast hat eine
+  Linie drumherum, `--float-line`; Dialoge und Sheets dunkeln die Seite
+  dahinter ab. Die Speicherleiste eines geänderten Formulars ist eine Linie
+  darüber quer über die Seite, `--bar-line`.
 - Bewegung gibt es nur bei Zustandswechseln: `--motion`, 120 ms, und 0 ms,
   wenn jemand weniger Bewegung eingestellt hat.
 
@@ -97,6 +101,10 @@ Abstände gibt es in Stufen von 4 px:
 | `--control-h-sm` | 30 px | Die kleine Größe für dichte Zeilen: Zeilenaktionen, Seitenwechsel |
 | `--control-pad-x` | 12 px | Seitlicher Innenabstand einer Schaltfläche |
 | `--control-weight` | 500 | Die Stärke der Beschriftung jeder Schaltfläche, Menüschaltfläche, jedes Segments und Tabs |
+| `--strong` | 500 | Beschriftungen, Zeilentitel, Namen von Einstellungen und Tabellenköpfe |
+| `--field-line` | `--border` | Der Rahmen jedes Eingabefelds, jeder Auswahlliste, jedes Textbereichs und Suchfelds |
+| `--btn-ink` | `--accent` | Textschaltflächen; die Hauptschaltfläche ist mit `--btn-primary-bg` gefüllt |
+| `--tab-mark` | Textfarbe, 2 px | Die Linie unter dem offenen Tab und dem gewählten Filter |
 | `--icon-btn-size` | 30 px | Das Quadrat einer Schaltfläche nur mit Icon |
 | `--icon-btn-glyph` | 20 px | Ihr Icon |
 | `--check-size` | 16 px | Kontrollkästchen und Optionsfelder |

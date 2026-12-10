@@ -1,6 +1,6 @@
 ---
 title: Design tokens
-description: The console's colours in light and dark, type sizes, the space scale, corners, shadows, motion, layers and the sizes of controls and rows.
+description: The console's colours in light and dark, type sizes, the space scale, corners, lines, motion, layers and the sizes of controls and rows.
 order: 1
 icon: tune
 ---
@@ -80,10 +80,13 @@ Space comes in 4 px steps:
 
 ::: preview space
 
-## Shape, shadow and motion
+## Corners, lines and motion {#shape-shadow-and-motion}
 
-- `--radius` is 4 px, `--radius-sm` 3 px.
-- Only floating things cast a shadow: `--shadow-float`.
+- `--radius` is 4 px, the one corner for controls, rows, tags, menus, dialogs
+  and sheets. Round things such as status dots stay round.
+- Nothing casts a shadow. A menu, dialog, sheet or toast has a line around it,
+  `--float-line`; dialogs and sheets dim the page behind them. A changed form's
+  save bar is a line above it across the page, `--bar-line`.
 - Motion is for state changes only: `--motion`, 120 ms, and 0 ms when the
   reader asks for reduced motion.
 
@@ -97,6 +100,10 @@ Space comes in 4 px steps:
 | `--control-h-sm` | 30 px | The small size for dense rows: row actions, pagination |
 | `--control-pad-x` | 12 px | Side padding of a button |
 | `--control-weight` | 500 | The label weight of every button, menu button, segment and tab |
+| `--strong` | 500 | Labels, row titles, setting names and table headings |
+| `--field-line` | `--border` | The outline of every input, select, text area and search field |
+| `--btn-ink` | `--accent` | Text buttons; the primary button is filled with `--btn-primary-bg` |
+| `--tab-mark` | ink, 2 px | The line under the open tab and the chosen filter |
 | `--icon-btn-size` | 30 px | The square of an icon-only button |
 | `--icon-btn-glyph` | 20 px | Its glyph |
 | `--check-size` | 16 px | Checkboxes and radios |

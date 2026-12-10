@@ -13,10 +13,10 @@ und sich verhält wie die anderen.
 
 | Komponente | Wofür |
 |---|---|
-| `Button` | Jede Schaltfläche. Eine Hauptschaltfläche pro Ansicht, gefüllt; sonst secondary als Standard, eine Textschaltfläche ohne Rahmen; ghost; danger für die Antwort eines Dialogs; danger-quiet für eine zerstörende Aktion auf der Seite; link für eine Aktion im Fließtext. Zwei Größen, normal und klein. |
+| `Button` | Jede Schaltfläche. Eine Hauptschaltfläche pro Ansicht, gefüllt; sonst secondary als Standard, eine Textschaltfläche in der Akzentfarbe ohne Rahmen; ghost; danger für die Antwort eines Dialogs; danger-quiet für eine zerstörende Aktion auf der Seite; link für eine Aktion im Fließtext. Zwei Größen, normal und klein. |
 | `IconButton` | Ein Icon ohne Beschriftung, nur für Schließen, das Zeilenmenü, Kopieren und den Pfeil zum Aufklappen. Seine Beschriftung wird der Name für Screenreader. |
 | `MenuButton`, `Menu`, `MenuItem`, `MenuDivider` | Ein kleines Menü hinter einer Schaltfläche mit Pfeil, oder das Zeilenmenü. Pfeiltasten bewegen, Pos1 und Ende springen, ein Buchstabe springt zum nächsten Eintrag damit. |
-| `SegmentedFilter` | Filter für die Ansicht: Zustandsfilter über einer Liste, Liste oder Raster, Zeiträume. |
+| `SegmentedFilter` | Filter für die Ansicht: Zustandsfilter über einer Liste, Liste oder Raster, Zeiträume. Der gewählte ist unterstrichen wie der offene Tab. |
 | `Tabs` | Teile einer Sache, etwa eines Detailbereichs oder einer Einstellungsseite. |
 
 ::: preview buttons
@@ -29,7 +29,7 @@ und sich verhält wie die anderen.
 | `Input`, `Textarea`, `Select` | Text und Auswahl in einem `Field`. Eingabefelder gibt es in Breiten: kurz für Ports und Zahlen, mittel für Namen, host für Adressen. |
 | `Checkbox`, `Switch`, `Radio`, `ChoiceList` | An und aus, und eins von wenigen. Ein Schalter ist ein Kontrollkästchen mit derselben Tastatur: Leertaste schaltet. Die ganze Beschriftung ist die Klickfläche. |
 | `FormSection` | Eine benannte Gruppe von Feldern in einem Sheet oder Dialog. |
-| `SaveBar` | Das Ende eines Formulars: seine Statuszeile und die eine Schaltfläche zum Speichern. |
+| `SaveBar` | Das Ende eines Formulars: seine Statuszeile und die eine Schaltfläche zum Speichern, unter einer Linie quer über die Seite, nie in einem Kasten. |
 | `SearchField` | Ein Suchfeld mit Icon vorn; seine Beschriftung ist Pflicht. |
 
 ::: preview forms
@@ -55,7 +55,7 @@ und sich verhält wie die anderen.
 |---|---|
 | `Status` | Ein Zeichen und ein Wort für einen Zustand. Jeder Ton hat seine eigene Form, Farbe ist also nie der einzige Hinweis. |
 | `Presence` | Der Status einer Person: online, abwesend, beschäftigt, offline. |
-| `Tag`, `TagSet` | Ein Wert aus einer Menge, oder Tags, die Leute setzen: ein ruhiges Zeichen, ein Hauch der Textfarbe, 3 px Ecken, nie eine Pille, nie je Wert eingefärbt. |
+| `Tag`, `TagSet` | Ein Wert aus einer Menge, oder Tags, die Leute setzen: ein ruhiges Zeichen, ein Hauch der Textfarbe, 4 px Ecken, nie eine Pille, nie je Wert eingefärbt. |
 | `Avatar` | Ein Profilbild oder Initialen in einem festen Kasten mit 4 px Ecken, nie rund. |
 | `Meter` | Der Anteil an einer Grenze, immer mit der Zahl als Text. |
 
@@ -65,7 +65,7 @@ und sich verhält wie die anderen.
 
 | Komponente | Wofür |
 |---|---|
-| `Notice` | Eine Meldung, die auf einer Seite oder in einem Sheet auffallen muss: eine Linie am Anfang in der Farbe ihres Tons, kein Kasten. |
+| `Notice` | Eine Meldung, die auf einer Seite oder in einem Sheet auffallen muss: eine Marke in der Farbe ihres Tons und der Satz, direkt auf der Seite. Kein Hintergrund, kein Rahmen, keine Linie am Rand. |
 | `Toast` | Eine kurze Meldung nach einer Aktion, angezeigt von `ToastHost`. |
 | `Dialog` | Bestätigungen, eine Frage, eine Abfrage mit einem bis drei Feldern, alles, was blockieren muss. |
 | `Sheet` | Ein Seitenpanel, um etwas mit mehr als ein paar Feldern anzulegen oder zu bearbeiten, und für die Details eines Eintrags. |

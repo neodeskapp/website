@@ -142,7 +142,7 @@ const S: Record<string, ElementStrings> = {
 			'No pills, badges or counters in bubbles. A status is a word with a small mark.',
 			'Sentence case everywhere, no upper-case or letter-spaced labels.',
 			'No icon before headings, tabs or ordinary buttons. Icons only where they help scanning: the operating system, the row menu, close, and the chevron on rows that open something.',
-			'No gradients, blur, glow, shadows on flat things or load animations. Motion only for a change of state, at most 150 ms.',
+			'No gradients, blur, glow, shadows or load animations. A layer over the page has a thin line around it. Motion only for a change of state, at most 150 ms.',
 			'Every action says that it worked, or why it failed, near where people acted.'
 		],
 		shapeTitle: 'Spacing, size and shape',
@@ -150,8 +150,7 @@ const S: Record<string, ElementStrings> = {
 		head: { token: 'Token', value: 'Value', use: 'Use' },
 		shape: [
 			['--space-1 to --space-7', '4, 8, 12, 16, 24, 32, 48 px', 'All spacing'],
-			['--radius', '4 px', 'Buttons, fields, dialogs, menus, screenshots'],
-			['--radius-sm', '3 px', 'Tags'],
+			['--radius', '4 px', 'Every corner: buttons, fields, tags, menus, dialogs, screenshots'],
 			['--control-h', '36 px, 44 px on touch', 'Buttons, fields, selects, filters'],
 			['--control-h-sm', '30 px, 44 px on touch', 'Small buttons in table rows and pagination'],
 			['--row-h', '44 px, 48 px on touch', 'Rows of lists, tables, menus and the navigation'],
@@ -161,7 +160,7 @@ const S: Record<string, ElementStrings> = {
 		],
 		buttons: {
 			title: 'Buttons',
-			lead: 'A plain button has an outline and the page\'s background. The primary button takes the accent. Its label says what happens.',
+			lead: 'A plain button is text in the accent colour, without a frame, so it reads as something to press. The primary button is filled with the accent. Its label says what happens.',
 			primary: 'Save sign-in settings',
 			plain: 'Export',
 			cancel: 'Cancel',
@@ -208,8 +207,8 @@ const S: Record<string, ElementStrings> = {
 			segmentsLabel: 'Status',
 			tabs: ['Overview', 'Sessions', 'Settings'],
 			rules: [
-				'The selected segment has the accent outline and a light tint of it, not a solid fill.',
-				'The selected tab is underlined in the accent. Tabs carry no icons and no counts.',
+				'The selected segment is underlined like the open tab, in the text colour. There is no box around the filter.',
+				'The open tab is underlined in the text colour. Tabs carry no icons.',
 				'When the views are separate tasks, such as settings, they become pages with their own address instead of tabs.'
 			]
 		},
@@ -289,7 +288,7 @@ const S: Record<string, ElementStrings> = {
 		},
 		floating: {
 			title: 'Menus, dialogs and sheets',
-			lead: 'Only things that float above the page get a shadow: menus, dialogs and side sheets.',
+			lead: 'Menus, dialogs and side sheets float above the page. They have a thin line around them and no shadow; dialogs and sheets dim the page behind them.',
 			dialogTitle: 'Regenerate the server key?',
 			dialogText: 'Every client stops connecting until it gets the new key.',
 			cancel: 'Cancel',
@@ -323,7 +322,7 @@ const S: Record<string, ElementStrings> = {
 			'Keine Pillen, Badges oder Zahlen in Blasen. Ein Status ist ein Wort mit einer kleinen Marke.',
 			'Normale Satzschreibung überall, keine Beschriftungen in Großbuchstaben oder gesperrt.',
 			'Kein Symbol vor Überschriften, Tabs oder normalen Schaltflächen. Symbole nur, wo sie beim Überfliegen helfen: das Betriebssystem, das Zeilenmenü, Schließen und der Pfeil an Zeilen, die etwas öffnen.',
-			'Keine Verläufe, Unschärfe, Leuchten, Schatten auf flachen Dingen oder Ladeanimationen. Bewegung nur bei einem Zustandswechsel, höchstens 150 ms.',
+			'Keine Verläufe, Unschärfe, Leuchten, Schatten oder Ladeanimationen. Was über der Seite liegt, hat eine dünne Linie drumherum. Bewegung nur bei einem Zustandswechsel, höchstens 150 ms.',
 			'Jede Aktion sagt, dass sie geklappt hat oder warum nicht, nah an der Stelle, wo man gehandelt hat.'
 		],
 		shapeTitle: 'Abstände, Größe und Form',
@@ -331,8 +330,7 @@ const S: Record<string, ElementStrings> = {
 		head: { token: 'Token', value: 'Wert', use: 'Wofür' },
 		shape: [
 			['--space-1 bis --space-7', '4, 8, 12, 16, 24, 32, 48 px', 'Alle Abstände'],
-			['--radius', '4 px', 'Schaltflächen, Felder, Dialoge, Menüs, Screenshots'],
-			['--radius-sm', '3 px', 'Tags'],
+			['--radius', '4 px', 'Jede Ecke: Schaltflächen, Felder, Tags, Menüs, Dialoge, Screenshots'],
 			['--control-h', '36 px, 44 px bei Touch', 'Schaltflächen, Felder, Auswahlen, Filter'],
 			['--control-h-sm', '30 px, 44 px bei Touch', 'Kleine Schaltflächen in Tabellenzeilen und Seitenwechsel'],
 			['--row-h', '44 px, 48 px bei Touch', 'Zeilen von Listen, Tabellen, Menüs und der Navigation'],
@@ -342,7 +340,7 @@ const S: Record<string, ElementStrings> = {
 		],
 		buttons: {
 			title: 'Schaltflächen',
-			lead: 'Eine einfache Schaltfläche hat eine Kontur und den Hintergrund der Seite. Die Hauptschaltfläche trägt den Akzent. Ihre Beschriftung sagt, was passiert.',
+			lead: 'Eine einfache Schaltfläche ist Text in der Akzentfarbe, ohne Rahmen, damit man sieht, dass man sie drücken kann. Die Hauptschaltfläche ist mit dem Akzent gefüllt. Ihre Beschriftung sagt, was passiert.',
 			primary: 'Anmeldeeinstellungen speichern',
 			plain: 'Exportieren',
 			cancel: 'Abbrechen',
@@ -389,8 +387,8 @@ const S: Record<string, ElementStrings> = {
 			segmentsLabel: 'Status',
 			tabs: ['Übersicht', 'Sitzungen', 'Einstellungen'],
 			rules: [
-				'Das gewählte Segment hat die Akzentkontur und einen hellen Hauch davon, keine volle Füllung.',
-				'Der gewählte Tab ist im Akzent unterstrichen. Tabs tragen keine Symbole und keine Zahlen.',
+				'Das gewählte Segment ist unterstrichen wie der offene Tab, in der Textfarbe. Um den Filter steht kein Kasten.',
+				'Der offene Tab ist in der Textfarbe unterstrichen. Tabs tragen keine Symbole.',
 				'Sind die Ansichten getrennte Aufgaben, etwa Einstellungen, werden sie Seiten mit eigener Adresse statt Tabs.'
 			]
 		},
@@ -470,7 +468,7 @@ const S: Record<string, ElementStrings> = {
 		},
 		floating: {
 			title: 'Menüs, Dialoge und Seitenleisten',
-			lead: 'Nur was über der Seite schwebt, bekommt einen Schatten: Menüs, Dialoge und Seitenleisten.',
+			lead: 'Menüs, Dialoge und Seitenleisten liegen über der Seite. Sie haben eine dünne Linie drumherum und keinen Schatten; Dialoge und Seitenleisten dunkeln die Seite dahinter ab.',
 			dialogTitle: 'Serverschlüssel neu erzeugen?',
 			dialogText: 'Jeder Client verbindet sich nicht mehr, bis er den neuen Schlüssel hat.',
 			cancel: 'Abbrechen',
