@@ -294,12 +294,13 @@ step('SIEM forwarding', async () => {
 	}
 });
 
+// lab-win-vm records nothing and shows no watermark: the remote viewer shots connect to it
 step('recording rules', async () => {
 	const orgs = unwrap(await api('GET', '/api/panel/org'));
 	const org = (name: string) => String((orgs.organizations ?? orgs).find((o: any) => o.name === name)?.id ?? '');
 	await api('PUT', '/api/recordings/rules', { scope: 'server', scope_id: '', mode: 'on_request', watermark: 'on', retention_days: 90 });
 	await api('PUT', '/api/recordings/rules', { scope: 'org', scope_id: org('Pineapple Dental Clinic'), mode: 'always', watermark: 'on', retention_days: 365 });
-	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: '' });
+	await api('PUT', '/api/recordings/rules', { scope: 'device', scope_id: '900100026', mode: 'off', watermark: 'off' });
 });
 
 step('saved report', async () => {
@@ -458,6 +459,8 @@ step('tickets by mail', async () => {
 	}));
 	const id = box.id ?? box.mailbox?.id;
 	const read = () => api('POST', `/api/integrations/mail-intake/mailboxes/${id}/run`);
+	// The first read only notes where the folder stands: mail that is there already stays
+	await read();
 	const sofia = 'Sofia Brandt <sofia.brandt@pineapple-dental.example.org>';
 	const title = 'X-ray viewer in treatment room 3 shows a black screen';
 	const photo = 'iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAIAAACv5IkSAAAAAXNSR0IArs4c6QAAAG5JREFUWIXt0rENACEQBMHlE6AACqAA+i+DAiiAAiiAAiiAAiiAAsjQA0+wkh2NNAjzfQIAAAAAAAAAAACA/2vZW+7pnqOzvXvv0W/H2tF71rfK/R5+Ewf2z6pqxQ4AAAAAAAAAAAAAAADgB3kA5gUFHpGqRaEAAAAASUVORK5CYII=';

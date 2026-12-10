@@ -1,5 +1,5 @@
 {
-	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page, such as an enrollment string). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then, for the shots console behind its own HTTPS proxy (shots/README.md). The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
+	"about": "The console screenshots of the docs. node shots.ts takes each one in light and dark and writes content/screenshots/<name>-<theme>.png. A step is one of: click, fill [target, value], select [target, option label], press [target, key], upload [target, file under the website folder], scroll (into view), hover, waitFor, wait (ms), clickIf (click when the target is there), reload, replaceText [pattern, replacement] (puts a placeholder over a secret in the page, such as an enrollment string). A shot may make API requests as the signed-in account before its page opens (api: [method, path, body]), use its own device scale (scale), and take only one element with pad CSS pixels around it (clip as a selector, pad) or a box of the page (clip as {x, y, width, height}). Targets are Playwright selectors. A fill value env:NAME is taken from the environment variable NAME, for passwords. An annotation is a box or an arrow on a target with a short label placed above, below or to the left of it (side), or a mask that hides the target, such as a QR code, behind its label. A shot may set its own viewport, for a page that needs more width than the default, and a script (init) that runs in the page before the page's own scripts. \"resolve\" maps host names to the addresses the browser reaches them at (Chromium host resolver rules), and certificate errors are ignored then, for the shots console behind its own HTTPS proxy (shots/README.md). The remote-viewer shots need a NeoDesk client with that ID connected to the console, and its password in ND_DEVICE_PASSWORD.",
 	"base": "https://desk.fernhill-it.de",
 	"viewport": {
 		"width": 1280,
@@ -1066,26 +1066,8 @@
 		},
 		{
 			"name": "remote-viewer",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1100,30 +1082,13 @@
 					"label": "Session controls",
 					"side": "below"
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
 			"name": "remote-viewer-settings",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1136,34 +1101,17 @@
 				{
 					"wait": 800
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
 			"name": "remote-viewer-narrow-more",
-			"path": "/remote/session/360430107",
+			"path": "/remote/900100026",
 			"viewport": {
 				"width": 720,
 				"height": 800
 			},
 			"steps": [
-				{
-					"wait": 8000
-				},
-				{
-					"waitFor": "input[type=password]"
-				},
-				{
-					"fill": [
-						"input[type=password]",
-						"env:ND_DEVICE_PASSWORD"
-					]
-				},
-				{
-					"press": [
-						"input[type=password]",
-						"Enter"
-					]
-				},
 				{
 					"waitFor": "role=button[name=\"Disconnect\"]"
 				},
@@ -1176,7 +1124,8 @@
 				{
 					"wait": 800
 				}
-			]
+			],
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
 			"name": "account",
