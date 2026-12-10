@@ -130,7 +130,7 @@ try {
 			if (pic.api) {
 				// From the page, so the requests take the browser's host resolver rules
 				await page.evaluate(async (calls: [string, string][]) => {
-					const { csrfToken } = await (await fetch('/api/auth/login-page')).json();
+					const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
 					for (const [method, p] of calls) await fetch(p, { method, headers: { 'X-CSRF-Token': csrfToken, 'Content-Type': 'application/json' }, body: '{}' });
 				}, pic.api);
 			}

@@ -420,11 +420,8 @@
 		},
 		{
 			"name": "silent-install",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=silent-install",
 			"steps": [
-				{
-					"click": "role=tab[name=\"Silent install\"]"
-				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
 				},
@@ -450,9 +447,6 @@
 					"waitFor": "role=button[name=\"Download installer\"]"
 				},
 				{
-					"scroll": "role=tablist"
-				},
-				{
 					"wait": 800
 				}
 			],
@@ -466,11 +460,8 @@
 		},
 		{
 			"name": "silent-install-rollout-token",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=silent-install",
 			"steps": [
-				{
-					"click": "role=tab[name=\"Silent install\"]"
-				},
 				{
 					"waitFor": "role=button[name=\"Create rollout token\"]"
 				},
@@ -490,15 +481,12 @@
 		},
 		{
 			"name": "companion-updates",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=companion",
 			"viewport": {
 				"width": 1280,
 				"height": 1000
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"NeoDesk Companion\"]"
-				},
 				{
 					"waitFor": "text=Automatic updates"
 				},
@@ -2046,15 +2034,12 @@
 		},
 		{
 			"name": "enrollment-token-presets",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=tokens",
 			"viewport": {
 				"width": 1280,
 				"height": 900
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"Device tokens\"]"
-				},
 				{
 					"click": "role=button[name=\"Create token\"]"
 				},
@@ -2461,10 +2446,10 @@
 			},
 			"steps": [
 				{
-					"waitFor": "text=No site"
+					"waitFor": ".dp-site >> role=button[name=\"Change…\"]"
 				},
 				{
-					"click": "text=No site >> xpath=.. >> role=button[name=\"Change…\"]"
+					"click": ".dp-site >> role=button[name=\"Change…\"]"
 				},
 				{
 					"waitFor": "role=dialog >> text=Site of"
@@ -2537,15 +2522,12 @@
 		},
 		{
 			"name": "companion-pilot",
-			"path": "/devices/add",
+			"path": "/devices/add?tab=companion",
 			"viewport": {
 				"width": 1280,
 				"height": 1400
 			},
 			"steps": [
-				{
-					"click": "role=tab[name=\"NeoDesk Companion\"]"
-				},
 				{
 					"waitFor": "text=Companion update groups"
 				},
@@ -2585,8 +2567,12 @@
 			"name": "wazuh-connections",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "waitFor": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "scroll": "#wazuh-section" }
+				{
+					"waitFor": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"scroll": "#wazuh-section"
+				}
 			],
 			"clip": "#wazuh-section",
 			"pad": 12
@@ -2595,11 +2581,21 @@
 			"name": "wazuh-connection-test",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "click": "#wazuh-test button:has-text(\"Test connection\")" },
-				{ "waitFor": ".test-report" },
-				{ "click": ".test-report summary" },
-				{ "scroll": "#wazuh-test" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"click": "#wazuh-test button:has-text(\"Test connection\")"
+				},
+				{
+					"waitFor": ".test-report"
+				},
+				{
+					"click": ".test-report summary"
+				},
+				{
+					"scroll": "#wazuh-test"
+				}
 			],
 			"clip": "#wazuh-test",
 			"pad": 12
@@ -2608,9 +2604,15 @@
 			"name": "wazuh-pack",
 			"path": "/settings?tab=integrations#wazuh-section",
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "waitFor": "#wazuh-pack button:has-text(\"Remove pack\")" },
-				{ "scroll": "#wazuh-pack" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"waitFor": "#wazuh-pack button:has-text(\"Remove pack\")"
+				},
+				{
+					"scroll": "#wazuh-pack"
+				}
 			],
 			"clip": "#wazuh-pack",
 			"pad": 12
@@ -2618,12 +2620,26 @@
 		{
 			"name": "wazuh-event-settings",
 			"path": "/settings?tab=integrations#wazuh-section",
-			"viewport": { "width": 1280, "height": 1700 },
+			"viewport": {
+				"width": 1280,
+				"height": 1700
+			},
 			"steps": [
-				{ "click": "#wazuh-section button:has-text(\"Fernhill IT security\")" },
-				{ "waitFor": "#wazuh-events pre" },
-				{ "replaceText": ["(?:/[^/\\s<>\\x22]+)+/wazuh/neodesk\\.json", "/var/lib/neodesk/wazuh/neodesk.json"] },
-				{ "scroll": "#wazuh-events" }
+				{
+					"click": "#wazuh-section button:has-text(\"Fernhill IT security\")"
+				},
+				{
+					"waitFor": "#wazuh-events pre"
+				},
+				{
+					"replaceText": [
+						"(?:/[^/\\s<>\\x22]+)+/wazuh/neodesk\\.json",
+						"/var/lib/neodesk/wazuh/neodesk.json"
+					]
+				},
+				{
+					"scroll": "#wazuh-events"
+				}
 			],
 			"clip": "#wazuh-events",
 			"pad": 12

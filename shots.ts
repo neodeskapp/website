@@ -197,7 +197,7 @@ async function callApi(context: Context, calls: [string, string, unknown?][]) {
 	const page = await context.newPage();
 	await page.goto(BASE + '/api/auth/login-page');
 	const failed = await page.evaluate(async (calls: [string, string, unknown?][]) => {
-		const { csrfToken } = await (await fetch('/api/auth/login-page')).json();
+		const { csrf_token: csrfToken } = await (await fetch('/api/auth/login-page')).json();
 		for (const [method, p, body] of calls) {
 			const res = await fetch(p, {
 				method,

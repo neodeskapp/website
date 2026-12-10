@@ -52,9 +52,9 @@ const api = (method: string, p: string, body?: unknown) => call(method, p, body)
 const unwrap = (d: any) => (d && typeof d === 'object' && 'data' in d ? d.data : d);
 
 async function signIn() {
-	csrf = (await call('GET', '/api/auth/login-page')).csrfToken;
+	csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
 	const r = await call('POST', '/api/auth/login', { username: process.env.ND_ADMIN_USER || 'admin', password: PASSWORD });
-	csrf = r.csrfToken || (await call('GET', '/api/auth/login-page')).csrfToken;
+	csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
 }
 
 const MIN = 60_000;
@@ -232,7 +232,7 @@ step('custom role', async () => {
 step('email settings', async () => {
 	await api('PUT', '/api/settings/email/smtp', {
 		host: 'smtp.fernhill-it.de', port: 587, secure: false, user: 'desk@fernhill-it.de', pass: 'not-a-real-password',
-		from: 'NeoDesk <desk@fernhill-it.de>', alert_email: 'it@fernhill-it.de', tlsVerify: true
+		from: 'NeoDesk <desk@fernhill-it.de>', alert_email: 'it@fernhill-it.de', tls_verify: true
 	});
 });
 
@@ -318,6 +318,59 @@ step('quick support feedback form', async () => {
 			{ kind: 'text', label: 'Anything you want to tell us?', required: false, long: true }
 		]
 	});
+});
+
+// Answers to the feedback form: quick support sessions of admin and mara.jensen (the
+// demo's only other account that may connect), each played through the app's routes
+// (redeem, device, Allow, end) from computers new to the server and answered as NeoDesk
+// Companion does. mara.jensen gets a password of this run to sign in with.
+step('quick support feedback', async () => {
+	const users = unwrap(await api('GET', '/api/users'));
+	const list: any[] = Array.isArray(users) ? users : users.users;
+	const own = { jar: [...jar], csrf };
+	const helpers: Record<string, { jar: [string, string][]; csrf: string }> = { admin: own };
+	for (const username of ['mara.jensen']) {
+		const u = list.find((x) => x.username === username);
+		if (!u) throw new Error(`no account ${username}`);
+		const password = `Shots-${crypto.randomUUID()}!x`;
+		jar.clear();
+		for (const [k, v] of own.jar) jar.set(k, v);
+		csrf = own.csrf;
+		await api('PATCH', `/api/users/${u.id}`, { password });
+		jar.clear();
+		csrf = (await call('GET', '/api/auth/login-page')).csrf_token;
+		const r = await call('POST', '/api/auth/login', { username, password });
+		csrf = r.csrf_token || (await call('GET', '/api/auth/login-page')).csrf_token;
+		helpers[username] = { jar: [...jar], csrf };
+	}
+	const app = (token: string, method: string, p: string, body?: unknown) => call(method, p, body, { Authorization: `Bearer ${token}` });
+	const sessions: [string, string, string, string, number, boolean, string][] = [
+		['admin', 'Paul Richter', '438120557', 'warehouse-pc', 5, true, ''],
+		['mara.jensen', 'Sofia Brandt', '438120562', 'design-imac', 4, false, 'VPN connects now, but the shared drive is still slow.'],
+		['admin', 'Jonas Keller', '438120571', 'accounts-02', 4, true, ''],
+		['mara.jensen', 'Anna Weber', '438120583', 'reception-01', 5, true, 'The printer works again. Thank you for the quick help!']
+	];
+	try {
+		for (const [helper, person, deviceId, hostname, stars, solved, text] of sessions) {
+			jar.clear();
+			for (const [k, v] of helpers[helper].jar) jar.set(k, v);
+			csrf = helpers[helper].csrf;
+			const email = person.toLowerCase().replace(' ', '.') + '@example.com';
+			const made = await api('POST', '/api/support/sessions', { name: person, email });
+			const token = (await call('POST', '/api/support/redeem', { code: made.code })).session_token;
+			await app(token, 'POST', '/api/support/session/device', { device_id: deviceId, uuid: crypto.randomUUID(), hostname, platform: 'Windows', version: '1.6.0' });
+			await app(token, 'POST', '/api/support/session/consent', { allowed: true });
+			await app(token, 'POST', '/api/support/session/end', {});
+			const form = (await app(token, 'GET', '/api/support/session/feedback')).form.questions as { id: string; kind: string }[];
+			const answers: Record<string, unknown> = {};
+			for (const q of form) answers[q.id] = q.kind === 'rating' ? stars : q.kind === 'yesno' ? solved : text || null;
+			await app(token, 'POST', '/api/support/session/feedback', { answers });
+		}
+	} finally {
+		jar.clear();
+		for (const [k, v] of own.jar) jar.set(k, v);
+		csrf = own.csrf;
+	}
 });
 
 // Tickets that computers opened, with the client API and their device tokens
