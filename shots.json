@@ -1132,6 +1132,47 @@
 			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}"
 		},
 		{
+			"name": "quick-support-chat-viewer",
+			"path": "/remote/900100026",
+			"init": "window.__ndDemoDevices = {\"900100026\":{\"hostname\":\"lab-win-vm\",\"platform\":\"Windows\",\"username\":\"build\"}}",
+			"scale": 1.25,
+			"steps": [
+				{
+					"waitFor": "role=button[name=\"Disconnect\"]"
+				},
+				{
+					"wait": 6500
+				},
+				{
+					"click": "role=button[name=/^Chat/]"
+				},
+				{
+					"waitFor": "role=textbox[name=\"Type a message\"]"
+				},
+				{
+					"fill": [
+						"role=textbox[name=\"Type a message\"]",
+						"Hi, I can see your screen now. Which program shows the error?"
+					]
+				},
+				{
+					"press": [
+						"role=textbox[name=\"Type a message\"]",
+						"Enter"
+					]
+				},
+				{
+					"wait": 1200
+				}
+			],
+			"clip": {
+				"x": 640,
+				"y": 52,
+				"width": 640,
+				"height": 368
+			}
+		},
+		{
 			"name": "account",
 			"path": "/account",
 			"steps": [
