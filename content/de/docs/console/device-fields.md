@@ -83,7 +83,7 @@ entfernen ihn. Hake **Mehrere Werte** an, wenn ein Gerät mehr als einen Wert
 der Liste haben kann. Benennst du einen Wert um, heißt er auf jedem Gerät, das
 ihn hat, neu.
 
-![Das Formular des Felds Customer: der Name, der Schlüssel customer, der sich nicht ändern lässt, der Typ Auswahl mit seinen vier Werten und Mehrere Werte](shot:device-fields-editor)
+![Das Formular des Felds Customer: der Name, der Schlüssel customer, der sich nicht ändern lässt, der Typ Auswahl mit seinen drei Werten und Mehrere Werte](shot:device-fields-editor)
 
 Die Pfeile neben jedem Feld in der Liste schieben es nach oben oder unten. In
 dieser Reihenfolge stehen die Felder auf der Geräteseite.

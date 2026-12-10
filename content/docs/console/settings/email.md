@@ -13,7 +13,7 @@ Without one the console sends no mail, and the options that need mail, such as
 **Send by email** for invites, don't show. The tab needs **Change server
 settings**, which Super admin and Server admin accounts have by default.
 
-![The Email tab with the mail server form, the current state Not set up, and what sends email beside it](shot:settings-email)
+![The Email tab with the mail server form, the current state Set up, and what sends email beside it](shot:settings-email)
 
 ## Mail server
 

@@ -241,7 +241,7 @@ den Kanal, 30 Tage lang: **Status**, **Ereignis**, **Versuche**,
 **HTTP-Status**, **Letzter Versuch** und **Dauer**. **Aktualisieren** lädt die
 Liste neu.
 
-![Das Zustellprotokoll eines Webhooks mit einem zugestellten Test und einer fehlgeschlagenen Zustellung von Ticket erstellt, beantwortet mit 410](shot:settings-integrations-log)
+![Das Zustellprotokoll eines Webhooks mit sechs Zustellungen von Ticket erstellt und Ticket kommentiert, die auf den nächsten Versuch warten, und zwei fehlgeschlagenen Tests](shot:settings-integrations-log)
 
 Ein Klick auf eine Zeile zeigt diese Zustellung unter der Liste: den Fehler,
 das erste 1 kB der Antwort des Dienstes, den nächsten Versuch und das

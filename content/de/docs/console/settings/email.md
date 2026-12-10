@@ -11,7 +11,7 @@ Optionen, die eine Mail brauchen, etwa **Per E-Mail senden** bei Einladungen,
 erscheinen nicht. Der Tab braucht **Servereinstellungen ändern**, das Konten mit
 den Rollen Super-Admin und Serveradministrator standardmäßig haben.
 
-![Der Tab E-Mail mit dem Formular für den Mailserver, dem aktuellen Stand Nicht eingerichtet und daneben, was E-Mails verschickt](shot:settings-email)
+![Der Tab E-Mail mit dem Formular für den Mailserver, dem aktuellen Stand Eingerichtet und daneben, was E-Mails verschickt](shot:settings-email)
 
 ## Mailserver {#mail-server}
 

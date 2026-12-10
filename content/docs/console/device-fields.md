@@ -82,7 +82,7 @@ value move it up or down or remove it. Tick **Several values** when a device
 can have more than one value of the list. Renaming a value renames it on every
 device that has it.
 
-![The form of the Customer field: name, the key customer that can't change, the type Choice and its four values, and Several values](shot:device-fields-editor)
+![The form of the Customer field: name, the key customer that can't change, the type Choice and its three values, and Several values](shot:device-fields-editor)
 
 The arrows beside each field in the list move it up or down. The device page
 lists the fields in this order.

@@ -246,7 +246,7 @@ läuft.
 **Update-Gruppen für Companion** am Ende des Tabs **Companion** lässt
 einige Computer ein Release testen, bevor die übrigen es bekommen.
 
-![Update-Gruppen für Companion mit companion-v0.0.15 für die Pilotgruppe festgelegt, keiner Version für die Produktion und den Companions ohne Gruppe bei automatischen Updates](shot:companion-pilot) Ein
+![Update-Gruppen für Companion mit companion-v0.0.18 für die Pilotgruppe festgelegt, keiner Version für die Produktion und den Companions ohne Gruppe bei automatischen Updates](shot:companion-pilot) Ein
 Companion ist in einer von drei Gruppen:
 
 - **Ohne Gruppe**, wo jeder Companion anfängt: Er nimmt das neueste Release,

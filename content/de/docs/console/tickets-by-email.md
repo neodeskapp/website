@@ -173,7 +173,7 @@ gelesen hat, und die Mails an die Absender: wann, den Betreff mit wer sie
 geschickt oder bekommen hat, das Ergebnis mit einem Link zum Ticket und
 Details.
 
-![Das Protokoll Recent mails des Postfachs: eine Antwort als Kommentar, eine ignorierte Abwesenheitsnotiz, drei Mails zu Ticket 10 und die Mail, die es eröffnet hat](shot:mailbox-log)
+![Das Protokoll Recent mails des Postfachs: eine Antwort als Kommentar, eine ignorierte Abwesenheitsnotiz, drei Mails zu Ticket 13 und die Mail, die es eröffnet hat](shot:mailbox-log)
 
 | Ergebnis | Was es heißt |
 |---|---|
