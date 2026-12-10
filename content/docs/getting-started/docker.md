@@ -580,7 +580,7 @@ To run your own changes, build the image from a checkout instead. The repository
 has a second compose file for that, `install/docker-compose.single.yml`:
 
 ```bash
-git clone https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
 cd neodesk
 docker compose -f install/docker-compose.single.yml up -d --build
 ```
@@ -590,6 +590,13 @@ server with the web app inside it, and copies the one binary into a small Alpine
 image called `neodesk:local`. The host needs no Node.js or Go, but the build
 downloads npm packages, Go modules and Alpine packages, and the first one takes a
 few minutes.
+
+The checkout includes the shared UI kit, the submodule `web-ui/kit`. After a
+`git pull`, bring it along before you build again:
+
+```bash
+git submodule update --init web-ui/kit
+```
 
 This file works like the published one, with these differences:
 

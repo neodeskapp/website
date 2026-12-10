@@ -345,7 +345,7 @@ lists what it kept. Updates are covered in [Updating](/docs/operations/updating)
 To run your own changes, build the server from a checkout:
 
 ```powershell
-git clone https://github.com/neodeskapp/neodesk.git
+git clone --recurse-submodules https://github.com/neodeskapp/neodesk.git
 cd neodesk
 .\install\neodesk.ps1 -FromSource
 ```
@@ -353,6 +353,13 @@ cd neodesk
 Choose **Fresh installation** in the menu, or add `-Auto`. `-FromSource` builds
 the web app with npm, puts it into the server, and compiles the server with Go.
 See the requirements above.
+
+The checkout includes the shared UI kit, the submodule `web-ui/kit`. After a
+`git pull`, bring it along before you build again:
+
+```powershell
+git submodule update --init web-ui/kit
+```
 
 ## Next steps
 
