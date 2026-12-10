@@ -1889,7 +1889,7 @@
 			"name": "devices-fields",
 			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31&sortBy=field.contract_end&sortOrder=asc",
 			"viewport": {
-				"width": 1440,
+				"width": 1600,
 				"height": 800
 			},
 			"steps": [
@@ -1900,10 +1900,10 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=true]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=true]"
 				},
 				{
 					"press": [
@@ -1920,7 +1920,7 @@
 			"name": "devices-fields-filter",
 			"path": "/devices?fc=customer,contract_end,location&f=contract_end:max:2027-03-31",
 			"viewport": {
-				"width": 1440,
+				"width": 1600,
 				"height": 800
 			},
 			"steps": [
@@ -1931,10 +1931,10 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=true]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=true]"
 				},
 				{
 					"press": [
@@ -1960,6 +1960,24 @@
 			"name": "devices-set-field",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2003,6 +2021,24 @@
 				"height": 900
 			},
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2094,6 +2130,24 @@
 			"name": "devices-field-group",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2243,6 +2297,24 @@
 			"name": "maintenance-windows-start",
 			"path": "/devices",
 			"steps": [
+				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
 				{
 					"waitFor": "tbody tr"
 				},
@@ -2446,6 +2518,24 @@
 			},
 			"steps": [
 				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
 					"waitFor": ".dp-site >> role=button[name=\"Change…\"]"
 				},
 				{
@@ -2476,6 +2566,24 @@
 			},
 			"steps": [
 				{
+					"waitFor": "role=button[name=\"Columns\"]"
+				},
+				{
+					"click": "role=button[name=\"Columns\"]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Type\"][checked=false]"
+				},
+				{
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Tags\"][checked=false]"
+				},
+				{
+					"press": [
+						"role=button[name=\"Columns\"]",
+						"Escape"
+					]
+				},
+				{
 					"waitFor": "tbody tr"
 				},
 				{
@@ -2485,7 +2593,7 @@
 					"click": "role=button[name=\"Columns\"]"
 				},
 				{
-					"click": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Site\"]"
+					"clickIf": "role=group[name=\"Columns\"] >> role=checkbox[name=\"Site\"][checked=false]"
 				},
 				{
 					"press": [
