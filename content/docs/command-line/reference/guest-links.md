@@ -1,7 +1,7 @@
 ---
 title: neodesk guest-links
 description: 3 commands. Guest links that let someone without an account connect.
-order: 28
+order: 29
 quoted: true
 icon: add_link
 ---

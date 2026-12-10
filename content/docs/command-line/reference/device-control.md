@@ -1,7 +1,7 @@
 ---
 title: neodesk device-control
 description: 7 commands. Screen, keyboard, mouse, clipboard and terminal of a NeoDesk agent.
-order: 18
+order: 19
 quoted: true
 icon: mouse
 ---

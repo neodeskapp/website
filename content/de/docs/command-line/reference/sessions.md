@@ -1,7 +1,7 @@
 ---
 title: neodesk sessions
 description: 4 Befehle. Anmeldungen an der Konsole: die Browser und Geräte, auf denen ein Konto angemeldet ist.
-order: 53
+order: 55
 quoted: true
 ---
 
@@ -24,7 +24,7 @@ neodesk sessions end <user> <session> [flags]
 | `<user>` | The account ID (see users list) |
 | `<session>` | The session ID (see sessions list-for) |
 
-Needs user.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/users/{id}/sessions/{sessionId}`.
+Needs user.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/users/{id}/sessions/{session_id}`.
 
 ```bash quoted
 neodesk sessions end 7 3f2a9c0d41b7e8a65d2c19f0b4e7a3d1

@@ -1,7 +1,7 @@
 ---
 title: neodesk dataguard
 description: 7 commands. Data guard policies and the events devices report.
-order: 17
+order: 18
 quoted: true
 icon: encrypted
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk organizations
 description: 26 commands. Organizations with their users, devices and settings.
-order: 39
+order: 41
 quoted: true
 icon: corporate_fare
 ---
@@ -71,15 +71,15 @@ Needs org.create; changes something: needs a token with read and write access. C
 Delete the saved sign-in of a device in an organization.
 
 ```text quoted
-neodesk organizations credential-delete <id> <peerId> [flags]
+neodesk organizations credential-delete <id> <peer_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<peerId>` | The peer id |
+| `<peer_id>` | The peer id |
 
-Needs org.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/peer-credentials/{peerId}`.
+Needs org.edit; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/peer-credentials/{peer_id}`.
 
 ## neodesk organizations credential-set
 
@@ -88,15 +88,15 @@ Save the sign-in of a device in an organization.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk organizations credential-set <id> <peerId> [flags]
+neodesk organizations credential-set <id> <peer_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<peerId>` | The peer id |
+| `<peer_id>` | The peer id |
 
-Needs org.edit; changes something: needs a token with read and write access. Calls `PUT /api/panel/org/{id}/peer-credentials/{peerId}`.
+Needs org.edit; changes something: needs a token with read and write access. Calls `PUT /api/panel/org/{id}/peer-credentials/{peer_id}`.
 
 ## neodesk organizations credentials
 
@@ -206,15 +206,15 @@ Needs user.view; only reads. Calls `GET /api/panel/org/{id}`.
 Withdraw an invitation to an organization.
 
 ```text quoted
-neodesk organizations invitation-delete <id> <invId> [flags]
+neodesk organizations invitation-delete <id> <inv_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<invId>` | The inv id |
+| `<inv_id>` | The inv id |
 
-Needs org.manage_users; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/invitations/{invId}`.
+Needs org.manage_users; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/invitations/{inv_id}`.
 
 ## neodesk organizations invitations
 
@@ -277,15 +277,15 @@ Needs org.manage_users; changes something: needs a token with read and write acc
 Take a console account out of an organization.
 
 ```text quoted
-neodesk organizations member-remove <id> <userId> [flags]
+neodesk organizations member-remove <id> <user_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<userId>` | The user id |
+| `<user_id>` | The user id |
 
-Needs org.manage_users; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/members/{userId}`.
+Needs org.manage_users; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/org/{id}/members/{user_id}`.
 
 ## neodesk organizations settings
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk companion
 description: 13 Befehle. NeoDesk Companion: Releases, Vorlagen, Installationsdateien und die stille Installation.
-order: 14
+order: 15
 quoted: true
 ---
 

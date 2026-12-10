@@ -1,7 +1,7 @@
 ---
 title: neodesk generator
 description: 18 commands. The NeoDesk Companion generator: bundles and builds.
-order: 27
+order: 28
 quoted: true
 icon: build
 ---
@@ -37,14 +37,14 @@ Needs a signed-in account; only reads. Calls `GET /api/generator/build-status`.
 Show one NeoDesk Companion bundle.
 
 ```text quoted
-neodesk generator bundle <bundleId> [flags]
+neodesk generator bundle <bundle_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 
-Needs a signed-in account; only reads. Calls `GET /api/generator/bundles/{bundleId}`.
+Needs a signed-in account; only reads. Calls `GET /api/generator/bundles/{bundle_id}`.
 
 ## neodesk generator bundle-create
 
@@ -63,14 +63,14 @@ Needs a signed-in account; changes something: needs a token with read and write 
 Delete a NeoDesk Companion bundle.
 
 ```text quoted
-neodesk generator bundle-delete <bundleId> [flags]
+neodesk generator bundle-delete <bundle_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 
-Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/generator/bundles/{bundleId}`.
+Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/generator/bundles/{bundle_id}`.
 
 ## neodesk generator bundle-revoke
 
@@ -79,14 +79,14 @@ Stop a bundle from being downloaded.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk generator bundle-revoke <bundleId> [flags]
+neodesk generator bundle-revoke <bundle_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 
-Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/generator/bundles/{bundleId}/revoke`.
+Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `POST /api/generator/bundles/{bundle_id}/revoke`.
 
 ## neodesk generator bundle-set
 
@@ -95,14 +95,14 @@ Change a NeoDesk Companion bundle.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk generator bundle-set <bundleId> [flags]
+neodesk generator bundle-set <bundle_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 
-Needs a signed-in account; changes something: needs a token with read and write access. Calls `PUT /api/generator/bundles/{bundleId}`.
+Needs a signed-in account; changes something: needs a token with read and write access. Calls `PUT /api/generator/bundles/{bundle_id}`.
 
 ## neodesk generator bundles
 
@@ -199,14 +199,14 @@ Build every file of a bundle again.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk generator rebuild <bundleId> [flags]
+neodesk generator rebuild <bundle_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 
-Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/bundles/{bundleId}/rebuild`.
+Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/bundles/{bundle_id}/rebuild`.
 
 ## neodesk generator rebuild-one
 
@@ -215,17 +215,17 @@ Build one file of a bundle again.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk generator rebuild-one <bundleId> <platform> <arch> <format> [flags]
+neodesk generator rebuild-one <bundle_id> <platform> <arch> <format> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<bundleId>` | The bundle id |
+| `<bundle_id>` | The bundle id |
 | `<platform>` | The platform |
 | `<arch>` | The arch |
 | `<format>` | The format |
 
-Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/bundles/{bundleId}/rebuild/{platform}/{arch}/{format}`.
+Needs a signed-in account; changes something: needs a token with read and write access. Calls `POST /api/generator/bundles/{bundle_id}/rebuild/{platform}/{arch}/{format}`.
 
 ## neodesk generator status
 

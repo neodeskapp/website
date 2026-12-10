@@ -1,7 +1,7 @@
 ---
 title: neodesk device-fields
 description: 14 Befehle. Felder, die Admins für Geräte festlegen (Kunde, Vertrag, Garantiedatum), und ihre Werte.
-order: 19
+order: 20
 quoted: true
 ---
 

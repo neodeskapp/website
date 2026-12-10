@@ -1,7 +1,7 @@
 ---
 title: neodesk device-tokens
 description: 7 Befehle. Tokens, mit denen ein neues Gerät ohne Genehmigung beitritt.
-order: 22
+order: 23
 quoted: true
 ---
 

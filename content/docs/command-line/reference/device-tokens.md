@@ -1,7 +1,7 @@
 ---
 title: neodesk device-tokens
 description: 7 commands. Tokens that let a new device join without approval.
-order: 22
+order: 23
 quoted: true
 icon: vpn_key
 ---

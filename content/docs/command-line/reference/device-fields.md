@@ -1,7 +1,7 @@
 ---
 title: neodesk device-fields
 description: 14 commands. Fields admins define for devices (customer, contract, warranty date) and their values.
-order: 19
+order: 20
 quoted: true
 icon: edit_note
 ---

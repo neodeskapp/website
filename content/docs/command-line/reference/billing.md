@@ -1,7 +1,7 @@
 ---
 title: neodesk billing
 description: 28 commands. Billing: packages, contracts, sessions, reports and the clock.
-order: 8
+order: 9
 quoted: true
 icon: payments
 ---
@@ -263,14 +263,14 @@ Needs billing.manage; changes something: needs a token with read and write acces
 Show one billed session with its pauses, the idle time left out and the rules that changed its minutes.
 
 ```text quoted
-neodesk billing session <sessionId> [flags]
+neodesk billing session <session_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<sessionId>` | The session's id |
+| `<session_id>` | The session's id |
 
-Needs billing.view; only reads. Calls `GET /api/panel/billing/sessions/{sessionId}`.
+Needs billing.view; only reads. Calls `GET /api/panel/billing/sessions/{session_id}`.
 
 ## neodesk billing session-report
 

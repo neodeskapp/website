@@ -1,7 +1,7 @@
 ---
 title: neodesk device-groups
 description: 3 Befehle. Gerätegruppen, von Hand oder nach Tag.
-order: 21
+order: 22
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk address-books
 description: 6 commands. Shared address books, their members and each member's rule.
-order: 57
+order: 3
 quoted: true
 icon: menu_book
 ---

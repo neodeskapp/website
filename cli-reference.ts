@@ -71,6 +71,7 @@ const GERMAN: Record<string, string> = {
 	maintenance: 'Wartungsfenster, die die Alarme von Geräten zurückhalten, während an ihnen gearbeitet wird',
 	'mail-intake': 'Tickets per E-Mail: die Postfächer, die der Server liest, ihr Test und ihr Protokoll',
 	mesh: 'MeshCentral-Geräte, ihre Gruppen und Aufzeichnungen',
+	neopbx: 'Die Verbindung zu einer NeoPBX-Telefonanlage: Anrufer nachschlagen, Anrufen per Klick und eingehende Anrufe',
 	network: 'Netzwerkprüfungen: Ziele, Überwachung, Ping und Port-Tests',
 	organizations: 'Organisationen mit ihren Benutzern, Geräten und Einstellungen',
 	pairing: 'Kopplungscodes für NeoDesk Desktop und NeoDesk Companion',
@@ -99,7 +100,8 @@ const GERMAN: Record<string, string> = {
 	transfers: 'Dateiübertragungen zwischen der Konsole und Geräten',
 	updates: 'Updates des Servers und die Sicherungen davor',
 	'user-groups': 'Benutzergruppen',
-	users: 'Konten der Konsole: anlegen, ändern, deaktivieren, löschen'
+	users: 'Konten der Konsole: anlegen, ändern, deaktivieren, löschen',
+	wazuh: 'Verbindungen zu Wazuh-Servern: ihr Test, die Einrichtung der NeoDesk-Benutzer und die Rollen, die sie brauchen'
 };
 
 // The icon of each group's page, from src/icons: the icon of the console's page on the same
@@ -144,6 +146,7 @@ const ICONS: Record<string, string> = {
 	'mail-intake': 'forward_to_inbox',
 	maintenance: 'build',
 	mesh: 'hub',
+	neopbx: 'cable',
 	network: 'network_check',
 	organizations: 'corporate_fare',
 	pairing: 'password',
@@ -173,6 +176,7 @@ const ICONS: Record<string, string> = {
 	updates: 'update',
 	'user-groups': 'groups',
 	users: 'group',
+	wazuh: 'cable'
 };
 
 const dir = process.argv[2];

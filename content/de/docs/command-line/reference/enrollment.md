@@ -1,7 +1,7 @@
 ---
 title: neodesk enrollment
 description: 7 Befehle. Wer beitreten darf, und Geräte, die auf ihre Genehmigung warten.
-order: 24
+order: 25
 quoted: true
 ---
 

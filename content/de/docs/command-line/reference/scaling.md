@@ -1,7 +1,7 @@
 ---
 title: neodesk scaling
 description: 12 Befehle. Relay-Server und Regeln zur Skalierung.
-order: 51
+order: 53
 quoted: true
 ---
 
@@ -24,14 +24,14 @@ Needs server.config; only reads. Calls `GET /api/panel/scaling/capacity`.
 Show one relay server.
 
 ```text quoted
-neodesk scaling relay <nodeId> [flags]
+neodesk scaling relay <node_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<nodeId>` | The node id |
+| `<node_id>` | The node id |
 
-Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{nodeId}`.
+Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{node_id}`.
 
 ## neodesk scaling relay-create
 
@@ -56,42 +56,42 @@ Needs server.config; changes something: needs a token with read and write access
 Delete a relay server.
 
 ```text quoted
-neodesk scaling relay-delete <nodeId> [flags]
+neodesk scaling relay-delete <node_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<nodeId>` | The node id |
+| `<node_id>` | The node id |
 
-Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/scaling/relays/{nodeId}`.
+Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/scaling/relays/{node_id}`.
 
 ## neodesk scaling relay-health
 
 Show whether a relay server answers.
 
 ```text quoted
-neodesk scaling relay-health <nodeId> [flags]
+neodesk scaling relay-health <node_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<nodeId>` | The node id |
+| `<node_id>` | The node id |
 
-Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{nodeId}/health`.
+Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{node_id}/health`.
 
 ## neodesk scaling relay-metrics
 
 Show the load of a relay server.
 
 ```text quoted
-neodesk scaling relay-metrics <nodeId> [flags]
+neodesk scaling relay-metrics <node_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<nodeId>` | The node id |
+| `<node_id>` | The node id |
 
-Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{nodeId}/metrics`.
+Needs server.config; only reads. Calls `GET /api/panel/scaling/relays/{node_id}/metrics`.
 
 ## neodesk scaling relay-set
 
@@ -100,14 +100,14 @@ Change a relay server.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk scaling relay-set <nodeId> [flags]
+neodesk scaling relay-set <node_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<nodeId>` | The node id |
+| `<node_id>` | The node id |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/panel/scaling/relays/{nodeId}`.
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/panel/scaling/relays/{node_id}`.
 
 ## neodesk scaling relays
 
@@ -144,14 +144,14 @@ Needs server.config; changes something: needs a token with read and write access
 Delete a relay rule.
 
 ```text quoted
-neodesk scaling rule-delete <ruleId> [flags]
+neodesk scaling rule-delete <rule_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<ruleId>` | The rule id |
+| `<rule_id>` | The rule id |
 
-Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/scaling/rules/{ruleId}`.
+Needs server.config; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/panel/scaling/rules/{rule_id}`.
 
 ## neodesk scaling rule-set
 
@@ -160,14 +160,14 @@ Change a relay rule.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk scaling rule-set <ruleId> [flags]
+neodesk scaling rule-set <rule_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<ruleId>` | The rule id |
+| `<rule_id>` | The rule id |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/panel/scaling/rules/{ruleId}`.
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/panel/scaling/rules/{rule_id}`.
 
 ## neodesk scaling rules
 

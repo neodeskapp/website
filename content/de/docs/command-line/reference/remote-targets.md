@@ -1,7 +1,7 @@
 ---
 title: neodesk remote-targets
 description: 11 Befehle. RDP-, VNC- und SSH-Ziele.
-order: 46
+order: 48
 quoted: true
 ---
 

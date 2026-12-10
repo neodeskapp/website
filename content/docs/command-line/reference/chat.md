@@ -1,7 +1,7 @@
 ---
 title: neodesk chat
 description: 27 commands. Chat search and files.
-order: 12
+order: 13
 quoted: true
 icon: chat
 ---
@@ -135,14 +135,14 @@ Needs chat.team; changes something: needs a token with read and write access. Ca
 Download a file sent in a chat (use --output).
 
 ```text quoted
-neodesk chat file <fileId> [flags]
+neodesk chat file <file_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<fileId>` | The file id |
+| `<file_id>` | The file id |
 
-Needs chat.support or chat.team; only reads; the answer holds secrets or private content. Calls `GET /api/chat/files/{fileId}`.
+Needs chat.support or chat.team; only reads; the answer holds secrets or private content. Calls `GET /api/chat/files/{file_id}`.
 
 ## neodesk chat group-add
 

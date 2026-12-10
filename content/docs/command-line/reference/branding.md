@@ -1,7 +1,7 @@
 ---
 title: neodesk branding
 description: 18 commands. The console's look: logo, colors, profiles and fonts.
-order: 9
+order: 10
 quoted: true
 icon: palette
 ---

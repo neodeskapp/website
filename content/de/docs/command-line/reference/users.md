@@ -1,7 +1,7 @@
 ---
 title: neodesk users
 description: 45 Befehle. Konten der Konsole: anlegen, ändern, deaktivieren, löschen.
-order: 67
+order: 68
 quoted: true
 ---
 
@@ -657,15 +657,15 @@ Revoke an API token of an account.
 What the token made that is still open ends with it. Only for an account you may change.
 
 ```text quoted
-neodesk users revoke-api-token <id> <tokenId> [flags]
+neodesk users revoke-api-token <id> <token_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The account ID (see users list) |
-| `<tokenId>` | The token's ID (see users api-tokens) |
+| `<token_id>` | The token's ID (see users api-tokens) |
 
-Needs user.security; changes something: needs a token with read and write access. Calls `DELETE /api/users/{id}/api-tokens/{tokenId}`.
+Needs user.security; changes something: needs a token with read and write access. Calls `DELETE /api/users/{id}/api-tokens/{token_id}`.
 
 ## neodesk users revoke-invite
 

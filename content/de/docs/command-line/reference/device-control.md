@@ -1,7 +1,7 @@
 ---
 title: neodesk device-control
 description: 7 Befehle. Bildschirm, Tastatur, Maus, Zwischenablage und Terminal eines NeoDesk-Agenten.
-order: 18
+order: 19
 quoted: true
 ---
 
