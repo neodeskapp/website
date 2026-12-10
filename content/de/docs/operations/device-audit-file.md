@@ -7,7 +7,7 @@ related: /docs/operations/wazuh, /docs/operations/siem-forwarding
 
 NeoDesk Desktop, der Companion und NeoDesk Headless können aufschreiben, was auf dem Computer passiert: in eine lokale Datei, ein JSON-Ereignis pro Zeile. Ein Wazuh-Agent auf demselben Computer liest sie. So erscheinen Sitzungen beim Agenten dieses Computers, auch wenn sie nie über deinen NeoDesk-Server gelaufen sind: eine direkte Verbindung zum Port des Computers oder eine Sitzung über einen anderen ID-Server.
 
-Die Zeilen haben dieselbe Form wie die Ereignisse, die NeoDesk Server an Wazuh sendet, mit `neodesk.event.origin` gleich `device` und Ereignistypen, die mit `client.` beginnen. Die Regeln und Decoder dafür gehören zu den Regeln für NeoDesk-Ereignisse, siehe [Ereignisse an Wazuh senden](/docs/operations/wazuh).
+Die Zeilen haben dieselbe Form wie die Ereignisse, die NeoDesk Server an Wazuh sendet, mit `neodesk.event.origin` gleich `device` und Ereignistypen, die mit `client.` beginnen. Die Regeln und Decoder dafür gehören zu den Regeln für NeoDesk-Ereignisse, siehe [Wazuh-Integration](/docs/operations/wazuh#install-the-rules-and-decoder).
 
 ## Einschalten {#switch-it-on}
 
@@ -21,7 +21,7 @@ Die Datei ist standardmäßig aus. Zwei Einstellungen schalten sie ein:
 In der Konsole gibt es zwei Wege, sie zu schalten, beide standardmäßig aus:
 
 - Eine Zugriffsregel (**Zugriffsregeln** unter der Geräteliste) hat **Audit-Datei des Geräts für den Wazuh-Agenten** und **Dateinamen in der Audit-Datei des Geräts**. Geräte, auf die die Regel passt, bekommen die Einstellungen vom Server. **Dateinamen in der Audit-Datei des Geräts** zu ändern braucht zusätzlich die Berechtigung **Servereinstellungen ändern**, weil es entscheidet, welche personenbezogenen Daten die Geräte schreiben.
-- Eine Wazuh-Verbindung unter **Einstellungen**, **Integrationen**, **Wazuh** hat **Audit-Datei auf Geräten mit einem Agenten, den NeoDesk verwaltet**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung installiert oder mit **Von NeoDesk verwalten lassen** übernommen hat. Installiert oder übernimmt NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
+- Eine Wazuh-Verbindung (**Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh**) hat **Audit-Datei auf Geräten mit einem Agenten, den NeoDesk verwaltet**. Das schaltet die Datei auf jedem Gerät ein, dessen Wazuh-Agenten NeoDesk über diese Verbindung [installiert](/docs/operations/wazuh/agents#install-the-agent-on-a-device) oder mit **Von NeoDesk verwalten lassen** [übernommen](/docs/operations/wazuh/agents#take-over-an-agent-someone-else-installed) hat. Dateinamen schaltet er nie ein. Installiert oder übernimmt NeoDesk den Agenten, trägt es die Datei selbst in dessen Konfiguration ein.
 
 Eine Zugriffsregel geht dem Schalter der Verbindung vor: Eine Regel, die die Datei ausschaltet, hält sie auf ihren Geräten aus. Solange der Server keins von beiden sendet, behält das Gerät seine eigene Einstellung. macOS-Geräte und Linux-Geräte außer NeoDesk Headless bekommen die beiden Einstellungen noch nicht vom Server; die Konsole sagt das neben beiden Schaltern.
 
@@ -86,7 +86,7 @@ Ein Agent, den NeoDesk installiert oder übernommen hat, liest die Datei schon: 
 </localfile>
 ```
 
-Auf dem Manager nimmt der Decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten: ohne Schema wie `https://`, Port und abschließenden Punkt. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Ereignisse an Wazuh senden](/docs/operations/wazuh). Diese Regeln nehmen eine Zeile nur an, wenn der Agent sie aus der Audit-Datei an einem der Pfade oben gelesen hat: Dieselbe Zeile aus einer anderen Datei oder in einem Syslog-Rahmen löst keine davon aus. Unter Windows darf der Pfad in der Konfiguration des Agenten jeden Laufwerksbuchstaben, jede Groß- und Kleinschreibung und `\` oder `/` verwenden.
+Auf dem Manager nimmt der Decoder `neodesk-device` in `0005-neodesk_device_decoders.xml` diese Zeilen vor Wazuhs eigenem JSON-Decoder an. Er dekodiert die Zeile und fügt den Host des ID-Servers und des Relays der Sitzung hinzu, als `neodesk_hosts.rendezvous` und `neodesk_hosts.relay`, für die Regeln unten: ohne Schema wie `https://`, Port und abschließenden Punkt. Jedes Ereignis löst seine eigene Regel aus, 117094 bis 117107 bei der Standardbasis; die Regeltabelle steht unter [Wazuh-Integration](/docs/operations/wazuh#rules-levels-and-tags). Diese Regeln nehmen eine Zeile nur an, wenn der Agent sie aus der Audit-Datei an einem der Pfade oben gelesen hat: Dieselbe Zeile aus einer anderen Datei oder in einem Syslog-Rahmen löst keine davon aus. Unter Windows darf der Pfad in der Konfiguration des Agenten jeden Laufwerksbuchstaben, jede Groß- und Kleinschreibung und `\` oder `/` verwenden.
 
 ## Regeln für Endgeräte {#endpoint-rules}
 
@@ -106,6 +106,8 @@ Diese Regeln stehen in der Datei `1000-neodesk_endpoint.xml`. Sie wird nach Wazu
 | 117915 | 13 | gpasswd hat einen Benutzer in die Gruppe sudo, wheel oder admin eines Linux-Computers aufgenommen (Wazuhs Regel 2960), innerhalb von 30 Minuten nach einer Sitzung |
 
 „Nach einer Sitzung“ zählt jede Sitzung, die der Computer zugelassen hat: über deine Server, über einen unbekannten ID-Server oder ein unbekanntes Relay, oder direkt. Wazuh zählt pro Agent: Eine Sitzung auf einem Computer und eine Änderung auf einem anderen gehören nie zusammen. Das Entfernen aus der Gruppe Administratoren (Ereignis 4733) löst keine davon aus. Die Regeln 117910 bis 117915 brauchen die Wazuh-Regeln, an denen sie hängen, und diese brauchen einen Agenten, der die passenden Protokolle liest: den Windows-Kanal Security mit überwachter Gruppenverwaltung, den Kanal System, die Kanäle von Defender und der Firewall und unter Linux das Authentifizierungsprotokoll. Lässt dein Regelsatz eine dieser Wazuh-Regeln weg, verwirft Wazuh die Regel für Endgeräte, die daran hängt, mit einer Warnung und lädt die übrigen. Für ein gelöschtes Protokoll oder abgeschalteten Schutz unter Linux und macOS und für einen neuen Administrator unter macOS hat Wazuh keine Regeln, deshalb decken diese Regeln das nicht ab.
+
+Mit eingeschaltetem [Alarm-Import](/docs/operations/wazuh/device-data#import-alerts) können diese Alarme wie jeder Wazuh-Alarm NeoDesk-Alarme auslösen: Die Regel **Wazuh-Alarm ab Stufe 12**, die NeoDesk anlegt, nimmt die ab Stufe 12, und eine Regel vom Typ Wazuh-Alarm kann am Gerät [Reaktionen](/docs/operations/wazuh/response#actions-on-a-wazuh-alert-rule) auslösen.
 
 ### Die Liste deiner Server {#the-list-of-your-servers}
 

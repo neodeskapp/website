@@ -23,6 +23,7 @@ Der Bereich zeigt nur die Tabs, die zum Gerät passen:
 | **Live-Daten** | Jedem Gerät außer RDP/VNC-Zielen, NeoDesk Companion und gelöschten Geräten |
 | **Tags und Notizen** | Jedem Gerät |
 | **Felder** | Wenn das Gerät ein [Gerätefeld](/docs/console/device-fields) hat, das du sehen kannst |
+| **Sicherheit** | Wenn eine [Wazuh-Verbindung](/docs/operations/wazuh) Agenten synchronisiert und dein Konto Sicherheitsdaten von Geräten sehen darf. Siehe [Wazuh-Daten an einem Gerät](/docs/operations/wazuh/device-data). |
 | **Aktionen** | Wenn dein Konto mindestens eine Sache mit dem Gerät tun darf |
 
 ### Übersicht {#overview}
@@ -85,6 +86,7 @@ Alles, was dein Konto mit dem Gerät tun darf, als Liste mit einer Zeile dazu, w
 
 - **Verbindung**: die Wege, dich zu verbinden, siehe [Verbinden](#connecting).
 - **Mesh Agent**: für Geräte, die sich über einen MeshAgent verbinden, Werkzeuge wie **Terminal**, **Dateibrowser**, **Befehl ausführen**, **TCP-Port-Relay**, **UDP port relay** und die Energiebefehle. Siehe [MeshAgent-Geräte](/docs/console/meshagent#using-a-meshagent-device).
+- **Reaktion**: **Sitzungen beenden**, **Bildschirm sperren**, **Nachricht senden**, **Neue Sitzungen sperren** und **Vom Netzwerk isolieren**, für Konten, die sie ausführen dürfen. Siehe [Reaktionen](/docs/operations/wazuh/response#act-on-a-device-by-hand).
 - **Verwaltung**: **Bearbeiten**, **Gruppen verwalten**, **ID ändern**, **Issue a new token** und **Sperren** oder **Entsperren**. Siehe [Das Zeilenmenü](/docs/console/devices#the-row-menu).
 - **Gefahrenbereich**: **Löschen**, das das Gerät ausblendet und seine ID behält oder es endgültig löscht. Siehe [Gelöschte Geräte](/docs/console/devices#deleted-devices).
 

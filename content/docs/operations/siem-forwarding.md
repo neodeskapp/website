@@ -18,7 +18,7 @@ You set it up under **Settings**, **Integrations**, **Log forwarding**, or with 
 `neodesk` command line. Both need permission to change the server's
 configuration, which Super admin and Server admin accounts have by default.
 
-If your receiver is Wazuh, [send events to Wazuh](/docs/operations/wazuh) to use the NeoDesk event rules, a file or API target, and an arrival check. Use a syslog target on this page for TLS or CEF.
+If your receiver is Wazuh, use the [Wazuh integration](/docs/operations/wazuh): it sends the same events with NeoDesk's rules, a file or API target and an arrival check, and reads Wazuh's alerts and agents back. Use a syslog target on this page for TLS or CEF.
 
 ## What goes out
 

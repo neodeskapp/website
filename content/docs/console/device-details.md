@@ -24,6 +24,7 @@ The panel shows only the tabs that apply to the device:
 | **Live data** | Every device except RDP/VNC targets, NeoDesk Companion and deleted devices |
 | **Tags & notes** | Every device |
 | **Fields** | When the device has a [device field](/docs/console/device-fields) you can see |
+| **Security** | When a [Wazuh connection](/docs/operations/wazuh) syncs agents and your account may see security data of devices. See [Wazuh data on a device](/docs/operations/wazuh/device-data). |
 | **Actions** | When your account may do at least one thing with the device |
 
 ### Overview
@@ -86,6 +87,7 @@ Everything your account may do with the device, as a list with one line on what 
 
 - **Connection**: the ways to connect, see [Connecting](#connecting).
 - **Mesh agent**: for devices that connect through a MeshAgent, tools such as **Terminal**, **File browser**, **Run command**, **TCP port relay**, **UDP port relay** and the power commands. See [MeshAgent devices](/docs/console/meshagent#using-a-meshagent-device).
+- **Response**: **End sessions**, **Lock screen**, **Send message**, **Block new sessions** and **Isolate from the network**, for accounts that may take them. See [Response actions](/docs/operations/wazuh/response#act-on-a-device-by-hand).
 - **Management**: **Edit**, **Manage groups**, **Change ID**, **Issue a new token**, and **Ban** or **Unban**. See [The row menu](/docs/console/devices#the-row-menu).
 - **Danger zone**: **Delete**, which hides the device and keeps its ID, or deletes it for good. See [Deleted devices](/docs/console/devices#deleted-devices).
 

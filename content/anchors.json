@@ -2156,6 +2156,48 @@
 		"install-from-the-console",
 		"install-with-the-script"
 	],
+	"operations/wazuh/agents": [
+		"read-the-agents",
+		"links-between-agents-and-devices",
+		"device-fields-the-connection-keeps",
+		"install-the-agent-on-a-device",
+		"roll-the-agent-out",
+		"when-the-rollout-stops",
+		"upgrade",
+		"remove",
+		"take-over-an-agent-someone-else-installed",
+		"devices-that-are-deleted",
+		"limits"
+	],
+	"operations/wazuh/client-checks": [
+		"switch-it-on",
+		"what-it-checks",
+		"when-the-results-show",
+		"agents-neodesk-doesnt-manage"
+	],
+	"operations/wazuh/device-data": [
+		"the-security-tab",
+		"where-the-data-comes-from",
+		"import-alerts",
+		"alerts-about-neodesks-own-events",
+		"neodesk-alerts-from-wazuh-alerts",
+		"limits"
+	],
+	"operations/wazuh/response": [
+		"permissions",
+		"act-on-a-device-by-hand",
+		"what-isolation-keeps-open",
+		"the-way-out-on-the-device",
+		"which-device-can-do-what",
+		"rules-and-workflows",
+		"automatic-isolation-and-its-caps",
+		"actions-on-a-wazuh-alert-rule",
+		"workflows",
+		"wazuhs-active-response",
+		"responses-on-the-server",
+		"ban-an-address-after-many-failed-sign-ins",
+		"proposal-to-revoke-an-api-token"
+	],
 	"people/ldap": [
 		"where-it-is-set",
 		"settings",

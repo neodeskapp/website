@@ -1,21 +1,34 @@
 ---
-title: Ereignisse an Wazuh senden
-description: Verbinde einen Wazuh-Server, installiere Regeln und einen Decoder für NeoDesk-Ereignisse und prüfe die Zustellung über Datei, API oder Syslog.
+title: Wazuh-Integration
+description: Verbinde NeoDesk mit Wazuh, um Ereignisse zu senden, Agenten, Alarme und Gerätedaten zu lesen, Agenten zu installieren und an Geräten zu reagieren.
 order: 9.6
-related: /docs/operations/siem-forwarding, /docs/operations/monitoring, /docs/console/settings/webhooks
+related: /docs/operations/siem-forwarding, /docs/operations/device-audit-file, /docs/operations/monitoring
 ---
 
-NeoDesk sendet seine Ereignisse an Wazuh, darunter Fernsitzungen, Anmeldungen, Audit-Einträge, Fleet-Aufgaben und Sicherheitsmeldungen. Die Regeln und der Decoder für NeoDesk-Ereignisse erzeugen daraus Alerts in Wazuh. Mit einem Indexer-Benutzer kann NeoDesk prüfen, ob ein Testereignis im Alert-Index angekommen ist.
+NeoDesk verbindet sich über die API des Managers und, zum Lesen von Daten, über seinen Indexer mit einem Wazuh-Server. Eine Verbindung kann all das:
+
+| Was | Wo |
+|---|---|
+| Sendet NeoDesks Ereignisse an Wazuh: Fernsitzungen, Anmeldungen, Audit-Einträge, Fleet-Aufgaben und Sicherheitsmeldungen, mit Regeln, einem Decoder und Dashboards dafür | Diese Seite |
+| Liest die Wazuh-Agenten, verknüpft sie mit Geräten, installiert den Agenten auf Geräten, aktualisiert, entfernt oder übernimmt Agenten | [Agenten und Verteilung](/docs/operations/wazuh/agents) |
+| Zeigt Alarme, Schwachstellen, Konfigurationsprüfungen und Inventar eines Geräts aus Wazuh und löst aus Wazuh-Alarmen NeoDesk-Alarme und Tickets aus | [Wazuh-Daten an einem Gerät](/docs/operations/wazuh/device-data) |
+| Lässt Wazuh prüfen, dass die NeoDesk-App auf jedem Gerät deine Server und Einstellungen nutzt | [Prüfung des NeoDesk-Clients](/docs/operations/wazuh/client-checks) |
+| Beendet Sitzungen, sperrt, schickt Nachrichten oder isoliert ein Gerät, von Hand oder per Regel und Workflow, führt Wazuhs aktive Reaktion aus und sperrt Adressen nach vielen fehlgeschlagenen Anmeldungen | [Reaktionen](/docs/operations/wazuh/response) |
+| Lässt die NeoDesk-App auf einem Gerät ihre eigenen Ereignisse für den Wazuh-Agenten des Geräts schreiben | [Audit-Datei des Geräts](/docs/operations/device-audit-file) |
+
+Eine neue Verbindung sendet und liest nichts, bis du ihre Teile einschaltest. Ereignisse, Agenten-Synchronisierung, Alarm-Import, Verteilung des Agenten und Client-Prüfung sind anfangs aus, und Gerätedaten werden nur gelesen, solange die Agenten-Synchronisierung läuft.
 
 ## Was du brauchst {#what-you-need}
 
-- Einen Wazuh-Manager ab Version 4.10 innerhalb der Reihe 4.x. Das Regelpaket ist mit 4.10.5 und 4.14.11 getestet. Der Verbindungstest akzeptiert 4.8 und 4.9 mit einer Warnung. Das Installationsskript benötigt mindestens 4.10.
-- Einen API-Benutzer für die Verbindung. Für die Ankunftsprüfung brauchst du zusätzlich einen Indexer-Benutzer mit Lesezugriff.
+- Einen Wazuh-Manager ab Version 4.10 innerhalb der Reihe 4.x. NeoDesk ist mit 4.10.5 und 4.14.11 getestet. Der Verbindungstest akzeptiert 4.8 und 4.9 mit einer Warnung. Das Installationsskript benötigt mindestens 4.10. Wazuh 5 wird noch nicht unterstützt: Bei einem Manager 5.x meldet NeoDesk sich an, liest die Version und macht keinen weiteren Aufruf.
+- Einen API-Benutzer für die Verbindung, mit der [Rolle unten](#create-the-users-yourself). NeoDesk kann ihn anlegen.
+- Einen Indexer-Benutzer mit Lesezugriff für alles, was NeoDesk aus dem Indexer liest: die Ankunftsprüfung der Ereignisse, den Alarm-Import, Schwachstellen und Inventar. Agenten und Konfigurationsprüfungen kommen über die API.
 - Für die Zustellung per Datei einen Wazuh-Agenten auf jedem NeoDesk-Host, der die Ereignisdatei schreiben kann.
+- Für die Agenten-Installation, die Reaktionen und die Audit-Datei des Geräts die NeoDesk-App auf dem Gerät in einer Version, die sie kennt. Jede Seite sagt, was sie braucht.
 
 ## Verbindung einrichten {#connect}
 
-Öffne **Einstellungen**, **Integrationen**, **Wazuh** und wähle **Wazuh-Verbindung hinzufügen**. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Zum Verwalten brauchst du die Berechtigung `server.config`. Eine Organisationsverbindung sendet nur Ereignisse ihrer Organisation und schließt Audit-Einträge und Anmeldungen aus.
+Öffne **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle** und wähle im Abschnitt **Wazuh** die Schaltfläche **Wazuh-Verbindung hinzufügen**. Von dort öffnen sich die Einstellungen der Verbindung, ihr Test und jeder Block auf dieser und den folgenden Seiten. **Einstellungen**, **Integrationen**, **Wazuh** enthält die Agenten und die importierten Alarme. Wähle den gesamten Server oder eine einzelne Organisation als Geltungsbereich. Du legst den Bereich beim Anlegen fest. Zum Verwalten brauchst du die Berechtigung `server.config`. Eine Organisationsverbindung sendet nur Ereignisse ihrer Organisation und schließt Audit-Einträge und Anmeldungen aus.
 
 ![Wazuh-Verbindungen in der NeoDesk-Konsole mit aktivierter Zustellung per Datei](shot:wazuh-connections)
 
@@ -79,7 +92,7 @@ Zum manuellen Löschen öffnest du die Verbindung und wählst **Löschen**. Mit 
 
 ### In der Konsole installieren {#install-from-the-console}
 
-Öffne unter **Einstellungen**, **Integrationen**, **Wazuh** die Verbindung, wähle **Verbindung testen** und dann im Abschnitt **Wazuh-Regelpaket** die Schaltfläche **Paket installieren**. Du brauchst in NeoDesk die Berechtigung `server.config`. Der Wazuh-API-Benutzer der Verbindung benötigt die [Berechtigungen aus der Tabelle oben](#create-the-users-yourself). Bei der Einrichtung vergibt die Konsole sie passend zur erkannten Version. Wenn du Wazuh auf 4.13 oder neuer aktualisierst, führe die Einrichtung erneut aus oder ergänze `manager:restart` in der selbst angelegten API-Rolle.
+Öffne unter **Einstellungen**, **E-Mail und Benachrichtigungen**, **Benachrichtigungskanäle**, Abschnitt **Wazuh** die Verbindung, wähle **Verbindung testen** und dann im Abschnitt **Wazuh-Regelpaket** die Schaltfläche **Paket installieren**. Du brauchst in NeoDesk die Berechtigung `server.config`. Der Wazuh-API-Benutzer der Verbindung benötigt die [Berechtigungen aus der Tabelle oben](#create-the-users-yourself). Bei der Einrichtung vergibt die Konsole sie passend zur erkannten Version. Wenn du Wazuh auf 4.13 oder neuer aktualisierst, führe die Einrichtung erneut aus oder ergänze `manager:restart` in der selbst angelegten API-Rolle.
 
 ![Das Wazuh-Regelpaket in der NeoDesk-Konsole](shot:wazuh-pack)
 
@@ -403,3 +416,15 @@ NeoDesk stellt diese Metriken zusammen mit den anderen [Prometheus-Metriken](/do
 | `neodesk_wazuh_rate_limited_total` | HTTP-429-Antworten pro Verbindung. |
 | `neodesk_wazuh_budget_wait_seconds_total` | Gesamte Wartezeit von Anfragen auf das Verbindungsbudget. |
 | `neodesk_wazuh_budget_waiting_requests` | Anfragen, die gerade auf das Verbindungsbudget warten. |
+| `neodesk_wazuh_agents` | Agenten, die NeoDesk führt, nach Verbindung und Zustand. |
+| `neodesk_wazuh_agent_links` | Mit einem Gerät verknüpfte Agenten, nach Verbindung und Art der Verknüpfung. |
+| `neodesk_wazuh_link_suggestions_open` | Verknüpfungsvorschläge, die auf eine Person warten, je Verbindung. |
+| `neodesk_wazuh_agent_sync_duration_seconds`, `neodesk_wazuh_agent_sync_failures_total`, `neodesk_wazuh_agent_sync_last_success_timestamp_seconds` | Wie lange die letzte Agenten-Synchronisierung dauerte, wie viele fehlschlugen und wann die letzte ohne Fehler endete. |
+| `neodesk_wazuh_alerts_imported_total` | Alarme, die NeoDesk gelesen und gespeichert hat, je Verbindung. |
+| `neodesk_wazuh_alerts_collapsed_total`, `neodesk_wazuh_alerts_late_total`, `neodesk_wazuh_alerts_about_neodesk_total` | Alarme, die in die Zeile eines wiederholten Alarms kamen, die das erneute Lesen spät fand, und die NeoDesks eigene Ereignisse betreffen. |
+| `neodesk_wazuh_alerts_skipped_total` | Übergangene Alarme nach Grund: unlesbar, von einem Agenten, den die Verbindung einer Organisation nicht hat, oder mit einem Zeitstempel in der Zukunft. |
+| `neodesk_wazuh_alert_lag_seconds`, `neodesk_wazuh_alert_reread_lag_seconds` | Zeit, seit der Alarm-Import zuletzt alles gelesen hat, und wie lange das laufende erneute Lesen schon dauert. |
+| `neodesk_wazuh_alert_poll_errors_total` | Lesevorgänge für Alarme, die mit einem Fehler endeten. |
+| `neodesk_wazuh_state_devices`, `neodesk_wazuh_state_lag_seconds`, `neodesk_wazuh_state_sync_errors_total` | Geräte mit Gerätedaten, das Alter der ältesten und die fehlgeschlagenen Lesevorgänge, nach Verbindung und Art. |
+| `neodesk_wazuh_vulnerability_findings` | Schwachstellenfunde nach Verbindung und Schweregrad. |
+| `neodesk_wazuh_pack_runs_total` | Läufe des Paket-Installers nach Vorgang und Ergebnis. |

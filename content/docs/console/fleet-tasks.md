@@ -128,9 +128,9 @@ workflow**, **Export** to save it as a JSON file, **Dry run**, **Run…** and
 
 | Group | Steps | What they do in a run |
 |---|---|---|
-| Start | **Manual trigger**, **Schedule**, **Event trigger** | Each names the **Devices** it runs on. **Schedule** starts the workflow on a cron expression. Events aren't watched yet, so an event trigger starts its branch when you run the workflow. |
+| Start | **Manual trigger**, **Schedule**, **Alert raised**, **Wazuh alert** | **Manual trigger** and **Schedule** name the **Devices** they run on; **Schedule** starts the workflow on a cron expression. **Alert raised** and **Wazuh alert** start the workflow on the device an alert is about, see [Workflows from alerts](/docs/operations/wazuh/response#workflows). A manual run doesn't start their branch. |
 | Conditions | **Operating system check**, **Threshold**, **Time window** | Keep only the computers with that system, or with CPU, memory or disk use past a value at their last report, or go on only inside the hours and days you set, in the server's time. |
-| Actions | **Run script**, **Install software**, **Restart service**, **Copy file**, **Send message** | Each but **Send message** becomes a task on the computers that got this far. **Send message** posts its **Message** to notification channels. |
+| Actions | **Run script**, **Install software**, **Restart service**, **Copy file**, **Send message**, **End sessions**, **Block new sessions**, **Lock the screen**, **Isolate from the network**, **End the isolation**, **Wazuh active response** | The first four become a task on the computers that got this far. **Send message** posts its **Message** to notification channels and shows it on the computers that can show it. The others are [response actions](/docs/operations/wazuh/response#workflows) on those computers, within the limits of automatic responses. |
 | Results | **Log output**, **Send alert**, **Start another workflow** | The output stays with each task. **Send alert** posts an alert with its **Severity** to notification channels. Up to three workflows can start each other in a chain. |
 | Change data | **Read JSON**, **Filter**, **Delay** | **Delay** starts the steps after it up to a day later. **Read JSON** and **Filter** don't run yet. |
 

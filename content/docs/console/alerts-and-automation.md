@@ -6,9 +6,10 @@ icon: notifications_active
 related: /docs/console/fleet-tasks, /docs/console/network-monitoring
 ---
 
-**Alerts and automation**, under **Manage**, **Rules**, has four tabs:
-**Alert rules**, **Alert history**, **Remote commands** and **Maintenance**
-(see [Maintenance windows](/docs/console/maintenance-windows)). A rule watches a
+**Alerts and automation**, under **Manage**, **Rules**, has five tabs:
+**Alert rules**, **Alert history**, **Remote commands**, **Maintenance**
+(see [Maintenance windows](/docs/console/maintenance-windows)) and
+**Responses** (see [Response actions](/docs/operations/wazuh/response#rules-and-workflows)). A rule watches a
 value that devices report and raises an alert when it crosses the limit you
 set.
 
@@ -45,6 +46,7 @@ Click **Create rule** and fill in:
 | **Time idle (seconds)** | With each activity report a device's agent sends |
 | **Date field** | Once a day, and right after the rule is saved. See [Date fields](#date-fields). |
 | **Custom** | Never. A custom rule has no value the server can measure, so it raises no alerts by itself. |
+| **Wazuh alert** | Each time NeoDesk reads alerts from Wazuh. See [NeoDesk alerts from Wazuh alerts](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts). |
 
 The usage, inventory and activity reports come from an agent that sends them
 to the console. NeoDesk Desktop sends its usage with its heartbeat

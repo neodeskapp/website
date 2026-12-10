@@ -137,7 +137,7 @@ lost or may have leaked.
 
 ## Events
 
-To forward these event types to Wazuh with NeoDesk's rules and decoder, see [Send events to Wazuh](/docs/operations/wazuh).
+To forward these event types to Wazuh with NeoDesk's rules and decoder, see [Wazuh integration](/docs/operations/wazuh).
 
 | Group | Event | Type |
 |---|---|---|

@@ -55,6 +55,7 @@ export interface HomeStrings {
 	factApproval: string;
 	factAudit: string;
 	factSignIn: string;
+	factWazuh: string;
 	detailAlt: string;
 	dataTitle: string;
 	dataLead: string;
@@ -111,6 +112,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		factApproval: '<b>Approval first:</b> in managed mode, new clients wait until someone approves them.',
 		factAudit: '<b>Audit log</b> of what people do in the console.',
 		factSignIn: '<b>Sign-in</b> with LDAP, Active Directory or OIDC.',
+		factWazuh: '<b>Wazuh integration:</b> NeoDesk sends its events to Wazuh, and each device shows its Wazuh agent and alerts.',
 		detailAlt: 'A device opened in the console: its current load and identity, with tabs for hardware, metrics, live data, tags and notes, and actions, and a Connect button',
 		dataTitle: 'Your data stays on <span class="blue">your server</span>',
 		dataLead: 'NeoDesk sends no analytics, crash reports or usage data. The code is AGPL-3.0. Read the <a class="teal" href="{{PREFIX}}/docs/project/privacy">privacy notes</a> and the <a class="teal" href="{{PREFIX}}/docs/project/license">license</a>.',
@@ -163,6 +165,7 @@ export const HOME: Record<string, Partial<HomeStrings>> = {
 		factApproval: '<b>Erst freigeben:</b> Im Modus „Verwaltet“ warten neue Clients, bis jemand sie genehmigt.',
 		factAudit: '<b>Audit-Protokoll</b> über alles, was Benutzer in der Konsole tun.',
 		factSignIn: '<b>Anmeldung</b> über LDAP, Active Directory oder OIDC.',
+		factWazuh: '<b>Wazuh-Integration:</b> NeoDesk sendet seine Ereignisse an Wazuh, und jedes Gerät zeigt seinen Wazuh-Agenten und seine Alerts.',
 		detailAlt: 'Ein Gerät in der Konsole: seine aktuelle Auslastung und Identität, mit Tabs für Hardware, Metriken, Live-Daten, Tags und Notizen sowie Aktionen, und die Schaltfläche Verbinden',
 		dataTitle: 'Deine Daten bleiben auf <span class="blue">deinem Server</span>',
 		dataLead: 'NeoDesk schickt keine Analysedaten, Absturzberichte oder Nutzungsdaten. Der Code steht unter der AGPL-3.0. Mehr dazu in den <a class="teal" href="{{PREFIX}}/docs/project/privacy">Hinweisen zum Datenschutz</a> und in der <a class="teal" href="{{PREFIX}}/docs/project/license">Lizenz</a>.',
