@@ -18,8 +18,8 @@ Um den Agenten eines Geräts im Tab **Sicherheit** zu sehen, brauchst du die Ber
 
 Von sich aus verknüpft NeoDesk einen Agenten nur mit einem Nachweis:
 
-- **Von NeoDesk registriert**: NeoDesk hat den Agenten beim Installieren für dieses Gerät registriert, und Wazuh führt den Agenten noch unter dieser ID mit dieser Registrierungszeit.
-- **Vom Gerät gemeldet**: Die signierte Meldung des Geräts nennt den Agenten und den Fingerabdruck seines Schlüssels, und beide sind die, die NeoDesk für dieses Gerät ausgegeben hat.
+- **Registriert von NeoDesk**: NeoDesk hat den Agenten beim Installieren für dieses Gerät registriert, und Wazuh führt den Agenten noch unter dieser ID mit dieser Registrierungszeit.
+- **Wird vom Gerät gemeldet**: Die signierte Meldung des Geräts nennt den Agenten und den Fingerabdruck seines Schlüssels, und beide sind die, die NeoDesk für dieses Gerät ausgegeben hat.
 
 Alles andere ist ein Vorschlag, den eine Person unter **Einstellungen**, **Integrationen**, **Wazuh**, **Verknüpfungsvorschläge** bestätigt oder ablehnt, einzeln oder mehrere auf einmal. Jeder Vorschlag nennt alle Gründe, die zutreffen, den stärksten zuerst:
 
@@ -57,7 +57,7 @@ Ein Server, der packages.wazuh.com nicht erreicht, nennt seine Pakete selbst in 
 
 Der Block **Verteilung des Agenten** auf der Seite der Verbindung hält auf jedem Gerät einen Agenten, das einen haben soll. Er ist aus, bis du ihn einschaltest.
 
-![Der Block Verteilung des Agenten einer Wazuh-Verbindung: eingeschaltet, der letzte Lauf, die Geräte außerhalb der Verteilung und die Einstellungen für Geräte, Version, Gruppen und die Adresse des Managers](https://img.rath.li/neodeskapp/website/docs-wazuh/rollout-light-834b4440.png "1342x1532")
+![Der Block Verteilung des Agenten einer Wazuh-Verbindung: eingeschaltet, der letzte Lauf, die Geräte außerhalb der Verteilung und die Einstellungen für Geräte, Version, Gruppen und die Adresse des Managers](https://img.rath.li/neodeskapp/website/docs-wazuh/rollout-light-76719bb7.png "1342x1532")
 
 | Einstellung | Was sie tut |
 |---|---|

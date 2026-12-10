@@ -21,7 +21,7 @@ Both act only on the devices the account may manage. Operators have neither by d
 
 The device panel's **Actions** tab has a **Response** section. Each action asks first and says what it does.
 
-![The Response section of a blocked and isolated device: who blocked and isolated it, when the isolation ends, and the actions](https://img.rath.li/neodeskapp/website/docs-wazuh/response-light-4259fff9.png "1022x500")
+![The Response section of a device whose new sessions the server blocks: who blocked it and when, that only the server enforces the block, the actions, which ones the device's app can't take, and the recent actions](https://img.rath.li/neodeskapp/website/docs-wazuh/response-light-42511ecc.png "1022x656")
 
 | Action | What happens |
 |---|---|
@@ -77,7 +77,7 @@ The devices list marks blocked and isolated devices and has the filter **Isolate
 
 **Alerts and automation**, under **Manage**, **Rules**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log. The tab is the whole server's: only an account of the whole server sees and changes it, also when an organization's admin has **Change server settings**.
 
-![The Responses tab: automatic isolation with its caps of 10 and 5 an hour, the other automatic actions with 60 and 20, the ban after failed sign-ins, and the empty log](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-513181f8.png "1840x1952")
+![The Responses tab: automatic isolation with its caps of 10 and 5 an hour, the other automatic actions with 60 and 20, the ban after failed sign-ins, and the empty log](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
 
 - **Rules and workflows may isolate devices** is off by default. Switching it on asks first and needs **Isolate devices from the network**; switching it off needs only **Change server settings**. A dry run of an isolation works while it is off.
 - **Isolations an hour**: 10 for the installation and 5 per rule or workflow by default. **Actions an hour**, for ending sessions, blocking, locking and messages: 60 and 20. Changing a cap needs **Isolate devices from the network**.

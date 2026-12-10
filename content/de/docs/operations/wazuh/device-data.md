@@ -10,7 +10,7 @@ Sobald ein Wazuh-Agent [mit einem Gerät verknüpft](/docs/operations/wazuh/agen
 
 ## Der Tab Sicherheit {#the-security-tab}
 
-![Der Tab Sicherheit eines Geräts: der Agent über seine Verbindung mit „Remove agent“, die Angaben zum verknüpften Agenten und „Wazuh active response“, Alarme nach Stufe, Schwachstellen, die Punktzahl der Konfigurationsprüfung mit dem Hinweis, dass die Ergebnisse der Prüfung des NeoDesk-Clients nach dem nächsten Scan des Agenten folgen, und das Inventar](https://img.rath.li/neodeskapp/website/docs-wazuh/security-tab-light-922e4c37.png "1120x3280")
+![Der Tab Sicherheit eines Geräts: der Agent über seine Verbindung, von jemand anderem installiert und so gelassen, die Angaben zum verknüpften Agenten und „Wazuh active response“, Alarme nach Stufe, Schwachstellen, die Punktzahl der Konfigurationsprüfung mit dem Hinweis, dass die Ergebnisse der Prüfung des NeoDesk-Clients nach dem nächsten Scan des Agenten folgen, und das Inventar](https://img.rath.li/neodeskapp/website/docs-wazuh/security-light-b0c555b8.png "1120x3120")
 
 Für jeden verknüpften Agenten zeigt der Tab:
 
