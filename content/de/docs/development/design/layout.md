@@ -6,17 +6,17 @@ order: 4
 
 Die Konsole hat ein Menü aus zwei Spalten, eine obere Leiste und die Seite
 daneben.
-Die Größen sind Tokens in `web-ui/src/lib/styles/tokens.css`.
+Die Größen sind Tokens in `web-ui/kit/src/lib/styles/tokens.css`.
 
 ## Der Rahmen {#the-frame}
 
 | Token | Wert | Was es ist |
 |---|---|---|
 | `--rail-w` | 76 px | Die schmale Leiste mit den Bereichen |
-| `--nav-w` | 204 px | Die Liste der Einträge neben der schmalen Leiste |
-| `--topbar-h` | 52 px | Die obere Leiste |
-| `--bottom-nav-h` | 58 px | Die Leiste mit den Bereichen unten auf dem Handy |
-| `--page-pad` | 40 px, 24 px bis 1099 px, 16 px bis 767 px | Der Raum um den Inhalt einer Seite |
+| `--nav-w` | 196 px | Die Liste der Einträge neben der schmalen Leiste |
+| `--topbar-h` | 56 px | Die obere Leiste |
+| `--bottom-nav-h` | 62 px | Die Leiste mit den Bereichen unten auf dem Handy |
+| (der Rahmen) | 44 px an den Seiten, 24 px bis 1099 px, 16 px bis 767 px | Der Raum um den Inhalt einer Seite |
 | `--measure` | 640 px | Die Breite von Fließtext |
 | `--content-max` | 1600 px | Die größte Breite des Inhalts einer Seite |
 | `--side-w` | 360 px | Eine Seitenspalte neben dem Inhalt |

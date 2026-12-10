@@ -1,10 +1,10 @@
 ---
 title: Komponenten
-description: Die Bausteine der Konsole in web-ui/src/lib/ui und welcher für Schaltflächen, Formulare, Listen, Zustände, Meldungen und Panels passt.
+description: Die Bausteine der Konsole in web-ui/kit/src/lib/ui und welcher für Schaltflächen, Formulare, Listen, Zustände, Meldungen und Panels passt.
 order: 2
 ---
 
-Seiten bestehen aus den Komponenten in `web-ui/src/lib/ui/`. Jede Datei
+Seiten bestehen aus den Komponenten in `web-ui/kit/src/lib/ui/`. Jede Datei
 beginnt mit einem Kommentar, der sagt, wofür sie da ist; diese Seite fasst sie
 zusammen. Nimm die Komponente statt eigenem Markup, damit eine Seite aussieht
 und sich verhält wie die anderen.
@@ -13,7 +13,7 @@ und sich verhält wie die anderen.
 
 | Komponente | Wofür |
 |---|---|
-| `Button` | Jede Schaltfläche. Eine Hauptschaltfläche pro Ansicht; sonst secondary (umrandet) als Standard; ghost; danger für die Antwort eines Dialogs; danger-quiet für eine zerstörende Aktion auf der Seite; link für eine Aktion im Fließtext. Zwei Größen, normal und klein. |
+| `Button` | Jede Schaltfläche. Eine Hauptschaltfläche pro Ansicht, gefüllt; sonst secondary als Standard, eine Textschaltfläche ohne Rahmen; ghost; danger für die Antwort eines Dialogs; danger-quiet für eine zerstörende Aktion auf der Seite; link für eine Aktion im Fließtext. Zwei Größen, normal und klein. |
 | `IconButton` | Ein Icon ohne Beschriftung, nur für Schließen, das Zeilenmenü, Kopieren und den Pfeil zum Aufklappen. Seine Beschriftung wird der Name für Screenreader. |
 | `MenuButton`, `Menu`, `MenuItem`, `MenuDivider` | Ein kleines Menü hinter einer Schaltfläche mit Pfeil, oder das Zeilenmenü. Pfeiltasten bewegen, Pos1 und Ende springen, ein Buchstabe springt zum nächsten Eintrag damit. |
 | `SegmentedFilter` | Filter für die Ansicht: Zustandsfilter über einer Liste, Liste oder Raster, Zeiträume. |

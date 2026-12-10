@@ -52,7 +52,7 @@ bekommt jede neue Ansicht auch die Prüfungen von Hand weiter unten.
 
 ## Komponenten
 
-In `web-ui/src/lib/ui/`:
+In `web-ui/kit/src/lib/ui/`:
 
 | Wofür | Nimm | Was sie dir abnimmt |
 |---|---|---|

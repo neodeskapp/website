@@ -47,7 +47,7 @@ manual checks below.
 
 ## Components to use
 
-In `web-ui/src/lib/ui/`:
+In `web-ui/kit/src/lib/ui/`:
 
 | Need | Use | What it does for you |
 |---|---|---|

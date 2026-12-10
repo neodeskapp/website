@@ -1,11 +1,11 @@
 ---
 title: Components
-description: The console's building blocks in web-ui/src/lib/ui, and which one to use for buttons, forms, lists, status, messages and panels.
+description: The console's building blocks in web-ui/kit/src/lib/ui, and which one to use for buttons, forms, lists, status, messages and panels.
 order: 2
 icon: widgets
 ---
 
-Pages are built from the components in `web-ui/src/lib/ui/`. Each file starts
+Pages are built from the components in `web-ui/kit/src/lib/ui/`. Each file starts
 with a comment that says what it is for; this page sums them up. Use the
 component rather than markup of your own, so a page looks and behaves like
 the others.
@@ -14,7 +14,7 @@ the others.
 
 | Component | Use it for |
 |---|---|
-| `Button` | Every button. One primary per view; secondary (outlined) by default; ghost; danger for a dialog's answer; danger-quiet for a destructive action on the page; link for an action inside running text. Two sizes, default and small. |
+| `Button` | Every button. One primary per view, filled; secondary by default, a text button without a frame; ghost; danger for a dialog's answer; danger-quiet for a destructive action on the page; link for an action inside running text. Two sizes, default and small. |
 | `IconButton` | A glyph without a label, only for close, the row menu, copy and the disclosure chevron. Its label becomes the accessible name. |
 | `MenuButton`, `Menu`, `MenuItem`, `MenuDivider` | A small menu behind a button with a caret, or the row menu. Arrow keys move, Home and End jump, a letter moves to the next item with it. |
 | `SegmentedFilter` | View filters: status filters above a list, list or grid, date presets. |

@@ -48,7 +48,7 @@ The server loads only the languages in its table, `knownLanguages` in `neodesk-s
 
 1. Add a row to the table: the code, the English name, the native name, the flag and whether it is written right to left. The code is two to eight lower-case letters, with an optional region such as `-TW`.
 2. Copy `en.json` to `<code>.json`, set its `meta` section, and translate every value.
-3. For a flag in the language menu, add `web-ui/static/img/flags/<code>.svg` and the code to the list in `web-ui/src/lib/ui/LangFlag.svelte`. A language without a flag shows its name only.
+3. For a flag in the language menu, add `web-ui/static/img/flags/<code>.svg` and the code to the list in `LangFlag.svelte` of [neodeskapp/ui](https://github.com/neodeskapp/ui) (`web-ui/kit/src/lib/ui/`), then move the submodule. A language without a flag shows its name only.
 
 Hebrew (`he`) is in the table but has no file yet.
 

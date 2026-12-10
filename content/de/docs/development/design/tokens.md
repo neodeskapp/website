@@ -5,7 +5,7 @@ order: 1
 ---
 
 Jeder Wert, den eine Komponente nutzt, ist ein Token in
-`web-ui/src/lib/styles/tokens.css`. Nimm das Token, nicht den Wert, damit ein
+`web-ui/kit/src/lib/styles/tokens.css`. Nimm das Token, nicht den Wert, damit ein
 Theme, eine eigene Palette oder das Bedienungshilfen-Menü jede Komponente
 erreicht.
 
