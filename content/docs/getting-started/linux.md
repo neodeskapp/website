@@ -27,7 +27,7 @@ first install.
 - A 64-bit x86, arm64 or armv7 processor.
 - Access to github.com, where the releases are.
 - Only to build the server from the repository (`--from-source`): Node.js 22.17
-  or newer with npm. If Go 1.26.11 or newer is missing, the script downloads it
+  or newer with npm. If Go 1.26.12 or newer is missing, the script downloads it
   into `/usr/local/go`. The build needs HTTPS access to the npm registry and to
   proxy.golang.org, sum.golang.org and go.dev.
 

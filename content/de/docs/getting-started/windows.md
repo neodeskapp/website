@@ -30,7 +30,7 @@ Probleme meldest du auf [GitHub](https://github.com/neodeskapp/neodesk/issues).
   ein Proxy oder eine Firewall nur bestimmte Hosts durchlässt.
 - Nur um den Server aus dem Repository zu bauen (`-FromSource`): git und
   Node.js 22.17 oder neuer mit npm im `PATH`. Fehlt der Befehl `go`, lädt das
-  Skript Go 1.26.11 nach `C:\Go` herunter und trägt es in den System-`PATH`
+  Skript Go 1.26.12 nach `C:\Go` herunter und trägt es in den System-`PATH`
   ein.
 
 ## Installieren {#install}
