@@ -68,8 +68,6 @@ if [ -f /app/data/dev-online-ids.json ]; then
 	/ndbin/devseed heartbeats >"$L/heartbeats.log" 2>&1 &
 	sleep 20
 fi
-# The IoT devices on the CDAP gateway (cdap.cjs)
-node /nd/cdap.cjs "$S/admin_password" >"$L/cdap.log" 2>&1 &
 touch /stack/ready
 echo "[ndshots] ready"
 wait "$PID"

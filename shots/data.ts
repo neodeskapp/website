@@ -93,8 +93,19 @@ step('formats of the admin account', async () => {
 	await api('PUT', '/api/users/me/profile', { formats: 'en-GB', clock: '24h', time_zone: 'Europe/Berlin' });
 });
 
+// A slow download from GitHub ends the request with 502 while the import goes on, so the step
+// waits until the release shows up
 step('NeoDesk Companion release', async () => {
-	await api('POST', '/api/companion-releases/sync');
+	try {
+		await api('POST', '/api/companion-releases/sync');
+	} catch (err) {
+		if (!/: 502 /.test((err as Error).message)) throw err;
+		for (let i = 0; i < 60; i++) {
+			if (((await api('GET', '/api/companion-releases/rollout')).releases ?? []).length) return;
+			await new Promise((r) => setTimeout(r, 5000));
+		}
+		throw err;
+	}
 });
 
 const channels: Record<string, string> = {};

@@ -1,6 +1,6 @@
 // The IoT devices of the shots console: two made-up devices of Kestrel Freight that sign in
 // to the console's CDAP gateway as admin, register their widgets and keep sending
-// heartbeats. instance.sh starts it inside the container with the admin password.
+// heartbeats. It runs inside the shots console's container (shots/README.md).
 //
 //   node cdap.cjs <file with the admin password>
 const fs = require('node:fs');
