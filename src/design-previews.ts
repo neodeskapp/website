@@ -45,7 +45,7 @@ const STRINGS: Record<string, Strings> = {
 		avatars: 'Avatar initials',
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Reception PC is waiting for approval',
-		shape: { radius: '--radius, 4 px', radiusSm: '--radius-sm, 3 px', float: '--shadow-float', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
+		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Save', tag: 'Berlin' },
 		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'A field, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Reception PC' },
 		buttons: {
 			save: 'Save', cancel: 'Cancel', filter: 'Filter', del: 'Delete', remove: 'Remove device', link: 'Show all devices',
@@ -98,7 +98,7 @@ const STRINGS: Record<string, Strings> = {
 		avatars: 'Initialen in Avataren',
 		initials: ['DA', 'MK', 'LS', 'JB', 'RT', 'EN'],
 		pangram: 'Empfangs-PC wartet auf Freigabe',
-		shape: { radius: '--radius, 4 px', radiusSm: '--radius-sm, 3 px', float: '--shadow-float', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
+		shape: { radius: '--radius, 4 px', radiusSm: '--radius, 4 px', float: '--float-line', focus: '--focus-ring', save: 'Speichern', tag: 'Berlin' },
 		controls: { button: '--control-h, 36 px', small: '--control-h-sm, 30 px', field: 'Ein Feld, 36 px', check: '--check-size, 16 px', row: '--row-h, 44 px', rowText: 'Empfangs-PC' },
 		buttons: {
 			save: 'Speichern', cancel: 'Abbrechen', filter: 'Filtern', del: 'Löschen', remove: 'Gerät entfernen', link: 'Alle Geräte anzeigen',

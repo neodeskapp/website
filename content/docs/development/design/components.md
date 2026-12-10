@@ -14,10 +14,10 @@ the others.
 
 | Component | Use it for |
 |---|---|
-| `Button` | Every button. One primary per view, filled; secondary by default, a text button without a frame; ghost; danger for a dialog's answer; danger-quiet for a destructive action on the page; link for an action inside running text. Two sizes, default and small. |
+| `Button` | Every button. One primary per view, filled; secondary by default, a text button in the accent colour without a frame; ghost; danger for a dialog's answer; danger-quiet for a destructive action on the page; link for an action inside running text. Two sizes, default and small. |
 | `IconButton` | A glyph without a label, only for close, the row menu, copy and the disclosure chevron. Its label becomes the accessible name. |
 | `MenuButton`, `Menu`, `MenuItem`, `MenuDivider` | A small menu behind a button with a caret, or the row menu. Arrow keys move, Home and End jump, a letter moves to the next item with it. |
-| `SegmentedFilter` | View filters: status filters above a list, list or grid, date presets. |
+| `SegmentedFilter` | View filters: status filters above a list, list or grid, date presets. The chosen one is underlined like the open tab. |
 | `Tabs` | Parts of one thing, such as a detail panel or a settings page. |
 
 ::: preview buttons
@@ -30,7 +30,7 @@ the others.
 | `Input`, `Textarea`, `Select` | Text and choices inside a `Field`. Inputs come in widths: short for ports and numbers, medium for names, host for addresses. |
 | `Checkbox`, `Switch`, `Radio`, `ChoiceList` | On and off, and one of a few. A switch is a checkbox with the same keyboard: Space toggles. The whole label is the click target. |
 | `FormSection` | A named group of fields in a sheet or dialog. |
-| `SaveBar` | The end of a form: its status line and the one save button. |
+| `SaveBar` | The end of a form: its status line and the one save button, under a line across the page, never in a box. |
 | `SearchField` | A search field with a leading icon; its label is required. |
 
 ::: preview forms
@@ -56,7 +56,7 @@ the others.
 |---|---|
 | `Status` | A mark and a word for a state. Each tone has its own shape, so colour is never the only cue. |
 | `Presence` | A person's status: online, away, busy, offline. |
-| `Tag`, `TagSet` | A value from a set, or tags people set: a quiet token, a faint tint of the text colour, 3 px corners, never a pill, never coloured per value. |
+| `Tag`, `TagSet` | A value from a set, or tags people set: a quiet token, a faint tint of the text colour, 4 px corners, never a pill, never coloured per value. |
 | `Avatar` | A profile picture or initials in a fixed box with 4 px corners, never round. |
 | `Meter` | The share of a limit, always with the number as text. |
 
@@ -66,7 +66,7 @@ the others.
 
 | Component | Use it for |
 |---|---|
-| `Notice` | One message that must stand out on a page or in a sheet: a rule on the start side in the tone's colour, no box. |
+| `Notice` | One message that must stand out on a page or in a sheet: a mark in the tone's colour and the sentence, on the page itself. No background, no frame, no bar at its edge. |
 | `Toast` | A short message after an action, shown by `ToastHost`. |
 | `Dialog` | Confirmations, one question, a prompt of one to three fields, anything that must block. |
 | `Sheet` | A side panel for creating or editing something with more than a few fields, and for the details of one item. |
