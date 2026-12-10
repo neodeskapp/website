@@ -1,7 +1,7 @@
 ---
 title: neodesk enrollment
 description: 7 commands. Who may join, and devices waiting for approval.
-order: 24
+order: 25
 quoted: true
 icon: how_to_reg
 ---

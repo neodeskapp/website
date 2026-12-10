@@ -1,7 +1,7 @@
 ---
 title: neodesk integrations
 description: 15 commands. Webhooks and notification channels: where events go, the delivery log.
-order: 30
+order: 31
 quoted: true
 icon: cable
 ---
@@ -22,9 +22,9 @@ Needs server.config or org.manage_devices; only reads. Calls `GET /api/integrati
 
 ## neodesk integrations create
 
-Add a webhook or notification channel. A webhook without a secret gets one, shown only in this answer.
+Add a webhook, syslog target or notification channel. A webhook without a secret gets one, shown only in this answer.
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing. Fields: kind, name, url, events (list), scope_type (organization or device_group), scope_id, headers (object), secret, settings (object), secrets (object), enabled. Notification channels have a kind of their own and no url: slack, teams and discord take secrets.webhook_url; ntfy takes settings.topic and optionally settings.server (https://ntfy.sh without), settings.priority (1 to 5) and secrets.token; gotify takes settings.server, secrets.token and optionally settings.priority (0 to 10); pushover takes secrets.user_key, secrets.app_token and optionally settings.priority (-2 to 1). Every channel can set settings.language (a console language) and settings.time_zone (such as Europe/Berlin) for its messages.
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing. Fields: kind, name, url, events (list), scope_type (organization or device_group), scope_id, headers (object), secret, settings (object), secrets (object), enabled. Notification channels have a kind of their own and no url: slack, teams and discord take secrets.webhook_url; ntfy takes settings.topic and optionally settings.server (https://ntfy.sh without), settings.priority (1 to 5) and secrets.token; gotify takes settings.server, secrets.token and optionally settings.priority (0 to 10); pushover takes secrets.user_key, secrets.app_token and optionally settings.priority (-2 to 1). Every channel can set settings.language (a console language) and settings.time_zone (such as Europe/Berlin) for its messages. For syslog, settings.framing is octet (default) or newline over TCP or TLS. UDP sends one message per datagram and stores no framing setting. Set settings.header to rfc5424 (default) or rfc3164 (UTC timestamp and program tag neodesk). RFC 3164 carries no time zone. Configure the receiver to interpret it as UTC if it normally assumes local time. Choose newline for receivers that read one message per line, such as a Wazuh 4.x manager.
 
 ```text quoted
 neodesk integrations create [flags]
@@ -41,6 +41,8 @@ neodesk integrations create -f kind=ntfy -f name=Phone -F 'events=["alert.raised
 neodesk integrations create -f kind=gotify -f name=Gotify -F 'events=["alert.raised"]' -F 'settings={"server":"https://gotify.example.com"}' -F 'secrets={"token":"<application token>"}'
 neodesk integrations create -f kind=pushover -f name=On-call -F 'events=["alert.raised"]' -F 'secrets={"user_key":"<user or group key>","app_token":"<API token>"}'
 neodesk integrations create -f kind=syslog -f name=SIEM -f url=tls://siem.example.com:6514 -F 'events=["audit.entry","signin.succeeded","signin.failed","signin.locked_out"]' -F 'settings={"format":"cef"}'
+neodesk integrations create -f kind=syslog -f name=SIEM -f url=tcp://siem.example.com:514 -F 'events=["audit.entry"]' -F 'settings={"framing":"newline","header":"rfc3164"}'
+neodesk integrations create -f kind=webhook -f name=DLP -f url=https://dlp.example.com/neodesk -F 'events=["session.file_transfer"]' -F 'settings={"include_file_names":true}'
 ```
 
 ## neodesk integrations delete
@@ -156,14 +158,14 @@ Needs server.config; only reads. Calls `GET /api/integrations/rule-channels`.
 Show the notification channels an alert rule's alerts go to.
 
 ```text quoted
-neodesk integrations rule-channels-get <ruleId> [flags]
+neodesk integrations rule-channels-get <rule_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<ruleId>` | The alert rule's ID (see automation rules) |
+| `<rule_id>` | The alert rule's ID (see automation rules) |
 
-Needs server.config; only reads. Calls `GET /api/integrations/rule-channels/{ruleId}`.
+Needs server.config; only reads. Calls `GET /api/integrations/rule-channels/{rule_id}`.
 
 ## neodesk integrations rule-channels-set
 
@@ -172,14 +174,14 @@ Set the notification channels an alert rule's alerts go to. An empty list remove
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing. The channels' IDs come from integrations channels. An alert of the rule goes to these channels and to every channel that subscribes to alert.raised, once each. Mail addresses are the rule's own field: automation rule-update &lt;id> -f notify_emails=ops@example.com,oncall@example.com.
 
 ```text quoted
-neodesk integrations rule-channels-set <ruleId> [flags]
+neodesk integrations rule-channels-set <rule_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<ruleId>` | The alert rule's ID (see automation rules) |
+| `<rule_id>` | The alert rule's ID (see automation rules) |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/integrations/rule-channels/{ruleId}`.
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/integrations/rule-channels/{rule_id}`.
 
 ```text quoted
 neodesk integrations rule-channels-set 4 -F 'channels=["<channel id>","<channel id>"]'
@@ -215,9 +217,9 @@ Needs server.config; changes something: needs a token with read and write access
 
 ## neodesk integrations update
 
-Change a webhook or channel. Give the fields to change; a secret sent as ******** stays as it is.
+Change a webhook, syslog target or notification channel. Give the fields to change; a secret sent as ******** stays as it is.
 
-Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
+Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The settings object replaces all settings when supplied. Include the settings you want to keep. For syslog, framing defaults to octet and header to rfc5424. See integrations create for the available values.
 
 ```text quoted
 neodesk integrations update <id> [flags]
@@ -231,4 +233,5 @@ Needs server.config; changes something: needs a token with read and write access
 
 ```text quoted
 neodesk integrations update <id> -F enabled=false
+neodesk integrations update <id> -F 'settings={"format":"cef","framing":"newline","header":"rfc3164"}'
 ```

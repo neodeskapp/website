@@ -18,9 +18,9 @@ A page or file of the web console: open it in a browser.
 - `GET /css/branding.css`
 - `GET /css/theme.css`
 - `GET /generator`
-- `GET /remote-cdap/{deviceId}`
+- `GET /remote-cdap/{device_id}`
 - `GET /remote-dashboard`
-- `GET /remote-desktop/{deviceId}`
+- `GET /remote-desktop/{device_id}`
 - `GET /tenants`
 - `GET /{rest...}`
 
@@ -39,8 +39,6 @@ Called by NeoDesk agents and clients with a device token, not by people.
 - `GET /api/files/file-transfer/{id}`
 - `GET /api/inventory/inventory/{id}`
 - `GET /api/nd`
-- `GET /api/nd/appearance`
-- `GET /api/nd/branding`
 - `GET /api/nd/chat/history`
 - `GET /api/nd/device-policy`
 - `GET /api/nd/dlp-policies`
@@ -109,7 +107,7 @@ Called by the browser viewer of a guest link, which has no console account.
 Called by the chat window of NeoDesk Desktop and NeoDesk Companion with its device token, not by people.
 
 - `POST /api/chat/device/files`
-- `GET /api/chat/device/files/{fileId}`
+- `GET /api/chat/device/files/{file_id}`
 - `GET /api/chat/device/helper/picture`
 
 For the sign-in page: whether SAML and password sign-in are on.
@@ -133,8 +131,8 @@ NeoDesk Desktop's sign-in is allowed or denied by a person in the browser, on th
 Part of the remote viewer, which runs in the browser.
 
 - `GET /api/remote/desk`
-- `GET /api/remote/session/{deviceId}`
-- `GET /api/remote/viewer/{deviceId}`
+- `GET /api/remote/session/{device_id}`
+- `GET /api/remote/viewer/{device_id}`
 - `POST /api/mesh/devices/{id}/desktop`
 
 Passkeys are made and used in the browser (WebAuthn); API tokens cannot use them.
@@ -331,17 +329,17 @@ The public page a confirmation mail links to, without a session.
 
 The same route at the /api/nd address the old console also served; the command line uses the main address.
 
-- `DELETE /api/nd/api/panel/fleet/resources/{orgId}/{resourceId}`
-- `DELETE /api/nd/api/panel/fleet/tasks/{taskId}`
-- `DELETE /api/nd/api/panel/fleet/workflows/{workflowId}`
-- `DELETE /api/nd/api/panel/policies/{orgId}/connection`
-- `DELETE /api/nd/api/panel/policies/{orgId}/features`
-- `DELETE /api/nd/api/panel/policies/{orgId}/network`
-- `DELETE /api/nd/api/panel/policies/{orgId}/security`
-- `DELETE /api/nd/api/panel/policies/{orgId}/update`
-- `DELETE /api/nd/api/panel/resource-control/policies/{deviceId}/{kind}`
-- `DELETE /api/nd/api/panel/scaling/relays/{nodeId}`
-- `DELETE /api/nd/api/panel/scaling/rules/{ruleId}`
+- `DELETE /api/nd/api/panel/fleet/resources/{org_id}/{resource_id}`
+- `DELETE /api/nd/api/panel/fleet/tasks/{task_id}`
+- `DELETE /api/nd/api/panel/fleet/workflows/{workflow_id}`
+- `DELETE /api/nd/api/panel/policies/{org_id}/connection`
+- `DELETE /api/nd/api/panel/policies/{org_id}/features`
+- `DELETE /api/nd/api/panel/policies/{org_id}/network`
+- `DELETE /api/nd/api/panel/policies/{org_id}/security`
+- `DELETE /api/nd/api/panel/policies/{org_id}/update`
+- `DELETE /api/nd/api/panel/resource-control/policies/{device_id}/{kind}`
+- `DELETE /api/nd/api/panel/scaling/relays/{node_id}`
+- `DELETE /api/nd/api/panel/scaling/rules/{rule_id}`
 - `DELETE /api/nd/api/registrations/{id}`
 - `DELETE /api/nd/policies/{id}`
 - `GET /api/nd/api/enrollment/history`
@@ -350,31 +348,31 @@ The same route at the /api/nd address the old console also served; the command l
 - `GET /api/nd/api/nd/device-policy`
 - `GET /api/nd/api/nd/resource-policy`
 - `GET /api/nd/api/panel/attestation`
-- `GET /api/nd/api/panel/attestation/{deviceId}`
+- `GET /api/nd/api/panel/attestation/{device_id}`
 - `GET /api/nd/api/panel/fleet/availability`
 - `GET /api/nd/api/panel/fleet/organizations`
 - `GET /api/nd/api/panel/fleet/compliance`
-- `GET /api/nd/api/panel/fleet/compliance/{deviceId}`
-- `GET /api/nd/api/panel/fleet/resources/{orgId}`
+- `GET /api/nd/api/panel/fleet/compliance/{device_id}`
+- `GET /api/nd/api/panel/fleet/resources/{org_id}`
 - `GET /api/nd/api/panel/fleet/tasks`
-- `GET /api/nd/api/panel/fleet/tasks/{taskId}`
-- `GET /api/nd/api/panel/fleet/tasks/{taskId}/output`
+- `GET /api/nd/api/panel/fleet/tasks/{task_id}`
+- `GET /api/nd/api/panel/fleet/tasks/{task_id}/output`
 - `GET /api/nd/api/panel/fleet/workflows`
-- `GET /api/nd/api/panel/fleet/workflows/{workflowId}`
-- `GET /api/nd/api/panel/fleet/workflows/{workflowId}/history`
-- `GET /api/nd/api/panel/policies/{orgId}`
-- `GET /api/nd/api/panel/policies/{orgId}/audit`
-- `GET /api/nd/api/panel/policies/{orgId}/effective/{deviceId}`
-- `GET /api/nd/api/panel/policies/{orgId}/resolved`
+- `GET /api/nd/api/panel/fleet/workflows/{workflow_id}`
+- `GET /api/nd/api/panel/fleet/workflows/{workflow_id}/history`
+- `GET /api/nd/api/panel/policies/{org_id}`
+- `GET /api/nd/api/panel/policies/{org_id}/audit`
+- `GET /api/nd/api/panel/policies/{org_id}/effective/{device_id}`
+- `GET /api/nd/api/panel/policies/{org_id}/resolved`
 - `GET /api/nd/api/panel/resource-control/compliance`
 - `GET /api/nd/api/panel/resource-control/devices`
 - `GET /api/nd/api/panel/resource-control/org-policy`
-- `GET /api/nd/api/panel/resource-control/policies/{deviceId}`
+- `GET /api/nd/api/panel/resource-control/policies/{device_id}`
 - `GET /api/nd/api/panel/scaling/capacity`
 - `GET /api/nd/api/panel/scaling/relays`
-- `GET /api/nd/api/panel/scaling/relays/{nodeId}`
-- `GET /api/nd/api/panel/scaling/relays/{nodeId}/health`
-- `GET /api/nd/api/panel/scaling/relays/{nodeId}/metrics`
+- `GET /api/nd/api/panel/scaling/relays/{node_id}`
+- `GET /api/nd/api/panel/scaling/relays/{node_id}/health`
+- `GET /api/nd/api/panel/scaling/relays/{node_id}/metrics`
 - `GET /api/nd/api/panel/scaling/rules`
 - `GET /api/nd/api/registrations`
 - `GET /api/nd/api/registrations/count`
@@ -384,9 +382,6 @@ The same route at the /api/nd address the old console also served; the command l
 - `GET /api/nd/policies`
 - `GET /api/nd/policies/{id}`
 - `GET /api/nd/stats`
-- `GET /api/nd/transfers`
-- `GET /api/nd/transfers/{id}`
-- `GET /api/nd/transfers/{id}/download`
 - `PATCH /api/nd/policies/{id}`
 - `POST /api/nd/api/enrollment/approve/{id}`
 - `POST /api/nd/api/enrollment/clear-rejection/{id}`
@@ -397,38 +392,36 @@ The same route at the /api/nd address the old console also served; the command l
 - `POST /api/nd/api/nd/fleet/software`
 - `POST /api/nd/api/nd/fleet/task-result`
 - `POST /api/nd/api/nd/scaling/relay-heartbeat`
-- `POST /api/nd/api/panel/fleet/compliance/{deviceId}/remediate`
-- `POST /api/nd/api/panel/fleet/compliance/{deviceId}/scan`
-- `POST /api/nd/api/panel/fleet/resources/{orgId}`
+- `POST /api/nd/api/panel/fleet/compliance/{device_id}/remediate`
+- `POST /api/nd/api/panel/fleet/compliance/{device_id}/scan`
+- `POST /api/nd/api/panel/fleet/resources/{org_id}`
 - `POST /api/nd/api/panel/fleet/tasks`
-- `POST /api/nd/api/panel/fleet/tasks/{taskId}/retry`
-- `POST /api/nd/api/panel/fleet/tasks/{taskId}/run`
-- `POST /api/nd/api/panel/fleet/tasks/{taskId}/cancel`
+- `POST /api/nd/api/panel/fleet/tasks/{task_id}/retry`
+- `POST /api/nd/api/panel/fleet/tasks/{task_id}/run`
+- `POST /api/nd/api/panel/fleet/tasks/{task_id}/cancel`
 - `POST /api/nd/api/panel/fleet/workflows`
-- `POST /api/nd/api/panel/fleet/workflows/{workflowId}/execute`
-- `POST /api/nd/api/panel/resource-control/policies/{deviceId}/disks`
-- `POST /api/nd/api/panel/resource-control/policies/{deviceId}/monitors`
-- `POST /api/nd/api/panel/resource-control/policies/{deviceId}/optical`
-- `POST /api/nd/api/panel/resource-control/policies/{deviceId}/quotas`
-- `POST /api/nd/api/panel/resource-control/policies/{deviceId}/usb`
+- `POST /api/nd/api/panel/fleet/workflows/{workflow_id}/execute`
+- `POST /api/nd/api/panel/resource-control/policies/{device_id}/disks`
+- `POST /api/nd/api/panel/resource-control/policies/{device_id}/monitors`
+- `POST /api/nd/api/panel/resource-control/policies/{device_id}/optical`
+- `POST /api/nd/api/panel/resource-control/policies/{device_id}/quotas`
+- `POST /api/nd/api/panel/resource-control/policies/{device_id}/usb`
 - `POST /api/nd/api/panel/scaling/relays`
 - `POST /api/nd/api/panel/scaling/rules`
 - `POST /api/nd/policies`
-- `POST /api/nd/transfer`
-- `POST /api/nd/transfers/{id}/cancel`
 - `POST /api/nd/api/nd/resource-policy/report`
 - `POST /api/nd/api/nd/resource-policy/events`
-- `PUT /api/nd/api/panel/fleet/resources/{orgId}/{resourceId}`
-- `PUT /api/nd/api/panel/fleet/tasks/{taskId}`
-- `PUT /api/nd/api/panel/fleet/workflows/{workflowId}`
-- `PUT /api/nd/api/panel/policies/{orgId}/connection`
-- `PUT /api/nd/api/panel/policies/{orgId}/features`
-- `PUT /api/nd/api/panel/policies/{orgId}/network`
-- `PUT /api/nd/api/panel/policies/{orgId}/security`
-- `PUT /api/nd/api/panel/policies/{orgId}/update`
+- `PUT /api/nd/api/panel/fleet/resources/{org_id}/{resource_id}`
+- `PUT /api/nd/api/panel/fleet/tasks/{task_id}`
+- `PUT /api/nd/api/panel/fleet/workflows/{workflow_id}`
+- `PUT /api/nd/api/panel/policies/{org_id}/connection`
+- `PUT /api/nd/api/panel/policies/{org_id}/features`
+- `PUT /api/nd/api/panel/policies/{org_id}/network`
+- `PUT /api/nd/api/panel/policies/{org_id}/security`
+- `PUT /api/nd/api/panel/policies/{org_id}/update`
 - `PUT /api/nd/api/panel/resource-control/org-policy`
-- `PUT /api/nd/api/panel/scaling/relays/{nodeId}`
-- `PUT /api/nd/api/panel/scaling/rules/{ruleId}`
+- `PUT /api/nd/api/panel/scaling/relays/{node_id}`
+- `PUT /api/nd/api/panel/scaling/rules/{rule_id}`
 - `PUT /api/nd/api/registrations/{id}/approve`
 - `PUT /api/nd/api/registrations/{id}/reject`
 
@@ -446,9 +439,9 @@ The signed-in account's own address on Your account; an API token can't change i
 
 Used by the person who got a link or the device that joins with it, not by an admin.
 
-- `GET /api/d/{publicId}/download/{platform}/{arch}/{format}`
-- `GET /api/d/{publicId}/manifest`
-- `GET /api/d/{publicId}/page`
+- `GET /api/d/{public_id}/download/{platform}/{arch}/{format}`
+- `GET /api/d/{public_id}/manifest`
+- `GET /api/d/{public_id}/page`
 - `GET /api/guest/access-links/peers`
 - `GET /api/guest/access-links/validate`
 - `GET /api/mesh/share/validate`

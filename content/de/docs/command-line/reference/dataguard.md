@@ -1,7 +1,7 @@
 ---
 title: neodesk dataguard
 description: 7 Befehle. Data-Guard-Richtlinien und die Ereignisse, die Geräte melden.
-order: 17
+order: 18
 quoted: true
 ---
 

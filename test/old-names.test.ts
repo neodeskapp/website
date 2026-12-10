@@ -31,7 +31,7 @@ test('a new name that holds an old one is no match', () => {
 	const text = [
 		'`overage_rate_minor`, `amount_overage_minor`, `heartbeat_interval_seconds`, `tz_offset_minutes`',
 		'`--max-bandwidth-bps`, `frame_loss_percent`, `bandwidth_limit_bps`, `transferred_bytes`',
-		'`bandwidth_transferred_bytes`, `heapUsedBytes`, `memory_bytes`, `SERVER_TIMEZONE`',
+		'`bandwidth_transferred_bytes`, `heap_used_bytes`, `memory_bytes`, `SERVER_TIMEZONE`',
 		'the anchor neodesk-billing-timezone, `billing-reports-2026-12-02.csv`',
 		'`expires_in_seconds`, `heartbeat_seconds`, `max_reconnect_seconds`, `maxReconnectSeconds`, `poll_interval_seconds`'
 	].join('\n');

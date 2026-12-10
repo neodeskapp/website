@@ -1,7 +1,7 @@
 ---
 title: neodesk folders
 description: 6 commands. Folders that sort devices.
-order: 26
+order: 27
 quoted: true
 icon: folder
 ---

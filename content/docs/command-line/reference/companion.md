@@ -1,7 +1,7 @@
 ---
 title: neodesk companion
 description: 13 commands. NeoDesk Companion: releases, templates, installer files and the silent install.
-order: 14
+order: 15
 quoted: true
 icon: package_2
 ---

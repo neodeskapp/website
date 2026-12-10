@@ -17,19 +17,19 @@ them plain names.
 
 | Token | Palette key | Light | Dark | Use |
 |---|---|---|---|---|
-| `--bg` | `bgPrimary` | `#ffffff` | `#141616` | The page |
-| `--bg-subtle` | `bgSecondary` | `#f3f4f4` | `#1b1e1e` | Quiet areas |
-| `--hover` | `bgTertiary` | `#e8ebeb` | `#262a2a` | A row under the pointer |
-| `--bg-float` | `bgElevated` | `#ffffff` | `#1f2323` | Menus, dialogs, sheets |
-| `--text` | `textPrimary` | `#1b1e1f` | `#e4e7e7` | Text |
-| `--text-muted` | `textSecondary` | `#566064` | `#a3abad` | Hints, secondary text |
-| `--border` | `borderPrimary` | `#7e888b` | `#6a7474` | Outlines of fields and controls, 3:1 on every surface |
-| `--rule` | `borderSecondary` | `#dde1e2` | `#2c3131` | Lines between rows and sections |
-| `--accent` | `accentBlue` | `#1b62cf` | `#58a6ff` | Primary buttons, links, focus |
-| `--success` | `accentGreen` | `#1c7a3b` | `#72c98c` | Done, online |
-| `--danger` | `accentRed` | `#b3261e` | `#ff8f80` | Errors, destructive actions |
-| `--warning` | `accentYellow` | `#875b00` | `#e3b85a` | Needs attention |
-| `--info` | `accentPurple` | `#4a5a62` | `#a9bcc4` | Neutral information |
+| `--bg` | `bg_primary` | `#ffffff` | `#141616` | The page |
+| `--bg-subtle` | `bg_secondary` | `#f3f4f4` | `#1b1e1e` | Quiet areas |
+| `--hover` | `bg_tertiary` | `#e8ebeb` | `#262a2a` | A row under the pointer |
+| `--bg-float` | `bg_elevated` | `#ffffff` | `#1f2323` | Menus, dialogs, sheets |
+| `--text` | `text_primary` | `#1b1e1f` | `#e4e7e7` | Text |
+| `--text-muted` | `text_secondary` | `#566064` | `#a3abad` | Hints, secondary text |
+| `--border` | `border_primary` | `#7e888b` | `#6a7474` | Outlines of fields and controls, 3:1 on every surface |
+| `--rule` | `border_secondary` | `#dde1e2` | `#2c3131` | Lines between rows and sections |
+| `--accent` | `accent_blue` | `#1b62cf` | `#58a6ff` | Primary buttons, links, focus |
+| `--success` | `accent_green` | `#1c7a3b` | `#72c98c` | Done, online |
+| `--danger` | `accent_red` | `#b3261e` | `#ff8f80` | Errors, destructive actions |
+| `--warning` | `accent_yellow` | `#875b00` | `#e3b85a` | Needs attention |
+| `--info` | `accent_purple` | `#4a5a62` | `#a9bcc4` | Neutral information |
 
 The accent is the logo blue. In light mode it is a step darker than the logo's
 `#1f6feb`, because `#1f6feb` reaches only 4.2:1 as text on `--bg-subtle`.

@@ -1,7 +1,7 @@
 ---
 title: neodesk resource-control
 description: 11 Befehle. USB, Laufwerke, Monitore und Kontingente auf Geräten.
-order: 48
+order: 50
 quoted: true
 ---
 
@@ -58,14 +58,14 @@ Set the disk rules of a device.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk resource-control disks-set <deviceId> [flags]
+neodesk resource-control disks-set <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/disks`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{device_id}/disks`.
 
 ## neodesk resource-control monitors-set
 
@@ -74,14 +74,14 @@ Set the monitor rules of a device.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk resource-control monitors-set <deviceId> [flags]
+neodesk resource-control monitors-set <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/monitors`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{device_id}/monitors`.
 
 ## neodesk resource-control optical-set
 
@@ -90,28 +90,28 @@ Set the CD and DVD drive rules of a device.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk resource-control optical-set <deviceId> [flags]
+neodesk resource-control optical-set <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/optical`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{device_id}/optical`.
 
 ## neodesk resource-control policy
 
 Show a device's resource policy.
 
 ```text quoted
-neodesk resource-control policy <deviceId> [flags]
+neodesk resource-control policy <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; only reads. Calls `GET /api/panel/resource-control/policies/{deviceId}`.
+Needs server.config; only reads. Calls `GET /api/panel/resource-control/policies/{device_id}`.
 
 ## neodesk resource-control quotas-set
 
@@ -120,14 +120,14 @@ Set the quotas of a device.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk resource-control quotas-set <deviceId> [flags]
+neodesk resource-control quotas-set <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/quotas`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{device_id}/quotas`.
 
 ## neodesk resource-control usb-set
 
@@ -136,26 +136,26 @@ Set the USB rules of a device.
 Give the request body with -f key=value (text), -F key=json (numbers, true or false, lists) or --data JSON (or --data @file.json). The answer to a wrong body names what is missing.
 
 ```text quoted
-neodesk resource-control usb-set <deviceId> [flags]
+neodesk resource-control usb-set <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{deviceId}/usb`.
+Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/panel/resource-control/policies/{device_id}/usb`.
 
 ## neodesk resource-control use-default
 
 Hand one kind of a device's rules back to the default rules.
 
 ```text quoted
-neodesk resource-control use-default <deviceId> <kind> [flags]
+neodesk resource-control use-default <device_id> <kind> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 | `<kind>` | usb, optical, monitors, disks or quotas |
 
-Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/panel/resource-control/policies/{deviceId}/{kind}`.
+Needs server.config; changes something: needs a token with read and write access. Calls `DELETE /api/panel/resource-control/policies/{device_id}/{kind}`.

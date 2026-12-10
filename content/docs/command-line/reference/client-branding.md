@@ -1,7 +1,7 @@
 ---
 title: neodesk client-branding
 description: 2 commands. Name, logo and links NeoDesk Desktop and the Companion show.
-order: 13
+order: 14
 quoted: true
 icon: brush
 ---

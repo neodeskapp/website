@@ -1,7 +1,7 @@
 ---
 title: neodesk devices
-description: 41 commands. Devices: list, details, notes, tags, bans, connection settings.
-order: 23
+description: 55 commands. Devices: list, details, notes, tags, bans, connection settings.
+order: 24
 quoted: true
 icon: devices
 ---
@@ -443,6 +443,58 @@ neodesk devices rename <id> --name NAME [flags]
 
 Needs device.edit; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/rename`.
 
+## neodesk devices response
+
+Show what response actions a device takes, its block and isolation, and its recent actions.
+
+```text quoted
+neodesk devices response <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+Needs device.view; only reads. Calls `GET /api/devices/{id}/response`.
+
+## neodesk devices response-cancel
+
+Withdraw a response action that waits for its device.
+
+```text quoted
+neodesk devices response-cancel <id> <action_id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+| `<action_id>` | The action's id (see devices response) |
+
+Needs device.view, and device.respond or device.isolate for the action; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/response/{action_id}/cancel`.
+
+## neodesk devices response-take
+
+End a device's sessions, block or allow new ones, lock it, message its user, isolate or release it.
+
+```text quoted
+neodesk devices response-take <id> --action end_sessions|lock_screen|message|block_sessions|allow_sessions|isolate|release [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--action end_sessions\|lock_screen\|message\|block_sessions\|allow_sessions\|isolate\|release` | what to do (required) |
+| `--title TITLE` | message: the window's title, up to 80 characters |
+| `--text TEXT` | message: the text, up to 2000 characters |
+| `--wait-seconds N` | message: how long the window waits for the user, 60 to 86400 |
+| `--duration-minutes N` | isolate: end the isolation by itself after this many minutes |
+| `--override-protected` | isolate: isolate a protected host (NeoDesk's own or a Wazuh manager's) on purpose |
+
+Needs device.view, and device.respond or device.isolate for the action; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/response`.
+
 ## neodesk devices restore
 
 Bring back a deleted device.
@@ -701,3 +753,236 @@ Needs device.edit; changes something: needs a token with read and write access. 
 ```bash quoted
 neodesk devices update 123456789 --note "Front desk"
 ```
+
+## neodesk devices wazuh
+
+Show linked Wazuh agents, the agent's install state per connection, and the device security and inventory summaries.
+
+```text quoted
+neodesk devices wazuh <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh`.
+
+## neodesk devices wazuh-active-response
+
+List the stock Wazuh active response commands a device's agent can run.
+
+```text quoted
+neodesk devices wazuh-active-response <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh/active-response`.
+
+## neodesk devices wazuh-active-response-run
+
+Run a stock Wazuh active response command on a device's agent.
+
+```text quoted
+neodesk devices wazuh-active-response-run <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--command COMMAND` | a command the device's agent offers (devices wazuh-active-response) |
+| `--fields JSON` | the fields the command reads: {"srcip":"198.51.100.7"} or {"dstuser":"jdoe"} |
+| `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
+| `--confirm` | needed: the command runs on the device at once |
+
+Needs device.isolate and device.security_view; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/active-response`.
+
+```bash quoted
+neodesk devices wazuh-active-response-run 123456789 --command firewall-drop --fields '{"srcip":"198.51.100.7"}' --confirm
+```
+
+## neodesk devices wazuh-alerts
+
+List the Wazuh alerts of a device, newest first.
+
+```text quoted
+neodesk devices wazuh-alerts <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection-id CONNECTION_ID` | the alerts read through one connection (see wazuh list) |
+| `--min-level N` | only alerts of this level or higher |
+| `--from FROM` | only rows whose last alert is at or after this time (RFC 3339) |
+| `--to TO` | only rows whose first alert is at or before this time (RFC 3339) |
+| `--about-neodesk ABOUT_NEODESK` | yes: only alerts about NeoDesk's own events, no: only the others |
+| `--offset N` | skip this many |
+| `--limit N` | how many, at most 200 (default 50) |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh/alerts`.
+
+## neodesk devices wazuh-install
+
+Install the Wazuh agent on a device through a connection: NeoDesk registers the agent and sends the device a task.
+
+The device needs a NeoDesk client that lists wazuh_agent_v1, runs on Linux or Windows with full rights and takes fleet tasks, and the connection's agents sync must be on (agents_sync_off otherwise). With the connection's sca_policy on, the task carries NeoDesk's policy for the NeoDesk client. The task waits a day for the device; devices wazuh shows its state under agent_states.
+
+```text quoted
+neodesk devices wazuh-install <id> --connection CONNECTION [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection CONNECTION` | the Wazuh connection the agent connects to (see wazuh list) (required) |
+| `--manager-address MANAGER_ADDRESS` | where the agent connects; the host of the connection's API address when left out |
+| `--manager-port N` | the manager's agent port, 1514 when left out |
+
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent`.
+
+```bash quoted
+neodesk devices wazuh-install 123456789 --connection wzc_0f6c…
+```
+
+## neodesk devices wazuh-inventory
+
+Read a page of inventory from Wazuh.
+
+```text quoted
+neodesk devices wazuh-inventory <id> <kind> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+| `<kind>` | The inventory kind |
+
+| Flag | What it is |
+|---|---|
+| `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
+| `--offset N` | the zero-based row offset |
+| `--limit N` | the page size from 1 to 50 |
+| `--search SEARCH` | a case-insensitive item name prefix |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh/inventory/{kind}`.
+
+## neodesk devices wazuh-manage
+
+Have NeoDesk manage the Wazuh agent someone else installed on a device, without reinstalling or enrolling it again.
+
+The agent must be linked to the device and the device must report it. The device adds NeoDesk's block (the labels neodesk.device_id, neodesk.url and neodesk.org, enrolment through port 1515 off, the device audit file) to the agent's configuration and restarts it; its key and registration stay. Upgrades and removal then apply to it.
+
+```text quoted
+neodesk devices wazuh-manage <id> --connection CONNECTION [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
+
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/manage`.
+
+## neodesk devices wazuh-remove
+
+Have the device uninstall the Wazuh agent NeoDesk manages; NeoDesk deletes it in Wazuh once the device confirmed.
+
+Only for an agent NeoDesk installed, registered or manages, on a device whose NeoDesk client lists wazuh_agent_v2. The agent rollout leaves the device alone afterwards until someone installs the agent again.
+
+```text quoted
+neodesk devices wazuh-remove <id> --connection CONNECTION [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
+
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/remove`.
+
+## neodesk devices wazuh-sca-checks
+
+Read the checks of a Wazuh configuration policy.
+
+```text quoted
+neodesk devices wazuh-sca-checks <id> <policy> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+| `<policy>` | The policy ID from devices wazuh |
+
+| Flag | What it is |
+|---|---|
+| `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
+| `--offset N` | the zero-based row offset |
+| `--limit N` | the page size from 1 to 50 |
+| `--search SEARCH` | text to look for in the checks |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh/sca/{policy}/checks`.
+
+## neodesk devices wazuh-upgrade
+
+Have Wazuh upgrade the agent NeoDesk manages on a device, to the rollout's version or the manager's.
+
+Wazuh's upgrade module sends the agent its package; the agent must be connected and NeoDesk must manage it. devices wazuh shows the upgrade under agent_states.
+
+```text quoted
+neodesk devices wazuh-upgrade <id> --connection CONNECTION [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection CONNECTION` | the Wazuh connection of the agent (see wazuh list) (required) |
+
+Needs device.security_view and org.manage_devices; changes something: needs a token with read and write access. Calls `POST /api/devices/{id}/wazuh/agent/upgrade`.
+
+## neodesk devices wazuh-vulnerabilities
+
+Read a page of a device’s vulnerability findings from Wazuh.
+
+```text quoted
+neodesk devices wazuh-vulnerabilities <id> [flags]
+```
+
+| Argument | What it is |
+|---|---|
+| `<id>` | The device ID (see devices list) |
+
+| Flag | What it is |
+|---|---|
+| `--connection-id CONNECTION_ID` | the connection ID when the device has multiple linked agents |
+| `--offset N` | the zero-based row offset |
+| `--limit N` | the page size from 1 to 50 |
+| `--severity SEVERITY` | one of critical, high, medium or low |
+| `--search SEARCH` | a case-insensitive CVE prefix |
+
+Needs device.security_view; only reads. Calls `GET /api/devices/{id}/wazuh/vulnerabilities`.

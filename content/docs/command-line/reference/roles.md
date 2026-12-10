@@ -1,7 +1,7 @@
 ---
 title: neodesk roles
 description: 10 commands. Roles and their permissions.
-order: 50
+order: 52
 quoted: true
 icon: badge
 ---

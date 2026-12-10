@@ -1,7 +1,7 @@
 ---
 title: neodesk automation
-description: 21 Befehle. Alarmregeln, Alarme, wartende Gerätebefehle und Alarm-Mails.
-order: 6
+description: 23 Befehle. Alarmregeln, Alarme, wartende Gerätebefehle und Alarm-Mails.
+order: 7
 quoted: true
 ---
 
@@ -74,6 +74,54 @@ neodesk automation commands [flags]
 ```
 
 Needs device.connect and org.manage_devices and server.config; only reads. Calls `GET /api/automation/commands`.
+
+## neodesk automation response-fence
+
+Switch automatic isolation by rules and workflows on or off, and set the caps of automatic actions per hour.
+
+Switching automatic isolation or the ban on, or changing any cap or the ban's length, needs device.isolate as well; switching either on needs --confirm.
+
+```text quoted
+neodesk automation response-fence [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--on` | rules and workflows may isolate devices by themselves |
+| `--per-hour N` | automatic isolations of the installation an hour, 1 to 1000 |
+| `--per-source-hour N` | automatic isolations of one rule or workflow an hour |
+| `--actions-per-hour N` | other automatic actions (end sessions, block, lock, message) of the installation an hour, 1 to 1000 |
+| `--actions-per-source-hour N` | other automatic actions of one rule or workflow an hour |
+| `--ban-failed-signins` | ban an address after Wazuh's alert of many failed sign-ins from it |
+| `--ban-minutes N` | how long such a ban lasts, 5 to 10080 minutes |
+| `--confirm` | needed to switch automatic isolation or the ban on: devices may then be cut off the network, or off NeoDesk behind a banned address, without a person |
+
+Needs server.config; changes something: needs a token with read and write access. Calls `PUT /api/automation/response/fence`.
+
+```bash quoted
+neodesk automation response-fence --on --confirm --per-hour 5
+neodesk automation response-fence --on=false
+```
+
+## neodesk automation responses
+
+Show the fence of automatic isolation and what rules and workflows did on devices by themselves.
+
+```text quoted
+neodesk automation responses [flags]
+```
+
+| Flag | What it is |
+|---|---|
+| `--source SOURCE` | only one rule or workflow: rule:&lt;id> or workflow:&lt;id> |
+| `--outcome OUTCOME` | only issued, dry_run, refused, skipped, capped, lifted or proposed |
+| `--limit N` | at most this many entries, 1 to 500 |
+
+Needs server.config; only reads. Calls `GET /api/automation/response`.
+
+```bash quoted
+neodesk automation responses --outcome dry_run
+```
 
 ## neodesk automation rule
 

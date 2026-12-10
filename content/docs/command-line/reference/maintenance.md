@@ -1,7 +1,7 @@
 ---
 title: neodesk maintenance
 description: 8 commands. Maintenance windows that hold the alerts of devices while they are worked on.
-order: 36
+order: 37
 quoted: true
 icon: build
 ---

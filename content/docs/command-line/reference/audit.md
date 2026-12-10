@@ -1,7 +1,7 @@
 ---
 title: neodesk audit
 description: 9 commands. The audit log and the security overview.
-order: 5
+order: 6
 quoted: true
 icon: receipt_long
 ---

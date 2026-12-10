@@ -1,7 +1,7 @@
 ---
 title: neodesk tenants
 description: 12 Befehle. Mandanten mit ihren Geräten und Benutzern.
-order: 61
+order: 62
 quoted: true
 ---
 
@@ -58,15 +58,15 @@ Needs a signed-in account; changes something: needs a token with read and write 
 Take a device out of a tenant.
 
 ```text quoted
-neodesk tenants device-remove <id> <deviceId> [flags]
+neodesk tenants device-remove <id> <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/tenants/{id}/devices/{deviceId}`.
+Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/tenants/{id}/devices/{device_id}`.
 
 ## neodesk tenants devices
 
@@ -159,15 +159,15 @@ Needs a signed-in account; changes something: needs a token with read and write 
 Take a console account out of a tenant.
 
 ```text quoted
-neodesk tenants user-remove <id> <userId> [flags]
+neodesk tenants user-remove <id> <user_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
 | `<id>` | The ID |
-| `<userId>` | The user id |
+| `<user_id>` | The user id |
 
-Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/tenants/{id}/users/{userId}`.
+Needs a signed-in account; changes something: needs a token with read and write access; deletes or ends something for good, so it asks first unless --yes is given. Calls `DELETE /api/tenants/{id}/users/{user_id}`.
 
 ## neodesk tenants users
 

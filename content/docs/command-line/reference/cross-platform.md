@@ -1,7 +1,7 @@
 ---
 title: neodesk cross-platform
 description: 3 commands. What each device platform supports.
-order: 15
+order: 16
 quoted: true
 icon: devices_other
 ---
@@ -15,14 +15,14 @@ What each device platform supports.
 Show what one device supports.
 
 ```text quoted
-neodesk cross-platform device <deviceId> [flags]
+neodesk cross-platform device <device_id> [flags]
 ```
 
 | Argument | What it is |
 |---|---|
-| `<deviceId>` | The device ID |
+| `<device_id>` | The device ID |
 
-Needs device.view; only reads. Calls `GET /api/panel/cross-platform/capabilities/{deviceId}`.
+Needs device.view; only reads. Calls `GET /api/panel/cross-platform/capabilities/{device_id}`.
 
 ## neodesk cross-platform distribution
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk updates
 description: 16 commands. Server updates and the backups taken before them.
-order: 65
+order: 66
 quoted: true
 icon: update
 ---
@@ -119,11 +119,12 @@ Needs server.config; only reads. Calls `GET /api/settings/updates/check`.
 Install the newest release (a backup is made first unless told not to).
 
 ```text quoted
-neodesk updates install [flags]
+neodesk updates install --commit COMMIT [flags]
 ```
 
 | Flag | What it is |
 |---|---|
+| `--commit COMMIT` | the commit updates check answered as remote_sha (required) |
 | `--backup` | make a backup first (default true) |
 
 Needs server.config; changes something: needs a token with read and write access. Calls `POST /api/settings/updates/install`.

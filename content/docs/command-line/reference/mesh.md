@@ -1,7 +1,7 @@
 ---
 title: neodesk mesh
 description: 16 commands. MeshCentral devices, groups and recordings.
-order: 37
+order: 38
 quoted: true
 icon: hub
 ---

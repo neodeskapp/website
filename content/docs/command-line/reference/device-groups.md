@@ -1,7 +1,7 @@
 ---
 title: neodesk device-groups
 description: 3 commands. Device groups (manual and by tag).
-order: 21
+order: 22
 quoted: true
 icon: workspaces
 ---

@@ -1,7 +1,7 @@
 ---
 title: neodesk folders
 description: 6 Befehle. Ordner, die Geräte sortieren.
-order: 26
+order: 27
 quoted: true
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: neodesk invites
 description: 7 Befehle. Einladungen, die einen Computer zu diesem Server hinzufügen.
-order: 32
+order: 33
 quoted: true
 ---
 
