@@ -421,7 +421,7 @@ Um alle Korrelationsregeln abzuschalten, füge diese Zeile in `<ruleset>` in `os
 | NeoDesk administration and fleet | Audit-Vorgänge, Zugriffsänderungen, Sicherungen, Aufzeichnungen, Starts von Fleet-Aufgaben und Laufstatus |
 | NeoDesk security events | Sicherheitsmeldungen nach Typ, Grund und Adresse, Relay-Meldungen, abgelehnte Geräte-Token, wartende Beitrittsanfragen und Zusammenfassungen ausgelassener Ereignisse |
 
-![NeoDesk-Übersicht mit Beispielereignissen nach Kategorie, absteigenden Alert-Stufen und Alert-Anzahlen je Installation mit Konsolenadressen](shot:wazuh-dashboard-overview)
+![NeoDesk-Übersicht mit Beispielereignissen im Zeitverlauf nach Kategorie, Alerts nach Stufe absteigend und Alerts je Installations-ID](shot:wazuh-dashboard-overview)
 
 ![Erfolgreiche und fehlgeschlagene Anmeldungen, Brute-Force-Alerts im Zeitverlauf und letzte Alerts mit Regelbeschreibungen und Konsolenlinks](shot:wazuh-dashboard-sign-ins-and-accounts)
 

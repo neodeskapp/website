@@ -21,7 +21,7 @@ Beide wirken nur auf Geräte, die das Konto verwalten darf. Operatoren haben kei
 
 Der Tab **Aktionen** im Seitenbereich eines Geräts hat einen Abschnitt **Reaktion**. Jede Aktion fragt vorher nach und sagt, was sie tut.
 
-![Der Abschnitt Reaktion eines gesperrten und isolierten Geräts: wer es gesperrt und isoliert hat, wann die Isolierung endet, und die Aktionen](https://img.rath.li/neodeskapp/website/docs-wazuh/response-light-4259fff9.png "1022x500")
+![Der Abschnitt Reaktion eines Geräts, dessen neue Sitzungen der Server sperrt: wer es wann gesperrt hat, dass nur der Server die Sperre durchsetzt, die Aktionen, welche davon die App des Geräts nicht kann, und die letzten Aktionen](https://img.rath.li/neodeskapp/website/docs-wazuh/response-light-42511ecc.png "1022x656")
 
 | Aktion | Was passiert |
 |---|---|
@@ -77,7 +77,7 @@ Die Geräteliste markiert gesperrte und isolierte Geräte und hat den Filter **I
 
 **Warnungen und Automatisierung** unter **Verwalten**, **Regeln** hat den Tab **Reaktionen**. Dort stehen die Grenzen für alles, was Regeln und Workflows von selbst an Geräten tun, und ihr Protokoll. Der Tab gehört dem ganzen Server: Nur ein Konto des ganzen Servers sieht und ändert ihn, auch wenn der Admin einer Organisation **Servereinstellungen ändern** hat.
 
-![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-513181f8.png "1840x1952")
+![Der Tab Reaktionen: die automatische Isolierung mit ihren Obergrenzen, die anderen automatischen Aktionen, die Sperre nach fehlgeschlagenen Anmeldungen und das leere Protokoll](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-09f52d25.png "1840x1848")
 
 - **Regeln und Workflows dürfen Geräte isolieren** ist aus, bis du es einschaltest. Das Einschalten fragt vorher nach und braucht **Geräte vom Netzwerk isolieren**; zum Ausschalten reicht **Servereinstellungen ändern**. Ein Probelauf einer Isolierung funktioniert auch, solange sie aus ist.
 - **Isolierungen pro Stunde**: standardmäßig 10 für die Installation und 5 je Regel oder Workflow. **Aktionen pro Stunde**, für Sitzungen beenden, Sperren, Bildschirm sperren und Nachrichten: 60 und 20. Eine Obergrenze zu ändern braucht **Geräte vom Netzwerk isolieren**.

@@ -422,7 +422,7 @@ Open these under **Dashboard Management › Dashboards**. The time picker uses W
 | NeoDesk administration and fleet | Audit activity, access changes, backups, recordings, fleet task starts and run status |
 | NeoDesk security events | Security reports by type, reason and address, relay reports, refused device tokens, waiting join requests and suppression summaries |
 
-![NeoDesk overview with sample events by category, alert levels highest first, and installation counts with console URLs](shot:wazuh-dashboard-overview)
+![NeoDesk overview with sample events over time by category, alerts by level highest first, and alerts by installation ID](shot:wazuh-dashboard-overview)
 
 ![Successful and failed sign-ins, brute-force alerts over time, and recent alerts with rule descriptions and console links](shot:wazuh-dashboard-sign-ins-and-accounts)
 

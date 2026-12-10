@@ -10,7 +10,7 @@ Once a Wazuh agent is [linked to a device](/docs/operations/wazuh/agents#links-b
 
 ## The Security tab
 
-![The Security tab of a device: the agent through its connection with Remove agent, the linked agent's details and Wazuh active response, alerts by level, vulnerabilities, the configuration check score with the note that the NeoDesk client check's results follow at the agent's next scan, and the inventory](https://img.rath.li/neodeskapp/website/docs-wazuh/security-tab-light-922e4c37.png "1120x3280")
+![The Security tab of a device: the agent through its connection, installed by someone else and left as it is, the linked agent's details and Wazuh active response, alerts by level, vulnerabilities, the configuration check score with the note that the NeoDesk client check's results follow at the agent's next scan, and the inventory](https://img.rath.li/neodeskapp/website/docs-wazuh/security-light-b0c555b8.png "1120x3120")
 
 For each linked agent the tab shows:
 
