@@ -47,7 +47,7 @@ Der Server lädt nur die Sprachen aus seiner Tabelle, `knownLanguages` in `neode
 
 1. Füge der Tabelle eine Zeile hinzu: den Code, den englischen Namen, den Namen in der Sprache selbst, die Flagge und ob die Sprache von rechts nach links geschrieben wird. Der Code besteht aus zwei bis acht Kleinbuchstaben, optional mit einer Region wie `-TW`.
 2. Kopiere `en.json` nach `<code>.json`, setze den Abschnitt `meta` und übersetze jeden Wert.
-3. Für eine Flagge im Sprachmenü füge `web-ui/static/img/flags/<code>.svg` hinzu und trage den Code in die Liste in `web-ui/src/lib/ui/LangFlag.svelte` ein. Eine Sprache ohne Flagge zeigt nur ihren Namen.
+3. Für eine Flagge im Sprachmenü füge `web-ui/static/img/flags/<code>.svg` hinzu und trage den Code in die Liste in `LangFlag.svelte` von [neodeskapp/ui](https://github.com/neodeskapp/ui) ein (`web-ui/kit/src/lib/ui/`), dann zieh das Submodul nach. Eine Sprache ohne Flagge zeigt nur ihren Namen.
 
 Hebräisch (`he`) steht in der Tabelle, hat aber noch keine Datei.
 

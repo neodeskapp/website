@@ -6,17 +6,17 @@ icon: view_quilt
 ---
 
 The console has a menu of two columns, a top bar and the page beside them. The sizes are
-tokens in `web-ui/src/lib/styles/tokens.css`.
+tokens in `web-ui/kit/src/lib/styles/tokens.css`.
 
 ## The frame
 
 | Token | Value | What it is |
 |---|---|---|
 | `--rail-w` | 76 px | The rail with the areas |
-| `--nav-w` | 204 px | The entry list beside the rail |
-| `--topbar-h` | 52 px | The top bar |
-| `--bottom-nav-h` | 58 px | The bar with the areas at the bottom of a phone screen |
-| `--page-pad` | 40 px, 24 px up to 1099 px, 16 px up to 767 px | The space around a page's content |
+| `--nav-w` | 196 px | The entry list beside the rail |
+| `--topbar-h` | 56 px | The top bar |
+| `--bottom-nav-h` | 62 px | The bar with the areas at the bottom of a phone screen |
+| (the frame) | 44 px at the sides, 24 px up to 1099 px, 16 px up to 767 px | The space around a page's content |
 | `--measure` | 640 px | The width of running text |
 | `--content-max` | 1600 px | The widest a page's content gets |
 | `--side-w` | 360 px | A side column beside the content |

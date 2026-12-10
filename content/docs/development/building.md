@@ -11,17 +11,18 @@ To install a build of your own on a server, you don't need these steps: the inst
 
 ## What you need
 
-- Git, and a clone of the repository.
+- Git, and a clone of the repository with its submodule `web-ui/kit`, the UI that NeoDesk and NeoPBX share ([neodeskapp/ui](https://github.com/neodeskapp/ui)). In a clone without it, the web app's build fetches it; if that fails, the error names the command that does.
 - Go, the version in the `toolchain` line of `neodesk-server/go.mod`.
 - Node.js 22.17 or newer, for the web app. Install its packages with npm 11: npm 10, which comes with Node.js 22, can't resolve the web app's dependency tree. `npx -y npm@11.6.2` runs npm 11 without installing it.
 - Docker, only to build the images.
 
 ## Build the server with the web console
 
-From the root of the checkout:
+Clone it with the submodule and build:
 
 ```bash
-cd web-ui
+git clone --recurse-submodules https://github.com/neodeskapp/neodesk
+cd neodesk/web-ui
 npx -y npm@11.6.2 ci
 npm run build
 

@@ -5,7 +5,7 @@ order: 1
 icon: tune
 ---
 
-Every value a component uses is a token in `web-ui/src/lib/styles/tokens.css`.
+Every value a component uses is a token in `web-ui/kit/src/lib/styles/tokens.css`.
 Use the token, not the value, so a theme, a custom palette or the
 accessibility panel reaches every component.
 

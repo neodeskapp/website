@@ -7,14 +7,14 @@ order: 3
 NeoDesk nutzt einen Icon-Satz: Material Symbols Outlined, selbst gehostet,
 ohne Füllung, Stärke 400, Grad 0 und die optische Größe des 20-px-Designs. In
 der Konsole ist das die Klasse `.material-icons` in
-`web-ui/src/lib/styles/base.css`, 18 px als Standard und 20 px in
+`web-ui/kit/src/lib/styles/base.css`, 18 px als Standard und 20 px in
 Schaltflächen nur mit Icon (`--icon-btn-glyph`). Dieselbe Aktion bekommt in
 der Konsole und in NeoDesk Desktop dasselbe Icon.
 
 ## Ein Icon pro Bedeutung {#one-icon-per-meaning}
 
 Ein Icon steht für eine Bedeutung, nicht für ein Aussehen. Die Konsole nennt
-die Bedeutung, und die Tabelle `ICONS` in `web-ui/src/lib/util/display.ts`
+die Bedeutung, und die Tabelle `ICONS` in `web-ui/src/lib/util/icons.ts`
 wählt das Zeichen, damit eine Aktion auf jeder Seite gleich aussieht. Einige
 davon:
 
