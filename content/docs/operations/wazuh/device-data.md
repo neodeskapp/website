@@ -43,7 +43,7 @@ The reader runs every 15 seconds and reads only the connection's own manager. An
 
 The block says in one sentence what the reader does: off, no indexer, waiting for the agent sync, up to date, behind (the connection's request budget is too small for the alerts coming in), rereading late, or stopped with the reason. **Read now** reads at once. **Show imported alerts** opens **Settings**, **Integrations**, **Wazuh**, **Imported Wazuh alerts**: every alert NeoDesk read from Wazuh, also those of agents linked to no device, with filters. That page needs **Change server settings**.
 
-A connection of one organization imports only its own agents' alerts. It needs the agent sync and a Wazuh agent group, and reads nothing until one agent sync has finished.
+A connection of one organization imports only its own agents' alerts. It needs the agent sync and its agent group (or **The whole Wazuh**, see [Connections of an organization](/docs/operations/wazuh#connections-of-an-organization)), and reads nothing until one agent sync has finished.
 
 ### Alerts about NeoDesk's own events
 

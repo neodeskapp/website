@@ -31,7 +31,7 @@ Everything else is a suggestion that a person confirms or rejects under **Settin
 | The host names match, or their first parts | The device's host name |
 | They share an IP address or a MAC address | Addresses from the agent and the device; a MAC address only from Wazuh 4.13, and never a locally administered or shared one |
 
-A suggestion never links across organizations. **Unlink** ends a link: NeoDesk stops suggesting that pair and refuses the same proof until the proof changes. When a device is deleted, renamed or moved to another organization, its links follow in the same step: a deleted device's links end, a new ID keeps them, and a move ends them.
+A suggestion never links across organizations. **Unlink** ends a link: NeoDesk stops suggesting that pair and refuses the same proof until the proof changes. When a device is deleted, renamed or moved to another organization, its links follow in the same step: a deleted device's links end, a new ID keeps them, and a move ends those of the organizations the device leaves.
 
 On the same page, **Wazuh agents** lists every agent with its link, and **Devices without an agent** lists the devices of the connection's scope that no agent is linked to.
 
@@ -49,7 +49,7 @@ A device gets an agent from NeoDesk when:
 - its installed NeoDesk app runs with full rights (the Windows service as SYSTEM, root on Linux) and is recent enough to say it takes the agent job, and
 - the connection's agent sync is on.
 
-Open the device's **Security** tab and choose **Install agent**. You need **See security data of devices** and **Manage organization devices**. NeoDesk registers the agent in Wazuh through the connection, then sends the device a task. The device downloads Wazuh's package from packages.wazuh.com, checks it against the SHA-512 the server read from Wazuh, installs it, writes the agent's key, which reaches only that device in its sealed heartbeat answer, and reports back once the agent runs. The device takes the task within a day. The tab then shows the agent's state, why an install failed or why the device waits.
+Open the device's **Security** tab and choose **Install agent**. You need **See security data of devices** and **Manage organization devices**. On an organization's connection to a Wazuh several organizations share, the agent joins the organization's group after its first connection, and the tab says it waits until then ([Connections of an organization](/docs/operations/wazuh#connections-of-an-organization)). NeoDesk registers the agent in Wazuh through the connection, then sends the device a task. The device downloads Wazuh's package from packages.wazuh.com, checks it against the SHA-512 the server read from Wazuh, installs it, writes the agent's key, which reaches only that device in its sealed heartbeat answer, and reports back once the agent runs. The device takes the task within a day. The tab then shows the agent's state, why an install failed or why the device waits.
 
 A server that can't reach packages.wazuh.com names its packages itself in `<data-dir>/wazuh/agent-packages.json`, a list of `{"os", "arch", "format", "version", "url", "sha512", "size"}` with HTTPS addresses of your own mirror. While the file exists the server reads nothing from Wazuh's site.
 

@@ -75,7 +75,7 @@ The devices list marks blocked and isolated devices and has the filter **Isolate
 
 ### Automatic isolation and its caps
 
-**Alerts and automation**, under **Manage**, **Rules**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log.
+**Alerts and automation**, under **Manage**, **Rules**, has the tab **Responses**. It holds the limits for everything rules and workflows do on devices by themselves, and their log. The tab is the whole server's: only an account of the whole server sees and changes it, also when an organization's admin has **Change server settings**.
 
 ![The Responses tab: automatic isolation with its caps of 10 and 5 an hour, the other automatic actions with 60 and 20, the ban after failed sign-ins, and the empty log](https://img.rath.li/neodeskapp/website/docs-wazuh/responses-tab-light-513181f8.png "1840x1952")
 
@@ -91,7 +91,7 @@ The log lists each automatic action with its device, rule or workflow, the accou
 
 A [Wazuh alert rule](/docs/operations/wazuh/device-data#neodesk-alerts-from-wazuh-alerts) has a **Response actions** section with up to four actions: **End sessions**, **Block new sessions**, **Lock the screen** and **Isolate from the network**. Each has a **Dry run** switch, which records what would happen and sends nothing; a block and an isolation end after the hours you set. The actions go to the alert's device, once per alert, when the rule raises.
 
-The actions run as the account that last saved the rule, with that account's permissions and device scope at the moment the rule raises. Changing what a rule with actions matches, its level, cooldown or filters, switching it on or resuming it needs the actions' permissions; renaming it or switching it off doesn't. The rule's cooldown and brake limit its actions before the caps do.
+The actions run as the account that last saved the rule, with that account's permissions and device scope at the moment the rule raises. Changing what a rule with actions matches, its level, cooldown or filters, switching it on or resuming it needs the actions' permissions; renaming it or switching it off doesn't. The rule's cooldown and brake limit its actions before the caps do. A rule of an organization's Wazuh connection acts only on devices that are in that organization when the action runs; others are skipped and logged.
 
 ### Workflows
 
@@ -106,7 +106,7 @@ The response steps are **End sessions**, **Block new sessions**, **Lock the scre
 
 ## Wazuh's active response
 
-Accounts with **Isolate devices from the network** and **See security data of devices** find **Wazuh active response** in a device's **Security** tab. It lists the stock commands the agent's manager offers, the program each runs and the field it reads, and runs one after a confirmation that names the command and the agent:
+Accounts with **Isolate devices from the network** and **See security data of devices** find **Wazuh active response** in a device's **Security** tab, for an agent of a connection they may use: one of their organizations', or any for an account of the whole server. It lists the stock commands the agent's manager offers, the program each runs and the field it reads, and runs one after a confirmation that names the command and the agent:
 
 | Command | Reads |
 |---|---|
