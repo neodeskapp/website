@@ -93,19 +93,21 @@ step('formats of the admin account', async () => {
 	await api('PUT', '/api/users/me/profile', { formats: 'en-GB', clock: '24h', time_zone: 'Europe/Berlin' });
 });
 
-// A slow download from GitHub ends the request with 502 while the import goes on, so the step
-// waits until the release shows up
+// NeoDesk 4.0.0 answers the import once the release's tag is checked and downloads its files
+// after the answer (202), and answers 409 while another import runs; an older server held the
+// request, and a slow download from GitHub ended it with 502 while the import went on. Either
+// way the step waits until the release shows up.
 step('NeoDesk Companion release', async () => {
 	try {
 		await api('POST', '/api/companion-releases/sync');
 	} catch (err) {
-		if (!/: 502 /.test((err as Error).message)) throw err;
-		for (let i = 0; i < 60; i++) {
-			if (((await api('GET', '/api/companion-releases/rollout')).releases ?? []).length) return;
-			await new Promise((r) => setTimeout(r, 5000));
-		}
-		throw err;
+		if (!/: (502|409) /.test((err as Error).message)) throw err;
 	}
+	for (let i = 0; i < 60; i++) {
+		if (((await api('GET', '/api/companion-releases/rollout')).releases ?? []).length) return;
+		await new Promise((r) => setTimeout(r, 5000));
+	}
+	throw new Error('no NeoDesk Companion release after 5 minutes');
 });
 
 const channels: Record<string, string> = {};
