@@ -36,11 +36,7 @@
 					"POST",
 					"/api/setup-guide/hide"
 				]
-			],
-			"viewport": {
-				"width": 1440,
-				"height": 800
-			}
+			]
 		},
 		{
 			"name": "setup-guide",

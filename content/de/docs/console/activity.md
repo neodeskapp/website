@@ -159,11 +159,11 @@ folgen dieselben Diagramme unter **Verlauf** wie auf
 
 **App-Nutzung** zeigt, welche Apps auf jedem Gerät genutzt werden und wie lange. Die Daten kommen von Geräten, auf denen der NeoDesk-Agent mit eingeschalteter Aktivitätserfassung läuft; jedes Gerät meldet einmal am Tag.
 
-![App-Nutzung mit Tagesberichten pro Gerät und den meistgenutzten Apps](shot:activity)
+![App-Nutzung mit Tagesberichten pro Gerät: aktive Zeit, inaktive Zeit und App-Sitzungen](shot:activity)
 
 Berichte findest du mit **Nach Gerätename oder ID suchen**, mit einem Zeitraum über **Von** und **Bis** oder mit **Letzte 7 Tage**, **Letzte 30 Tage** und **Alle Daten**. Die Tabelle listet eine Zeile pro Tagesbericht, die neuesten zuerst, mit **Gerät**, **Berichtsdatum**, **Aktive Zeit**, **Leerlaufzeit** und **App-Sitzungen**. **Details** öffnet die Zeit pro App für das Gerät und seine letzten App-Sitzungen im gewählten Zeitraum.
 
-Die Seitenspalte zählt die Berichte zusammen: **Aktive und inaktive Zeit** sagt, wie viel der aufgezeichneten Zeit aktiv war, und **Am meisten genutzte Apps** listet die Apps mit der meisten Zeit über alle Geräte.
+Unter der Liste zählt die Seite die Berichte zusammen: **Aktive und inaktive Zeit** sagt, wie viel der aufgezeichneten Zeit aktiv war, und **Am meisten genutzte Apps** listet die Apps mit der meisten Zeit über alle Geräte.
 
 Die Konsole löscht Daten zur App-Nutzung, die älter als 90 Tage sind.
 

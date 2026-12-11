@@ -28,7 +28,7 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 
 Öffne **Einstellungen**, **Geräteoptionen**, **IoT-Geräte**. Die Seite braucht die Berechtigung **CDAP-Geräte ansehen**.
 
-![Die Seite IoT-Geräte mit zwei verbundenen Geräten, den Filtern nach Geräteart und dem Abschnitt Gateway neben der Liste](shot:cdap-devices)
+![Die Seite IoT-Geräte mit zwei verbundenen Geräten, den Filtern nach Geräteart und dem Abschnitt Gateway unter der Liste](shot:cdap-devices)
 
 | Spalte | Zeigt |
 |---|---|
@@ -40,7 +40,7 @@ Ein angemeldetes Gerät erscheint auf der Seite **IoT-Geräte**, solange es verb
 | **Werte und Steuerungen** | Wie viele das Gerät gemeldet hat |
 | **Lebenszeichen** | Wie oft es sich in dieser Verbindung gemeldet hat |
 
-**Nach Name, ID oder Adresse suchen** und die Schaltflächen unter **Geräteart** grenzen die Liste ein. Die Seite lädt alle 10 Sekunden neu, solange der Tab sichtbar ist. Der Abschnitt **Gateway** neben der Liste zeigt den Port und ob Verbindungen verschlüsselt sind, zum Beispiel „Gateway an, Port 21122. Verbindungen sind nicht verschlüsselt.“
+**Nach Name, ID oder Adresse suchen** und die Schaltflächen unter **Geräteart** grenzen die Liste ein. Die Seite lädt alle 10 Sekunden neu, solange der Tab sichtbar ist. Der Abschnitt **Gateway** unter der Liste zeigt den Port und ob Verbindungen verschlüsselt sind, zum Beispiel „Gateway an, Port 21122. Verbindungen sind nicht verschlüsselt.“
 
 ## Die Seite eines Geräts {#a-devices-page}
 

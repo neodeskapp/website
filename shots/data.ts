@@ -489,6 +489,13 @@ step('tickets by mail', async () => {
 	const cid = answer.comment?.id ?? answer.id;
 	await api('PATCH', `/api/tickets/${ticket.id}/comments/${cid}`, { body: "Hi Sofia, last night's update window put a new graphics driver on that computer. I'm rolling it back remotely, so the viewer should start normally again. Could you open an X-ray and tell me whether the images show?" });
 	await api('POST', `/api/tickets/${ticket.id}/comments`, { body: 'Graphics driver 31.0.15 from the update window breaks the viewer. Held it back for room 3 until the vendor confirms a fix.', is_internal: true });
+	// The three mails to Sofia go out in the background; the log lists them before the replies
+	for (let i = 0; i < 40; i++) {
+		const log = unwrap(await api('GET', `/api/integrations/mail-intake/mailboxes/${id}/log`));
+		if ((log.messages ?? []).filter((m: any) => m.direction === 'out').length >= 3) break;
+		await new Promise((r) => setTimeout(r, 1500));
+	}
+	await new Promise((r) => setTimeout(r, 1100));
 	await deliver('Kai Lindqvist <kai.lindqvist@kestrel-freight.example.org>', 'support@fernhill.example.org', 'Out of office: back on Monday',
 		'I am out of the office until Monday and will answer your mail then.', { headers: ['Auto-Submitted: auto-replied'] });
 	await deliver(sofia, 'support@fernhill.example.org', `Re: [#${ticket.id}] ${title}`, "The images show again, thank you! I'll tell you if it happens again.\r\n\r\nSofia");

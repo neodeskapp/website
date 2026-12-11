@@ -29,7 +29,7 @@ A device that has signed in shows on the **IoT devices** page while it is connec
 
 Open **Settings**, **Device options**, **IoT devices**. The page needs the **View CDAP devices** permission.
 
-![The IoT devices page with two connected devices, the type filters and the Gateway section beside the list](shot:cdap-devices)
+![The IoT devices page with two connected devices, the type filters and the Gateway section under the list](shot:cdap-devices)
 
 | Column | Shows |
 |---|---|
@@ -41,7 +41,7 @@ Open **Settings**, **Device options**, **IoT devices**. The page needs the **Vie
 | **Values and controls** | How many the device declared |
 | **Check-ins** | How many times it has checked in on this connection |
 
-**Search by name, ID or address** and the **Device type** buttons narrow the list. The page loads again every 10 seconds while the tab is visible. The **Gateway** section beside the list shows the port and whether connections are encrypted, for example "Gateway on, port 21122. Connections are not encrypted."
+**Search by name, ID or address** and the **Device type** buttons narrow the list. The page loads again every 10 seconds while the tab is visible. The **Gateway** section under the list shows the port and whether connections are encrypted, for example "Gateway on, port 21122. Connections are not encrypted."
 
 ## A device's page
 
