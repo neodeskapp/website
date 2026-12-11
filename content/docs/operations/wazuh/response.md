@@ -64,7 +64,7 @@ The device writes this to the [device audit file](/docs/operations/device-audit-
 | End sessions | Yes | Yes | Yes |
 | Block new sessions | On the device and the server | On the device and the server | The server only |
 | Lock screen | Yes | Yes | No |
-| Send message | Yes | No | No |
+| Send message | Yes | No | Linux, with zenity or kdialog |
 | Isolate | Yes | Yes, with nftables | No |
 
 The app on the device needs a version that has the response actions. The section names the actions a device can't take.

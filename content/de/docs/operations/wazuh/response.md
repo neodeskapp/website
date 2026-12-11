@@ -64,7 +64,7 @@ Das Gerät schreibt das in die [Audit-Datei des Geräts](/docs/operations/device
 | Sitzungen beenden | Ja | Ja | Ja |
 | Neue Sitzungen sperren | Auf dem Gerät und am Server | Auf dem Gerät und am Server | Nur am Server |
 | Bildschirm sperren | Ja | Ja | Nein |
-| Nachricht senden | Ja | Nein | Nein |
+| Nachricht senden | Ja | Nein | Linux, mit zenity oder kdialog |
 | Isolieren | Ja | Ja, mit nftables | Nein |
 
 Die App auf dem Gerät braucht eine Version, die die Reaktionen kennt. Der Abschnitt nennt die Aktionen, die ein Gerät nicht kann.
