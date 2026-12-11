@@ -32,7 +32,7 @@ Report problems on [GitHub](https://github.com/neodeskapp/neodesk/issues).
   proxy or firewall only lets listed hosts through.
 - Only to build the server from the repository (`-FromSource`): git, and Node.js
   22.17 or newer with npm on the `PATH`. If the `go` command is missing, the
-  script downloads Go 1.26.11 into `C:\Go` and adds it to the system `PATH`.
+  script downloads Go 1.26.12 into `C:\Go` and adds it to the system `PATH`.
 
 ## Install
 

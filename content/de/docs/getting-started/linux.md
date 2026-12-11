@@ -24,7 +24,7 @@ legt es nach `/usr/local/bin`. Diese Seite beschreibt die erste Installation.
 - Ein 64-Bit-x86-, arm64- oder armv7-Prozessor.
 - Zugriff auf github.com, wo die Releases liegen.
 - Nur um den Server aus dem Repository zu bauen (`--from-source`): Node.js
-  22.17 oder neuer mit npm. Fehlt Go 1.26.11 oder neuer, lädt das Skript es
+  22.17 oder neuer mit npm. Fehlt Go 1.26.12 oder neuer, lädt das Skript es
   nach `/usr/local/go` herunter. Der Build braucht HTTPS-Zugriff auf die
   npm-Registry und auf proxy.golang.org, sum.golang.org und go.dev.
 
