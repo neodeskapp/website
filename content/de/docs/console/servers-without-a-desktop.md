@@ -26,14 +26,10 @@ SYSTEM), außer du stellst ihn selbst darauf.
 ## Installieren {#install-it}
 
 Lade das Paket für dein System von der
-[NeoDesk-Release-Seite](https://github.com/neodeskapp/neodesk-client/releases)
-herunter und installiere es. Der Dienst startet sofort und bei jedem
+[Download-Seite](/de/download/#headless) herunter und installiere es. Jedes
+Release von NeoDesk Desktop enthält NeoDesk Headless in derselben Version, in
+seinen signierten `SHA256SUMS`. Der Dienst startet sofort und bei jedem
 Hochfahren.
-
-NeoDesk Headless hat noch kein Release: Die Releases von NeoDesk Desktop und
-NeoDesk Companion enthalten seine Pakete nicht. Bis das erste erscheint,
-funktioniert die Seite der Konsole, die hier beschrieben ist, aber auf dem
-Server gibt es nichts zu installieren.
 
 ```sh
 # Debian, Ubuntu
@@ -55,7 +51,7 @@ lassen sich nicht auf demselben Computer installieren.
 
 NeoDesk Headless läuft auf Windows Server 2019 und neuer, auch auf Server
 Core. Lade `neodesk-headless-<version>-windows-x86_64.zip` von der
-Release-Seite herunter, öffne eine PowerShell mit Administratorrechten im
+[Download-Seite](/de/download/#headless) herunter, öffne eine PowerShell mit Administratorrechten im
 Ordner des Downloads und führe aus:
 
 ```powershell

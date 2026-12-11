@@ -118,6 +118,34 @@ test('a release from GitHub reads its files by its own app', () => {
 	assert.deepEqual(companion.files.map((f) => `${f.os}/${f.arch}/${f.kind}`), ['windows/x64/msi', 'linux/arm64/portable']);
 });
 
+/* ---------- NeoDesk Headless ---------- */
+
+const HEADLESS = [
+	'neodesk-headless_1.6.0_amd64.deb',
+	'neodesk-headless_1.6.0_arm64.deb',
+	'neodesk-headless-1.6.0.x86_64.rpm',
+	'neodesk-headless-1.6.0.aarch64.rpm',
+	'neodesk-headless-1.6.0-linux-x86_64.tar.gz',
+	'neodesk-headless-1.6.0-linux-aarch64.tar.gz',
+	'neodesk-headless-1.6.0-windows-x86_64.zip'
+];
+
+test('Headless files on Desktop\'s release are never Desktop\'s files, and the release lists them apart', () => {
+	for (const name of HEADLESS) assert.equal(fileOf(name), null, name);
+	const asset = (name: string) => ({ name, size: 2, browser_download_url: `https://example.invalid/${name}` });
+	const names = ['neodesk-1.6.0-linux-x86_64.deb', 'neodesk-1.6.0-windows-x86_64.exe', 'SHA256SUMS', ...HEADLESS];
+	const sums = new Map([['neodesk-headless_1.6.0_amd64.deb', 'a'.repeat(64)]]);
+	const desktop = toClientRelease({ tag_name: 'desktop-v1.6.0', draft: false, prerelease: false, published_at: '2026-12-10T00:00:00Z', html_url: '', assets: names.map(asset) }, sums, []);
+	assert.deepEqual(desktop.files.map((f) => f.name), ['neodesk-1.6.0-linux-x86_64.deb', 'neodesk-1.6.0-windows-x86_64.exe']);
+	assert.deepEqual(
+		(desktop.headless ?? []).map((f) => `${f.os}/${f.arch}/${f.kind}`),
+		['linux/x64/deb', 'linux/arm64/deb', 'linux/x64/rpm', 'linux/arm64/rpm', 'linux/x64/portable', 'linux/arm64/portable', 'windows/x64/portable']
+	);
+	assert.equal(desktop.headless?.[0].sha256, 'a'.repeat(64));
+	const companion = toClientRelease({ tag_name: 'companion-v1.0.0', draft: false, prerelease: false, published_at: '2026-12-10T00:00:00Z', html_url: '', assets: HEADLESS.map(asset) }, new Map(), []);
+	assert.equal(companion.headless, undefined);
+});
+
 test('SHA256SUMS lines', () => {
 	const sums = parseSums('ef03b3f019ba579a7f3eff4a608c90ae3e6e00b46abbea737e5055b412ebe72a  neodesk-1.5.0-rc.7-windows-x86_64.exe\r\nnot a line\n');
 	assert.equal(sums.get('neodesk-1.5.0-rc.7-windows-x86_64.exe'), 'ef03b3f019ba579a7f3eff4a608c90ae3e6e00b46abbea737e5055b412ebe72a');
