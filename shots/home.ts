@@ -3,12 +3,17 @@
 //
 //   ND_ADMIN_PASSWORD_FILE=<file> node shots/home.ts [name ...]
 //
-// - hero-console: /devices at 1280 by 760 at 2x, cut to the page beside the
-//   sidebar and scaled to 1600 px wide
-// - devices: the device list beside the sidebar, at a device scale of 2.5
+// - hero-console: /devices in a window of 1280 by 730, cut to the page
+//   beside the menu (rail and entry list), at 2x, scaled to 1600 px wide
+// - devices: the device list beside the menu, 1200 by 680 CSS pixels at a
+//   device scale of 2.5
 // - detail: a device's side panel, at 2
-// - overview: the top of the overview's client setup in the one-column
-//   layout with the page margin, 640 by 496 CSS pixels (the aspect the home page had), at 2
+// - overview: the top of Home's client setup in the one-column layout with
+//   the page margin, 640 by 496 CSS pixels beside the menu, at 2
+//
+// The devices and overview windows are as wide as the menu plus the page's
+// width in the picture, so each picture keeps the size the home page lays it
+// out at.
 //
 // Playwright comes from PLAYWRIGHT_MODULE, or the playwright package next to
 // the website. sharp scales the hero.
@@ -42,19 +47,26 @@ interface Pic {
 	clip: string | ((page: any) => Promise<{ x: number; y: number; width: number; height: number }>);
 	/** Scales the picture to this width afterwards */
 	width?: number;
+	/** The window gets as wide as the menu plus this many CSS pixels */
+	beside?: number;
 }
 
-// The page beside the sidebar: from the sidebar's right edge to the window's
-async function besideSidebar(page: any, top: number) {
-	const aside = await page.locator('aside, nav[aria-label]').first().boundingBox();
+// Where the page beside the menu (the rail and the entry list) starts
+async function menuEdge(page: any): Promise<number> {
+	const main = await page.locator('main').first().boundingBox();
+	return Math.round(main ? main.x : 0);
+}
+
+// The page beside the menu: from the menu's right edge to the window's
+async function besideMenu(page: any, top: number) {
 	const vp = page.viewportSize();
-	const x = Math.round(aside ? aside.x + aside.width : 0);
+	const x = await menuEdge(page);
 	return { x, y: top, width: vp.width - x, height: vp.height - top };
 }
 
 const PICS: Record<string, Pic> = {
 	'hero-console': {
-		viewport: { width: 1280, height: 760 },
+		viewport: { width: 1280, height: 730 },
 		scale: 2,
 		path: '/devices',
 		steps: async (page) => {
@@ -63,7 +75,7 @@ const PICS: Record<string, Pic> = {
 			await page.locator('thead >> role=button[name=/^ID/]').click();
 			await page.waitForTimeout(1500);
 		},
-		clip: (page) => besideSidebar(page, 0),
+		clip: (page) => besideMenu(page, 0),
 		width: 1600
 	},
 	devices: {
@@ -77,11 +89,12 @@ const PICS: Record<string, Pic> = {
 			await page.waitForTimeout(1500);
 		},
 		clip: async (page) => {
-			const box = await besideSidebar(page, 0);
+			const box = await besideMenu(page, 0);
 			const title = await page.locator('h1').first().boundingBox();
 			const y = Math.round(title.y - 24);
 			return { x: box.x, y, width: 1200, height: 680 };
-		}
+		},
+		beside: 1200
 	},
 	detail: {
 		viewport: { width: 1280, height: 900 },
@@ -98,7 +111,7 @@ const PICS: Record<string, Pic> = {
 		clip: 'role=dialog'
 	},
 	overview: {
-		viewport: { width: 640, height: 1400 },
+		viewport: { width: 912, height: 1400 },
 		scale: 2,
 		path: '/',
 		api: [['POST', '/api/setup-guide/hide']],
@@ -108,8 +121,9 @@ const PICS: Record<string, Pic> = {
 		},
 		clip: async (page) => {
 			const b = await page.locator('section.client-setup').boundingBox();
-			return { x: 0, y: b.y - 16, width: 640, height: 496 };
-		}
+			return { x: await menuEdge(page), y: b.y - 16, width: 640, height: 496 };
+		},
+		beside: 640
 	}
 };
 
@@ -137,6 +151,13 @@ try {
 			await page.goto(BASE + pic.path);
 			await page.waitForLoadState('load');
 			await pic.steps(page);
+			if (pic.beside) {
+				const width = (await menuEdge(page)) + pic.beside;
+				if (width !== pic.viewport.width) {
+					await page.setViewportSize({ width, height: pic.viewport.height });
+					await page.waitForTimeout(1000);
+				}
+			}
 			await page.mouse.move(0, pic.viewport.height - 1);
 			const box = typeof pic.clip === 'string' ? await page.locator(pic.clip).first().boundingBox() : await pic.clip(page);
 			const file = path.join(OUT, `${name}-${theme}.png`);
