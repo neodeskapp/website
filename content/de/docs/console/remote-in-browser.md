@@ -113,9 +113,9 @@ Solange eine Sitzung ihren Bildschirm zeigt, steht die Sitzungssteuerung am Ende
 
 Solange eine Einstellung an ist, steht sie auch am Anfang der Steuerungen: **Recording**, **Nur ansehen**, **Input blocked**, **Privatsphäre-Modus** oder **Sound off**. Ein Klick darauf schaltet sie wieder aus.
 
-In einem schmaleren Fenster behalten die Steuerungen ihre Symbole und zeigen ihre Namen als Tooltip. Unter 760 Pixeln wandern **Chat** und **Dateiübertragung** in **Mehr**.
+Wird die Leiste zu schmal, weichen die Steuerungen Schritt für Schritt: Zuerst wandern das Supportpaket des Geräts und seine Restzeit in **Mehr**, dann gehen die Namen unter den Symbolen in die Tooltips (**Trennen** behält seinen Namen), dann wandern **Chat** und **Dateiübertragung** in **Mehr** und zuletzt **Vollbild**. Der Tab des Geräts und **Trennen** bleiben immer in der Leiste.
 
-![Ein schmaler Viewer mit geöffnetem Menü Mehr: oben Chat und Dateiübertragung, dann Sitzungsinfo, Bild neu laden, In neuem Tab öffnen und Entferntes Gerät neu starten](shot:remote-viewer-narrow-more)
+![Ein schmaler Viewer mit den Steuerungen als Symbole und geöffnetem Menü Mehr: Sitzungsinfo, Bild neu laden, In neuem Tab öffnen und Entferntes Gerät neu starten](shot:remote-viewer-narrow-more)
 
 Dateien gehen über **Dateiübertragung** in beide Richtungen, Text und Bilder über die Zwischenablage, siehe [Kopieren und Einfügen](#copy-and-paste).
 

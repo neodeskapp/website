@@ -114,9 +114,9 @@ While a session shows its screen, the session controls sit at the end of the Vie
 
 While a setting is on, it also shows at the start of the controls: **Recording**, **View only**, **Input blocked**, **Privacy mode** or **Sound off**. A click there turns it off again.
 
-In a narrower window the controls keep their icons and show their names as tooltips. Below 760 pixels, **Chat** and **File transfer** move into **More**.
+When the bar runs out of room, the controls give way one step at a time: the device's support package and its time left move into **More**, then the names under the icons go into tooltips (**Disconnect** keeps its name), then **Chat** and **File transfer** move into **More**, and last **Full screen**. The device's tab and **Disconnect** always stay in the bar.
 
-![A narrow Viewer with More open: Chat and File transfer at the top, then Session info, Refresh screen, Open in new tab and Restart remote device](shot:remote-viewer-narrow-more)
+![A narrow Viewer with the controls as icons and More open: Session info, Refresh screen, Open in new tab and Restart remote device](shot:remote-viewer-narrow-more)
 
 Files go both ways through **File transfer**; text and images go through the clipboard, see [Copy and paste](#copy-and-paste).
 

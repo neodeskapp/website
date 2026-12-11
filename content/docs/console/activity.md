@@ -159,11 +159,11 @@ and keeps saved copies. Below the reports are the same **Trends** charts as on
 
 **App usage** shows which apps people use on each device and for how long. The data comes from devices that run the NeoDesk agent with activity tracking turned on; each one reports once a day.
 
-![App usage with daily reports per device and the most used apps](shot:activity)
+![App usage with daily reports per device: active time, idle time and app sessions](shot:activity)
 
 Find reports with **Search by device name or ID**, a date range with **From** and **To**, or **Last 7 days**, **Last 30 days** and **All dates**. The table lists one row per daily report, newest first, with **Device**, **Report date**, **Active time**, **Idle time** and **App sessions**. **Details** opens the device's time per app and its latest app sessions for the chosen dates.
 
-The side column adds the reports up: **Active and idle time** says how much of the recorded time was active, and **Most used apps** lists the apps with the most time over all devices.
+Under the list the page adds the reports up: **Active and idle time** says how much of the recorded time was active, and **Most used apps** lists the apps with the most time over all devices.
 
 The console deletes app usage data older than 90 days.
 

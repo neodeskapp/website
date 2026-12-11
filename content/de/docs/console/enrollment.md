@@ -6,7 +6,7 @@ order: 5
 
 Der Beitrittsmodus entscheidet, ob ein neues Gerät dem Server von selbst beitreten kann oder warten muss, bis jemand es genehmigt. Wartende Geräte erscheinen unter **Geräte**, **Warten auf Beitritt**, wo du sie genehmigst oder ablehnst. Die Zahl neben **Warten auf Beitritt** und **Geräte** im Menü sagt, wie viele warten.
 
-![Warten auf Beitritt mit zehn wartenden Geräten und dem Beitrittsmodus rechts](shot:registrations)
+![Warten auf Beitritt mit zehn wartenden Geräten, jedes mit Genehmigen und Ablehnen](shot:registrations)
 
 ## Beitrittsmodi {#enrollment-modes}
 
@@ -16,7 +16,7 @@ Der Beitrittsmodus entscheidet, ob ein neues Gerät dem Server von selbst beitre
 | **Verwaltet** | Ein neues Gerät braucht einen Token, sonst wartet es unter **Warten auf Beitritt**, bis jemand es genehmigt. |
 | **Gesperrt** | Nur Geräte mit einem gültigen Token können beitreten. Andere werden abgewiesen und erscheinen nicht als Anfragen. |
 
-Die Seitenspalte von **Warten auf Beitritt** zeigt, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, Ohne die Variable startet eine neue Installation in **Verwaltet** und speichert das. Eine Installation, die vor dem Update schon Konten, Geräte oder ein Schlüsselpaar hatte, bleibt **Offen**, bis jemand einen Modus wählt.
+Unter der Liste zeigt **Warten auf Beitritt**, welcher Modus aktiv ist. Ein in der Konsole gespeicherter Modus bleibt über Neustarts erhalten. Solange keiner gespeichert ist, übernimmt der Server beim Start die Umgebungsvariable `ENROLLMENT_MODE` und speichert sie als Modus, Ohne die Variable startet eine neue Installation in **Verwaltet** und speichert das. Eine Installation, die vor dem Update schon Konten, Geräte oder ein Schlüsselpaar hatte, bleibt **Offen**, bis jemand einen Modus wählt.
 
 Der Modus entscheidet nur über neue Geräte. Ein Gerät, das der Server schon kennt, kann sich in jedem Modus jederzeit wieder registrieren. Tokens erstellst du unter **Verwalten**, **Installieren** auf dem Tab **Gerätetokens**. Ein Gerät, das bei der Registrierung einen gültigen Token sendet, tritt in den Modi **Verwaltet** und **Gesperrt** ohne Wartezeit bei. NeoDesk Desktop und NeoDesk Companion senden es bei der Registrierung; ein normaler RustDesk-Client, 1.5 oder neuer, sendet es mit einem Befehl, siehe [Per Skript mit einem Gerätetoken beitreten](#join-by-script-with-a-device-token).
 

@@ -7,7 +7,7 @@ icon: how_to_reg
 
 The join mode decides whether a new device can join the server by itself or has to wait for someone to approve it. Devices that wait show up under **Devices**, **Waiting to join**, where you approve or reject them. The number next to **Waiting to join** and **Devices** in the menu is how many are waiting.
 
-![Waiting to join with ten devices waiting and the join mode on the right](shot:registrations)
+![Waiting to join with ten devices waiting, each with Approve and Reject](shot:registrations)
 
 ## Join modes {#enrollment-modes}
 
@@ -17,7 +17,7 @@ The join mode decides whether a new device can join the server by itself or has 
 | **Managed** | A new device needs a token, or it waits under **Waiting to join** until someone approves it. |
 | **Locked** | Only devices with a valid token can join. Others are turned away and don't show up as requests. |
 
-The side column of **Waiting to join** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode. Without the variable, a new install starts in **Managed** and saves that. An install that already had accounts, devices or a key pair before it was upgraded stays **Open** until someone picks a mode.
+Under the list, **Waiting to join** shows which mode is on. A mode saved in the console stays across restarts. While none is saved, the server takes the `ENROLLMENT_MODE` environment variable at its start and saves it as the mode. Without the variable, a new install starts in **Managed** and saves that. An install that already had accounts, devices or a key pair before it was upgraded stays **Open** until someone picks a mode.
 
 The mode only decides about new devices. A device the server already knows can always register again, in every mode. Tokens are created under **Manage**, **Install**, on the **Device tokens** tab. A device that sends a valid token when it registers joins in **Managed** and **Locked** mode without waiting. NeoDesk Desktop and NeoDesk Companion send it when they register; a stock RustDesk client, 1.5 or newer, sends it with a command, see [Join by script with a device token](#join-by-script-with-a-device-token).
 
