@@ -59,6 +59,8 @@ NeoDesk Desktop folgt **Freigabe von Sitzungen** und **Mitarbeiter, die sich ohn
 | **Unbetreut: ohne Rückfrage verbinden** oder **Betreut** mit **Unbeaufsichtigten Zugriff aktivieren** in der Zugriffsrichtlinie des Geräts | Mitarbeiter, die der Server bestätigt, kommen ohne Nachfrage und ohne Passwort hinein, im Zeitplan der Zugriffsrichtlinie und nach den Listen der Mitarbeiter, wie bei [NeoDesk Companion](/docs/console/companion#what-you-set) beschrieben. Alle anderen gehen über die eigenen Einstellungen der App. |
 | **Betreut: die Person am Gerät muss zustimmen** ohne unbeaufsichtigten Zugriff oder nicht festgelegt | Die eigenen Einstellungen der App entscheiden, wie bisher. |
 
+Schaltet der Server den unbeaufsichtigten Zugriff für einen Computer aus (**Immer fragen**, oder eine Zugriffsrichtlinie ohne **Unbeaufsichtigten Zugriff aktivieren**), beendet NeoDesk Desktop bei seinem nächsten Heartbeat auch die Sitzungen, die sein permanentes Passwort hereingelassen hat. Der Anrufer sieht „Diese Sitzung wurde beendet: Die IT dieses Computers hat den Zugriff ohne Nachfrage ausgeschaltet.“, und die [Audit-Datei des Geräts](/docs/operations/device-audit-file) schreibt das Ende mit dem Grund `policy`. Sitzungen, die das Einmalpasswort hereingelassen hat oder die am Computer angenommen wurden, bleiben.
+
 Solange **Immer fragen** oder der bestätigte Weg gilt, steht auf der Seite **Einstellungen**, **Sicherheit** der App oben im Abschnitt **Passwort**: „Die Richtlinie deiner Organisation legt fest, wie Sitzungen auf diesem Computer angenommen werden.“ Die eigenen Einstellungen der Person bleiben, wie sie sind, und gelten wieder, sobald die Richtlinie nicht mehr entscheidet.
 
 ## Das Passwort mit deinem Team teilen {#share-the-password-with-your-team}
