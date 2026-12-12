@@ -28,7 +28,7 @@ Der Tab **Aktionen** im Seitenbereich eines Geräts hat einen Abschnitt **Reakti
 | **Sitzungen beenden** | Jede eingehende Sitzung auf dem Gerät endet: Fernsteuerung, Dateiübertragung, Terminal. |
 | **Neue Sitzungen sperren** | Der Server lehnt jede neue Sitzung zum Gerät ab: über den ID-Server und die Relays, CDAP und Mesh und die Werkzeuge der Konsole für Bildschirm, Eingabe, Zwischenablage, Terminal und Dateien. Laufende Sitzungen bleiben offen. Dienststeuerung, das Beenden eines Prozesses, Fleet-Aufgaben, Skripte und Reaktionen funktionieren weiter, damit sich das Gerät reparieren lässt. RDP-, VNC- und SSH-Verbindungen über die Adresse sind nicht abgedeckt. **Neue Sitzungen zulassen** hebt die Sperre auf. |
 | **Bildschirm sperren** | Die Sitzung jedes angemeldeten Benutzers wird gesperrt. Laufende Sitzungen bleiben offen. |
-| **Nachricht senden** | Ein Fenster mit deinem Titel und Text bleibt auf dem Gerät im Vordergrund, bis sein Benutzer es bestätigt. |
+| **Nachricht senden** | Ein Fenster mit dem Namen deiner IT im Titel zeigt deinen Titel und Text und bleibt auf dem Gerät im Vordergrund, bis sein Benutzer es bestätigt. |
 | **Vom Netzwerk isolieren** | Das Gerät erreicht nur noch die Adressen, die die Rückfrage aufzählt, bis **Isolierung aufheben** es wieder öffnet. Sie kann nach 4, 8 oder 24 Stunden von selbst enden. |
 
 Wo das Gerät es kann, setzt es die Sperre zusätzlich selbst durch. Wo nicht, lehnt nur der Server Sitzungen ab, und direkte Verbindungen im eigenen Netz des Geräts funktionieren weiter; der Abschnitt sagt das.
