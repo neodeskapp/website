@@ -71,7 +71,7 @@ phone or by mail.
 3. The app shows who wants to help you and what they can do. If that is
    right, click **Allow**. If you don't expect this, click **Decline**.
 
-Nobody sees your screen before you click **Allow**. No code? Click
+Nobody sees your screen or gets what you copy before you click **Allow**. No code? Click
 **Write a message** and ask your support team.
 
 Your company can also let its support team connect without asking you. The

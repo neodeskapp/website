@@ -1559,7 +1559,8 @@
 		"in-stock-rustdesk",
 		"sign-in-at-the-lock-screen",
 		"in-neodesk-desktop",
-		"session-approval-from-the-policy"
+		"session-approval-from-the-policy",
+		"terminal-on-linux"
 	],
 	"console/usb-and-drive-access": [
 		"default-rules-and-a-devices-own",

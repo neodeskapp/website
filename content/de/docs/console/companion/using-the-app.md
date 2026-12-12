@@ -75,7 +75,8 @@ Mail hilft.
    stimmt, klick auf **Erlauben**. Wenn du das nicht erwartest, klick auf
    **Ablehnen**.
 
-Niemand sieht deinen Bildschirm, bevor du auf **Erlauben** klickst. Kein
+Niemand sieht deinen Bildschirm oder bekommt, was du kopierst, bevor du auf
+**Erlauben** klickst. Kein
 Code? Klick auf **Nachricht schreiben** und frag deinen Support.
 
 Deine Firma kann ihrem Support auch erlauben, sich ohne Nachfrage zu
