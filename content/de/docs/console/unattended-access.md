@@ -75,6 +75,10 @@ Das Gerätepasswort bringt dich zum Bildschirm des Computers, und der kann ein g
 
 Abgesehen von der Richtlinie der Organisation entscheidet der Client auf dem Gerät, NeoDesk oder RustDesk, ob eine Verbindung das Passwort braucht oder jemanden am Gerät, der sie annimmt. Das normale RustDesk prüft die Zugriffsrichtlinie eines Geräts, also Zeitplan und erlaubte Operatoren, nicht. NeoDesk Desktop und [NeoDesk Companion](/docs/console/companion#unattended-access) prüfen sie für Mitarbeiter, die der Server bestätigt.
 
+## Terminal unter Linux {#terminal-on-linux}
+
+Eine Terminal-Sitzung auf einem Linux-Computer läuft als das Konto, das am Bildschirm des Computers angemeldet ist. Solange der Computer den Anmeldebildschirm zeigt, öffnet NeoDesk Desktop überhaupt kein Terminal, egal unter welchem Konto der Anmeldebildschirm läuft, und die Sitzung endet mit „Für den Fernzugriff aufs Terminal muss eine Desktop-Sitzung aktiv sein". Ein root-Terminal öffnet sich nur, solange root selbst am Bildschirm des Computers angemeldet ist. [NeoDesk Headless](/docs/console/servers-without-a-desktop) öffnet seine Terminals weiter als sein Shell-Konto.
+
 ## Wake-on-LAN {#wake-on-lan}
 
 Die Konsole kann einen schlafenden Computer mit einem Wake-on-LAN-Paket wecken. Das Paket ist ein Broadcast und erreicht deshalb nur Computer in dem Netzwerk, in das es gesendet wird. Steht der Computer an einem [Standort](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site), dessen Relay-Knoten online ist, sendet der Knoten es in das Netzwerk des Standorts. Für jeden anderen Computer sendet es der Server, in sein eigenes Netzwerk.

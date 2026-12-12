@@ -77,6 +77,10 @@ The device password gets you to the computer's screen, which may be a locked Win
 
 Apart from the organization's policy, whether a connection needs the password or someone at the device to accept it is decided by the client on the device, NeoDesk or RustDesk. Stock RustDesk doesn't check a device's access policy, its schedule and allowed operators. NeoDesk Desktop and [NeoDesk Companion](/docs/console/companion#unattended-access) check it for staff the server confirms.
 
+## Terminal on Linux
+
+A terminal session on a Linux computer runs as the account signed in at the computer's screen. While the computer shows the login screen, NeoDesk Desktop opens no terminal at all, whatever account the login screen runs as, and the session ends with "Remote terminal access requires an active desktop session". A root terminal opens only while root itself is signed in at the computer's own screen. [NeoDesk Headless](/docs/console/servers-without-a-desktop) runs its terminals as its shell account, as before.
+
 ## Wake-on-LAN
 
 The console can wake a sleeping computer with a Wake-on-LAN packet. The packet is a broadcast, so it only reaches computers in the network it is sent into. For a computer at a [site](/docs/operations/sites-and-relay-nodes#wake-on-lan-at-a-site) with a relay node online, the node sends it into the site's network. For every other computer the server sends it, into the server's own network.
